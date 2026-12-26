@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.SDT;
 
-/// <summary>NS_SPRJ::EzChildStep&lt;NS_SPRJ::DbgMenuStep&gt;. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("NS_SPRJ::EzChildStep<NS_SPRJ::DbgMenuStep>", Vtable = 0x2BCA7B0)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
+/// <summary>NS_SPRJ::EzChildStep&lt;NS_SPRJ::DbgMenuStep&gt;</summary>
+[GameClass("NS_SPRJ::EzChildStep<NS_SPRJ::DbgMenuStep>", Vtable = 0x2BCA7B0, Size = 0x20)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x20)]
 public unsafe struct EzChildStep_DbgMenuStep
 {
     [FieldOffset(0x0)]

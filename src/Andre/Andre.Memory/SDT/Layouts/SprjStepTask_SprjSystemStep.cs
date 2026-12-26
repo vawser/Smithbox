@@ -2,9 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.SDT;
 
-/// <summary>NS_SPRJ::SprjStepTask&lt;NS_SPRJ::SprjSystemStep&gt;. Its size isn't known: the struct ends at the last field found.</summary>
-[GameClass("NS_SPRJ::SprjStepTask<NS_SPRJ::SprjSystemStep>", Vtable = 0x2BCA720)]
-[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB0)]
+/// <summary>NS_SPRJ::SprjStepTask&lt;NS_SPRJ::SprjSystemStep&gt;</summary>
+[GameClass("NS_SPRJ::SprjStepTask<NS_SPRJ::SprjSystemStep>", Vtable = 0x2BCA720, Size = 0xB8)]
+[StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0xB8)]
 public unsafe struct SprjStepTask_SprjSystemStep
 {
     [FieldOffset(0x0)]

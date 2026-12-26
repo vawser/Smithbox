@@ -10,7 +10,6 @@ public unsafe struct CSHkThreadLocalProcess
     [FieldOffset(0x0)]
     public nint Vtable;
 
-    /// <summary>vtable of an embedded DLKR::DLPlainLightMutex, whose own fields aren't traced</summary>
     [FieldOffset(0x8)]
-    public nint DLPlainLightMutex;
+    public DLPlainLightMutex DLPlainLightMutex;
 }

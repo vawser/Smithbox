@@ -10,13 +10,17 @@ public unsafe struct GXLinearAllocator
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Start of the memory handed out one piece after the other.</summary>
     [FieldOffset(0x28)]
-    public ulong Unk_28;
+    [Source("cleared by constructor 2216B0; 221740 frees it")]
+    public nint BufferStart;
 
+    /// <summary>Allocations since everything was last freed.</summary>
     [FieldOffset(0x30)]
-    public uint Unk_30;
+    [Source("221940 raises it with every piece handed out; cleared by 2216B0")]
+    public int AllocationCount;
 
-    /// <summary>vtable of an embedded DLKR::DLPlainSpinLock, whose own fields aren't traced</summary>
     [FieldOffset(0x38)]
-    public nint DLPlainSpinLock;
+    [Source("221940 takes it around every allocation; constructor 2216B0")]
+    public DLPlainSpinLock Lock;
 }

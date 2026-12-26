@@ -8,15 +8,5 @@ namespace Andre.Memory.SDT;
 public unsafe struct SprjEzDraw
 {
     [FieldOffset(0x0)]
-    public nint Vtable;
-
-    [FieldOffset(0x8)]
-    public ulong Unk_8;
-
-    [FieldOffset(0x20)]
-    public int Unk_20;
-
-    /// <summary>vtable of an embedded DLKR::DLPlainLightMutex, whose own fields aren't traced</summary>
-    [FieldOffset(0x28)]
-    public nint DLPlainLightMutex;
+    public FD4HkEzDraw Base;
 }

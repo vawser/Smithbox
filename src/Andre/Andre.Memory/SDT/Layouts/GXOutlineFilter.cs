@@ -11,5 +11,6 @@ public unsafe struct GXOutlineFilter
     public nint Vtable;
 
     [FieldOffset(0x8)]
-    public nint Unk_8;
+    [Source("13CB60 makes it (3ADC30); 264620 draws with it")]
+    public OutlineFilterCore* Core;
 }

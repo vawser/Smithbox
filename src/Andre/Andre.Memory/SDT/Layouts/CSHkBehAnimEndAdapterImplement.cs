@@ -7,6 +7,7 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x8)]
 public unsafe struct CSHkBehAnimEndAdapterImplement
 {
+    /// <summary>Not named yet. Seen: passed as r8 to a function pointer; tested for 0.</summary>
     [FieldOffset(0x0)]
     public ulong Unk_0;
 }

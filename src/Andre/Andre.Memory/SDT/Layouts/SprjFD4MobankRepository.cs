@@ -8,12 +8,13 @@ namespace Andre.Memory.SDT;
 public unsafe struct SprjFD4MobankRepository
 {
     [FieldOffset(0x0)]
-    public nint Vtable;
+    public FD4ResCap Base;
 
     /// <summary>vtable of an embedded NS_SPRJ::SprjFD4MobankIdProvider, whose own fields aren't traced</summary>
     [FieldOffset(0x90)]
     public nint MobankIdProvider;
 
+    /// <summary>Not named yet. Seen: set to the result of 25DDFC0; compared with 0; set to 0.</summary>
     [FieldOffset(0x320)]
     public ulong Unk_320;
 }

@@ -11,6 +11,7 @@ public unsafe struct ChrIns_120
     [Source("state machine 207 武器切替状態を取得")]
     public uint WeaponSwapState;
 
+    /// <summary>Not named yet. Seen: compared with 0; passed as rdx to 25DD590; set to 0.</summary>
     [FieldOffset(0x18)]
     public ulong Unk_18;
 }

@@ -8,17 +8,24 @@ namespace Andre.Memory.SDT;
 public unsafe struct GXTexture3D
 {
     [FieldOffset(0x0)]
-    public IGXTexture Base;
+    public GXTextureBase Base;
 
+    /// <summary>The texture of the graphics API.</summary>
     [FieldOffset(0x40)]
-    public ulong Unk_40;
+    [Source("1256B0 releases it, after the views")]
+    public nint Resource;
 
+    /// <summary>View used to read the texture in shaders.</summary>
     [FieldOffset(0x48)]
-    public ulong Unk_48;
+    [Source("1256B0 releases it; virtual function 10h returns it")]
+    public nint ShaderResourceView;
 
+    /// <summary>View used to write the texture in compute shaders.</summary>
     [FieldOffset(0x50)]
-    public ulong Unk_50;
+    [Source("1256B0 releases it; virtual function 18h returns it")]
+    public nint UnorderedAccessView;
 
+    /// <summary>Not named yet. Seen: returned by 125560 virtual GXBS::GXTexture3D[58]; set to 0.</summary>
     [FieldOffset(0x58)]
     public uint Unk_58;
 }

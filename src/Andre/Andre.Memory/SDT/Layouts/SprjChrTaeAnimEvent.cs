@@ -10,6 +10,8 @@ public unsafe struct SprjChrTaeAnimEvent
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Character that plays the animation</summary>
     [FieldOffset(0x10)]
-    public ulong Unk_10;
+    [Source("constructor B4FC60 stores its argument")]
+    public ChrIns* Owner;
 }

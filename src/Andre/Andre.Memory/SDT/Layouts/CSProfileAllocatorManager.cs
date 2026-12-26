@@ -10,6 +10,8 @@ public unsafe struct CSProfileAllocatorManager
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Allocator of the manager</summary>
     [FieldOffset(0x8)]
-    public ulong Unk_8;
+    [Source("115CFB0 stores it; 115D0C0 frees the shared memory through it")]
+    public nint Allocator;
 }

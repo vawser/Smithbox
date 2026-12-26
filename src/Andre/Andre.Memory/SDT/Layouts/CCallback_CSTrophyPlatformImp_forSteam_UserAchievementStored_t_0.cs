@@ -10,6 +10,7 @@ public unsafe struct CCallback_CSTrophyPlatformImp_forSteam_UserAchievementStore
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: bits 1 tested.</summary>
     [FieldOffset(0x8)]
     public byte Unk_8;
 

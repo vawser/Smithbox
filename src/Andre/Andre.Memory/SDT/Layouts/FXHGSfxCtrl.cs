@@ -10,9 +10,11 @@ public unsafe struct FXHGSfxCtrl
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x78)]
     public ulong Unk_78;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x80)]
     public ulong Unk_80;
 }

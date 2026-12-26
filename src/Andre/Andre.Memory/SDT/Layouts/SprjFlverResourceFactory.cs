@@ -10,9 +10,8 @@ public unsafe struct SprjFlverResourceFactory
     [FieldOffset(0x0)]
     public GXFlverResourceFactory Base;
 
+    /// <summary>Textures used for a model's missing textures, one per kind of texture.</summary>
     [FieldOffset(0xC0)]
-    public ulong Unk_C0;
-
-    [FieldOffset(0xC8)]
-    public ulong Unk_C8;
+    [Source("F42F30 finds the textures of the list at 3B145D0 by name; F43360 returns one by its kind, entry 1 for a kind above 16")]
+    public fixed ulong DefaultTextures[17];
 }

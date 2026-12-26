@@ -10,6 +10,7 @@ public unsafe struct SprjEventMultiWallCtrl
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: copied to another object; set to -1.</summary>
     [FieldOffset(0x8)]
     public uint Unk_8;
 }

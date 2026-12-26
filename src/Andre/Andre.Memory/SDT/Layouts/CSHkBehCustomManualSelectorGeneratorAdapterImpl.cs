@@ -7,6 +7,8 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x8)]
 public unsafe struct CSHkBehCustomManualSelectorGeneratorAdapterImpl
 {
+    /// <summary>Not used in this game.</summary>
     [FieldOffset(0x0)]
-    public ulong Unk_0;
+    [Source("1042480 has 1009E50 set it to B4EE10, a yes or no question to a character module; no function reads or calls it")]
+    public nint SelectCallback;
 }

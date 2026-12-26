@@ -8,7 +8,7 @@ namespace Andre.Memory.SDT;
 public unsafe struct SprjGxResourceRepository_forGui
 {
     [FieldOffset(0x0)]
-    public nint Vtable;
+    public GXGUIResourceRepository Base;
 
     /// <summary>vtable of an embedded GXBS::IGXTextureRepository, whose own fields aren't traced</summary>
     [FieldOffset(0x228)]

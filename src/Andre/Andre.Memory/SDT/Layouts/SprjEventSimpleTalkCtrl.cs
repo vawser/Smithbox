@@ -10,6 +10,7 @@ public unsafe struct SprjEventSimpleTalkCtrl
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: set to the result of 6ACC50; passed as rcx to 6ACD50; passed as rcx to 115B7F0.</summary>
     [FieldOffset(0x8)]
     public nint Unk_8;
 }

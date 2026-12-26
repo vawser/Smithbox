@@ -2,22 +2,38 @@ using System.Runtime.InteropServices;
 
 namespace Andre.Memory.SDT;
 
-/// <summary>NS_SPRJ::FrpgNetRankingDb</summary>
+/// <summary>NS_SPRJ::FrpgNetRankingDb. Online rankings; a leftover</summary>
 [GameClass("NS_SPRJ::FrpgNetRankingDb", Vtable = 0x29B5568, Size = 0x50)]
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x50)]
 public unsafe struct FrpgNetRankingDb
 {
     [FieldOffset(0x0)]
-    public nint Vtable;
+    public FrpgNetDb Base;
 
+    [FieldOffset(0x20)]
+    [Source("first member of the list at 28, constructor 7822D0")]
+    public nint RankingsAllocator;
+
+    /// <summary>List of the ranking entries known here.</summary>
+    [FieldOffset(0x28)]
+    [Source("update 782850 drops expired entries")]
+    public nint RankingsHead;
+
+    [FieldOffset(0x30)]
+    [Source("update 782850 lowers it")]
+    public long RankingCount;
+
+    /// <summary>Not named yet. Seen: set to the result of 7818C0; passed as rcx to 781900; passed as rcx to 115B7F0.</summary>
     [FieldOffset(0x38)]
-    public nint Unk_38;
+    public FrpgNetRankingDb_38* Unk_38;
 
-    /// <summary>Points to a NS_SPRJ::RankingBoardMan</summary>
+    /// <summary>Ranking boards.</summary>
     [FieldOffset(0x40)]
-    public nint RankingBoardMan;
+    [Source("constructor 7822D0 creates it, update 782850 runs it")]
+    public RankingBoardMan* RankingBoardMan;
 
-    /// <summary>Points to a NS_SPRJ::RevengeRankingMan</summary>
+    /// <summary>Rankings for revenge kills.</summary>
     [FieldOffset(0x48)]
-    public nint RevengeRankingMan;
+    [Source("constructor 7822D0 creates it, update 782850 runs it")]
+    public RevengeRankingMan* RevengeRankingMan;
 }

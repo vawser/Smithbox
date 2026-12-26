@@ -16,71 +16,97 @@ public unsafe struct GXScreenSpaceShadowImpl
     public nint GXFlverShaderReloadListener;
 
     [FieldOffset(0x10)]
-    public ulong Unk_10;
+    [Source("27D4F0 makes it with 210h bytes; 27E310 fills it for the shadow shaders")]
+    public nint ConstantBuffer;
 
     [FieldOffset(0x20)]
-    public ulong Unk_20;
+    [Source("27D4F0 makes it with 100h bytes; 27F240 fills it for the blur")]
+    public nint BlurConstantBuffer;
 
     [FieldOffset(0x30)]
-    public ulong Unk_30;
+    [Source("27F000 loads \"GXScreenSpaceShadow\"")]
+    public nint VertexShader;
+
+    [FieldOffset(0x38)]
+    [Source("27F000 loads \"GXScreenSpaceShadow_PCF4\"")]
+    public nint Pcf4PixelShader;
+
+    [FieldOffset(0x40)]
+    [Source("27F000 loads \"GXScreenSpaceShadow_PCF9\"")]
+    public nint Pcf9PixelShader;
+
+    /// <summary>Four shadow samples per pixel, with cascades.</summary>
+    [FieldOffset(0x48)]
+    [Source("27F000 loads \"GXScreenSpaceCascadedShadow_PCF4\", first of six names at 321CD30")]
+    public nint CascadedPcf4PixelShader;
+
+    /// <summary>Nine shadow samples per pixel, with cascades.</summary>
+    [FieldOffset(0x50)]
+    [Source("27F000 loads \"GXScreenSpaceCascadedShadow_PCF9\"")]
+    public nint CascadedPcf9PixelShader;
+
+    /// <summary>Soft shadows with cascades.</summary>
+    [FieldOffset(0x58)]
+    [Source("27F000 loads \"GXScreenSpaceCascadedShadow_Soft\"")]
+    public nint CascadedSoftPixelShader;
+
+    /// <summary>Four samples, with a fade from the old to the new shadow map.</summary>
+    [FieldOffset(0x60)]
+    [Source("27F000 loads \"GXScreenSpaceCascadedShadow_PCF4_Fade\"")]
+    public nint Pcf4FadePixelShader;
+
+    [FieldOffset(0x68)]
+    [Source("27F000 loads \"GXScreenSpaceCascadedShadow_PCF9_Fade\"")]
+    public nint Pcf9FadePixelShader;
+
+    [FieldOffset(0x70)]
+    [Source("27F000 loads \"GXScreenSpaceCascadedShadow_Soft_Fade\"")]
+    public nint SoftFadePixelShader;
 
     [FieldOffset(0x78)]
-    public ulong Unk_78;
+    [Source("27F000 loads \"GXScreenSpaceShadow_Blur\"")]
+    public nint BlurPixelShader;
 
     [FieldOffset(0x80)]
-    public ulong Unk_80;
+    [Source("27F000 makes it from VertexShader; 27D800 releases it")]
+    public nint InputLayout;
 
+    /// <summary>Depth and stencil settings of the shadow passes.</summary>
     [FieldOffset(0x88)]
-    public ulong Unk_88;
-
-    [FieldOffset(0x90)]
-    public ulong Unk_90;
-
-    [FieldOffset(0x98)]
-    public ulong Unk_98;
-
-    [FieldOffset(0xA0)]
-    public ulong Unk_A0;
-
-    [FieldOffset(0xA8)]
-    public ulong Unk_A8;
+    [Source("27D4F0 creates five; 27F880 binds them")]
+    public fixed ulong DepthStencilStates[5];
 
     [FieldOffset(0xB0)]
-    public byte Unk_B0;
+    [Source("27D9F0 sets it after storing the camera and reprojects only when it is set")]
+    public bool HasLastCamera;
 
+    /// <summary>Projection of the last frame's camera.</summary>
     [FieldOffset(0xC0)]
-    public Vector4 Unk_C0;
+    [Source("27D9F0 stores the camera's projection at the end and reprojects with the old one")]
+    public Matrix4x4 LastProjectionMatrix;
 
-    [FieldOffset(0xD0)]
-    public Vector4 Unk_D0;
-
-    [FieldOffset(0xE0)]
-    public Vector4 Unk_E0;
-
-    [FieldOffset(0xF0)]
-    public Vector4 Unk_F0;
-
+    /// <summary>View of the last frame's camera.</summary>
     [FieldOffset(0x100)]
-    public Vector4 Unk_100;
+    [Source("27D9F0 stores the camera's view at the end; 27FB00 moves it when the world origin shifts")]
+    public Matrix4x4 LastViewMatrix;
 
-    [FieldOffset(0x110)]
-    public Vector4 Unk_110;
-
-    [FieldOffset(0x120)]
-    public Vector4 Unk_120;
-
-    [FieldOffset(0x130)]
-    public Vector4 Unk_130;
-
+    /// <summary>The shadows of the last frame were kept.</summary>
     [FieldOffset(0x140)]
-    public byte Unk_140;
+    [Source("27E310 sets it after copying the finished shadows into LastShadowTexture; 27D9F0 only fades when it is set")]
+    public bool HasLastShadow;
 
+    /// <summary>Seconds left of the fade from the old to the new shadow map, one per cascade.</summary>
     [FieldOffset(0x144)]
-    public float Unk_144;
+    [Source("27D9F0 counts it down every frame and starts it again when the cascade's version changes")]
+    public fixed float CascadeFadeTimes[4];
 
+    /// <summary>RedrawCount of the map each cascade showed last; a new number starts the fade.</summary>
     [FieldOffset(0x154)]
-    public uint Unk_154;
+    [Source("27D9F0 compares it with RedrawCount of the cascade's kept map and stores that")]
+    public fixed uint CascadeVersions[4];
 
+    /// <summary>One bit per cascade: that cascade fades to a new shadow map instead of switching at once.</summary>
     [FieldOffset(0x164)]
-    public uint Unk_164;
+    [Source("27D9F0 tests one bit per cascade; the constructor sets 0Fh")]
+    public uint FadingCascades;
 }

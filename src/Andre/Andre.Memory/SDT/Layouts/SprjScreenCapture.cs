@@ -11,11 +11,15 @@ public unsafe struct SprjScreenCapture
     public nint Vtable;
 
     [FieldOffset(0x8)]
-    public ulong Unk_8;
+    [Source("FC8A20 container heap")]
+    public nint Allocator;
 
+    /// <summary>List of the captures in progress.</summary>
     [FieldOffset(0x10)]
-    public ulong Unk_10;
+    [Source("FC8A20 list head")]
+    public nint CaptureList;
 
     [FieldOffset(0x18)]
-    public ulong Unk_18;
+    [Source("FC8A20 list size")]
+    public long CaptureCount;
 }

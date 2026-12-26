@@ -8,8 +8,10 @@ namespace Andre.Memory.SDT;
 public unsafe struct SprjHkbScriptRepository
 {
     [FieldOffset(0x0)]
-    public nint Vtable;
+    public FD4ResCap Base;
 
+    /// <summary>Page of the debug menu that lists the scripts</summary>
     [FieldOffset(0x90)]
-    public ulong Unk_90;
+    [Source("100F2C0 makes the page \"HkbScript\"; 10100C0 adds each script to it")]
+    public nint DebugMenu;
 }

@@ -7,6 +7,8 @@ namespace Andre.Memory.SDT;
 [StructLayout(LayoutKind.Explicit, Pack = 1, Size = 0x10)]
 public unsafe struct PlayerWarpToolProbeImp
 {
+    /// <summary>Connection to the tool on the development PC</summary>
     [FieldOffset(0x8)]
-    public ulong Unk_8;
+    [Source("assertion text m_pProbe in 1144870; each request is sent through it")]
+    public nint Probe;
 }

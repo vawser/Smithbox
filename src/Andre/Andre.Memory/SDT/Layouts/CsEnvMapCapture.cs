@@ -11,11 +11,15 @@ public unsafe struct CsEnvMapCapture
     public nint Vtable;
 
     [FieldOffset(0x8)]
-    public ulong Unk_8;
+    [Source("FB8A50 container heap")]
+    public nint Allocator;
 
+    /// <summary>List of the environment map captures in progress.</summary>
     [FieldOffset(0x10)]
-    public ulong Unk_10;
+    [Source("FB8A50 list head")]
+    public nint CaptureList;
 
     [FieldOffset(0x18)]
-    public ulong Unk_18;
+    [Source("FB8A50 list size")]
+    public long CaptureCount;
 }

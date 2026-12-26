@@ -9,4 +9,7 @@ public unsafe struct CSSgEzDraw
 {
     [FieldOffset(0x0)]
     public GXSgEntity Base;
+
+    [FieldOffset(0x78)]
+    public SprjEzDraw* EzDraw;
 }

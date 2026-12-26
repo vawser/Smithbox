@@ -10,6 +10,7 @@ public unsafe struct FrpgFgEgtIns
     [FieldOffset(0x0)]
     public nint Vtable;
 
+    /// <summary>Not named yet. Seen: set to a new object of 48h bytes; passed as rcx to 115B7F0; tested for 0.</summary>
     [FieldOffset(0x8)]
     public nint Unk_8;
 }

@@ -1,3 +1,4 @@
+using System.Numerics;
 using System.Runtime.InteropServices;
 
 namespace Andre.Memory.SDT;
@@ -11,62 +12,231 @@ public unsafe struct GXSeaWaveRenderer
     public nint Vtable;
 
     [FieldOffset(0x10)]
-    public ulong Unk_10;
+    [Source("list allocator")]
+    public nint Allocator;
 
+    /// <summary>List of the waves added together to shape the sea.</summary>
     [FieldOffset(0x18)]
-    public ulong Unk_18;
+    [Source("247210 rebuilds the list, 0x20 bytes per wave")]
+    public nint WavesBegin;
 
     [FieldOffset(0x20)]
-    public ulong Unk_20;
+    [Source("247210")]
+    public nint WavesEnd;
+
+    [FieldOffset(0x28)]
+    [Source("247210")]
+    public nint WavesCapacityEnd;
 
     [FieldOffset(0x30)]
-    public ulong Unk_30;
+    [Source("249C00 fills a grid of 256 by 256 points")]
+    public nint VertexBuffer;
 
     [FieldOffset(0x38)]
-    public ulong Unk_38;
+    [Source("249C00")]
+    public nint IndexBuffer;
 
     [FieldOffset(0x40)]
-    public ulong Unk_40;
+    [Source("247070 copies InputLayout here; 2487D0 binds it for the draw")]
+    public nint BoundInputLayout;
 
+    /// <summary>Constant buffer with the camera matrices.</summary>
     [FieldOffset(0x48)]
-    public ulong Unk_48;
+    [Source("249AB0 creates it; 2487D0 fills it from TransformConstants")]
+    public nint TransformConstantBuffer;
 
+    /// <summary>Constant buffer with the water settings.</summary>
     [FieldOffset(0x50)]
-    public ulong Unk_50;
+    [Source("249AB0 creates it; 2487D0 fills it from the settings starting at ShallowWaterColorConstant")]
+    public nint MaterialConstantBuffer;
 
+    /// <summary>Constant buffer with the waves.</summary>
     [FieldOffset(0x58)]
-    public ulong Unk_58;
+    [Source("249AB0 creates it with the size of the wave list; 2487D0 copies the list at WavesBegin into it")]
+    public nint WaveConstantBuffer;
 
     [FieldOffset(0x60)]
-    public ulong Unk_60;
+    [Source("249AB0 makes it with 10h bytes; 2487D0 fills it from FlagConstant")]
+    public nint FlagConstantBuffer;
 
+    /// <summary>Height texture of the fine waves.</summary>
     [FieldOffset(0x68)]
-    public GXFftDisplacementTexture GXFftDisplacementTexture;
+    [Source("constructed in place")]
+    public GXFftDisplacementTexture FftDisplacement;
 
+    /// <summary>Compiled shader that shapes the sea.</summary>
     [FieldOffset(0xC148)]
-    public ulong Unk_C148;
+    [Source("247070 loads \"GXOceanWave\"; 2487D0 binds it")]
+    public nint VertexShader;
 
+    /// <summary>Compiled shader that colours the sea.</summary>
     [FieldOffset(0xC150)]
-    public ulong Unk_C150;
+    [Source("247070 loads \"GXOceanWave\"; 2487D0 binds it")]
+    public nint PixelShader;
+
+    [FieldOffset(0xC158)]
+    [Source("247070 makes it from VertexShader")]
+    public nint InputLayout;
 
     [FieldOffset(0xC160)]
-    public ulong Unk_C160;
+    [Source("2475A0 fills it from the third texture of the sea settings, after Bubble and BubbleMask; 2487D0 uses a default when empty")]
+    public nint NormalTexture;
 
     [FieldOffset(0xC168)]
-    public ulong Unk_C168;
+    [Source("2475A0 fills it from the first texture of the sea settings; 2487D0 uses a default when empty")]
+    public nint BubbleTexture;
 
     [FieldOffset(0xC170)]
-    public ulong Unk_C170;
+    [Source("2475A0 fills it from the second texture of the sea settings; 2487D0 uses a default when empty")]
+    public nint BubbleMaskTexture;
+
+    /// <summary>Light bank of the light that shines on the water.</summary>
+    [FieldOffset(0xC188)]
+    [Source("2475A0 copies it; 2477C0 finds the light with it and LightId")]
+    public uint LightBankId;
+
+    /// <summary>Light in LightBankId that shines on the water.</summary>
+    [FieldOffset(0xC18C)]
+    [Source("2475A0 copies it; label \"Light:ID\" in 2CB940")]
+    public uint LightId;
+
+    /// <summary>Time the waves are drawn at, in seconds.</summary>
+    [FieldOffset(0xC414)]
+    [Source("2477C0 adds the frame time multiplied by TimeRate")]
+    public float WaveTime;
+
+    [FieldOffset(0xC418)]
+    [Source("2477C0 stores the frame time it adds to WaveTime")]
+    public float DeltaTime;
+
+    /// <summary>Number of waves the shader adds together.</summary>
+    [FieldOffset(0xC41C)]
+    [Source("2477C0 stores the length of the wave list as a float")]
+    public float WaveCount;
+
+    /// <summary>Copy of ShallowWaterColor for the shader.</summary>
+    [FieldOffset(0xC420)]
+    [Source("2477C0 copies ShallowWaterColor here; 2487D0 uploads it")]
+    public Vector4 ShallowWaterColorConstant;
+
+    /// <summary>Copy of DeepWaterColor for the shader.</summary>
+    [FieldOffset(0xC430)]
+    [Source("2477C0 copies DeepWaterColor here; 2487D0 uploads it")]
+    public Vector4 DeepWaterColorConstant;
+
+    [FieldOffset(0xC440)]
+    [Source("2475A0 copies it; label in 2CB940")]
+    public float BorderFeedDepth;
+
+    /// <summary>Water depth of the bubbles at the shore.</summary>
+    [FieldOffset(0xC444)]
+    [Source("2475A0 copies it; label in 2CB940")]
+    public float BorderBubbleDepth;
+
+    [FieldOffset(0xC44C)]
+    [Source("2475A0 copies it; label in 2CB940")]
+    public float TransparentDepth;
+
+    [FieldOffset(0xC450)]
+    [Source("2475A0 copies it; label in 2CB940")]
+    public float BlendBeginDepth;
+
+    [FieldOffset(0xC454)]
+    [Source("2475A0 copies it; label in 2CB940; 246B50 default 15")]
+    public float BlendEndDepth;
+
+    /// <summary>Size of one repeat of the bump texture.</summary>
+    [FieldOffset(0xC458)]
+    [Source("2475A0 copies it; label in 2CB940")]
+    public float BumpMapTilingSize;
+
+    /// <summary>Size of one repeat of the fine wave texture.</summary>
+    [FieldOffset(0xC45C)]
+    [Source("2475A0 copies it; label in 2CB940; 246B50 default 200")]
+    public float FftTilingSize;
+
+    [FieldOffset(0xC460)]
+    [Source("2475A0 copies it; label in 2CB940")]
+    public float BorderBubbleFlatScale;
+
+    [FieldOffset(0xC464)]
+    [Source("2475A0 copies it; label in 2CB940")]
+    public float BorderWaveScale;
+
+    [FieldOffset(0xC46C)]
+    [Source("2475A0 copies it; label in 2CB940; 246B50 default 30")]
+    public float DepthLimit;
+
+    /// <summary>1 when the fine waves also move the water sideways, else 0.</summary>
+    [FieldOffset(0xC47C)]
+    [Source("2475A0 sets it to 1 when the setting is on, else 0; label \"Enable Choppy\" in 248EE0")]
+    public float ChoppyRate;
+
+    [FieldOffset(0xC508)]
+    [Source("2475A0 copies it; label in 2CB940")]
+    public float ReflectionMax;
+
+    [FieldOffset(0xC50C)]
+    [Source("2475A0 copies it; label \"Reflection Min\" in 248EE0")]
+    public float ReflectionMin;
+
+    [FieldOffset(0xC510)]
+    [Source("2475A0 copies it; label in 2CB940")]
+    public float Shininess;
+
+    [FieldOffset(0xC514)]
+    [Source("2475A0 copies it; label in 2CB940")]
+    public float Reflectance;
+
+    [FieldOffset(0xC518)]
+    [Source("2475A0 copies it; label in 2CB940")]
+    public float ReflectionDistortionNear;
+
+    [FieldOffset(0xC51C)]
+    [Source("2475A0 copies it; label in 2CB940")]
+    public float ReflectionDistortionFar;
 
     [FieldOffset(0xC530)]
-    public ulong Unk_C530;
+    [Source("24BAD0 stores its on or off argument here as 0 or 1; 2487D0 uploads it")]
+    public float FlagConstant;
 
+    /// <summary>Speed of the waves.</summary>
+    [FieldOffset(0xC540)]
+    [Source("2475A0 copies it; label in 2CB940")]
+    public float TimeRate;
+
+    /// <summary>Main direction of the waves in degrees, 90 by default. The game overwrites it, so a change here does not last.</summary>
     [FieldOffset(0xC544)]
-    public ulong Unk_C544;
+    [Source("247210 multiplies it by pi/180; 2475A0 copies it from the sea settings each update")]
+    public float WaveAngle;
 
+    [FieldOffset(0xC548)]
+    [Source("2475A0 copies it; label \"Basis Height\" in 248EE0")]
+    public float BasisHeight;
+
+    /// <summary>Whether the sea waves are drawn. The game overwrites it, so a change here does not last.</summary>
     [FieldOffset(0xC550)]
-    public byte Unk_C550;
+    [Source("2487D0 and 24BBB0 draw nothing when it is 0; 2475A0 copies it from the sea settings each update")]
+    public bool IsEnabled;
 
     [FieldOffset(0xC558)]
-    public ulong Unk_C558;
+    [Source("constructor argument kept for later allocations")]
+    public nint ResourceAllocator;
+
+    /// <summary>Graphics memory in use, in bytes.</summary>
+    [FieldOffset(0xC560)]
+    [Source("2477C0 adds up the sizes of the vertex and index data and the wave textures")]
+    public uint MemorySize;
+
+    [FieldOffset(0xC564)]
+    [Source("2477C0 divides MemorySize by 1048576; label \"Use Memory Size[MB]\" in 248EE0")]
+    public uint MemorySizeInMegabytes;
+
+    [FieldOffset(0xC570)]
+    [Source("2475A0 copies it; label in 2CB940")]
+    public Vector4 ShallowWaterColor;
+
+    [FieldOffset(0xC580)]
+    [Source("2475A0 copies it; label in 2CB940")]
+    public Vector4 DeepWaterColor;
 }

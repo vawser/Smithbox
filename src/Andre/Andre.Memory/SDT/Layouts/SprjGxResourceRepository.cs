@@ -8,8 +8,10 @@ namespace Andre.Memory.SDT;
 public unsafe struct SprjGxResourceRepository
 {
     [FieldOffset(0x0)]
-    public nint Vtable;
+    public IGXResourceRepository Base;
 
+    /// <summary>Replaces every texture asked for here with a dummy one. Off by default.</summary>
     [FieldOffset(0x10)]
-    public byte Unk_10;
+    [Source("F6FBE0 returns SYSTEX_DummyLightmap for every name when set")]
+    public bool UseDummyTexture;
 }

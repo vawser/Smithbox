@@ -10,6 +10,7 @@ public unsafe struct SprjFfxDebugDrawer
     [FieldOffset(0x0)]
     public GXFfxDebugDrawer Base;
 
+    /// <summary>Not named yet. Seen: compared with 0; set to 0.</summary>
     [FieldOffset(0x140)]
     public byte Unk_140;
 }
