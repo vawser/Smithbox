@@ -16,7 +16,7 @@ save.Write(path, backupPath: path + ".old");
 
 - Supported: DS1, DS1R, DS2S, DS3, SDT, ER, AC6, NR, and decrypted BB saves (one file for each entry). DS2 is there too, but
   hasn't been tried on a real save. Demon's Souls isn't supported.
-- **The content is raw bytes**, except for Elden Ring and Nightreign (below). The runtime layouts of Andre.Memory can't be laid over it: a save
+- **The content is raw bytes**, except for Elden Ring, Nightreign and Armored Core VI (below). The runtime layouts of Andre.Memory can't be laid over it: a save
   isn't a copy of the game's classes.
 - An entry's size is fixed. Without a change, the file written is the one that was read, byte for byte.
 - Reading fails with an `InvalidDataException` if a checksum doesn't match or the save is from another game. BB saves have no
@@ -145,3 +145,40 @@ save.Write(path, backupPath: path + ".old");
 - Saves from before the game's later updates can be read too, but parts that were stored differently are left out:
   `HasCurrentStatistics`, `HasRewards` and `HasExpeditions` tell. To get everything, load and save the game once.
 - **Expeditions, network data and death boxes hold names of other players.** Take care before sharing a save, or what was read from it.
+
+## Armored Core VI
+
+`Andre.Saves.AC6` names what is inside. The game has one character, in entry 0:
+
+```csharp
+using Andre.Saves;
+using Andre.Saves.AC6;
+
+var save = SaveFile.Read(SaveFormat.AC6, path);
+var character = CharacterSlot.Open(save.Entries[0]);
+if (character is null) return;   // never used
+
+character.Player.Coam = 5000000;
+foreach (ref var mission in character.Garage.MissionRanks)
+    if (mission.Rank >= 0)
+        mission.Rank = 4;        // S
+
+Console.WriteLine(character.GetDesign()?.AcName);
+save.Write(path, backupPath: path + ".old");
+```
+
+| Entry | Class | Content |
+|---|---|---|
+| 0 | `CharacterSlot` | COAM, parts, inventory, equipment, OS tuning, mission ranks, arena, unlocks, event flags |
+| 1 | `CustomColors` | Own colors |
+| 2 to 6 | `SavedDesigns` | Saved ACs of the five tabs, with previews |
+| 7 | `UserImages` | Emblem images |
+| 8 | `BattleLogs` | Logs of online battles |
+| 9 | `Profile` | Options, title screen, key bindings as bytes |
+
+- As with Elden Ring, values can be changed but sizes can't. Lists such as the unlocks can't get longer.
+- **AC designs and images are compressed in the save, and can only be read.** `GetDesign` and `GetEmblem` return copies. Colors, decals,
+  markings and image layers are given as bytes.
+- Equipment is stored in several places, one of them the AC design. So it can be read, but there is no method to change it.
+- `Profile.Update` renews the title screen's copy of the names and the equipment.
+- **Battle logs hold names and accounts of other players.** Take care before sharing a save, or what was read from it.

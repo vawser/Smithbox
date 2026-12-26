@@ -3,19 +3,28 @@ using System.Runtime.InteropServices;
 namespace Andre.Saves;
 
 /// <summary>Walks over an entry, in the order the game writes it, and notes where each part starts.</summary>
-sealed class SaveReader(SaveEntry entry)
+sealed class SaveReader(SaveEntry entry, int start, int end)
 {
-    public int Position { get; private set; }
+    /// <summary>Walks over the whole entry</summary>
+    public SaveReader(SaveEntry entry) : this(entry, 0, entry.Data.Length) { }
+
+    /// <summary>Walks over one part of the entry; nothing outside it is read</summary>
+    public SaveReader(SaveEntry entry, SavedRange part) : this(entry, part.Offset, part.Offset + part.Length) { }
+
+    public int Position { get; private set; } = start;
+
+    /// <summary>Whether the part is used up</summary>
+    public bool IsAtEnd => Position == end;
 
     /// <summary>Passes over <paramref name="size"/> bytes and gives their offset</summary>
     public int Skip(long size)
     {
-        if (size < 0 || size > entry.Data.Length - Position)
+        if (size < 0 || size > end - Position)
             throw new InvalidDataException($"{entry.Name} has a part that doesn't fit at 0x{Position:X}: it is damaged, or from an unknown version.");
 
-        int start = Position;
+        int offset = Position;
         Position += (int)size;
-        return start;
+        return offset;
     }
 
     public unsafe int Skip<T>(int count = 1) where T : unmanaged => Skip((long)count * sizeof(T));
