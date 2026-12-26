@@ -9,7 +9,21 @@ namespace StudioCore.Editors.TextEditor;
 public static class FmgReloadSource
 {
     public static string LabelOf(TextContainerWrapper container, TextFmgWrapper fmg) =>
-        $"{container.FileEntry.Filename} / {fmg.Name} [{fmg.ID}]";
+        fmg.ID >= 0 ? $"{container.FileEntry.Filename} / {fmg.Name} [{fmg.ID}]" : LooseLabelOf(container);
+
+    // DS2: a file is one FMG, and map files have the same name in talk and bloodmes
+    private static string LooseLabelOf(TextContainerWrapper container)
+    {
+        var folder = (container.FileEntry.Folder ?? "").Replace('\\', '/').TrimEnd('/');
+        var kind = folder[(folder.LastIndexOf('/') + 1)..];
+        return kind is "talk" or "bloodmes" ? $"{kind} / {container.FileEntry.Filename}" : container.FileEntry.Filename;
+    }
+
+    /// <summary>
+    /// What the reloader knows an FMG by: its binder entry ID, or for DS2's loose files one made from the file's name
+    /// </summary>
+    public static int IdOf(TextContainerWrapper container, TextFmgWrapper fmg) =>
+        fmg.ID >= 0 || container?.FileEntry == null ? fmg.ID : FmgReloader.TextIdOf(container.FileEntry.Folder, container.FileEntry.Filename);
 
     /// <summary>
     /// One FMG as the game would load it. Null (and logged) when it can't be written.
@@ -25,7 +39,7 @@ public static class FmgReloadSource
             var min = entries.Count > 0 ? entries.Min(e => e.ID) : 0;
             var max = entries.Count > 0 ? entries.Max(e => e.ID) : -1;
 
-            return new FmgReloader.SendItem(fmg.ID, LabelOf(container, fmg), fmg.File.Write(), container.FileEntry.Path, min, max);
+            return new FmgReloader.SendItem(IdOf(container, fmg), LabelOf(container, fmg), fmg.File.Write(), container.FileEntry.Path, min, max);
         }
         catch (Exception e)
         {
@@ -52,6 +66,7 @@ public static class FmgReloadSource
     /// <summary>
     /// The containers the game loaded, in its language: for each of the profile's groups, the first candidate whose
     /// FMG IDs are all filled in the game's slot table (DS3: item/menu_dlc2 when both DLCs are owned, else _dlc1).
+    /// DS2: each file the game holds now.
     /// A project with an FMG the game doesn't have still matches if at least 90% of its IDs are filled.
     /// </summary>
     public static List<TextContainerWrapper> Resident(TextBank bank, FmgReloader link)
@@ -67,6 +82,12 @@ public static class FmgReloadSource
 
         var filled = fmgs.Select(f => f.Id).ToHashSet();
         var result = new List<TextContainerWrapper>();
+
+        if (link.Profile.Layout is FmgReloader.MessageLayout.LooseText)
+        {
+            result.AddRange(bank.Containers.Values.Where(c => c.FileEntry != null && link.IsInGameLanguage(c) &&
+                filled.Contains(FmgReloader.TextIdOf(c.FileEntry.Folder, c.FileEntry.Filename))));
+        }
 
         foreach (var group in link.Profile.Groups)
         {
@@ -146,6 +167,6 @@ public static class FmgReloadSource
         var container = bank?.Containers?.Values.FirstOrDefault(c =>
             string.Equals(c.FileEntry?.Path, containerPath, StringComparison.OrdinalIgnoreCase));
 
-        return (container, container?.FmgWrappers?.FirstOrDefault(f => f.ID == id));
+        return (container, container?.FmgWrappers?.FirstOrDefault(f => IdOf(container, f) == id));
     }
 }

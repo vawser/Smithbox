@@ -3,7 +3,7 @@
     { "Key": "TEXT_Tools_View_Fmg_Reloader", "Text": "FMG Reloader" },
     { "Key": "TEXT_FmgReloader_Send_On_Save_Skipped_Unsaved", "Text": "Send on save: {0} FMGs weren't sent to the game because they failed to save. See the save errors above." },
     { "Key": "TEXT_FmgReloader_Header", "Text": "Reloader" },
-    { "Key": "TEXT_FmgReloader_Game_Not_Supported", "Text": "The FMG Reloader works with Elden Ring, Nightreign, Armored Core VI, Dark Souls III and Dark Souls: Remastered." },
+    { "Key": "TEXT_FmgReloader_Game_Not_Supported", "Text": "The FMG Reloader works with Elden Ring, Nightreign, Armored Core VI, Sekiro, Dark Souls III, Dark Souls II (both versions), Dark Souls: Prepare to Die Edition and Dark Souls: Remastered." },
     { "Key": "TEXT_FmgReloader_Hint", "Text": "Connect to the running game and replace its text (FMG files) with this editor's copies, to test text edits without a restart. The game must run offline with EAC disabled." },
 
     { "Key": "TEXT_FmgReloader_Game_Header", "Text": "Game" },
@@ -33,6 +33,8 @@
     { "Key": "TEXT_FmgReloader_Problem_Language", "Text": "This container is {0}, but the game runs in {1}. Select the {1} container." },
     { "Key": "TEXT_FmgReloader_Problem_Loaded_Instead", "Text": "The game loaded {1}, not {0} (Dark Souls III picks these by DLC ownership). Select {1} instead." },
     { "Key": "TEXT_FmgReloader_Problem_Not_Matched", "Text": "The game's FMGs don't match {0}: its FMG IDs aren't the ones the game has loaded." },
+    { "Key": "TEXT_FmgReloader_Problem_Text_Not_Sendable", "Text": "The FMG Reloader can't send {0}: the game doesn't keep it with its other text." },
+    { "Key": "TEXT_FmgReloader_Problem_Text_Not_Loaded", "Text": "The game doesn't have {0} loaded right now. Map text is only loaded on its own map, and title screen text only on the title screen." },
     { "Key": "TEXT_FmgReloader_Problem_No_Slot", "Text": "The game has no FMG with ID {0}, so nothing would read it." },
     { "Key": "TEXT_FmgReloader_Reload_Note", "Text": "Text already on screen changes when the game looks it up again: reopen the menu, talk to the character again, or pick the item up again." },
 

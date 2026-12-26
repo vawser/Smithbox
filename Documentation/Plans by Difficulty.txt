@@ -5,12 +5,6 @@
 #----------------------------------------------------
 
 #----------------------------------------------------
-# Easy-Medium
-#----------------------------------------------------
-- [Text] FMG Reloader: add support for DS1R (DS1R half of the DS2S / DS1R item)
-    - Fits the existing profile model; needs AOBs
-
-#----------------------------------------------------
 # Medium
 #----------------------------------------------------
 - [Model] Character Scale: add support for DES, DS1R
@@ -27,8 +21,6 @@
 #----------------------------------------------------
 # Medium-Hard (needs reverse engineering of game memory or formats)
 #----------------------------------------------------
-- [Text] FMG Reloader: add support for DS2S
-    - DS2S keeps FMGs as loose files, so the binder-based profile model doesn't fit; needs AOBs
 - [Material] Material Reloader: add reload support for MTD (DS1R/DS2S/DS3/SDT)
     - Reloader is MATBIN only; MTD needs a different parse entry point and offsets per game
 - [Havok/Behavior] Character Reloader: add support for DS2S / DS1R

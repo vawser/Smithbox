@@ -698,6 +698,9 @@ public class GameLink : IGameProcess
 
     public nint ReadPtr(nint address) => (nint)BitConverter.ToInt64(ReadBytes(address, 8), 0);
 
+    /// <summary>A pointer in a 32-bit game</summary>
+    public nint ReadPtr32(nint address) => (nint)BitConverter.ToUInt32(ReadBytes(address, 4), 0);
+
     /// <summary>A UTF-16 string of at most maxBytes, up to its terminator</summary>
     public string ReadUnicode(nint address, int maxBytes)
     {

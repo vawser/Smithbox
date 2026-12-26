@@ -5,26 +5,26 @@ using System.Text;
 namespace StudioCore.Editors.TextEditor;
 
 /// <summary>
-/// The FMG Reloader's work in a running game (ER, NR, AC6, DS3, DS1R), over the project's shared GameLink: reads which FMGs
+/// The FMG Reloader's work in a running game (ER, NR, AC6, DS3, SDT, DS1, DS1R, DS2, DS2S), over the project's shared GameLink: reads which FMGs
 /// the game holds, and replaces one with the editor's copy. See Claude/Documentation/Text Editor.md (FMG Reloader) and
 /// Text Editor.md (FMG Reloader). The connection itself (which exe, the process handle) is GameLink's.
 ///
-/// How the games hold text (the same FD4 message repository in all of them but DS1R; found at runtime by
-/// game-independent code shapes, checked on every exe by Claude/Tools/FmgReloadAob probe):
+/// How the games hold text (found at runtime by code shapes, checked on every exe by Claude/Tools/FmgReloadAob).
+/// ER, NR, AC6, DS3 and SDT share the FD4 message repository:
 ///   MsgRepositoryImp (singleton) +08 version array (one version), +10 version count, +14 slot count
-///     (ER/DS3 0x200, NR 0x206, AC6 0xD3), allocator at +30 (DS3 +38; read from the insert's code), vfn +50 = alloc
+///     (ER/DS3/SDT 0x200, NR 0x206, AC6 0xD3), allocator at +30 (DS3 +38; read from the insert's code), vfn +50 = alloc
 ///   [[repo+8]][id] = the FMG of binder entry id: the file's bytes, copied into the game heap, with the string offset
 ///     table offset at +18 turned into a pointer. Lookups binary-search it in place and return pointers into it.
 ///
 /// DS1R (FmgReloadAob resolve-ds1r) has the older MsgMan instead: 0x200 slots inside the object from +8, also indexed by
 /// binder entry id, allocated from a global allocator (vfn +50). Its version 1 FMGs keep their 32-bit offsets relative to
-/// the block, so a block is an unchanged copy of the file.
+/// the block, so a block is an unchanged copy of the file. DS1: FmgReloader.Ds1.cs. DS2 and DS2S: FmgReloader.Ds2.cs.
 ///
-/// A reload allocates a new block from the game's allocator, copies the FMG in, fixes +18 (FD4) and swaps the slot pointer in
+/// A reload allocates a new block from the game's allocator, copies the FMG in, fixes +18 (FD4; DS1 +14) and swaps the slot pointer in
 /// one store, on a thread in the game. The old block is kept (not freed): text the game already fetched may still point
-/// into it.
+/// into it. DS2 and DS2S need no thread, see there.
 /// </summary>
-public class FmgReloader
+public partial class FmgReloader
 {
     public enum ReloadOutcome { Reloaded, NotFound, Failed }
 
@@ -34,7 +34,7 @@ public class FmgReloader
     public record GameFmg(int Id, int StringCount, bool Replaced);
 
     /// <summary>
-    /// An FMG to send: binder entry ID, a label for the history, its bytes, where it came from, and its entry ID range
+    /// An FMG to send: binder entry ID (DS2: TextIdOf), a label for the history, its bytes, where it came from, and its entry ID range
     /// for the identity check (Min > Max when it has no entries: not checked)
     /// </summary>
     public record SendItem(int Id, string Label, byte[] Bytes, string ContainerPath, int MinId, int MaxId);
@@ -54,24 +54,25 @@ public class FmgReloader
     public long KeptBytes => Interlocked.Read(ref keptBytes);
     private long keptBytes;
 
-    /// <summary>How a game holds its text: the FD4 message repository, or DS1R's MsgMan</summary>
-    public enum MessageLayout { Fd4, MsgMan }
+    /// <summary>How a game holds its text: the FD4 message repository, DS1's MsgMan, or DS2's loose files</summary>
+    public enum MessageLayout { Fd4, MsgMan, LooseText }
 
     /// <summary>
     /// What differs per game: the binders the reloader may send. Each group lists the candidates for one binder, most
     /// complete first. The one the game loaded is told apart by which slots are filled (DS3 loads item/menu_dlc2 or
     /// _dlc1 depending on DLC ownership). ngword and sellregion are left out everywhere: ngword's only FMG has binder
     /// ID 1, the same as menu's first FMG, and it doesn't go through the message repository.
+    /// DS2 has no binders, so no groups.
     /// The executable to attach to is GameLink's (Assets/Game Link).
     /// </summary>
-    public record GameProfile(ProjectType Type, string[][] Groups, MessageLayout Layout = MessageLayout.Fd4)
+    public record GameProfile(ProjectType Type, string[][] Groups, MessageLayout Layout = MessageLayout.Fd4, int PointerSize = 8)
     {
         /// <summary>The version byte of this game's FMGs: 2 has 64-bit string offsets, 1 has 32-bit ones</summary>
-        public int FmgVersion => Layout is MessageLayout.MsgMan ? 1 : 2;
+        public int FmgVersion => Layout is MessageLayout.Fd4 ? 2 : 1;
 
         // The FMG header's size (the groups follow it) and the size of a group
-        public int FmgHeaderSize => Layout is MessageLayout.MsgMan ? 0x1C : 0x28;
-        public int FmgGroupSize => Layout is MessageLayout.MsgMan ? 0xC : 0x10;
+        public int FmgHeaderSize => Layout is MessageLayout.Fd4 ? 0x28 : 0x1C;
+        public int FmgGroupSize => Layout is MessageLayout.Fd4 ? 0x10 : 0xC;
 
         public bool IsCandidate(string containerName) =>
             Groups.Any(g => g.Contains(containerName, StringComparer.OrdinalIgnoreCase));
@@ -83,7 +84,11 @@ public class FmgReloader
         new(ProjectType.NR, new[] { new[] { "item_dlc01" }, new[] { "menu_dlc01" } }),
         new(ProjectType.AC6, new[] { new[] { "item" }, new[] { "menu" } }),
         new(ProjectType.DS3, new[] { new[] { "item_dlc2", "item_dlc1" }, new[] { "menu_dlc2", "menu_dlc1" } }),
+        new(ProjectType.SDT, new[] { new[] { "item" }, new[] { "menu" } }),
+        new(ProjectType.DS1, new[] { new[] { "item" }, new[] { "menu" } }, MessageLayout.MsgMan, 4),
         new(ProjectType.DS1R, new[] { new[] { "item" }, new[] { "menu" } }, MessageLayout.MsgMan),
+        new(ProjectType.DS2, Array.Empty<string[]>(), MessageLayout.LooseText, 4),
+        new(ProjectType.DS2S, Array.Empty<string[]>(), MessageLayout.LooseText),
     };
 
     public static GameProfile ProfileFor(ProjectType type) => Profiles.FirstOrDefault(p => p.Type == type);
@@ -111,7 +116,7 @@ public class FmgReloader
     private int LanguageCount;      // 0 when the getter has no bounds check (AC6): read until an entry isn't a language code
     private int AllocatorOffset;    // +30, or +38 in DS3: read from the insert's code
 
-    // DS1R only
+    // DS1 and DS1R; the folders also DS2
     private nint AllocatorGlobal;
     private int MsgManSlotCount;
     private string[] LanguageFolders = Array.Empty<string>();   // by language index, "" where the game has no folder
@@ -140,7 +145,7 @@ public class FmgReloader
     private static readonly byte[] RepositoryName = Encoding.ASCII.GetBytes("MsgRepository\0");
 
     // Insert wrappers (repo, id, data, size, name) → FD4 insert(repo, version 0, id, data, size, name): int id
-    // (ER, NR, DS3) or short id (AC6). Each ends with the call.
+    // (ER, NR, DS3, SDT) or short id (AC6). Each ends with the call.
     private static readonly string[] InsertWrapperAobs =
     {
         "48 83 EC 38 48 8B 44 24 60 48 89 44 24 28 4C 89 4C 24 20 4D 8B C8 44 8B C2 33 D2 E8",
@@ -148,7 +153,11 @@ public class FmgReloader
     };
 
     // In the FD4 insert: the +18 fix-up (string offset table → pointer)
-    private const string InsertFixupAob = "48 8B ?? 18 48 85 C0 74 ?? 48 03 ?? 48 89 ?? 18";
+    private static readonly string[] InsertFixupAobs =
+    {
+        "48 8B ?? 18 48 85 C0 74 ?? 48 03 ?? 48 89 ?? 18",
+        "48 85 C0 74 ?? 49 03 C6 49 89 46 18",      // SDT: other loads between the first two instructions
+    };
 
     private const int VersionArrayOffset = 0x8, VersionCountOffset = 0x10, SlotCountOffset = 0x14;
 
@@ -244,6 +253,7 @@ public class FmgReloader
                         AddHistory(item, result.Outcome, source);
                     }
 
+                    RestoreGameTexts();
                     Poll();
                 }
 
@@ -278,17 +288,32 @@ public class FmgReloader
         return new ReloadResult(label, outcome, message, DateTime.Now);
     }
 
-    /// <summary>Whether the reloader may send this container at all (one of the profile's candidates)</summary>
-    public bool IsCandidate(TextContainerWrapper container) =>
-        Profile != null && container?.FileEntry != null && Profile.IsCandidate(container.FileEntry.Filename);
+    /// <summary>Whether the reloader may send this container at all (one of the profile's candidates; DS2: a file the text manager loads)</summary>
+    public bool IsCandidate(TextContainerWrapper container)
+    {
+        if (Profile == null || container?.FileEntry == null)
+            return false;
+
+        return Profile.Layout is MessageLayout.LooseText
+            ? TextIdOf(container.FileEntry.Folder, container.FileEntry.Filename) >= 0
+            : Profile.IsCandidate(container.FileEntry.Filename);
+    }
 
     public bool IsInGameLanguage(TextContainerWrapper container) =>
         !string.IsNullOrEmpty(Language) && string.Equals(LanguageOf(container), Language, StringComparison.OrdinalIgnoreCase);
 
-    /// <summary>The language folder a container sits in: /msg/engus/item_dlc02.msgbnd.dcx → engus</summary>
+    /// <summary>
+    /// The language folder a container sits in: /msg/engus/item_dlc02.msgbnd.dcx → engus.
+    /// DS2 has folders below it: /menu/text/english/talk/m10_02_00_00.fmg → english
+    /// </summary>
     public static string LanguageOf(TextContainerWrapper container)
     {
         var folder = (container?.FileEntry?.Folder ?? "").Replace('\\', '/').TrimEnd('/');
+
+        var text = folder.IndexOf("/text/", StringComparison.OrdinalIgnoreCase);
+        if (text >= 0)
+            return folder[(text + 6)..].Split('/')[0];
+
         var cut = folder.LastIndexOf('/');
         return cut >= 0 ? folder[(cut + 1)..] : folder;
     }
@@ -374,6 +399,14 @@ public class FmgReloader
             return true;
         }
 
+        if (Profile.Layout is MessageLayout.LooseText)
+        {
+            Smithbox.Log(typeof(FmgReloader),
+                $"[Text Editor] FMG Reloader ({Link.ExeName}): TextManager global 0x{RepoGlobal:X}, {TextFileIds.Length} files, " +
+                $"button swap global 0x{ButtonSwapGlobal:X}, language index 0x{LanguageIndexAddr:X} ({string.Join(", ", LanguageFolders)})");
+            return true;
+        }
+
         Smithbox.Log(typeof(FmgReloader),
             $"[Text Editor] FMG Reloader ({Link.ExeName}): MsgRepository global 0x{RepoGlobal:X}, allocator +0x{AllocatorOffset:X}, " +
             $"language index 0x{LanguageIndexAddr:X}, table 0x{LanguageTableAddr:X} ({(LanguageCount == 0 ? "unbounded" : LanguageCount)})");
@@ -393,9 +426,11 @@ public class FmgReloader
     private void Forget()
     {
         ResolvedFor = -1;
-        RepoGlobal = LanguageIndexAddr = LanguageTableAddr = AllocatorGlobal = 0;
+        RepoGlobal = LanguageIndexAddr = LanguageTableAddr = AllocatorGlobal = ButtonSwapGlobal = 0;
         LanguageCount = MsgManSlotCount = 0;
         LanguageFolders = Array.Empty<string>();
+        TextFileIds = Array.Empty<int>();
+        ReplacedGameTexts.Clear();
         AllocatorOffset = 0;
         Problem = null;
         Replaced.Clear();
@@ -405,11 +440,18 @@ public class FmgReloader
 
     /// <summary>Finds this game's addresses for the attach</summary>
     private bool Resolve(out string error) =>
-        Profile.Layout is MessageLayout.MsgMan ? ResolveMsgMan(out error) : ResolveFd4(out error);
+        Profile.Layout switch
+        {
+            MessageLayout.LooseText => ResolveLooseText(out error),
+            MessageLayout.MsgMan => Profile.PointerSize == 4 ? ResolveMsgMan32(out error) : ResolveMsgMan(out error),
+            _ => ResolveFd4(out error),
+        };
+
+    private nint ReadPointer(nint address) => Profile.PointerSize == 4 ? Link.ReadPtr32(address) : Link.ReadPtr(address);
 
     /// <summary>
     /// Finds the repository global, the insert's allocator offset and the language index and table in the running exe,
-    /// using code shapes shared by ER, NR, AC6 and DS3 (FmgReloadAob probe checks them on each exe)
+    /// using code shapes shared by ER, NR, AC6, DS3 and SDT (FmgReloadAob probe checks them on each exe)
     /// </summary>
     private bool ResolveFd4(out string error)
     {
@@ -463,7 +505,7 @@ public class FmgReloader
                 allocAt = i;
         }
 
-        if (allocAt < 0 || GameLink.IndexOf(code, "FF 50 50", allocAt, 0x40) < 0 || GameLink.IndexOf(code, InsertFixupAob, 0, code.Length - 16) < 0)
+        if (allocAt < 0 || GameLink.IndexOf(code, "FF 50 50", allocAt, 0x40) < 0 || InsertFixupAobs.All(a => GameLink.IndexOf(code, a, 0, code.Length - 16) < 0))
         {
             error = LOC.Get("TEXT_FmgReloader_State_Version", "insert layout");
             return false;
@@ -586,12 +628,17 @@ public class FmgReloader
             if (lea[0] != 0x48 || lea[1] != 0x8D || lea[2] != 0x1D)             // lea rbx,[path]
                 continue;
 
-            var parts = Link.ReadUnicode(target + 7 + BitConverter.ToInt32(lea, 3), 80).Split('/');
-            if (parts.Length == 3 && parts[0] == "msg:" && parts[2] == "item.msgbnd")
-                folders[i] = parts[1];
+            folders[i] = ItemFolderOf(Link.ReadUnicode(target + 7 + BitConverter.ToInt32(lea, 3), 80));
         }
 
         return folders;
+    }
+
+    /// <summary>msg:/ENGLISH/item.msgbnd → ENGLISH; "" for any other path</summary>
+    private static string ItemFolderOf(string path)
+    {
+        var parts = path.Split('/');
+        return parts.Length == 3 && parts[0] == "msg:" && parts[2] == "item.msgbnd" ? parts[1] : "";
     }
 
     /// <summary>A language code as the games name their msg folders: three lower-case letters, two upper-case (engUS)</summary>
@@ -603,20 +650,20 @@ public class FmgReloader
     #region Poll
 
     /// <summary>
-    /// The slot array (FD4: of version 0) and the slot count, or 0 when the game hasn't loaded its text yet
+    /// The slot array (FD4: of version 0; not DS2) and the slot count, or 0 when the game hasn't loaded its text yet
     /// </summary>
     private nint SlotArray(out nint repo, out int slotCount)
     {
         slotCount = 0;
-        repo = Link.ReadPtr(RepoGlobal);
+        repo = ReadPointer(RepoGlobal);
         if (repo == 0)
             return 0;
 
-        // DS1R: the slots are part of the object
+        // DS1, DS1R: the slots are part of the object, after one pointer
         if (Profile.Layout is MessageLayout.MsgMan)
         {
             slotCount = MsgManSlotCount;
-            return repo + 8;
+            return repo + Profile.PointerSize;
         }
 
         var versions = Link.ReadPtr(repo + VersionArrayOffset);
@@ -629,12 +676,12 @@ public class FmgReloader
         return Link.ReadPtr(versions);
     }
 
-    /// <summary>The language folder the game uses (engUS; DS1R: ENGLISH), or "" when it isn't known yet</summary>
+    /// <summary>The language folder the game uses (engUS; DS1: ENGLISH; DS2: English), or "" when it isn't known yet</summary>
     private string ReadLanguage()
     {
         var index = Link.ReadI32(LanguageIndexAddr);
 
-        if (Profile.Layout is MessageLayout.MsgMan)
+        if (Profile.Layout is not MessageLayout.Fd4)
             return index >= 0 && index < LanguageFolders.Length ? LanguageFolders[index] : "";
 
         // AC6's table has no bound (14 languages, then font names), so an entry counts only if it looks like a code
@@ -649,6 +696,28 @@ public class FmgReloader
     {
         Language = ReadLanguage();
 
+        if (Profile.Layout is MessageLayout.LooseText)
+        {
+            var texts = new List<GameFmg>();
+
+            // A map can unload its text while this reads, so one that can't be read is left out
+            var textHeader = new byte[0x14];
+            foreach (var slot in ReadTextSlots().OrderBy(s => s.Id))
+            {
+                if (Link.ReadInto(slot.Fmg, textHeader, textHeader.Length))
+                    texts.Add(new GameFmg(slot.Id, BitConverter.ToInt32(textHeader, 0x10), Replaced.TryGetValue(slot.Id, out var sent) && sent == slot.Fmg));
+            }
+
+            Fmgs = texts;
+
+            if (texts.Count == 0)
+                SetProblem(LOC.Get("TEXT_FmgReloader_State_Not_Loaded"), false);
+            else
+                Problem = null;
+
+            return;
+        }
+
         var slots = SlotArray(out _, out var slotCount);
         if (slots == 0)
         {
@@ -657,12 +726,12 @@ public class FmgReloader
             return;
         }
 
-        var pointers = Link.ReadBytes(slots, slotCount * 8);
+        var pointers = Link.ReadBytes(slots, slotCount * Profile.PointerSize);
         var fmgs = new List<GameFmg>();
 
         for (var id = 0; id < slotCount; id++)
         {
-            var fmg = (nint)BitConverter.ToInt64(pointers, id * 8);
+            var fmg = Profile.PointerSize == 4 ? Pointer32(pointers, id * 4) : (nint)BitConverter.ToInt64(pointers, id * 8);
             if (fmg == 0)
                 continue;
 
@@ -699,9 +768,12 @@ public class FmgReloader
     {
         var bytes = item.Bytes;
 
-        // A little-endian FMG of the game's version: 2 (64-bit string offsets, offset table offset at +18), DS1R 1
+        // A little-endian FMG of the game's version: 2 (64-bit string offsets, offset table offset at +18), DS1 and DS2 1
         if (bytes.Length < Profile.FmgHeaderSize || bytes[1] != 0 || bytes[2] != Profile.FmgVersion)
             return new(item.Label, ReloadOutcome.Failed, LOC.Get("TEXT_FmgReloader_Reload_Bad_Format", item.Label, Profile.FmgVersion), DateTime.Now);
+
+        if (Profile.Layout is MessageLayout.LooseText)
+            return ReloadLooseText(item);
 
         var slots = SlotArray(out var repo, out var slotCount);
         if (slots == 0)
@@ -710,33 +782,17 @@ public class FmgReloader
         if (item.Id < 0 || item.Id >= slotCount)
             return new(item.Label, ReloadOutcome.NotFound, LOC.Get("TEXT_FmgReloader_Reload_Out_Of_Range", item.Label, item.Id, slotCount), DateTime.Now);
 
-        var slot = slots + item.Id * 8;
-        var old = Link.ReadPtr(slot);
+        var slot = slots + item.Id * Profile.PointerSize;
+        var old = ReadPointer(slot);
 
         // Only FMGs the game loaded are replaced: an empty slot means nothing reads this ID
         if (old == 0)
             return new(item.Label, ReloadOutcome.NotFound, LOC.Get("TEXT_FmgReloader_Reload_Not_Found", item.Label, item.Id), DateTime.Now);
 
-        var oldHeader = Link.ReadBytes(old, 0x8);
-        if (oldHeader[2] != Profile.FmgVersion)
-            return new(item.Label, ReloadOutcome.Failed, LOC.Get("TEXT_FmgReloader_Reload_Bad_Slot", item.Label, item.Id), DateTime.Now);
+        if (CheckOldFmg(item, old, out var oldSize) is { } problem)
+            return problem;
 
-        var oldSize = BitConverter.ToInt32(oldHeader, 4);
-
-        // Identity check: the game's block must cover some of the same entry IDs as the FMG sent, so a slot that holds a
-        // different FMG (an ID shared by two binders, or a project that doesn't match the running game) is left alone
-        if (item.MinId <= item.MaxId)
-        {
-            var range = IdRangeOf(old);
-            if (range == null || range.Value.Max < item.MinId || range.Value.Min > item.MaxId)
-            {
-                var game = range == null ? "?" : $"{range.Value.Min}-{range.Value.Max}";
-                return new(item.Label, ReloadOutcome.Failed,
-                    LOC.Get("TEXT_FmgReloader_Reload_Different_Fmg", item.Label, item.Id, game, $"{item.MinId}-{item.MaxId}"), DateTime.Now);
-            }
-        }
-
-        var allocator = Link.ReadPtr(Profile.Layout is MessageLayout.MsgMan ? AllocatorGlobal : repo + AllocatorOffset);
+        var allocator = ReadPointer(Profile.Layout is MessageLayout.MsgMan ? AllocatorGlobal : repo + AllocatorOffset);
         if (allocator == 0)
             return new(item.Label, ReloadOutcome.Failed, LOC.Get("TEXT_FmgReloader_Reload_No_Allocator"), DateTime.Now);
 
@@ -752,7 +808,9 @@ public class FmgReloader
                 return new(item.Label, ReloadOutcome.Failed, LOC.Get("TEXT_FmgReloader_Reload_Alloc_Failed"), DateTime.Now);
 
             Link.WriteBytes(staging, bytes);
-            Link.WriteBytes(codeBuffer, BuildSwapCode(allocator, staging, bytes.Length, slot, Profile.Layout is MessageLayout.Fd4));
+            Link.WriteBytes(codeBuffer, Profile.PointerSize == 4
+                ? BuildSwapCode32(allocator, staging, bytes.Length, slot)
+                : BuildSwapCode(allocator, staging, bytes.Length, slot, Profile.Layout is MessageLayout.Fd4));
 
             var outcome = Link.RunThread(codeBuffer, 10000, out var exitCode, out var error);
 
@@ -768,11 +826,11 @@ public class FmgReloader
             if (exitCode == 0)
                 return new(item.Label, ReloadOutcome.Failed, LOC.Get("TEXT_FmgReloader_Reload_Game_Alloc_Failed", bytes.Length), DateTime.Now);
 
-            // Read back: the slot holds a new block that starts with the bytes sent (FD4: +18 is now a pointer)
-            var current = Link.ReadPtr(slot);
-            var check = current != 0 && current != old ? Link.ReadBytes(current, 0x18) : null;
+            // Read back: the slot holds a new block that starts with the bytes sent (FD4: +18 is now a pointer, DS1: +14)
+            var current = ReadPointer(slot);
+            var check = current != 0 && current != old ? Link.ReadBytes(current, 0x14) : null;
 
-            if (check == null || !check.AsSpan().SequenceEqual(bytes.AsSpan(0, 0x18)))
+            if (check == null || !check.AsSpan().SequenceEqual(bytes.AsSpan(0, 0x14)))
                 return new(item.Label, ReloadOutcome.Failed, LOC.Get("TEXT_FmgReloader_Reload_Check_Failed", item.Label), DateTime.Now);
 
             Replaced[item.Id] = current;
@@ -789,6 +847,31 @@ public class FmgReloader
                 Link.Free(codeBuffer);
             }
         }
+    }
+
+    /// <summary>
+    /// Why the game's FMG can't be replaced by this one, or null when it can. Identity check: the game's block must cover
+    /// some of the same entry IDs as the FMG sent, so a slot that holds a different FMG (an ID shared by two binders, or a
+    /// project that doesn't match the running game) is left alone.
+    /// </summary>
+    private ReloadResult CheckOldFmg(SendItem item, nint old, out int oldSize)
+    {
+        var header = Link.ReadBytes(old, 0x8);
+        oldSize = BitConverter.ToInt32(header, 4);
+
+        if (header[2] != Profile.FmgVersion)
+            return new(item.Label, ReloadOutcome.Failed, LOC.Get("TEXT_FmgReloader_Reload_Bad_Slot", item.Label, IdLabel(item.Id)), DateTime.Now);
+
+        if (item.MinId > item.MaxId)
+            return null;
+
+        var range = IdRangeOf(old);
+        if (range != null && range.Value.Max >= item.MinId && range.Value.Min <= item.MaxId)
+            return null;
+
+        var game = range == null ? "?" : $"{range.Value.Min}-{range.Value.Max}";
+        return new(item.Label, ReloadOutcome.Failed,
+            LOC.Get("TEXT_FmgReloader_Reload_Different_Fmg", item.Label, IdLabel(item.Id), game, $"{item.MinId}-{item.MaxId}"), DateTime.Now);
     }
 
     /// <summary>

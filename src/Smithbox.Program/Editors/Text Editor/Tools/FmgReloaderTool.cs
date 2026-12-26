@@ -7,7 +7,7 @@ using System.Numerics;
 namespace StudioCore.Editors.TextEditor;
 
 /// <summary>
-/// FMG Reloader (ER, NR, AC6, DS3, DS1R): replaces FMGs in the running game with the editor's copies, so text edits can be tested without
+/// FMG Reloader (ER, NR, AC6, DS3, SDT, DS1, DS1R, DS2, DS2S): replaces FMGs in the running game with the editor's copies, so text edits can be tested without
 /// a restart. Lists the FMGs the game holds; a click selects that FMG here. See
 /// Claude/Documentation/Text Editor.md (FMG Reloader).
 /// </summary>
@@ -185,8 +185,13 @@ public class FmgReloaderTool
     /// </summary>
     private string SelectionProblem(TextContainerWrapper container, TextFmgWrapper fmg)
     {
+        var loose = Reloader.Profile.Layout is FmgReloader.MessageLayout.LooseText;
+
         if (!Reloader.IsCandidate(container))
         {
+            if (loose)
+                return LOC.Get("TEXT_FmgReloader_Problem_Text_Not_Sendable", FmgReloadSource.LabelOf(container, fmg));
+
             var names = string.Join(", ", Reloader.Profile.Groups.SelectMany(g => g));
             return LOC.Get("TEXT_FmgReloader_Problem_Not_Resident", container.FileEntry.Filename, names);
         }
@@ -204,14 +209,18 @@ public class FmgReloaderTool
         // DS3 loads one of item/menu_dlc2 or _dlc1, depending on DLC ownership
         if (!FmgReloadSource.Resident(Bank, Reloader).Contains(container))
         {
+            if (loose)
+                return LOC.Get("TEXT_FmgReloader_Problem_Text_Not_Loaded", FmgReloadSource.LabelOf(container, fmg));
+
             var instead = FmgReloadSource.LoadedInstead(Bank, Reloader, container);
             return instead != null
                 ? LOC.Get("TEXT_FmgReloader_Problem_Loaded_Instead", container.FileEntry.Filename, instead.FileEntry.Filename)
                 : LOC.Get("TEXT_FmgReloader_Problem_Not_Matched", container.FileEntry.Filename);
         }
 
-        if (!InGame(fmg.ID))
-            return LOC.Get("TEXT_FmgReloader_Problem_No_Slot", fmg.ID);
+        var id = FmgReloadSource.IdOf(container, fmg);
+        if (!InGame(id))
+            return LOC.Get("TEXT_FmgReloader_Problem_No_Slot", id);
 
         return null;
     }
@@ -338,12 +347,14 @@ public class FmgReloaderTool
             var name = editor.Fmg != null ? TextUtils.GetFmgDisplayName(Project, editor.Container, editor.Fmg.ID, editor.Fmg.Name) : "";
             var label = editor.Fmg != null ? $"{editor.Container.FileEntry.Filename} / {name}" : LOC.Get("TEXT_FmgReloader_Not_In_Project");
 
-            if (filter.Length > 0 && !label.Contains(filter, StringComparison.OrdinalIgnoreCase) && !$"{game.Id}".Contains(filter))
+            var id = Reloader.IdLabel(game.Id);
+
+            if (filter.Length > 0 && !label.Contains(filter, StringComparison.OrdinalIgnoreCase) && !id.Contains(filter, StringComparison.OrdinalIgnoreCase))
                 continue;
 
             ImGui.TableNextRow();
             ImGui.TableSetColumnIndex(0);
-            ImGui.TextUnformatted($"{game.Id}");
+            ImGui.TextUnformatted(id);
 
             ImGui.TableSetColumnIndex(1);
             var isSelected = editor.Fmg != null && editor.Fmg == selected;
@@ -367,7 +378,7 @@ public class FmgReloaderTool
     }
 
     /// <summary>
-    /// The editor's FMG for each binder entry ID, from the containers the game loaded (their FMGs are loaded by the
+    /// The editor's FMG for each binder entry ID (DS2: FmgReloader.TextIdOf), from the containers the game loaded (their FMGs are loaded by the
     /// resident check)
     /// </summary>
     private Dictionary<int, (TextContainerWrapper Container, TextFmgWrapper Fmg)> EditorFmgsById()
@@ -380,7 +391,7 @@ public class FmgReloaderTool
                 continue;
 
             foreach (var fmg in container.FmgWrappers)
-                map.TryAdd(fmg.ID, (container, fmg));
+                map.TryAdd(FmgReloadSource.IdOf(container, fmg), (container, fmg));
         }
 
         return map;

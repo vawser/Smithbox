@@ -364,7 +364,7 @@ public class TextEditorScreen : EditorScreen
 
         return FmgReloadSource.DirtyFmgs(Project.Handler.TextData?.PrimaryBank, Reloader)
             .Where(p => onlyContainer == null || p.Container == onlyContainer)
-            .Where(p => Reloader.Fmgs.Any(f => f.Id == p.Fmg.ID))
+            .Where(p => Reloader.Fmgs.Any(f => f.Id == FmgReloadSource.IdOf(p.Container, p.Fmg)))
             .ToList();
     }
 
