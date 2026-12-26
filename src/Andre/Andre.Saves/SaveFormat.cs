@@ -1,4 +1,4 @@
-namespace Andre.Memory.Saves;
+namespace Andre.Saves;
 
 /// <summary>How the entries of a save file are protected.</summary>
 public enum SaveProtection
@@ -19,7 +19,7 @@ public enum SaveProtection
 /// <summary>How one game stores its save files.</summary>
 public sealed class SaveFormat
 {
-    /// <summary>The game's short name, the same as <see cref="GameExecutable.Name"/></summary>
+    /// <summary>The game's short name, as Smithbox's project types and Andre.Memory use it</summary>
     public string Game { get; }
 
     /// <summary>The usual name of the save file. Bloodborne has one file for each entry, and this is the first.</summary>

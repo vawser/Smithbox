@@ -1,7 +1,7 @@
 using System.Buffers.Binary;
 using System.Runtime.InteropServices;
 
-namespace Andre.Memory.Saves;
+namespace Andre.Saves;
 
 /// <summary>
 /// A game's save file with its entries decrypted. Checksums and encryption are redone on writing; without a change the

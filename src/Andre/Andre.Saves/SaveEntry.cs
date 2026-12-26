@@ -2,7 +2,7 @@ using System.Buffers.Binary;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 
-namespace Andre.Memory.Saves;
+namespace Andre.Saves;
 
 /// <summary>One part of a save file, such as a character slot, decrypted.</summary>
 public sealed class SaveEntry

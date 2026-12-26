@@ -50,29 +50,6 @@ arithmetic, so it gives the address to read. Code loaded into the game can use `
 - **32-bit games** store a pointer as `XAddress`, with a typed property `X` beside it. Read the first, or use
   `(T*)game.Read(&p->XAddress)`.
 
-## Save files
-
-`Andre.Memory.Saves` opens a game's save file, decrypts its entries, and puts checksums and encryption back on writing.
-
-```csharp
-using Andre.Memory.Saves;
-
-var save = SaveFile.Read(SaveFormat.ER, path);
-SaveEntry slot = save.Entries[0];
-int version = slot.Read<int>(0);        // slot.Data is the whole content
-slot.Write(offset, value);
-save.Write(path, backupPath: path + ".old");
-```
-
-- Supported: DS1, DS1R, DS2S, DS3, SDT, ER, AC6, NR, and decrypted BB saves (one file for each entry). DS2 is there too, but
-  hasn't been tried on a real save. Demon's Souls isn't supported.
-- **The content is raw bytes.** Which offset holds what isn't described yet, and the runtime layouts can't be
-  laid over it: a save isn't a copy of the game's classes.
-- An entry's size is fixed. Without a change, the file written is the one that was read, byte for byte.
-- Reading fails with an `InvalidDataException` if a checksum doesn't match or the save is from another game. BB saves have no
-  checksum, so nothing is checked there.
-- Close the game before writing, and keep a backup. Changed saves are for offline play only.
-
 ## What the names mean
 
 - A class has the game's own name, without `Imp` on managers. `ChrIns_198` is what `ChrIns` points to at 0x198, for a class
