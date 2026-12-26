@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace Andre.Saves.ER;
+namespace Andre.Saves;
 
 /// <summary>Walks over an entry, in the order the game writes it, and notes where each part starts.</summary>
 sealed class SaveReader(SaveEntry entry)

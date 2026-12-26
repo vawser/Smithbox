@@ -1,4 +1,4 @@
-namespace Andre.Saves.ER;
+namespace Andre.Saves;
 
 /// <summary>A part of the menu or network data: these are lists of parts, each with a type, a version and a size.</summary>
 public sealed class SavedChunk

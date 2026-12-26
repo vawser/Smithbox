@@ -16,7 +16,7 @@ save.Write(path, backupPath: path + ".old");
 
 - Supported: DS1, DS1R, DS2S, DS3, SDT, ER, AC6, NR, and decrypted BB saves (one file for each entry). DS2 is there too, but
   hasn't been tried on a real save. Demon's Souls isn't supported.
-- **The content is raw bytes**, except for Elden Ring (below). The runtime layouts of Andre.Memory can't be laid over it: a save
+- **The content is raw bytes**, except for Elden Ring and Nightreign (below). The runtime layouts of Andre.Memory can't be laid over it: a save
   isn't a copy of the game's classes.
 - An entry's size is fixed. Without a change, the file written is the one that was read, byte for byte.
 - Reading fails with an `InvalidDataException` if a checksum doesn't match or the save is from another game. BB saves have no
@@ -106,3 +106,42 @@ for (int i = 0; i < character.Network.Messages.Count; i++)
 - Entries can be changed, but not added or removed. Markers and bookmarks have a fixed number of places, so empty ones can be filled.
 - They are read when first used, and throw an `InvalidDataException` if that part is damaged. The rest of the slot still works.
 - Names starting with `Unk_` are values whose meaning isn't known.
+
+## Nightreign
+
+`Andre.Saves.NR` does the same for Nightreign:
+
+```csharp
+using Andre.Saves;
+using Andre.Saves.NR;
+
+var save = SaveFile.Read(SaveFormat.NR, path);
+var character = CharacterSlot.Open(save.Entries[0]);
+if (character is null) return;   // never used
+
+character.Player.Murk = 50000;
+foreach (var relic in character.Relics)
+    Console.WriteLine($"{relic.ParamId}: {string.Join(", ", relic.Effects.ToArray())}");
+
+var profile = Profile.Open(save.Entries[10]);
+foreach (ref var expedition in profile.Expeditions)
+    if (!expedition.IsEmpty)
+        Console.WriteLine($"Boss {expedition.TargetBoss}, won: {expedition.IsWon}");
+save.Write(path, backupPath: path + ".old");
+```
+
+| Entry | Class | Content |
+|---|---|---|
+| 0 to 9 | `CharacterSlot` | Murk and Sovereign Sigils, relics and vessels, inventory, statistics, wins, missions, outfits, event flags, world state |
+| 10 | `Profile` | Characters on the title screen, options as bytes, key bindings, the last 100 expeditions |
+| 12 | `ExpeditionTracks` | Course of these expeditions, decompressed but not taken apart |
+| 13 | `DeathBoxes` | Boxes with items of players who died |
+
+- As with Elden Ring, values can be changed but sizes can't, and check values aren't recalculated.
+- `RelicLoadouts` has the relics in each vessel. The relics in use are also in the equipment slots 26 to 31: change both.
+  Whether a relic fits, by color or kind, isn't checked.
+- `GetEventFlag` and `SetEventFlag` know the flags that always have the same place. Flags of an expedition's maps don't: their place
+  depends on the expedition. `EventFlagData` has them all, as bytes.
+- Saves from before the game's later updates can be read too, but parts that were stored differently are left out:
+  `HasCurrentStatistics`, `HasRewards` and `HasExpeditions` tell. To get everything, load and save the game once.
+- **Expeditions, network data and death boxes hold names of other players.** Take care before sharing a save, or what was read from it.

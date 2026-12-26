@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace Andre.Saves.ER;
+namespace Andre.Saves;
 
 /// <summary>UTF-16 text in a field of fixed length, ended by a zero.</summary>
 static class SavedText
