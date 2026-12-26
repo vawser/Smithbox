@@ -1,6 +1,7 @@
 using StudioCore.Application;
 using StudioCore.Editors.TextEditor;
 using System.Text;
+using System.Text.Json;
 
 namespace SmithboxTests;
 
@@ -83,5 +84,65 @@ public class TextUtilsGoldenTests
     public void TextUtilsGolden_MatchesTheRecordedNames()
     {
         Golden.Verify("TextUtils", Render());
+    }
+
+    /// <summary>
+    ///     Every FMG in the DS2 file dictionaries has a name and the grouping of the Container List header it goes under.
+    ///     DS2 names its FMGs by file, so the golden test, which goes by ID, doesn't cover them.
+    /// </summary>
+    [Theory]
+    [InlineData(ProjectType.DS2)]
+    [InlineData(ProjectType.DS2S)]
+    public void Ds2Fmgs_AreNamedByFile(ProjectType type)
+    {
+        var project = TestProjects.Of(type);
+        var file = Path.Combine(TestPaths.AssetsFolder, "File Dictionaries", project.Profile.FileDictionaryName);
+
+        using var json = JsonDocument.Parse(File.ReadAllText(file));
+
+        var checkedFiles = 0;
+
+        foreach (var entry in json.RootElement.GetProperty("Entries").EnumerateArray())
+        {
+            if (entry.GetProperty("Extension").GetString() != "fmg")
+                continue;
+
+            var path = entry.GetProperty("Path").GetString()!;
+            var name = entry.GetProperty("Filename").GetString()!;
+            var info = new TextContainerWrapper(project)
+            {
+                FileEntry = new FileDictionaryEntry { Path = path, Filename = name, Extension = "fmg" }
+            };
+
+            var expected = name == "charaname" ? "Common"
+                : path.Contains("/bloodmes/") ? "Blood Message"
+                : path.Contains("/talk/") ? "Talk"
+                : "Common";
+
+            Assert.Equal((path, expected), (path, TextUtils.GetFmgGrouping(project, info, -1, name)));
+            Assert.Equal((path, ""), (path, TextUtils.GetFmgDlcGrouping(project, info, -1, name)));
+
+            // A display name equal to the filename means the enums don't list the file
+            var display = TextUtils.GetFmgDisplayName(project, info, -1, name);
+            Assert.NotEqual((path, name), (path, display));
+            Assert.NotEqual((path, "Unknown"), (path, display));
+
+            checkedFiles++;
+        }
+
+        Assert.True(checkedFiles > 600, $"Only {checkedFiles} FMGs found in {file}");
+    }
+
+    [Fact]
+    public void Ds2Fmgs_AFileTheEnumsDoNotListIsStillGrouped()
+    {
+        var project = TestProjects.Of(ProjectType.DS2S);
+        var info = new TextContainerWrapper(project)
+        {
+            FileEntry = new FileDictionaryEntry { Path = "/menu/text/english/talk/m99_00_00_00.fmg", Filename = "m99_00_00_00", Extension = "fmg" }
+        };
+
+        Assert.Equal("Talk", TextUtils.GetFmgGrouping(project, info, -1, "m99_00_00_00"));
+        Assert.Equal("m99_00_00_00", TextUtils.GetFmgDisplayName(project, info, -1, "m99_00_00_00"));
     }
 }

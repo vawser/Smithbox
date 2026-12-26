@@ -1,4 +1,5 @@
 using StudioCore.Application;
+using StudioCore.Utilities;
 using System;
 using System.Collections.Generic;
 
@@ -94,8 +95,42 @@ public static class FmgIdTables
             (FmgContainerKind.Menu, typeof(Menu_MsgBndID_DB_NT)),
         ]),
 
-        // DS2 and DS2S name their FMGs by file (no BND IDs)
+        // DS2 and DS2S name their FMGs by file (no BND IDs): see FindLooseFmgName
     };
+
+    /// <summary>The display name and grouping of a loose FMG</summary>
+    public readonly record struct LooseFmgName(string DisplayName, string Grouping);
+
+    // Read from the enums once: the container list looks these up for every file each frame
+    private static readonly Dictionary<string, LooseFmgName> LooseCommon = ReadLooseNames<CommonFmgName_DS2>();
+    private static readonly Dictionary<string, LooseFmgName> LooseBloodMessage = ReadLooseNames<BloodMessageFmgName_DS2>();
+    private static readonly Dictionary<string, LooseFmgName> LooseTalk = ReadLooseNames<TalkFmgName_DS2>();
+
+    private static Dictionary<string, LooseFmgName> ReadLooseNames<T>() where T : struct, Enum
+    {
+        var names = new Dictionary<string, LooseFmgName>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var value in Enum.GetValues<T>())
+            names[value.ToString()] = new(value.GetDisplayName(), value.GetShortName());
+
+        return names;
+    }
+
+    /// <summary>
+    ///     The names of a DS2 / DS2S FMG, found by its filename and folder: the FMGs are loose files, so they all have
+    ///     the ID -1, and the blood message and talk folders use the same map filenames.
+    /// </summary>
+    /// <returns>For a file the enums don't list (e.g. one a mod adds), its filename and its folder's grouping, so
+    /// it is still listed</returns>
+    public static LooseFmgName FindLooseFmgName(TextContainerWrapper info, string fmgName)
+    {
+        var (names, folderGrouping) =
+            TextUtils.IsBloodMessageFolderFmg(info) ? (LooseBloodMessage, "Blood Message") :
+            TextUtils.IsTalkFolderFmg(info) ? (LooseTalk, "Talk") :
+            (LooseCommon, "Common");
+
+        return names.TryGetValue(fmgName, out var found) ? found : new(fmgName, folderGrouping);
+    }
 
     /// <summary>
     ///     The enum naming the container's FMGs: the game's first table whose kind the container's path matches

@@ -252,6 +252,9 @@ public static class TextUtils
     /// </summary>
     public static string GetFmgDisplayName(ProjectEntry project, TextContainerWrapper info, int id, string fmgName)
     {
+        if (project.Profile.Ds2Layout)
+            return FmgIdTables.FindLooseFmgName(info, fmgName).DisplayName;
+
         return LookUpFmgName(project, info, id, fmgName, "Unknown", "TEXT_Util_Log_Missing_Enum_DisplayName",
             e => e.GetDisplayName());
     }
@@ -275,6 +278,9 @@ public static class TextUtils
     /// </summary>
     public static string GetFmgGrouping(ProjectEntry project, TextContainerWrapper info, int id, string fmgName)
     {
+        if (project.Profile.Ds2Layout)
+            return FmgIdTables.FindLooseFmgName(info, fmgName).Grouping;
+
         return LookUpFmgName(project, info, id, fmgName, "Unknown", "TEXT_Util_Log_Missing_Enum_FmgGrouping",
             e => e.GetShortName());
     }
@@ -284,6 +290,10 @@ public static class TextUtils
     /// </summary>
     public static string GetFmgDlcGrouping(ProjectEntry project, TextContainerWrapper info, int id, string fmgName)
     {
+        // DS2 has no DLC versions of its FMGs
+        if (project.Profile.Ds2Layout)
+            return "";
+
         return LookUpFmgName(project, info, id, fmgName, "Unknown", "TEXT_Util_Log_Missing_Enum_DlcGrouping",
             e => e.GetDescription(), dlcLog: true);
     }
