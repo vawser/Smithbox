@@ -31,4 +31,8 @@
       <DefineConstants>$(DefineConstants);OSX</DefineConstants>
     </PropertyGroup>
 
+    <ItemGroup>
+      <EmbeddedResource Include="ER\EventFlagBlocks.txt" LogicalName="Andre.Saves.ER.EventFlagBlocks.txt" />
+    </ItemGroup>
+
 </Project>
