@@ -20,7 +20,7 @@ public sealed partial class CharacterSlot
     readonly int player, spEffects, equipIndices, activeEquipment, equipParamIds, equipHandles, spells, selectedSpell, quickItems, selectedQuickItem,
         pouchItems, gestureSlots, replenishCount, replenish, slotItemIds, face, gestures, invasionCount, invasionAreas, clearCount, tutorials,
         progress, eventFlags, place, respawn, weather, time, gameVersion, steamId, dlc, checks;
-    readonly int network;
+    readonly int horse, bloodstain, collection, obtainedItems, network;
     readonly SavedRange menu, field, characters, assets, pickedAssetRange, stage;
 
     /// <summary>Opens a character slot; null when the slot was never used</summary>
@@ -64,15 +64,14 @@ public sealed partial class CharacterSlot
         gestures = reader.Skip<int>(64);
         invasionCount = reader.Skip(4);
         invasionAreas = reader.Skip<int>(entry.Read<int>(invasionCount));
-        reader.Skip(0x28);      // the horse
+        horse = reader.Skip<SavedHorse>();
 
-        if (entry.Read<byte>(reader.Skip(1)) != 0)
-            reader.Skip(0x44);  // the bloodstain
+        bloodstain = entry.Read<byte>(reader.Skip(1)) != 0 ? reader.Skip<SavedBloodstain>() : -1;
         clearCount = reader.Skip(4);
         reader.Skip(4);
         menu = reader.Menu();
-        reader.Skip(0x34);      // equipment kept for a trophy
-        reader.Skip(8 + 0x1B580);   // item records; versions up to 0xC8 have half as many, twice as long
+        collection = reader.Skip<SavedCollection>();
+        obtainedItems = reader.Skip(8 + 0x1B580);
         tutorials = reader.Menu().Offset;
         progress = reader.Skip<SavedProgress>();
 

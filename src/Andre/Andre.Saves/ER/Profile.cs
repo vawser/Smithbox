@@ -114,8 +114,11 @@ public sealed class Profile
     /// <summary>Steam ID of the owner. Every character has it too.</summary>
     public ref ulong SteamId => ref entry.At<ulong>(4);
 
-    /// <summary>Game options, one byte each; which is which isn't described</summary>
-    public Span<byte> Options => entry.Data.Slice(options, 0x140);
+    /// <summary>Game options: camera, sound and the like</summary>
+    public ref GameOptions Options => ref entry.At<GameOptions>(options);
+
+    /// <summary>All bytes of <see cref="Options"/>, also those without a name</summary>
+    public Span<byte> OptionBytes => entry.Data.Slice(options, 0x140);
 
     /// <summary>Whether each slot has a character. A deleted character's data stays in its slot.</summary>
     public Span<bool> UsedSlots => entry.Many<bool>(used, SlotCount);

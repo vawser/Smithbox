@@ -41,8 +41,8 @@ save.Write(path, backupPath: path + ".old");
 ```
 
 - Covered: stats, runes, name, equipment, inventory, storage box, weapons and armor, spells, quick items, gestures, position,
-  respawn point, event flags, weather, time, world state, the world map, messages of other players and more. A few parts are still
-  raw bytes, or passed over: the horse, the bloodstain and the game options, for example.
+  respawn point, event flags, weather, time, world state, the world map, messages of other players, lost runes,
+  the horse, every item ever obtained, the game options and more. Little is left over: PS5 activities and the game's data in entry 11.
 - **Values can be changed, sizes can't**: adding a weapon, for example, would move everything behind it, and isn't supported.
 - The profile has its own copy of name, level and equipment for the title screen: `Profile.Update` renews it.
 - `UsedSlots` in the profile says which characters exist: a deleted character's data stays in its slot.
