@@ -18,7 +18,8 @@ public sealed partial class CharacterSlot
     readonly List<ItemInstance> items = [];
     readonly Dictionary<uint, ItemInstance> byHandle = [];
     readonly int player, spEffects, equipIndices, activeEquipment, equipParamIds, equipHandles, spells, selectedSpell, quickItems, selectedQuickItem,
-        pouchItems, gestureSlots, replenishCount, replenish, slotItemIds, face, gestures, invasionCount, invasionAreas, clearCount, tutorials,
+        pouchItems, gestureSlots, replenishCount, replenish, slotItemIds, face, gestures, invasionCount, invasionAreas, invasionAreaCount, clearCount,
+        tutorials, tutorialCount,
         progress, eventFlags, place, respawn, weather, time, gameVersion, steamId, dlc, checks;
     readonly int horse, bloodstain, collection, obtainedItems, network;
     readonly SavedRange menu, field, characters, assets, pickedAssetRange, stage;
@@ -63,7 +64,8 @@ public sealed partial class CharacterSlot
         Storage = new InventoryList(entry, reader, 0x780, 0x80);
         gestures = reader.Skip<int>(64);
         invasionCount = reader.Skip(4);
-        invasionAreas = reader.Skip<int>(entry.Read<int>(invasionCount));
+        invasionAreaCount = entry.Read<int>(invasionCount);
+        invasionAreas = reader.Skip<int>(invasionAreaCount);
         horse = reader.Skip<SavedHorse>();
 
         bloodstain = entry.Read<byte>(reader.Skip(1)) != 0 ? reader.Skip<SavedBloodstain>() : -1;
@@ -72,7 +74,11 @@ public sealed partial class CharacterSlot
         menu = reader.Menu();
         collection = reader.Skip<SavedCollection>();
         obtainedItems = reader.Skip(8 + 0x1B580);
-        tutorials = reader.Menu().Offset;
+        var tutorialPart = reader.Menu();
+        tutorials = tutorialPart.Offset;
+        tutorialCount = tutorialPart.Length >= 4 ? entry.Read<int>(tutorials) : -1;
+        if (tutorialCount < 0 || tutorialCount > (tutorialPart.Length - 4) / 4)
+            throw new InvalidDataException($"{entry.Name} has a part that doesn't fit at 0x{tutorials:X} (tutorials): it is damaged, or from an unknown version.");
         progress = reader.Skip<SavedProgress>();
 
         eventFlags = reader.Skip(EventFlagBytes);
@@ -191,13 +197,13 @@ public sealed partial class CharacterSlot
     public Span<byte> Face => entry.Data.Slice(face, 0x120);
 
     /// <summary>Areas where the character can invade</summary>
-    public Span<int> InvasionAreas => entry.Many<int>(invasionAreas, entry.Read<int>(invasionCount));
+    public Span<int> InvasionAreas => entry.Many<int>(invasionAreas, invasionAreaCount);
 
     /// <summary>Number of finished playthroughs, 0 for the first journey</summary>
     public ref int ClearCount => ref entry.At<int>(clearCount);
 
     /// <summary>TutorialParam rows of the tutorials the player has seen</summary>
-    public Span<int> SeenTutorials => entry.Many<int>(tutorials + 4, entry.Read<int>(tutorials));
+    public Span<int> SeenTutorials => entry.Many<int>(tutorials + 4, tutorialCount);
 
     public ref SavedProgress Progress => ref entry.At<SavedProgress>(progress);
 

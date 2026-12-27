@@ -356,8 +356,13 @@ public partial class FmgReloader
         // Lookups that already had the old pointer are done by then
         Thread.Sleep(100);
 
-        foreach (var (viewAddress, view, fmg, swapped) in ReplacedGameTexts)
+        // Each entry leaves the list before it is undone: the button swap is a toggle, so an entry
+        // must never be undone twice, even when a read or write below throws
+        while (ReplacedGameTexts.Count > 0)
         {
+            var (viewAddress, view, fmg, swapped) = ReplacedGameTexts[^1];
+            ReplacedGameTexts.RemoveAt(ReplacedGameTexts.Count - 1);
+
             // Unloaded meanwhile: nothing of ours to restore
             if (ReadPointer(viewAddress) != view || ReadPointer(view + TextLayout.ViewFmg) != fmg)
                 continue;
@@ -380,7 +385,5 @@ public partial class FmgReloader
                     Link.WriteBytes(fmg + start, bytes[start..]);
             }
         }
-
-        ReplacedGameTexts.Clear();
     }
 }

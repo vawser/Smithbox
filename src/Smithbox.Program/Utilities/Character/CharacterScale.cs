@@ -217,7 +217,9 @@ public static class CharacterScale
             yield return new("hkpStorageExtendedMeshShape", $"{part}.m_transform.m_translation", HavokScaleOp.Xyz);
             yield return new("hkpStorageExtendedMeshShape", $"{part}.m_extrusion", HavokScaleOp.Xyz);
         }
+        // Nested in hk2015, its own class in hk55 (DES)
         yield return new("MeshSubpartStorage", "m_vertices[]", HavokScaleOp.Xyz);
+        yield return new("hkpStorageExtendedMeshShapeMeshSubpartStorage", "m_vertices[]", HavokScaleOp.Xyz);
         yield return new("hkpMoppCode", "m_info.m_offset", HavokScaleOp.Xyz);
         yield return new("hkpMoppCode", "m_info.m_offset", HavokScaleOp.W, -1);
 
