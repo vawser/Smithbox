@@ -30,6 +30,13 @@ public sealed class CharacterCopyPlan
     public string AnimationSource = "";
 
     public List<CharacterCopyFile> Files = new();
+
+    /// <summary>
+    ///     The copy uses the source's textures through NpcParam normalChangeTexChrId. False when it gets files of its
+    ///     own: in DES and DS1R, and when the source's rows already use that field for a second texture set
+    /// </summary>
+    public bool SharesTextures = true;
+
     public List<string> Refusals = new();
     public List<string> Notes = new();
     public bool CanApply => Refusals.Count == 0;
@@ -39,7 +46,9 @@ public sealed class CharacterCopyPlan
 ///     Copies a character's files under a new ID, renamed inside (binder file names, Havok strings, the time act's
 ///     ID and names, sound bank IDs), so the copy can be scaled without touching the original (D2). Its own files
 ///     are copied: chrbnd, anibnds, behbnd, HKS script, sound and effect banks (D6). Textures stay shared through
-///     NpcParam normalChangeTexChrId. A character that plays another's clips gets that character's anibnds as its own
+///     NpcParam normalChangeTexChrId, except in DES and DS1R, whose textures are in the chrbnd (and DS1R's chrtpfbdt),
+///     and for a source whose rows already use the field: it adds a second texture set to the character's own (DS3
+///     c1100's model takes 21 textures from c1100 and 39 from c1109), so the copy needs the first as files. A character that plays another's clips gets that character's anibnds as its own
 ///     (when the two skeletons have the same bones), so its clips can be scaled too.
 /// </summary>
 public static class CharacterCopy
@@ -48,9 +57,15 @@ public static class CharacterCopy
 
     public static int Number(string character) => int.Parse(character.AsSpan(1));
 
-    /// <summary>Whether a character ID is free: no chrbnd under it in the project or the game</summary>
+    // A character's texture files: DS3, SDT; ER, NR, AC6; BB (beside those in the chrbnd)
+    private static readonly string[] TextureSuffixes = { ".texbnd.dcx", "_h.texbnd.dcx", "_l.texbnd.dcx", "_2.tpf.dcx" };
+
+    /// <summary>
+    ///     Whether a character ID is free: no chrbnd under it in the project or the game, and no textures (c1109 is only
+    ///     the texture set c1100 and others share)
+    /// </summary>
     public static bool IsFree(VirtualFileSystem fs, string character) =>
-        !fs.FileExists(CharacterScale.ChrbndPath(character)) && !fs.FileExists($"/chr/{character}.chrbnd");
+        !CharacterScale.HasChrbnd(fs, character) && !TextureSuffixes.Any(s => fs.FileExists($"/chr/{character}{s}"));
 
     /// <summary>The first free ID after the source (c2010 → c2011…), whose NpcParam row block is free too</summary>
     public static string? SuggestId(VirtualFileSystem fs, string source, Func<int, bool>? rowBlockFree = null)
@@ -67,8 +82,12 @@ public static class CharacterCopy
 
     /// <summary>The files to copy, and why it can't be done (if so)</summary>
     /// <param name="animationSource">The character whose clips the source plays (NpcParam normalChangeAnimChrId), or null</param>
+    /// <param name="copyTextures">
+    ///     The source's rows already name a second texture set (<see cref="CharacterParamScale.UsesTextureSlot" />), so
+    ///     its own textures are copied
+    /// </param>
     public static CharacterCopyPlan CreatePlan(VirtualFileSystem fs, ProjectType game, string source, string target,
-        string? animationSource)
+        string? animationSource, bool copyTextures = false)
     {
         source = source.ToLowerInvariant();
         target = target.ToLowerInvariant();
@@ -77,7 +96,8 @@ public static class CharacterCopy
             Game = game,
             Source = source,
             Target = target,
-            AnimationSource = (animationSource ?? source).ToLowerInvariant()
+            AnimationSource = (animationSource ?? source).ToLowerInvariant(),
+            SharesTextures = !copyTextures && !AnimationPackage.UsesLegacyBinders(game)
         };
 
         if (!Id.IsMatch(target))
@@ -89,12 +109,12 @@ public static class CharacterCopy
 
         void Add(string from, string kind, string? fromId = null)
         {
-            var name = Path.GetFileName(from);
-            var to = from[..^name.Length] + name.Replace(fromId ?? source, target, StringComparison.OrdinalIgnoreCase);
+            // The folder too: DES keeps each character in its own
+            var to = from.Replace(fromId ?? source, target, StringComparison.OrdinalIgnoreCase);
             plan.Files.Add(new CharacterCopyFile(from, to, kind));
         }
 
-        var chrbnd = CharacterScale.ChrbndPath(source);
+        var chrbnd = CharacterScale.ChrbndPath(fs, source);
         if (!fs.FileExists(chrbnd))
         {
             plan.Refusals.Add(LOC.Get("CHRSCALE_Refuse_No_Chrbnd", chrbnd));
@@ -103,11 +123,19 @@ public static class CharacterCopy
 
         Add(chrbnd, "chrbnd");
 
+        // DS1R: the textures of the chrbnd's chrtpfbhd
+        if (fs.FileExists($"/chr/{source}.chrtpfbdt"))
+            Add($"/chr/{source}.chrtpfbdt", "textures");
+
+        if (copyTextures)
+            foreach (var path in TextureSuffixes.Select(s => $"/chr/{source}{s}").Where(fs.FileExists))
+                Add(path, path.EndsWith(".texbnd.dcx") ? "texbnd" : "textures");
+
         // Clips: its own anibnds, or those of the character it borrows from (with that character's skeleton)
         var ownAnibnds = AnimationPackage.FindCharacterBinders(fs, chrbnd, source).Select(p => p.Replace('\\', '/')).ToList();
         if (plan.AnimationSource != source)
         {
-            var borrowed = AnimationPackage.FindCharacterBinders(fs, CharacterScale.ChrbndPath(plan.AnimationSource), plan.AnimationSource)
+            var borrowed = AnimationPackage.FindCharacterBinders(fs, CharacterScale.ChrbndPath(fs, plan.AnimationSource), plan.AnimationSource)
                 .Select(p => p.Replace('\\', '/')).ToList();
             if (borrowed.Count == 0)
             {
@@ -148,16 +176,22 @@ public static class CharacterCopy
         foreach (var path in Siblings(fs, source))
             Add(path, path.Contains("/sfx/", StringComparison.OrdinalIgnoreCase) ? "sfx" : "sound");
 
-        plan.Notes.Add(LOC.Get("CHRSCALE_Copy_Textures_Note", source));
+        plan.Notes.Add(LOC.Get(plan.SharesTextures ? "CHRSCALE_Copy_Textures_Note" : "CHRSCALE_Copy_Own_Textures_Note", source));
         return plan;
     }
 
-    // Sound banks (ER /cs_cXXXX.bnk, BB /sound/sprj_cXXXX.*) and effect binders (ER /sfx/sfxbnd_cXXXX.ffxbnd)
+    /// <summary>What each game's sound banks put before the character's ID (DS3, SDT: nothing, DS3's fdp_ too; BB; DS1R and its DLC; DES)</summary>
+    private static readonly string[] SoundPrefixes = { "", "fdp_", "sprj_", "frpg_", "fdlc_", "ds_se_" };
+
+    private static readonly string[] SoundExtensions = { "fev", "fsb", "itl", "mowb", "mosb", "moib" };
+
+    // Sound banks (ER /cs_cXXXX.bnk, else /sound/<prefix>cXXXX.*) and effect binders (ER, DS1R)
     private static IEnumerable<string> Siblings(VirtualFileSystem fs, string source)
     {
         var found = new List<string>();
-        foreach (var path in new[] { $"/cs_{source}.bnk", $"/sd/cs_{source}.bnk", $"/sfx/sfxbnd_{source}.ffxbnd.dcx",
-                     $"/sound/sprj_{source}.fev", $"/sound/sprj_{source}.fsb", $"/sound/sprj_{source}.itl" })
+        foreach (var path in new[] { $"/cs_{source}.bnk", $"/enus/cs_{source}.bnk", $"/sd/cs_{source}.bnk", $"/sfx/sfxbnd_{source}.ffxbnd.dcx",
+                         $"/sfx/FRPG_SfxBnd_{source}.ffxbnd.dcx" }
+                     .Concat(SoundPrefixes.SelectMany(p => SoundExtensions.Select(e => $"/sound/{p}{source}.{e}"))))
             if (fs.FileExists(path))
                 found.Add(path);
         return found;
@@ -218,12 +252,17 @@ public static class CharacterCopy
                 var from = file.Kind == "anibnd" ? plan.AnimationSource : plan.Source;
                 var bytes = file.Kind switch
                 {
-                    "chrbnd" or "anibnd" or "behbnd" or "sfx" => RenameBinder(plan.Game, data, from, plan.Target, file.Kind),
+                    "chrbnd" or "anibnd" or "behbnd" or "sfx" or "texbnd" => RenameBinder(plan.Game, data, from, plan.Target, file.Kind),
                     "sound" => RenameSoundBank(data, file.Source, from, plan.Target),
                     _ => data
                 };
                 write(file.Target, bytes);
                 written.Add(file.Target);
+
+                // DES ships a file twice, as X.dcx and X. Writes to X.dcx reach X only where there is one already
+                // (ProjectVFS.MirrorDesDcxWrite), so a new ID gets both here; the lists show the .dcx alone
+                if (DCX.Is(bytes) && fs.FileExists(file.Source[..^4]))
+                    write(file.Target[..^4], DCX.Decompress(bytes).ToArray());
             }
             catch (Exception e)
             {
@@ -251,8 +290,23 @@ public static class CharacterCopy
         var toNumber = Number(to);
         foreach (var file in bnd.Files)
         {
-            file.Name = file.Name.Replace(from, to, StringComparison.OrdinalIgnoreCase);
-            var name = Path.GetFileName(file.Name.Replace('\\', '/')).ToLowerInvariant();
+            var name = Path.GetFileName(file.Name.Replace('\\', '/'));
+
+            // DS1R: load_c0000_cXXXX.txt is an empty file naming the player's clips against this character, which are
+            // still the original's
+            var marker = name.StartsWith("load_c0000_", StringComparison.OrdinalIgnoreCase);
+            file.Name = marker
+                ? file.Name[..^name.Length].Replace(from, to, StringComparison.OrdinalIgnoreCase) + name
+                : file.Name.Replace(from, to, StringComparison.OrdinalIgnoreCase);
+            name = Path.GetFileName(file.Name.Replace('\\', '/')).ToLowerInvariant();
+
+            // DS1R: the header of the texture binder names its files \cXXXX\cXXXX.tpf.dcx
+            if (name.EndsWith(".chrtpfbhd"))
+            {
+                var header = file.Bytes.ToArray();
+                ReplaceAll(header, Encoding.ASCII.GetBytes(from), Encoding.ASCII.GetBytes(to));
+                file.Bytes = header;
+            }
 
             if (name.EndsWith(".tae"))
             {
@@ -366,8 +420,9 @@ public static class CharacterCopy
     }
 
     /// <summary>
-    ///     A sound bank under the new name. ER's Wwise banks carry their ID (FNV-1 of "cs_cXXXX") at BKHD + 12; BB's
-    ///     FMOD files name their project ("sprj_cXXXX"), renamed byte for byte (the same length)
+    ///     A sound bank under the new name. ER's Wwise banks carry their ID (FNV-1 of "cs_cXXXX") at BKHD + 12; The
+    ///     other games' FMOD files and DES's MultiStream banks name their project ("sprj_cXXXX"), renamed byte for byte
+    ///     (the same length)
     /// </summary>
     public static byte[] RenameSoundBank(byte[] data, string path, string from, string to)
     {
@@ -379,21 +434,25 @@ public static class CharacterCopy
             return copy;
         }
 
-        if (path.EndsWith(".fev", StringComparison.OrdinalIgnoreCase) || path.EndsWith(".itl", StringComparison.OrdinalIgnoreCase))
+        if (!path.EndsWith(".fsb", StringComparison.OrdinalIgnoreCase))
         {
-            var a = Encoding.ASCII.GetBytes($"sprj_{from}");
-            var b = Encoding.ASCII.GetBytes($"sprj_{to}");
-            ReplaceAll(copy, a, b);
-            ReplaceAll(copy, Encoding.ASCII.GetBytes($"SPRJ_{from.ToUpperInvariant()}"), Encoding.ASCII.GetBytes($"SPRJ_{to.ToUpperInvariant()}"));
+            // The project's name alone: a sound's (c110001001) stays, as the time acts name it
+            foreach (var prefix in SoundPrefixes)
+            {
+                ReplaceAll(copy, Encoding.ASCII.GetBytes(prefix + from), Encoding.ASCII.GetBytes(prefix + to));
+                ReplaceAll(copy, Encoding.ASCII.GetBytes((prefix + from).ToUpperInvariant()), Encoding.ASCII.GetBytes((prefix + to).ToUpperInvariant()));
+            }
         }
 
         return copy;
     }
 
+    // Every a that isn't followed by another digit
     private static void ReplaceAll(byte[] data, byte[] a, byte[] b)
     {
         for (var i = 0; i + a.Length <= data.Length; i++)
-            if (data.AsSpan(i, a.Length).SequenceEqual(a))
+            if (data.AsSpan(i, a.Length).SequenceEqual(a) &&
+                (i + a.Length == data.Length || data[i + a.Length] is < (byte)'0' or > (byte)'9'))
                 b.CopyTo(data, i);
     }
 

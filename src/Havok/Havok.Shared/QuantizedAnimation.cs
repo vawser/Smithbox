@@ -122,6 +122,97 @@ public static class HavokQuantizedAnimationCodec
     }
 
     /// <summary>
+    /// Multiplies every decoded position by <paramref name="factor" /> in place, in <see cref="HavokQuantizedLayout.Data" />.
+    /// Decoding is linear in the static values, the DOFs' offsets and scales and the delta codec's preserved floats, and
+    /// a left-out coefficient or an identity position is 0, so those floats alone scale the positions exactly; the
+    /// quantized bits, rotations and scales keep their bytes.
+    /// </summary>
+    public static void ScalePositions(HavokQuantizedLayout layout, float factor)
+    {
+        var data = layout.Data;
+        var dynamicPosition = new bool[Math.Max(layout.DynamicCount, 0)];
+        var staticCursor = layout.StaticDofsIdx;
+        var dof = 0;
+
+        for (var track = 0; track < layout.TransformTracks; track++)
+        {
+            int mask = BinaryPrimitives.ReadUInt16LittleEndian(data.AsSpan(layout.StaticMaskIdx + track * 2));
+            for (var part = 0; part < 3; part++)
+            {
+                var type = (mask >> (part * 2)) & 3;
+                var bits = part == 0 ? PositionBits : part == 1 ? RotationBits : ScaleBits;
+                foreach (var bit in bits)
+                {
+                    if (type == TypeStatic || (type == TypeDynamic && ((mask >> bit) & 1) == 0))
+                    {
+                        if (part == 0)
+                        {
+                            ScaleFloat(data, staticCursor, factor);
+                        }
+
+                        staticCursor += 4;
+                    }
+                    else if (type == TypeDynamic)
+                    {
+                        if (part == 0 && dof < dynamicPosition.Length)
+                        {
+                            dynamicPosition[dof] = true;
+                        }
+
+                        dof++;
+                    }
+                }
+            }
+        }
+
+        if (layout.Codec == HavokQuantizedCodec.Delta)
+        {
+            ScalePreserved(layout, dynamicPosition, factor);
+        }
+
+        for (var d = 0; d < dynamicPosition.Length; d++)
+        {
+            if (dynamicPosition[d])
+            {
+                ScaleFloat(data, layout.OffsetIdx + d * 4, factor);
+                ScaleFloat(data, layout.ScaleIdx + d * 4, factor);
+            }
+        }
+    }
+
+    /// <summary>The full floats at the start of each block of a delta clip, walked as <see cref="DecodeDelta" /> does</summary>
+    private static void ScalePreserved(HavokQuantizedLayout layout, bool[] dynamicPosition, float factor)
+    {
+        var blockSize = Math.Max(layout.BlockSize, 1);
+        var position = layout.QuantizedDataIdx;
+
+        for (var first = 0; first < layout.Poses; first += blockSize)
+        {
+            var items = Math.Min(blockSize, layout.Poses - first);
+            var preserved = Math.Min(layout.Preserved, items);
+
+            for (var d = 0; d < dynamicPosition.Length; d++)
+            {
+                for (var i = 0; i < preserved; i++, position += 4)
+                {
+                    if (dynamicPosition[d])
+                    {
+                        ScaleFloat(layout.Data, position, factor);
+                    }
+                }
+
+                position += (layout.Data[layout.BitWidthIdx + d] * (items - preserved) + 7) / 8;
+            }
+        }
+    }
+
+    private static void ScaleFloat(byte[] data, int offset, float factor)
+    {
+        var span = data.AsSpan(offset, 4);
+        BinaryPrimitives.WriteSingleLittleEndian(span, BinaryPrimitives.ReadSingleLittleEndian(span) * factor);
+    }
+
+    /// <summary>
     /// Fills one of a track's position, rotation or scale from the static values, and notes which components are
     /// dynamic.
     /// </summary>

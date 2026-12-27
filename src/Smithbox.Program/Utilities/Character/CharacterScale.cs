@@ -147,9 +147,12 @@ public sealed class CharacterScaleResult
 /// </summary>
 public static class CharacterScale
 {
-    /// <summary>The games whose clips Smithbox can write (hk2014 to hk2019)</summary>
+    /// <summary>
+    ///     The games whose clips can be scaled: written again (hk2014 to hk2019), or in place (DES's Havok 5.x
+    ///     wavelet and delta clips, DS1R's hk2015 splines)
+    /// </summary>
     public static bool IsSupportedGame(ProjectType game) =>
-        game is ProjectType.DS3 or ProjectType.BB or ProjectType.SDT or ProjectType.ER or ProjectType.AC6 or ProjectType.NR;
+        game is ProjectType.DES or ProjectType.DS1R or ProjectType.DS3 or ProjectType.BB or ProjectType.SDT or ProjectType.ER or ProjectType.AC6 or ProjectType.NR;
 
     /// <summary>The anibnd skeleton fields (§4.1)</summary>
     public static readonly HavokScaleRule[] SkeletonRules =
@@ -163,6 +166,71 @@ public static class CharacterScale
         "hknpCapsuleShape", "hknpConvexPolytopeShape", "hknpBoxShape", "hknpCylinderShape", "hknpSphereShape",
         "hknpConvexShape"
     };
+
+    /// <summary>
+    ///     The hkp (Havok Physics 1) fields of DES's and DS1R's ragdolls and DS1R's _c.hkx chains (§4.8): bodies, shapes
+    ///     and spring joints. The other joints are the ones the later games' ragdolls use.
+    /// </summary>
+    private static IEnumerable<HavokScaleRule> LegacyPhysicsRules(int mass, int inertia)
+    {
+        // Bodies: the inverse inertia (XYZ) and inverse mass (W) go down as the body grows
+        yield return new("hkpRigidBody", "m_collidable.m_allowedPenetrationDepth", HavokScaleOp.Length);
+        yield return new("hkpRigidBody", "m_motion.m_inertiaAndMassInv", HavokScaleOp.Xyz, -inertia);
+        yield return new("hkpRigidBody", "m_motion.m_inertiaAndMassInv", HavokScaleOp.W, -mass);
+        yield return new("hkpRigidBody", "m_motion.m_motionState.m_objectRadius", HavokScaleOp.Length);
+        yield return new("hkpRigidBody", "m_motion.m_motionState.m_transform", HavokScaleOp.Translation);
+
+        // The swept transform: named fields in hk5.5; in hk2015 five vectors, of which 2 and 3 are rotations
+        foreach (var centre in new[] { "m_centerOfMass0", "m_centerOfMass1", "m_centerOfMassLocal" })
+            yield return new("hkpRigidBody", $"m_motion.m_motionState.m_sweptTransform.{centre}", HavokScaleOp.Xyz);
+        foreach (var i in new[] { 0, 1, 4 })
+            yield return new("hkpRigidBody", $"m_motion.m_motionState.m_sweptTransform[{i}]", HavokScaleOp.Xyz);
+
+        foreach (var shape in new[] { "hkpCapsuleShape", "hkpCylinderShape", "hkpSphereShape", "hkpBoxShape",
+                     "hkpConvexVerticesShape", "hkpConvexTranslateShape", "hkpConvexTransformShape" })
+            yield return new(shape, "m_radius", HavokScaleOp.Length);
+
+        // Ends carry a radius in W
+        foreach (var shape in new[] { "hkpCapsuleShape", "hkpCylinderShape" })
+        {
+            yield return new(shape, "m_vertexA", HavokScaleOp.Xyzw);
+            yield return new(shape, "m_vertexB", HavokScaleOp.Xyzw);
+        }
+
+        yield return new("hkpCylinderShape", "m_cylRadius", HavokScaleOp.Length);
+        yield return new("hkpBoxShape", "m_halfExtents", HavokScaleOp.Xyzw);
+        yield return new("hkpConvexTranslateShape", "m_translation", HavokScaleOp.Xyz);
+        yield return new("hkpConvexTransformShape", "m_transform.m_translation", HavokScaleOp.Xyz);
+        yield return new("hkpConvexVerticesShape", "m_aabbHalfExtents", HavokScaleOp.Xyz);
+        yield return new("hkpConvexVerticesShape", "m_aabbCenter", HavokScaleOp.Xyz);
+        // Four vertices at a time: their X, their Y, their Z
+        foreach (var axis in new[] { "m_x", "m_y", "m_z" })
+            yield return new("hkpConvexVerticesShape", $"m_rotatedVertices[].{axis}", HavokScaleOp.Xyzw);
+        yield return new("hkpConvexVerticesShape", "m_planeEquations[]", HavokScaleOp.W);
+
+        // Triangle meshes, and their MOPP tree: its W is 16646144 over the extent, so it goes down
+        yield return new("hkpStorageExtendedMeshShape", "m_aabbHalfExtents", HavokScaleOp.Xyz);
+        yield return new("hkpStorageExtendedMeshShape", "m_aabbCenter", HavokScaleOp.Xyz);
+        yield return new("hkpStorageExtendedMeshShape", "m_triangleRadius", HavokScaleOp.Length);
+        foreach (var part in new[] { "m_embeddedTrianglesSubpart", "m_trianglesSubparts[]" })
+        {
+            yield return new("hkpStorageExtendedMeshShape", $"{part}.m_transform.m_translation", HavokScaleOp.Xyz);
+            yield return new("hkpStorageExtendedMeshShape", $"{part}.m_extrusion", HavokScaleOp.Xyz);
+        }
+        yield return new("MeshSubpartStorage", "m_vertices[]", HavokScaleOp.Xyz);
+        yield return new("hkpMoppCode", "m_info.m_offset", HavokScaleOp.Xyz);
+        yield return new("hkpMoppCode", "m_info.m_offset", HavokScaleOp.W, -1);
+
+        // Chains of ball joints and springs (a spring's -1 lengths are unset)
+        yield return new("hkpBallSocketChainData", "m_infos[].m_pivotInA", HavokScaleOp.Xyzw);
+        yield return new("hkpBallSocketChainData", "m_infos[].m_pivotInB", HavokScaleOp.Xyzw);
+        yield return new("hkpBallSocketChainData", "m_maxErrorDistance", HavokScaleOp.Length);
+        yield return new("hkpBallSocketChainData", "m_inertiaPerMeter", HavokScaleOp.Length, inertia - 1);
+        yield return new("hkpStiffSpringConstraintData", "m_atoms.m_pivots.m_translationA", HavokScaleOp.Xyzw);
+        yield return new("hkpStiffSpringConstraintData", "m_atoms.m_pivots.m_translationB", HavokScaleOp.Xyzw);
+        yield return new("hkpStiffSpringConstraintData", "m_atoms.m_spring.m_length", HavokScaleOp.PositiveLength);
+        yield return new("hkpStiffSpringConstraintData", "m_atoms.m_spring.m_maxLength", HavokScaleOp.PositiveLength);
+    }
 
     /// <summary>
     ///     The chrbnd physics file's fields (§4.1, §4.5): its skeletons and mapper, body positions, shapes (convex,
@@ -246,6 +314,7 @@ public static class CharacterScale
         rules.Add(new("hknpBoxShape", "m_obb", HavokScaleOp.Obb));
         foreach (var lane in SimdLanes)
             rules.Add(new("hknpCompressedMeshShapeData", $"m_simdTree.m_nodes[].{lane}", HavokScaleOp.Xyzw));
+        rules.AddRange(LegacyPhysicsRules(mass, inertia));
         return rules;
     }
 
@@ -317,7 +386,7 @@ public static class CharacterScale
     };
 
     /// <summary>The Assets folder the templates are read from; null: the one beside the program (offline tools set it)</summary>
-    public static readonly string? AssetsRoot;
+    public static string? AssetsRoot;
 
     /// <summary>
     ///     The time act event fields that are distances (§4.7), by their names in each game's template, so an event ID
@@ -432,17 +501,27 @@ public static class CharacterScale
         return changed;
     }
 
+    /// <summary>
+    ///     Whether a cloth file holds Havok Cloth. DS1R's don't: they are chains of rigid bodies, scaled as the ragdoll is.
+    /// </summary>
+    public static bool HoldsCloth(HavokDocument document) =>
+        document.Objects.Any(o => o.GetType().Name.StartsWith("hcl", StringComparison.Ordinal));
+
     /// <summary>A chrbnd cloth file: cXXXX_c.hkx (700), BB's cXXXX_cloth.hkx (1000)</summary>
-    public static bool IsClothFile(BinderFile file) =>
-        file.Name.EndsWith("_c.hkx", StringComparison.OrdinalIgnoreCase) ||
-        file.Name.EndsWith("_cloth.hkx", StringComparison.OrdinalIgnoreCase);
+    public static bool IsClothFile(BinderFile file) => IsClothFile(file.Name);
+
+    private static bool IsClothFile(string name) =>
+        name.EndsWith("_c.hkx", StringComparison.OrdinalIgnoreCase) ||
+        name.EndsWith("_cloth.hkx", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>The SIMD tree's lane bounds (hk2018, hk2019 compressed meshes)</summary>
     private static readonly string[] SimdLanes = { "m_lx", "m_hx", "m_ly", "m_hy", "m_lz", "m_hz" };
 
     /// <summary>A chrbnd physics file: binder ID 3xx (cXXXX.hkx, AC6's cXXXX_1.hkx)</summary>
-    public static bool IsPhysicsFile(BinderFile file) =>
-        file.ID / 100 == 3 && file.Name.EndsWith(".hkx", StringComparison.OrdinalIgnoreCase);
+    public static bool IsPhysicsFile(BinderFile file) => IsPhysicsFile(file.ID, file.Name);
+
+    private static bool IsPhysicsFile(int id, string name) =>
+        id / 100 == 3 && name.EndsWith(".hkx", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>The behavior character file fields (§4.1, §4.2): foot / hand IK and the DS3 / BB controller capsule</summary>
     public static readonly HavokScaleRule[] BehaviorRules =
@@ -478,7 +557,58 @@ public static class CharacterScale
         ("footIkErrorHeightLimit", false), ("wheelRotRadius", false), ("lookAtHeightOffset", false)
     };
 
-    public static string ChrbndPath(string character) => $"/chr/{character}.chrbnd.dcx";
+    // DES keeps each character in a folder of its own
+    private static string[] ChrbndPaths(string character) =>
+        new[] { $"/chr/{character}.chrbnd.dcx", $"/chr/{character}/{character}.chrbnd.dcx" };
+
+    /// <summary>The character's chrbnd in the project or the game; when there is none, where most games would have it</summary>
+    public static string ChrbndPath(VirtualFileSystem fs, string character)
+    {
+        var paths = ChrbndPaths(character);
+        return paths.FirstOrDefault(fs.FileExists) ?? paths[0];
+    }
+
+    /// <summary>Whether the project or the game has a chrbnd for the character, compressed or not</summary>
+    public static bool HasChrbnd(VirtualFileSystem fs, string character) =>
+        ChrbndPaths(character).Any(p => fs.FileExists(p) || fs.FileExists(p[..^4]));
+
+    /// <summary>Whether a character has animation clips of its own</summary>
+    public static bool HasClips(VirtualFileSystem fs, ProjectType game, string character)
+    {
+        foreach (var path in AnimationPackage.FindCharacterBinders(fs, ChrbndPath(fs, character), character))
+        {
+            try
+            {
+                if (fs.ReadFile(path) is not { } data)
+                    continue;
+                using var reader = AnimationPackage.OpenBinder(game, data);
+                if (reader.Files.Any(f => AnimationPackage.IsAnimationFile(game, f.ID, f.Name)))
+                    return true;
+            }
+            catch (Exception)
+            {
+                // A binder that can't be read has no clips to share; the plan of its own character names it
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    ///     The character a clipless variant plays the clips of, by its number (c2239 → c2230, c2200): the first with
+    ///     clips. The character itself when it has its own, or when none has.
+    /// </summary>
+    public static string ClipSourceByNumber(VirtualFileSystem fs, ProjectType game, string character) =>
+        AnimationPackage.GetAnimationSetNames(AnimatedModelKind.Character, character)
+            .FirstOrDefault(c => HasClips(fs, game, c)) ?? character;
+
+    /// <summary>The characters that play this one's clips by their number (see <see cref="ClipSourceByNumber" />)</summary>
+    public static List<string> SharersByNumber(VirtualFileSystem fs, ProjectType game, string character, IEnumerable<string> characters) =>
+        characters.Where(c => !c.Equals(character, StringComparison.OrdinalIgnoreCase) &&
+                              AnimationPackage.GetAnimationSetNames(AnimatedModelKind.Character, c)
+                                  .Contains(character, StringComparer.OrdinalIgnoreCase) &&
+                              ClipSourceByNumber(fs, game, c).Equals(character, StringComparison.OrdinalIgnoreCase))
+            .OrderBy(c => c).ToList();
 
     public static string BehbndPath(string character) => $"/chr/{character}.behbnd.dcx";
 
@@ -560,7 +690,23 @@ public static class CharacterScale
         else if (MathF.Abs(settings.Scale - 1f) < 1e-6f)
             plan.Refusals.Add(LOC.Get("CHRSCALE_Refuse_Scale_One"));
 
-        var chrbnd = ChrbndPath(plan.Character);
+        var profile = HavokAnimationReader.ProfileOf(game);
+
+        // A few leftovers hold a Havok version Smithbox can't read (DES c9900: 4.x). Found here, so nothing is written
+        // when one part of the character would keep its size
+        void CheckHavok(BinderReader reader, BinderFileHeader file, HavokCompendium? compendium)
+        {
+            try
+            {
+                Havok.Files.HavokFile.Read(Unpack(reader.ReadFile(file)).Raw, profile, compendium);
+            }
+            catch (Exception e)
+            {
+                plan.Refusals.Add(LOC.Get("CHRSCALE_Refuse_Read", Path.GetFileName(file.Name.Replace('\\', '/')), e.Message.Split('\n')[0]));
+            }
+        }
+
+        var chrbnd = ChrbndPath(fs, plan.Character);
         if (fs.FileExists(chrbnd))
         {
             plan.ModelBinders.Add(chrbnd);
@@ -568,10 +714,12 @@ public static class CharacterScale
             {
                 using var reader = AnimationPackage.OpenBinder(game, fs.ReadFileOrThrow(chrbnd));
                 plan.ModelCount = reader.Files.Count(f => IsFlver(f.Name));
-                plan.PhysicsFileCount = reader.Files.Count(f => f.ID / 100 == 3 &&
-                                                               f.Name.EndsWith(".hkx", StringComparison.OrdinalIgnoreCase));
-                plan.ClothFileCount = reader.Files.Count(f => f.Name.EndsWith("_c.hkx", StringComparison.OrdinalIgnoreCase) ||
-                                                             f.Name.EndsWith("_cloth.hkx", StringComparison.OrdinalIgnoreCase));
+                var physics = reader.Files.Where(f => IsPhysicsFile(f.ID, f.Name)).ToList();
+                var cloth = reader.Files.Where(f => IsClothFile(f.Name)).ToList();
+                plan.PhysicsFileCount = physics.Count;
+                plan.ClothFileCount = cloth.Count;
+                foreach (var file in (settings.Ragdoll ? physics : new()).Concat(settings.Cloth ? cloth : new()))
+                    CheckHavok(reader, file, null);
             }
             catch (Exception e)
             {
@@ -592,8 +740,16 @@ public static class CharacterScale
             {
                 using var reader = AnimationPackage.OpenBinder(game, fs.ReadFileOrThrow(path));
                 var ids = reader.Files.Select(f => f.ID).ToList();
-                if (plan.AnimationBinders.Count == 1 && ids.Contains(AnimationPackage.SkeletonBinderId(ids)))
+                if (plan.AnimationBinders.Count == 1 &&
+                    reader.Files.FirstOrDefault(f => f.ID == AnimationPackage.SkeletonBinderId(ids)) is { } skeleton)
+                {
                     hasSkeleton = true;
+                    if (settings.Skeleton || settings.Clips)
+                        CheckHavok(reader, skeleton,
+                            reader.Files.FirstOrDefault(f => f.ID == AnimationPackage.CompendiumBinderId) is { } c
+                                ? HavokAnimationReader.ReadCompendium(game, reader.ReadFile(c).ToArray())
+                                : null);
+                }
                 plan.ClipCount += reader.Files.Count(f => AnimationPackage.IsAnimationFile(game, f.ID, f.Name));
             }
             catch (Exception e)
@@ -624,10 +780,11 @@ public static class CharacterScale
             }
         }
 
-        // Time acts: in the anibnds, and in AC6 the behbnd (tae_action)
+        // Time acts: in the anibnds, and in AC6 the behbnd (tae_action); only for games whose events hold distances
+        var hasDistances = TimeActDistanceOffsets(game).Count > 0;
         foreach (var path in plan.AnimationBinders.Append(fs.FileExists(behbnd) ? behbnd : null))
         {
-            if (path == null)
+            if (path == null || !hasDistances)
                 continue;
             try
             {
@@ -646,14 +803,14 @@ public static class CharacterScale
         }
 
         // Own skeleton, no clips: it plays another character's, which an in-place scale would resize too (§4.1)
-        if (hasSkeleton && plan.ClipCount == 0)
+        if (plan.ClipCount == 0 && (hasSkeleton || ClipSourceByNumber(fs, game, plan.Character) != plan.Character))
         {
             plan.BorrowsClips = true;
             if (settings.Clips)
                 plan.Refusals.Add(LOC.Get("CHRSCALE_Refuse_Borrows_Clips"));
         }
 
-        if (plan.SharedWith.Count > 0 && (settings.Clips || settings.TimeActs))
+        if (plan.SharedWith.Count > 0 && (settings.Clips || settings.TimeActs && plan.TimeActFileCount > 0))
             plan.Refusals.Add(LOC.Get("CHRSCALE_Refuse_Shared", string.Join(", ", plan.SharedWith)));
 
         if (!settings.Models && !settings.Ragdoll && !settings.Cloth && !settings.Skeleton && !settings.Clips && !settings.Behavior && !settings.BodyParams && !settings.TimeActs && !settings.LinkedParams)
@@ -697,9 +854,19 @@ public static class CharacterScale
                         foreach (var file in bnd.Files.Where(f => IsFlver(f.Name)))
                         {
                             var (raw, dcx) = Unpack(file.Bytes);
-                            var flver = FLVER2.Read(raw);
-                            result.Vertices += ScaleFlver(flver, s);
-                            file.Bytes = Pack(flver.Write(), dcx);
+                            // DES's models are FLVER0
+                            if (FLVER0.Is(raw))
+                            {
+                                var flver = FLVER0.Read(raw);
+                                result.Vertices += ScaleFlver(flver, s);
+                                file.Bytes = Pack(flver.Write(), dcx);
+                            }
+                            else
+                            {
+                                var flver = FLVER2.Read(raw);
+                                result.Vertices += ScaleFlver(flver, s);
+                                file.Bytes = Pack(flver.Write(), dcx);
+                            }
                             result.Models++;
                             changed = true;
                             Step();
@@ -728,7 +895,9 @@ public static class CharacterScale
                         {
                             var (raw, dcx) = Unpack(file.Bytes);
                             var document = Havok.Files.HavokFile.Read(raw, profile);
-                            var values = HavokFieldScale.Apply(document, ClothRules, s) + ClothFrame.ScaleOperators(document, s);
+                            var values = HoldsCloth(document)
+                                ? HavokFieldScale.Apply(document, ClothRules, s) + ClothFrame.ScaleOperators(document, s)
+                                : HavokFieldScale.Apply(document, physicsRules, s);
                             if (values == 0)
                                 continue;
                             file.Bytes = Pack(Havok.Files.HavokFile.Write(document), dcx);
@@ -875,11 +1044,7 @@ public static class CharacterScale
                 if (plan.Settings.Clips)
                 {
                     var clips = bnd.Files.Where(f => AnimationPackage.IsAnimationFile(plan.Game, f.ID, f.Name)).ToList();
-                    if (clips.Count > 0 && skeleton == null)
-                    {
-                        result.Failures.Add(LOC.Get("CHRSCALE_Fail_No_Skeleton", path));
-                    }
-                    else if (clips.Count > 0)
+                    if (clips.Count > 0)
                     {
                         var failures = new ConcurrentBag<string>();
                         var worst = new ConcurrentBag<(double Ratio, string Name)>();
@@ -907,8 +1072,15 @@ public static class CharacterScale
                                     return;
                                 }
 
-                                // Else decoded, scaled and encoded again (within the encoder's tolerance)
-                                var clip = EditableClip.Read(plan.Game, raw, compendium, skeleton!);
+                                // Else decoded, scaled and encoded again (within the encoder's tolerance), which needs
+                                // the skeleton (DS1R c3290 has none, and only clips that scale exactly)
+                                if (skeleton == null)
+                                {
+                                    failures.Add(LOC.Get("CHRSCALE_Fail_No_Skeleton", name));
+                                    return;
+                                }
+
+                                var clip = EditableClip.Read(plan.Game, raw, compendium, skeleton);
                                 if (clip == null)
                                 {
                                     failures.Add(LOC.Get("CHRSCALE_Fail_Clip_Decode", name));
@@ -972,15 +1144,7 @@ public static class CharacterScale
         flver.Header.BoundingBoxMin = Mul(flver.Header.BoundingBoxMin, s);
         flver.Header.BoundingBoxMax = Mul(flver.Header.BoundingBoxMax, s);
 
-        foreach (var node in flver.Nodes)
-        {
-            node.Translation = Mul(node.Translation, s);
-            node.BoundingBoxMin = Mul(node.BoundingBoxMin, s);
-            node.BoundingBoxMax = Mul(node.BoundingBoxMax, s);
-        }
-
-        foreach (var dummy in flver.Dummies)
-            dummy.Position = Mul(dummy.Position, s);
+        ScaleBones(flver.Nodes, flver.Dummies, s);
 
         // Mesh boxes: up to DS3 (version < 0x2001A) Min / Max are the vertices' bounds. From SDT on (with the third
         // vector) the box is oriented: Min holds the half-extents, Max its rotation (angles: 2π and π/1000 occur) and
@@ -998,35 +1162,72 @@ public static class CharacterScale
                     box.Max = Mul(box.Max, s);
             }
 
-            foreach (var vertex in mesh.Vertices)
-            {
-                vertex.Position = Mul(vertex.Position, s);
-                vertices++;
-            }
+            vertices += ScaleVertices(mesh.Vertices, s);
         }
 
         return vertices;
+    }
+
+    /// <summary>As <see cref="ScaleFlver(FLVER2, float)" />, for DES's format, whose meshes have no bounding box</summary>
+    public static int ScaleFlver(FLVER0 flver, float s)
+    {
+        flver.Header.BoundingBoxMin = Mul(flver.Header.BoundingBoxMin, s);
+        flver.Header.BoundingBoxMax = Mul(flver.Header.BoundingBoxMax, s);
+        ScaleBones(flver.Nodes, flver.Dummies, s);
+        return flver.Meshes.Sum(mesh => ScaleVertices(mesh.Vertices, s));
+    }
+
+    private static void ScaleBones(IEnumerable<FLVER.Node> nodes, IEnumerable<FLVER.Dummy> dummies, float s)
+    {
+        foreach (var node in nodes)
+        {
+            node.Translation = Mul(node.Translation, s);
+            node.BoundingBoxMin = Mul(node.BoundingBoxMin, s);
+            node.BoundingBoxMax = Mul(node.BoundingBoxMax, s);
+        }
+
+        foreach (var dummy in dummies)
+            dummy.Position = Mul(dummy.Position, s);
+    }
+
+    private static int ScaleVertices(List<FLVER.Vertex> vertices, float s)
+    {
+        foreach (var vertex in vertices)
+            vertex.Position = Mul(vertex.Position, s);
+        return vertices.Count;
     }
 
     /// <summary>The clip fields scaled as stored: root motion positions, uncompressed translations (§4.1)</summary>
     public static readonly HavokScaleRule[] ClipRules =
     {
         new("hkaDefaultAnimatedReferenceFrame", "m_referenceFrameSamples[]", HavokScaleOp.Xyz),
-        new("hkaInterleavedUncompressedAnimation", "m_transforms[].m_translation", HavokScaleOp.Xyz)
+        new("hkaInterleavedUncompressedAnimation", "m_transforms[].m_translation", HavokScaleOp.Xyz),
+        new("hkaInterleavedSkeletalAnimation", "m_transforms[].m_translation", HavokScaleOp.Xyz)
     };
 
     /// <summary>
     ///     Scales a clip file's animation in place, without encoding it again. A spline clip stores each translation
     ///     channel as a static float or as quantized control points between a block's min and max, so those floats
-    ///     × s scale every decoded translation exactly while rotations keep their bytes and the data its layout.
+    ///     × s scale every decoded translation exactly while rotations keep their bytes and the data its layout. DES's
+    ///     wavelet and delta clips likewise (<see cref="Havok.Shared.HavokQuantizedAnimationCodec.ScalePositions" />).
     ///     False (document unchanged) when the file holds an animation of another kind, which is then encoded again.
     /// </summary>
     public static bool TryScaleClipExact(HavokDocument document, float s)
     {
         var animations = document.Objects.Where(o => o.GetType().Name is "hkaSplineCompressedAnimation"
-            or "hkaInterleavedUncompressedAnimation").ToList();
-        var others = document.ObjectsOf<Havok.Shared.IHavokAnimation>().Count(a => !animations.Contains(a));
-        if (animations.Count == 0 || others > 0)
+            or "hkaInterleavedUncompressedAnimation" or "hkaInterleavedSkeletalAnimation").ToList();
+        var others = document.ObjectsOf<Havok.Shared.IHavokAnimation>().Where(a => !animations.Contains(a)).ToList();
+
+        // A clip file holds one animation, so a codec that can't scale leaves the document unchanged
+        if (animations.Count == 0 && others is [Havok.Shared.IHavokQuantizedAnimation quantized])
+        {
+            if (!quantized.ScalePositions(s))
+                return false;
+            HavokFieldScale.Apply(document, ClipRules, s);
+            return true;
+        }
+
+        if (animations.Count == 0 || others.Count > 0)
             return false;
 
         // Lay every spline out first, so nothing is changed unless all of them can be

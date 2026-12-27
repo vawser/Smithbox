@@ -53,9 +53,12 @@ public class CharacterScaleTool
     private CharacterCopyPlan CopyPreview;
     private CharacterParamPlan CopyParamPreview = new();
 
-    /// <summary>Refusals of an in-place scale that a copy doesn't have (it owns its clips; nothing plays them yet)</summary>
-    private static bool InPlaceOnly(CharacterScalePlan plan, string refusal) =>
-        refusal == LOC.Get("CHRSCALE_Refuse_Borrows_Clips") ||
+    /// <summary>
+    /// Refusals of an in-place scale that a copy doesn't have: it owns its clips (when there is a character to take them
+    /// from), and nothing plays them yet
+    /// </summary>
+    private bool InPlaceOnly(CharacterScalePlan plan, string refusal) =>
+        refusal == LOC.Get("CHRSCALE_Refuse_Borrows_Clips") && AnimationSource != plan.Character ||
         refusal == LOC.Get("CHRSCALE_Refuse_Shared", string.Join(", ", plan.SharedWith));
 
     public CharacterScaleTool(ModelEditorView view, ProjectEntry project)
@@ -64,11 +67,14 @@ public class CharacterScaleTool
         Project = project;
     }
 
-    /// <summary>The character a model root is (cXXXX of /chr/cXXXX.chrbnd), or null for other models</summary>
+    /// <summary>
+    /// The character a model root is (cXXXX of /chr/cXXXX.chrbnd, in Demon's Souls /chr/cXXXX/cXXXX.chrbnd), or null for
+    /// other models
+    /// </summary>
     public static string CharacterOf(ModelWrapper wrapper)
     {
         var path = wrapper?.Parent?.Path?.Replace('\\', '/') ?? "";
-        var match = Regex.Match(path, @"(?i)^/chr/(c\d{4})\.chrbnd(\.dcx)?$");
+        var match = Regex.Match(path, @"(?i)^/chr/(?:c\d{4}/)?(c\d{4})\.chrbnd(\.dcx)?$");
         return match.Success ? match.Groups[1].Value.ToLowerInvariant() : null;
     }
 
@@ -101,6 +107,7 @@ public class CharacterScaleTool
 
         Wrapper = wrapper;
         Characters = null;
+        Sharers = null;
         ScaleInput = CFG.Current.ModelEditor.ModelEditor_CharacterScale_Last_Scale is > 0 and var last ? last : 2f;
         Plan = MakePlan(character, new CharacterScaleSettings
         {
@@ -129,24 +136,36 @@ public class CharacterScaleTool
 
     private void PrepareCopyPreview(string character)
     {
-        CopyPreview = CharacterCopy.CreatePlan(Project.VFS.FS, Project.Descriptor.ProjectType, character, NewIdInput, AnimationSource);
+        CopyPreview = CharacterCopy.CreatePlan(Project.VFS.FS, Project.Descriptor.ProjectType, character, NewIdInput, AnimationSource,
+            CopiesTextures(character));
         CopyParamPreview = CanEditParams && Project.Handler.ParamData?.PrimaryBank?.Params is { } bankParams && NewIdInput.Length == 5
-            ? CharacterParamScale.PlanCopy(bankParams, character, NewIdInput, RowCharacter, 2f, LinkedGroups, true)
+            ? CharacterParamScale.PlanCopy(bankParams, character, NewIdInput, RowCharacter, 2f, LinkedGroups, true, CopyPreview.SharesTextures)
             : new CharacterParamPlan();
     }
 
-    /// <summary>The character whose clips this one plays (its own NpcParam rows' normalChangeAnimChrId), else itself</summary>
+    /// <summary>
+    /// The character whose clips this one plays: the one its own NpcParam rows name (normalChangeAnimChrId; Demon's Souls
+    /// and Dark Souls have no such field), else for a character without clips the one its number leads to, else itself
+    /// </summary>
     private string AnimationSourceOf(string character)
     {
-        if (LuaNpc.GetParam(Project) is not { } npcParam)
-            return character;
-        foreach (var row in CharacterParamScale.SourceRows(npcParam, character, RowCharacter))
+        foreach (var row in LuaNpc.GetParam(Project) is { } npcParam
+                     ? CharacterParamScale.SourceRows(npcParam, character, RowCharacter)
+                     : new List<Param.Row>())
             if (CharacterComposition.HasField(row, "normalChangeAnimChrId") &&
                 CharacterComposition.GetValue(row, "normalChangeAnimChrId") is > 0 and <= 9999 and var other &&
                 ProjectCharacters().Contains($"c{other:D4}"))
                 return $"c{other:D4}";
-        return character;
+        return CharacterScale.ClipSourceByNumber(Project.VFS.FS, Project.Descriptor.ProjectType, character);
     }
+
+    /// <summary>
+    /// Whether a copy gets texture files of its own: in the games that keep them in the chrbnd, and when the character's
+    /// rows already use the field that would share them (<see cref="CharacterParamScale.UsesTextureSlot" />)
+    /// </summary>
+    private bool CopiesTextures(string character) =>
+        Renderer.AnimationPackage.UsesLegacyBinders(Project.Descriptor.ProjectType) ||
+        LuaNpc.GetParam(Project) is { } npcParam && CharacterParamScale.UsesTextureSlot(npcParam, character, RowCharacter);
 
     /// <summary>Whether a character number's NpcParam rows are free for this character's rows to move to</summary>
     private Func<int, bool> RowBlockFree(string character)
@@ -175,7 +194,10 @@ public class CharacterScaleTool
 
     private CharacterScalePlan MakePlan(string character, CharacterScaleSettings settings) =>
         CharacterScale.CreatePlan(Project.VFS.FS, Project.Descriptor.ProjectType, character, settings,
-            SharedWith(character));
+            Sharers ??= SharedWith(character));
+
+    // The characters playing this one's clips (found once per prompt)
+    private List<string> Sharers;
 
     // The project's characters, for naming NpcParam rows by their IDs (listed once per prompt)
     private HashSet<string> Characters;
@@ -186,7 +208,7 @@ public class CharacterScaleTool
     private CharacterParamPlan LinkedPreview = new();
 
     private HashSet<string> ProjectCharacters() => Characters ??= Project.VFS.FS
-        .GetFileNamesMatching("/chr", @"(?i)c\d{4}\.chrbnd(\.dcx)?$")
+        .GetFileNamesMatchingRecursive("/chr", @"(?i)c\d{4}\.chrbnd(\.dcx)?$")
         .Select(p => Path.GetFileName(p).Split('.')[0].ToLowerInvariant())
         .ToHashSet();
 
@@ -196,8 +218,8 @@ public class CharacterScaleTool
     private bool CanEditParams => Project.Handler.ParamEditor != null && LuaNpc.GetParam(Project) != null;
 
     /// <summary>
-    /// The characters whose NpcParam rows play this character's clips (normalChangeAnimChrId), when the project's
-    /// NpcParam has the field
+    /// The characters that play this character's clips: their NpcParam rows name it (normalChangeAnimChrId), or they have
+    /// no clips and name none, and their number leads to it
     /// </summary>
     private List<string> SharedWith(string character)
     {
@@ -206,16 +228,27 @@ public class CharacterScaleTool
             return shared;
 
         var characters = ProjectCharacters();
+        var named = new HashSet<string>();
+        var used = new HashSet<string>();
 
         foreach (var row in npcParam.Rows)
         {
+            if (LuaNpc.CharacterOf(row.ID, characters) is { } owner)
+                used.Add(owner);
+
             if (!CharacterComposition.HasField(row, "normalChangeAnimChrId") ||
-                CharacterComposition.GetValue(row, "normalChangeAnimChrId") != number)
+                CharacterComposition.GetValue(row, "normalChangeAnimChrId") is not (> 0 and var source) ||
+                LuaNpc.CharacterOf(row.ID, characters) is not { } user || user == character)
                 continue;
 
-            if (LuaNpc.CharacterOf(row.ID, characters) is { } user && user != character)
+            named.Add(user);
+            if (source == number)
                 shared.Add(user);
         }
+
+        // Only characters with rows: DS1R c2239 has none, being only the texture set c2230 and c2232 share
+        shared.AddRange(CharacterScale.SharersByNumber(Project.VFS.FS, Project.Descriptor.ProjectType, character,
+            used.Where(c => !named.Contains(c))));
 
         return shared.Distinct().ToList();
     }
@@ -592,7 +625,8 @@ public class CharacterScaleTool
     {
         var fs = Project.VFS.FS;
         var game = Project.Descriptor.ProjectType;
-        var copyPlan = CharacterCopy.CreatePlan(fs, game, sourcePlan.Character, target, AnimationSource);
+        var copyPlan = CharacterCopy.CreatePlan(fs, game, sourcePlan.Character, target, AnimationSource,
+            CopiesTextures(sourcePlan.Character));
         if (!copyPlan.CanApply)
         {
             ShowResult(copyPlan.Refusals);
@@ -703,6 +737,7 @@ public class CharacterScaleTool
                 "behbnd" => new[] { locator.HavokBehaviorFiles },
                 "ffxbnd" => new[] { locator.SfxFiles },
                 "hks" => new[] { locator.HavokScriptFiles },
+                "texbnd" => new[] { locator.TextureFiles },
                 _ => Array.Empty<FileDictionary>()
             };
             foreach (var list in lists.Append(locator.FileDictionary))
@@ -795,7 +830,7 @@ public class CharacterScaleTool
         {
             // A copy: the original's rows copied to the new ID's block, scaled, with everything they reference
             var copyPlan = CharacterParamScale.PlanCopy(bank.Params, copySource, copyTarget, RowCharacter, s, LinkedGroups,
-                plan.Settings.BodyParams);
+                plan.Settings.BodyParams, !CopiesTextures(copySource));
             copies.AddRange(copyPlan.Copies);
             edits.AddRange(copyPlan.Edits);
             lines.AddRange(copyPlan.Summary);

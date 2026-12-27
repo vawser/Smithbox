@@ -60,7 +60,17 @@ public partial class hkaWaveletSkeletalAnimation : IHavokQuantizedAnimation
 
     int IHavokQuantizedAnimation.PoseCount => m_numberOfPoses;
 
-    HavokQsTransform[] IHavokQuantizedAnimation.DecodePoses() => HavokQuantizedAnimationCodec.Decode(new HavokQuantizedLayout
+    HavokQsTransform[] IHavokQuantizedAnimation.DecodePoses() => HavokQuantizedAnimationCodec.Decode(Layout());
+
+    bool IHavokQuantizedAnimation.ScalePositions(float factor)
+    {
+        HavokQuantizedLayout layout = Layout();
+        HavokQuantizedAnimationCodec.ScalePositions(layout, factor);
+        m_dataBuffer = [.. layout.Data];
+        return true;
+    }
+
+    private HavokQuantizedLayout Layout() => new()
     {
         Codec = HavokQuantizedCodec.Wavelet,
         TransformTracks = AnimationViews.TransformTracks(this),
@@ -79,7 +89,7 @@ public partial class hkaWaveletSkeletalAnimation : IHavokQuantizedAnimation
         BlockIndexIdx = (int)m_blockIndexIdx,
         BlockIndexSize = (int)m_blockIndexSize,
         Data = m_dataBuffer.ToArray()
-    });
+    };
 }
 
 public partial class hkaDeltaCompressedSkeletalAnimation : IHavokQuantizedAnimation
@@ -90,7 +100,17 @@ public partial class hkaDeltaCompressedSkeletalAnimation : IHavokQuantizedAnimat
 
     int IHavokQuantizedAnimation.PoseCount => m_numberOfPoses;
 
-    HavokQsTransform[] IHavokQuantizedAnimation.DecodePoses() => HavokQuantizedAnimationCodec.Decode(new HavokQuantizedLayout
+    HavokQsTransform[] IHavokQuantizedAnimation.DecodePoses() => HavokQuantizedAnimationCodec.Decode(Layout());
+
+    bool IHavokQuantizedAnimation.ScalePositions(float factor)
+    {
+        HavokQuantizedLayout layout = Layout();
+        HavokQuantizedAnimationCodec.ScalePositions(layout, factor);
+        m_dataBuffer = [.. layout.Data];
+        return true;
+    }
+
+    private HavokQuantizedLayout Layout() => new()
     {
         Codec = HavokQuantizedCodec.Delta,
         TransformTracks = AnimationViews.TransformTracks(this),
@@ -107,7 +127,7 @@ public partial class hkaDeltaCompressedSkeletalAnimation : IHavokQuantizedAnimat
         QuantizedDataIdx = (int)m_quantizedDataIdx,
         QuantizedDataSize = (int)m_quantizedDataSize,
         Data = m_dataBuffer.ToArray()
-    });
+    };
 }
 
 internal static class AnimationViews

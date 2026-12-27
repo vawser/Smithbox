@@ -40,7 +40,7 @@ public sealed class CharacterParamGroups
     /// <summary>LockCamParam camera distance and pivot height of the character's rows</summary>
     public bool LockCamera = true;
 
-    /// <summary>NpcThinkParam combat spacing (BB: near, mid, far, out, arrive distances)</summary>
+    /// <summary>NpcThinkParam combat spacing (DES, DS1R, BB: near, mid, far, out, arrive distances)</summary>
     public bool AiSpacing = true;
 }
 
@@ -57,8 +57,11 @@ public static class CharacterParamScale
     // Camera distance (m) and the camera's pivot height on the target (m): Param Fields (ER).md §3AQ
     public static readonly string[] LockCamFields = { "camDistTarget", "chrOrgOffset_Y" };
 
-    // The only combat spacing NpcThinkParam keeps (BB); elsewhere spacing is in the Lua AI and time act event 760
+    // The combat spacing NpcThinkParam keeps (DES, DS1R, BB); elsewhere it is in the Lua AI and time act event 760
     public static readonly string[] ThinkFields = { "nearDist", "midDist", "farDist", "outDist", "target_ArriveDist", "point_ArriveDist" };
+
+    /// <summary>The attack a behavior row leads to when its refType is 0: refId, or DES's field for attacks alone</summary>
+    private static string AttackIdField(Param.Row row) => row["refId"] != null ? "refId" : "atkParamId";
 
     private static readonly string[] LockCamIdFields = { "lockCameraParamId", "lockCamParamId" };
 
@@ -118,6 +121,13 @@ public static class CharacterParamScale
         npc.Rows.Where(r => string.Equals(rowCharacter(r.ID), source, StringComparison.OrdinalIgnoreCase) &&
                             string.Equals(ModelOf(r, rowCharacter), source, StringComparison.OrdinalIgnoreCase)).ToList();
 
+    /// <summary>
+    ///     Whether the source's own rows already name a second texture set (normalChangeTexChrId), so a copy can't use the
+    ///     field to reach the source's textures
+    /// </summary>
+    public static bool UsesTextureSlot(Param npc, string source, Func<int, string?> rowCharacter) =>
+        SourceRows(npc, source, rowCharacter).Any(r => r["normalChangeTexChrId"] is { } tex && Convert.ToInt32(tex.Value) > 0);
+
     /// <summary>Whether a character number's NpcParam row block is free (for every scale the source's rows use)</summary>
     public static bool RowBlockFree(Param npc, IEnumerable<Param.Row> sourceRows, int sourceNumber, int targetNumber)
     {
@@ -131,8 +141,9 @@ public static class CharacterParamScale
     ///     (normalChangeAnimChrId cleared), body size scaled (P2) and the linked groups planned for the copies (P5),
     ///     every referenced row copied as the source keeps its own.
     /// </summary>
+    /// <param name="sharesTextures">The copy has no textures of its own (<see cref="CharacterCopyPlan.SharesTextures" />)</param>
     public static CharacterParamPlan PlanCopy(IReadOnlyDictionary<string, Param> parameters, string source, string target,
-        Func<int, string?> rowCharacter, float s, CharacterParamGroups groups, bool bodyParams)
+        Func<int, string?> rowCharacter, float s, CharacterParamGroups groups, bool bodyParams, bool sharesTextures = true)
     {
         var plan = new CharacterParamPlan();
         if (!parameters.TryGetValue("NpcParam", out var npc))
@@ -147,7 +158,7 @@ public static class CharacterParamScale
             if (MoveRowId(row.ID, sourceNumber, targetNumber) is not { } id || npc[id] != null)
                 continue;
             var copy = new ParamRowCopy { Param = "NpcParam", Source = row, NewId = id };
-            if (row["normalChangeTexChrId"] is { } tex && Convert.ToInt32(tex.Value) <= 0)
+            if (sharesTextures && row["normalChangeTexChrId"] is { } tex && Convert.ToInt32(tex.Value) <= 0)
                 copy.Fields["normalChangeTexChrId"] = sourceNumber;
             if (row["normalChangeAnimChrId"] != null)
                 copy.Fields["normalChangeAnimChrId"] = -1;
@@ -229,15 +240,16 @@ public static class CharacterParamScale
                 continue;
             }
 
-            // Copy the variation: IDs move with it when they are (base + variation) × 1000 + judge
+            // Copy the variation: IDs move with it when they are (base + variation) × 1000 + judge. DES keeps some
+            // variations under two bases (100000 and 200000)
             var bases = rows.Select(r => r.ID / 1000 - variation).Distinct().ToList();
-            if (bases.Count != 1 || rows.Any(r => r.ID < 0))
+            if (bases.Count != 1 && bases.Any(b => b <= 0 || b % 100000 != 0) || rows.Any(r => r.ID < 0))
             {
                 plan.Summary.Add($"BehaviorParam variation {variation} is shared but its row IDs don't follow it; its attacks are left");
                 continue;
             }
 
-            var newVariation = ids.FreeVariation(rowsByVariation.Keys, npc, bases[0], variationStart?.Invoke(variation) ?? variation);
+            var newVariation = ids.FreeVariation(rowsByVariation.Keys, npc, bases, variationStart?.Invoke(variation) ?? variation);
             foreach (var row in rows)
             {
                 var copy = new ParamRowCopy
@@ -264,7 +276,7 @@ public static class CharacterParamScale
         {
             if (myRows.Contains(row) || row["refType"] is not { } t || Convert.ToInt32(t.Value) != 0)
                 continue;
-            var id = Convert.ToInt32(row["refId"]!.Value.Value);
+            var id = Convert.ToInt32(row[AttackIdField(row)]!.Value.Value);
             users[id] = users.GetValueOrDefault(id) + 1;
         }
         foreach (var bullet in parameters.Where(p => p.Key is "BulletParam" or "Bullet").Select(p => p.Value))
@@ -278,7 +290,7 @@ public static class CharacterParamScale
         {
             if (Convert.ToInt32(row["refType"]!.Value.Value) != 0)
                 continue;
-            var atkId = Convert.ToInt32(row["refId"]!.Value.Value);
+            var atkId = Convert.ToInt32(row[AttackIdField(row)]!.Value.Value);
             if (atkId <= 0 || attack[atkId] is not { } atk)
                 continue;
 
@@ -308,9 +320,9 @@ public static class CharacterParamScale
                 continue;
             // Point this character's behavior row at the copy
             if (copy != null)
-                copy.Fields["refId"] = target;
+                copy.Fields[AttackIdField(row)] = target;
             else
-                plan.Edits.Add(new ParamFieldEdit("BehaviorParam", row, "refId", target));
+                plan.Edits.Add(new ParamFieldEdit("BehaviorParam", row, AttackIdField(row), target));
         }
 
         plan.Summary.Add($"AtkParam_Npc: {plan.AttackRows} attacks ({plan.AttackForks} copied, as other characters use them)" +
@@ -427,7 +439,7 @@ public static class CharacterParamScale
         ///     The first variation number after <paramref name="after" /> (so it stays beside the character's own:
         ///     41000 → 41001) that no behavior row or NpcParam row uses and whose ID block is free
         /// </summary>
-        public int FreeVariation(IEnumerable<int> variations, Param npc, int idBase, int after)
+        public int FreeVariation(IEnumerable<int> variations, Param npc, IReadOnlyList<int> idBases, int after)
         {
             if (TakenVariations == null)
             {
@@ -437,7 +449,7 @@ public static class CharacterParamScale
                         TakenVariations.Add(Convert.ToInt32(v.Value));
             }
 
-            var blocks = Of("BehaviorParam").Select(id => id / 1000 - idBase).ToHashSet();
+            var blocks = Of("BehaviorParam").SelectMany(id => idBases.Select(b => id / 1000 - b)).ToHashSet();
             var candidate = after + 1;
             while (TakenVariations.Contains(candidate) || blocks.Contains(candidate))
                 candidate++;

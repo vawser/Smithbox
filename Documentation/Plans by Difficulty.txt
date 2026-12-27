@@ -7,8 +7,6 @@
 #----------------------------------------------------
 # Medium
 #----------------------------------------------------
-- [Model] Character Scale: add support for DES, DS1R
-    - hk55/hk2015 clip writers now exist; needs HavokFieldScale rules, FLVER0 scaling (DES), param mapping
 - [Animation] Add direct conversion tool so clips can be converted to other Havok formats
     - Per-version clip writers and the Retarget tool exist; mostly a new UI around them
 - [Cutscene] Subtitles: timing cuts for sounds that play partly in cut X and continue in cut Y

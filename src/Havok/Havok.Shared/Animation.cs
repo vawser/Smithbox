@@ -125,6 +125,12 @@ public interface IHavokQuantizedAnimation : IHavokAnimation
     /// </summary>
     HavokQsTransform[] DecodePoses(Func<int, HavokQsTransform>? referencePose) => DecodePoses();
 
+    /// <summary>
+    /// Multiplies every track's position by <paramref name="factor" /> in the stored data, exactly. False, with nothing
+    /// changed, for a codec that can't do it.
+    /// </summary>
+    bool ScalePositions(float factor) => false;
+
     /// <summary>The float tracks, frame-major like the poses. Empty for codecs without them.</summary>
     float[] DecodeFloats() => [];
 }

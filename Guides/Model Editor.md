@@ -6,7 +6,8 @@ weapons use) and meshes, and see the result in a 3D view.
 
 **Games:** All supported games. Some tools only appear for some games:
 - **Make Variant...** (a recoloured copy of an asset): Elden Ring, Elden Ring: Nightreign and Armored Core VI: Fires of Rubicon.
-- **Scale Character...**: Dark Souls III, Bloodborne, Sekiro: Shadows Die Twice, Elden Ring, Armored Core VI and Nightreign.
+- **Scale Character...**: Demon's Souls, Dark Souls: Remastered, Dark Souls III, Bloodborne, Sekiro: Shadows Die Twice,
+  Elden Ring, Armored Core VI and Nightreign.
 - **Grass**: Sekiro, Elden Ring, Armored Core VI and Nightreign. **Edges** (grapple points and ledges): Sekiro only.
 - The Character Preview's **Masks** tab is not available in Dark Souls II or Dark Souls II: Scholar of the First Sin.
 

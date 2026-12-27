@@ -18,6 +18,9 @@ public enum HavokScaleOp
     /// <summary>A vector's X, Y, Z × s; W kept (a tag, a turn or padding)</summary>
     Xyz,
 
+    /// <summary>A float × s when it is above 0: a negative one means unset</summary>
+    PositiveLength,
+
     /// <summary>All four components × s</summary>
     Xyzw,
 
@@ -46,7 +49,7 @@ public enum HavokScaleOp
 /// <summary>One field to scale: on objects of a class (by its name in every SDK), a path of fields below it</summary>
 /// <param name="Path">
 ///     Field names from the class, "[]" after a list or array to go through its items:
-///     <c>m_referencePose[].m_translation</c>
+///     <c>m_referencePose[].m_translation</c>. "[4]" goes through that item only.
 /// </param>
 /// <param name="Power">The power of length the value goes with: 2 an area, 3 a volume or mass, 5 an inertia; 0 kept</param>
 public sealed record HavokScaleRule(string ClassName, string Path, HavokScaleOp Op, int Power = 1);
@@ -83,8 +86,10 @@ public static class HavokFieldScale
     private static int ApplyPath(object owner, string[] path, int at, HavokScaleOp op, float scale)
     {
         var segment = path[at];
-        var isList = segment.EndsWith("[]", StringComparison.Ordinal);
-        var name = isList ? segment[..^2] : segment;
+        var bracket = segment.IndexOf('[');
+        var isList = bracket >= 0;
+        var name = isList ? segment[..bracket] : segment;
+        var only = isList && int.TryParse(segment.AsSpan(bracket + 1, segment.Length - bracket - 2), out var index) ? index : -1;
         var field = FindField(owner.GetType(), name);
         if (field == null)
             return 0;
@@ -103,7 +108,7 @@ public static class HavokFieldScale
             for (var i = 0; i < list.Count; i++)
             {
                 var item = list[i];
-                if (item == null)
+                if (item == null || only >= 0 && i != only)
                     continue;
 
                 if (last)
@@ -153,6 +158,9 @@ public static class HavokFieldScale
             case float f when op == HavokScaleOp.Length:
                 scaled = Mul(f, s);
                 return true;
+            case float f when op == HavokScaleOp.PositiveLength:
+                scaled = f > 0 ? Mul(f, s) : f;
+                return f > 0;
             case Vector4 v:
                 scaled = op switch
                 {
