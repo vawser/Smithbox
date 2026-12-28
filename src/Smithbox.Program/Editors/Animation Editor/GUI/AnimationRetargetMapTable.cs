@@ -14,6 +14,8 @@ namespace StudioCore.Editors.AnimationEditor;
 /// combo to pick one by hand, and how it was matched. Shared by the Retarget tool and the FBX tool's retarget import.
 /// A pick (target bone name → source bone name, "" for none) and Clear Picks are reported to the owner, which keeps
 /// them in its preset and maps again.
+/// The Convert tool maps the other way (the open character is the source): with targetIsOpen false, a row selects the
+/// open character's bone it follows.
 /// </summary>
 public class AnimationRetargetMapTable
 {
@@ -28,9 +30,10 @@ public class AnimationRetargetMapTable
     }
 
     public void Display(AnimationEditorView view, RetargetMap map, HavokSkeletonData source, HavokSkeletonData target,
-        IReadOnlyDictionary<string, string> picks, Action<string, string> onPick, Action onClearPicks)
+        IReadOnlyDictionary<string, string> picks, Action<string, string> onPick, Action onClearPicks,
+        bool targetIsOpen = true, string? tooltip = null)
     {
-        GUI.SimpleHeader(LOC.Get("ANIM_Retarget_Map"), LOC.Get("ANIM_Retarget_Map_TT"));
+        GUI.SimpleHeader(LOC.Get("ANIM_Retarget_Map"), tooltip ?? LOC.Get("ANIM_Retarget_Map_TT"));
         ImGui.TextDisabled(LOC.Get("ANIM_Retarget_Map_Summary", map.MappedCount, target.BoneCount,
             map.Count(RetargetMatch.Exact), map.Count(RetargetMatch.Name), map.Count(RetargetMatch.Mirror),
             map.Count(RetargetMatch.Manual)));
@@ -76,8 +79,10 @@ public class AnimationRetargetMapTable
             ImGui.TableNextRow();
             ImGui.TableSetColumnIndex(0);
             var indent = new string(' ', Math.Min(depth[t], 20));
-            if (ImGui.Selectable($"{indent}{target.Names[t]}##{Id}Target{t}", view.IsBoneSelected(t)))
-                view.SelectBone(t);
+            // The row selects the open character's bone: the target bone, or (Convert) the source bone it follows
+            var open = targetIsOpen ? t : s;
+            if (ImGui.Selectable($"{indent}{target.Names[t]}##{Id}Target{t}", open >= 0 && view.IsBoneSelected(open)) && open >= 0)
+                view.SelectBone(open);
 
             ImGui.TableSetColumnIndex(1);
             ImGui.SetNextItemWidth(-1);

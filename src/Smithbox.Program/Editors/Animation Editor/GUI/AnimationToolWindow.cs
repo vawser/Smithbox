@@ -6,7 +6,7 @@ namespace StudioCore.Editors.AnimationEditor;
 
 /// <summary>
 /// The Animation Editor's Tools window (see Claude/Documentation/UI.md (Tools window conventions)):
-/// Animation → Clip, Root Motion, Batch, Retarget; Transform → Layers, Bones, Constraints, Pose Library; Preview → Character Preview (Configuration, Equipment); Data → FBX; Viewport →
+/// Animation → Clip, Root Motion, Batch, Retarget; Transform → Layers, Bones, Constraints, Pose Library; Preview → Character Preview (Configuration, Equipment); Data → FBX, Convert; Viewport →
 /// Grid Configuration (the shared ViewportGridTool, saved in InterfaceSettings.Interface_AnimationEditor_Grids).
 /// </summary>
 public class AnimationToolWindow
@@ -52,6 +52,7 @@ public class AnimationToolWindow
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Data"));
 
         View.FbxTool.OnToolWindow();
+        View.ConvertTool.OnToolWindow();
 
         // Viewport
         ToolSections.Category(LOC.Get("EDITOR_ToolCategory_Viewport"));

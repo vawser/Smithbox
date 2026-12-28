@@ -14,7 +14,6 @@
 # Map Editor TODO
 #----------------------------------------------------
 - Character Port: support porting characters
-- Snap to Floor: add option to snap to last mesh/col that the trace touches, rather than only the first
 
 #----------------------------------------------------
 # Model Editor TODO
@@ -48,8 +47,6 @@
 #----------------------------------------------------
 # Animation Editor TODO
 #----------------------------------------------------
-- Add Character Preview (replace Weapon Assignment)
-- Add direct conversion tool so clips can be converted to other Havok formats
 
 #----------------------------------------------------
 # Time Act Editor TODO

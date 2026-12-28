@@ -268,6 +268,13 @@ public sealed class AnimationRetargetPreset
         Path.Join(project.Descriptor.ProjectPath, ".smithbox", "Animations", "Retarget", $"{sourceGame}_{sourceSet}-{targetSet}.json");
 
     /// <summary>
+    ///     The preset of the Convert tool, which maps the other way: the open character's set (the source) onto a
+    ///     character of another game or project (the target), so its keys are that character's bone names.
+    /// </summary>
+    public static string PathForConvert(ProjectEntry project, string sourceSet, ProjectType targetGame, string targetSet) =>
+        Path.Join(project.Descriptor.ProjectPath, ".smithbox", "Animations", "Convert", $"{sourceSet}-{targetGame}_{targetSet}.json");
+
+    /// <summary>
     ///     The preset for a skeleton read from an interchange file (FBX tool, F3), by a key of its joints (<see cref="FileSkeletonKey" />):
     ///     every file of the same rig (all Mixamo downloads, say) shares one bone map per target set.
     /// </summary>

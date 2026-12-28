@@ -45,6 +45,7 @@ public class AnimationEditorView
     public AnimationRootMotionTool RootMotionTool;
     public AnimationBatchTool BatchTool;
     public AnimationRetargetTool RetargetTool;
+    public AnimationConvertTool ConvertTool;
     public AnimationTransitionTool TransitionTool;
     public AnimationFbxTool FbxTool;
     public AnimationConfigurationTool ConfigurationTool;
@@ -189,6 +190,7 @@ public class AnimationEditorView
         RootMotionTool = new AnimationRootMotionTool(this);
         BatchTool = new AnimationBatchTool(this);
         RetargetTool = new AnimationRetargetTool(this);
+        ConvertTool = new AnimationConvertTool(this);
         TransitionTool = new AnimationTransitionTool(this);
         FbxTool = new AnimationFbxTool(this);
         ConfigurationTool = new AnimationConfigurationTool(this);
@@ -408,6 +410,7 @@ public class AnimationEditorView
         FinishLoading();
         FinishGravityCheck();
         RetargetTool.Update();
+        ConvertTool.Update();
 
         // Clips taken out by an undo (a new ID taken back) leave the batch, and the selection
         BatchClips.RemoveAll(c => Bank.Character?.Clips.Contains(c) != true);
@@ -476,6 +479,7 @@ public class AnimationEditorView
         SkeletonOverlay.Clear();
         ViewportWindow.Dispose();
         RetargetTool.Dispose();
+        ConvertTool.Dispose();
         Bank.Dispose();
     }
 
