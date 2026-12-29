@@ -645,7 +645,9 @@ public class ModelContainer : ObjectContainer
     // Every preview made for this model, released when it is unloaded
     private readonly List<ResourceHandle<FlverResource>> _previews = new();
 
-    private int _previewCount;
+    // Shared by all containers, so a preview's name is never one another container made: Create mode's draft has
+    // its template's name, and the template may have previews of its own
+    private static int _previewCount;
 
     // When the model was last edited without a preview made since, or null if the drawables are up to date
     private DateTime? _previewStaleSince;

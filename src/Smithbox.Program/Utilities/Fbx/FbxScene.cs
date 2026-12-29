@@ -131,7 +131,7 @@ public sealed class FbxModel
 ///     transform at a time; <see cref="World" /> up its parents. Matrices are System.Numerics (row vectors).
 ///     See Claude/Documentation/Animation Editor Analysis.md §14.3.
 /// </summary>
-public sealed class FbxScene
+public sealed partial class FbxScene
 {
     public int Version;
     public string Creator = "";
@@ -333,6 +333,9 @@ public sealed class FbxScene
         }
 
         scene.OtherInheritTypes = scene.Models.Values.Count(m => (int)m.Number("InheritType", 1) != 1);
+
+        // Meshes, materials, textures and skins (FbxScene.Geometry.cs)
+        scene.ReadGeometry(objects, doc.Find("Connections"), templates);
         return scene;
     }
 
