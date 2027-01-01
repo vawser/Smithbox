@@ -4,7 +4,6 @@ It provides a database-like model for editing game data, and 3D editors for maps
 
 # Limitation
 Do not delete files or folders. Instead move them to the .archive folder.
-Do not create or force-push git commits.
 
 # UI
 Do not use ImGuiInputTextFlags.EnterReturnsTrue: it confuses users, since an edit is lost when they click away instead of pressing Enter.
