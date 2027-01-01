@@ -1,5 +1,6 @@
 using Silk.NET.SDL;
 using StudioCore.Keybinds;
+using StudioCore.Renderer;
 using StudioCore.Utilities;
 using System.Collections.Generic;
 using System.Numerics;
@@ -61,6 +62,13 @@ public static class FirstPersonMouse
         if (!IsCaptured)
             return Vector2.Zero;
 
+        // The OS window of a popped-out editor goes when the editor docks back: the capture ends with it
+        if (Window == null || !Window.Exists)
+        {
+            Release();
+            return Vector2.Zero;
+        }
+
         ClaimedThisFrame = true;
 
         // Every mouse event's motion since the last frame, however long the frame took
@@ -92,10 +100,16 @@ public static class FirstPersonMouse
         // Off before the warp, which relative mode would only note rather than carry out
         sdl.SetRelativeMouseMode(SdlBool.False);
 
-        if (Window != null)
+        if (Window != null && Window.Exists)
         {
             sdl.SetWindowGrab(Window.SdlWindowHandle, SdlBool.False);
-            sdl.WarpMouseInWindow(Window.SdlWindowHandle, (int)RestorePosition.X, (int)RestorePosition.Y);
+
+            // The restore position is InputManager's: desktop coordinates with multi-viewports (Vulkan), the main
+            // window's own on OpenGL
+            if (PlatformViewports.IsBackendRunning)
+                sdl.WarpMouseGlobal((int)RestorePosition.X, (int)RestorePosition.Y);
+            else
+                sdl.WarpMouseInWindow(Window.SdlWindowHandle, (int)RestorePosition.X, (int)RestorePosition.Y);
         }
 
         sdl.ShowCursor(1);

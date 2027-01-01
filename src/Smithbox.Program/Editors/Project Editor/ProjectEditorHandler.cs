@@ -29,7 +29,24 @@ public class ProjectEditorHandler : IDisposable
 {
     public ProjectEntry Project;
 
+    /// <summary>
+    /// The editor the user is working in: the one shown, or with an editor popped out, the one whose window has the
+    /// keyboard (<see cref="ProjectOrchestrator.KeyboardOwnerId"/>). Kept when the Project Editor is shown.
+    /// </summary>
     public EditorScreen? FocusedEditor;
+
+    /// <summary>
+    /// The editors drawn this frame, the main host's first and then the popped-out ones. Their viewports are
+    /// rendered and told about resizes (<see cref="EditorStub.Draw"/>). Refilled by <see cref="ProjectEntry.Update"/>.
+    /// </summary>
+    public readonly List<EditorScreen> DrawnEditors = new();
+
+    /// <summary>
+    /// The shown editor of a type: the one worked in, else one drawn this frame (popped out beside it), else null. For
+    /// checks that used to ask only for <see cref="FocusedEditor"/>, which a popped-out editor beside it isn't.
+    /// </summary>
+    public T? ShownEditor<T>() where T : class, EditorScreen
+        => FocusedEditor as T ?? DrawnEditors.OfType<T>().FirstOrDefault();
 
     // The data and editor fields below are made in InitializeData / InitializeEditors, and stay null for an editor
     // the project has turned off (callers check for that)

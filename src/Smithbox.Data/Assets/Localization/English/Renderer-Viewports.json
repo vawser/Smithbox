@@ -1,0 +1,8 @@
+{
+  "Entries": [
+    { "Key": "RVP_Window_Created", "Text": "Opened an OS window for ImGui viewport {0} at ({1}, {2}), {3} x {4}, flags {5}." },
+    { "Key": "RVP_Window_Destroyed", "Text": "Closed the OS window of ImGui viewport {0}." },
+    { "Key": "RVP_Swapchain_Failed", "Text": "Could not create a swapchain for the OS window of ImGui viewport {0}: it stays blank." },
+    { "Key": "RVP_Callback_Failed", "Text": "The multi-viewport backend failed in {0}." }
+  ]
+}

@@ -129,7 +129,8 @@ public partial class FirstPersonTool
         WantsViewportFocus = true;
         LastWalkFrame = ImGui.GetFrameCount();
 
-        FirstPersonMouse.Capture(Smithbox.Instance._context.Window, ViewportCentre(viewport), WalkKeys);
+        // In the OS window the viewport is on, whose coordinates FirstPersonMouse takes
+        FirstPersonMouse.Capture(viewport.OsWindow, viewport.ToWindowPoint(ViewportCentre(viewport)), WalkKeys);
 
         PlaceCamera();
         UpdateDrawing();
@@ -191,7 +192,8 @@ public partial class FirstPersonTool
         Controller.Settings = MoveSettings;
 
         var camera = viewport.ViewportCamera;
-        var centre = ViewportCentre(viewport);
+        // In the coordinates of the OS window the viewport is on, as FirstPersonMouse takes it
+        var centre = viewport.ToWindowPoint(ViewportCentre(viewport));
 
         // Alt-tabbing away gives the mouse back
         if (FirstPersonMouse.IsCaptured && !window.Focused)

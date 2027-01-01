@@ -132,8 +132,8 @@ public class HavokViewHandler
             }
 
             Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
-            ImGui.SetNextWindowClass(ref Editor.EditorDockGroup);
-            if (ImGui.Begin($@"{displayTitle}###{(Editor.BehaviorMode ? "BehaviorHavokView" : "HavokEditorView")}##{view.ViewIndex}", GUI.GetDisplayViewWindowFlags()))
+            Docking.SetNextWindowClass(Editor.EditorDockGroup, view.ViewIndex);
+            if (ImGui.Begin($@"{displayTitle}###{(Editor.BehaviorMode ? "BehaviorHavokView" : "HavokEditorView")}##{view.ViewIndex}", GUI.GetDisplayViewWindowFlags() | Docking.WindowFlags(view.ViewIndex)))
             {
                 if (ImGui.IsItemClicked(ImGuiMouseButton.Left))
                 {

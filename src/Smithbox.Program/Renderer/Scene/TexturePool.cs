@@ -985,13 +985,13 @@ public class TexturePool
                 }
 
                 // Ignore for Icon Preview
-                if (curProject.Handler.FocusedEditor is ParamEditorScreen)
+                if (curProject.Handler.ShownEditor<ParamEditorScreen>() != null)
                 {
                     checkPow = false;
                 }
 
                 // Ignore for Texture Viewer
-                if (curProject.Handler.FocusedEditor is TextureViewerScreen)
+                if (curProject.Handler.ShownEditor<TextureViewerScreen>() != null)
                 {
                     checkPow = false;
                 }

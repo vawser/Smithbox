@@ -59,6 +59,12 @@ public static class InputManager
     private static string KeybindPath = "";
     private static string MousebindPath = "";
 
+    /// <summary>
+    /// The mouse in ImGui's coordinates: desktop coordinates on Vulkan, where ImGui has multi-viewports (the main
+    /// window's client position plus the position in it, or anywhere on the desktop over a popped-out window), and
+    /// the main window's client coordinates on OpenGL. Compare it with ImGui positions; subtract the OS window's
+    /// origin (PlatformViewports.GetOrigin) to warp or grab the mouse in that window.
+    /// </summary>
     public static Vector2 MousePosition => _mouseCurrent.Position;
     public static Vector2 MouseDelta => _mouseCurrent.Delta;
     public static float MouseWheelDelta => _mouseCurrent.WheelDelta;
@@ -213,6 +219,13 @@ public static class InputManager
     /// </summary>
     public static IReadOnlySet<KeybindID> BlockedActions { get; set; }
 
+    /// <summary>
+    /// While true, every keybind action reads as up. Set by EditorStub around an editor that doesn't own the keyboard
+    /// when more than one editor is drawn (a popped-out editor beside the main one), so Ctrl+S, Ctrl+Z and the rest
+    /// reach only the editor being worked in. Mouse bindings and ImGui's own input are not affected.
+    /// </summary>
+    public static bool SuppressShortcuts { get; set; }
+
     // Actions that read as up for the rest of one frame (Consume)
     private static readonly HashSet<KeybindID> _consumed = new();
     private static int _consumedFrame = -1;
@@ -236,7 +249,8 @@ public static class InputManager
     private static bool IsBlocked(KeybindID action)
         => (ExclusiveActions != null && !ExclusiveActions.Contains(action))
         || (BlockedActions != null && BlockedActions.Contains(action))
-        || (_consumedFrame == Hexa.NET.ImGui.ImGui.GetFrameCount() && _consumed.Contains(action));
+        || (_consumedFrame == Hexa.NET.ImGui.ImGui.GetFrameCount() && _consumed.Contains(action))
+        || SuppressShortcuts;
 
     public static bool IsDown(KeybindID action)
     {

@@ -60,8 +60,9 @@ public class ProjectEntry
 
     public void Draw(GraphicsDevice device, CommandList cl)
     {
-        // The Project Editor covers the host area, so the last editor's viewport would render unseen behind it
-        var editorShown = Smithbox.Orchestrator?.ResolveActiveEditor() != null;
+        // The Project Editor covers the host area, so the last editor's viewport would render unseen behind it,
+        // unless editors are popped out, whose windows are drawn beside it
+        var editorShown = Smithbox.Orchestrator?.ResolveActiveEditor() != null || Handler?.DrawnEditors.Count > 0;
 
         if (Handler != null && !editorShown)
         {
@@ -83,12 +84,28 @@ public class ProjectEntry
 
     /// <param name="activeEditor">The editor the editor host shows, or null when the Project Editor is shown</param>
     /// <param name="commands">This frame's editor command, already used to pick <paramref name="activeEditor"/></param>
-    public void Update(float dt, EditorEntry? activeEditor, string[]? commands)
+    /// <param name="poppedOut">The popped-out editors to draw in their own windows (never the active one)</param>
+    /// <param name="keyboardOwnerId">The editor that gets the keyboard shortcuts when more than one is drawn</param>
+    public void Update(float dt, EditorEntry? activeEditor, string[]? commands,
+        IReadOnlyList<EditorEntry>? poppedOut = null, string? keyboardOwnerId = null)
     {
-        // Only the shown editor is drawn, as only the selected tab was when the editors were docked tabs
-        if (Handler != null && activeEditor != null)
+        Handler?.DrawnEditors.Clear();
+
+        // Only the shown editor is drawn, as only the selected tab was when the editors were docked tabs, plus
+        // any popped out. Each takes the command that is for it.
+        if (Handler != null)
         {
-            activeEditor.Display(Handler, dt, commands);
+            var popOutCount = poppedOut?.Count ?? 0;
+            var drawnCount = (activeEditor != null ? 1 : 0) + popOutCount;
+
+            // With one editor drawn it has the keyboard, as before; with more, only the one being worked in
+            bool Owns(EditorEntry entry) => drawnCount <= 1 || entry.Id == keyboardOwnerId;
+
+            if (activeEditor != null)
+                activeEditor.Display(Handler, dt, commands, false, Owns(activeEditor));
+
+            for (var i = 0; i < popOutCount; i++)
+                poppedOut![i].Display(Handler, dt, commands, true, Owns(poppedOut[i]));
         }
 
         // Map and model loads run in the background: their queues and finished selections are handled whichever
@@ -500,13 +517,16 @@ public class ProjectEntry
             {
                 using var automatic = GameReadGuard.AutomaticSave();
 
+                // The editors shown: the focused one and any drawn beside it (popped out), as each may have edits
+                bool Shown(Func<EditorScreen?, bool> match) => match(Handler.FocusedEditor) || Handler.DrawnEditors.Any(match);
+
                 try
                 {
                     Smithbox.Log(this, LOC.Get("PROJECT_Setup_AutoSave_Triggered"));
 
                     if (CFG.Current.Project.Project_Automatic_Save_Include_Map_Editor)
                     {
-                        if (Handler.MapEditor != null && Handler.FocusedEditor is MapEditorScreen)
+                        if (Handler.MapEditor != null && Shown(e => e is MapEditorScreen))
                         {
                             Handler.MapEditor.Save(true);
                         }
@@ -514,7 +534,7 @@ public class ProjectEntry
 
                     if (CFG.Current.Project.AutomaticSave_ModelEditor)
                     {
-                        if (Handler.ModelEditor != null && Handler.FocusedEditor is ModelEditorScreen)
+                        if (Handler.ModelEditor != null && Shown(e => e is ModelEditorScreen))
                         {
                             Handler.ModelEditor.Save(true);
                         }
@@ -523,8 +543,8 @@ public class ProjectEntry
                     // The Projectile Editor edits the Param Editor's params, so they are saved while it is shown too.
                     // The FaceGen Editor is left out: its param edits are saved only when the user saves them.
                     if (CFG.Current.Project.Project_Automatic_Save_Include_Param_Editor &&
-                        Handler.FocusedEditor is ParamEditorScreen
-                            or StudioCore.Editors.ProjectileEditor.ProjectileEditorScreen)
+                        Shown(e => e is ParamEditorScreen
+                            or StudioCore.Editors.ProjectileEditor.ProjectileEditorScreen))
                     {
                         if (Handler.ParamEditor != null)
                         {
@@ -532,7 +552,7 @@ public class ProjectEntry
                         }
                     }
 
-                    if (CFG.Current.Project.Project_Automatic_Save_Include_Text_Editor && Handler.FocusedEditor is TextEditorScreen)
+                    if (CFG.Current.Project.Project_Automatic_Save_Include_Text_Editor && Shown(e => e is TextEditorScreen))
                     {
                         if (Handler.TextEditor != null)
                         {
@@ -541,7 +561,7 @@ public class ProjectEntry
                         }
                     }
 
-                    if (CFG.Current.Project.Project_Automatic_Save_Include_Gparam_Editor && Handler.FocusedEditor is GparamEditorScreen)
+                    if (CFG.Current.Project.Project_Automatic_Save_Include_Gparam_Editor && Shown(e => e is GparamEditorScreen))
                     {
                         if (Handler.GparamEditor != null)
                         {
@@ -549,7 +569,7 @@ public class ProjectEntry
                         }
                     }
 
-                    if (CFG.Current.Project.Project_Automatic_Save_Include_Material_Editor && Handler.FocusedEditor is MaterialEditorScreen)
+                    if (CFG.Current.Project.Project_Automatic_Save_Include_Material_Editor && Shown(e => e is MaterialEditorScreen))
                     {
                         if (Handler.MaterialEditor != null)
                         {
@@ -558,7 +578,7 @@ public class ProjectEntry
                     }
 
                     // Gated by HavokEditor_Allow_Automatic_Save within the editor
-                    if (Handler.FocusedEditor is HavokEditorScreen)
+                    if (Shown(e => e is HavokEditorScreen))
                     {
                         if (Handler.HavokEditor != null)
                         {
@@ -567,19 +587,19 @@ public class ProjectEntry
                     }
 
                     // Gated by FxEditor_Allow_Automatic_Save within the editor
-                    if (Handler.FocusedEditor is FxEditorScreen)
+                    if (Shown(e => e is FxEditorScreen))
                     {
                         Handler.FxEditor?.SaveAll(true);
                     }
 
                     // Gated by BehaviorEditor_Allow_Automatic_Save within the editor
-                    if (Handler.FocusedEditor is BehaviorEditorScreen)
+                    if (Shown(e => e is BehaviorEditorScreen))
                     {
                         Handler.BehaviorEditor?.Save(true);
                     }
 
                     // Gated by EmevdEditor_Allow_Automatic_Save within the editor
-                    if (Handler.FocusedEditor is EmevdEditorScreen)
+                    if (Shown(e => e is EmevdEditorScreen))
                     {
                         Handler.EmevdEditor?.Save(true);
                     }

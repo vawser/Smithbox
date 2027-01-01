@@ -76,6 +76,9 @@ public class VulkanGraphicsContext : IGraphicsContext
         _imGuiRenderer = new VulkanImGuiRenderer(_gd, _gd.SwapchainFramebuffer.OutputDescription,
             RenderSettings.Graphics.GFX_Display_Width,
             RenderSettings.Graphics.GFX_Display_Height, ColorSpaceHandling.Legacy);
+
+        // ImGui windows can leave the main window as OS windows of their own (UI Flexibility Plan.md section 8)
+        _imGuiRenderer.EnableViewports(_window);
     }
 
     public void Draw(ProjectOrchestrator projectManager)
@@ -121,8 +124,19 @@ public class VulkanGraphicsContext : IGraphicsContext
             }
         }
 
+        // Before the command list is made: freeing closed windows and resizing swapchains wait for the device, which
+        // resets the frames' command pools
+        _imGuiRenderer.PrepareFrame();
+
         CommandList mainWindowCommandList = _gd.ResourceFactory.CreateCommandList(QueueType.Graphics);
         mainWindowCommandList.Name = "MainWindow";
+
+        // Frame order with multi-viewports: every other OS window's swapchain is cleared first (nothing is recorded
+        // when there is none), then the main one as before; the editors' viewports composite into the window their
+        // ImGui window is on; ImGui draws the main window's draw data, then each other window's; one submit; the main
+        // swapchain is presented, then the others.
+        _imGuiRenderer.BeginFrame(mainWindowCommandList);
+
         mainWindowCommandList.SetFramebuffer(_gd.SwapchainFramebuffer);
         mainWindowCommandList.ClearColorTarget(0, new RgbaFloat(0.176f, 0.176f, 0.188f, 1.0f));
         mainWindowCommandList.ClearDepthStencil(0.0f);
@@ -139,6 +153,7 @@ public class VulkanGraphicsContext : IGraphicsContext
         SceneRenderer.SubmitPostDrawCommandLists();
 
         _gd.SwapBuffers();
+        _imGuiRenderer.PresentViewports();
 
     }
 

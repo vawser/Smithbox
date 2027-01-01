@@ -1,0 +1,11 @@
+{
+  "Entries": [
+    { "Key": "POPOUT_Menu_Pop_Out", "Text": "Pop Out" },
+    { "Key": "POPOUT_Menu_Pop_Out_TT", "Text": "Shows this editor in its own window, which you can move to another monitor and resize. The main window then shows the editor you had open before." },
+    { "Key": "POPOUT_Menu_Dock_Back", "Text": "Dock Back" },
+    { "Key": "POPOUT_Menu_Dock_Back_TT", "Text": "Puts this editor back in the main window. Closing its window does the same." },
+    { "Key": "POPOUT_Menu_Focus_Window", "Text": "Focus Window" },
+    { "Key": "POPOUT_Menu_Focus_Window_TT", "Text": "Brings this editor's window to the front. Clicking its button does the same." },
+    { "Key": "POPOUT_Rail_Popped_Out", "Text": "In its own window: click to bring it to the front, right-click to dock it back." }
+  ]
+}

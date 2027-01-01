@@ -200,7 +200,8 @@ public sealed class LuaFirstPerson : IViewportWalker
         WalkViewport = viewport;
         WantsViewportFocus = true;
         LastWalkFrame = ImGui.GetFrameCount();
-        FirstPersonMouse.Capture(Smithbox.Instance._context.Window, ViewportCentre(viewport), WalkKeys);
+        // In the OS window the viewport is on, whose coordinates FirstPersonMouse takes
+        FirstPersonMouse.Capture(viewport.OsWindow, viewport.ToWindowPoint(ViewportCentre(viewport)), WalkKeys);
         SkipActionsThisFrame = true;
 
         PlaceTargetAndCamera();
@@ -266,7 +267,8 @@ public sealed class LuaFirstPerson : IViewportWalker
 
         LastWalkFrame = ImGui.GetFrameCount();
         var camera = viewport.ViewportCamera;
-        var centre = ViewportCentre(viewport);
+        // In the coordinates of the OS window the viewport is on, as FirstPersonMouse takes it
+        var centre = viewport.ToWindowPoint(ViewportCentre(viewport));
 
         // Alt-tabbing away gives the mouse back
         if (FirstPersonMouse.IsCaptured && !window.Focused)

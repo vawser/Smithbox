@@ -133,8 +133,8 @@ public class FileViewHandler
             }
 
             Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
-            ImGui.SetNextWindowClass(ref GUI.DockGroup_FileBrowser);
-            if (ImGui.Begin($@"{displayTitle}###FileBrowserView##{view.ViewIndex}", GUI.GetInnerWindowFlags()))
+            Docking.SetNextWindowClass(GUI.DockGroup_FileBrowser, view.ViewIndex);
+            if (ImGui.Begin($@"{displayTitle}###FileBrowserView##{view.ViewIndex}", GUI.GetInnerWindowFlags() | Docking.WindowFlags(view.ViewIndex)))
             {
                 if (ImGui.IsItemClicked(ImGuiMouseButton.Left))
                 {

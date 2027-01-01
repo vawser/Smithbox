@@ -117,8 +117,8 @@ public class EsdViewHandler
                 displayTitle = LOC.Get("EDITOR_Active_View");
 
             Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
-            ImGui.SetNextWindowClass(ref GUI.DockGroup_EsdEditor);
-            if (ImGui.Begin($@"{displayTitle}###EsdEditorView##{view.ViewIndex}", GUI.GetInnerWindowFlags()))
+            Docking.SetNextWindowClass(GUI.DockGroup_EsdEditor, view.ViewIndex);
+            if (ImGui.Begin($@"{displayTitle}###EsdEditorView##{view.ViewIndex}", GUI.GetInnerWindowFlags() | Docking.WindowFlags(view.ViewIndex)))
             {
                 if (ImGui.IsItemClicked(ImGuiMouseButton.Left))
                     ActiveView = view;

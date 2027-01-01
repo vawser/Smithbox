@@ -117,8 +117,8 @@ public class SoundViewHandler
                 displayTitle = LOC.Get("EDITOR_Active_View");
 
             Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
-            ImGui.SetNextWindowClass(ref GUI.DockGroup_SoundEditor);
-            if (ImGui.Begin($@"{displayTitle}###SoundEditorView##{view.ViewIndex}", GUI.GetInnerWindowFlags()))
+            Docking.SetNextWindowClass(GUI.DockGroup_SoundEditor, view.ViewIndex);
+            if (ImGui.Begin($@"{displayTitle}###SoundEditorView##{view.ViewIndex}", GUI.GetInnerWindowFlags() | Docking.WindowFlags(view.ViewIndex)))
             {
                 if (ImGui.IsItemClicked(ImGuiMouseButton.Left))
                     ActiveView = view;

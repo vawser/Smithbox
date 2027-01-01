@@ -1,4 +1,5 @@
 using Hexa.NET.ImGui;
+using StudioCore.Renderer;
 
 namespace StudioCore.Application;
 
@@ -190,6 +191,16 @@ public sealed class ViewDocking
     /// </summary>
     public void SetNextWindowDock(uint editorDockspaceId, int viewIndex)
     {
+        // Its own OS window was closed: back into the node it was last docked in, or the dockspace
+        if (_redock.Remove(viewIndex))
+        {
+            _added.Remove(viewIndex);
+            var last = _lastDockIds.GetValueOrDefault(viewIndex);
+            ImGui.SetNextWindowDockID(DockLayout.NodeExists(last) ? last : DockLayout.LeafNode(editorDockspaceId),
+                ImGuiCond.Always);
+            return;
+        }
+
         if (!_added.Remove(viewIndex, out var beside))
         {
             ImGui.SetNextWindowDockID(editorDockspaceId, ImGuiCond.FirstUseEver);
@@ -206,10 +217,65 @@ public sealed class ViewDocking
 
     /// <summary>
     /// Call between ImGui.Begin and ImGui.End of a view's window (whatever Begin returned): records the node it is
-    /// docked in, for views added beside it.
+    /// docked in, for views added beside it, and whether it has an OS window of its own.
     /// </summary>
     public void ViewShown(int viewIndex)
     {
-        _dockIds[viewIndex] = ImGui.GetWindowDockID();
+        var dockId = ImGui.GetWindowDockID();
+        _dockIds[viewIndex] = dockId;
+        if (dockId != 0)
+            _lastDockIds[viewIndex] = dockId;
+
+        // Dragged out of the editor's window into an OS window of its own (the multi-viewport backend): that
+        // viewport's ID is the window's own ID. Its Windows close button docks it back (view windows have no close
+        // button of their own, so ImGui leaves the request to us).
+        var viewport = ImGui.GetWindowViewport();
+        var own = dockId == 0 && PlatformViewports.IsBackendRunning &&
+            viewport.ID != PlatformViewports.MainViewportId && viewport.ID == WindowId(viewIndex);
+
+        if (own)
+        {
+            _ownWindow.Add(viewIndex);
+            if (viewport.PlatformRequestClose)
+                _redock.Add(viewIndex);
+        }
+        else
+        {
+            _ownWindow.Remove(viewIndex);
+        }
     }
+
+    // The dock node each view's window was last docked in (not 0), so closing its own OS window docks it back there
+    private readonly Dictionary<int, uint> _lastDockIds = new();
+
+    // Views whose window had an OS window of its own last frame, and views to dock back on their next Begin
+    private readonly HashSet<int> _ownWindow = new();
+    private readonly HashSet<int> _redock = new();
+
+    // The view window's ImGui ID: ImGui hashes a window's name from its ###, as WindowName gives it
+    private uint WindowId(int viewIndex) => ImGuiP.ImHashStr(WindowName(viewIndex));
+
+    /// <summary>
+    /// Call in place of ImGui.SetNextWindowClass for a view's window, right before its Begin. A view dragged out of
+    /// the editor gets the Windows title bar and frame like a popped-out editor (moved, resized and snapped by
+    /// Windows; closing it docks it back), and once it has its own OS window it stays one (no merging back into
+    /// the window it is moved over).
+    /// </summary>
+    public void SetNextWindowClass(ImGuiWindowClass windowClass, int viewIndex)
+    {
+        windowClass.ViewportFlagsOverrideClear |= ImGuiViewportFlags.NoDecoration | ImGuiViewportFlags.NoTaskBarIcon;
+        if (_ownWindow.Contains(viewIndex))
+            windowClass.ViewportFlagsOverrideSet |= ImGuiViewportFlags.NoAutoMerge;
+
+        ImGui.SetNextWindowClass(ref windowClass);
+    }
+
+    /// <summary>
+    /// Flags to add to a view window's Begin: with an OS window of its own (last frame), no ImGui title bar (the
+    /// Windows one replaces it) and no moving by a drag inside it, so a gizmo drag over its viewport doesn't move
+    /// the window, as in a popped-out editor.
+    /// </summary>
+    public ImGuiWindowFlags WindowFlags(int viewIndex)
+        => _ownWindow.Contains(viewIndex) ? ImGuiWindowFlags.NoTitleBar | ImGuiWindowFlags.NoMove : ImGuiWindowFlags.None;
 }
+

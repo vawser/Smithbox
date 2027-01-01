@@ -152,9 +152,9 @@ public class GparamViewHandler
             }
 
             Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
-            ImGui.SetNextWindowClass(ref GUI.DockGroup_GparamEditor);
+            Docking.SetNextWindowClass(GUI.DockGroup_GparamEditor, view.ViewIndex);
             // No background, as the viewport is drawn behind the windows
-            if (ImGui.Begin($@"{displayTitle}###GparamEditorView##{view.ViewIndex}", GUI.GetDisplayViewWindowFlags()))
+            if (ImGui.Begin($@"{displayTitle}###GparamEditorView##{view.ViewIndex}", GUI.GetDisplayViewWindowFlags() | Docking.WindowFlags(view.ViewIndex)))
             {
                 if (ImGui.IsItemClicked(ImGuiMouseButton.Left))
                 {

@@ -169,7 +169,7 @@ public class TimeActEditorViewHandler
             }
 
             Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
-            ImGui.SetNextWindowClass(ref GUI.DockGroup_TimeActEditor);
+            Docking.SetNextWindowClass(GUI.DockGroup_TimeActEditor, view.ViewIndex);
 
             if (view.RequestFocus)
             {
@@ -177,7 +177,7 @@ public class TimeActEditorViewHandler
                 ImGui.SetNextWindowFocus();
             }
 
-            if (ImGui.Begin($@"{displayTitle}###TimeActEditorView##{view.ViewIndex}", GUI.GetDisplayViewWindowFlags()))
+            if (ImGui.Begin($@"{displayTitle}###TimeActEditorView##{view.ViewIndex}", GUI.GetDisplayViewWindowFlags() | Docking.WindowFlags(view.ViewIndex)))
             {
                 if (ImGui.IsItemClicked(ImGuiMouseButton.Left))
                 {

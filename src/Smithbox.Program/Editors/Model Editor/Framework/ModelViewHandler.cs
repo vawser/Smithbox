@@ -151,8 +151,8 @@ public class ModelViewHandler
             }
 
             Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
-            ImGui.SetNextWindowClass(ref GUI.DockGroup_ModelEditor);
-            if (ImGui.Begin($@"{displayTitle}###ModelEditorView##{view.ViewIndex}", GUI.GetDisplayViewWindowFlags()))
+            Docking.SetNextWindowClass(GUI.DockGroup_ModelEditor, view.ViewIndex);
+            if (ImGui.Begin($@"{displayTitle}###ModelEditorView##{view.ViewIndex}", GUI.GetDisplayViewWindowFlags() | Docking.WindowFlags(view.ViewIndex)))
             {
                 if (ImGui.IsItemClicked(ImGuiMouseButton.Left))
                 {

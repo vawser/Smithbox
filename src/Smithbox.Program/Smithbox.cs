@@ -376,8 +376,14 @@ public class Smithbox
         io.ConfigFlags |= ImGuiConfigFlags.NavEnableGamepad;      // Enable Gamepad Controls
         io.ConfigFlags |= ImGuiConfigFlags.DockingEnable;         // Enable Docking
         io.ConfigFlags |= ImGuiConfigFlags.ViewportsEnable;       // Enable Multi-Viewport / Platform Windows
+        // Only the Vulkan renderer has a multi-viewport backend (ImGuiViewportBackend). Without its backend flags, as
+        // on OpenGL, ImGui keeps every window inside the main one.
+        // Windows outside the main one merge back into it when dragged over it, have a taskbar button (so a popped-out
+        // editor on another monitor can be found; ImGui leaves it off tooltips, menus and popups), and are borderless:
+        // ImGui's own title bar and grips move and resize them, as inside the main window.
         io.ConfigViewportsNoAutoMerge = false;
         io.ConfigViewportsNoTaskBarIcon = false;
+        io.ConfigViewportsNoDecoration = true;
 
         // setup ImGui style
         var style = ImGui.GetStyle();
@@ -744,7 +750,9 @@ public class Smithbox
         {
             // Limit frame rate when window isn't focused unless we are profiling
             // A render snapshot run keeps the full rate, as it is usually started from another window
-            if (!_context.Window.Focused && !StudioCore.Editors.ModelEditor.RenderSnapshotAutomation.Active
+            // A popped-out editor's window counts: working in it keeps the full rate
+            var anyWindowFocused = ImGuiViewportBackend.AnyWindowFocused(_context.Window);
+            if (!anyWindowFocused && !StudioCore.Editors.ModelEditor.RenderSnapshotAutomation.Active
                 && !StudioCore.Editors.Viewport.ViewportCapture.Active && !StudioCore.Utilities.MCP.McpCaptureMode.Active)
             {
                 _desiredFrameLengthSeconds = 1.0 / 20.0f;
@@ -762,7 +770,7 @@ public class Smithbox
             {
                 currentFrameTicks = sw.ElapsedTicks;
                 deltaSeconds = (currentFrameTicks - previousFrameTicks) / (double)Stopwatch.Frequency;
-                Thread.Sleep(_context.Window.Focused ? 0 : 1);
+                Thread.Sleep(anyWindowFocused ? 0 : 1);
             }
 
             previousFrameTicks = currentFrameTicks;
@@ -771,7 +779,9 @@ public class Smithbox
 
             Sdl2Events.ProcessEvents();
 
-            snapshot = _context.Window.PumpEvents();
+            // Every Smithbox window's input in one snapshot, the mouse in desktop coordinates (ImGui's coordinates with
+            // multi-viewports). On OpenGL, the main window's snapshot as it is.
+            snapshot = ImGuiViewportBackend.PumpEvents(_context.Window);
 
             InputManager.Update(_context.Window, snapshot, deltaSeconds);
 

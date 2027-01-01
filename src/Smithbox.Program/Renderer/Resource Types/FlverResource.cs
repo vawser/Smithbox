@@ -377,9 +377,8 @@ public class FlverResource : IResource, IDisposable
             var handler = selectedProject?.Handler;
 
             // Used to allow for association of models and textures
-            if (handler?.FocusedEditor is MapEditorScreen)
+            if (handler?.ShownEditor<MapEditorScreen>() is { } mapEditor)
             {
-                var mapEditor = (MapEditorScreen)handler.FocusedEditor;
 
                 var activeView = mapEditor.ViewHandler.ActiveView;
                 if (activeView != null)

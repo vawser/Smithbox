@@ -975,15 +975,26 @@ public static class GUI
 
     public static void SetupPopupWindow()
     {
-        var viewport = ImGui.GetMainViewport();
+        var viewport = PopupViewport();
         Vector2 center = viewport.Pos + viewport.Size / 2;
 
         ImGui.SetNextWindowPos(center, ImGuiCond.Appearing, new Vector2(0.5f, 0.5f));
 
-        var width = ImGui.GetIO().DisplaySize.X;
-        var height = ImGui.GetIO().DisplaySize.Y;
-        var size = new Vector2(width * 0.5f, height * 0.5f);
+        // Half the window it opens over (the main window's size is the display size)
+        var size = new Vector2(viewport.Size.X * 0.5f, viewport.Size.Y * 0.5f);
         ImGui.SetNextWindowSize(size);
+    }
+
+    /// <summary>
+    /// The viewport a popup opened from here should be centred on: that of the window being drawn, so a popup
+    /// opened in a popped-out editor's window opens on that window rather than on the main one. The main viewport
+    /// outside any window.
+    /// </summary>
+    public static unsafe ImGuiViewportPtr PopupViewport()
+    {
+        var viewport = ImGui.GetWindowViewport();
+
+        return viewport.Handle != null ? viewport : ImGui.GetMainViewport();
     }
 
     public static void ApplyDiffHeaderBackground()

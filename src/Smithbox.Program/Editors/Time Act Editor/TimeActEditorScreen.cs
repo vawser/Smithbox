@@ -416,7 +416,8 @@ public class TimeActEditorScreen : EditorScreen
             SavingModalOpen = true;
         }
 
-        var viewport = ImGui.GetMainViewport();
+        // Over the editor's own window, which may be popped out onto another monitor
+        var viewport = GUI.PopupViewport();
         ImGui.SetNextWindowPos(viewport.Pos + viewport.Size / 2, ImGuiCond.Appearing, new Vector2(0.5f, 0.5f));
 
         if (ImGui.BeginPopupModal(popupName,

@@ -130,8 +130,8 @@ public class CutsceneViewHandler
                 displayTitle = LOC.Get("EDITOR_Active_View");
 
             Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
-            ImGui.SetNextWindowClass(ref GUI.DockGroup_CutsceneEditor);
-            if (ImGui.Begin($@"{displayTitle}###CutsceneEditorView##{view.ViewIndex}", GUI.GetDisplayViewWindowFlags()))
+            Docking.SetNextWindowClass(GUI.DockGroup_CutsceneEditor, view.ViewIndex);
+            if (ImGui.Begin($@"{displayTitle}###CutsceneEditorView##{view.ViewIndex}", GUI.GetDisplayViewWindowFlags() | Docking.WindowFlags(view.ViewIndex)))
             {
                 if (ImGui.IsItemClicked(ImGuiMouseButton.Left))
                     ActiveView = view;

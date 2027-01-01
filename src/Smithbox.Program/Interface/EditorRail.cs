@@ -1,6 +1,7 @@
 using Hexa.NET.ImGui;
 using StudioCore.Editors.Common;
 using StudioCore.Keybinds;
+using StudioCore.Renderer;
 using System;
 using System.Collections.Generic;
 using System.Numerics;
@@ -47,31 +48,131 @@ public static class EditorHost
 
         if (shown)
         {
-            var frame = ImGui.GetFrameCount();
+            OnHostShown(name);
 
-            if (_lastShownFrame != frame - 1 || _lastShownName != name)
-                _reappearFrame = frame;
-
-            _lastShownFrame = frame;
-            _lastShownName = name;
+            // Read by the orchestrator next frame, to tell which editor the keyboard belongs to
+            if (IsHostWindowFocused())
+                _mainFocusedFrame = ImGui.GetFrameCount();
         }
 
         return shown;
     }
 
-    // The editor shown last, and the frame it was shown on
-    private static string _lastShownName;
-    private static int _lastShownFrame = -1;
+    /// <summary>
+    /// Begins a popped-out editor's window: floating, movable and resizable, with a title bar and a close button
+    /// (which clears <paramref name="open"/>). Pair with <see cref="ImGui.End"/>. The name is the one the editor has
+    /// in the main host, so its own dockspace and layout come with it.
+    /// </summary>
+    /// <remarks>
+    /// The window always gets its own platform window (NoAutoMerge), so with the multi-viewport backend it is a
+    /// separate OS window that can go to another monitor. It can't be docked, so it never lands in another window.
+    /// </remarks>
+    public static bool BeginPopOut(string name, ref bool open, ImGuiWindowFlags flags)
+    {
+        var frame = ImGui.GetFrameCount();
 
-    // The frame an editor was shown again after being hidden (switched to)
-    private static int _reappearFrame = -1;
+        // The window was in the main host (or hidden) last frame, where its rect is fixed to the host area, so
+        // its pop-out rect is set outright: where it was last popped out this session, or centred on the main window
+        if (!_hosts.TryGetValue(name, out var state) || state.PopOutFrame != frame - 1)
+        {
+            if (!_popOutRects.TryGetValue(name, out var rect))
+            {
+                var viewport = ImGui.GetMainViewport();
+                var size = viewport.WorkSize * 0.7f;
+                rect = (viewport.WorkPos + (viewport.WorkSize - size) * 0.5f, size);
+            }
+
+            ImGui.SetNextWindowPos(rect.Pos, ImGuiCond.Always);
+            ImGui.SetNextWindowSize(Vector2.Max(rect.Size, new Vector2(200, 150)), ImGuiCond.Always);
+        }
+
+        var windowClass = new ImGuiWindowClass();
+        windowClass.ParentViewportId = unchecked((uint)-1);
+        windowClass.DockingAllowUnclassed = 1;
+        windowClass.ViewportFlagsOverrideSet = ImGuiViewportFlags.NoAutoMerge;
+
+        // With its own OS window (the multi-viewport backend), the window gets the Windows title bar and frame
+        // instead of ImGui's: moved, resized, snapped (Win+Arrow) and closed by Windows. Its close button asks
+        // ImGui to close the viewport's window, which clears open. Without the backend it floats inside the main
+        // window with ImGui's title bar.
+        // NoMove with the OS frame: dragging inside it (a gizmo over the see-through 3D viewport) must not move the
+        // window, as in the main host. The Windows title bar moves it, and ImGui follows an OS move regardless.
+        var osDecorated = PlatformViewports.IsBackendRunning;
+        if (osDecorated)
+            windowClass.ViewportFlagsOverrideClear = ImGuiViewportFlags.NoDecoration | ImGuiViewportFlags.NoTaskBarIcon;
+
+        ImGui.SetNextWindowClass(ref windowClass);
+
+        var shown = ImGui.Begin(name, ref open, flags | PopOutFlags | (osDecorated ? ImGuiWindowFlags.NoTitleBar | ImGuiWindowFlags.NoMove : 0));
+
+        if (shown)
+        {
+            OnHostShown(name);
+
+            _hosts[name].PopOutFrame = frame;
+            _popOutRects[name] = (ImGui.GetWindowPos(), ImGui.GetWindowSize());
+        }
+
+        return shown;
+    }
+
+    private const ImGuiWindowFlags PopOutFlags =
+        ImGuiWindowFlags.NoDocking |
+        ImGuiWindowFlags.NoCollapse;
+
+    /// <summary>
+    /// Whether the host window just begun, or anything in it (docked windows, its popups), has the keyboard focus.
+    /// Call right after <see cref="Begin"/> or <see cref="BeginPopOut"/>.
+    /// </summary>
+    public static bool IsHostWindowFocused()
+        => ImGui.IsWindowFocused(ImGuiFocusedFlags.RootAndChildWindows | ImGuiFocusedFlags.DockHierarchy);
+
+    /// <summary>Whether the main host's window had the keyboard focus on the previous frame</summary>
+    public static bool MainHostFocusedLastFrame => _mainFocusedFrame == ImGui.GetFrameCount() - 1;
+
+    private static int _mainFocusedFrame = -1;
+
+    private sealed class HostState
+    {
+        public int ShownFrame = -1;
+        public int ReappearFrame = -1;
+        public int PopOutFrame = -1;
+    }
+
+    // Per window name, as a popped-out editor is drawn beside the main host's: when each was last shown and last
+    // shown again after being hidden
+    private static readonly Dictionary<string, HostState> _hosts = new();
+
+    // Where each popped-out editor's window was, so popping it out again puts it back there (this session only)
+    private static readonly Dictionary<string, (Vector2 Pos, Vector2 Size)> _popOutRects = new();
+
+    // The host window begun last: what IsReappearing answers for, as it is read while that host's editor draws
+    private static HostState _current;
+
+    private static void OnHostShown(string name)
+    {
+        var frame = ImGui.GetFrameCount();
+
+        if (!_hosts.TryGetValue(name, out var state))
+        {
+            state = new HostState();
+            _hosts[name] = state;
+        }
+
+        if (state.ShownFrame != frame - 1)
+            state.ReappearFrame = frame;
+
+        state.ShownFrame = frame;
+        _current = state;
+    }
 
     /// <summary>
     /// True on the frame an editor is switched to. Its windows were hidden while another editor was shown, so they
     /// all "appear" again this frame; ImGui focuses an appearing window, which would select the last-drawn window's
-    /// tab in each dock (Tools over Properties, say) instead of the tab the user left selected.
+    /// tab in each dock (Tools over Properties, say) instead of the tab the user left selected. Answers for the
+    /// host window being drawn.
     /// </summary>
-    public static bool IsReappearing => _reappearFrame == ImGui.GetFrameCount();
+    public static bool IsReappearing => _current != null && _current.ReappearFrame == ImGui.GetFrameCount();
 
     /// <summary>
     /// Flags for an editor's dockable windows: on the frame the editor is switched to, they don't take focus by
@@ -320,10 +421,14 @@ public static class EditorRail
                     var loading = entry.Screen(project.Handler) == null;
                     _unsavedCounts.TryGetValue(entry.Id, out var unsaved);
 
+                    var poppedOut = orchestrator.IsPoppedOut(entry.Id);
+
                     var clicked = RailButton(entry.Id, entry.Icon, LOC.Get(entry.LabelKey),
-                        activeEntry == entry, loading, unsaved, buttonSize, scale);
+                        activeEntry == entry, loading, unsaved, buttonSize, scale, poppedOut);
 
                     _shownIds.Add(entry.Id);
+
+                    PopOutMenu(orchestrator, entry, poppedOut);
 
                     // Ctrl+left click starts a drag rather than opening the editor
                     if (_dragId == null && ImGui.IsItemClicked(ImGuiMouseButton.Left) && ImGui.GetIO().KeyCtrl)
@@ -489,8 +594,37 @@ public static class EditorRail
         drawList.PopClipRect();
     }
 
+    /// <summary>
+    /// The right-click menu of an editor's rail button: Pop Out into its own window, or Dock Back and Focus Window
+    /// once it is popped out. Called right after the button.
+    /// </summary>
+    private static void PopOutMenu(ProjectOrchestrator orchestrator, EditorEntry entry, bool poppedOut)
+    {
+        if (!ImGui.BeginPopupContextItem($"##editorRail_popOut_{entry.Id}"))
+            return;
+
+        if (!poppedOut)
+        {
+            if (ImGui.MenuItem(LOC.Get("POPOUT_Menu_Pop_Out")))
+                orchestrator.PopOut(entry.Id);
+            GUI.Tooltip(LOC.Get("POPOUT_Menu_Pop_Out_TT"));
+        }
+        else
+        {
+            if (ImGui.MenuItem(LOC.Get("POPOUT_Menu_Focus_Window")))
+                orchestrator.ActivateEditor(entry.Id);
+            GUI.Tooltip(LOC.Get("POPOUT_Menu_Focus_Window_TT"));
+
+            if (ImGui.MenuItem(LOC.Get("POPOUT_Menu_Dock_Back")))
+                orchestrator.DockBack(entry.Id);
+            GUI.Tooltip(LOC.Get("POPOUT_Menu_Dock_Back_TT"));
+        }
+
+        ImGui.EndPopup();
+    }
+
     private static unsafe bool RailButton(string id, string icon, string label, bool active, bool loading,
-        int unsaved, float size, float scale)
+        int unsaved, float size, float scale, bool poppedOut = false)
     {
         var pushed = 0;
 
@@ -560,8 +694,26 @@ public static class EditorRail
                 ImGui.GetColorU32(UnsavedColor));
         }
 
-        // With names shown, the tooltip only has something to add while loading or unsaved
-        if (ImGui.IsItemHovered() && (!textLabels || loading || unsaved > 0))
+        // A popped-out editor: a dim outline, and a small "own window" glyph in the icon rail's corner. The accent bar
+        // stays for the editor in the main host.
+        if (poppedOut)
+        {
+            var thickness = MathF.Max(1.0f, MathF.Round(scale));
+            var markColor = ImGui.GetColorU32(ImGuiCol.CheckMark, 0.5f);
+            drawList.AddRect(min, max, markColor, 0, ImDrawFlags.None, thickness);
+
+            if (!textLabels)
+            {
+                var glyphSize = ImGui.GetFontSize() * 0.45f;
+                var inset = thickness * 2;
+                drawList.AddText(ImGui.GetFont(), glyphSize,
+                    new Vector2(max.X - glyphSize - inset, max.Y - glyphSize - inset),
+                    ImGui.GetColorU32(ImGuiCol.CheckMark), Icons.ExternalLink);
+            }
+        }
+
+        // With names shown, the tooltip only has something to add while loading, unsaved or popped out
+        if (ImGui.IsItemHovered() && (!textLabels || loading || unsaved > 0 || poppedOut))
         {
             ImGui.BeginTooltip();
 
@@ -573,6 +725,9 @@ public static class EditorRail
 
             if (unsaved > 0)
                 ImGui.TextColored(UnsavedColor, LOC.Get("INTERFACE_Rail_Unsaved_Files", unsaved));
+
+            if (poppedOut)
+                ImGui.TextDisabled(LOC.Get("POPOUT_Rail_Popped_Out"));
 
             ImGui.EndTooltip();
         }

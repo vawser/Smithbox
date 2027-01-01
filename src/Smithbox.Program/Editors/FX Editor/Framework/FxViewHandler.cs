@@ -130,8 +130,8 @@ public class FxViewHandler
                 displayTitle = LOC.Get("EDITOR_Active_View");
 
             Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
-            ImGui.SetNextWindowClass(ref GUI.DockGroup_FxEditor);
-            if (ImGui.Begin($@"{displayTitle}###FxEditorView##{view.ViewIndex}", GUI.GetDisplayViewWindowFlags()))
+            Docking.SetNextWindowClass(GUI.DockGroup_FxEditor, view.ViewIndex);
+            if (ImGui.Begin($@"{displayTitle}###FxEditorView##{view.ViewIndex}", GUI.GetDisplayViewWindowFlags() | Docking.WindowFlags(view.ViewIndex)))
             {
                 if (ImGui.IsItemClicked(ImGuiMouseButton.Left))
                     ActiveView = view;

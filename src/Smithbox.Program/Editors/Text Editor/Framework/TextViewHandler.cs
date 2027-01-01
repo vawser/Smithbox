@@ -130,8 +130,8 @@ public class TextViewHandler
             }
 
             Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
-            ImGui.SetNextWindowClass(ref GUI.DockGroup_TextEditor);
-            if (ImGui.Begin($@"{displayTitle}###TextEditorView##{view.ViewIndex}", GUI.GetInnerWindowFlags()))
+            Docking.SetNextWindowClass(GUI.DockGroup_TextEditor, view.ViewIndex);
+            if (ImGui.Begin($@"{displayTitle}###TextEditorView##{view.ViewIndex}", GUI.GetInnerWindowFlags() | Docking.WindowFlags(view.ViewIndex)))
             {
                 if (ImGui.IsItemClicked(ImGuiMouseButton.Left))
                 {

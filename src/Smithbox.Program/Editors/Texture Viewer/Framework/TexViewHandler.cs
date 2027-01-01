@@ -136,8 +136,8 @@ public class TexViewHandler
             }
 
             Docking.SetNextWindowDock(editorDockspaceId, view.ViewIndex);
-            ImGui.SetNextWindowClass(ref GUI.DockGroup_TextureViewer);
-            if (ImGui.Begin($@"{displayTitle}###TextureEditorView##{view.ViewIndex}", GUI.GetInnerWindowFlags()))
+            Docking.SetNextWindowClass(GUI.DockGroup_TextureViewer, view.ViewIndex);
+            if (ImGui.Begin($@"{displayTitle}###TextureEditorView##{view.ViewIndex}", GUI.GetInnerWindowFlags() | Docking.WindowFlags(view.ViewIndex)))
             {
                 if (ImGui.IsItemClicked(ImGuiMouseButton.Left))
                 {

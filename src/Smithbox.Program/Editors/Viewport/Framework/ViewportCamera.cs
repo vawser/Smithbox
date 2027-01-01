@@ -232,8 +232,7 @@ public class ViewportCamera
             {
                 MousePos = InputManager.MousePosition;
                 EndRelativeMouse();
-                SDL.WarpMouseInWindow(window.SdlWindowHandle, (int)MousePressPos.X, (int)MousePressPos.Y);
-                SDL.SetWindowGrab(window.SdlWindowHandle, SdlBool.False);
+                ReleaseLookWindow(window);
                 SDL.ShowCursor(1);
                 RightMousePressed = false;
             }
@@ -386,6 +385,7 @@ public class ViewportCamera
                     RightMousePressed = true;
                     MousePressPos = InputManager.MousePosition;
                     SDL.ShowCursor(0);
+                    LookWindow = window;
                     SDL.SetWindowGrab(window.SdlWindowHandle, SdlBool.True);
                     BeginRelativeMouse();
                 }
@@ -398,7 +398,7 @@ public class ViewportCamera
 
                 // Relative mode leaves the cursor where it is, but its reported position still drifts, so it is kept at
                 // the press point for the hover checks that decide whether the viewport takes input
-                SDL.WarpMouseInWindow(window.SdlWindowHandle, (int)MousePressPos.X, (int)MousePressPos.Y);
+                WarpToPress(window);
 
                 var camH = mouseDelta.X * 1 * CameraTurnSpeedMouse * CFG.Current.Viewport.Viewport_Camera_Sensitivity;
                 var camV = mouseDelta.Y * -1 * CameraTurnSpeedMouse * CFG.Current.Viewport.Viewport_Camera_Sensitivity;
@@ -418,8 +418,7 @@ public class ViewportCamera
             if (RightMousePressed)
             {
                 EndRelativeMouse();
-                SDL.WarpMouseInWindow(window.SdlWindowHandle, (int)MousePressPos.X, (int)MousePressPos.Y);
-                SDL.SetWindowGrab(window.SdlWindowHandle, SdlBool.False);
+                ReleaseLookWindow(window);
                 SDL.ShowCursor(1);
                 RightMousePressed = false;
             }
@@ -440,6 +439,30 @@ public class ViewportCamera
     private void EndRelativeMouse()
     {
         SDL.SetRelativeMouseMode(SdlBool.False);
+    }
+
+    // The OS window the mouse look grabbed the mouse in, so it is let go there even if the viewport has moved to
+    // another window since (an editor docked back mid-look)
+    private Sdl2Window LookWindow;
+
+    /// <summary>
+    /// Puts the cursor back where the look started. The press point is in ImGui's coordinates (desktop coordinates with
+    /// multi-viewports), and SDL warps in the window's own.
+    /// </summary>
+    private unsafe void WarpToPress(Sdl2Window window)
+    {
+        var point = Viewport?.ToWindowPoint(MousePressPos) ?? MousePressPos;
+        SDL.WarpMouseInWindow(window.SdlWindowHandle, (int)point.X, (int)point.Y);
+    }
+
+    /// <summary>Lets go of the mouse at the end of a look, in the window that grabbed it</summary>
+    private unsafe void ReleaseLookWindow(Sdl2Window window)
+    {
+        var lookWindow = LookWindow ?? window;
+        LookWindow = null;
+
+        WarpToPress(lookWindow);
+        SDL.SetWindowGrab(lookWindow.SdlWindowHandle, SdlBool.False);
     }
 
     public unsafe void HandleMousePanning(Sdl2Window window)

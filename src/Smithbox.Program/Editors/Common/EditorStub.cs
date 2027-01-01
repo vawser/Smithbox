@@ -1,5 +1,6 @@
 using Hexa.NET.ImGui;
 using StudioCore.Application;
+using StudioCore.Keybinds;
 using System.Numerics;
 using Veldrid;
 using Veldrid.Sdl2;
@@ -14,12 +15,17 @@ namespace StudioCore.Editors.Common;
 public static class EditorStub
 {
     /// <summary>
-    ///     Draws the editor's window. Called for the editor the host shows, once <see cref="EditorEntry.IsAvailable"/>
-    ///     holds.
+    ///     Draws the editor's window. Called for the editor the host shows, and for each popped-out editor, once
+    ///     <see cref="EditorEntry.IsAvailable"/> holds.
     /// </summary>
     /// <param name="commands">This frame's editor command, or null. Only passed on (without its endpoint) when it
     /// is for this editor.</param>
-    public static unsafe void Display(EditorEntry entry, ProjectEditorHandler handler, float dt, string[] commands)
+    /// <param name="poppedOut">Drawn in its own floating window (<see cref="EditorHost.BeginPopOut"/>) rather than
+    /// in the main host.</param>
+    /// <param name="ownsKeyboard">Whether this editor gets the keyboard shortcuts. False for the editors drawn beside
+    /// the one being worked in, whose shortcuts then read as up (<see cref="InputManager.SuppressShortcuts"/>).</param>
+    public static unsafe void Display(EditorEntry entry, ProjectEditorHandler handler, float dt, string[] commands,
+        bool poppedOut = false, bool ownsKeyboard = true)
     {
         if (commands is { Length: > 0 } && commands[0] == entry.Id)
         {
@@ -32,6 +38,12 @@ public static class EditorStub
             commands = null;
         }
 
+        // Switched to (rail, Ctrl+1..9, a jump) while another window had the focus: it takes the focus, so the
+        // keyboard follows. Only asked for while an editor is popped out.
+        var orchestrator = Smithbox.Orchestrator;
+        if (orchestrator?.TakeFocusRequest(entry.Id) == true)
+            ImGui.SetNextWindowFocus();
+
         var screen = entry.Screen(handler);
 
         // An editor that hit an error shows the error panel until Retry (EditorFaults)
@@ -41,6 +53,8 @@ public static class EditorStub
         // if it throws, so the rest of the frame can still be drawn
         var recovery = new ImGuiErrorRecoveryState();
         ImGuiP.ErrorRecoveryStoreState(ref recovery);
+
+        var open = true;
 
         try
         {
@@ -57,10 +71,27 @@ public static class EditorStub
 
             ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, new Vector2(0.0f, 0.0f));
 
-            if (EditorHost.Begin($"{LOC.Get(entry.LabelKey)}###{entry.WindowId}", ImGuiWindowFlags.MenuBar))
+            var name = $"{LOC.Get(entry.LabelKey)}###{entry.WindowId}";
+            // ImGui paints a window that has its own OS window with an opaque background, whatever WindowBg's alpha,
+            // which hid a popped-out editor's 3D viewport (black). No background at all keeps it see-through; the OS
+            // window's swapchain is cleared to the main window's colour before the viewport composites into it.
+            var seeThrough = Smithbox.Instance._context.Device != null && fault == null;
+            var popOutFlags = ImGuiWindowFlags.MenuBar | (seeThrough ? ImGuiWindowFlags.NoBackground : 0);
+
+            var shown = poppedOut
+                ? EditorHost.BeginPopOut(name, ref open, popOutFlags)
+                : EditorHost.Begin(name, ImGuiWindowFlags.MenuBar);
+
+            if (shown)
             {
                 ImGui.PopStyleColor(1);
                 ImGui.PopStyleVar(1);
+
+                // Read by the orchestrator next frame, to tell which editor the keyboard belongs to
+                if (poppedOut && EditorHost.IsHostWindowFocused())
+                    orchestrator?.ReportPopOutFocus(entry.Id);
+
+                InputManager.SuppressShortcuts = !ownsKeyboard;
 
                 if (fault != null)
                 {
@@ -76,16 +107,24 @@ public static class EditorStub
                     ImGui.Text(LOC.Get("EDITOR_Editor_Is_Loading"));
                 }
 
+                InputManager.SuppressShortcuts = false;
+
                 ImGui.End();
 
                 if (screen != null)
                 {
-                    handler.FocusedEditor = screen;
+                    // The editor the user is working in: with one editor drawn, it is always that one
+                    if (ownsKeyboard)
+                        handler.FocusedEditor = screen;
 
                     // Time-dependent viewport work: a no-op for the editors without a viewport
                     if (fault == null)
                     {
+                        handler.DrawnEditors.Add(screen);
+
+                        InputManager.SuppressShortcuts = !ownsKeyboard;
                         screen.Update(dt);
+                        InputManager.SuppressShortcuts = false;
                     }
                 }
             }
@@ -108,26 +147,53 @@ public static class EditorStub
             EditorFaults.Recover(ref recovery);
             EditorFaults.Record(entry, screen, e);
         }
+        finally
+        {
+            // Never left set for what is drawn next (the next editor, the orchestrator's own shortcuts)
+            InputManager.SuppressShortcuts = false;
+        }
+
+        // The pop-out window's close button docks the editor back into the main host
+        if (poppedOut && !open)
+            orchestrator?.DockBack(entry.Id);
     }
 
     /// <summary>
-    ///     Renders the focused editor's viewport, if it has one. Only the focused editor is shown, so it is the only
-    ///     one drawn.
+    ///     Renders the viewports of the editors drawn this frame (the main host's and any popped out), if they have
+    ///     one.
     /// </summary>
     public static void Draw(ProjectEditorHandler handler, GraphicsDevice device, CommandList cl)
     {
-        // A stopped editor's viewport isn't drawn: its state may be what threw
-        if (EditorFaults.IsFaulted(handler.FocusedEditor))
-            return;
+        // No editor drawn (the shown one still loading): as before, the focused editor's
+        if (handler.DrawnEditors.Count == 0)
+        {
+            // A stopped editor's viewport isn't drawn: its state may be what threw
+            if (EditorFaults.IsFaulted(handler.FocusedEditor))
+                return;
 
-        handler.FocusedEditor?.Draw(device, cl);
+            handler.FocusedEditor?.Draw(device, cl);
+            return;
+        }
+
+        foreach (var screen in handler.DrawnEditors)
+        {
+            if (EditorFaults.IsFaulted(screen))
+                continue;
+
+            screen.Draw(device, cl);
+        }
     }
 
     /// <summary>
-    ///     Tells the focused editor the window was resized, for its viewport's render targets
+    ///     Tells the editors drawn this frame (and the focused one) the window was resized, for their viewports'
+    ///     render targets
     /// </summary>
     public static void EditorResized(ProjectEditorHandler handler, Sdl2Window window, GraphicsDevice device)
     {
-        handler.FocusedEditor?.EditorResized(window, device);
+        foreach (var screen in handler.DrawnEditors)
+            screen.EditorResized(window, device);
+
+        if (handler.FocusedEditor != null && !handler.DrawnEditors.Contains(handler.FocusedEditor))
+            handler.FocusedEditor.EditorResized(window, device);
     }
 }

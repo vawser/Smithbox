@@ -87,8 +87,14 @@ public class ProjectOrchestrator : IDisposable
                 ? EditorRegistry.FindByScreen(SelectedProject?.Handler, SelectedProject?.Handler?.FocusedEditor)
                 : null;
 
-            ActiveEditorId = firstEditor?.Id ?? EditorRegistry.ProjectEditorId;
+            // A popped-out editor stays in its own window; the main host then shows the Project Editor
+            var firstId = firstEditor?.Id;
+            SetMainHostEditor(firstId != null && !IsPoppedOut(firstId) ? firstId : EditorRegistry.ProjectEditorId);
+            _keyboardOwnerId = ActiveEditorId;
         }
+
+        // From last frame's focus, before the shortcuts and commands below are read
+        UpdateKeyboardOwner();
 
         var projectReady = SelectedProject is { Initialized: true };
 
@@ -135,7 +141,9 @@ public class ProjectOrchestrator : IDisposable
         // the project straight away (LoadProject, before its first await)
         if (projectReady && SelectedProject is { Initialized: true } project)
         {
-            project.Update(dt, activeEditor, commands);
+            // The editor just popped out from the rail is still this frame's activeEditor, so it is left out of the
+            // pop-outs until the next frame: one window can't be begun twice
+            project.Update(dt, activeEditor, commands, DrawnPopOuts(activeEditor), _keyboardOwnerId);
 
             // "Find usages" results, over whichever editor is shown
             EditorFaults.Guard(LOC.Get("REF_Usages_Title"), () => RefUsagesWindow.Display(project));
@@ -193,6 +201,10 @@ public class ProjectOrchestrator : IDisposable
         if (project is not { Initialized: true } || project.Handler == null)
             return null;
 
+        // Never in the main host and popped out at once (ActivateEditor and PopOut keep it so)
+        if (IsPoppedOut(ActiveEditorId))
+            return null;
+
         var entry = EditorRegistry.FindById(ActiveEditorId);
 
         if (entry == null || !entry.IsAvailable(project))
@@ -204,12 +216,13 @@ public class ProjectOrchestrator : IDisposable
     private ProjectEntry? _historyProject;
 
     /// <summary>
-    /// Where the user is now, for Back / Forward: the editor shown and, when it can say, the command that returns to
-    /// its current place (<see cref="EditorScreen.CurrentLocation"/>).
+    /// Where the user is now, for Back / Forward: the editor being worked in (the one shown, or a popped-out editor
+    /// whose window has the keyboard) and, when it can say, the command that returns to its current place
+    /// (<see cref="EditorScreen.CurrentLocation"/>).
     /// </summary>
     public NavLocation? CurrentNavLocation()
     {
-        var entry = ResolveActiveEditor();
+        var entry = ResolvePopOutOwner() ?? ResolveActiveEditor();
         if (entry == null)
         {
             var label = ActiveEditorId == EditorRegistry.SettingsEditorId
@@ -346,7 +359,9 @@ public class ProjectOrchestrator : IDisposable
             }
         }
 
-        if (ActiveEditorId == "hkx" || ActiveEditorId == "behavior" && SelectedProject?.Handler?.UsesHavokBehaviorEditor() == true)
+        // The editor being worked in, which is a popped-out one while its window has the keyboard
+        var workingId = _keyboardOwnerId;
+        if (workingId == "hkx" || workingId == "behavior" && SelectedProject?.Handler?.UsesHavokBehaviorEditor() == true)
             return;
 
         if (InputManager.IsPressed(KeybindID.Navigate_Back))
@@ -356,14 +371,16 @@ public class ProjectOrchestrator : IDisposable
     }
 
     /// <summary>
-    /// Shows an editor in the editor host, from its id or command endpoint.
+    /// Shows an editor in the editor host, from its id or command endpoint. A popped-out editor stays in its own
+    /// window, which is brought to the front instead.
     /// </summary>
     /// <returns>Whether the id names the Project Editor or an editor the selected project has.</returns>
     public bool ActivateEditor(string id)
     {
         if (id is EditorRegistry.ProjectEditorId or EditorRegistry.SettingsEditorId)
         {
-            ActiveEditorId = id;
+            SetMainHostEditor(id);
+            TakeKeyboard(id);
             return true;
         }
 
@@ -373,9 +390,217 @@ public class ProjectOrchestrator : IDisposable
         if (entry == null || project is not { Initialized: true } || !entry.IsAvailable(project))
             return false;
 
-        ActiveEditorId = id;
+        if (!IsPoppedOut(id))
+            SetMainHostEditor(id);
+
+        TakeKeyboard(id);
         return true;
     }
+
+    #region Pop-out editors
+
+    // The editors shown in their own windows, in the order they were popped out. Session only.
+    private readonly List<string> _poppedOut = new();
+
+    // The editors the main host showed before the current one, most recent last, for what it shows after a pop-out
+    private readonly List<string> _mainHostHistory = new();
+
+    // The editor being worked in (an editor id, or the Project / Settings Editor's), see KeyboardOwnerId
+    private string _keyboardOwnerId = EditorRegistry.ProjectEditorId;
+
+    // Until this frame the owner just picked is kept over the focus reports, while its window takes the focus
+    private int _ownerHoldUntilFrame = -1;
+
+    // The editor whose window is to take the focus when it is next begun
+    private string? _focusRequestId;
+
+    // The popped-out editor whose window had the focus, reported while it was drawn last frame
+    private string? _popOutFocusReport;
+
+    /// <summary>The editors popped out into their own windows, in the order they were popped out</summary>
+    public IReadOnlyList<string> PoppedOutEditorIds => _poppedOut;
+
+    public bool IsPoppedOut(string id) => _poppedOut.Contains(id);
+
+    /// <summary>
+    /// The editor being worked in: the one whose host window has the keyboard focus (the main host's editor, or a
+    /// popped-out one). It gets the keyboard shortcuts when several editors are drawn; with the focus elsewhere (the
+    /// rail, Quick Open, a floating panel) the last one keeps them. Always <see cref="ActiveEditorId"/> while
+    /// nothing is popped out.
+    /// </summary>
+    public string KeyboardOwnerId => _keyboardOwnerId;
+
+    /// <summary>
+    /// Shows an editor in its own window, drawn every frame beside the main host's. If the main host showed it, it
+    /// goes back to the editor shown before, or the Project Editor.
+    /// </summary>
+    public bool PopOut(string id)
+    {
+        var entry = EditorRegistry.FindById(id);
+        var project = SelectedProject;
+
+        if (entry == null || project is not { Initialized: true } || !entry.IsAvailable(project))
+            return false;
+
+        if (!_poppedOut.Contains(id))
+            _poppedOut.Add(id);
+
+        if (ActiveEditorId == id)
+            SetMainHostEditor(PreviousMainHostEditor(id));
+
+        TakeKeyboard(id);
+        return true;
+    }
+
+    /// <summary>Returns a popped-out editor to the main host, which then shows it</summary>
+    public void DockBack(string id)
+    {
+        if (!_poppedOut.Remove(id))
+            return;
+
+        ActivateEditor(id);
+    }
+
+    /// <summary>
+    /// The popped-out editors to draw this frame: the ones the selected project has, less <paramref name="exclude"/>
+    /// (this frame's main host editor).
+    /// </summary>
+    public List<EditorEntry> DrawnPopOuts(EditorEntry? exclude = null)
+    {
+        var result = new List<EditorEntry>();
+        var project = SelectedProject;
+
+        if (_poppedOut.Count == 0 || project is not { Initialized: true, Handler: not null })
+            return result;
+
+        foreach (var id in _poppedOut)
+        {
+            var entry = EditorRegistry.FindById(id);
+
+            if (entry != null && entry != exclude && entry.IsAvailable(project))
+                result.Add(entry);
+        }
+
+        return result;
+    }
+
+    /// <summary>
+    /// Called by EditorStub while drawing a popped-out editor whose window has the keyboard focus
+    /// </summary>
+    public void ReportPopOutFocus(string id) => _popOutFocusReport = id;
+
+    /// <summary>
+    /// Whether the editor's window is to take the focus as it is begun (asked for once, then cleared)
+    /// </summary>
+    public bool TakeFocusRequest(string id)
+    {
+        if (_focusRequestId != id)
+            return false;
+
+        _focusRequestId = null;
+        return true;
+    }
+
+    // The popped-out editor being worked in, if that is one
+    private EditorEntry? ResolvePopOutOwner()
+    {
+        if (!IsPoppedOut(_keyboardOwnerId))
+            return null;
+
+        var entry = EditorRegistry.FindById(_keyboardOwnerId);
+        var project = SelectedProject;
+
+        return entry != null && project is { Initialized: true, Handler: not null } && entry.IsAvailable(project)
+            ? entry
+            : null;
+    }
+
+    private void SetMainHostEditor(string id)
+    {
+        if (ActiveEditorId == id)
+            return;
+
+        _mainHostHistory.Remove(ActiveEditorId);
+        _mainHostHistory.Add(ActiveEditorId);
+
+        if (_mainHostHistory.Count > 32)
+            _mainHostHistory.RemoveAt(0);
+
+        ActiveEditorId = id;
+    }
+
+    // The editor the main host showed most recently that can still be shown there, or the Project Editor
+    private string PreviousMainHostEditor(string exclude)
+    {
+        var project = SelectedProject;
+
+        for (var i = _mainHostHistory.Count - 1; i >= 0; i--)
+        {
+            var id = _mainHostHistory[i];
+
+            if (id == exclude || IsPoppedOut(id))
+                continue;
+
+            if (id is EditorRegistry.ProjectEditorId or EditorRegistry.SettingsEditorId)
+                return id;
+
+            var entry = EditorRegistry.FindById(id);
+            if (entry != null && project is { Initialized: true } && entry.IsAvailable(project))
+                return id;
+        }
+
+        return EditorRegistry.ProjectEditorId;
+    }
+
+    /// <summary>
+    /// Makes an editor the one worked in, right away rather than from next frame's focus. While editors are popped
+    /// out its window is also focused, so the focus (and next frame's report) agrees.
+    /// </summary>
+    private void TakeKeyboard(string id)
+    {
+        _keyboardOwnerId = id;
+        _ownerHoldUntilFrame = ImGui.GetFrameCount() + 2;
+
+        // Nothing changes while nothing is popped out: the main host is only focused by a command, as before
+        if (_poppedOut.Count > 0 && EditorRegistry.FindById(id) != null)
+            _focusRequestId = id;
+    }
+
+    /// <summary>
+    /// Picks the editor being worked in from last frame's focus: a popped-out editor's window, or the main host
+    /// (whichever editor it shows). With the focus elsewhere the last one is kept.
+    /// </summary>
+    private void UpdateKeyboardOwner()
+    {
+        var report = _popOutFocusReport;
+        _popOutFocusReport = null;
+
+        // A request its editor didn't take in time (not drawn) mustn't steal the focus later
+        if (ImGui.GetFrameCount() > _ownerHoldUntilFrame)
+            _focusRequestId = null;
+
+        var popOuts = DrawnPopOuts(ResolveActiveEditor());
+
+        if (popOuts.Count == 0)
+        {
+            _keyboardOwnerId = ActiveEditorId;
+            return;
+        }
+
+        if (ImGui.GetFrameCount() > _ownerHoldUntilFrame)
+        {
+            if (report != null && popOuts.Exists(e => e.Id == report))
+                _keyboardOwnerId = report;
+            else if (EditorHost.MainHostFocusedLastFrame)
+                _keyboardOwnerId = ActiveEditorId;
+        }
+
+        // An owner no longer drawn (docked back, not in this project) hands over to the main host
+        if (_keyboardOwnerId != ActiveEditorId && !popOuts.Exists(e => e.Id == _keyboardOwnerId))
+            _keyboardOwnerId = ActiveEditorId;
+    }
+
+    #endregion
 
     /// <summary>
     /// What the game file check found in the selected project's saves

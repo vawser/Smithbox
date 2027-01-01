@@ -65,10 +65,11 @@ public sealed class EditorEntry
     /// <summary>Whether the editor is told (<see cref="EditorScreen.OnDefocus"/>) when its window isn't shown</summary>
     public bool DefocusWhenHidden;
 
-    /// <summary>Draws the editor's window</summary>
-    public void Display(ProjectEditorHandler handler, float dt, string[] commands)
+    /// <summary>Draws the editor's window, in the main host or popped out into its own (see EditorStub.Display)</summary>
+    public void Display(ProjectEditorHandler handler, float dt, string[] commands, bool poppedOut = false,
+        bool ownsKeyboard = true)
     {
-        EditorStub.Display(this, handler, dt, commands);
+        EditorStub.Display(this, handler, dt, commands, poppedOut, ownsKeyboard);
     }
 }
 

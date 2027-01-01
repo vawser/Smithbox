@@ -10,6 +10,7 @@ using System.Numerics;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using Veldrid;
+using Veldrid.Sdl2;
 using Vortice.Vulkan;
 
 namespace StudioCore.Renderer;
@@ -65,6 +66,25 @@ public class VulkanImGuiRenderer : IImguiRenderer, IDisposable
     private ImGuiContextPtr guiContext;
     private ImNodesContextPtr nodesContext;
     private ImPlotContextPtr plotContext;
+
+    // ImGui's multi-viewport backend: the OS windows of ImGui windows outside the main one (EnableViewports)
+    private ImGuiViewportBackend _viewports;
+
+    // The viewports drawn this frame, the main one first
+    private readonly List<DrawTarget> _targets = new();
+
+    /// <summary>
+    /// One ImGui viewport's draw data and where it goes. A null framebuffer draws into whatever the command list has
+    /// bound (the main swapchain, as the single window path always did).
+    /// </summary>
+    internal readonly record struct DrawTarget(
+        ImDrawDataPtr DrawData,
+        Framebuffer Framebuffer,
+        DeviceBuffer ProjectionBuffer,
+        ResourceSet ProjectionSet);
+
+    /// <summary>The multi-viewport backend, or null before <see cref="EnableViewports"/></summary>
+    internal ImGuiViewportBackend Viewports => _viewports;
 
     /// <summary>
     ///     Constructs a new ImGuiRenderer.
@@ -215,8 +235,46 @@ public class VulkanImGuiRenderer : IImguiRenderer, IDisposable
     /// <summary>
     ///     Frees all graphics resources used by the renderer.
     /// </summary>
+    /// <summary>
+    /// Sets up ImGui's multi-viewport backend, so ImGui windows can leave the main window as OS windows of their own.
+    /// The OpenGL renderer has none, so there ImGui keeps every window inside the main one.
+    /// </summary>
+    public void EnableViewports(Sdl2Window mainWindow)
+    {
+        if (_viewports != null)
+            return;
+
+        _viewports = new ImGuiViewportBackend(_gd, this, mainWindow);
+        _viewports.Install();
+    }
+
+    /// <summary>A projection matrix buffer and its resource set, for drawing one more viewport</summary>
+    internal (DeviceBuffer Buffer, ResourceSet Set) CreateProjectionResources()
+    {
+        var factory = _gd.ResourceFactory;
+        var buffer = factory.CreateBuffer(new BufferDescription(
+            64,
+            VkBufferUsageFlags.UniformBuffer | VkBufferUsageFlags.TransferDst,
+            VmaMemoryUsage.Auto,
+            0));
+        buffer.Name = "ImGui.NET Viewport Projection Buffer";
+        var set = factory.CreateResourceSet(new ResourceSetDescription(_layout, buffer, _gd.PointSampler));
+        return (buffer, set);
+    }
+
     public void Dispose()
     {
+        // The OS windows' swapchains go before the device objects they were drawn with
+        try
+        {
+            _viewports?.Dispose();
+        }
+        catch
+        {
+            // Shutting down: the rest must still be freed
+        }
+        _viewports = null;
+
         // Null-safe, as it also cleans up after a constructor that failed part way
         _vertexBuffer?.Dispose();
         _indexBuffer?.Dispose();
@@ -523,13 +581,40 @@ public class VulkanImGuiRenderer : IImguiRenderer, IDisposable
     /// </summary>
     public void Render(GraphicsDevice gd, CommandList cl)
     {
-        if (_frameBegun)
+        if (!_frameBegun)
+            return;
+
+        _frameBegun = false;
+        ImGui.Render();
+
+        if (_viewports == null)
         {
-            _frameBegun = false;
-            ImGui.Render();
             RenderImDrawData(ImGui.GetDrawData(), gd, cl);
+            return;
         }
+
+        // Creates, moves, resizes and destroys the OS windows for this frame's viewports
+        ImGui.UpdatePlatformWindows();
+
+        _targets.Clear();
+        _viewports.CollectTargets(cl, _targets);
+
+        // With only the main window the main swapchain is still bound, as it always was. Once another window's
+        // swapchain was bound this frame (cleared, or drawn to by an editor's viewport), the main one is bound again.
+        var rebindMain = _viewports.AnySecondaryBoundThisFrame;
+        _targets.Insert(0, new DrawTarget(ImGui.GetDrawData(), rebindMain ? gd.SwapchainFramebuffer : null,
+            _projMatrixBuffer, _mainResourceSet));
+
+        RenderTargets(_targets, gd, cl);
     }
+
+    /// <summary>Called by the graphics context at the start of its drawing, before anything else is recorded</summary>
+    internal void PrepareFrame() => _viewports?.PrepareFrame();
+
+    internal void BeginFrame(CommandList cl) => _viewports?.BeginFrame(cl);
+
+    /// <summary>Presents the secondary windows drawn this frame, after the main swapchain</summary>
+    internal void PresentViewports() => _viewports?.Present();
 
     /// <summary>
     ///     Called before we handle the input in <see cref="Update(float, InputSnapshot)" />.
@@ -539,8 +624,13 @@ public class VulkanImGuiRenderer : IImguiRenderer, IDisposable
     {
         if (_frameBegun)
         {
+            // A frame that wasn't drawn (the main window had no area) still ends as ImGui expects
             ImGui.Render();
+            if (_viewports != null)
+                ImGui.UpdatePlatformWindows();
         }
+
+        _viewports?.NewFrame();
 
         SetPerFrameImGuiData(deltaSeconds);
     }
@@ -732,7 +822,20 @@ public class VulkanImGuiRenderer : IImguiRenderer, IDisposable
         };
     }
 
-    private unsafe void RenderImDrawData(ImDrawDataPtr draw_data, GraphicsDevice gd, CommandList cl)
+    private void RenderImDrawData(ImDrawDataPtr draw_data, GraphicsDevice gd, CommandList cl)
+    {
+        _targets.Clear();
+        _targets.Add(new DrawTarget(draw_data, null, _projMatrixBuffer, _mainResourceSet));
+        RenderTargets(_targets, gd, cl);
+    }
+
+    /// <summary>
+    /// Draws the draw data of each viewport into its framebuffer. The vertices and indices of them all go into the
+    /// shared buffers first, as a buffer copy can't be recorded inside a render pass; then each viewport is drawn
+    /// with its own projection, made from its DisplayPos and DisplaySize (desktop coordinates with multi-viewports,
+    /// the origin with one window).
+    /// </summary>
+    private unsafe void RenderTargets(List<DrawTarget> targets, GraphicsDevice gd, CommandList cl)
     {
         if (_firstFrame < 30)
         {
@@ -740,15 +843,23 @@ public class VulkanImGuiRenderer : IImguiRenderer, IDisposable
             return;
         }
 
-        uint vertexOffsetInVertices = 0;
-        uint indexOffsetInElements = 0;
+        long totalVtx = 0;
+        long totalIdx = 0;
+        foreach (var t in targets)
+        {
+            if (t.DrawData.CmdListsCount == 0)
+                continue;
 
-        if (draw_data.CmdListsCount == 0)
+            totalVtx += t.DrawData.TotalVtxCount;
+            totalIdx += t.DrawData.TotalIdxCount;
+        }
+
+        if (totalVtx == 0 && totalIdx == 0)
         {
             return;
         }
 
-        var totalVBSize = (uint)(draw_data.TotalVtxCount * sizeof(ImDrawVert));
+        var totalVBSize = (uint)(totalVtx * sizeof(ImDrawVert));
         if (totalVBSize > _vertexBuffer.SizeInBytes)
         {
             _vertexBuffer.Dispose();
@@ -759,7 +870,7 @@ public class VulkanImGuiRenderer : IImguiRenderer, IDisposable
                     0));
         }
 
-        var totalIBSize = (uint)(draw_data.TotalIdxCount * sizeof(ushort));
+        var totalIBSize = (uint)(totalIdx * sizeof(ushort));
         if (totalIBSize > _indexBuffer.SizeInBytes)
         {
             _indexBuffer.Dispose();
@@ -770,105 +881,120 @@ public class VulkanImGuiRenderer : IImguiRenderer, IDisposable
                     0));
         }
 
-        for (var i = 0; i < draw_data.CmdListsCount; i++)
+        uint vertexOffsetInVertices = 0;
+        uint indexOffsetInElements = 0;
+
+        foreach (var t in targets)
         {
-            ImDrawListPtr cmd_list = draw_data.CmdLists[i];
+            var draw_data = t.DrawData;
+            for (var i = 0; i < draw_data.CmdListsCount; i++)
+            {
+                ImDrawListPtr cmd_list = draw_data.CmdLists[i];
 
-            void* vtxPtr = (void*)cmd_list.VtxBuffer.Data;
-            void* idxPtr = (void*)cmd_list.IdxBuffer.Data;
+                void* vtxPtr = (void*)cmd_list.VtxBuffer.Data;
+                void* idxPtr = (void*)cmd_list.IdxBuffer.Data;
 
-            uint vtxSize = (uint)(cmd_list.VtxBuffer.Size * sizeof(ImDrawVert));
-            uint idxSize = (uint)(cmd_list.IdxBuffer.Size * sizeof(ushort));
+                uint vtxSize = (uint)(cmd_list.VtxBuffer.Size * sizeof(ImDrawVert));
+                uint idxSize = (uint)(cmd_list.IdxBuffer.Size * sizeof(ushort));
 
-            cl.UpdateBuffer(
-                _vertexBuffer,
-                vertexOffsetInVertices * (uint)sizeof(ImDrawVert),
-                (IntPtr)vtxPtr,
-                vtxSize);
+                cl.UpdateBuffer(
+                    _vertexBuffer,
+                    vertexOffsetInVertices * (uint)sizeof(ImDrawVert),
+                    (IntPtr)vtxPtr,
+                    vtxSize);
 
-            cl.UpdateBuffer(
-                _indexBuffer,
-                indexOffsetInElements * sizeof(ushort),
-                (IntPtr)idxPtr,
-                idxSize);
+                cl.UpdateBuffer(
+                    _indexBuffer,
+                    indexOffsetInElements * sizeof(ushort),
+                    (IntPtr)idxPtr,
+                    idxSize);
 
-            vertexOffsetInVertices += (uint)cmd_list.VtxBuffer.Size;
-            indexOffsetInElements += (uint)cmd_list.IdxBuffer.Size;
+                vertexOffsetInVertices += (uint)cmd_list.VtxBuffer.Size;
+                indexOffsetInElements += (uint)cmd_list.IdxBuffer.Size;
+            }
         }
 
-        if (draw_data.CmdListsCount > 0)
-        {
-            cl.Barrier(VkPipelineStageFlags2.Transfer,
-                VkAccessFlags2.TransferWrite,
-                VkPipelineStageFlags2.VertexInput,
-                VkAccessFlags2.VertexAttributeRead | VkAccessFlags2.IndexRead);
-        }
-
-        // Setup orthographic projection matrix into our constant buffer
-        {
-            ImGuiIOPtr io = ImGui.GetIO();
-
-            var mvp = Matrix4x4.CreateOrthographicOffCenter(
-                0f,
-                io.DisplaySize.X,
-                io.DisplaySize.Y,
-                0.0f,
-                -1.0f,
-                1.0f);
-
-            _gd.UpdateBuffer(_projMatrixBuffer, 0, ref mvp);
-        }
-
-        cl.SetVertexBuffer(0, _vertexBuffer);
-        cl.SetIndexBuffer(_indexBuffer, VkIndexType.Uint16);
-        cl.SetPipeline(_pipeline);
-        cl.SetGraphicsResourceSet(0, _mainResourceSet);
-
-        draw_data.ScaleClipRects(ImGui.GetIO().DisplayFramebufferScale);
+        cl.Barrier(VkPipelineStageFlags2.Transfer,
+            VkAccessFlags2.TransferWrite,
+            VkPipelineStageFlags2.VertexInput,
+            VkAccessFlags2.VertexAttributeRead | VkAccessFlags2.IndexRead);
 
         // Render command lists
         var vtx_offset = 0;
         var idx_offset = 0;
-        for (var n = 0; n < draw_data.CmdListsCount; n++)
+        foreach (var t in targets)
         {
-            ImDrawListPtr cmd_list = draw_data.CmdLists[n];
+            var draw_data = t.DrawData;
+            if (draw_data.CmdListsCount == 0)
+                continue;
 
-            for (var cmd_i = 0; cmd_i < cmd_list.CmdBuffer.Size; cmd_i++)
+            if (t.Framebuffer != null)
             {
-                ImDrawCmd pcmd = cmd_list.CmdBuffer.Data[cmd_i];
-
-                if (pcmd.UserCallback != null)
-                {
-                    throw new NotImplementedException();
-                }
-
-                //cl.SetGraphicsResourceSet(1, _fontTextureResourceSet);
-                /*if (pcmd.TextureId != IntPtr.Zero)
-                    {
-                        if (pcmd.TextureId == _fontAtlasID)
-                        {
-                            cl.SetGraphicsResourceSet(1, _fontTextureResourceSet);
-                        }
-                        else
-                        {
-                            cl.SetGraphicsResourceSet(1, GetImageResourceSet(pcmd.TextureId));
-                        }
-                    }*/
-                SceneRenderer.GlobalTexturePool.BindTexturePool(cl, 1);
-
-                cl.SetScissorRect(
-                    0,
-                    (uint)Math.Max(pcmd.ClipRect.X, 0),
-                    (uint)Math.Max(pcmd.ClipRect.Y, 0),
-                    (uint)(pcmd.ClipRect.Z - pcmd.ClipRect.X),
-                    (uint)(pcmd.ClipRect.W - pcmd.ClipRect.Y));
-
-                cl.DrawIndexed(pcmd.ElemCount, 1, (uint)idx_offset + pcmd.IdxOffset, vtx_offset,
-                    (uint)pcmd.TextureId.Handle);
+                cl.SetFramebuffer(t.Framebuffer);
+                cl.SetFullViewport(0);
+                cl.SetFullScissorRects();
             }
 
-            idx_offset += cmd_list.IdxBuffer.Size;
-            vtx_offset += cmd_list.VtxBuffer.Size;
+            var target = t.Framebuffer ?? gd.SwapchainFramebuffer;
+            var displayPos = draw_data.DisplayPos;
+            var displaySize = draw_data.DisplaySize;
+            var fbScale = draw_data.FramebufferScale;
+            if (fbScale.X <= 0 || fbScale.Y <= 0)
+                fbScale = Vector2.One;
+
+            // Setup orthographic projection matrix into the viewport's constant buffer
+            var mvp = Matrix4x4.CreateOrthographicOffCenter(
+                displayPos.X,
+                displayPos.X + displaySize.X,
+                displayPos.Y + displaySize.Y,
+                displayPos.Y,
+                -1.0f,
+                1.0f);
+
+            _gd.UpdateBuffer(t.ProjectionBuffer, 0, ref mvp);
+
+            cl.SetVertexBuffer(0, _vertexBuffer);
+            cl.SetIndexBuffer(_indexBuffer, VkIndexType.Uint16);
+            cl.SetPipeline(_pipeline);
+            cl.SetGraphicsResourceSet(0, t.ProjectionSet);
+
+            for (var n = 0; n < draw_data.CmdListsCount; n++)
+            {
+                ImDrawListPtr cmd_list = draw_data.CmdLists[n];
+
+                for (var cmd_i = 0; cmd_i < cmd_list.CmdBuffer.Size; cmd_i++)
+                {
+                    ImDrawCmd pcmd = cmd_list.CmdBuffer.Data[cmd_i];
+
+                    if (pcmd.UserCallback != null)
+                    {
+                        throw new NotImplementedException();
+                    }
+
+                    SceneRenderer.GlobalTexturePool.BindTexturePool(cl, 1);
+
+                    // The clip rectangle in the framebuffer's pixels, kept inside it
+                    var x0 = Math.Max((pcmd.ClipRect.X - displayPos.X) * fbScale.X, 0);
+                    var y0 = Math.Max((pcmd.ClipRect.Y - displayPos.Y) * fbScale.Y, 0);
+                    var x1 = Math.Min((pcmd.ClipRect.Z - displayPos.X) * fbScale.X, target.Width);
+                    var y1 = Math.Min((pcmd.ClipRect.W - displayPos.Y) * fbScale.Y, target.Height);
+                    if (x1 <= x0 || y1 <= y0)
+                        continue;
+
+                    cl.SetScissorRect(
+                        0,
+                        (uint)x0,
+                        (uint)y0,
+                        (uint)(x1 - x0),
+                        (uint)(y1 - y0));
+
+                    cl.DrawIndexed(pcmd.ElemCount, 1, (uint)idx_offset + pcmd.IdxOffset, vtx_offset,
+                        (uint)pcmd.TextureId.Handle);
+                }
+
+                idx_offset += cmd_list.IdxBuffer.Size;
+                vtx_offset += cmd_list.VtxBuffer.Size;
+            }
         }
     }
 

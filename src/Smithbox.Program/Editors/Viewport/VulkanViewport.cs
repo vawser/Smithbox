@@ -109,6 +109,20 @@ public class VulkanViewport : IViewport
     /// </summary>
     public int Height { get; private set; }
 
+    // X, Y, Width and Height are in ImGui's coordinates, as InputManager.MousePosition is, for the mouse tests. With
+    // multi-viewports those are desktop coordinates, so the scene is composited at RenderViewport instead: the same
+    // rectangle, in the pixels of the framebuffer of the OS window the viewport's ImGui window is on. With one window
+    // the two are the same (UI Flexibility Plan.md, section 8, split view).
+
+    /// <summary>The ImGui viewport (OS window) this viewport's window was on when last displayed</summary>
+    public uint ImGuiViewportId { get; private set; }
+
+    /// <summary>A point in ImGui's coordinates (as X and Y are) in the coordinates of this viewport's OS window</summary>
+    public Vector2 ToWindowPoint(Vector2 point) => point - PlatformViewports.GetOrigin(ImGuiViewportId);
+
+    /// <summary>The OS window this viewport is on, for grabbing, hiding and warping the mouse</summary>
+    public Sdl2Window OsWindow => PlatformViewports.GetWindow(ImGuiViewportId, Smithbox.Instance._context.Window);
+
     /// <summary>Takes this viewport's tone mapped scene off the GPU, for the render snapshots</summary>
     public ViewportSnapshot Snapshot { get; } = new();
 
@@ -357,19 +371,36 @@ public class VulkanViewport : IViewport
                     Snapshot.Record(d, cl, ViewPipeline, toneMapSource, frameLighting, passThrough, fxaa);
                 }
 
-                cl.SetFramebuffer(Device.SwapchainFramebuffer);
+                // The image and the overlays after it go to the OS window the viewport's ImGui window is on: the main
+                // window's swapchain, or a popped-out window's. Every window's swapchain has the same formats, so the
+                // overlays' pipelines, made for the main one, suit them all.
+                var output = PlatformViewports.GetFramebuffer(d, ImGuiViewportId);
+
+                // A window that has just left the main one has no OS window for a frame or two, while the backend
+                // makes it: the image isn't drawn into the main window at the wrong place meanwhile
+                var hasOutput = !PlatformViewports.IsBackendRunning || ImGuiViewportId == PlatformViewports.MainViewportId ||
+                                output != d.SwapchainFramebuffer;
+
+                cl.SetFramebuffer(output);
                 cl.SetViewport(0, RenderViewport);
-                if (IsViewportVisible)
+
+                // The overlays that follow are clipped away then too (SetFramebuffer resets the clip for the next)
+                if (!hasOutput)
+                {
+                    cl.SetScissorRect(0, 0, 0, 0, 0);
+                }
+
+                if (IsViewportVisible && hasOutput)
                 {
                     var offset = new Vector2(RenderViewport.X, RenderViewport.Y);
 
                     if (fxaa)
                     {
-                        ViewPipeline.Fxaa.Draw(d, cl, Device.SwapchainFramebuffer.OutputDescription, offset, frameLighting);
+                        ViewPipeline.Fxaa.Draw(d, cl, output.OutputDescription, offset, frameLighting);
                     }
                     else
                     {
-                        ViewPipeline.ToneMap.Draw(d, cl, toneMapSource, Device.SwapchainFramebuffer.OutputDescription,
+                        ViewPipeline.ToneMap.Draw(d, cl, toneMapSource, output.OutputDescription,
                             offset, frameLighting, ViewPipeline.AutoExposure, passThrough);
                     }
                 }
@@ -445,6 +476,9 @@ public class VulkanViewport : IViewport
 
             ViewportMenu.Draw();
             ViewportOverlay.Draw();
+
+            // The OS window the scene is composited into this frame; a popped-out editor's is a window of its own
+            ImGuiViewportId = ImGui.GetWindowViewport().ID;
 
             Vector2 p = ImGui.GetWindowPos();
             Vector2 s = ImGui.GetWindowSize();
@@ -542,6 +576,9 @@ public class VulkanViewport : IViewport
         if (!Instantiated)
             return false;
 
+        // Callers pass the main window; the mouse is grabbed, warped and read in the window the viewport is on
+        window = PlatformViewports.GetWindow(ImGuiViewportId, window);
+
         // Walking in first person takes all of this viewport's input: no gizmo, picking or camera keys
         if (Owner is MapUniverse walkUniverse && walkUniverse.View.FirstPersonTool.UpdateWalking(this, window, dt))
             return true;
@@ -550,10 +587,13 @@ public class VulkanViewport : IViewport
         if (Owner is IViewportWalkerHost { Walker: { } walker } && walker.UpdateWalking(this, window, dt))
             return true;
 
+        // The ray is from the cursor's place in the viewport, both in ImGui's coordinates. The scene's picking takes
+        // the cursor in the pixels of the framebuffer the viewport is composited to, as RenderViewport is.
         Vector2 pos = InputManager.MousePosition;
         Ray ray = GetRay(pos.X - X, pos.Y - Y);
-        CursorX = (int)pos.X; // - X;
-        CursorY = (int)pos.Y; // - Y;
+        var framebufferCursor = ToWindowPoint(pos);
+        CursorX = (int)framebufferCursor.X;
+        CursorY = (int)framebufferCursor.Y;
 
         UpdateGizmoTarget();
 
@@ -1032,10 +1072,15 @@ public class VulkanViewport : IViewport
 
         float depth = device.IsDepthRangeZeroToOne ? 0 : 1;
 
+        // The rectangle is in ImGui's coordinates; the composite goes in the pixels of the OS window it is on. It
+        // isn't clamped to that window: squeezing the viewport would squash the image, and the draw is clipped to
+        // the framebuffer anyway (a render snapshot's size may run past the window's edge on purpose).
+        var origin = PlatformViewports.GetOrigin(ImGuiViewportId);
+
         RenderViewport = new Veldrid.Viewport(
-            newViewportSize.X, 
-            newViewportSize.Y, 
-            Width, 
+            newViewportSize.X - origin.X,
+            newViewportSize.Y - origin.Y,
+            Width,
             Height, 
             depth, 1.0f - depth);
     }
@@ -1272,37 +1317,37 @@ public class VulkanViewport : IViewport
         {
             case MapUniverse mapUniverse:
                 editor = ViewportGridEditor.Map;
-                isEditorFocused = mapUniverse.Project.Handler.FocusedEditor is MapEditorScreen;
+                isEditorFocused = mapUniverse.Project.Handler.ShownEditor<MapEditorScreen>() != null;
                 return true;
 
             case ModelUniverse modelUniverse:
                 editor = ViewportGridEditor.Model;
-                isEditorFocused = modelUniverse.Project.Handler.FocusedEditor is ModelEditorScreen;
+                isEditorFocused = modelUniverse.Project.Handler.ShownEditor<ModelEditorScreen>() != null;
                 return true;
 
             case TimeActUniverse timeActUniverse:
                 editor = ViewportGridEditor.TimeAct;
-                isEditorFocused = timeActUniverse.Project.Handler.FocusedEditor is TimeActEditorScreen;
+                isEditorFocused = timeActUniverse.Project.Handler.ShownEditor<TimeActEditorScreen>() != null;
                 return true;
 
             case GparamUniverse gparamUniverse:
                 editor = ViewportGridEditor.Gparam;
-                isEditorFocused = gparamUniverse.Project.Handler.FocusedEditor is GparamEditorScreen;
+                isEditorFocused = gparamUniverse.Project.Handler.ShownEditor<GparamEditorScreen>() != null;
                 return true;
 
             case FxUniverse fxUniverse:
                 editor = ViewportGridEditor.Fx;
-                isEditorFocused = fxUniverse.Project.Handler.FocusedEditor is FxEditorScreen;
+                isEditorFocused = fxUniverse.Project.Handler.ShownEditor<FxEditorScreen>() != null;
                 return true;
 
             case StudioCore.Editors.LuaEditor.LuaUniverse luaUniverse:
                 editor = ViewportGridEditor.Lua;
-                isEditorFocused = luaUniverse.Project.Handler.FocusedEditor is StudioCore.Editors.LuaEditor.LuaEditorScreen;
+                isEditorFocused = luaUniverse.Project.Handler.ShownEditor<StudioCore.Editors.LuaEditor.LuaEditorScreen>() != null;
                 return true;
 
             case StudioCore.Editors.AnimationEditor.AnimationUniverse animationUniverse:
                 editor = ViewportGridEditor.Animation;
-                isEditorFocused = animationUniverse.Project.Handler.FocusedEditor is StudioCore.Editors.AnimationEditor.AnimationEditorScreen;
+                isEditorFocused = animationUniverse.Project.Handler.ShownEditor<StudioCore.Editors.AnimationEditor.AnimationEditorScreen>() != null;
                 return true;
         }
 
