@@ -101,6 +101,9 @@ public static class EditorRail
     private static Vector2 _dragMax;
     private static readonly List<string> _shownIds = new();
 
+    /// <summary>The editors the rail showed last frame, top to bottom (Ctrl+1..9 picks from these)</summary>
+    public static IReadOnlyList<string> ShownEditorIds => _shownIds;
+
     /// <summary>True when the user has a custom rail order, which drops the category separators</summary>
     public static bool HasCustomOrder => CFG.Current.Interface.Interface_Editor_Rail_Order is { Count: > 0 };
 

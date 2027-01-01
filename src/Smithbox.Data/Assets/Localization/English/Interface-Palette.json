@@ -1,0 +1,16 @@
+{
+  "Entries": [
+    { "Key": "PALETTE_Title", "Text": "Quick Open" },
+    { "Key": "PALETTE_Hint", "Text": "Search editors, params, rows, maps and text..." },
+    { "Key": "PALETTE_Kind_Editor", "Text": "[Editor]" },
+    { "Key": "PALETTE_Kind_Param", "Text": "[Param]" },
+    { "Key": "PALETTE_Kind_Row", "Text": "[Row]" },
+    { "Key": "PALETTE_Kind_Map", "Text": "[Map]" },
+    { "Key": "PALETTE_Kind_Text", "Text": "[Text]" },
+    { "Key": "PALETTE_Searching", "Text": "Searching..." },
+    { "Key": "PALETTE_No_Results", "Text": "Nothing found." },
+    { "Key": "PALETTE_More_Results", "Text": "Only the first {0} results are shown: type more to narrow them." },
+    { "Key": "PALETTE_Go_Failed", "Text": "Couldn't go to {0}." },
+    { "Key": "PALETTE_Search_Failed", "Text": "Quick Open stopped searching, as the data changed during the search." }
+  ]
+}

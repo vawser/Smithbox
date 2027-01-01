@@ -88,6 +88,36 @@ public enum KeybindID
     [Display(Name = "KEY_Navigate_Forward", Description = "KEY_Navigate_Forward_TT")]
     Navigate_Forward,
 
+    [Display(Name = "KEY_Open_Command_Palette", Description = "KEY_Open_Command_Palette_TT")]
+    Open_Command_Palette,
+
+    [Display(Name = "KEY_Switch_Editor_1", Description = "KEY_Switch_Editor_1_TT")]
+    Switch_Editor_1,
+
+    [Display(Name = "KEY_Switch_Editor_2", Description = "KEY_Switch_Editor_2_TT")]
+    Switch_Editor_2,
+
+    [Display(Name = "KEY_Switch_Editor_3", Description = "KEY_Switch_Editor_3_TT")]
+    Switch_Editor_3,
+
+    [Display(Name = "KEY_Switch_Editor_4", Description = "KEY_Switch_Editor_4_TT")]
+    Switch_Editor_4,
+
+    [Display(Name = "KEY_Switch_Editor_5", Description = "KEY_Switch_Editor_5_TT")]
+    Switch_Editor_5,
+
+    [Display(Name = "KEY_Switch_Editor_6", Description = "KEY_Switch_Editor_6_TT")]
+    Switch_Editor_6,
+
+    [Display(Name = "KEY_Switch_Editor_7", Description = "KEY_Switch_Editor_7_TT")]
+    Switch_Editor_7,
+
+    [Display(Name = "KEY_Switch_Editor_8", Description = "KEY_Switch_Editor_8_TT")]
+    Switch_Editor_8,
+
+    [Display(Name = "KEY_Switch_Editor_9", Description = "KEY_Switch_Editor_9_TT")]
+    Switch_Editor_9,
+
     [Display(Name = "KEY_Undo", Description = "KEY_Undo_TT")]
     Undo,
 
@@ -583,6 +613,16 @@ public static class DefaultKeyBindings
         InputManager.Bind(KeybindID.Save, new() { Key = Key.S, Ctrl = true });
         InputManager.Bind(KeybindID.Navigate_Back, new() { Key = Key.Left, Alt = true });
         InputManager.Bind(KeybindID.Navigate_Forward, new() { Key = Key.Right, Alt = true });
+        InputManager.Bind(KeybindID.Open_Command_Palette, new() { Key = Key.P, Ctrl = true });
+        InputManager.Bind(KeybindID.Switch_Editor_1, new() { Key = Key.Number1, Ctrl = true });
+        InputManager.Bind(KeybindID.Switch_Editor_2, new() { Key = Key.Number2, Ctrl = true });
+        InputManager.Bind(KeybindID.Switch_Editor_3, new() { Key = Key.Number3, Ctrl = true });
+        InputManager.Bind(KeybindID.Switch_Editor_4, new() { Key = Key.Number4, Ctrl = true });
+        InputManager.Bind(KeybindID.Switch_Editor_5, new() { Key = Key.Number5, Ctrl = true });
+        InputManager.Bind(KeybindID.Switch_Editor_6, new() { Key = Key.Number6, Ctrl = true });
+        InputManager.Bind(KeybindID.Switch_Editor_7, new() { Key = Key.Number7, Ctrl = true });
+        InputManager.Bind(KeybindID.Switch_Editor_8, new() { Key = Key.Number8, Ctrl = true });
+        InputManager.Bind(KeybindID.Switch_Editor_9, new() { Key = Key.Number9, Ctrl = true });
         InputManager.Bind(KeybindID.Undo, new() { Key = Key.Z, Ctrl = true });
         InputManager.Bind(KeybindID.Redo, new() { Key = Key.Y, Ctrl = true });
         InputManager.Bind(KeybindID.Undo_Repeat, new() { Key = Key.Z, Ctrl = true, Alt = true });
@@ -807,6 +847,16 @@ public static class KeybindMetadata
         { KeybindID.Save, InputCategory.Common },
         { KeybindID.Navigate_Back, InputCategory.Common },
         { KeybindID.Navigate_Forward, InputCategory.Common },
+        { KeybindID.Open_Command_Palette, InputCategory.Common },
+        { KeybindID.Switch_Editor_1, InputCategory.Common },
+        { KeybindID.Switch_Editor_2, InputCategory.Common },
+        { KeybindID.Switch_Editor_3, InputCategory.Common },
+        { KeybindID.Switch_Editor_4, InputCategory.Common },
+        { KeybindID.Switch_Editor_5, InputCategory.Common },
+        { KeybindID.Switch_Editor_6, InputCategory.Common },
+        { KeybindID.Switch_Editor_7, InputCategory.Common },
+        { KeybindID.Switch_Editor_8, InputCategory.Common },
+        { KeybindID.Switch_Editor_9, InputCategory.Common },
         { KeybindID.Undo, InputCategory.Common },
         { KeybindID.Redo, InputCategory.Common },
         { KeybindID.Undo_Repeat, InputCategory.Common },

@@ -139,6 +139,7 @@ public class ProjectOrchestrator : IDisposable
 
             // "Find usages" results, over whichever editor is shown
             EditorFaults.Guard(LOC.Get("REF_Usages_Title"), () => RefUsagesWindow.Display(project));
+            EditorFaults.Guard(LOC.Get("PALETTE_Title"), () => CommandPalette.Display(this));
         }
 
         // Problems the game will have with the files just saved, whichever editor saved them
@@ -276,8 +277,28 @@ public class ProjectOrchestrator : IDisposable
     /// </summary>
     private void HandleNavigationShortcuts()
     {
+        // Ctrl+P opens quick open from anywhere, a text field included (it has no use for the key there)
+        if (InputManager.IsPressed(KeybindID.Open_Command_Palette))
+        {
+            if (CommandPalette.IsOpen)
+                CommandPalette.Close();
+            else
+                CommandPalette.Open();
+        }
+
         if (ImGui.GetIO().WantTextInput)
             return;
+
+        // Ctrl+1..9: the editors in rail order
+        var shown = EditorRail.ShownEditorIds;
+        for (var i = 0; i < 9 && i < shown.Count; i++)
+        {
+            if (InputManager.IsPressed(KeybindID.Switch_Editor_1 + i))
+            {
+                ActivateEditor(shown[i]);
+                break;
+            }
+        }
 
         if (ActiveEditorId == "hkx" || ActiveEditorId == "behavior" && SelectedProject?.Handler?.UsesHavokBehaviorEditor() == true)
             return;

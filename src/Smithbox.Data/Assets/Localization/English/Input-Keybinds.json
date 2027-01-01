@@ -201,6 +201,86 @@
       "Text": "Save the focused editor."
     },
     {
+      "Key": "KEY_Open_Command_Palette",
+      "Text": "Quick Open"
+    },
+    {
+      "Key": "KEY_Open_Command_Palette_TT",
+      "Text": "Search editors, params, rows, maps and text, and go to the one you pick."
+    },
+    {
+      "Key": "KEY_Switch_Editor_1",
+      "Text": "Switch to Editor 1"
+    },
+    {
+      "Key": "KEY_Switch_Editor_1_TT",
+      "Text": "Show the editor in position 1 on the editor rail, counting from the top."
+    },
+    {
+      "Key": "KEY_Switch_Editor_2",
+      "Text": "Switch to Editor 2"
+    },
+    {
+      "Key": "KEY_Switch_Editor_2_TT",
+      "Text": "Show the editor in position 2 on the editor rail, counting from the top."
+    },
+    {
+      "Key": "KEY_Switch_Editor_3",
+      "Text": "Switch to Editor 3"
+    },
+    {
+      "Key": "KEY_Switch_Editor_3_TT",
+      "Text": "Show the editor in position 3 on the editor rail, counting from the top."
+    },
+    {
+      "Key": "KEY_Switch_Editor_4",
+      "Text": "Switch to Editor 4"
+    },
+    {
+      "Key": "KEY_Switch_Editor_4_TT",
+      "Text": "Show the editor in position 4 on the editor rail, counting from the top."
+    },
+    {
+      "Key": "KEY_Switch_Editor_5",
+      "Text": "Switch to Editor 5"
+    },
+    {
+      "Key": "KEY_Switch_Editor_5_TT",
+      "Text": "Show the editor in position 5 on the editor rail, counting from the top."
+    },
+    {
+      "Key": "KEY_Switch_Editor_6",
+      "Text": "Switch to Editor 6"
+    },
+    {
+      "Key": "KEY_Switch_Editor_6_TT",
+      "Text": "Show the editor in position 6 on the editor rail, counting from the top."
+    },
+    {
+      "Key": "KEY_Switch_Editor_7",
+      "Text": "Switch to Editor 7"
+    },
+    {
+      "Key": "KEY_Switch_Editor_7_TT",
+      "Text": "Show the editor in position 7 on the editor rail, counting from the top."
+    },
+    {
+      "Key": "KEY_Switch_Editor_8",
+      "Text": "Switch to Editor 8"
+    },
+    {
+      "Key": "KEY_Switch_Editor_8_TT",
+      "Text": "Show the editor in position 8 on the editor rail, counting from the top."
+    },
+    {
+      "Key": "KEY_Switch_Editor_9",
+      "Text": "Switch to Editor 9"
+    },
+    {
+      "Key": "KEY_Switch_Editor_9_TT",
+      "Text": "Show the editor in position 9 on the editor rail, counting from the top."
+    },
+    {
       "Key": "KEY_Navigate_Back",
       "Text": "Back"
     },
