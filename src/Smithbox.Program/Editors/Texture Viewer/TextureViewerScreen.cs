@@ -224,4 +224,22 @@ public class TextureViewerScreen : EditorScreen, IResourceEventListener
     {
         // Nothing
     }
+
+    /// <summary>
+    /// Back / Forward: the active view's container, texture and TPF (texture/view/{container}/{texture}/{tpf}); an
+    /// empty texture name when none is selected, which opens the container and its TPF only
+    /// </summary>
+    public EditorLocation CurrentLocation()
+    {
+        var selection = ViewHandler?.ActiveView?.Selection;
+        var container = selection?.SelectedFileEntry?.Filename;
+        if (string.IsNullOrEmpty(container))
+            return null;
+
+        var texture = selection.SelectedTexture?.Name ?? "";
+        var tpf = selection.SelectedTpfBinderFile?.Name ?? "";
+
+        return new EditorLocation(["texture", "view", container, texture, tpf],
+            string.IsNullOrEmpty(texture) ? container : $"{container} · {texture}");
+    }
 }

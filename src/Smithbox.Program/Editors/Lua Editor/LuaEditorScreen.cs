@@ -345,4 +345,26 @@ public class LuaEditorScreen : EditorScreen
     public void EditorResized(Sdl2Window window, GraphicsDevice device) => Viewer.EditorResized(window, device);
 
     public bool InputCaptured() => Viewer.InputCaptured();
+
+    /// <summary>
+    /// Back / Forward: the selected binder, script and caret line (lua/select/{binder}[/{entry}[/{line}]])
+    /// </summary>
+    public EditorLocation CurrentLocation()
+    {
+        var container = SelectedContainer;
+        if (container?.Name == null)
+            return null;
+
+        var script = SelectedScript;
+        if (script?.EntryName == null || container.Scripts?.Contains(script) != true)
+            return new EditorLocation(["lua", "select", container.Name], container.Name);
+
+        if (ScriptView?.CurrentLine is int line && line > 0)
+        {
+            return new EditorLocation(["lua", "select", container.Name, script.EntryName, $"{line}"],
+                $"{script.EntryName}:{line} ({container.Name})");
+        }
+
+        return new EditorLocation(["lua", "select", container.Name, script.EntryName], $"{script.EntryName} ({container.Name})");
+    }
 }

@@ -33,12 +33,13 @@ public class TexCommandQueue
                 var fileName = initcmd[1];
                 var textureName = initcmd[2];
 
-                HandleView(fileName, textureName);
+                // An optional fourth part names the TPF, for a container holding several (Back / Forward)
+                HandleView(fileName, textureName, initcmd.Length >= 4 ? initcmd[3] : null);
             }
         }
     }
 
-    public void HandleView(string filename, string textureName)
+    public void HandleView(string filename, string textureName, string tpfName = null)
     {
         var activeView = Editor.ViewHandler.ActiveView;
 
@@ -63,10 +64,26 @@ public class TexCommandQueue
 
         activeView.Selection.SelectTextureFile(targetBinder.Key, targetBinder.Value);
 
-        // TPF: the one named like the file, or the only one (a loose .tpf)
+        // TPF: the one named, else the one named like the file, or the only one (a loose .tpf)
         var tpfSelected = false;
+        if (!string.IsNullOrEmpty(tpfName))
+        {
+            foreach (var entry in targetBinder.Value.Files)
+            {
+                if (entry.Key.Name == tpfName)
+                {
+                    activeView.Selection.SelectTpfFile(entry.Key, entry.Value);
+                    tpfSelected = true;
+                    break;
+                }
+            }
+        }
+
         foreach (var entry in targetBinder.Value.Files)
         {
+            if (tpfSelected)
+                break;
+
             var binderFile = entry.Key;
 
             if (binderFile.Name == filename ||

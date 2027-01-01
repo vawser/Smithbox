@@ -82,6 +82,12 @@ public enum KeybindID
     [Display(Name = "KEY_Save", Description = "KEY_Save_TT")]
     Save,
 
+    [Display(Name = "KEY_Navigate_Back", Description = "KEY_Navigate_Back_TT")]
+    Navigate_Back,
+
+    [Display(Name = "KEY_Navigate_Forward", Description = "KEY_Navigate_Forward_TT")]
+    Navigate_Forward,
+
     [Display(Name = "KEY_Undo", Description = "KEY_Undo_TT")]
     Undo,
 
@@ -575,6 +581,8 @@ public static class DefaultKeyBindings
 
         // Common
         InputManager.Bind(KeybindID.Save, new() { Key = Key.S, Ctrl = true });
+        InputManager.Bind(KeybindID.Navigate_Back, new() { Key = Key.Left, Alt = true });
+        InputManager.Bind(KeybindID.Navigate_Forward, new() { Key = Key.Right, Alt = true });
         InputManager.Bind(KeybindID.Undo, new() { Key = Key.Z, Ctrl = true });
         InputManager.Bind(KeybindID.Redo, new() { Key = Key.Y, Ctrl = true });
         InputManager.Bind(KeybindID.Undo_Repeat, new() { Key = Key.Z, Ctrl = true, Alt = true });
@@ -797,6 +805,8 @@ public static class KeybindMetadata
 
         // Common
         { KeybindID.Save, InputCategory.Common },
+        { KeybindID.Navigate_Back, InputCategory.Common },
+        { KeybindID.Navigate_Forward, InputCategory.Common },
         { KeybindID.Undo, InputCategory.Common },
         { KeybindID.Redo, InputCategory.Common },
         { KeybindID.Undo_Repeat, InputCategory.Common },

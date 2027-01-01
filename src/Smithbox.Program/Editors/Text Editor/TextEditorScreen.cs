@@ -400,4 +400,36 @@ public class TextEditorScreen : EditorScreen
 
         activeView?.RefreshDecorators();
     }
+
+    /// <summary>
+    /// Back / Forward: the active view's entry (text/select/{category}/{container}/{fmg}/{entryId}).
+    /// The select verb needs an entry, so with none selected there is no location.
+    /// </summary>
+    public EditorLocation CurrentLocation()
+    {
+        var selection = ViewHandler?.ActiveView?.Selection;
+        var container = selection?.SelectedContainerWrapper;
+        var fmg = selection?.SelectedFmgWrapper;
+        var entry = selection?._selectedFmgEntry;
+
+        var containerName = container?.FileEntry?.Filename;
+        if (string.IsNullOrEmpty(containerName) || fmg?.Name == null || entry == null)
+            return null;
+
+        var text = entry.Text;
+        if (!string.IsNullOrWhiteSpace(text))
+        {
+            text = text.Replace('\n', ' ').Replace('\r', ' ').Trim();
+            if (text.Length > 40)
+                text = text.Substring(0, 40) + "...";
+        }
+
+        var label = string.IsNullOrWhiteSpace(text)
+            ? $"{fmg.Name} {entry.ID} ({containerName})"
+            : $"{fmg.Name} {entry.ID} ({text})";
+
+        return new EditorLocation(
+            ["text", "select", container.ContainerDisplayCategory.ToString(), containerName, fmg.Name, $"{entry.ID}"],
+            label);
+    }
 }

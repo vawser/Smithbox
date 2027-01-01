@@ -417,4 +417,17 @@ public class FxEditorScreen : EditorScreen
     {
         ViewHandler.DisposeViews();
     }
+
+    /// <summary>Back / Forward: the active view's effect (fx/select/{id}), or the one it is still reading</summary>
+    public EditorLocation CurrentLocation()
+    {
+        var selection = ViewHandler?.ActiveView?.Selection;
+        var entry = selection?.PendingEntry ?? selection?.Entry;
+        if (entry == null)
+            return null;
+
+        var id = entry.Id.ToString(CultureInfo.InvariantCulture);
+
+        return new EditorLocation(["fx", "select", id], entry.Stem);
+    }
 }

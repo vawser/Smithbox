@@ -4,6 +4,7 @@ using Microsoft.Extensions.Logging;
 using SoulsFormats;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.MetadataEditor;
+using StudioCore.Keybinds;
 using StudioCore.Logger;
 using StudioCore.Renderer;
 using StudioCore.Utilities;
@@ -94,12 +95,25 @@ public class ProjectOrchestrator : IDisposable
         // An editor command switches to the editor it is for, which is then the one drawn and given it
         string[]? commands = null;
 
+        // Back / Forward history belongs to one project
+        if (!ReferenceEquals(_historyProject, SelectedProject))
+        {
+            NavigationHistory.Clear();
+            _historyProject = SelectedProject;
+        }
+
         if (projectReady)
         {
+            HandleNavigationShortcuts();
+
             commands = EditorCommandQueue.GetNextCommand();
 
             if (commands is { Length: > 0 })
+            {
+                // The place a link jump leaves, for Back
+                NavigationHistory.OnCommand(commands, ImGui.GetFrameCount(), CurrentNavLocation);
                 ActivateEditor(commands[0]);
+            }
         }
 
         var activeEditor = ResolveActiveEditor();
@@ -184,6 +198,94 @@ public class ProjectOrchestrator : IDisposable
             return null;
 
         return entry;
+    }
+
+    private ProjectEntry? _historyProject;
+
+    /// <summary>
+    /// Where the user is now, for Back / Forward: the editor shown and, when it can say, the command that returns to
+    /// its current place (<see cref="EditorScreen.CurrentLocation"/>).
+    /// </summary>
+    public NavLocation? CurrentNavLocation()
+    {
+        var entry = ResolveActiveEditor();
+        if (entry == null)
+        {
+            var label = ActiveEditorId == EditorRegistry.SettingsEditorId
+                ? LOC.Get("SETTINGS_Editor_Title")
+                : LOC.Get("PROJECT_Editor_Title");
+            return new NavLocation(ActiveEditorId, null, label);
+        }
+
+        var editorName = LOC.Get(entry.LabelKey);
+        EditorLocation? location = null;
+        try
+        {
+            var screen = SelectedProject?.Handler != null ? entry.Screen(SelectedProject.Handler) : null;
+            location = screen?.CurrentLocation();
+        }
+        catch (Exception e)
+        {
+            // An editor that can't say where it is is shown again as it was left
+            Smithbox.LogError(this, LOC.Get("NAV_Location_Failed", editorName), e);
+        }
+
+        var text = string.IsNullOrEmpty(location?.Label) ? editorName : $"{editorName}: {location.Label}";
+        return new NavLocation(entry.Id, location?.Command, text);
+    }
+
+    /// <summary>Returns to the place the last link jump left (Back)</summary>
+    public void NavigateBack() => Navigate(NavigationHistory.Back(CurrentNavLocation(), ImGui.GetFrameCount()));
+
+    /// <summary>Undoes the last Back (Forward)</summary>
+    public void NavigateForward() => Navigate(NavigationHistory.Forward(CurrentNavLocation(), ImGui.GetFrameCount()));
+
+    private void Navigate(NavLocation? target)
+    {
+        if (target == null)
+            return;
+
+        ActivateEditor(target.EditorId);
+
+        if (target.Command is not { Length: > 0 })
+            return;
+
+        // An editor still where Back returns to (it was hidden, not moved) is only shown: sending the command again
+        // would reload (a model loaded again drops its undo history, a map is framed again)
+        var entry = EditorRegistry.FindById(target.EditorId);
+        EditorLocation? now = null;
+        try
+        {
+            var screen = SelectedProject?.Handler != null ? entry?.Screen(SelectedProject.Handler) : null;
+            now = screen?.CurrentLocation();
+        }
+        catch (Exception)
+        {
+            // Sent anyway
+        }
+
+        if (now?.Command != null && now.Command.SequenceEqual(target.Command))
+            return;
+
+        EditorCommandQueue.AddCommand(target.Command);
+    }
+
+    /// <summary>
+    /// Alt+Left / Alt+Right (rebindable). Not while typing (Alt+Left moves the text cursor), and not in the Havok
+    /// Editor, whose outline has its own Back / Forward on the same keys.
+    /// </summary>
+    private void HandleNavigationShortcuts()
+    {
+        if (ImGui.GetIO().WantTextInput)
+            return;
+
+        if (ActiveEditorId == "hkx" || ActiveEditorId == "behavior" && SelectedProject?.Handler?.UsesHavokBehaviorEditor() == true)
+            return;
+
+        if (InputManager.IsPressed(KeybindID.Navigate_Back))
+            NavigateBack();
+        else if (InputManager.IsPressed(KeybindID.Navigate_Forward))
+            NavigateForward();
     }
 
     /// <summary>

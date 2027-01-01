@@ -233,4 +233,16 @@ public class ProjectileEditorScreen : EditorScreen
     {
         View.Dispose();
     }
+
+    /// <summary>Back / Forward: the simulated row (projectile/select/{param}/{row})</summary>
+    public EditorLocation? CurrentLocation()
+    {
+        var param = View?.Simulator?.ParamName;
+        var row = View?.Simulator?.Row;
+        if (param == null || row == null)
+            return null;
+
+        var label = string.IsNullOrWhiteSpace(row.Name) ? $"{param} {row.ID}" : $"{param} {row.ID} ({row.Name})";
+        return new EditorLocation(["projectile", "select", param, $"{row.ID}"], label);
+    }
 }

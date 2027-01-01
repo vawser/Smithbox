@@ -83,6 +83,16 @@ public class ModelCommandQueue
                 e.Name.Equals(modelFilename, System.StringComparison.OrdinalIgnoreCase));
         }
 
+        // A model given by name as the fifth part is taken when the container holds one of that name: a container
+        // can hold models named apart from it (Back / Forward returns to the one that was loaded)
+        if (commands.Length > 4)
+        {
+            var named = curView.Selection.SelectedModelContainerWrapper.Models.FirstOrDefault(e =>
+                e.Name.Equals(modelFilename, System.StringComparison.OrdinalIgnoreCase));
+
+            modelEntry = named ?? modelEntry;
+        }
+
         if (commands.Length <= 4)
             modelEntry ??= curView.Selection.SelectedModelContainerWrapper.Models.FirstOrDefault();
 

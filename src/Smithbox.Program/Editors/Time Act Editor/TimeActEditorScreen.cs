@@ -632,4 +632,29 @@ public class TimeActEditorScreen : EditorScreen
 
         onSaved?.Invoke();
     }
+
+    /// <summary>
+    /// Back / Forward: the active view's source and animation (tae/select/{source}/{full animation ID}), or the
+    /// source alone when no animation is selected
+    /// </summary>
+    public EditorLocation CurrentLocation()
+    {
+        var selection = ViewHandler?.ActiveView?.Selection;
+        var source = selection?.SelectedTimeActContainerWrapper;
+        if (string.IsNullOrEmpty(source?.Name))
+            return null;
+
+        var entry = selection.SelectedTimeAct;
+        var animation = selection.SelectedAnimation;
+
+        if (entry != null && animation != null)
+        {
+            var fullId = entry.GetFullAnimationID(animation, source.AnimationCategorySize);
+
+            return new EditorLocation(["tae", "select", source.Name, $"{fullId}"],
+                $"{source.Name} · {source.FormatAnimationName(fullId)}");
+        }
+
+        return new EditorLocation(["tae", "select", source.Name], source.Name);
+    }
 }

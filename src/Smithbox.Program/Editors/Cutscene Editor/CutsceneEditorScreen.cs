@@ -320,4 +320,20 @@ public class CutsceneEditorScreen : EditorScreen
     {
         ViewHandler.DisposeViews();
     }
+
+    /// <summary>Back / Forward: the active view's cutscene and cut (cutscene/select/{name}/{cut})</summary>
+    public EditorLocation? CurrentLocation()
+    {
+        var view = ActiveView;
+        var file = view?.SelectedFile;
+        if (view == null || string.IsNullOrEmpty(file?.Name))
+            return null;
+
+        var cut = view.SelectedCut;
+        var cuts = file.Mqb?.Cuts;
+        var cutName = cuts != null && cut >= 0 && cut < cuts.Count ? cuts[cut].Name : null;
+
+        return new EditorLocation(["cutscene", "select", file.Name, $"{cut}"],
+            !string.IsNullOrEmpty(cutName) ? $"{file.Name} · {cutName}" : LOC.Get("NAV_WLD_Cutscene_Cut", file.Name, cut));
+    }
 }

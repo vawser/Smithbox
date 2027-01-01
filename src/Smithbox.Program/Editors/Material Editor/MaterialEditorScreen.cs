@@ -269,4 +269,22 @@ public class MaterialEditorScreen : EditorScreen
     public void OnDefocus()
     {
     }
+
+    /// <summary>
+    /// Back / Forward: the active view's material file (material/select/{file}/{MTD|MATBIN}). The command finds it
+    /// by name, so of two binders holding a material of the same name it returns to the one the bank lists.
+    /// </summary>
+    public EditorLocation CurrentLocation()
+    {
+        var selection = ViewHandler?.ActiveView?.Selection;
+        var key = selection?.SelectedFileKey;
+        if (string.IsNullOrEmpty(key))
+            return null;
+
+        var name = System.IO.Path.GetFileNameWithoutExtension(key.Replace('\\', '/'));
+        if (string.IsNullOrEmpty(name))
+            return null;
+
+        return new EditorLocation(["material", "select", key, selection.SourceType.ToString()], name);
+    }
 }

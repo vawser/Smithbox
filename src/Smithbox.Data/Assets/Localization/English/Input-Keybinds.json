@@ -201,6 +201,22 @@
       "Text": "Save the focused editor."
     },
     {
+      "Key": "KEY_Navigate_Back",
+      "Text": "Back"
+    },
+    {
+      "Key": "KEY_Navigate_Back_TT",
+      "Text": "Go back to where you were before the last link you followed, in any editor."
+    },
+    {
+      "Key": "KEY_Navigate_Forward",
+      "Text": "Forward"
+    },
+    {
+      "Key": "KEY_Navigate_Forward_TT",
+      "Text": "Go forward again after going back."
+    },
+    {
       "Key": "KEY_Undo",
       "Text": "Undo"
     },

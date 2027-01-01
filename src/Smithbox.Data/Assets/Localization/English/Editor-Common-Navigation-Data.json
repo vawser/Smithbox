@@ -1,0 +1,16 @@
+{
+  "Entries": [
+    {
+      "Key": "NAV_DAT_Emevd_Event",
+      "Text": "Event {0} ({1})"
+    },
+    {
+      "Key": "NAV_DAT_Emevd_Instruction",
+      "Text": "Event {0} [{1}] ({2})"
+    },
+    {
+      "Key": "NAV_DAT_Esd_Machine",
+      "Text": "{0} · {1} · machine {2}"
+    }
+  ]
+}

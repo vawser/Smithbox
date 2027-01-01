@@ -33,10 +33,10 @@ public class TimeActCommandQueue
             return;
 
         // Select an animation: "tae/select/{character}/{full animation ID}", e.g. tae/select/c0000/3000
-        // (sent by the Havok Editor's behavior views)
-        if (commands[0] == "select" && commands.Length >= 3)
+        // (sent by the Havok Editor's behavior views); "tae/select/{character}" selects only the source (Back / Forward)
+        if (commands[0] == "select" && commands.Length >= 2)
         {
-            SelectAnimation(activeView, commands[1], commands[2]);
+            SelectAnimation(activeView, commands[1], commands.Length >= 3 ? commands[2] : null);
         }
 
         // Retime an animation's events as its clip was: "tae/retime/{character}/{full animation ID}/{scale}/{offset}/

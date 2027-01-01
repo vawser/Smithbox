@@ -247,4 +247,16 @@ public class FaceGenEditorScreen : EditorScreen
     public void Save() => ParamEditor?.Save();
 
     public void SaveAll() => ParamEditor?.SaveAll();
+
+    /// <summary>Back / Forward: the shown row (facegen/select/{param}/{row})</summary>
+    public EditorLocation? CurrentLocation()
+    {
+        var param = View?.ParamName;
+        var row = View?.ActiveRow;
+        if (param == null || row == null)
+            return null;
+
+        var label = string.IsNullOrWhiteSpace(row.Name) ? $"{param} {row.ID}" : $"{param} {row.ID} ({row.Name})";
+        return new EditorLocation(["facegen", "select", param, $"{row.ID}"], label);
+    }
 }

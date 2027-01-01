@@ -1,5 +1,6 @@
 using Hexa.NET.ImGui;
 using StudioCore.Editors.Common;
+using StudioCore.Keybinds;
 using System;
 using System.Collections.Generic;
 using System.Numerics;
@@ -289,6 +290,9 @@ public static class EditorRail
             var project = orchestrator.SelectedProject;
 
             if (project is { Initialized: true, Handler: not null })
+                NavigationButtons(orchestrator, buttonSize);
+
+            if (project is { Initialized: true, Handler: not null })
             {
                 RefreshUnsavedCounts(project);
 
@@ -373,6 +377,48 @@ public static class EditorRail
         ImGui.End();
 
         ImGui.PopStyleVar(5);
+    }
+
+    /// <summary>
+    /// Back and Forward (NavigationHistory), side by side under the Project Editor button. Disabled when there is
+    /// nowhere to go; the tooltip says where each goes and the shortcut.
+    /// </summary>
+    private static void NavigationButtons(ProjectOrchestrator orchestrator, float buttonSize)
+    {
+        var spacing = MathF.Round(2.0f * DPI.UIScale());
+        var width = MathF.Floor((buttonSize - spacing) * 0.5f);
+        var height = CFG.Current.Interface.Interface_Editor_Rail_Text_Labels
+            ? ImGui.GetFrameHeight()
+            : MathF.Round(buttonSize * 0.6f);
+
+        ImGui.PushStyleColor(ImGuiCol.Button, Vector4.Zero);
+
+        NavigationButton(Icons.ArrowLeft, "editorRail_back", NavigationHistory.PeekBack, KeybindID.Navigate_Back,
+            "INTERFACE_Rail_Back", new Vector2(width, height), orchestrator.NavigateBack);
+
+        ImGui.SameLine(0, spacing);
+
+        NavigationButton(Icons.ArrowRight, "editorRail_forward", NavigationHistory.PeekForward, KeybindID.Navigate_Forward,
+            "INTERFACE_Rail_Forward", new Vector2(width, height), orchestrator.NavigateForward);
+
+        ImGui.PopStyleColor();
+    }
+
+    private static void NavigationButton(string icon, string id, NavLocation target, KeybindID key, string labelKey,
+        Vector2 size, Action go)
+    {
+        ImGui.BeginDisabled(target == null);
+        if (ImGui.Button($"{icon}##{id}", size))
+            go();
+        ImGui.EndDisabled();
+
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+        {
+            ImGui.BeginTooltip();
+            ImGui.TextUnformatted($"{LOC.Get(labelKey)} ({InputManager.GetHint(key)})");
+            ImGui.TextDisabled(target != null ? target.Label : LOC.Get("INTERFACE_Rail_Nowhere"));
+            ImGui.EndTooltip();
+        }
     }
 
     /// <summary>

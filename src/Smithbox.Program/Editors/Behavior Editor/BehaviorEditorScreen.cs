@@ -286,4 +286,28 @@ public class BehaviorEditorScreen : EditorScreen
 
     /// <summary>Releases the viewport's render pipeline, for when the project closes</summary>
     public void Dispose() => Viewer?.Dispose();
+
+    /// <summary>
+    /// Back / Forward (.bhv games only): the selected file and state (behavior/select/{binder}/{file}[/{state index}]).
+    /// The Havok behavior editor keeps its own history, so it gives none here.
+    /// </summary>
+    public EditorLocation CurrentLocation()
+    {
+        if (HavokBehaviors != null)
+            return null;
+
+        var selection = View?.Selection;
+        var file = selection?.SelectedFile;
+        var binder = file?.Binder;
+        if (string.IsNullOrEmpty(binder?.Name) || string.IsNullOrEmpty(file.Name))
+            return null;
+
+        if (selection.StateIndex >= 0)
+        {
+            return new EditorLocation(["behavior", "select", binder.Name, file.Name, $"{selection.StateIndex}"],
+                LOC.Get("NAV_WLD_Bhv_State", binder.Name, file.Name, selection.StateIndex));
+        }
+
+        return new EditorLocation(["behavior", "select", binder.Name, file.Name], $"{binder.Name} · {file.Name}");
+    }
 }

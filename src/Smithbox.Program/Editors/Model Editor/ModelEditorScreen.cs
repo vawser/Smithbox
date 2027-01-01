@@ -515,4 +515,34 @@ public class ModelEditorScreen : EditorScreen
         // Save the configuration JSONs
         Smithbox.Instance.SaveConfiguration();
     }
+
+    /// <summary>
+    /// Back / Forward: the model loaded in the active view, by its container, list and name
+    /// (model/load/{container}/{type}/{map ID}/{model}). The selected dummy, node, mesh or material isn't included:
+    /// the model loads in the background, so a select sent with the load would arrive before it exists.
+    /// </summary>
+    public EditorLocation CurrentLocation()
+    {
+        var model = ViewHandler?.ActiveView?.Selection?.SelectedModelWrapper;
+        var container = model?.Parent;
+        if (string.IsNullOrEmpty(container?.Name) || string.IsNullOrEmpty(model.Name))
+            return null;
+
+        var bank = Project?.Handler?.ModelData?.PrimaryBank;
+        if (bank == null)
+            return null;
+
+        // The list the load command looks it up in: the one the container is in
+        var type =
+            bank.Characters?.ContainsValue(container) == true ? "Character" :
+            bank.Assets?.ContainsValue(container) == true ? "Asset" :
+            bank.Parts?.ContainsValue(container) == true ? "Part" :
+            bank.MapPieces?.ContainsValue(container) == true ? "MapPiece" :
+            "Model";
+
+        var label = model.Name.Equals(container.Name, System.StringComparison.OrdinalIgnoreCase)
+            ? container.Name : $"{container.Name} · {model.Name}";
+
+        return new EditorLocation(["model", "load", container.Name, type, container.MapID ?? "", model.Name], label);
+    }
 }

@@ -51,6 +51,22 @@
     {
       "Key": "INTERFACE_Rail_Unsaved_Files",
       "Text": "{0} unsaved file(s)"
+    },
+    {
+      "Key": "INTERFACE_Rail_Back",
+      "Text": "Back"
+    },
+    {
+      "Key": "INTERFACE_Rail_Forward",
+      "Text": "Forward"
+    },
+    {
+      "Key": "INTERFACE_Rail_Nowhere",
+      "Text": "Nowhere to go yet: follow a link first."
+    },
+    {
+      "Key": "NAV_Location_Failed",
+      "Text": "Couldn't read where the {0} is, for Back and Forward."
     }
   ]
 }

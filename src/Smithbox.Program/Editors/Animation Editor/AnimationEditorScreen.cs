@@ -236,4 +236,24 @@ public class AnimationEditorScreen : EditorScreen
     }
 
     public void SaveUnsaved() => View.Save();
+
+    /// <summary>
+    /// Back / Forward: the open character and its selected clip (animation/open/{character}[/{full animation ID}])
+    /// </summary>
+    public EditorLocation? CurrentLocation()
+    {
+        var character = View?.Bank?.Character;
+        if (string.IsNullOrEmpty(character?.Name))
+            return null;
+
+        var name = character.Name.ToLowerInvariant();
+
+        if (View.SelectedClip is { } clip)
+        {
+            return new EditorLocation(["animation", "open", name, $"{clip.AnimationId}"],
+                $"{name} · {clip.Name}");
+        }
+
+        return new EditorLocation(["animation", "open", name], name);
+    }
 }

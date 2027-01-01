@@ -118,4 +118,17 @@ public interface EditorScreen
     {
         // Default
     }
+
+    /// <summary>
+    ///     Where the editor is now, for Back / Forward (<see cref="NavigationHistory"/>): the editor command that puts
+    ///     it back there (endpoint first, as sent to <see cref="EditorCommandQueue"/>) and a short description. Null:
+    ///     the editor can't say, so Back just shows it again as it was left.
+    /// </summary>
+    public EditorLocation CurrentLocation()
+    {
+        return null;
+    }
 }
+
+/// <summary>A place in an editor: the command that returns to it, and what to call it in Back / Forward tooltips</summary>
+public sealed record EditorLocation(string[] Command, string Label);

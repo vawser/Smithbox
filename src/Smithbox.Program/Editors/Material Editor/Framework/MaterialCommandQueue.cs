@@ -29,7 +29,11 @@ public class MaterialCommandQueue
             if (initcmd[0] == "select" && activeView != null)
             {
                 var bank = Project.Handler.MaterialData.PrimaryBank;
-                var reference = bank.FindReference(initcmd[1]);
+                // material/select/{path}[/{MTD|MATBIN}]: the kind picks between an MTD and a MATBIN of the same name
+                var reference = initcmd.Length > 2 && Enum.TryParse(initcmd[2], out MaterialSourceType type)
+                    ? bank.FindReference(type, Path.GetFileNameWithoutExtension(initcmd[1].Replace('\\', Path.DirectorySeparatorChar)))
+                        ?? bank.FindReference(initcmd[1])
+                    : bank.FindReference(initcmd[1]);
 
                 if (reference != null)
                 {

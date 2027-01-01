@@ -81,6 +81,20 @@ public class LuaScriptView
         Editing = editing;
     }
 
+    /// <summary>The caret's line (1-based) in the selected script, a jump not yet shown first; null when the editor
+    /// holds another script (for Back / Forward)</summary>
+    public int? CurrentLine
+    {
+        get
+        {
+            if (PendingJump is { } pending)
+                return pending;
+            if (EditScript == null || EditScript != Editor.SelectedScript)
+                return null;
+            return CodeBox.State.Primary.Caret.Line + 1;
+        }
+    }
+
     /// <summary>Shows a line (1-based), in the reader or the editor</summary>
     public void JumpTo(int line)
     {

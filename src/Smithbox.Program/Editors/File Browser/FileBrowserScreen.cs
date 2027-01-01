@@ -182,4 +182,29 @@ public class FileBrowserScreen : EditorScreen
         }
     }
 
+    /// <summary>
+    /// Back / Forward: the active view's file, or its folder when the file isn't in the folder shown
+    /// (file/select/{path parts...}, which the handler joins with '/')
+    /// </summary>
+    public EditorLocation CurrentLocation()
+    {
+        var selection = ViewHandler?.ActiveView?.Selection;
+        if (selection == null)
+            return null;
+
+        var file = selection.SelectedVfsFile;
+        var folder = selection.SelectedVfsFolder;
+
+        string path = null;
+        if (file != null && !string.IsNullOrEmpty(file.Path) && (folder == null || string.Equals(file.Folder, folder.Path, StringComparison.OrdinalIgnoreCase)))
+            path = file.Path;
+        else if (folder != null)
+            path = folder.Path;
+
+        var parts = path?.Split('/', StringSplitOptions.RemoveEmptyEntries);
+        if (parts == null || parts.Length == 0)
+            return null;
+
+        return new EditorLocation(["file", "select", .. parts], path);
+    }
 }

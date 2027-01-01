@@ -247,6 +247,42 @@ public class SoundEditorScreen : EditorScreen, IDisposable
     {
     }
 
+    /// <summary>
+    /// Back / Forward: the active view's bank and the event or sound shown in its list tab
+    /// (sound/event/{bank}/{eventName}, or sound/select/{bank}[/{mediaId or row}]); the bank is its path with '|' for '/'
+    /// </summary>
+    public EditorLocation CurrentLocation()
+    {
+        var view = ViewHandler?.ActiveView;
+        var container = view?.SelectedContainer;
+        if (container == null)
+            return null;
+
+        var bank = !string.IsNullOrEmpty(container.Path) ? container.Path.Replace('/', '|') : container.Name;
+        if (string.IsNullOrEmpty(bank))
+            return null;
+
+        var bankName = container.Name ?? container.Path;
+
+        if (view.ActiveTab == SoundListTab.Events && view.SelectedEvent is { } ev)
+        {
+            // By name where it has one (the event verb matches names, then Wwise hashes), else by ID
+            if (!string.IsNullOrEmpty(ev.Name) && !ev.Name.Contains('/'))
+                return new EditorLocation(["sound", "event", bank, ev.Name], $"{bankName} · {ev.DisplayName}");
+
+            return new EditorLocation(["sound", "select", bank, $"{ev.Id}"], $"{bankName} · {ev.DisplayName}");
+        }
+
+        if (view.ActiveTab == SoundListTab.Sounds && view.SelectedEntry is { } entry)
+        {
+            var key = entry.MediaId != 0 ? entry.MediaId : (uint)Math.Max(entry.Index, 0);
+            var name = !string.IsNullOrEmpty(entry.Name) ? entry.Name : $"{key}";
+            return new EditorLocation(["sound", "select", bank, $"{key}"], $"{bankName} · {name}");
+        }
+
+        return new EditorLocation(["sound", "select", bank], bankName);
+    }
+
     public void Dispose()
     {
         foreach (var view in ViewHandler.OpenViews)

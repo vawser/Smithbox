@@ -850,4 +850,37 @@ public class MapEditorScreen : EditorScreen
                 LogLevel.Error, LogPriority.High, e.Wrapped);
         }
     }
+
+    /// <summary>
+    /// Back / Forward: the one part, region or event selected in the active view (map/select/{map}/{name}/{type}),
+    /// else the loaded map shown in the content tree (map/load/{map}, which selects its root)
+    /// </summary>
+    public EditorLocation CurrentLocation()
+    {
+        var view = ViewHandler?.ActiveView;
+        if (view == null)
+            return null;
+
+        var selection = view.ViewportSelection?.GetSelection();
+
+        if (selection is { Count: 1 } && selection.First() is MsbEntity ent &&
+            ent.Container is MapContainer container && !string.IsNullOrEmpty(container.Name))
+        {
+            if (ent.Type is MsbEntityType.Part or MsbEntityType.Region or MsbEntityType.Event &&
+                !string.IsNullOrEmpty(ent.Name))
+            {
+                return new EditorLocation(["map", "select", container.Name, ent.Name, ent.Type.ToString()],
+                    $"{container.Name} · {ent.Name}");
+            }
+
+            return new EditorLocation(["map", "load", container.Name], container.Name);
+        }
+
+        // Only a loaded map: Back shouldn't start loading one that was merely picked in the list
+        var mapID = view.Selection?.SelectedMapContainer?.Name;
+        if (string.IsNullOrEmpty(mapID))
+            return null;
+
+        return new EditorLocation(["map", "load", mapID], mapID);
+    }
 }

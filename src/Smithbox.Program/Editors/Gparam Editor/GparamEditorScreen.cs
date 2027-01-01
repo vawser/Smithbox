@@ -437,4 +437,31 @@ public class GparamEditorScreen : EditorScreen
         // Save the configuration JSONs
         Smithbox.Instance.SaveConfiguration();
     }
+
+    /// <summary>
+    /// Back / Forward: the active view's file, group, field and value (gparam/view/{file}[/{group}[/{field}[/{id}]]])
+    /// </summary>
+    public EditorLocation CurrentLocation()
+    {
+        var selection = ViewHandler?.ActiveView?.Selection;
+        var file = selection?.SelectedFileEntry?.Filename;
+        if (string.IsNullOrEmpty(file) || selection._selectedGparam == null)
+            return null;
+
+        var group = selection._selectedParamGroupIndex >= 0 ? selection._selectedParamGroupKey : null;
+        if (string.IsNullOrEmpty(group))
+            return new EditorLocation(["gparam", "view", file], file);
+
+        var field = selection._selectedParamFieldIndex >= 0 ? selection._selectedParamFieldKey : null;
+        if (string.IsNullOrEmpty(field))
+            return new EditorLocation(["gparam", "view", file, group], $"{file} · {group}");
+
+        if (selection._selectedFieldValueIndex >= 0 && selection._selectedFieldValueKey >= 0)
+        {
+            var id = selection._selectedFieldValueKey;
+            return new EditorLocation(["gparam", "view", file, group, field, $"{id}"], $"{file} · {group} · {field} [{id}]");
+        }
+
+        return new EditorLocation(["gparam", "view", file, group, field], $"{file} · {group} · {field}");
+    }
 }

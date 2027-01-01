@@ -358,4 +358,29 @@ public class EmevdEditorScreen : EditorScreen
     public void OnDefocus()
     {
     }
+
+    /// <summary>
+    /// Back / Forward: the active view's file, event and instruction (emevd/select/{file}[/{eventId}[/{instrIndex}]])
+    /// </summary>
+    public EditorLocation CurrentLocation()
+    {
+        var selection = ViewHandler?.ActiveView?.Selection;
+        var file = selection?.SelectedFile;
+        if (file?.Name == null)
+            return null;
+
+        var ev = selection.SelectedEvent;
+        if (ev == null)
+            return new EditorLocation(["emevd", "select", file.Name], file.Name);
+
+        if (selection.InstructionIndex >= 0)
+        {
+            return new EditorLocation(
+                ["emevd", "select", file.Name, $"{ev.ID}", $"{selection.InstructionIndex}"],
+                LOC.Get("NAV_DAT_Emevd_Instruction", ev.ID, selection.InstructionIndex, file.Name));
+        }
+
+        return new EditorLocation(["emevd", "select", file.Name, $"{ev.ID}"],
+            LOC.Get("NAV_DAT_Emevd_Event", ev.ID, file.Name));
+    }
 }

@@ -284,4 +284,28 @@ public class EsdEditorScreen : EditorScreen
     public void OnDefocus()
     {
     }
+
+    /// <summary>
+    /// Back / Forward: the active view's container, ESD and machine (esd/select/{container}[/{esd}[/{machineId}]])
+    /// </summary>
+    public EditorLocation CurrentLocation()
+    {
+        var selection = ViewHandler?.ActiveView?.Selection;
+        var container = selection?.SelectedContainer;
+        if (container?.Name == null)
+            return null;
+
+        var file = selection.SelectedFile;
+        if (file?.Name == null)
+            return new EditorLocation(["esd", "select", container.Name], container.Name);
+
+        if (selection.SelectedMachine is long machine)
+        {
+            return new EditorLocation(
+                ["esd", "select", container.Name, file.Name, $"{machine}"],
+                LOC.Get("NAV_DAT_Esd_Machine", container.Name, file.Name, machine));
+        }
+
+        return new EditorLocation(["esd", "select", container.Name, file.Name], $"{container.Name} · {file.Name}");
+    }
 }

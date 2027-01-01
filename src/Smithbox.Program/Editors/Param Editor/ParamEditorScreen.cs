@@ -572,4 +572,24 @@ public class ParamEditorScreen : EditorScreen
 
     public bool IsSavingUnsaved => IsSaving;
     #endregion
+
+    /// <summary>
+    /// Back / Forward: the active view's param and row (param/select/{view}/{param}[/{rowId}])
+    /// </summary>
+    public EditorLocation CurrentLocation()
+    {
+        var view = ViewHandler?.ActiveView;
+        var param = view?.Selection?.GetActiveParam();
+        if (string.IsNullOrEmpty(param))
+            return null;
+
+        var viewIndex = ViewHandler.ParamEditorViews?.IndexOf(view) ?? -1;
+        var row = view.Selection.GetActiveRow();
+
+        if (row == null)
+            return new EditorLocation(["param", "select", $"{viewIndex}", param], param);
+
+        var label = string.IsNullOrWhiteSpace(row.Name) ? $"{param} {row.ID}" : $"{param} {row.ID} ({row.Name})";
+        return new EditorLocation(["param", "select", $"{viewIndex}", param, $"{row.ID}"], label);
+    }
 }
