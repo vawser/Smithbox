@@ -1712,11 +1712,8 @@ public class ParamRowWindow
                 ImGui.EndMenu();
             }
 
-            // Row Name Manipulation
+            // Row Name Manipulation, with Generate Names at its end
             ParentView.ToolMenu.RowNameManipulationTool.DisplayRowContextMenu(imguiKey);
-
-            // Generate Row Names
-            ParentView.ToolMenu.RowNameGenerator.DisplayRowContextMenu(imguiKey);
 
             // Information
             if (ImGui.BeginMenu($"{LOC.Get("PARAM_RowWindow_Context_Info_Header")}##infoMenuHeader"))

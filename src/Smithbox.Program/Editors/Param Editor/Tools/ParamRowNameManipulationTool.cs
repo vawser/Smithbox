@@ -193,6 +193,10 @@ public class ParamRowNameManipulationTool
                     ImGui.EndMenu();
                 }
 
+                // Generate Row Names
+                ImGui.Separator();
+                View.ToolMenu.RowNameGenerator.DisplayRowContextMenu(imguiKey);
+
                 ImGui.EndMenu();
             }
         }
