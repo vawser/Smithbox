@@ -200,6 +200,8 @@ public class TimeActEditorScreen : EditorScreen
         // View
         if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_View")}##viewMenuHeader"))
         {
+            DockLayout.ResetLayoutMenuItem();
+
             // Tools
             if (ImGui.MenuItem($"{LOC.Get("TAE_Editor_View_Tools")}##toolsToggle"))
             {

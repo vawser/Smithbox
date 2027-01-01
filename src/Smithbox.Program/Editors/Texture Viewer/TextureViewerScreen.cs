@@ -137,6 +137,8 @@ public class TextureViewerScreen : EditorScreen, IResourceEventListener
     {
         if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_View")}##viewMenuHeader"))
         {
+            DockLayout.ResetLayoutMenuItem();
+
             if (ImGui.MenuItem($"{LOC.Get("TEXVIEW_Menubar_Toggle_View_Properties")}##propertiesViewToggle"))
             {
                 CFG.Current.Interface.Interface_TextureViewer_Properties = !CFG.Current.Interface.Interface_TextureViewer_Properties;

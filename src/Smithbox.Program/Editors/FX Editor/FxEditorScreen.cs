@@ -284,6 +284,8 @@ public class FxEditorScreen : EditorScreen
         if (!ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_View")}##fxViewMenu"))
             return;
 
+        DockLayout.ResetLayoutMenuItem();
+
         // The display options are in the windows' cog menus (descriptions and raw values in the Action Inspector's,
         // auto-framing in the viewport's)
 

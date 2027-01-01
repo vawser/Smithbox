@@ -180,6 +180,8 @@ public class CutsceneEditorScreen : EditorScreen
         if (!ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_View")}##cutsceneViewMenu"))
             return;
 
+        DockLayout.ResetLayoutMenuItem();
+
         // Tools window (what is shown and played back is its Cutscene Filters tool)
         if (ImGui.MenuItem($"{LOC.Get("CUTSCENE_View_Toggle_Tools")}##cutsceneToggleTools"))
             CFG.Current.Interface.Interface_CutsceneEditor_ToolWindow = !CFG.Current.Interface.Interface_CutsceneEditor_ToolWindow;

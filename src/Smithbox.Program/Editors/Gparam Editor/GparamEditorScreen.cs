@@ -288,6 +288,8 @@ public class GparamEditorScreen : EditorScreen
         // View
         if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_View")}##viewMenuHeader"))
         {
+            DockLayout.ResetLayoutMenuItem();
+
             // Tools
             if (ImGui.MenuItem($"{LOC.Get("GPARAM_View_Toggle_Tools")}##toggleTools"))
             {

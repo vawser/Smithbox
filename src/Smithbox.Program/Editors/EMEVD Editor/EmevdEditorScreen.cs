@@ -220,6 +220,8 @@ public class EmevdEditorScreen : EditorScreen
     {
         if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_View")}##viewMenuHeader"))
         {
+            DockLayout.ResetLayoutMenuItem();
+
             if (ImGui.MenuItem($"{LOC.Get("EMEVD_View_Toggle_Structured")}##structuredToggle"))
             {
                 CFG.Current.EmevdEditor.EmevdEditor_Structured_View = !CFG.Current.EmevdEditor.EmevdEditor_Structured_View;

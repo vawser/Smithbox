@@ -393,6 +393,8 @@ public class ParamEditorScreen : EditorScreen
         // View
         if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_View")}##viewMenuHeader"))
         {
+            DockLayout.ResetLayoutMenuItem();
+
             if (ImGui.MenuItem($"{LOC.Get("PARAM_Menubar_Tool_Window")}##toolsViewToggle"))
             {
                 CFG.Current.Interface.Interface_ParamEditor_ToolWindow = !CFG.Current.Interface.Interface_ParamEditor_ToolWindow;

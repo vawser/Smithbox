@@ -61,6 +61,14 @@
       "Text": "Forward"
     },
     {
+      "Key": "INTERFACE_Layout_Load_Failed",
+      "Text": "Couldn't read the window layout from {0}: each editor starts from its default layout."
+    },
+    {
+      "Key": "INTERFACE_Layout_Save_Failed",
+      "Text": "Couldn't save the window layout to {0}."
+    },
+    {
       "Key": "INTERFACE_Rail_Nowhere",
       "Text": "Nowhere to go yet: follow a link first."
     },

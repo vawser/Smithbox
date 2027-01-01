@@ -12,12 +12,47 @@ namespace StudioCore.Application;
 /// </summary>
 public static class DockLayout
 {
+    // The frame on which the shown editor's dockspaces are built again (Reset Layout), and the last frame any
+    // dockspace went through TryBegin (an editor with a default layout is shown)
+    private static int _resetFrame = -1;
+    private static int _lastLayoutFrame = -100;
+
+    /// <summary>Whether the editor shown has a default layout to go back to</summary>
+    public static bool CanResetShown => ImGui.GetFrameCount() - _lastLayoutFrame <= 2;
+
+    /// <summary>
+    /// Puts the shown editor's windows back where they start: on the next frame, each of its dockspaces is removed
+    /// and built again from its default layout. Windows the user closed stay closed.
+    /// </summary>
+    public static void RequestResetShown()
+    {
+        _resetFrame = ImGui.GetFrameCount() + 1;
+    }
+
+    /// <summary>"Reset Layout", for the top of an editor's View menu</summary>
+    public static void ResetLayoutMenuItem()
+    {
+        if (ImGui.MenuItem($"{LOC.Get("EDITOR_View_Reset_Layout")}##resetLayout", "", false, CanResetShown))
+            RequestResetShown();
+        GUI.Tooltip(CanResetShown ? LOC.Get("EDITOR_View_Reset_Layout_TT") : LOC.Get("EDITOR_View_Reset_Layout_None_TT"));
+
+        ImGui.Separator();
+    }
+
     /// <summary>
     /// True when the dockspace has no node yet, after creating its root node at the size of the space left in
     /// the current window.
     /// </summary>
     public static unsafe bool TryBegin(uint dockspaceId)
     {
+        var frame = ImGui.GetFrameCount();
+        _lastLayoutFrame = frame;
+
+        // Reset Layout: every dockspace the shown editor builds is built again from its default (only one editor
+        // is drawn at a time, so these are all its own)
+        if (frame == _resetFrame)
+            Reset(dockspaceId);
+
         if (ImGuiP.DockBuilderGetNode(dockspaceId).Handle != null)
             return false;
 

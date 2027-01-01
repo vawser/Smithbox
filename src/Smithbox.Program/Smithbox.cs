@@ -382,6 +382,9 @@ public class Smithbox
         // setup ImGui style
         var style = ImGui.GetStyle();
         style.TabBorderSize = 0;
+
+        // imgui.ini is read and written by LayoutIni, which scales it to the UI scale
+        LayoutIni.Setup();
     }
 
     // Set while the fonts are added with the oversampling cut down, to fit the atlas on the GPU
@@ -795,6 +798,8 @@ public class Smithbox
 
         Orchestrator.Exit();
 
+        LayoutIni.Save();
+
         Exit();
         ResourceManager.Shutdown();
         _context.Dispose();
@@ -1030,6 +1035,7 @@ public class Smithbox
         if (ProgramType is ProgramType.Editor)
         {
             Orchestrator.Update(deltaseconds, dockspaceID);
+            LayoutIni.Update();
         }
         else if(ProgramType is ProgramType.Updater)
         {

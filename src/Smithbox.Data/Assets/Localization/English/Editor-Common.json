@@ -125,6 +125,18 @@
       "Text": "View"
     },
     {
+      "Key": "EDITOR_View_Reset_Layout",
+      "Text": "Reset Layout"
+    },
+    {
+      "Key": "EDITOR_View_Reset_Layout_TT",
+      "Text": "Put this editor's windows back where they start. Windows you have closed stay closed."
+    },
+    {
+      "Key": "EDITOR_View_Reset_Layout_None_TT",
+      "Text": "This editor has no starting layout to go back to."
+    },
+    {
       "Key": "EDITOR_Menubar_Header_Tools",
       "Text": "Tools"
     },

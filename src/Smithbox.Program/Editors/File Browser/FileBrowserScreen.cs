@@ -168,6 +168,8 @@ public class FileBrowserScreen : EditorScreen
         // View
         if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_View")}##viewMenuHeader"))
         {
+            DockLayout.ResetLayoutMenuItem();
+
             if (ImGui.MenuItem($"{LOC.Get("FILE_FileBrowser_ViewToggle_Tools")}##toolsToggle"))
             {
                 CFG.Current.Interface.Interface_FileBrowser_ToolView = !CFG.Current.Interface.Interface_FileBrowser_ToolView;

@@ -133,6 +133,8 @@ public class AnimationEditorScreen : EditorScreen
         if (!ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_View")}##animationViewMenu"))
             return;
 
+        DockLayout.ResetLayoutMenuItem();
+
         Toggle("ANIM_Window_Characters", ref CFG.Current.Interface.Interface_AnimationEditor_Characters);
         Toggle("ANIM_Window_Clips", ref CFG.Current.Interface.Interface_AnimationEditor_Clips);
         Toggle("ANIM_Window_Tools", ref CFG.Current.Interface.Interface_AnimationEditor_ToolWindow);

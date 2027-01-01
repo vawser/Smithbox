@@ -139,6 +139,8 @@ public class FaceGenEditorScreen : EditorScreen
         if (!ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_View")}##faceGenViewMenu"))
             return;
 
+        DockLayout.ResetLayoutMenuItem();
+
         Toggle("FACEGEN_Window_List", ref CFG.Current.Interface.Interface_FaceGenEditor_List);
         Toggle("FACEGEN_Window_Properties", ref CFG.Current.Interface.Interface_FaceGenEditor_Properties);
         Toggle("FACEGEN_Window_References", ref CFG.Current.Interface.Interface_FaceGenEditor_References);

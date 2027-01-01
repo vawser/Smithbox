@@ -192,6 +192,8 @@ public class EsdEditorScreen : EditorScreen
     {
         if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_View")}##viewMenuHeader"))
         {
+            DockLayout.ResetLayoutMenuItem();
+
             // Structured view (the States window as if / else blocks)
             if (ImGui.MenuItem($"{LOC.Get("ESD_Code_Toggle")}##esdCodeViewToggle"))
                 CFG.Current.EsdEditor.EsdEditor_Code_View = !CFG.Current.EsdEditor.EsdEditor_Code_View;

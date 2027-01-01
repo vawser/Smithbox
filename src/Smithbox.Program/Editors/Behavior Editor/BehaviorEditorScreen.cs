@@ -172,6 +172,8 @@ public class BehaviorEditorScreen : EditorScreen
     {
         if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_View")}##viewMenuHeader"))
         {
+            DockLayout.ResetLayoutMenuItem();
+
             if (ImGui.MenuItem($"{LOC.Get("BHV_View_Toggle_Hex")}##hexToggle"))
             {
                 CFG.Current.BehaviorEditor.BehaviorEditor_Properties_Show_Hex = !CFG.Current.BehaviorEditor.BehaviorEditor_Properties_Show_Hex;

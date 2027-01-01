@@ -148,6 +148,8 @@ public class ProjectileEditorScreen : EditorScreen
         if (!ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_View")}##projectileViewMenu"))
             return;
 
+        DockLayout.ResetLayoutMenuItem();
+
         // Windows
         Toggle("PROJECTILE_Window_List", ref CFG.Current.Interface.Interface_ProjectileEditor_List);
         Toggle("PROJECTILE_Window_Properties", ref CFG.Current.Interface.Interface_ProjectileEditor_Properties);

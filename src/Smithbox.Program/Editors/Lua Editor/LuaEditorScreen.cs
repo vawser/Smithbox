@@ -283,6 +283,8 @@ public class LuaEditorScreen : EditorScreen
     {
         if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_View")}##viewMenuHeader"))
         {
+            DockLayout.ResetLayoutMenuItem();
+
             if (ImGui.MenuItem($"{LOC.Get("LUA_View_Toggle_Tools")}##luaToolWindowToggle"))
                 CFG.Current.Interface.Interface_LuaEditor_ToolWindow = !CFG.Current.Interface.Interface_LuaEditor_ToolWindow;
             GUI.ShowActiveStatus(CFG.Current.Interface.Interface_LuaEditor_ToolWindow);

@@ -157,6 +157,8 @@ public class SoundEditorScreen : EditorScreen, IDisposable
     {
         if (ImGui.BeginMenu($"{LOC.Get("EDITOR_Menubar_Header_View")}##viewMenuHeader"))
         {
+            DockLayout.ResetLayoutMenuItem();
+
             if (ImGui.MenuItem($"{LOC.Get("SOUND_View_Toggle_Play_On_Select")}##playOnSelect"))
             {
                 CFG.Current.SoundEditor.SoundEditor_Play_On_Select = !CFG.Current.SoundEditor.SoundEditor_Play_On_Select;
