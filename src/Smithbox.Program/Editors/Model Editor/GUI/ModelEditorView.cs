@@ -41,78 +41,6 @@ public class ModelEditorView : IEditorView, IActionEventHandler
     public ModelPropertyView Properties;
     public ModelToolWindow ToolView;
 
-    /// <summary>Create mode's windows and draft (Model Creation Plan.md)</summary>
-    public ModelCreateView CreateView;
-
-    /// <summary>What the view does, picked at the top of the Source List: edit a model, or make a new one</summary>
-    public enum EditorMode { Edit, Create }
-
-    private EditorMode ModeValue = EditorMode.Edit;
-
-    /// <summary>The model loaded when the view entered Create mode, parked until the view goes back to Edit mode</summary>
-    private ModelWrapper _modelBeforeCreate;
-
-    /// <summary>The project's game has Create mode (the first pass: Elden Ring)</summary>
-    public bool SupportsCreate => Project.Descriptor.ProjectType is ProjectType.ER;
-
-    /// <summary>
-    /// The view's mode. Entering Create mode parks the loaded model, with its history and selection; going back to
-    /// Edit mode loads it again. The draft is kept either way.
-    /// </summary>
-    public EditorMode Mode
-    {
-        get => SupportsCreate ? ModeValue : EditorMode.Edit;
-        set
-        {
-            if (value == Mode)
-                return;
-
-            if (value == EditorMode.Create)
-                EnterCreateMode();
-            else
-                LeaveCreateMode();
-        }
-    }
-
-    private void EnterCreateMode()
-    {
-        if (!SupportsCreate)
-            return;
-
-        // The model's objects are built once its files are read, so it can't be parked before then
-        if (IsLoadingModel)
-        {
-            Smithbox.LogError(this, LOC.Get("MODEL_Mode_Wait_For_Load"));
-            return;
-        }
-
-        var current = Selection.SelectedModelWrapper;
-
-        if (current?.Container?.View == this)
-        {
-            // Parked whatever the park limit, so the history survives the trip to Create mode
-            ParkModel(current);
-            _modelBeforeCreate = current;
-        }
-
-        ViewportSelection.ClearSelection();
-        ActionManager.Clear();
-
-        ModeValue = EditorMode.Create;
-    }
-
-    private void LeaveCreateMode()
-    {
-        ModeValue = EditorMode.Edit;
-
-        var wrapper = _modelBeforeCreate;
-        _modelBeforeCreate = null;
-
-        // Dropped meanwhile (the project closed, or the model was loaded in another view): nothing to restore
-        if (wrapper?.Parked?.View == this)
-            LoadModel(wrapper);
-    }
-
     // Tools
     public ViewportGridTool GridTool;
     public ViewportRenderingTool RenderingTool;
@@ -194,7 +122,6 @@ public class ModelEditorView : IEditorView, IActionEventHandler
         Contents = new(this, project);
         Properties = new(this, project);
         ToolView = new(this, project);
-        CreateView = new(this, project);
 
         // Tools
         GridTool = new ViewportGridTool(ViewportGridEditor.Model, () => ViewportWindow?.Viewport as VulkanViewport);
@@ -339,14 +266,6 @@ public class ModelEditorView : IEditorView, IActionEventHandler
     {
         if (wrapper == null)
             return false;
-
-        // A model opened from elsewhere (the Asset Browser, another editor) while in Create mode: back to Edit mode,
-        // with this model in place of the one parked on entering Create, which stays parked
-        if (ModeValue == EditorMode.Create)
-        {
-            ModeValue = EditorMode.Edit;
-            _modelBeforeCreate = null;
-        }
 
         // Being loaded in another view counts as loaded there
         var ownerView = wrapper.Container?.View ??
@@ -821,93 +740,22 @@ public class ModelEditorView : IEditorView, IActionEventHandler
             DockLayout.Select(PropertiesWindowName(viewIndex), rightId);
     }
 
-    /// <summary>
-    /// Edit or Create, at the top of the Source List, for games that have Create mode (left out for the rest)
-    /// </summary>
-    private void DisplayModeCombo()
-    {
-        if (!SupportsCreate)
-            return;
-
-        var mode = Mode;
-
-        ImGui.SetNextItemWidth(-1);
-        if (ImGui.BeginCombo("##modelEditorMode", ModeName(mode)))
-        {
-            foreach (var option in Enum.GetValues<EditorMode>())
-            {
-                if (ImGui.Selectable($"{ModeName(option)}##modelEditorMode{option}", option == mode))
-                    Mode = option;
-                GUI.Tooltip(LOC.Get(option == EditorMode.Create ? "MODEL_Mode_Create_TT" : "MODEL_Mode_Edit_TT"));
-            }
-
-            ImGui.EndCombo();
-        }
-        GUI.Tooltip(LOC.Get("MODEL_Mode_TT"));
-    }
-
-    private static string ModeName(EditorMode mode) =>
-        LOC.Get(mode == EditorMode.Create ? "MODEL_Mode_Create" : "MODEL_Mode_Edit");
-
-    /// <summary>The Source List's body: the mode combo, then the model lists, or Create mode's target</summary>
-    private void DisplaySourceListBody()
-    {
-        DisplayModeCombo();
-
-        if (Mode == EditorMode.Create)
-        {
-            CreateView.DisplayTarget();
-            return;
-        }
-
-        SourceList.Display(ImGui.GetContentRegionAvail().X, ImGui.GetContentRegionAvail().Y);
-    }
-
-    private void DisplayFileListBody(float width, float height)
-    {
-        if (Mode == EditorMode.Create)
-            CreateView.DisplaySources();
-        else
-            FileList.Display(width, height);
-    }
-
-    private void DisplayContentsBody(float width, float height)
-    {
-        if (Mode == EditorMode.Create)
-            CreateView.DisplayDraft();
-        else
-            Contents.Display(width, height);
-    }
-
-    private void DisplayPropertiesBody()
-    {
-        if (Mode == EditorMode.Create)
-            CreateView.DisplayProperties();
-        else
-            Properties.Display();
-    }
-
-    private void DisplayToolsBody()
-    {
-        if (Mode == EditorMode.Create)
-            CreateView.DisplaySteps();
-        else
-            ToolView.Display();
-    }
-
     private void DisplayWindows(uint dockspaceId, int viewIndex, bool doFocus, bool isActiveView)
     {
         ImGui.SetNextWindowDockID(dockspaceId, ImGuiCond.FirstUseEver);
         ImGui.SetNextWindowClass(ref GUI.DockGroup_ModelEditorView);
         if (ImGui.Begin(SourceListWindowName(viewIndex), GUI.GetInnerWindowFlags()))
         {
+            var width = ImGui.GetContentRegionAvail().X;
+            var height = ImGui.GetContentRegionAvail().Y;
+
             if (ImGui.IsWindowHovered(ImGuiHoveredFlags.ChildWindows))
             {
                 FocusManager.SetFocus(EditorFocusContext.ModelEditor_FileList);
                 Editor.ViewHandler.ActiveView = this;
             }
 
-            DisplaySourceListBody();
+            SourceList.Display(width, height);
         }
 
         ImGui.End();
@@ -926,7 +774,7 @@ public class ModelEditorView : IEditorView, IActionEventHandler
                 Editor.ViewHandler.ActiveView = this;
             }
 
-            DisplayFileListBody(width, height);
+            FileList.Display(width, height);
         }
 
         ImGui.End();
@@ -945,7 +793,7 @@ public class ModelEditorView : IEditorView, IActionEventHandler
                 Editor.ViewHandler.ActiveView = this;
             }
 
-            DisplayContentsBody(width, height);
+            Contents.Display(width, height);
         }
 
         ImGui.End();
@@ -966,7 +814,7 @@ public class ModelEditorView : IEditorView, IActionEventHandler
                     Editor.ViewHandler.ActiveView = this;
                 }
 
-                DisplayToolsBody();
+                ToolView.Display();
             }
 
             ImGui.End();
@@ -989,7 +837,7 @@ public class ModelEditorView : IEditorView, IActionEventHandler
                 Editor.ViewHandler.ActiveView = this;
             }
 
-            DisplayPropertiesBody();
+            Properties.Display();
         }
 
         ImGui.End();
@@ -1013,7 +861,7 @@ public class ModelEditorView : IEditorView, IActionEventHandler
                 FocusManager.SetFocus(EditorFocusContext.ModelEditor_FileList);
                 Editor.ViewHandler.ActiveView = this;
 
-                DisplaySourceListBody();
+                SourceList.Display(width, height);
 
                 ImGui.EndTabItem();
             }
@@ -1023,7 +871,7 @@ public class ModelEditorView : IEditorView, IActionEventHandler
                 FocusManager.SetFocus(EditorFocusContext.ModelEditor_FileList);
                 Editor.ViewHandler.ActiveView = this;
 
-                DisplayFileListBody(width, height);
+                FileList.Display(width, height);
 
                 ImGui.EndTabItem();
             }
@@ -1033,7 +881,7 @@ public class ModelEditorView : IEditorView, IActionEventHandler
                 FocusManager.SetFocus(EditorFocusContext.ModelEditor_FileList);
                 Editor.ViewHandler.ActiveView = this;
 
-                DisplayContentsBody(width, height);
+                Contents.Display(width, height);
 
                 ImGui.EndTabItem();
             }
@@ -1061,7 +909,7 @@ public class ModelEditorView : IEditorView, IActionEventHandler
                 FocusManager.SetFocus(EditorFocusContext.ModelEditor_Properties);
                 Editor.ViewHandler.ActiveView = this;
 
-                DisplayPropertiesBody();
+                Properties.Display();
 
                 ImGui.EndTabItem();
             }
@@ -1073,7 +921,7 @@ public class ModelEditorView : IEditorView, IActionEventHandler
                     FocusManager.SetFocus(EditorFocusContext.ModelEditor_Tools);
                     Editor.ViewHandler.ActiveView = this;
 
-                    DisplayToolsBody();
+                    ToolView.Display();
 
                     ImGui.EndTabItem();
                 }
