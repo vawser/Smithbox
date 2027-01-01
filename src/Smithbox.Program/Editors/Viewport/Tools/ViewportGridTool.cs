@@ -94,13 +94,24 @@ public class ViewportGridTool
                     LOC.Get("VIEWPORT_GridConfig_Move_Grid_Hidden_Warning"));
             }
 
-            // Read-only, the grid is placed with the gizmo
-            ImGui.TextUnformatted($"{LOC.Get("VIEWPORT_GridConfig_Grid_Position_Header")}: " +
-                $"{grid.Position.X:0.###}, {grid.Position.Y:0.###}, {grid.Position.Z:0.###}");
+            // Typed placement, for exact values the gizmo can't reach
+            ImGui.TextUnformatted(LOC.Get("VIEWPORT_GridConfig_Grid_Position_Header"));
             GUI.Tooltip(LOC.Get("VIEWPORT_GridConfig_Grid_Position_Header_TT"));
 
-            ImGui.TextUnformatted($"{LOC.Get("VIEWPORT_GridConfig_Grid_Rotation_Header")}: " +
-                $"{grid.Rotation.X:0.##}, {grid.Rotation.Y:0.##}, {grid.Rotation.Z:0.##}");
+            if (TransformInput("##gridPosition", "%.3f", grid.Position, ref PositionEdit, out var position))
+            {
+                ViewportGridMovement.SetGridPosition(grid, position);
+            }
+            GUI.Tooltip(LOC.Get("VIEWPORT_GridConfig_Grid_Position_Header_TT"));
+
+            ImGui.TextUnformatted(LOC.Get("VIEWPORT_GridConfig_Grid_Rotation_Header"));
+            GUI.Tooltip(LOC.Get("VIEWPORT_GridConfig_Grid_Rotation_Header_TT"));
+
+            if (TransformInput("##gridRotation", "%.2f", grid.Rotation, ref RotationEdit, out var rotation))
+            {
+                // Stored as euler degrees, so typed values are kept as they are
+                grid.Rotation = rotation;
+            }
             GUI.Tooltip(LOC.Get("VIEWPORT_GridConfig_Grid_Rotation_Header_TT"));
 
             // Color
@@ -246,6 +257,40 @@ public class ViewportGridTool
         }
 
         ImGui.EndTable();
+    }
+
+    /// <summary>
+    /// A value being typed into a placement field, and the grid it was started on.
+    /// </summary>
+    private struct TransformEdit
+    {
+        public bool Active;
+        public ViewportGridType Grid;
+        public Vector3 Value;
+    }
+
+    private TransformEdit PositionEdit;
+    private TransformEdit RotationEdit;
+
+    /// <summary>
+    /// A three-value field that shows the grid's current value (so gizmo moves show up) until it is being typed in,
+    /// and returns the typed value when the field is left after an edit. Not applied if the grid was switched
+    /// while typing, as the click that switched it also leaves the field.
+    /// </summary>
+    private bool TransformInput(string id, string format, Vector3 current, ref TransformEdit edit, out Vector3 result)
+    {
+        if (!edit.Active)
+        {
+            edit.Value = current;
+            edit.Grid = CurrentGridType;
+        }
+
+        ImGui.InputFloat3(id, ref edit.Value, format);
+        var committed = GUI.InputCommitted();
+        edit.Active = ImGui.IsItemActive();
+
+        result = edit.Value;
+        return committed && edit.Grid == CurrentGridType;
     }
 
     private void SetCurrentGrid(ViewportGridType type)

@@ -42,7 +42,7 @@
     },
     {
       "Key": "VIEWPORT_GridConfig_Grid_Position_Header_TT",
-      "Text": "The grid's position."
+      "Text": "The grid's position. Type a value and leave the field to apply it, or place the grid with Move Grid."
     },
     {
       "Key": "VIEWPORT_GridConfig_Position_X",
@@ -74,7 +74,7 @@
     },
     {
       "Key": "VIEWPORT_GridConfig_Grid_Rotation_Header_TT",
-      "Text": "The grid's rotation."
+      "Text": "The grid's rotation in degrees. Type a value and leave the field to apply it, or rotate the grid with Move Grid."
     },
     {
       "Key": "VIEWPORT_GridConfig_Rotation_X",
