@@ -546,7 +546,7 @@ public static class GUI
         if (!enabled)
             ImGui.BeginDisabled();
 
-        var pressed = ImGui.Button(label, new Vector2(-1, 24f));
+        var pressed = ImGui.Button(label, new Vector2(-1, GetButtonSize().Y));
 
         if (!enabled)
             ImGui.EndDisabled();
@@ -1184,7 +1184,9 @@ public static class GUI
     {
         var width = ImGui.GetWindowWidth();
 
-        return new Vector2(width, height);
+        // The height is at 100% UI scale: it grows with the scale, and never below a frame's height, so the text
+        // (which grows with the font) isn't cut off
+        return new Vector2(width, MathF.Max(height * DPI.UIScale(), ImGui.GetFrameHeight()));
     }
 
     public static void MultiButtonInput(string id,
