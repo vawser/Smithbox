@@ -61,6 +61,9 @@ public static class RefUi
         foreach (var t in targets)
             ImGui.TextUnformatted(RefNames.LabelWithName(project, t));
 
+        // The first target's details (row fields, whole text), so it can be read without going there
+        RefPeek.Draw(RefPeek.For(project, targets[0]));
+
         if (Hint(project, targets[0]) is { } hint)
         {
             ImGui.PushStyleColor(ImGuiCol.Text, ImGui.GetColorU32(ImGuiCol.TextDisabled));
@@ -269,6 +272,7 @@ public static class RefUi
 
         foreach (var t in targets)
             notes.Add(RefNames.LabelWithName(project, t));
+        notes.AddRange(RefPeek.Lines(RefPeek.For(project, targets[0])));
         if (Hint(project, targets[0]) is { } hint)
             notes.Add(hint);
         return notes;

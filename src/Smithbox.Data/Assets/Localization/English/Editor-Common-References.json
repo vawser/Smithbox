@@ -92,6 +92,7 @@
 
     { "Key": "REF_Source_Params", "Text": "Params" },
     { "Key": "REF_Usage_Param_Row", "Text": "{0} {1}" },
-    { "Key": "REF_Usage_Param_Row_Named", "Text": "{0} {1} ({2})" }
+    { "Key": "REF_Usage_Param_Row_Named", "Text": "{0} {1} ({2})" },
+    { "Key": "REF_Peek_Failed", "Text": "Couldn't read the details of {0} for its hover card." }
   ]
 }
