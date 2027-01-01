@@ -72,10 +72,10 @@ public static class EditorHost
         var frame = ImGui.GetFrameCount();
 
         // The window was in the main host (or hidden) last frame, where its rect is fixed to the host area, so
-        // its pop-out rect is set outright: where it was last popped out this session, or centred on the main window
+        // its pop-out rect is set outright: where it was last popped out (kept between sessions), or centred on the main window
         if (!_hosts.TryGetValue(name, out var state) || state.PopOutFrame != frame - 1)
         {
-            if (!_popOutRects.TryGetValue(name, out var rect))
+            if (!_popOutRects.TryGetValue(RectKey(name), out var rect) || !IsOnAMonitor(rect))
             {
                 var viewport = ImGui.GetMainViewport();
                 var size = viewport.WorkSize * 0.7f;
@@ -110,7 +110,7 @@ public static class EditorHost
             OnHostShown(name);
 
             _hosts[name].PopOutFrame = frame;
-            _popOutRects[name] = (ImGui.GetWindowPos(), ImGui.GetWindowSize());
+            _popOutRects[RectKey(name)] = (ImGui.GetWindowPos(), ImGui.GetWindowSize());
         }
 
         return shown;
@@ -143,8 +143,49 @@ public static class EditorHost
     // shown again after being hidden
     private static readonly Dictionary<string, HostState> _hosts = new();
 
-    // Where each popped-out editor's window was, so popping it out again puts it back there (this session only)
+    // Where each popped-out editor's window was, by its window id (the part of its name after ###), so popping
+    // it out again puts it back there. Saved with the pop-out arrangement (ProjectOrchestrator, settings).
     private static readonly Dictionary<string, (Vector2 Pos, Vector2 Size)> _popOutRects = new();
+
+    private static string RectKey(string name)
+    {
+        var i = name.IndexOf("###", StringComparison.Ordinal);
+        return i >= 0 ? name[(i + 3)..] : name;
+    }
+
+    /// <summary>Where the editor with this window id was last shown popped out (desktop coordinates)</summary>
+    public static bool TryGetPopOutRect(string windowId, out Vector2 pos, out Vector2 size)
+    {
+        var found = _popOutRects.TryGetValue(windowId, out var rect);
+        (pos, size) = rect;
+        return found;
+    }
+
+    /// <summary>Sets where the editor with this window id is shown when next popped out (a saved arrangement)</summary>
+    public static void SetPopOutRect(string windowId, Vector2 pos, Vector2 size)
+        => _popOutRects[windowId] = (pos, size);
+
+    // A saved rect whose title bar is on no monitor now (a monitor unplugged since) would put the window where it
+    // can't be reached; without monitor data (no multi-viewport backend) the rect is kept
+    private static bool IsOnAMonitor((Vector2 Pos, Vector2 Size) rect)
+    {
+        var monitors = ImGui.GetPlatformIO().Monitors;
+        if (monitors.Size == 0)
+            return true;
+
+        var titleMin = rect.Pos;
+        var titleMax = rect.Pos + new Vector2(rect.Size.X, 32);
+
+        for (var i = 0; i < monitors.Size; i++)
+        {
+            var min = monitors[i].WorkPos;
+            var max = min + monitors[i].WorkSize;
+            if (titleMax.X > min.X + 32 && titleMin.X < max.X - 32 && titleMax.Y > min.Y && titleMin.Y < max.Y)
+                return true;
+        }
+
+        return false;
+    }
 
     // The host window begun last: what IsReappearing answers for, as it is read while that host's editor draws
     private static HostState _current;

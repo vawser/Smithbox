@@ -75,6 +75,11 @@ public class ProjectOrchestrator : IDisposable
 
     public void Update(float dt, uint mainDockspaceID)
     {
+        // The editors popped out when Smithbox was last closed, before anything is drawn
+        RestorePopOuts();
+        // Last frame's arrangement into the settings, if it changed (a pop-out moved, opened or docked back)
+        SavePopOuts();
+
         // First, so the frame draws the state the finished loads left
         RunMainThreadActions();
 
@@ -399,8 +404,84 @@ public class ProjectOrchestrator : IDisposable
 
     #region Pop-out editors
 
-    // The editors shown in their own windows, in the order they were popped out. Session only.
+    // The editors shown in their own windows, in the order they were popped out. Kept between sessions (CFG).
     private readonly List<string> _poppedOut = new();
+
+    // The pop-out arrangement (CFG Interface_Popped_Out_Editors) is read once, before the first frame draws
+    private bool _popOutsRestored;
+
+    // The arrangement as last written to the settings, so they change only when it does
+    private string? _savedArrangement;
+
+    /// <summary>
+    /// Restores the editors popped out when Smithbox was last closed, and where every editor ever popped out was.
+    /// They are drawn in their own windows once the project that has them is loaded.
+    /// </summary>
+    private void RestorePopOuts()
+    {
+        if (_popOutsRestored)
+            return;
+
+        _popOutsRestored = true;
+
+        var lines = CFG.Current?.Interface?.Interface_Popped_Out_Editors;
+        if (lines == null)
+            return;
+
+        foreach (var line in lines)
+        {
+            var parts = line?.Split('|');
+            if (parts is not { Length: 6 } || EditorRegistry.FindById(parts[0]) is not { } entry)
+                continue;
+
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            if (float.TryParse(parts[2], System.Globalization.NumberStyles.Float, inv, out var x) &&
+                float.TryParse(parts[3], System.Globalization.NumberStyles.Float, inv, out var y) &&
+                float.TryParse(parts[4], System.Globalization.NumberStyles.Float, inv, out var w) &&
+                float.TryParse(parts[5], System.Globalization.NumberStyles.Float, inv, out var h) && w > 0 && h > 0)
+            {
+                EditorHost.SetPopOutRect(entry.WindowId, new Vector2(x, y), new Vector2(w, h));
+            }
+
+            if (parts[1] == "1" && entry.Id != EditorRegistry.ProjectEditorId && !_poppedOut.Contains(entry.Id))
+                _poppedOut.Add(entry.Id);
+        }
+
+        _savedArrangement = string.Join("\n", lines);
+    }
+
+    /// <summary>Writes the pop-out arrangement to the settings when it has changed (saved with them)</summary>
+    private void SavePopOuts()
+    {
+        if (!_popOutsRestored || CFG.Current?.Interface == null)
+            return;
+
+        var inv = System.Globalization.CultureInfo.InvariantCulture;
+        var lines = new List<string>();
+
+        // Popped-out editors first, in the order they were popped out, then the docked ones with a remembered rect
+        foreach (var entry in _poppedOut.Select(EditorRegistry.FindById)
+                     .Concat(EditorRegistry.Entries.Where(e => !_poppedOut.Contains(e.Id))))
+        {
+            if (entry == null || !EditorHost.TryGetPopOutRect(entry.WindowId, out var pos, out var size))
+            {
+                // Popped out but not drawn yet (its project isn't loaded): kept, without a rect to restore
+                if (entry != null && _poppedOut.Contains(entry.Id))
+                    lines.Add($"{entry.Id}|1|0|0|0|0");
+                continue;
+            }
+
+            var popped = _poppedOut.Contains(entry.Id) ? "1" : "0";
+            lines.Add(string.Create(inv, $"{entry.Id}|{popped}|{MathF.Round(pos.X)}|{MathF.Round(pos.Y)}|{MathF.Round(size.X)}|{MathF.Round(size.Y)}"));
+        }
+
+        var arrangement = string.Join("\n", lines);
+        if (arrangement == _savedArrangement)
+            return;
+
+        _savedArrangement = arrangement;
+        CFG.Current.Interface.Interface_Popped_Out_Editors = lines;
+    }
 
     // The editors the main host showed before the current one, most recent last, for what it shows after a pop-out
     private readonly List<string> _mainHostHistory = new();

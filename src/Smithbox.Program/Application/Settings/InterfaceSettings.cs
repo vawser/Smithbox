@@ -50,6 +50,11 @@ public sealed class InterfaceSettings : ICfgSection
     // The Project Editor list's groups whose projects are hidden: "open", or "game_" + the project type
     public List<string> Interface_Project_List_Collapsed_Groups = new List<string>();
 
+    // The pop-out arrangement, restored at startup: one line per editor that has been popped out,
+    // "id|popped|x|y|width|height" (popped: 1 while in its own window, 0 once docked back, keeping where it goes
+    // when popped out again; desktop coordinates)
+    public List<string> Interface_Popped_Out_Editors = new List<string>();
+
     public bool Interface_Alias_Wordwrap_General = true;
     public bool Interface_Alias_Wordwrap_Map_Editor = true;
     public bool Interface_Alias_Wordwrap_Model_Editor = true;
