@@ -82,6 +82,9 @@ public enum KeybindID
     [Display(Name = "KEY_Save", Description = "KEY_Save_TT")]
     Save,
 
+    [Display(Name = "KEY_Save_All", Description = "KEY_Save_All_TT")]
+    Save_All,
+
     [Display(Name = "KEY_Navigate_Back", Description = "KEY_Navigate_Back_TT")]
     Navigate_Back,
 
@@ -611,6 +614,7 @@ public static class DefaultKeyBindings
 
         // Common
         InputManager.Bind(KeybindID.Save, new() { Key = Key.S, Ctrl = true });
+        InputManager.Bind(KeybindID.Save_All, new() { Key = Key.S, Ctrl = true, Shift = true });
         InputManager.Bind(KeybindID.Navigate_Back, new() { Key = Key.Left, Alt = true });
         InputManager.Bind(KeybindID.Navigate_Forward, new() { Key = Key.Right, Alt = true });
         InputManager.Bind(KeybindID.Open_Command_Palette, new() { Key = Key.P, Ctrl = true });
@@ -845,6 +849,7 @@ public static class KeybindMetadata
 
         // Common
         { KeybindID.Save, InputCategory.Common },
+        { KeybindID.Save_All, InputCategory.Common },
         { KeybindID.Navigate_Back, InputCategory.Common },
         { KeybindID.Navigate_Forward, InputCategory.Common },
         { KeybindID.Open_Command_Palette, InputCategory.Common },

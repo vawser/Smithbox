@@ -69,6 +69,26 @@
       "Text": "Couldn't save the window layout to {0}."
     },
     {
+      "Key": "INTERFACE_Rail_Save_All",
+      "Text": "Save All"
+    },
+    {
+      "Key": "INTERFACE_Rail_Save_All_Nothing",
+      "Text": "Nothing is waiting to be saved."
+    },
+    {
+      "Key": "SAVEALL_Saving",
+      "Text": "Saving all: {0}"
+    },
+    {
+      "Key": "SAVEALL_Nothing",
+      "Text": "Save All: nothing is waiting to be saved."
+    },
+    {
+      "Key": "SAVEALL_Busy",
+      "Text": "Save All: a save is still running, try again when it finishes."
+    },
+    {
       "Key": "INTERFACE_Rail_Nowhere",
       "Text": "Nowhere to go yet: follow a link first."
     },

@@ -201,6 +201,14 @@
       "Text": "Save the focused editor."
     },
     {
+      "Key": "KEY_Save_All",
+      "Text": "Save All"
+    },
+    {
+      "Key": "KEY_Save_All_TT",
+      "Text": "Save every editor that has unsaved changes."
+    },
+    {
       "Key": "KEY_Open_Command_Palette",
       "Text": "Quick Open"
     },

@@ -365,6 +365,13 @@ public static class EditorRail
                 _dragId = null;
             }
 
+            // Save All, enabled while any editor has unsaved files
+            if (project is { Initialized: true, Handler: not null })
+            {
+                ImGui.Separator();
+                SaveAllButton(orchestrator, buttonSize);
+            }
+
             // Settings Editor, always present and always last
             ImGui.Separator();
 
@@ -405,6 +412,44 @@ public static class EditorRail
             "INTERFACE_Rail_Forward", new Vector2(width, height), orchestrator.NavigateForward);
 
         ImGui.PopStyleColor();
+    }
+
+    /// <summary>Saves every editor with unsaved files (ProjectOrchestrator.SaveAllEditors); the tooltip lists them</summary>
+    private static void SaveAllButton(ProjectOrchestrator orchestrator, float buttonSize)
+    {
+        var any = _unsavedCounts.Count > 0;
+        var textLabels = CFG.Current.Interface.Interface_Editor_Rail_Text_Labels;
+        var label = textLabels ? $"{Icons.FloppyO} {LOC.Get("INTERFACE_Rail_Save_All")}" : Icons.FloppyO;
+        var height = textLabels ? ImGui.GetFrameHeight() : MathF.Round(buttonSize * 0.75f);
+
+        ImGui.PushStyleColor(ImGuiCol.Button, Vector4.Zero);
+        if (any)
+            ImGui.PushStyleColor(ImGuiCol.Text, UnsavedColor);
+
+        ImGui.BeginDisabled(!any);
+        if (ImGui.Button($"{label}##editorRail_saveAll", new Vector2(buttonSize, height)))
+            orchestrator.SaveAllEditors();
+        ImGui.EndDisabled();
+
+        ImGui.PopStyleColor(any ? 2 : 1);
+
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+        {
+            ImGui.BeginTooltip();
+            ImGui.TextUnformatted($"{LOC.Get("INTERFACE_Rail_Save_All")} ({InputManager.GetHint(KeybindID.Save_All)})");
+
+            if (!any)
+                ImGui.TextDisabled(LOC.Get("INTERFACE_Rail_Save_All_Nothing"));
+
+            foreach (var (id, count) in _unsavedCounts.OrderBy(e => e.Key))
+            {
+                var entry = EditorRegistry.FindById(id);
+                var name = entry != null ? LOC.Get(entry.LabelKey) : id;
+                ImGui.TextColored(UnsavedColor, $"{name}: {LOC.Get("INTERFACE_Rail_Unsaved_Files", count)}");
+            }
+
+            ImGui.EndTooltip();
+        }
     }
 
     private static void NavigationButton(string icon, string id, NavLocation target, KeybindID key, string labelKey,

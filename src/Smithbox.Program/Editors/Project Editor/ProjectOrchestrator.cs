@@ -235,6 +235,45 @@ public class ProjectOrchestrator : IDisposable
         return new NavLocation(entry.Id, location?.Command, text);
     }
 
+    /// <summary>
+    /// Saves every editor of the selected project that has unsaved changes (and its alias and enum edits), as the
+    /// unsaved changes prompt's Save does. Saves that run in the background finish on later frames.
+    /// </summary>
+    public void SaveAllEditors()
+    {
+        var project = SelectedProject;
+        if (project is not { Initialized: true, Handler: not null })
+            return;
+
+        if (project.IsSavingUnsaved())
+        {
+            Smithbox.Log(this, LOC.Get("SAVEALL_Busy"));
+            return;
+        }
+
+        var unsaved = project.GetUnsavedChanges();
+        if (unsaved.Count == 0)
+        {
+            Smithbox.Log(this, LOC.Get("SAVEALL_Nothing"));
+            return;
+        }
+
+        Smithbox.Log(this, LOC.Get("SAVEALL_Saving", string.Join(", ", unsaved.Select(u => u.Name))));
+
+        foreach (var editor in unsaved)
+        {
+            try
+            {
+                editor.Save();
+            }
+            catch (Exception e)
+            {
+                // The others are still saved; this one keeps its unsaved marker
+                Smithbox.LogError(this, LOC.Get("UNSAVED_Save_Failed_Log", editor.Name), e);
+            }
+        }
+    }
+
     /// <summary>Returns to the place the last link jump left (Back)</summary>
     public void NavigateBack() => Navigate(NavigationHistory.Back(CurrentNavLocation(), ImGui.GetFrameCount()));
 
@@ -288,6 +327,13 @@ public class ProjectOrchestrator : IDisposable
 
         if (ImGui.GetIO().WantTextInput)
             return;
+
+        // Ctrl+Shift+S; it consumes Ctrl+S (also down), so the shown editor isn't saved twice at once
+        if (InputManager.IsPressed(KeybindID.Save_All))
+        {
+            InputManager.Consume(KeybindID.Save);
+            SaveAllEditors();
+        }
 
         // Ctrl+1..9: the editors in rail order
         var shown = EditorRail.ShownEditorIds;

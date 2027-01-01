@@ -213,9 +213,30 @@ public static class InputManager
     /// </summary>
     public static IReadOnlySet<KeybindID> BlockedActions { get; set; }
 
+    // Actions that read as up for the rest of one frame (Consume)
+    private static readonly HashSet<KeybindID> _consumed = new();
+    private static int _consumedFrame = -1;
+
+    /// <summary>
+    /// Makes an action read as up for the rest of this frame, for a shortcut that includes another's keys: modifiers
+    /// aren't exclusive, so Ctrl+S is also down with Ctrl+Shift+S, and Save All consumes Save.
+    /// </summary>
+    public static void Consume(KeybindID action)
+    {
+        var frame = Hexa.NET.ImGui.ImGui.GetFrameCount();
+        if (frame != _consumedFrame)
+        {
+            _consumed.Clear();
+            _consumedFrame = frame;
+        }
+
+        _consumed.Add(action);
+    }
+
     private static bool IsBlocked(KeybindID action)
         => (ExclusiveActions != null && !ExclusiveActions.Contains(action))
-        || (BlockedActions != null && BlockedActions.Contains(action));
+        || (BlockedActions != null && BlockedActions.Contains(action))
+        || (_consumedFrame == Hexa.NET.ImGui.ImGui.GetFrameCount() && _consumed.Contains(action));
 
     public static bool IsDown(KeybindID action)
     {
