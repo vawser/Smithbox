@@ -339,3 +339,21 @@ public static class ParamReferenceHelper
         return result;
     }
 }
+
+/// <summary>
+/// A "Find Usages" item for references whose menu already has its own go-to entries (text, effects, sounds, the
+/// data editors' lists), so only the usage search of the shared reference layer is added (<see cref="RefUsages"/>).
+/// Call inside an open menu or popup.
+/// </summary>
+public static class RefFindUsagesMenu
+{
+    /// <summary>One item per reference that some usage source handles. Returns whether any was drawn.</summary>
+    public static bool Items(ProjectEntry project, IEnumerable<RefTarget> targets, string id, bool separatorBefore = false)
+    {
+        return RefUi.FindUsagesItems(project, targets, separatorBefore);
+    }
+
+    /// <summary>As <see cref="Items(ProjectEntry, IEnumerable{RefTarget}, string, bool)"/>, for one reference</summary>
+    public static bool Item(ProjectEntry project, RefTarget target, string id, bool separatorBefore = false)
+        => Items(project, new[] { target }, id, separatorBefore);
+}

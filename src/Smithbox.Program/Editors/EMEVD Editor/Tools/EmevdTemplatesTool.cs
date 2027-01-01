@@ -221,7 +221,7 @@ public class EmevdTemplatesTool
             if (field.Role != EmevdArgRole.None)
             {
                 ImGui.SameLine();
-                ImGui.TextDisabled($"({LOC.Get($"EMEVD_MassEditTool_Role_{field.Role}")}{(string.IsNullOrEmpty(field.RoleType) ? "" : $": {field.RoleType}")})");
+                ImGui.TextDisabled($"({EmevdRoleLinks.RolePluralName(field.Role)}{(string.IsNullOrEmpty(field.RoleType) ? "" : $": {field.RoleType}")})");
             }
 
             // Mode, then its inputs on the same line; nothing applies here, only the Insert buttons act

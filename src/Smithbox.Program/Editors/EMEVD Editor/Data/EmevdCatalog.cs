@@ -8,9 +8,10 @@ public enum EmevdArgType { U8 = 0, U16 = 1, U32 = 2, S8 = 3, S16 = 4, S32 = 5, F
 
 /// <summary>
 /// What an arg's value refers to (the layouts' Role field, from EmedfSurvey argroles): a map entity, an event flag, a
-/// param row, a text entry, a whole map ID (AABBCCDD), or one part of a map ID split over several args
+/// param row, a text entry, a whole map ID (AABBCCDD), one part of a map ID split over several args, or a cutscene ID
+/// (RoleSource Name: the layouts name the arg "Cutscene ID")
 /// </summary>
-public enum EmevdArgRole { None, Entity, EventFlag, Param, Text, MapId, MapPart }
+public enum EmevdArgRole { None, Entity, EventFlag, Param, Text, MapId, MapPart, Cutscene }
 
 public class EmevdArgDef
 {

@@ -120,6 +120,7 @@ public class TimeActEventDisplay
     {
         _usedShapes = 0;
         _usedThrowRanges.Clear();
+        _shownShapes.Clear();
 
         var animation = _view.Selection.SelectedAnimation;
         var container = _view.Selection.SelectedTimeActModelWrapper?.Container;
@@ -160,7 +161,7 @@ public class TimeActEventDisplay
 
                 foreach (TimeActVisualShape shape in visual.Shapes)
                 {
-                    DrawShape(shape, visual.Kind, scale, container, animator);
+                    DrawShape(shape, visual.Kind, scale, container, animator, ev);
                 }
 
                 foreach (TimeActThrowRange throwRange in visual.ThrowRanges ?? Array.Empty<TimeActThrowRange>())
@@ -289,7 +290,7 @@ public class TimeActEventDisplay
     }
 
     private void DrawShape(TimeActVisualShape shape, TimeActVisualKind kind, float scale, TimeActContainer container,
-        ModelAnimator? animator)
+        ModelAnimator? animator, TAE.Event ev)
     {
         List<Vector3> starts = GetPositions(shape.Dummy, shape.WeaponPart, container, animator);
         List<Vector3> ends = shape.EndDummy >= 0
@@ -306,7 +307,77 @@ public class TimeActEventDisplay
                 return;
 
             GetShape(_usedShapes++).Set(starts[i], end, shape.Radius * scale, GetColor(kind));
+            _shownShapes.Add(new ShownShape(ev, starts[i], end, shape.Radius * scale));
         }
+    }
+
+    // Where each shape on show is this frame, and its event, for clicking on them in the viewport
+    private readonly record struct ShownShape(TAE.Event Event, Vector3 Start, Vector3 End, float Radius);
+    private readonly List<ShownShape> _shownShapes = new();
+
+    /// <summary>
+    /// The event whose shape on show (a hitbox, a bullet, an effect or sound marker) the ray meets nearest the
+    /// camera, or null. The shapes are capsules: a segment between two dummy polys and a radius.
+    /// </summary>
+    public TAE.Event? PickEvent(Ray ray)
+    {
+        TAE.Event? best = null;
+        var bestDistance = float.MaxValue;
+
+        foreach (var shape in _shownShapes)
+        {
+            if (RayCapsule(ray, shape.Start, shape.End, shape.Radius) is { } distance && distance < bestDistance)
+            {
+                bestDistance = distance;
+                best = shape.Event;
+            }
+        }
+
+        return best;
+    }
+
+    /// <summary>How far along the ray it first comes within the radius of the segment (approximately), or null</summary>
+    private static float? RayCapsule(Ray ray, Vector3 a, Vector3 b, float radius)
+    {
+        if (radius <= 0)
+            return null;
+
+        var dir = Vector3.Normalize(ray.Direction);
+        var origin = ray.Origin;
+        var seg = b - a;
+        var w = origin - a;
+
+        var segLength2 = Vector3.Dot(seg, seg);
+        float t; // along the ray
+        float s; // along the segment, 0..1
+
+        if (segLength2 < 1e-8f)
+        {
+            s = 0;
+            t = MathF.Max(Vector3.Dot(a - origin, dir), 0);
+        }
+        else
+        {
+            var bDot = Vector3.Dot(dir, seg);
+            var d = Vector3.Dot(dir, w);
+            var e = Vector3.Dot(seg, w);
+            var denom = segLength2 - bDot * bDot;
+
+            s = denom > 1e-8f ? Math.Clamp((e - bDot * d) / denom, 0, 1) : 0;
+            t = MathF.Max(Vector3.Dot(a + seg * s - origin, dir), 0);
+
+            // The segment point nearest that point of the ray
+            s = Math.Clamp(Vector3.Dot(origin + dir * t - a, seg) / segLength2, 0, 1);
+            t = MathF.Max(Vector3.Dot(a + seg * s - origin, dir), 0);
+        }
+
+        var closest = a + seg * s;
+        var distance = Vector3.Distance(origin + dir * t, closest);
+        if (distance > radius)
+            return null;
+
+        // Step back to where the ray enters the sphere around that point
+        return MathF.Max(t - MathF.Sqrt(radius * radius - distance * distance), 0);
     }
 
     private static Color GetColor(TimeActVisualKind kind)

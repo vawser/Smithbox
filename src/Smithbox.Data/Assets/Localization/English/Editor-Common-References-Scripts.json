@@ -1,0 +1,17 @@
+{
+  "Entries": [
+    { "Key": "REF_SCR_Role_Cutscene", "Text": "Cutscene" },
+    { "Key": "REF_SCR_Role_Cutscene_Plural", "Text": "Cutscenes" },
+    { "Key": "REF_SCR_Role_Cutscene_None", "Text": "No cutscene" },
+    { "Key": "REF_SCR_Role_Cutscene_Id", "Text": "Cutscene {0}" },
+    { "Key": "REF_SCR_Source_Emevd", "Text": "Event scripts" },
+    { "Key": "REF_SCR_Usage_Emevd_Location", "Text": "{0}, event {1}, line {2}" },
+    { "Key": "REF_SCR_Usage_Emevd_Detail", "Text": "{0} · {1}" },
+    { "Key": "REF_SCR_Usage_Emevd_Detail_Passed", "Text": "{0} · {1}, passed to event {2} ({3} · {4})" },
+    { "Key": "REF_SCR_Source_Esd", "Text": "Talk scripts" },
+    { "Key": "REF_SCR_Usage_Esd_Location", "Text": "{0} / {1}, machine {2}, state {3}" },
+    { "Key": "REF_SCR_Usage_Esd_Detail", "Text": "{0} · {1}" },
+    { "Key": "REF_SCR_Source_Lua", "Text": "AI scripts" },
+    { "Key": "REF_SCR_Usage_Lua_Location", "Text": "{0} / {1}, line {2}" }
+  ]
+}

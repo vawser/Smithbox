@@ -63,6 +63,10 @@ public class HavokScriptView
             CurrentScripts(), Owner.Symbols);
         CodeBox.HoverDoc = w => HavokHoverDocs.For(w, CodeBox.State.Document, View.Project.Descriptor.ProjectType,
             CurrentScripts());
+
+        // An env() / act() argument the annotations name as a SpEffect or animation ID: Ctrl+click goes to it,
+        // right-click lists every action
+        RefUi.CodeLinks(CodeBox, () => View.Project, RefTargetsAt);
     }
 
     /// <summary>The scripts paired with the shown behavior file</summary>
@@ -641,5 +645,143 @@ public class HavokScriptView
         FindIndex = ((FindIndex + step) % FindMatches.Count + FindMatches.Count) % FindMatches.Count;
         HighlightLine = FindMatches[FindIndex];
         ScrollToHighlight = true;
+    }
+
+    //------------------------------
+    // Shared references: env() / act() args the annotations describe
+    //------------------------------
+
+    /// <summary>
+    /// What a number is, when it is a whole argument of env( … ) / act( … ) and the ID's annotation (Script
+    /// Annotations, Comment "args: &lt;SpEffect ID&gt;" or "&lt;anim id&gt;") says what that argument holds: a SpEffect, or an
+    /// animation of the behavior binder's character (c0000.behbnd → c0000). Nothing for other arguments.
+    /// </summary>
+    private IReadOnlyList<RefTarget> RefTargetsAt(CodeWordHit w)
+    {
+        if (w.Kind != CodeTokenKind.Number
+            || !long.TryParse(w.Text, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var value))
+            return Array.Empty<RefTarget>();
+
+        var annotations = Annotations();
+        var line = CodeBox.State.Document.GetLine(w.Start.Line);
+        if (annotations == null || EnvActArgs(line, w.Start.Column) is not var (isEnv, args, index) || index < 1)
+            return Array.Empty<RefTarget>();
+
+        var argText = line[args[index].Start..args[index].End].Trim();
+        if (argText != w.Text)
+            return Array.Empty<RefTarget>();
+
+        // The ID: a number, an annotation's name (with the _Env / _Act a clash adds) or its official name as a string
+        var entries = isEnv ? annotations.EnvEntries : annotations.ActEntries;
+        var first = line[args[0].Start..args[0].End].Trim();
+        HavokScriptAnnotations.Entry entry;
+        if (int.TryParse(first, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var id))
+            entry = entries.FirstOrDefault(e => e.Id == id);
+        else if (first.Length >= 2 && first[0] is '"' or '\'' && first[^1] == first[0])
+            entry = entries.FirstOrDefault(e => e.Official == first[1..^1]);
+        else
+        {
+            var bare = first.EndsWith("_Env", StringComparison.Ordinal) || first.EndsWith("_Act", StringComparison.Ordinal) ? first[..^4] : null;
+            entry = entries.FirstOrDefault(e => e.Name == first) ?? (bare == null ? null : entries.FirstOrDefault(e => e.Name == bare));
+        }
+
+        var comment = entry?.Comment;
+        if (comment == null || !comment.StartsWith("args:", StringComparison.Ordinal))
+            return Array.Empty<RefTarget>();
+
+        var labels = comment["args:".Length..].Split(',');
+        if (index - 1 >= labels.Length)
+            return Array.Empty<RefTarget>();
+
+        var label = labels[index - 1].Trim().TrimStart('*').Trim();
+        if (label.Equals("<SpEffect ID>", StringComparison.OrdinalIgnoreCase))
+            return new[] { RefTarget.SpEffect(value) };
+
+        if (label.Equals("<anim id>", StringComparison.OrdinalIgnoreCase) && BinderCharacter() is { } character)
+            return new[] { RefTarget.Animation(character, value) };
+
+        return Array.Empty<RefTarget>();
+    }
+
+    /// <summary>The character of the shown behavior binder (c0000.behbnd → c0000), or null</summary>
+    private string BinderCharacter()
+    {
+        var name = View.Selection.BinderFileEntry?.Filename;
+        var m = name != null ? System.Text.RegularExpressions.Regex.Match(name, @"^(c\d{4})", System.Text.RegularExpressions.RegexOptions.IgnoreCase) : null;
+        return m?.Success == true ? m.Groups[1].Value.ToLowerInvariant() : null;
+    }
+
+    /// <summary>
+    /// The env( … ) / act( … ) call whose parentheses hold a column (innermost call around it, the global: not x.env),
+    /// its args' ranges and which holds the column; null when the column isn't directly in such a call
+    /// </summary>
+    private static (bool IsEnv, List<(int Start, int End)> Args, int Index)? EnvActArgs(string line, int column)
+    {
+        var opens = new Stack<int>();
+        char quote = '\0';
+        for (var i = 0; i < column && i < line.Length; i++)
+        {
+            var c = line[i];
+            if (quote != '\0')
+            {
+                if (c == quote)
+                    quote = '\0';
+                continue;
+            }
+            if (c is '"' or '\'')
+                quote = c;
+            else if (c == '-' && i + 1 < line.Length && line[i + 1] == '-')
+                return null;
+            else if (c == '(')
+                opens.Push(i);
+            else if (c == ')' && opens.Count > 0)
+                opens.Pop();
+        }
+        if (quote != '\0' || opens.Count == 0)
+            return null;
+
+        var open = opens.Peek();
+        var nameEnd = open;
+        while (nameEnd > 0 && line[nameEnd - 1] == ' ')
+            nameEnd--;
+        var nameStart = nameEnd;
+        while (nameStart > 0 && (char.IsLetterOrDigit(line[nameStart - 1]) || line[nameStart - 1] == '_'))
+            nameStart--;
+        var name = line[nameStart..nameEnd];
+        if (name is not ("env" or "act") || nameStart > 0 && line[nameStart - 1] is '.' or ':')
+            return null;
+
+        var args = new List<(int Start, int End)>();
+        var depth = 0;
+        var start = open + 1;
+        var index = -1;
+        quote = '\0';
+        for (var i = open + 1; i < line.Length; i++)
+        {
+            var c = line[i];
+            if (quote != '\0')
+            {
+                if (c == quote)
+                    quote = '\0';
+                continue;
+            }
+            if (c is '"' or '\'')
+                quote = c;
+            else if (c is '(' or '{')
+                depth++;
+            else if (c is ')' or '}' && depth > 0)
+                depth--;
+            else if (c is ',' or ')' && depth == 0)
+            {
+                if (column >= start && column < i)
+                    index = args.Count;
+                args.Add((start, i));
+                start = i + 1;
+                if (c == ')')
+                    break;
+            }
+        }
+
+        return index < 0 ? null : (name == "env", args, index);
     }
 }

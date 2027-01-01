@@ -337,6 +337,20 @@ public class CutsceneListView
 
         if (ImGui.MenuItem(LOC.Get("CUTSCENE_File_Copy_Name")))
             ImGui.SetClipboardText(file.Name);
+
+        // Where the cutscene is used: params, event scripts and the other systems that name cutscene IDs
+        if (CutsceneId(file) is { } cutsceneId)
+            RefFindUsagesMenu.Item(Editor.Project, RefTarget.Cutscene(cutsceneId, file.Name), $"cutsceneFile_{file.Name}", separatorBefore: true);
+    }
+
+    /// <summary>
+    /// The cutscene ID a file stands for: the digits of its name (10000040 for s10_00_0040), as the reference layer
+    /// pairs cutscene IDs with files. Null when the name has none.
+    /// </summary>
+    private static long? CutsceneId(CutsceneFile file)
+    {
+        var digits = new string((file?.Name ?? "").Where(char.IsDigit).ToArray());
+        return digits.Length > 0 && digits.Length <= 18 && long.TryParse(digits, out var id) && id > 0 ? id : null;
     }
 
     private void CutMenu(CutsceneFile file, int index)

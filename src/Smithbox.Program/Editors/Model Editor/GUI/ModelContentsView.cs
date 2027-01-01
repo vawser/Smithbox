@@ -532,6 +532,23 @@ public class ModelContentsView : IActionEventHandler
     private ModelWrapper _confirmReload;
     private bool _openReloadConfirm;
 
+    /// <summary>The model as a reference, typed by the list it is in (characters, assets, map pieces), or null</summary>
+    private RefTarget? GetModelTarget(ModelContainerWrapper containerWrapper)
+    {
+        var bank = Project.Handler.ModelData?.PrimaryBank;
+        if (bank == null || string.IsNullOrEmpty(containerWrapper.Name))
+            return null;
+
+        if (bank.Characters.ContainsValue(containerWrapper))
+            return RefTarget.Model(containerWrapper.Name, nameof(ModelListType.Character));
+        if (bank.Assets.ContainsValue(containerWrapper))
+            return RefTarget.Model(containerWrapper.Name, nameof(ModelListType.Asset));
+        if (bank.MapPieces.ContainsValue(containerWrapper))
+            return RefTarget.Model(containerWrapper.Name, nameof(ModelListType.MapPiece));
+
+        return null;
+    }
+
     private void DisplayTopContextMenu(ModelContainer map, bool selected)
     {
         if (ImGui.BeginPopupContextItem($@"modelTopContext_{map.Name}"))
@@ -572,6 +589,14 @@ public class ModelContentsView : IActionEventHandler
                 GUI.Tooltip(LOC.Get("MODEL_Root_Copy_Path_TT", wrapperForPath?.Parent.Path ?? ""));
 
                 ImGui.EndMenu();
+            }
+
+            // Where the model is placed in the maps
+            if (wrapper?.Parent is { } containerWrapper && GetModelTarget(containerWrapper) is { } modelTarget &&
+                RefUsages.CanFind(Project, modelTarget))
+            {
+                ImGui.Separator();
+                MapEntityRefs.FindUsagesItems(Project, new[] { modelTarget });
             }
 
             ImGui.EndPopup();

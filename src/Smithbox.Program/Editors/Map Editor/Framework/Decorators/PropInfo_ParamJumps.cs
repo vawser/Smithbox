@@ -144,6 +144,29 @@ public static class PropInfo_ParamJumps
         }
     }
 
+    /// <summary>
+    /// The param rows the Params section jumps to for a part, as references (ER and AC6): an asset's
+    /// AssetEnvironmentGeometryParam row, a character's ChrModelParam row.
+    /// </summary>
+    public static List<RefTarget> GetModelParamRefs(ProjectEntry project, Entity ent)
+    {
+        var list = new List<RefTarget>();
+        if (ent?.WrappedObject == null || project.Descriptor.ProjectType is not (ProjectType.ER or ProjectType.AC6))
+            return list;
+
+        var modelName = ent.GetPropertyValue<string>("ModelName");
+        if (string.IsNullOrEmpty(modelName))
+            return list;
+
+        if (EntityHelper.IsPartPureAsset(ent) && long.TryParse(GetAssetEnvironmentGeometryParamRow(modelName), out var assetRow))
+            list.Add(RefTarget.Row("AssetEnvironmentGeometryParam", assetRow));
+
+        if ((EntityHelper.IsPartEnemy(ent) || EntityHelper.IsPartDummyEnemy(ent)) && long.TryParse(GetChrModelParamRow(modelName), out var chrRow))
+            list.Add(RefTarget.Row("ChrModelParam", chrRow));
+
+        return list;
+    }
+
     private static string GetAssetEnvironmentGeometryParamRow(string modelName)
     {
         string assetId = modelName.Replace("AEG", "").Replace("_", "");

@@ -1558,6 +1558,17 @@ public class EmevdBlockView
         ImGui.Separator();
         CommentItems(line);
 
+        // What the clicked line's values refer to (entities, flags, rows, text, maps, cutscenes, a started event)
+        if (Script != null && line >= 0 && line < Script.Lines.Count)
+        {
+            var targets = View.RoleLinks.LineTargets(View.Selection.SelectedFile, Script.Lines[line]);
+            if (targets.Count > 0)
+            {
+                ImGui.Separator();
+                RefUi.GoToMenu(View.Project, targets, $"emevdBlockGoTo{line}");
+            }
+        }
+
         ImGui.EndPopup();
     }
 

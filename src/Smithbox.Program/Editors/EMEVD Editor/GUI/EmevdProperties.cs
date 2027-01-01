@@ -1,6 +1,7 @@
 using Hexa.NET.ImGui;
 using SoulsFormats;
 using StudioCore.Editors.Common;
+using StudioCore.Keybinds;
 using System.Numerics;
 
 namespace StudioCore.Editors.EmevdEditor;
@@ -402,13 +403,29 @@ public class EmevdProperties
                 ImGui.SameLine();
             ImGui.TextWrapped(View.RoleLinks.Describe(line, arg) ?? EmevdRoleLinks.RoleName(arg.Def.Role));
 
+            var canPick = EmevdRolePicker.CanPick(line, arg);
+            var targets = View.RoleLinks.ArgTargets(View.Selection.SelectedFile, line, arg);
+
             var roleTooltip = LOC.Get("EMEVD_Role_Source_TT", EmevdRoleLinks.RoleName(arg.Def.Role), arg.Def.RoleSource ?? "-");
-            if (EmevdRolePicker.CanPick(line, arg))
+            if (canPick)
                 roleTooltip += "\n\n" + LOC.Get("EMEVD_Picker_Hint_TT");
+            if (targets.Count > 0 && RefUi.Hint(View.Project, targets[0]) is { } hint)
+                roleTooltip += "\n" + hint;
             GUI.Tooltip(roleTooltip);
 
-            // Right-click: go to the entry, or pick another from the list
-            RolePicker.ContextMenu($"arg{index}", line, arg);
+            if (canPick)
+            {
+                // Right-click: go to the entry, or pick another from the list (which also lists the reference's
+                // actions); Ctrl+click: the reference's default action
+                RolePicker.ContextMenu($"arg{index}", line, arg, targets);
+                if (targets.Count > 0 && ImGui.IsItemClicked(ImGuiMouseButton.Left) && InputManager.HasCtrlDown())
+                    RefActions.RunDefault(View.Project, targets[0]);
+            }
+            else
+            {
+                // Ctrl+click: the default action; right-click: every action
+                RefUi.Item(View.Project, targets, $"emevdPropArg{index}", tooltip: false);
+            }
         }
     }
 

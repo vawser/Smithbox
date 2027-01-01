@@ -524,6 +524,17 @@ public class ModelContainerList
             }
             GUI.Tooltip(LOC.Get("MODEL_SourceList_Context_Action_Update_Alias_TT"));
 
+            // Where the model is placed in the maps
+            if (modelListType is ModelListType.Character or ModelListType.Asset or ModelListType.MapPiece)
+            {
+                var target = RefTarget.Model(fileEntry.Filename, modelListType.ToString());
+                if (RefUsages.CanFind(Project, target))
+                {
+                    ImGui.Separator();
+                    MapEntityRefs.FindUsagesItems(Project, new[] { target });
+                }
+            }
+
             ImGui.EndPopup();
         }
     }

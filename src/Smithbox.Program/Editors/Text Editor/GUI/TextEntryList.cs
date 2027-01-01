@@ -702,6 +702,13 @@ public class TextEntryList
             }
             GUI.Tooltip(LOC.Get("TEXT_Vanilla_Revert_TT"));
 
+            // Where the entry is used: params, event scripts and the other systems that name FMG entries
+            if (entry != null)
+            {
+                var target = TextRefNames.Target(Project, Parent.Selection.SelectedContainerWrapper, fmgInfo, entry.ID);
+                RefFindUsagesMenu.Item(Project, target, "textEntry", separatorBefore: true);
+            }
+
             ImGui.Separator();
 
             Parent.FmgImporter.TextEntryDropdownOptions();

@@ -326,6 +326,77 @@ public class ParamFieldDecorators
         {
             TextReferenceHelper.Click(ParentView, oldval, row, metaContext.TextReferences, metaContext.FmgRefRoleOverride);
         }
+
+        // Event flags and cutscenes: Ctrl+click runs the reference's default action (search the event scripts, open
+        // the cutscene)
+        if (ImGui.IsItemClicked(ImGuiMouseButton.Left) && InputManager.HasCtrlDown())
+        {
+            foreach (var t in RefTargets(metaContext, row, oldval, withText: false))
+            {
+                if (t.Kind is RefKind.EventFlag or RefKind.Cutscene && RefActions.RunDefault(ParentView.Project, t))
+                    break;
+            }
+        }
+    }
+
+    /// <summary>
+    /// The references the field's value makes, as the shared reference layer names them (<see cref="RefTarget"/>):
+    /// its FMG entries (the references whose condition holds), event flag, effect, sound and cutscene. Only what the
+    /// field's metadata says it holds.
+    /// </summary>
+    public static List<RefTarget> RefTargets(FieldMetaContext metaContext, Param.Row row, object oldval, bool withText = true)
+    {
+        var list = new List<RefTarget>();
+        if (metaContext?.FieldMeta == null || oldval == null)
+            return list;
+
+        long value;
+        try
+        {
+            value = Convert.ToInt64(oldval, System.Globalization.CultureInfo.InvariantCulture);
+        }
+        catch
+        {
+            return list;
+        }
+
+        if (withText)
+        {
+            void AddText(List<FMGRef> refs)
+            {
+                if (refs == null || value < 0)
+                    return;
+
+                foreach (var r in refs)
+                {
+                    Param.Cell? c = row?[r.conditionField];
+                    if (row != null && c != null && Convert.ToInt32(c.Value.Value) != r.conditionValue)
+                        continue;
+
+                    list.Add(RefTarget.Text(r.fmg, value + r.offset));
+                }
+            }
+
+            if (metaContext.DisplayTextReference)
+                AddText(metaContext.TextReferences);
+            if (metaContext.DisplayMapTextReference)
+                AddText(metaContext.MapTextReferences);
+        }
+
+        if (metaContext.DisplayEventFlagEnum
+            && ConditionalAliasEnumHelper.IsActive(row, metaContext.EventFlagConditionalField, metaContext.EventFlagConditionalValue))
+            list.Add(RefTarget.Flag(value));
+
+        if (metaContext.DisplayParticleEnum)
+            list.Add(RefTarget.Fx(value));
+
+        if (metaContext.DisplaySoundEnum)
+            list.Add(RefTarget.Sound(value));
+
+        if (metaContext.DisplayCutsceneEnum)
+            list.Add(RefTarget.Cutscene(value));
+
+        return list.Where(t => !t.IsEmptyValue).Distinct().ToList();
     }
 
     public bool HandleContextMenu(FieldMetaContext metaContext, Param.Row row, object oldval, ref object newval)
@@ -414,6 +485,20 @@ public class ParamFieldDecorators
                     result |= ProjectEnumHelper.ContextMenu(ParentView, optionList, oldval, ref newval);
                 }
             }
+
+            // The shared reference layer: every action of an event flag or cutscene (search the scripts, open the
+            // cutscene, find usages), and Find Usages for the text, effect and sound references, whose own go-to
+            // entries are above
+            var targets = RefTargets(metaContext, row, oldval);
+            var full = targets.Where(t => t.Kind is RefKind.EventFlag or RefKind.Cutscene).ToList();
+            if (full.Count > 0 && full.Any(t => RefActions.For(ParentView.Project, t).Count > 0))
+            {
+                ImGui.Separator();
+                RefUi.MenuItems(ParentView.Project, full);
+            }
+
+            var usagesOnly = targets.Where(t => t.Kind is RefKind.Text or RefKind.Fx or RefKind.Sound).ToList();
+            RefFindUsagesMenu.Items(ParentView.Project, usagesOnly, $"paramField_{metaContext.InternalName}", separatorBefore: true);
         }
 
         return result;

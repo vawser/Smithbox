@@ -1550,6 +1550,14 @@ public class ParamRowWindow
                         GUI.Tooltip(LOC.Get("PARAM_RowWindow_Context_Action_Open_In_FaceGen_Editor_TT"));
                     }
 
+                    // The row itself: open in a new view, the AI scripts of a think row, find usages
+                    if (Context.ActiveParam != null)
+                    {
+                        if (HasJumpOptionBesidesRow())
+                            ImGui.Separator();
+                        RefUi.MenuItems(Editor.Project, RefTarget.Row(Context.ActiveParam, r.ID));
+                    }
+
                     ImGui.EndMenu();
                 }
             }
@@ -1675,6 +1683,12 @@ public class ParamRowWindow
                 ParamRowTools.ParamQuickSearch(ParentView, Context.ActiveParam, r.ID);
                 ParamRowTools.ParamReverseLookup_Value(ParentView, Context.ActiveParam, r.ID);
 
+                // Usages everywhere: params, event scripts, talk scripts, time acts, AI scripts, maps
+                if (Context.ActiveParam != null)
+                {
+                    RefFindUsagesMenu.Item(Editor.Project, RefTarget.Row(Context.ActiveParam, r.ID), "paramRowSearch");
+                }
+
                 ImGui.EndMenu();
             }
 
@@ -1763,6 +1777,15 @@ public class ParamRowWindow
     }
 
     private bool HasJumpOption()
+    {
+        // Every row offers the reference actions (new view, find usages)
+        if (Context.ActiveParam != null)
+            return true;
+
+        return HasJumpOptionBesidesRow();
+    }
+
+    private bool HasJumpOptionBesidesRow()
     {
         if (Context.FmgRowDecorator != null)
             return true;

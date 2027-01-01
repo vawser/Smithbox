@@ -1264,6 +1264,8 @@ public class EsdStateView
             if (role.Kind != EsdRoleKind.None && View.Links.Describe(role, EditNode.IntValue, def, sel, cat) is { } about)
             {
                 ImGui.TextColored(UI.Current.ImGui_AliasName_Text, $"{Icons.Link} {about}");
+                // Hover: what it is and the hint; Ctrl+click: go to it; right-click: every action
+                RefUi.Item(View.Project, View.Links.Targets(role, EditNode.IntValue, def, sel, cat), "esdLiteralRef");
                 View.Links.Buttons("esdLiteralLink", role, EditNode.IntValue, def, sel, cat);
             }
         }

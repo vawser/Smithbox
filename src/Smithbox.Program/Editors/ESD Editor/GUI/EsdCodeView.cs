@@ -1,5 +1,6 @@
 using Hexa.NET.ImGui;
 using SoulsFormats;
+using StudioCore.Editors.Common;
 using StudioCore.Interface.CodeEditor;
 using System.Numerics;
 
@@ -55,6 +56,10 @@ public class EsdCodeView
         CodeBox.IsLink = IsLink;
         CodeBox.LinkClicked = FollowLink;
         CodeBox.HoverDoc = w => EsdHoverDocs.For(w, CodeBox.State.Document, View.Project.Descriptor.ProjectType, EditCatalog);
+
+        // A literal arg that refers to something (a flag, param row, item, text entry, entity): Ctrl+click goes to it,
+        // right-click lists every action. The machine and state links above keep their Ctrl+click.
+        RefUi.CodeLinks(CodeBox, () => View.Project, RefTargetsAt);
     }
 
     private EsdSelection Selection => View.Selection;
@@ -456,6 +461,135 @@ public class EsdCodeView
             }
         }
         return best;
+    }
+
+    // --- shared references: a literal arg of a command or function that refers to something ---
+
+    // The last word looked up (Ctrl+hover asks every frame): its document revision, line and column
+    private (int Revision, int Line, int Column) RefCacheKey = (-1, -1, -1);
+    private IReadOnlyList<RefTarget> RefCacheValue = Array.Empty<RefTarget>();
+
+    /// <summary>
+    /// The references a number is, read from the line as typed: when it is a whole arg of a command (a statement) or a
+    /// function call, the role of that arg (EsdRoles; an item's param from the call's item type arg). Machines and
+    /// states keep the view's own links.
+    /// </summary>
+    private IReadOnlyList<RefTarget> RefTargetsAt(CodeWordHit w)
+    {
+        if (EditFile?.Esd == null || EditCatalog == null || w.Kind != CodeTokenKind.Number)
+            return Array.Empty<RefTarget>();
+
+        var key = (CodeBox.State.Document.Revision, w.Start.Line, w.Start.Column);
+        if (key == RefCacheKey)
+            return RefCacheValue;
+        RefCacheKey = key;
+        RefCacheValue = Array.Empty<RefTarget>();
+
+        var line = CodeBox.State.Document.GetLine(w.Start.Line);
+        if (CallAround(line, w.Start.Column) is not var (name, nameStart, args, index))
+            return RefCacheValue;
+
+        // The arg must be just this literal (a sign allowed)
+        var argText = line[args[index].Start..args[index].End].Trim();
+        if (!long.TryParse(argText, System.Globalization.NumberStyles.AllowLeadingSign, System.Globalization.CultureInfo.InvariantCulture, out var value))
+            return RefCacheValue;
+
+        // A statement is a command; anything else (a condition, an argument) a function (as the hover docs)
+        var statement = string.IsNullOrWhiteSpace(line[..nameStart]);
+        EsdCallDef command = EsdScript.CommandKey(EditCatalog, name) is { } ck ? EditCatalog.Command(ck.Bank, ck.Id) : null;
+        EsdCallDef function = EsdExprText.FunctionId(EditCatalog, name) is { } fid ? EditCatalog.Function(fid) : null;
+        var def = statement ? command ?? function : function ?? command;
+        if (def == null)
+            return RefCacheValue;
+
+        var role = View.Links.RoleOf(def, index);
+        if (role.Kind is EsdRoleKind.None or EsdRoleKind.Machine)
+            return RefCacheValue;
+
+        // An item: the item type arg of the same call, as a number or the enum value's name
+        long? selector = null;
+        if (role.Kind == EsdRoleKind.Item && role.Selector >= 0 && role.Selector < args.Count && role.Selector < def.Args.Count)
+        {
+            var selText = line[args[role.Selector].Start..args[role.Selector].End].Trim();
+            if (long.TryParse(selText, System.Globalization.NumberStyles.AllowLeadingSign, System.Globalization.CultureInfo.InvariantCulture, out var s))
+                selector = s;
+            else if (EditCatalog.FindEnum(def.Args[role.Selector].Enum) is { } e)
+            {
+                var matches = e.Values.Where(v => v.Value == selText).ToList();
+                if (matches.Count == 1)
+                    selector = matches[0].Key;
+            }
+        }
+
+        RefCacheValue = View.Links.Targets(role, value, def, selector, EditCatalog);
+        return RefCacheValue;
+    }
+
+    /// <summary>
+    /// The innermost call whose parentheses hold a column of a line: its name, where the name starts, its args'
+    /// ranges (top-level commas; strings skipped) and which arg holds the column. Null when the column isn't in a call.
+    /// </summary>
+    private static (string Name, int NameStart, List<(int Start, int End)> Args, int Index)? CallAround(string line, int column)
+    {
+        // The open parentheses before the column, innermost last
+        var opens = new Stack<int>();
+        var quoted = false;
+        for (var i = 0; i < column && i < line.Length; i++)
+        {
+            var c = line[i];
+            if (c == '"')
+                quoted = !quoted;
+            else if (quoted)
+                continue;
+            else if (c == '#')
+                return null;
+            else if (c == '(')
+                opens.Push(i);
+            else if (c == ')' && opens.Count > 0)
+                opens.Pop();
+        }
+        if (quoted || opens.Count == 0)
+            return null;
+
+        var open = opens.Peek();
+        var nameEnd = open;
+        while (nameEnd > 0 && line[nameEnd - 1] == ' ')
+            nameEnd--;
+        var nameStart = nameEnd;
+        while (nameStart > 0 && (char.IsLetterOrDigit(line[nameStart - 1]) || line[nameStart - 1] == '_'))
+            nameStart--;
+        if (nameStart == nameEnd)
+            return null;
+
+        // The call's args, to its closing parenthesis
+        var args = new List<(int Start, int End)>();
+        var depth = 0;
+        var start = open + 1;
+        var index = -1;
+        quoted = false;
+        for (var i = open + 1; i < line.Length; i++)
+        {
+            var c = line[i];
+            if (c == '"')
+                quoted = !quoted;
+            else if (quoted)
+                continue;
+            else if (c == '(')
+                depth++;
+            else if (c == ')' && depth > 0)
+                depth--;
+            else if (c is ',' or ')' && depth == 0)
+            {
+                if (column >= start && column < i)
+                    index = args.Count;
+                args.Add((start, i));
+                start = i + 1;
+                if (c == ')')
+                    break;
+            }
+        }
+
+        return index < 0 ? null : (line[nameStart..nameEnd], nameStart, args, index);
     }
 
     // --- autocomplete: commands, functions and the file's machines ---

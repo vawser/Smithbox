@@ -1,0 +1,13 @@
+{
+  "Entries": [
+    { "Key": "REF_DAT_Source_Icons", "Text": "Icons" },
+    { "Key": "REF_DAT_Usage_Icon", "Text": "{0} shows icon {1}" },
+    { "Key": "REF_DAT_Usage_Icon_Hidden", "Text": "{0} would show icon {1}, but another icon with the same ID is shown instead" },
+    { "Key": "REF_DAT_Source_Cutscenes", "Text": "Cutscenes" },
+    { "Key": "REF_DAT_Usage_Cutscene", "Text": "Cutscene {0}" },
+    { "Key": "REF_DAT_Usage_Gparam_Own", "Text": "Its own graphics params (bank 0)" },
+    { "Key": "REF_DAT_Source_Models", "Text": "Models" },
+    { "Key": "REF_DAT_Usage_Model", "Text": "{0}: {1}" },
+    { "Key": "REF_DAT_Usage_Model_Stale", "Text": "the Used By scan may be out of date" }
+  ]
+}

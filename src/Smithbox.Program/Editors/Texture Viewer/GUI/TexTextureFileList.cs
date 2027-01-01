@@ -242,6 +242,13 @@ public class TexTextureFileList
             }
             GUI.Tooltip(LOC.Get("TEXVIEW_TextureList_Context_Action_Copy_Name_TT"));
 
+            // Where the texture is used (for an icon sheet: the param rows showing its cells)
+            if (View.Selection.SelectedFileEntry != null)
+            {
+                RefFindUsagesMenu.Item(Project, RefTarget.Texture(View.Selection.SelectedFileEntry.Filename, tex.Name),
+                    $"texture_{index}");
+            }
+
             // Editing: PC TPFs only (console writers are T8)
             var target = View.GetEditTarget();
             if (target != null)

@@ -1,0 +1,13 @@
+{
+  "Entries": [
+    { "Key": "REF_WLD_More_Refs", "Text": "...and {0} more" },
+    { "Key": "REF_WLD_Graph_Hint", "Text": "Right-click: Go To" },
+    { "Key": "REF_WLD_Viewport_Hint", "Text": "Click: select the event · {0}" },
+    { "Key": "REF_WLD_Viewport_Hint_Select", "Text": "Click: select the event" },
+    { "Key": "REF_WLD_Select_Event", "Text": "Select Event" },
+    { "Key": "REF_WLD_Map_Refs_Failed", "Text": "Could not read the references of map object {0}." },
+    { "Key": "REF_WLD_Source_TimeActs", "Text": "Time Acts" },
+    { "Key": "REF_WLD_Source_Maps", "Text": "Maps" },
+    { "Key": "REF_WLD_Source_Failed", "Text": "Could not search {0} for usages." }
+  ]
+}

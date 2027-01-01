@@ -56,10 +56,12 @@ public class EmevdRolePicker
     /// <summary>
     /// Opens the menu when the last item is right-clicked, and draws it while it's open. Call right after the item.
     /// </summary>
-    public void ContextMenu(string id, EmevdLine line, EmevdArg arg)
+    public void ContextMenu(string id, EmevdLine line, EmevdArg arg, IReadOnlyList<RefTarget> targets = null)
     {
         if (!CanPick(line, arg))
             return;
+
+        MenuTargets = targets;
 
         var popupId = $"emevdRolePicker_{id}";
 
@@ -105,6 +107,9 @@ public class EmevdRolePicker
         public Func<long, (int Offset, byte[] Bytes)?> Encode;
     }
 
+    // The references of the arg whose menu is drawn (shared reference layer), given by the caller
+    private IReadOnlyList<RefTarget> MenuTargets;
+
     private void DrawMenu(EmevdLine line, EmevdArg arg)
     {
         var width = 420f * DPI.UIScale();
@@ -116,9 +121,13 @@ public class EmevdRolePicker
             if (ImGui.Selectable(LOC.Get("EMEVD_Picker_Go_To", EmevdRoleLinks.ValueOf(arg))))
                 go();
             GUI.Tooltip(tooltip);
-
-            ImGui.Separator();
         }
+
+        // Every action of what the value refers to (open in a new view, find usages...)
+        var more = MenuTargets != null && RefUi.GoToMenu(View.Project, MenuTargets, "emevdPickerGoTo");
+
+        if (go != null || more)
+            ImGui.Separator();
 
         var source = Source(line, arg);
 

@@ -293,6 +293,16 @@ public class MapMsbPropertyView
                 View.GlobalSearchTool.TargetField(arrayIndex >= 0 ? $"{prop.Name}[{arrayIndex}]" : prop.Name);
             }
 
+            // What the value refers to, by the field's meta: an entity ID (event scripts, usages), a param row, a text
+            // entry, a talk script, an effect, a sound or an event flag
+            var mapName = selection?.GetFilteredSelection<Entity>().FirstOrDefault()?.Container?.Name;
+            var refs = MapEntityRefs.ForField(Project, meta, prop.Name, obj, mapName);
+            if (refs.Count > 0)
+            {
+                ImGui.Separator();
+                RefUi.GoToMenu(Project, refs, $"mapPropGoTo_{prop.Name}");
+            }
+
             ImGui.EndPopup();
         }
     }

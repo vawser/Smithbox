@@ -280,6 +280,9 @@ public static class ModelPropertyDecorators
         ImGui.AlignTextToFramePadding();
         ImGui.Text($"{Path.GetFileName(reference.FileKey)}");
 
+        // Hover, Ctrl+click and right-click: the material's actions, Find Usages among them
+        RefUi.Item(view.Project, RefTarget.Material(materialPath), "modelMaterialName");
+
         if (reference.File is MTDFileWrapper mtdFile)
         {
             var mtd = mtdFile.MTD;
@@ -351,6 +354,10 @@ public static class ModelPropertyDecorators
                 ImGui.TableNextColumn();
                 ImGui.Text($"{entry.Path}");
 
+                // The texture in the Texture Viewer, once it is loaded (its container is known then)
+                if (GetTextureTarget(view.Project, entry.Path) is { } textureTarget)
+                    RefUi.Item(view.Project, textureTarget, $"modelMaterialTexture{index}");
+
                 ImGui.TableNextColumn();
 
                 if (!string.IsNullOrEmpty(entry.Path))
@@ -367,6 +374,50 @@ public static class ModelPropertyDecorators
 
             ImGui.EndTable();
         }
+    }
+
+    // Texture links by material texture path: found once the texture is loaded, retried now and then until it is
+    private static readonly Dictionary<string, RefTarget> TextureTargets = new();
+    private static readonly Dictionary<string, DateTime> TextureTargetMisses = new();
+
+    /// <summary>
+    /// A material texture as a Texture Viewer reference: the container it was loaded from (as the project's texture
+    /// file list names it) and its name in the TPF. Null until the texture has been loaded from a project container.
+    /// </summary>
+    private static RefTarget? GetTextureTarget(ProjectEntry project, string texturePath)
+    {
+        if (string.IsNullOrEmpty(texturePath))
+            return null;
+
+        var key = $"{project.GetHashCode()}:{texturePath}";
+
+        if (TextureTargets.TryGetValue(key, out var known))
+            return known;
+
+        if (TextureTargetMisses.TryGetValue(key, out var missed) && DateTime.UtcNow - missed < TimeSpan.FromSeconds(2))
+            return null;
+
+        TextureTargetMisses[key] = DateTime.UtcNow;
+
+        if (!ResourceManager.DefaultPool.TryFind<TextureResource>(texturePath, out var handle) || handle?.Source is not { } source ||
+            string.IsNullOrEmpty(source.ContainerPath))
+            return null;
+
+        static string Norm(string p) => p.Replace('\\', '/').TrimStart('/').ToLowerInvariant();
+        var containerPath = Norm(source.ContainerPath);
+
+        var files = project.Locator?.TextureFiles?.Entries;
+        var packed = project.Locator?.TexturePackedFiles?.Entries;
+        var entry = files?.FirstOrDefault(e => e.Path != null && containerPath.EndsWith(Norm(e.Path)))
+            ?? packed?.FirstOrDefault(e => e.Path != null && containerPath.EndsWith(Norm(e.Path)));
+
+        if (entry == null || string.IsNullOrEmpty(source.FileName))
+            return null;
+
+        var target = RefTarget.Texture(entry.Filename, Path.GetFileNameWithoutExtension(source.FileName));
+        TextureTargets[key] = target;
+        TextureTargetMisses.Remove(key);
+        return target;
     }
 
     // Exports to the project's output folder, using the export type set in the Texture Viewer

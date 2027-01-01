@@ -183,6 +183,43 @@ public class EsdRoleLinks
         return null;
     }
 
+    /// <summary>
+    /// The references a value is in its role, for the shared reference layer (RefUi): an event flag, a param row (an
+    /// item's param from its call's item type), a text entry, or an entity in the talk file's map. Empty for none, a
+    /// machine (linked by the view itself) or a param that isn't known.
+    /// </summary>
+    public List<RefTarget> Targets(EsdRole role, long value, EsdCallDef def, long? selector, EsdKindCatalog cat)
+    {
+        var list = new List<RefTarget>();
+        switch (role.Kind)
+        {
+            case EsdRoleKind.EventFlag when value > 0:
+                list.Add(RefTarget.Flag(value));
+                break;
+
+            case EsdRoleKind.Param or EsdRoleKind.Item when value is not (0 or -1):
+                if (ParamOf(role, def, selector, cat) is { } param)
+                    list.Add(RefTarget.Row(param, value));
+                break;
+
+            case EsdRoleKind.Text when value >= 0 && role.Fmg != null:
+                list.Add(RefTarget.Text(role.Fmg, value));
+                break;
+
+            case EsdRoleKind.Entity when value is > 0 and not 10000:
+                list.Add(RefTarget.Entity(value, MapOfFile()));
+                break;
+        }
+        return list;
+    }
+
+    /// <summary>The map a talk binder's name belongs to (m10_00_00_00.talkesdbnd → m10_00_00_00), or null</summary>
+    public static string MapOfContainer(string name)
+    {
+        var m = name != null ? Regex.Match(name, @"^(m\d\d_\d\d_\d\d_\d\d)") : null;
+        return m?.Success == true ? m.Groups[1].Value : null;
+    }
+
     /// <summary>The link buttons for a value's role (small icon buttons on one line); nothing when it has none</summary>
     public void Buttons(string id, EsdRole role, long value, EsdCallDef def, long? selector, EsdKindCatalog cat)
     {

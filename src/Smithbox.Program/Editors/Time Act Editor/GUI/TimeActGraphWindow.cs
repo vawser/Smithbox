@@ -94,6 +94,15 @@ public class TimeActGraphWindow
     // be dragged together. If the click doesn't turn into a drag, only that event stays selected.
     private TAE.Event ClickCollapseEvent;
 
+    // The event the event menu was opened on, whose references its Go To submenu lists
+    private TAE.Event ContextEvent;
+
+    // What the hovered event refers to, worked out again when another event is hovered or after a moment (its
+    // values can be edited while it is hovered)
+    private TAE.Event HoverRefsEvent;
+    private double HoverRefsTime;
+    private List<RefTarget> HoverRefs = new();
+
     // Box selection. The start is kept in timeline space, so it stays put if the graph scrolls.
     private float BoxStartTime;
     private float BoxStartY;
@@ -744,6 +753,7 @@ public class TimeActGraphWindow
 
             if (hoveredEvent != null)
             {
+                ContextEvent = hoveredEvent;
                 ImGui.OpenPopup("##graphEventMenu");
             }
             else if (CanEditGraph)
@@ -761,9 +771,11 @@ public class TimeActGraphWindow
             ImGui.OpenPopup("##graphAddEventMenu");
         }
 
-        if (hoveredEvent != null && Drag == DragMode.None)
+        if (hoveredEvent != null && Drag == DragMode.None && ImGui.IsItemHovered())
         {
-            GUI.Tooltip(GetEventName(hoveredEvent, template));
+            // The event's name, and what it refers to, which its right-click menu goes to
+            TimeActEventRefs.Tooltip(Project, GetEventName(hoveredEvent, template), GetHoverRefs(hoveredEvent),
+                IsImportedSource ? null : LOC.Get("REF_WLD_Graph_Hint"));
         }
 
         HandleShortcuts();
@@ -1741,8 +1753,29 @@ public class TimeActGraphWindow
 
             DisplaySelectAllMenuItem();
 
+            // What the right-clicked event refers to: its param rows, behavior rows, effect and sound
+            var refs = TimeActEventRefs.ForEvent(View, ContextEvent ?? View.Selection.SelectedEvent);
+            if (refs.Count > 0)
+            {
+                ImGui.Separator();
+                RefUi.GoToMenu(Project, refs, "graphEventGoTo");
+            }
+
             ImGui.EndPopup();
         }
+    }
+
+    private List<RefTarget> GetHoverRefs(TAE.Event ev)
+    {
+        var now = ImGui.GetTime();
+        if (ev != HoverRefsEvent || now - HoverRefsTime > 0.5)
+        {
+            HoverRefsEvent = ev;
+            HoverRefsTime = now;
+            HoverRefs = TimeActEventRefs.ForEvent(View, ev);
+        }
+
+        return HoverRefs;
     }
 
     /// <summary>

@@ -421,6 +421,9 @@ public class MaterialFileList
         }
         GUI.Tooltip(LOC.Get("MAT_Transfer_Import_TT"));
 
+        // The models using the material (from the Used By scan, once one has run)
+        RefFindUsagesMenu.Item(Project, RefTarget.Material(MaterialBank.ShortNameOf(file.Key)), $"materialFile_{index}", separatorBefore: true);
+
         ImGui.Separator();
 
         // Delete

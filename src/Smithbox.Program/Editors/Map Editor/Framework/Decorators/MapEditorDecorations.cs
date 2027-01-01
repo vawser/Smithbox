@@ -110,6 +110,18 @@ public static class MapEditorDecorations
                 if (ImGui.BeginPopupContextItem($"{propinfo.Name}EnumContextMenu"))
                 {
                     var opened = ParamReferenceHelper.ContextMenu(activeView, refs, null, val, ref newObj, null);
+
+                    // Where else the rows are used
+                    if (MapEntityRefs.TryLong(val, out var number))
+                    {
+                        var targets = MapEntityRefs.ParamRows(view.Project, refs.Select(r => r.ParamName).ToList(), val, number);
+                        if (targets.Count > 0)
+                        {
+                            ImGui.Separator();
+                            MapEntityRefs.FindUsagesItems(view.Project, targets);
+                        }
+                    }
+
                     ImGui.EndPopup();
                     return opened;
                 }

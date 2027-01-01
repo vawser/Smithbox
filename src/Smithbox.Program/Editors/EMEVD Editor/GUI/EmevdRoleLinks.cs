@@ -167,6 +167,9 @@ public class EmevdRoleLinks
             case EmevdArgRole.MapId:
             case EmevdArgRole.MapPart:
                 return MapName(line, arg, v) is { } map ? LOC.Get("EMEVD_Role_Map", map) : null;
+
+            case EmevdArgRole.Cutscene:
+                return v is 0 or -1 ? LOC.Get("REF_SCR_Role_Cutscene_None") : LOC.Get("REF_SCR_Role_Cutscene_Id", v);
         }
 
         return null;
@@ -302,6 +305,18 @@ public class EmevdRoleLinks
                 }
                 break;
             }
+
+            case EmevdArgRole.Cutscene when v is not (0 or -1):
+            {
+                // The cutscene's default action (open it in the Cutscene Editor), when it has one
+                var action = RefActions.For(Project, RefTarget.Cutscene(v)).FirstOrDefault(a => a.Enabled);
+                if (action != null)
+                {
+                    tooltip = action.Tooltip;
+                    go = action.Run;
+                }
+                break;
+            }
         }
 
         return (go, tooltip);
@@ -314,7 +329,113 @@ public class EmevdRoleLinks
             EventFlagDisplay.Marker(Project, ValueOf(arg));
     }
 
-    public static string RoleName(EmevdArgRole role) => LOC.Get($"EMEVD_Role_{role}");
+    public static string RoleName(EmevdArgRole role) => role == EmevdArgRole.Cutscene
+        ? LOC.Get("REF_SCR_Role_Cutscene")
+        : LOC.Get($"EMEVD_Role_{role}");
+
+    /// <summary>A role's plural name, as the Mass Edit and Templates tools list it ("Map entities")</summary>
+    public static string RolePluralName(EmevdArgRole role) => role == EmevdArgRole.Cutscene
+        ? LOC.Get("REF_SCR_Role_Cutscene_Plural")
+        : LOC.Get($"EMEVD_MassEditTool_Role_{role}");
+
+    //------------------------------
+    // Shared references (Editors/Common/References): what a value is, for RefUi and the usage search
+    //------------------------------
+
+    /// <summary>
+    /// The references a value is in an arg's role (usually one; none for "nothing" values, an unknown param, or an ER
+    /// flag arg that holds an event ID or an offset from the event's own flag). mapFile is the file whose map the
+    /// entities are in (the caller's, for a value passed into a common event); null: no map known.
+    /// </summary>
+    public static List<RefTarget> Targets(EmevdLine line, EmevdArg arg, long v, EmevdFileWrapper mapFile)
+    {
+        var list = new List<RefTarget>();
+        var def = arg.Def;
+        if (def == null)
+            return list;
+
+        switch (def.Role)
+        {
+            case EmevdArgRole.Entity when v is not (0 or -1):
+                list.Add(new RefTarget(RefKind.Entity, v, MapOf(mapFile), def.RoleType?.Contains("Enemy") == true ? "enemy" : null));
+                break;
+
+            case EmevdArgRole.EventFlag when v > 0 && EmevdChecks.FlagTargetType(line) is not (1 or 2):
+                list.Add(RefTarget.Flag(v));
+                break;
+
+            case EmevdArgRole.Param when v >= 0:
+                if (ParamOf(line, arg) is { } param)
+                    list.Add(RefTarget.Row(param, v));
+                break;
+
+            case EmevdArgRole.Text when v >= 0 && def.RoleType != null:
+                list.Add(RefTarget.Text(def.RoleType, v));
+                break;
+
+            case EmevdArgRole.MapId:
+            case EmevdArgRole.MapPart:
+                if (MapName(line, arg, v) is { } map)
+                    list.Add(RefTarget.Map(map));
+                break;
+
+            case EmevdArgRole.Cutscene when v is not (0 or -1):
+                list.Add(RefTarget.Cutscene(v));
+                break;
+        }
+
+        return list;
+    }
+
+    /// <summary>The event an Initialize Event in a file starts (own file, then the shared files)</summary>
+    public (object File, SoulsFormats.EMEVD.Event Event) Resolve(object from, long id)
+    {
+        var bank = Project.Handler.EmevdData?.PrimaryBank;
+        var (file, ev) = bank?.ResolveEvent(from as EmevdFileWrapper, id) ?? (null, null);
+        return (file, ev);
+    }
+
+    /// <summary>
+    /// The references an arg's value is: through its own role, or for an Initialize Event's passed arg, the roles it
+    /// is used with in the started event (EmevdValueRoles). Empty for an arg a parameter sets (its value comes from the
+    /// event's caller).
+    /// </summary>
+    public List<RefTarget> ArgTargets(EmevdFileWrapper file, EmevdLine line, EmevdArg arg)
+    {
+        var list = new List<RefTarget>();
+        var catalog = Project.Handler.EmevdData?.Catalog;
+        if (file == null || catalog == null || arg.Def == null || line.Params.ContainsKey(arg.Offset))
+            return list;
+
+        foreach (var use in EmevdValueRoles.Uses(catalog, file, line, arg, Resolve))
+        {
+            var value = use.Path.Count == 0 ? ValueOf(arg) : EmevdValueRoles.ValueAt(use, arg.Int);
+            foreach (var t in Targets(use.Line, use.Arg, value, file))
+                if (!list.Contains(t))
+                    list.Add(t);
+        }
+
+        return list;
+    }
+
+    /// <summary>Every reference of an instruction line: the event an Initialize Event starts, then each arg's</summary>
+    public List<RefTarget> LineTargets(EmevdFileWrapper file, EmevdLine line)
+    {
+        var list = new List<RefTarget>();
+        if (file == null || line == null || !line.Decoded.Fits)
+            return list;
+
+        if (line.Kind == EmevdBlockKind.Call && !line.CallTargetIsParam && line.CallTarget >= 0
+            && Resolve(file, line.CallTarget) is { File: EmevdFileWrapper target, Event: not null })
+            list.Add(RefTarget.EmevdEvent(target.Name, line.CallTarget));
+
+        foreach (var arg in line.Decoded.Args)
+            foreach (var t in ArgTargets(file, line, arg))
+                if (!list.Contains(t))
+                    list.Add(t);
+
+        return list;
+    }
 
     private Andre.Formats.Param.Row FindRow(string param, long id)
     {

@@ -170,6 +170,14 @@ public class SoundEventList
         if (ev.SoundId != null && ImGui.MenuItem($"{LOC.Get("SOUND_Action_Copy_Sound_Id")}##copySoundId"))
             ImGui.SetClipboardText(ev.SoundId);
 
+        // Where the sound ID is used: params, time acts, maps and the other systems that hold sound IDs
+        if (ev.SoundId != null && long.TryParse(ev.SoundId, System.Globalization.NumberStyles.Integer,
+                System.Globalization.CultureInfo.InvariantCulture, out var soundId))
+        {
+            var type = string.IsNullOrEmpty(ev.SoundType) ? null : ev.SoundType;
+            RefFindUsagesMenu.Item(View.Project, RefTarget.Sound(soundId, type), $"soundEvent_{ev.Id}", separatorBefore: true);
+        }
+
         ImGui.Separator();
         var count = ev.Entries.Count(e => SoundExportJob.CanExport(e, SoundExportFormat.Wav));
         if (ImGui.MenuItem($"{LOC.Get("SOUND_Export_Event_Wav", count)}##exportEvent", "", false, View.CanStartExport && count > 0))

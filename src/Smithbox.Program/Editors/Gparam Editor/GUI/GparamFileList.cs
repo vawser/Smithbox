@@ -316,6 +316,9 @@ public class GparamFileList
             }
             GUI.Tooltip(LOC.Get("GPARAM_FileList_Context_Copy_Path_Action_TT"));
 
+            // Where the file is used (the cutscene that uses it as its own)
+            RefFindUsagesMenu.Item(Project, RefTarget.Gparam(fileEntry.Filename), "gparamFile");
+
             ImGui.Separator();
 
             // Quick Target

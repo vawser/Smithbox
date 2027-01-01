@@ -292,6 +292,14 @@ public class MapViewportView
                     ImGui.Separator();
 
                     View.EntityInfoAction.OnContext(targetedEnt);
+
+                    // What the object refers to: its entity ID (event scripts, usages), model, params, text, talk script
+                    var refs = MapEntityRefs.For(View.Project, targetedEnt);
+                    if (refs.Count > 0)
+                    {
+                        ImGui.Separator();
+                        RefUi.GoToMenu(View.Project, refs, "mapViewportGoTo");
+                    }
                 }
 
                 ImGui.EndPopup();

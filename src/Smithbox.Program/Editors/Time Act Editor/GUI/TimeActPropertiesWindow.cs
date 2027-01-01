@@ -1883,6 +1883,17 @@ public class TimeActPropertiesWindow
         {
             var changed = ParamReferenceHelper.ContextMenu(paramView, refs, null, value, ref newValue, null);
 
+            // Where else the rows are used
+            if (TimeActEventRefs.TryLong(value, out var number))
+            {
+                var targets = TimeActEventRefs.ParamRefs(Project, meta.ParamRef, value, number);
+                if (targets.Count > 0)
+                {
+                    ImGui.Separator();
+                    TimeActEventRefs.FindUsagesItems(Project, targets);
+                }
+            }
+
             ImGui.EndPopup();
 
             if (changed && newValue != null)
@@ -1993,6 +2004,10 @@ public class TimeActPropertiesWindow
             }
 
             ImGui.PopStyleColor();
+
+            // Every action of the rows (Find Usages among them), and the attack, bullet or effect rows they point to
+            ImGui.Separator();
+            RefUi.GoToMenu(Project, TimeActEventRefs.BehaviorRefs(View, ev, Convert.ToInt64(value), common), "behaviorRefGoTo");
 
             ImGui.EndPopup();
         }
@@ -2108,6 +2123,12 @@ public class TimeActPropertiesWindow
             if (isSound && SoundReferenceHelper.IsAvailable(Project) && SoundReferenceHelper.TryGetId(value, out _))
             {
                 SoundReferenceHelper.ContextMenu(Project, value);
+                ImGui.Separator();
+            }
+
+            // Where else the effect or sound is used
+            if ((isEffect || isSound) && TimeActEventRefs.FindUsagesItems(Project, TimeActEventRefs.ForParameter(View, ev, key, meta)))
+            {
                 ImGui.Separator();
             }
 

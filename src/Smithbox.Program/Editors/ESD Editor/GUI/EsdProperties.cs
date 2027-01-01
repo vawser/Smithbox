@@ -704,6 +704,8 @@ public class EsdProperties
         if (role.Kind == EsdRoleKind.None || links.Describe(role, lit.IntValue, def, sel, cat) is not { } about)
             return;
         ImGui.TextColored(UI.Current.ImGui_AliasName_Text, $"{Icons.Link} {about}");
+        // Hover: what it is and the hint; Ctrl+click: go to it; right-click: every action
+        RefUi.Item(View.Project, links.Targets(role, lit.IntValue, def, sel, cat), $"esdPropRef{id}");
         links.Buttons(id, role, lit.IntValue, def, sel, cat);
     }
 

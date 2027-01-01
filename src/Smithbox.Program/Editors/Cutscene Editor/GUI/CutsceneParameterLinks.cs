@@ -118,6 +118,9 @@ public class CutsceneParameterLinks
     private readonly List<(string Text, bool Quote)> Lines = new();
     private readonly List<(string Label, Action Go)> Menu = new();
 
+    // References for the shared reference layer (RefUi): their actions in the same menu, after Menu's entries
+    private readonly List<RefTarget> Refs = new();
+
     /// <summary>
     /// Call straight after a parameter's value widget: what the value names, as lines under it, and a right-click
     /// menu on the value and on those lines that goes to it in the editor that owns it (as the Param Editor's field
@@ -128,6 +131,7 @@ public class CutsceneParameterLinks
         Lines.Clear();
         Sound = null;
         Menu.Clear();
+        Refs.Clear();
 
         // A timeline's map numbers: the map's menu on each (its line is under the table, DisplayTimelineMap)
         if (IsMapNumber(parameters[index].Name))
@@ -154,14 +158,12 @@ public class CutsceneParameterLinks
 
             case CutsceneLinkKind.Effect when value > 0:
                 Line(LOC.Get("CUTSCENE_Link_Effect", value));
-                if (Project.Descriptor.EnableFxEditor)
-                    Link(LOC.Get("CUTSCENE_Link_Go_Effect", value), () => EditorCommandQueue.AddCommand($"fx/select/{value}"));
+                Refs.Add(RefTarget.Fx(value));
                 break;
 
             case CutsceneLinkKind.EventFlag when value > 0:
                 Line(LOC.Get("CUTSCENE_Link_Flag", value));
-                if (Project.Descriptor.EnableEmevdEditor)
-                    Link(LOC.Get("CUTSCENE_Link_Go_Flag", value), () => EditorCommandQueue.AddCommand($"emevd/search/{value}"));
+                Refs.Add(RefTarget.Flag(value));
                 break;
 
             case CutsceneLinkKind.Gparam when value >= 0:
@@ -229,10 +231,14 @@ public class CutsceneParameterLinks
     {
         var popup = $"##cutsceneLinks_{id}";
         var sound = Sound is { } s && SoundReferenceHelper.IsAvailable(Project) ? s : ((int Id, string? Type, int Line)?)null;
-        var hasMenu = Menu.Count > 0 || sound != null;
+        var hasMenu = Menu.Count > 0 || sound != null || Refs.Count > 0;
 
         if (hasMenu && onValue)
             ImGui.OpenPopupOnItemClick(popup, ImGuiPopupFlags.MouseButtonRight);
+
+        // Ctrl+click on the value: the first reference's default action, as the other editors' references do
+        if (onValue && Refs.Count > 0 && ImGui.IsItemClicked(ImGuiMouseButton.Left) && StudioCore.Keybinds.InputManager.HasCtrlDown())
+            RefActions.RunDefault(Project, Refs[0]);
 
         for (var i = 0; i < Lines.Count; i++)
         {
@@ -284,6 +290,18 @@ public class CutsceneParameterLinks
         }
         ImGui.PopStyleColor();
 
+        // The shared reference layer's actions for the rows, effects, flags and maps named (go to, search, find usages)
+        if (Refs.Count > 0)
+        {
+            if (Menu.Count > 0 || sound != null)
+                ImGui.Separator();
+            RefUi.MenuItems(Project, Refs);
+        }
+
+        // Where the sound is used, beside its own Play / Go to entries
+        if (sound is { } usedSound)
+            RefFindUsagesMenu.Item(Project, RefTarget.Sound(usedSound.Id, usedSound.Type), $"cutsceneSound_{id}", separatorBefore: true);
+
         ImGui.EndPopup();
     }
 
@@ -319,12 +337,8 @@ public class CutsceneParameterLinks
             ? LOC.Get("CUTSCENE_Link_Param_Named", param, value, row.Name)
             : LOC.Get(row != null || ParamBank == null ? "CUTSCENE_Link_Param_Row" : "CUTSCENE_Link_Param_Missing", param, value));
 
-        if (Project.Handler.ParamEditor != null && row != null)
-        {
-            var label = string.IsNullOrEmpty(row.Name) ? $"{param} {value}" : $"{param} {value}: {row.Name}";
-            Link(LOC.Get("CUTSCENE_Link_Go_Param", label), () => EditorCommandQueue.AddCommand($"param/select/-1/{param}/{value}"));
-            Link(LOC.Get("CUTSCENE_Link_Go_Param_New_View", label), () => EditorCommandQueue.AddCommand($"param/select/new/{param}/{value}"));
-        }
+        if (row != null)
+            Refs.Add(RefTarget.Row(param, value));
     }
 
     private void DescribeTalk(int value)
@@ -496,7 +510,7 @@ public class CutsceneParameterLinks
     private void LinkMap(string map)
     {
         if (Project.Handler.MapEditor != null && Editor.Backdrop.HasMap(map))
-            Link(LOC.Get("CUTSCENE_Link_Go_Map", map), () => EditorCommandQueue.AddCommand($"map/load/{map}"));
+            Refs.Add(RefTarget.Map(map));
     }
 
     /// <summary>Under a timeline's parameters: the map they name with its alias, and the menu that loads it</summary>
@@ -505,6 +519,7 @@ public class CutsceneParameterLinks
         Lines.Clear();
         Sound = null;
         Menu.Clear();
+        Refs.Clear();
 
         if (MapOf(parameters) is not { } map)
             return;

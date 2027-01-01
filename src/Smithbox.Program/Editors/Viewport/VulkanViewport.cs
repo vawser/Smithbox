@@ -653,6 +653,13 @@ public class VulkanViewport : IViewport
             painting = true;
         }
 
+        // And clicking an event's shape (a hitbox, a bullet, an effect or sound marker) in the Time Act Editor
+        if (!painting && Owner is TimeActUniverse timeActPickUniverse &&
+            timeActPickUniverse.View.ViewportWindow.HandleViewportInput(this, ray, canPick))
+        {
+            painting = true;
+        }
+
         // And placing the cut's player in the Cutscene Editor (Place Player > Pick in Viewport)
         if (Owner is CutsceneUniverse cutsceneUniverse &&
             cutsceneUniverse.View.ViewportPick.HandleViewportInput(this, ray, canPick))

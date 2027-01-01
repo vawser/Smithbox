@@ -122,6 +122,9 @@ public class ProjectOrchestrator : IDisposable
         if (projectReady && SelectedProject is { Initialized: true } project)
         {
             project.Update(dt, activeEditor, commands);
+
+            // "Find usages" results, over whichever editor is shown
+            EditorFaults.Guard(LOC.Get("REF_Usages_Title"), () => RefUsagesWindow.Display(project));
         }
 
         // Problems the game will have with the files just saved, whichever editor saved them

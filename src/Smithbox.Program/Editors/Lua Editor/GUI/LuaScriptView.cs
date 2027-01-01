@@ -41,6 +41,10 @@ public class LuaScriptView
         CodeBox.ContextMenuItems = TokenMenu;
         CodeBox.HoverDoc = w => LuaHoverDocs.For(w, CodeBox.State.Document, Editor.Project.Descriptor.ProjectType,
             Editor.Definitions);
+
+        // A number that is a SpEffect, an animation or a goal ID (LuaReferences, the goal and logic lists): Ctrl+click
+        // goes to it, right-click lists every action above "search all scripts". Names keep Ctrl+click to definition.
+        RefUi.CodeLinks(CodeBox, () => Editor.Project, RefTargetsAt);
     }
 
     /// <summary>The editor holds text not yet applied to its script</summary>
@@ -312,6 +316,56 @@ public class LuaScriptView
         if (EditScript != null)
             Editor.Definitions.GoTo(EditScript, word.Text);
     }
+
+    // The references of the last parse read (the parse is cached per revision, so a new one means new text)
+    private LuaParseResult ReferencesParse;
+    private LuaReferences References;
+    private List<LuaListConstant> ListConstants;
+
+    /// <summary>
+    /// What a number refers to, from the applied text's parse: a SpEffect or animation ID where LuaReferences reads
+    /// one on that line (the animation of the script's battle goal character, else the viewer's character), or a goal
+    /// or logic ID in aicommon's goal and logic lists (NAME = id).
+    /// </summary>
+    private IReadOnlyList<RefTarget> RefTargetsAt(CodeWordHit w)
+    {
+        var script = EditScript;
+        if (script?.Text == null || w.Kind != CodeTokenKind.Number
+            || !long.TryParse(w.Text, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var value))
+            return Array.Empty<RefTarget>();
+
+        var parse = script.Parse;
+        if (parse?.Tree == null)
+            return Array.Empty<RefTarget>();
+
+        if (!ReferenceEquals(parse, ReferencesParse))
+        {
+            ReferencesParse = parse;
+            References = LuaReferences.Read(parse);
+            ListConstants = IsListScript(script) ? LuaScriptStructure.ListConstants(parse) : null;
+        }
+
+        // Parse lines are 1-based
+        var line = w.Start.Line + 1;
+        var list = new List<RefTarget>();
+
+        if (References.SpEffects.Any(r => r.Id == value && r.Uses.Any(u => u.Line == line)))
+            list.Add(RefTarget.SpEffect(value));
+
+        if (References.Animations.Any(r => r.Id == value && r.Uses.Any(u => u.Line == line))
+            && (script.CharacterId ?? Editor.Viewer.Self?.AnimationName) is { } character)
+            list.Add(RefTarget.Animation(character, value));
+
+        if (ListConstants != null && ListConstants.Any(c => c.Value == value && line >= c.FirstLine && line <= c.LastLine))
+            list.Add(RefTarget.LuaGoal(value));
+
+        return list;
+    }
+
+    /// <summary>aicommon's goal list or logic list: NAME = goal (logic) ID</summary>
+    public static bool IsListScript(LuaScript script) =>
+        script.EntryName.StartsWith(LuaScriptStructure.GoalListPrefix, StringComparison.OrdinalIgnoreCase)
+        || script.EntryName.StartsWith(LuaScriptStructure.LogicListPrefix, StringComparison.OrdinalIgnoreCase);
 
     // Right-click: a name, number or string can be searched for in every script
     private void TokenMenu(CodeWordHit? hit)

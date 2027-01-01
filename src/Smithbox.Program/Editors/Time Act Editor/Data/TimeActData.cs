@@ -121,6 +121,21 @@ public class TimeActData : IDisposable
     }
 
     /// <summary>
+    /// Whether any parameter meta of the defs read so far matches, so a search can skip the time acts when none can
+    /// hold what it looks for (the defs are read with <see cref="GetTemplate"/>)
+    /// </summary>
+    public bool AnyFieldMeta(Func<TimeActField, bool> match)
+    {
+        foreach (var def in Defs.Values)
+        {
+            if (def?.MetaFields.Values.Any(match) == true)
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
     /// What the viewport simulates for the event, from the Simulation of its meta
     /// </summary>
     public TimeActSimulationRole GetSimulationRole(TAE.Event ev)

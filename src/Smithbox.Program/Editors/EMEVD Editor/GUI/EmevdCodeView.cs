@@ -1,5 +1,6 @@
 using Hexa.NET.ImGui;
 using SoulsFormats;
+using StudioCore.Editors.Common;
 using StudioCore.Interface.CodeEditor;
 using System.Globalization;
 using System.Numerics;
@@ -56,6 +57,10 @@ public class EmevdCodeView
         CodeBox.LinkClicked = FollowLink;
         CodeBox.HoverDoc = Hover;
         CodeBox.HoverNumbers = true;
+
+        // A value that refers to something (an entity, flag, row, text, map, cutscene; the event an Initialize Event
+        // starts): Ctrl+click goes to it, right-click lists every action. The event call link above keeps its Ctrl+click.
+        RefUi.CodeLinks(CodeBox, () => View.Project, RefTargetsAt);
     }
 
     private EmevdSelection Selection => View.Selection;
@@ -455,6 +460,62 @@ public class EmevdCodeView
         Selection.JumpTo(file, ev);
     }
 
+    // --- shared references: what a value word refers to (Ctrl+click, right-click, hover hint) ---
+
+    // The last word looked up (Ctrl+hover asks every frame): its document revision, line and column
+    private (int Revision, int Line, int Column) RefCacheKey = (-1, -1, -1);
+    private IReadOnlyList<RefTarget> RefCacheValue = Array.Empty<RefTarget>();
+
+    /// <summary>
+    /// The references a value in an instruction's args is, read from the line as typed: through its arg's role, or
+    /// for an Initialize Event's passed arg, the roles the started event uses it with. An arg a parameter sets has
+    /// none (its value comes from the caller). The event ID of an Initialize Event is the event it starts.
+    /// </summary>
+    private IReadOnlyList<RefTarget> RefTargetsAt(CodeWordHit w)
+    {
+        if (EditFile == null || EditCatalog == null || w.Kind is not (CodeTokenKind.Number or CodeTokenKind.Constant))
+            return Array.Empty<RefTarget>();
+
+        var key = (CodeBox.State.Document.Revision, w.Start.Line, w.Start.Column);
+        if (key == RefCacheKey)
+            return RefCacheValue;
+
+        RefCacheKey = key;
+        RefCacheValue = Array.Empty<RefTarget>();
+
+        // The event an Initialize Event starts (its own Ctrl+click goes there; right-click lists the rest)
+        if (CallTargetAt(w) is long called)
+        {
+            if (View.RoleLinks.Resolve(EditFile, called) is { File: EmevdFileWrapper calledFile, Event: not null })
+                RefCacheValue = new[] { RefTarget.EmevdEvent(calledFile.Name, called) };
+            return RefCacheValue;
+        }
+
+        var text = CodeBox.State.Document.GetLine(w.Start.Line);
+        if (ValueArgAt(w, text) is not var (line, arg, _) || line.Params.ContainsKey(arg.Offset))
+            return RefCacheValue;
+
+        RefCacheValue = View.RoleLinks.ArgTargets(EditFile, line, arg);
+        return RefCacheValue;
+    }
+
+    /// <summary>The instruction line (as typed) and the arg a value word is, or null</summary>
+    private (EmevdLine Line, EmevdArg Arg, (int Start, int End, int Offset) Span)? ValueArgAt(CodeWordHit w, string text)
+    {
+        var line = EmevdCode.ReadLine(text, EditCatalog, out var spans);
+        if (line == null || !line.Decoded.Fits)
+            return null;
+
+        var span = spans.FirstOrDefault(s => s.End > s.Start && w.Start.Column >= s.Start && w.Start.Column < s.End);
+        if (span.End == 0)
+            return null;
+        var arg = line.Decoded.Args.FirstOrDefault(a => a.Offset == span.Offset);
+        if (arg.Def == null)
+            return null;
+
+        return (line, arg, span);
+    }
+
     // --- autocomplete: instructions, enum value names ---
 
     private IEnumerable<CodeCompletionItem> Suggest(CodeCompletionContext ctx)
@@ -590,7 +651,8 @@ public class EmevdCodeView
         {
             Signature = LOC.Get("EMEVD_Code_Hover_Value", text[span.Start..span.End], EmevdFormat.ArgName(arg)),
             Description = string.Join("\n\n", described),
-            Notes = notes.Take(HoverNoteMax + 1).ToList(),
+            // What Ctrl+click and right-click do with what the value refers to
+            Notes = notes.Take(HoverNoteMax + 1).Concat(RefUi.HoverNotes(View.Project, RefTargetsAt(w))).ToList(),
         };
     }
 

@@ -660,6 +660,9 @@ public partial class FxEffectList
             }
             GUI.Tooltip(LOC.Get("FX_EffectList_Starts_TT"));
 
+            // Where the effect ID is used, by the shared reference layer: params, time acts, maps, scripts
+            RefFindUsagesMenu.Item(Editor.Project, RefTarget.Fx(entry.Id), $"fxEffect_{entry.Id}");
+
             ImGui.Separator();
         }
 

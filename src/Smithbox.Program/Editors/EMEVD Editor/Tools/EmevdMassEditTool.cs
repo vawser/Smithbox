@@ -194,7 +194,7 @@ public class EmevdMassEditTool
 
     private static string RoleLabel(int index) => index == 0
         ? LOC.Get("EMEVD_MassEditTool_Role_Any")
-        : LOC.Get($"EMEVD_MassEditTool_Role_{Roles[index - 1]}");
+        : EmevdRoleLinks.RolePluralName(Roles[index - 1]);
 
     private static string OpLabel(EmevdMassOp op) => LOC.Get($"EMEVD_MassEditTool_Op_{op}");
 

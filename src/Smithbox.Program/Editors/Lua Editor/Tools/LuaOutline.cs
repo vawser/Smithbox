@@ -174,12 +174,14 @@ public class LuaOutline
                 }
                 ImGui.Separator();
 
+                // The shared actions: go to the row (or in a new view), open the animation or its time act, find usages
                 if (spEffects)
                 {
-                    if (ImGui.MenuItem($"{LOC.Get("LUA_Outline_Go_Param")}##luaOutlineGoParam"))
-                        EditorCommandQueue.AddCommand($"param/select/-1/{SpEffectParam}/{r.Id}");
-                    if (ImGui.MenuItem($"{LOC.Get("LUA_Outline_Go_Param_New_View")}##luaOutlineGoParamNew"))
-                        EditorCommandQueue.AddCommand($"param/select/new/{SpEffectParam}/{r.Id}");
+                    RefUi.MenuItems(Editor.Project, RefTarget.SpEffect(r.Id));
+                }
+                else if (character != null)
+                {
+                    RefUi.MenuItems(Editor.Project, RefTarget.Animation(character, r.Id));
                 }
                 else
                 {
