@@ -99,16 +99,10 @@ public class ModelEditorView : IEditorView, IActionEventHandler
         ActionManager.Clear();
 
         ModeValue = EditorMode.Create;
-
-        CreateView.OnEnter();
     }
 
     private void LeaveCreateMode()
     {
-        // The draft's drawing goes first, with anything the viewport did to it
-        CreateView.OnLeave();
-        ViewportActionManager.Clear();
-
         ModeValue = EditorMode.Edit;
 
         var wrapper = _modelBeforeCreate;
@@ -350,9 +344,6 @@ public class ModelEditorView : IEditorView, IActionEventHandler
         // with this model in place of the one parked on entering Create, which stays parked
         if (ModeValue == EditorMode.Create)
         {
-            CreateView.OnLeave();
-            ViewportActionManager.Clear();
-
             ModeValue = EditorMode.Edit;
             _modelBeforeCreate = null;
         }
@@ -692,9 +683,6 @@ public class ModelEditorView : IEditorView, IActionEventHandler
     {
         ModelAnimationTool.StopAll();
 
-        // Create mode's draft is drawn by a model of its own, outside the bank
-        CreateView.OnLeave();
-
         var bank = Project.Handler.ModelData?.PrimaryBank;
 
         if (bank != null)
@@ -732,15 +720,6 @@ public class ModelEditorView : IEditorView, IActionEventHandler
         if (loadedWrapper?.Container?.View == this)
         {
             loadedWrapper.Container.UpdatePreview(loadedWrapper);
-        }
-
-        // An output that finished while the view was in Edit mode still registers its files
-        CreateView.DrainOutput();
-
-        // Create mode draws its draft the same way
-        if (Mode == EditorMode.Create)
-        {
-            CreateView.Update();
         }
 
         if (CFG.Current.Interface.Interface_ModelEditor_EditorDisplayType is EditorDisplayType.Windows)
