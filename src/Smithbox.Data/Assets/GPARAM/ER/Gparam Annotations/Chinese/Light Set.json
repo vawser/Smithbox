@@ -1,0 +1,215 @@
+{
+  "ID": "LightSet ParamEditor",
+  "Name": "灯光设置",
+  "Description": "定义了用于构建场景直接和间接照明模型的一系列方向性、局部性和半球性照明参数。支持多个具有独立颜色、方向和阴影行为的灯光槽，以及基于光照和遮罩的影响控制。",
+  "Fields": [
+    {
+      "ID": "Directional Light Angle0",
+      "Name": "定向光：角度：0",
+      "Description": "第一方向光的方向，通常定义为类似太阳光照的方位角和高度角。",
+      "Type": "Vector2Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Directional Light DiffColor0",
+      "Name": "定向光：漫反射颜色：0",
+      "Description": "方向性光线的漫反射（朗伯式）颜色贡献为0，用于控制基础表面照明。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Directional Light SpecColor0",
+      "Name": "定向光：镜面颜色：0",
+      "Description": "镜面高光颜色用于方向光，值为0，影响反射光强度和色调。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Directional Light Sharpness0",
+      "Name": "定向光：锐度：0",
+      "Description": "控制方向光的反光亮度程度，数值为0。较高的值会产生更锐利、更集中的高光。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Directional Light SsaoWeight0",
+      "Name": "定向光：单面抗光罩权重：0",
+      "Description": "显示屏幕空间环境光遮蔽对方向光0贡献的影响程度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Directional Light Angle1",
+      "Name": "定向光：角度：1",
+      "Description": "第二方向光的方向，通常用于辅助阳光或填充照明。",
+      "Type": "Vector2Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Directional Light DiffColor1",
+      "Name": "定向光：漫反射颜色：1",
+      "Description": "方向光的扩散颜色贡献。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Directional Light SpecColor1",
+      "Name": "定向光：镜面颜色：1",
+      "Description": "方向光的镜面颜色贡献1。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Directional Light Sharpness1",
+      "Name": "定向光：锐度：1",
+      "Description": "方向光的光照锐度控制。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Directional Light SsaoWeight1",
+      "Name": "定向光：单面抗光罩权重：1",
+      "Description": "SSAO对方向光的影响因子1。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Directional Light LocalLight Angle1",
+      "Name": "本地光线：角度：1",
+      "Description": "局部光的方向1，通常定义聚光或点光源的方向性。",
+      "Type": "Vector2Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Directional Light LocalLight DiffColor1",
+      "Name": "局部光线：扩散颜色：1",
+      "Description": "局部光扩散贡献1。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Directional Light LocalLight SpecColor1",
+      "Name": "局部光照：镜面颜色：1",
+      "Description": "局部光镜面贡献1。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Directional LocalLight Light Sharpness1",
+      "Name": "局部光线：清晰度：1",
+      "Description": "局部光线的镜面锐度1，控制高光衰减。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Directional Light SsaoWeight2",
+      "Name": "定向光：单面抗光罩权重：2",
+      "Description": "SSAO对方向光的影响因素2。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Directional Light LocalLight Angle2",
+      "Name": "本地光线：角度：2",
+      "Description": "局部光的方向 2.",
+      "Type": "Vector2Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Directional Light LocalLight DiffColor2",
+      "Name": "局部光线：扩散颜色：2",
+      "Description": "局部光扩散贡献2。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Directional Light LocalLight SpecColor2",
+      "Name": "局部光照：镜面颜色：2",
+      "Description": "局部光的反照贡献2。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Directional LocalLight Light Sharpness2",
+      "Name": "局部光线：清晰度：2",
+      "Description": "局部光线的镜面锐度2。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Directional Light SsaoWeight3",
+      "Name": "定向光：单面抗光罩权重：3",
+      "Description": "SSAO对方向光的影响因素3。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Directional Light Hemi Color Up",
+      "Name": "定向光：半球色彩向上",
+      "Description": "面向天空的半球光照颜色，用于环境渐变照明。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Directional Light Hemi Color Down",
+      "Name": "定向光：半球颜色向下",
+      "Description": "面向地面的半球形照明颜色，用于环境渐变照明。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Directional LightLight1 FollowedCamera",
+      "Name": "光1：跟随相机",
+      "Description": "启用时，灯光1的方向或位置跟随摄像机，适用于基于视图的照明效果。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "Directional Enable LocalLight1",
+      "Name": "启用本地光线：1",
+      "Description": "启用或禁用本地灯光1。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "Directional Enable LocalLight2",
+      "Name": "启用本地光线：2",
+      "Description": "启用或禁用本地灯光2。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "Directional Light  LightMask Influence",
+      "Name": "光罩影响",
+      "Description": "控制光遮蔽对最终照明效果的强烈程度，允许选择性地减弱光线或基于区域进行照明控制。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    }
+  ]
+}

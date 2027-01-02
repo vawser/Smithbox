@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "SoundType"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "声音类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "0: (a) Environment"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "0: (a) 环境"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "1: (c) Character"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "1: (c) 字符"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "2: (f) Menu SE"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "2: (f) 菜单SE"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "3: (o) Object"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "3: (o) 对象"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "4: (p) Cutscene SE"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "4: (p) 前传过场动画"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "5: (s) SFX"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "5: (s) 音效"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "6: (m) BGM"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "6: (m) 背景音乐"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "7: (v) Voice"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "7: (v) 语音"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "8: (x) Floor Material Determined"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "8: (x) 楼层材料已确定"
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "9: (b) Armor Material Determined"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "9: (b) 确定的装甲材料"
         }
       ]
     },
@@ -103,6 +147,10 @@
         {
           "Language": "English",
           "Text": "10: (i) Phantom"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "10: (i) 幻影"
         }
       ]
     },
@@ -112,6 +160,10 @@
         {
           "Language": "English",
           "Text": "11: (y) Multi-channel Streaming"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "11: (y) 多通道流媒体"
         }
       ]
     },
@@ -121,6 +173,10 @@
         {
           "Language": "English",
           "Text": "12: (z) Material Related"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "12: (z) 相关材料"
         }
       ]
     },
@@ -130,6 +186,10 @@
         {
           "Language": "English",
           "Text": "13: (e) Foot Effect"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "13: (e) 脚部效果"
         }
       ]
     },
@@ -139,6 +199,10 @@
         {
           "Language": "English",
           "Text": "14: (g) Geometry (Asset)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "14: (g) 几何（资源）"
         }
       ]
     },
@@ -148,6 +212,10 @@
         {
           "Language": "English",
           "Text": "15: (d) Wwise Dynamic Dialogue"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "15: (d) Wwise动态对话"
         }
       ]
     }

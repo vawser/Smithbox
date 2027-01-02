@@ -1,0 +1,16 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_AI_Thread_Info_Saved",
+      "Text": "已保存 AI 线程信息 {0}。"
+    },
+    {
+      "Key": "MAP_AI_Thread_Info_Failed_Read",
+      "Text": "无法读取AI线程信息{0}。"
+    },
+    {
+      "Key": "MAP_AI_Thread_Info_Failed_Write",
+      "Text": "未能写入AI线程信息{0}。"
+    }
+  ]
+}

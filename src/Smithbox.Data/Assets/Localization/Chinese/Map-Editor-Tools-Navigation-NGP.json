@@ -1,0 +1,1236 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Navigation_Ngp_Description",
+      "Text": "查看、绘制和检查已加载《黑暗之魂 II》地图的导航数据：地图的 .ngp 文件（每个 MSB 导航网格部件对应一个导航网格）、导航网格相接处的门，以及敌人寻路使用的门图。从“叠加层”选项卡开始，它会将数据绘制到视口中；其他选项卡作用于其绘制的内容。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_No_File",
+      "Text": "地图 {0} 没有 .ngp 文件。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Overlay_Show_TT",
+      "Text": "在视口上绘制地图的导航网格，这些网格由地图偏移量决定，随游戏放置。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Mode_Gate",
+      "Text": "点击选择最近的门。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Tab_Flags",
+      "Text": "标志"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Tab_Overlay_Help",
+      "Text": "绘制导航网格：由旗帜（或其部分）着色的面、内部和开放边缘、门使用的边缘、门点以及门图的链接。图例解释了每种颜色的含义；使用相应的颜料进行绘制。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Tab_Flags_Help",
+      "Text": "选择面部并绘制它们的旗帜：级别（哪些敌人尺寸可以使用面部）、类型（地面、门、梯子、绳索、坠落、事件区域、水）以及属性（被阻挡、门关闭）。每次绘画操作只能撤销一次。旗帜不会改变几何形状，因此文件中的其他内容也不会改变。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Tab_Gates_Help",
+      "Text": "列出地图的门口（两个导航网格的边界边缘相交的地方）以及每个导航网格门口之间的连接，这些连接是敌人通过的路径。这些门口来自几何结构，仅在此处显示。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Tab_Check_Help",
+      "Text": "按游戏文件遵循的规则检查 .ngp，并将问题与原版文件比较，使仅项目的更改突出显示。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Only_Picked_Mesh",
+      "Text": "仅拾取到的导航网格"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Only_Picked_Mesh_TT",
+      "Text": "仅绘制并选择所选面的导航网格。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Color_Header",
+      "Text": "颜色面部"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Color_Header_TT",
+      "Text": "每个面的颜色显示其标志的哪一部分。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Color_Flags",
+      "Text": "所有标志"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Color_Flags_TT",
+      "Text": "每个等级、类型和属性组合对应一种颜色。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Color_Type",
+      "Text": "类型"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Color_Type_TT",
+      "Text": "每种面类型一种颜色（位3-6）：地面、门门槛、梯子、绳索、坠落、事件区域、水等。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Color_Level",
+      "Text": "等级"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Color_Level_TT",
+      "Text": "每个关卡一种颜色（位0-2）：哪些敌人可以使用该外观。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Color_Attributes",
+      "Text": "属性"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Color_Attributes_TT",
+      "Text": "每种属性组合（第7-10位）对应一种颜色：阻挡、门关闭、关闭的门可通行。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Layer_Faces",
+      "Text": "面"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Layer_Faces_TT",
+      "Text": "面部由上述颜色模式填充。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Layer_InnerEdges",
+      "Text": "内部边"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Layer_InnerEdges_TT",
+      "Text": "同一导航网格的两个面之间的边缘。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Layer_OpenEdges",
+      "Text": "开放边"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Layer_OpenEdges_TT",
+      "Text": "没有门使用的边界边缘。敌人无法离开那里的导航网格。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Layer_ConnectedInMap",
+      "Text": "门边缘"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Layer_ConnectedInMap_TT",
+      "Text": "被门使用的边界边缘，敌人通过此处进入另一个导航网格。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Layer_GateNodes",
+      "Text": "门点"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Layer_GateNodes_TT",
+      "Text": "每个门的顶点（其第一条边的中间点），呈十字形。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Layer_GateCosts",
+      "Text": "门链接"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Layer_GateCosts_TT",
+      "Text": "门图：同一导航网格中每对门之间的连线，敌人会沿着这条线移动。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Summary_Meshes",
+      "Text": "{0} 个导航网格（{1} 个 MSB 导航网格部件），{2} 个面，{3} 个顶点。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Summary_Gates",
+      "Text": "{0} 个大门，{1} 个大门连接。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Summary_File",
+      "Text": "版本 {0}，地图索引 0x{1}。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Legend_Header",
+      "Text": "传说"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Legend_Header_TT",
+      "Text": "绘制的值及其颜色，以及具有各值的面数。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Legend_Entry",
+      "Text": "{0}：{1}面临"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Legend_Use_TT",
+      "Text": "使用此值进行绘制：颜色模式显示的旗帜部分。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Flags_Entry",
+      "Text": "0x{0}：{1}，等级{2}，{3}"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Flags_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Flags_Actions_Header_TT",
+      "Text": "在视口中单击所执行的操作。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Pick_Start",
+      "Text": "选择"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Pick_Stop",
+      "Text": "停止挑选"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Pick_TT",
+      "Text": "点击光标下的面部，即可查看和编辑其标志。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Paint_Start",
+      "Text": "绘制"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Paint_Stop",
+      "Text": "停止绘画"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Paint_TT",
+      "Text": "将面片拖放到此处以进行绘制。每次笔触都是一次可撤销的编辑。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Paint_Header",
+      "Text": "绘制"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Paint_Header_TT",
+      "Text": "一笔对接触的每个面执行的操作。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Paint_Level",
+      "Text": "设置等级"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Paint_Level_TT",
+      "Text": "设置位0-2（这些敌人尺寸可以使用该属性）。保留类型和属性。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Paint_Type",
+      "Text": "设置类型"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Paint_Type_TT",
+      "Text": "设置第 3-6 位。保留等级和属性。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Paint_AddAttributes",
+      "Text": "添加属性"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Paint_AddAttributes_TT",
+      "Text": "设置所选的属性位，保留其他位。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Paint_RemoveAttributes",
+      "Text": "移除属性"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Paint_RemoveAttributes_TT",
+      "Text": "清除选定的属性位，保留其他位。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Paint_Flags",
+      "Text": "设置所有标志"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Paint_Flags_TT",
+      "Text": "设置整个标志值，如通过“在图例中使用”（颜色模式：所有标志）所选择。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Paint_Flags_Value",
+      "Text": "绘制 {0}。在图例中选择另一个。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Painted",
+      "Text": "已在 {1} 个导航网格中绘制 {0} 个面。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Level_TT",
+      "Text": "只有当角色的等级高于敌人时，敌人才会使用该角色。敌人的等级是其权重类型减去一（可能是CHR_COMMON_PARAM权重类型），所以7可以让每个敌人通过，而较低的等级则会让较大的敌人无法通过。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Level_All",
+      "Text": "{0}：每个敌人"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Level_None",
+      "Text": "{0}：没有敌人"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Level_Up_To",
+      "Text": "{0}：最高 {1} 级的敌人"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Weight_0",
+      "Text": "无"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Weight_1",
+      "Text": "最低限度"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Weight_2",
+      "Text": "小型"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Weight_3",
+      "Text": "中等"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Weight_4",
+      "Text": "大型"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Weight_5",
+      "Text": "非常大的"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Weight_6",
+      "Text": "巨大的"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Weight_7",
+      "Text": "非常巨大"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_Ground",
+      "Text": "地面"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_Ground_TT",
+      "Text": "普通地面。该等级允许的所有敌人都可以在其上行走。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_DoorApproach",
+      "Text": "门式接近"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_DoorApproach_TT",
+      "Text": "门旁边的小脸，行走如地面。根据游戏中脸部的位置推断。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_DoorThreshold",
+      "Text": "门口"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_DoorThreshold_TT",
+      "Text": "门下的面孔。门对象通过此类型找到它们，并将其标记为关闭（属性门关闭）或锁定（被阻挡）。没有useDoor（LOGIC_COM_PARAM）的敌人无法通过关闭的门。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_LadderLanding",
+      "Text": "梯子着陆"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_LadderLanding_TT",
+      "Text": "梯子末端的较小面孔，行走方式如同地面。根据游戏中面部的位置推断。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_Ladder",
+      "Text": "梯子"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_Ladder_TT",
+      "Text": "梯子的垂直面。只有具有useLadder（LOGIC_COM_PARAM）属性的敌人才能上下攀爬；没有任何敌人可以站在上面。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_RopeEnd",
+      "Text": "绳索末端"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_RopeEnd_TT",
+      "Text": "交叉但未踩到。从游戏中少数面的位置推断得出（位于绳索面的旁边）。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_Rope",
+      "Text": "绳索"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_Rope_TT",
+      "Text": "只有具有useRope（LOGIC_COM_PARAM）的敌人会穿过这些面；没有任何东西可以站在上面。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_Type38",
+      "Text": "类型 0x38"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_Type38_TT",
+      "Text": "没有游戏文件使用它。像地面一样行走。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_Drop",
+      "Text": "单向落下"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_Drop_TT",
+      "Text": "敌人有陡峭的边缘，会向下跳跃但永远不会爬上去。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_EventArea",
+      "Text": "事件区域"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_EventArea_TT",
+      "Text": "通过此类型，通用位置事件（导航网格变更）在其形状内找到的面。使用Blocked属性来阻止和打开脚本。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_Type50",
+      "Text": "类型 0x50"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_Type50_TT",
+      "Text": "行走如地面一般。发现于土峰和荫树林中，可能用于制作毒药。其用途未知。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_Water",
+      "Text": "水"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_Water_TT",
+      "Text": "像行走在地面上一样。发现于浅水中（阿玛纳神殿、法罗斯之门、舒尔瓦）。根据游戏角色的位置推断得出。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_Type60",
+      "Text": "类型 0x60"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_Type60_TT",
+      "Text": "没有游戏文件使用它。游戏将其屏蔽。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_Type68",
+      "Text": "类型 0x68"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_Type68_TT",
+      "Text": "没有游戏文件使用它。游戏将其屏蔽。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_Type70",
+      "Text": "类型 0x70"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_Type70_TT",
+      "Text": "没有游戏文件使用它。游戏将其屏蔽。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_Type78",
+      "Text": "类型 0x78"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Type_Type78_TT",
+      "Text": "没有游戏文件使用它。游戏将其屏蔽。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Attributes_None",
+      "Text": "无属性"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Attribute_Attribute80",
+      "Text": "0x80"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Attribute_Attribute80_TT",
+      "Text": "游戏中没有测试记录，且有45个游戏角色使用它。其用途未知。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Attribute_Blocked",
+      "Text": "被阻挡"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Attribute_Blocked_TT",
+      "Text": "任何敌人都无法使用此面。门在锁定时、雾门在激活时会设置此位，事件脚本（AddNavimeshAttribute / DeleteNavimeshAttribute，值 2）也会用它关闭和打开屏障。对于初始关闭的屏障，可在此设置。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Attribute_DoorClosed",
+      "Text": "门已关闭"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Attribute_DoorClosed_TT",
+      "Text": "在门门槛上，只有具有useDoor功能的敌人才能通过。门对象在关闭和打开时设置并清除它；没有游戏文件存储它。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Attribute_DoorPassable",
+      "Text": "关闭的门可以通行"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Attribute_DoorPassable_TT",
+      "Text": "在关闭的门口上，允许所有敌人通过。部分门在加载时设置此位；没有游戏文件存储此位。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Picked_Header",
+      "Text": "被选中面部"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Picked_Header_TT",
+      "Text": "在视口中选中面部及其标志。每次更改都是一次可撤销的编辑。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Picked_None",
+      "Text": "未选择面部。请在视口中选择一个。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Picked_Status",
+      "Text": "已拾取导航网格 {1} 的面 {0}（{2}）。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Picked_Mesh",
+      "Text": "Navmesh {0}：部分 {1}，模型 {2}。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Picked_Vertices",
+      "Text": "顶点 {0}、{1}、{2}。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Picked_Flags",
+      "Text": "标志 0x{0}。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Picked_Unknown_Bits",
+      "Text": "还具有位 0x{0}，没有游戏文件使用这些位。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Gates_Header",
+      "Text": "门"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Gates_Header_TT",
+      "Text": "地图的门户，两个导航网格在此共享边界边缘。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Gates_Derived",
+      "Text": "门及其连接线来自几何形状（两个导航网格的重合边界边缘）。它们在这里显示，未经编辑。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Gates_Of_Picked",
+      "Text": "仅所选导航网格的门"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Gates_Of_Picked_TT",
+      "Text": "仅列出所选面孔的导航网格的门。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Gates_None",
+      "Text": "没有大门。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Gate_Pick_Start",
+      "Text": "在视口中选择"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Gate_Pick_Stop",
+      "Text": "停止选择"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Gate_Pick_TT",
+      "Text": "点击选择最近的门点。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Gate_Row",
+      "Text": "门 {0}：从 {1} 到 {2}（{3} 条边，{4} 个链接）"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Gate_Row_TT",
+      "Text": "选择大门。它以其连接线被绘制在一切之上。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Gate_Clear_TT",
+      "Text": "清除所选门。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Gate_Status",
+      "Text": "选定的门 {0}。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Gate_Selected_Header",
+      "Text": "选择的门"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Gate_Selected_Header_TT",
+      "Text": "所选大门的导航网格、边缘和链接。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Gate_Meshes",
+      "Text": "通过 {2} 条边将导航网格 {0} 连接到 {1}。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Gate_Id",
+      "Text": "ID 0x{0}。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Gate_Frame",
+      "Text": "框选"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Gate_Frame_TT",
+      "Text": "在视口中绘制大门。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Gate_Links",
+      "Text": "{0} 链接："
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Gate_Link_Go",
+      "Text": "前往"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Gate_Link_Go_TT",
+      "Text": "选择并框定链接的门。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Gate_Link_Row",
+      "Text": "通往 {0} 的通道，通过导航网格 {1}"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Rebuild_Header",
+      "Text": "重建"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Rebuild_Header_TT",
+      "Text": "根据几何数据重建后续内容：所选导航网格的边、半边、包围盒和面树，以及整个地图的门、门链接和 ID。两个未重建的导航网格之间的门保持原样。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Rebuild_Picked",
+      "Text": "重建选定的导航网格"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Rebuild_Picked_TT",
+      "Text": "使用邻近的导航网格重建所选面部的导航网格及其门。一次可撤销的编辑。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Rebuild_All",
+      "Text": "重新构建全部"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Rebuild_All_TT",
+      "Text": "重建每个导航网格和每个门。面树会与游戏的不同（有效，但采用不同规则构建），游戏工具已焊接边的 144 个原版导航网格将获得普通边表。作为一次可撤销的编辑。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Rebuild_Same",
+      "Text": "重建生成了相同的文件，因此无需更改。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Rebuilt",
+      "Text": "重建了{0}个导航网格：之前有{1}个大门，之后有{2}个。查看地图以查看结果。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Tab_Edit_Help",
+      "Text": "使用刷子移动导航网格顶点（上升、下降、拖动、平滑）。编辑内容会在叠加窗格中显示，直到提交。提交后会重新构建被移动导航网格的边界框和面树，以及地图的门，作为一个可撤销的编辑操作。在靠近门的节点上保持链接：如果一个边缘从其邻近边缘移开，它将失去门。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Edit_Commit_TT",
+      "Text": "将移动的顶点写入 .ngp，并重建移动过的导航网格的包围盒和面树，以及地图的门、链接和 ID。作为一次可撤销的编辑。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Edit_Link_Neighbours_TT",
+      "Text": "同时，将其他导航网格的顶点在刷子下方移动，使用相同的衰减效果，这样两个导航网格共享的边（它们的门）就会保持连接。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Edit_Cursor_Mesh",
+      "Text": "Navmesh {0} ({1})。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Edit_Pending_Mesh",
+      "Text": "Navmesh {0} ({1}): {2} 个顶点已移动。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Edit_Committed",
+      "Text": "已在 {0} 个导航网格中提交 {1} 个移动的顶点。门：之前 {2} 个，之后 {3} 个。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Edit_Committed_Gates_Lost",
+      "Text": "已提交 {1} 在 {0} 导航网格中移动了顶点，但门从 {2} 移动到了 {3}：一条边从其邻居的边上移开了，因此敌人无法再穿过那里。撤销操作，或者将两侧（链接的）重新合并。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Tab_Models_Help",
+      "Text": "列出地图的导航网格：每个MSB导航网格部分以及位于相同位置的.ngp网格。生成功能会根据选定的碰撞部分生成导航网格（或替换选定的网格）；复制功能会复制一个网格，并移动偏移量；删除功能会删除一个网格及其部分。梯子功能会在选定的梯子对象处添加梯子；掉落功能会从最近的点到下方的地面添加一个单向掉落。门、连接点和ID会更新。每个操作都只能撤销一次。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Models_Header",
+      "Text": "导航网格"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Models_Header_TT",
+      "Text": "地图的MSB导航网格部分及其.ngp网格，按位置划分：mesh i是第i个导航网格部分。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Models_Counts",
+      "Text": "{0} 个网格，{1} 个导航网格部件（最多 {2} 个）。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Models_Mismatch",
+      "Text": "MSB中有{0}个导航网格部分，但.ngp中有{1}个网格，因此它们不再按位置匹配。在匹配之前，禁止添加或删除导航网格（撤销部分编辑，或在MSB中添加或删除该部分）。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Models_Select_Picked",
+      "Text": "选择选中的导航网格"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Models_Select_Picked_TT",
+      "Text": "在列表中选择选中的面部导航网格。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Models_Column_Mesh",
+      "Text": "网格"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Models_Column_Part",
+      "Text": "部件"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Models_Column_Model",
+      "Text": "模型"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Models_Column_Faces",
+      "Text": "面"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Models_Column_Gates",
+      "Text": "门"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Models_No_Part",
+      "Text": "（无部件）"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Models_Select_First",
+      "Text": "首先从列表中选择一个navmesh。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Models_Cannot_Add",
+      "Text": "无法添加导航网格：MSB有{0}个导航网格部分，.ngp文件有{1}个网格（必须匹配），或者地图已经包含{2}个。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Generate_Header",
+      "Text": "生成"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Generate_Header_TT",
+      "Text": "根据视口中选择的碰撞部分构建导航网格，要么作为新的MSB导航网格部分与其他部分一起拥有其网格，要么替换所选导航网格的面。每个面都是7级，类型为地面；之后绘制门、梯子和掉落物。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Generate_Replace",
+      "Text": "替换 {0} 的面"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Generate_Replace_TT",
+      "Text": "将选定的导航网格的面材替换为生成的面材（其部分保持不变）。其绘制的标志会丢失。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Generate_Settings",
+      "Text": "生成器设置"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Generate",
+      "Text": "生成"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Generate_TT",
+      "Text": "在后台生成。编辑将在生成完成后进行。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Generate_Cancel_TT",
+      "Text": "取消正在进行的生成。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Generate_Select",
+      "Text": "在视口中选择碰撞部分（h...）以进行生成。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Generate_Running",
+      "Text": "正在生成..."
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Generate_Started",
+      "Text": "从{0}碰撞三角形生成（未加载的碰撞部分有{1}个）..."
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Generate_Failed",
+      "Text": "导航网格生成失败。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Generate_Too_Big",
+      "Text": "生成的导航网格为空或具有超过32767个面或顶点。请选择更少的碰撞部分或使用更大的面大小。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Generated",
+      "Text": "添加了 {0}：{1} 个面，{2} 个门，导航网格组位 {3}（碰撞）。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Generated_New_Group",
+      "Text": "添加了 {0}：{1} 面、{2} 个大门、导航网格组位 {3}。这些碰撞点没有导航网格组，因此被设置为未使用位。如果它们上的敌人需要使用此导航网格，请在它们的 NvmGroups 中设置该位。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regenerated",
+      "Text": "已替换 {0} 的面：{1} 个面，{2} 个门。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Duplicate_Header",
+      "Text": "复制"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Duplicate_Header_TT",
+      "Text": "复制所选的导航网格，通过偏移移动，作为新的导航网格部分，保留其网格。其标志被复制，其门也位于新位置。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Duplicate_Offset_TT",
+      "Text": "副本移动的距离（X，Y，Z，以米为单位）。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Duplicate",
+      "Text": "复制 {0}"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Duplicate_TT",
+      "Text": "将副本添加为一次可撤销的编辑。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Duplicated",
+      "Text": "添加了 {0}：{1} 个面，{2} 个门，导航网格组位 {3}（源游戏的）。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Remove_Header",
+      "Text": "移除"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Remove_Header_TT",
+      "Text": "移除所选的导航网格：其MSB部分、其网格及其门。后续的导航网格会向下移动一个位置。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Remove",
+      "Text": "移除 {0}"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Remove_TT",
+      "Text": "将其移除，作为不可撤销的编辑。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Remove_No_Part",
+      "Text": "无法移除 {0}：其MSB部分未加载，或者部分与网格不匹配。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Removed",
+      "Text": "已移除 {0} 及其 {1} 门。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Under_Header",
+      "Text": "在所选对象下方绘制"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Under_Header_TT",
+      "Text": "根据上述设置，绘制所有中心位于选定对象或区域边界内的面。门会以这种方式找到其门槛面（在门对象下输入“Door threshold”），一般位置下的事件区域也是如此（输入“Event area”）。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Under_Selected",
+      "Text": "{0} 个已选对象及其边界。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Under_Margin_TT",
+      "Text": "面部中心可以超出边界的距离，以米为单位。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Under_Paint",
+      "Text": "在所选对象下方绘制"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Under_Paint_TT",
+      "Text": "将所选对象下方的面绘制为一次可撤销的编辑。选择一扇门，将“Paint”设置为“设置类型：门门槛”，然后进行绘制。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Under_None",
+      "Text": "所选对象下方没有面。尝试使用更大的边距。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Steep_Header",
+      "Text": "马克·斯蒂普·费斯"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Steep_Header_TT",
+      "Text": "将坡度至少为此值的“地面”面设为“单向落下”类型。生成的导航网格需要在敌人应跳下但不能爬上的位置使用此功能。95% 的原版落下面的坡度为 38° 或更大。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Steep_Slope",
+      "Text": "斜坡"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Steep_Slope_TT",
+      "Text": "地面面成为坠落的最小坡度（0为平坦，90为垂直）。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Steep_Only_Picked",
+      "Text": "仅拾取到的导航网格"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Steep_Only_Picked_TT",
+      "Text": "仅标记所选面所在的导航网格中的面。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Steep_Mark",
+      "Text": "标记为掉落物"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Steep_Mark_TT",
+      "Text": "将陡峭地面面的类型设置为单向下降，作为可撤销的编辑。其他类型保持不变。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Steep_None",
+      "Text": "没有地面面朝角度为{0}°或更陡。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NgpLadderNotVertical",
+      "Text": "导航网格 {0}：{1} 个梯子面的坡度小于 {2}°。游戏中的梯子面均为竖直。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NgpDropFlat",
+      "Text": "Navmesh {0}：{1}个单向下降面坡度小于{2}°。大多数原始版本的下降面坡度为38°或更高（105个原始版本的面更平坦）。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Validate_TT",
+      "Text": "检查地图的.ngp文件，并将问题与原始文件进行比较。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NgpMissing",
+      "Text": "地图没有 .ngp 文件。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NgpVersion",
+      "Text": "文件版本为 {0}，但游戏读取版本 {1}。SOTFS exe 仅加载版本 2。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NgpPartCount",
+      "Text": "MSB中有{0}个导航网格部分，但.ngp中有{1}个导航网格。每个部分都是位于相同位置的导航网格。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NgpMapId",
+      "Text": "地图 ID 0x{0} 不以 FFFFFF 结尾。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NgpMeshId",
+      "Text": "Navmesh {0} 的 ID 为 0x{1}，但其位置显示为 0x{2}。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NgpCountLimit",
+      "Text": "{0}：{2} 个{1}，超过 ID 可容纳的 {3} 个。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NgpFlagsCount",
+      "Text": "Navmesh {0} 有 {1} 个面标志用于 {2} 个面。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NgpFaceRange",
+      "Text": "Navmesh {0}：face {1} 指的是超过其 {2} 的顶点。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NgpHalfEdgeRange",
+      "Text": "Navmesh {0}：面 {1} 指的是边 {2}，位于其 {3} 之后。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NgpHalfEdgeShared",
+      "Text": "导航网格 {0}：{1} 个面位于由三个或更多面共享的边上（或焊接的细条上），文件无法存储这种情况。部分原版导航网格存在此问题。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NgpFlagsUnknown",
+      "Text": "Navmesh {0}：{1}个面具有高于0x7FF的标记位，但没有任何游戏文件使用这些标记位。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NgpEdgeRange",
+      "Text": "Navmesh {0}：边 {1} 指的是一个不存在的顶点或面。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NgpBoundingBox",
+      "Text": "Navmesh {0}：其边界框与顶点的边界不匹配。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NgpTreeRange",
+      "Text": "导航网格 {0}：其面树引用了不存在的面。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NgpTreeMissingFace",
+      "Text": "Navmesh {0}：{1}面不在其面树的任何叶节点中，因此游戏永远不会找到它们。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NgpGateRange",
+      "Text": "门 {0}（navmeshes 0x{1}, 0x{2}）指的是不存在的 navmeshes、边缘或链接。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NgpGateId",
+      "Text": "门 {0} 的 ID 为 0x{1}，但其导航网格和位置显示为 0x{2}。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NgpGateEdge",
+      "Text": "门 {0} 引用的边不是其导航网格的边界边。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NgpGateSidesApart",
+      "Text": "门 {0}：其两侧的边缘相距 {1} 米。一种原版门就是如此。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NgpGateLinks",
+      "Text": "门 {0} 有 {1} 个链接，但将每一侧链接到其导航网格的其他门上会得到 {2}（或不同的顺序）。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NgpMeshGateList",
+      "Text": "Navmesh {0}的门列表并没有按顺序列出确切的与其相连的门。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NgpSharedEdgeNoGate",
+      "Text": "导航网格 {0} 和 {1} 共享 {2} 条未被任何门使用的边界边，因此敌人无法从那里穿过。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Ladder_Header",
+      "Text": "梯子"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Ladder_Header_TT",
+      "Text": "在每个选定的梯子对象处添加梯子，其构建方式与游戏中的梯子相同：在对象位置处有一列垂直梯子，宽度为0.70米，朝向其+Z方向，两端各有一个0.70米见方的梯子平台。底部的平台位于对象下方的地板上；顶部的平台位于其边界顶部的地板上。这两个平台都切割在地板上，以便敌人可以上下行走。梯子进入底部地板的导航网格；另一个顶部地板的导航网格通过门与梯子相连。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Ladder_Selected",
+      "Text": "选定的对象：{0}"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Ladder_Source",
+      "Text": "  {0}（{1}）：包围盒高 {2} m"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Ladder_Not_Ladder_Model",
+      "Text": "  {0} 不是梯子模型（oXX_09XX）。它的位置和+Z仍然被使用。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Ladder_Select",
+      "Text": "在视口或地图列表中选择一个或多个梯子对象（oXX_09XX）。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Ladder_Add",
+      "Text": "添加拉杆"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Ladder_Add_TT",
+      "Text": "在每个所选对象处添加梯子，作为一次可撤销的编辑。找不到地板的着陆点会以未连接状态添加，并显示消息说明。扩展其下方地板或移动对象，然后重新添加。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Ladder_Added",
+      "Text": "{0}：导航网格 {1} 中一段 {2} 米的梯子；底部 {3}，顶部 {4}。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Ladder_Joined",
+      "Text": "连接到导航网格 {0}"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Ladder_Unjoined",
+      "Text": "未加入（那里没有楼层）"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Ladder_Leans",
+      "Text": "{0}：梯子倾斜（偏离平面 {1}°），因为为了触及地板边缘，一个着陆角发生了移动。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Drop_Header",
+      "Text": "掉落"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Drop_Header_TT",
+      "Text": "添加一个从壁架到下方地面的单向下降通道，其设计类似于游戏中的下降通道：陡峭的斜面连接壁架的开放边缘和下方地面，这样敌人可以跳下但无法爬上去。壁架是最近被选择的导航网格开放边缘。地面位于壁架下方，靠近墙壁底部或更远处，下降通道的底部被切割在地面上。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Drop_Ledge",
+      "Text": "突出部：navmesh {0} ({1})，一个开放边缘，长度为 {2} 米，位于最近的选择点。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Drop_Pick",
+      "Text": "先选择边缘旁的一个面（“标志”选项卡，“拾取”）。落下从其导航网格最近的开放边开始。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Drop_Run",
+      "Text": "运行"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Drop_Run_TT",
+      "Text": "从岩壁边缘下落的距离，以米为单位。如果距离小于此值，则使用更近的墙距。原版的下落平均斜率为65°：每下降一米，大约下落0.5米。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Drop_Max",
+      "Text": "最高"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Drop_Max_TT",
+      "Text": "最大落下高度，以米为单位。忽略更下方的地板。最小落下高度为 0.5 m。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Drop_Add",
+      "Text": "添加掉落物"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Drop_Add_TT",
+      "Text": "将该滴落作为可撤销的编辑添加。其面会进入岩架的导航网格中，与岩架的层级一致。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Drop_Added",
+      "Text": "从导航网格 {0} 到导航网格 {2} 的 {1} 个掉落物（{3}个面）。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Drop_Gate",
+      "Text": "它通过一个门与导航网格 {0} 相接。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Strips_Pending",
+      "Text": "先提交或丢弃“编辑”选项卡中的顶点编辑。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Strip_Done",
+      "Text": "{0} 门：之前 {1} 个，之后 {2} 个。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Strip_Problem_Ladder_Facing",
+      "Text": "{0}：该物体指向正上方或正下方，因此梯子没有朝向。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Strip_Problem_Ladder_Height",
+      "Text": "{0}：梯子高度会低于 1 m。顶部来自对象包围盒顶部附近的地板。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Strip_Problem_Ladder_No_Floor",
+      "Text": "{0}：两端没有楼层，也没有可选择的导航网格来放置梯子。选择该导航网格所属的面部，然后再次添加它。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Strip_Problem_Drop_No_Edge",
+      "Text": "Navmesh {0}：选中的岩脊并非开放边缘。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Strip_Problem_Drop_No_Floor",
+      "Text": "Navmesh {0}：在最高跌落处没有低于岩脊的地面。提高最高点，或者改变跑步方式。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Strip_Problem_Drop_No_Cut",
+      "Text": "导航网格 {0}：无法将落下的底部切入下方地板（它穿过了地板边缘）。请更改 Run，或选择另一个边缘。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Strip_Problem_Limit",
+      "Text": "{0}：一个导航网格会通过32,767个面或顶点。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Strip_Problem_Failed",
+      "Text": "{0}：编辑失败。请查看日志。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Tab_Regenerate_Help",
+      "Text": "从碰撞部分重新生成整个地图的导航（如《黑暗之魂2：第一罪者的学者》中的碰撞部分），作为一次可撤销的编辑。可以从种子点到达路径的面部被分割成地图的导航网格，每个MSB导航网格部分一个，因此MSB保持不变；在导航网格相遇的地方重新找到大门。标志从其下方的面部继承，陡峭的面部变为单向下降，梯子在梯子对象处重建。门门槛不会创建：在“标志”选项卡中使用“选择下绘画”来绘制它们。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_Header",
+      "Text": "重新生成"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_Header_TT",
+      "Text": "每碰撞一次地图，就会生成一代新的内容，这些内容会被筛选，只保留能够到达种子并分裂到地图的导航网格中。导航网格的部分及其顺序保持不变；每个导航网格的面会被替换。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_Seed",
+      "Text": "从当前导航网格中提取种子"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_Seed_TT",
+      "Text": "保留路径可以从当前导航网格的面、地图的生成器以及起始点到达的所有生成的面。当此选项关闭时，只有生成器和起始点作为种子，这可能会遗漏没有敌人的区域。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_Seed_New",
+      "Text": "从新增和选中的碰撞生成种子"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_Seed_New_TT",
+      "Text": "保留你在碰撞上添加的生成的面（游戏自己的绑定文件中没有的碰撞文件，或者本场创建或更改的），以及选定的碰撞部分上的所有面。新的区域不会连接到当前的导航网格，因此如果没有这个设置，它将被遗漏。那些没有导航网格的面会归属于其碰撞部分的NvmGroup所指定的导航网格，否则就归属于最近的导航网格。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_Seed_Parts",
+      "Text": "从这些新或选定的碰撞部件中重新生成种子：{0}"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_Keep_Meshes",
+      "Text": "保留导航网格分离"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_Keep_Meshes_TT",
+      "Text": "将每个新面放入其下方当前面所属的导航网格，使地图保留自己的划分。在其他位置以及关闭此选项时，由面下方的碰撞决定：选择碰撞部件在 NvmGroups 中共享其 NavmeshGroup 位的导航网格。两者都没有的面加入相邻导航网格。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_Keep_Flags",
+      "Text": "保持面部标志"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_Keep_Flags_TT",
+      "Text": "给每个新面赋予其下方大多数当前面所具有的等级和区域类型（地面、事件区域、水域等）。小型条带类型（门、梯子、平台、绳索、瀑布）不会继承：梯子和瀑布会在下方重新构建，你可以绘制门门槛。当此选项关闭时，每个面都是等级7的地面。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_Steep",
+      "Text": "将陡峭的面部标记为掉落物"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_Steep_TT",
+      "Text": "将坡度至少为此值的地面面设为“单向落下”，与游戏中的落下一致（中位数 65°）。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_Ladders",
+      "Text": "在梯子对象处制作拉杆"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_Ladders_TT",
+      "Text": "在再生后，在地图中的每个梯子对象（oXX_09XX）处添加梯子，如模型→梯子。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen",
+      "Text": "重新生成"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_TT",
+      "Text": "在后台重新生成地图的导航网格。结果为一次可撤销的编辑。保存地图以写入 .ngp 文件。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_Cancel_TT",
+      "Text": "停止等待再生。没有任何变化。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_Running",
+      "Text": "正在再生……"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_Started",
+      "Text": "从{0}个碰撞部分({1}个三角形)中恢复，{2}个种子。{3}个碰撞部分没有加载的碰撞信息；{4}个种子作为新种子或选定碰撞。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_Done",
+      "Text": "已重新生成：生成 {0} 个面，其中 {1} 个可达（{3} 个种子中已放置 {2} 个）。{4} 个导航网格获得新面，{5} 个未获得并保留原有面。按下方导航网格放置的面 {6} 个，按碰撞组放置的 {7} 个，按邻居放置的 {8} 个，遗漏 {9} 个。标志已继承到 {10} 个面，{11} 个陡峭面已设为落下。门：之前 {12} 个，之后 {13} 个。新增或选中的碰撞部件：{14} 个，保留其上方的 {15} 个面；{16} 个下方或附近没有导航网格的面已放入最近的导航网格。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_Ladders_Done",
+      "Text": "梯子：{0}个物体，两端相连的有{1}个，一端有{2}个，未制作的有{3}个。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_Error_Input",
+      "Text": "地图没有加载的碰撞数据可供生成（DS2需要《第一神之研究》的碰撞数据）。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_Error_Limit",
+      "Text": "一个导航网格会经过32,767个面或顶点。在设置中增加面的大小。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_Error_Nothing",
+      "Text": "没有生成的面可放入导航网格，因此未更改任何内容。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_Failed",
+      "Text": "再生失败。查看日志。"
+    },
+    {
+      "Key": "MAP_Navigation_Ngp_Regen_Stale",
+      "Text": "在再生过程中导航发生了变化，因此没有应用任何内容。再次再生。"
+    }
+  ]
+}

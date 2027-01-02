@@ -33,6 +33,42 @@
       "Text": "启用后，编辑器栏以带名称的按钮显示各编辑器。否则显示图标按钮。"
     },
     {
+      "Key": "PREF_Interface_Editor_Rail_Icon_Scale",
+      "Text": "编辑轨道图标比例"
+    },
+    {
+      "Key": "PREF_Interface_Editor_Rail_Icon_Scale_TT",
+      "Text": "编辑器拉杆的图标按钮和图标的尺寸。当显示编辑器名称时无效。"
+    },
+    {
+      "Key": "PREF_Interface_Editor_Rail_Icon_Scale_Reset",
+      "Text": "重置"
+    },
+    {
+      "Key": "PREF_Interface_Editor_Rail_Order",
+      "Text": "编辑器栏顺序"
+    },
+    {
+      "Key": "PREF_Interface_Editor_Rail_Order_TT",
+      "Text": "通过Ctrl+点击并拖动编辑器导轨按钮来移动它。自定义顺序会移除类别分隔符。重置会恢复默认顺序。"
+    },
+    {
+      "Key": "PREF_Interface_Editor_Rail_Order_Reset",
+      "Text": "重置"
+    },
+    {
+      "Key": "PREF_Interface_Editor_Rail_Colors",
+      "Text": "编辑按钮颜色"
+    },
+    {
+      "Key": "PREF_Interface_Editor_Rail_Colors_TT",
+      "Text": "在编辑器栏中为每位编辑者的图标（或名称）设置颜色。重置会将编辑器恢复到主题的文本颜色。"
+    },
+    {
+      "Key": "PREF_Interface_Editor_Rail_Colors_Reset",
+      "Text": "重置"
+    },
+    {
       "Key": "PREF_Interface_Alias_Wordwrap_General",
       "Text": "启用别名自动换行"
     },
@@ -73,12 +109,12 @@
       "Text": "启用后，内部窗口可以自由移动和停靠。"
     },
     {
-      "Key": "PREF_Interface_Tool_Window_Single_Section",
-      "Text": "一次仅显示一个工具分区"
+      "Key": "PREF_Interface_Tool_Window_Dropdown_Navigation",
+      "Text": "始终使用下拉式工具导航"
     },
     {
-      "Key": "PREF_Interface_Tool_Window_Single_Section_TT",
-      "Text": "启用后，在工具窗口中展开一个分区时会隐藏其他分区，直到将其折叠。"
+      "Key": "PREF_Interface_Tool_Window_Dropdown_Navigation_TT",
+      "Text": "始终从顶部下拉列表中选择工具窗口中的工具。当关闭时，工具会列在左侧，而下拉列表仅在窗口较窄时使用。"
     },
     {
       "Key": "PREF_English_Font",
@@ -409,6 +445,10 @@
       "Text": "行背景（已修改）"
     },
     {
+      "Key": "PREF_CE_ParamRowModifiedFilterBackgroundColor",
+      "Text": "行背景（修改过的过滤匹配）"
+    },
+    {
       "Key": "PREF_CE_ParamDiffBackgroundColor",
       "Text": "字段背景（已修改）"
     },
@@ -485,6 +525,10 @@
       "Text": "主要 Param 行文本（已更改）"
     },
     {
+      "Key": "PREF_CE_ImGui_ModifiedFilter_Text",
+      "Text": "主要参数行文本（修改过的过滤匹配）"
+    },
+    {
       "Key": "PREF_CE_ImGui_ParamRow_Text",
       "Text": "Param 行文本"
     },
@@ -493,12 +537,40 @@
       "Text": "别名文本"
     },
     {
+      "Key": "PREF_CE_ImGui_GparamPreviewable_Text",
+      "Text": "视口中显示的 GPARAM 字段文本"
+    },
+    {
       "Key": "PREF_CE_ImGui_TextEditor_ModifiedTextEntry_Text",
       "Text": "文本条目行（已修改）"
     },
     {
       "Key": "PREF_CE_ImGui_TextEditor_UniqueTextEntry_Text",
       "Text": "文本条目行（唯一）"
+    },
+    {
+      "Key": "PREF_CE_ImGui_TextureEditor_ProjectFile_Text",
+      "Text": "纹理编辑器文件（项目）"
+    },
+    {
+      "Key": "PREF_CE_ImGui_TextureEditor_ModifiedFile_Text",
+      "Text": "纹理编辑器文件（未保存的更改）"
+    },
+    {
+      "Key": "PREF_CE_ImGui_TextureEditor_Cell",
+      "Text": "纹理编辑器布局单元格"
+    },
+    {
+      "Key": "PREF_CE_ImGui_TextureEditor_Cell_Hovered",
+      "Text": "纹理编辑器布局单元格（悬停）"
+    },
+    {
+      "Key": "PREF_CE_ImGui_TextureEditor_Cell_Selected",
+      "Text": "纹理编辑器布局单元格（已选中）"
+    },
+    {
+      "Key": "PREF_CE_ImGui_TextureEditor_Cell_Half",
+      "Text": "纹理编辑器布局单元格（半分辨率）"
     },
     {
       "Key": "PREF_CE_ImGui_Logger_Information_Color",
@@ -539,6 +611,94 @@
     {
       "Key": "PREF_CE_DisplayGroupEditor_CombinedActive_Checkbox",
       "Text": "组合组：活动复选框"
+    },
+    {
+      "Key": "PREF_Interface_Display_Title_Headers",
+      "Text": "显示标题头罩"
+    },
+    {
+      "Key": "PREF_Interface_Display_Title_Headers_TT",
+      "Text": "显示标题栏。"
+    },
+    {
+      "Key": "PREF_Interface_Display_Searchbar_Minimize",
+      "Text": "显示搜索栏最小化按钮"
+    },
+    {
+      "Key": "PREF_Interface_Display_Searchbar_Minimize_TT",
+      "Text": "显示搜索栏的最小化按钮。"
+    },
+    {
+      "Key": "PREF_Interface_Vanilla_Highlight",
+      "Text": "突出显示与原始版本的差异"
+    },
+    {
+      "Key": "PREF_Interface_Vanilla_Highlight_TT",
+      "Text": "在编辑器中为与游戏数据不同（已修改）或游戏数据中没有（新增）的项目着色并标记。在主题生成器的“原版比较”下设置颜色。"
+    },
+    {
+      "Key": "PREF_Theme_Editor_Vanilla",
+      "Text": "原版对比"
+    },
+    {
+      "Key": "PREF_Theme_Editor_Vanilla_TT",
+      "Text": "每位编辑用于物品的颜色与游戏数据的对比。"
+    },
+    {
+      "Key": "PREF_CE_ImGui_Vanilla_Modified_Text",
+      "Text": "修改过（与原版不同）"
+    },
+    {
+      "Key": "PREF_CE_ImGui_Vanilla_Added_Text",
+      "Text": "新增（原版中不存在）"
+    },
+    {
+      "Key": "PREF_Arabic_Font",
+      "Text": "阿拉伯文字体"
+    },
+    {
+      "Key": "PREF_Arabic_Font_TT",
+      "Text": "用于阿拉伯文、波斯文及其他阿拉伯文字体的字体（.ttf 或 .otf）。其字形仅针对这些字体进行合并。"
+    },
+    {
+      "Key": "PREF_Theme_Editor_Code",
+      "Text": "脚本编辑器"
+    },
+    {
+      "Key": "PREF_Theme_Editor_Code_TT",
+      "Text": "脚本编辑器（Lua 和 Havok 脚本）的颜色。不属于这些的文本使用普通文本颜色。"
+    },
+    {
+      "Key": "PREF_CE_ImGui_Code_Keyword",
+      "Text": "关键词（如果，那么，本地）"
+    },
+    {
+      "Key": "PREF_CE_ImGui_Code_Builtin",
+      "Text": "内置名称（自我、数学、对）"
+    },
+    {
+      "Key": "PREF_CE_ImGui_Code_Function",
+      "Text": "函数调用"
+    },
+    {
+      "Key": "PREF_CE_ImGui_Code_Constant",
+      "Text": "常量（TARGET_ENE_0）"
+    },
+    {
+      "Key": "PREF_CE_ImGui_Code_Number",
+      "Text": "数字"
+    },
+    {
+      "Key": "PREF_CE_ImGui_Code_String",
+      "Text": "引号中的文本"
+    },
+    {
+      "Key": "PREF_CE_ImGui_Code_Comment",
+      "Text": "注释"
+    },
+    {
+      "Key": "PREF_CE_ImGui_Code_Operator",
+      "Text": "符号（= + ( ) ,）"
     }
   ]
 }

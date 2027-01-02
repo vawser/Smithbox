@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "Source"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "来源"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "0: Default"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "0:默认"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "1: Force Right Hand"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "1:强制右手"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "2: Force Left Hand"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "2:强制左手"
         }
       ]
     }

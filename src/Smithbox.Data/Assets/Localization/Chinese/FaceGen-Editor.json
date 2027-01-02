@@ -1,0 +1,988 @@
+{
+  "Entries": [
+    {
+      "Key": "FACEGEN_Window_FaceGen_Editor",
+      "Text": "FaceGen 编辑器"
+    },
+    {
+      "Key": "FACEGEN_Window_List",
+      "Text": "面"
+    },
+    {
+      "Key": "FACEGEN_Window_Properties",
+      "Text": "属性"
+    },
+    {
+      "Key": "FACEGEN_Window_References",
+      "Text": "引用"
+    },
+    {
+      "Key": "FACEGEN_Window_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "FACEGEN_Tool_Viewport_Filters",
+      "Text": "视口筛选器"
+    },
+    {
+      "Key": "FACEGEN_CharacterPreview_No_Face",
+      "Text": "选择一张脸来为角色装扮。"
+    },
+    {
+      "Key": "FACEGEN_CharacterPreview_Sex_Note",
+      "Text": "身体的性别与面部性别相匹配，在视口过滤器中选定。"
+    },
+    {
+      "Key": "FACEGEN_Tool_Animation_Browser",
+      "Text": "动画浏览器"
+    },
+    {
+      "Key": "FACEGEN_AnimationBrowser_Unsupported",
+      "Text": "该游戏无法播放动画。"
+    },
+    {
+      "Key": "FACEGEN_AnimationBrowser_No_Face",
+      "Text": "选择一张脸以在其角色上预览动画。"
+    },
+    {
+      "Key": "FACEGEN_ViewportFilters_Hint",
+      "Text": "视口如何显示活动面。这些设置都不会改变面的数据。"
+    },
+    {
+      "Key": "FACEGEN_ViewportFilters_Face_Header",
+      "Text": "人脸"
+    },
+    {
+      "Key": "FACEGEN_ViewportFilters_Face_Header_TT",
+      "Text": "在视口中面部各部分的形状如何。"
+    },
+    {
+      "Key": "FACEGEN_Menu_Body_Wearer_TT",
+      "Text": "在参考窗口中列出的使用此面容的第一个角色的体型。如果没有角色使用，则为男性。"
+    },
+    {
+      "Key": "FACEGEN_Menu_Body_Male_TT",
+      "Text": "在男性身体上显示面部。"
+    },
+    {
+      "Key": "FACEGEN_Menu_Body_Female_TT",
+      "Text": "在女性身体上显示人脸。"
+    },
+    {
+      "Key": "FACEGEN_Menu_Save_Params",
+      "Text": "保存参数"
+    },
+    {
+      "Key": "FACEGEN_Menu_Save_Params_TT",
+      "Text": "保存参数。FaceGen编辑器会编辑Param编辑器的参数，因此这与在Param编辑器中保存是相同的操作。"
+    },
+    {
+      "Key": "FACEGEN_Menu_Body",
+      "Text": "身体"
+    },
+    {
+      "Key": "FACEGEN_Menu_Body_TT",
+      "Text": "在视口中显示的面部。"
+    },
+    {
+      "Key": "FACEGEN_Menu_Body_Wearer",
+      "Text": "作为首个使用者"
+    },
+    {
+      "Key": "FACEGEN_Menu_Body_Male",
+      "Text": "男性"
+    },
+    {
+      "Key": "FACEGEN_Menu_Body_Female",
+      "Text": "女性"
+    },
+    {
+      "Key": "FACEGEN_Menu_Frame_Face",
+      "Text": "帧面"
+    },
+    {
+      "Key": "FACEGEN_Menu_Frame_Body",
+      "Text": "聚焦身体"
+    },
+    {
+      "Key": "FACEGEN_Load_Job_Parts",
+      "Text": "面部部件"
+    },
+    {
+      "Key": "FACEGEN_Load_Job_Textures",
+      "Text": "面部纹理"
+    },
+    {
+      "Key": "FACEGEN_Load_Textures_Failed",
+      "Text": "FaceGen编辑器：无法加载共享的面部和头发纹理（common_body）。"
+    },
+    {
+      "Key": "FACEGEN_Menu_Apply_Shape",
+      "Text": "应用形状"
+    },
+    {
+      "Key": "FACEGEN_Menu_Apply_Shape_TT",
+      "Text": "使用面部的滑块来塑造头部、眼睛、眉毛和胡须，就像游戏所做的那样。当这些选项关闭时，各个部分将使用其基础形状。"
+    },
+    {
+      "Key": "FACEGEN_Slider_Table_Failed",
+      "Text": "FaceGen编辑器：无法读取滑块表格{0}。面部显示为其基础形状。"
+    },
+    {
+      "Key": "FACEGEN_Part_Read_Failed",
+      "Text": "FaceGen编辑器：无法读取{0}的FaceGen文件。显示的是其基础形状。"
+    },
+    {
+      "Key": "FACEGEN_Part_None",
+      "Text": "{0}（无模型）"
+    },
+    {
+      "Key": "FACEGEN_Part_Fallback",
+      "Text": "{0} 没有指定模型，因此显示 {1}。"
+    },
+    {
+      "Key": "FACEGEN_Part_Picker_TT",
+      "Text": "此字段选择的部件模型。仅列出命名了模型的数值。右键点击使用参数编辑器的字段菜单。"
+    },
+    {
+      "Key": "FACEGEN_Select_Missing_Row",
+      "Text": "FaceGen编辑器：{0}没有第{1}行，或者不是面部参数。"
+    },
+    {
+      "Key": "FACEGEN_Model_Read_Failed",
+      "Text": "FaceGen 编辑器：无法从 {0} 读取 FaceGen 模型。形状和纹理字段将显示内部名称。"
+    },
+    {
+      "Key": "FACEGEN_Open_In_Param_Editor",
+      "Text": "在参数编辑器中打开"
+    },
+    {
+      "Key": "FACEGEN_List_No_Params",
+      "Text": "该项目没有面部参数（FaceParam或FaceGenParam），或者参数编辑器尚未加载它们。"
+    },
+    {
+      "Key": "FACEGEN_List_Param_TT",
+      "Text": "显示的Face参数。游戏中的角色使用FaceParam；FaceGenParam是较旧的类型，保留自早期游戏。"
+    },
+    {
+      "Key": "FACEGEN_List_Filter_Hint",
+      "Text": "按 ID 或名称筛选"
+    },
+    {
+      "Key": "FACEGEN_List_Usage_All",
+      "Text": "所有面"
+    },
+    {
+      "Key": "FACEGEN_List_Usage_Used",
+      "Text": "角色佩戴的面具"
+    },
+    {
+      "Key": "FACEGEN_List_Usage_Unused",
+      "Text": "没有角色佩戴的面具"
+    },
+    {
+      "Key": "FACEGEN_List_Usage_TT",
+      "Text": "按是否有角色行（CharaInitParam 的 npcPlayerFaceGenId）指向人脸进行筛选。"
+    },
+    {
+      "Key": "FACEGEN_List_New_Face",
+      "Text": "新面孔"
+    },
+    {
+      "Key": "FACEGEN_List_New_Face_TT",
+      "Text": "添加所示面部的副本（或第一个面部），并展示它。其放置方式遵循参数编辑器的复制选项（在上下文菜单中选择复制）。"
+    },
+    {
+      "Key": "FACEGEN_List_Count",
+      "Text": "{0} 的 {1} 个面"
+    },
+    {
+      "Key": "FACEGEN_List_User_Count",
+      "Text": "x{0}"
+    },
+    {
+      "Key": "FACEGEN_Properties_No_Face",
+      "Text": "在“面部”窗口中选择一个面部。"
+    },
+    {
+      "Key": "FACEGEN_Properties_No_Param_Editor",
+      "Text": "FaceGen编辑器编辑Param编辑器的参数，但Param编辑器并未加载。"
+    },
+    {
+      "Key": "FACEGEN_Properties_Row_TT",
+      "Text": "显示的面部图像。右键点击在参数编辑器中打开。"
+    },
+    {
+      "Key": "FACEGEN_Properties_Name_Hint",
+      "Text": "名称"
+    },
+    {
+      "Key": "FACEGEN_Properties_Filter_Hint",
+      "Text": "筛选字段"
+    },
+    {
+      "Key": "FACEGEN_Properties_Stores_Controls",
+      "Text": "形状和纹理值是通过FaceGen滑块设定的。"
+    },
+    {
+      "Key": "FACEGEN_Properties_Stores_Modes",
+      "Text": "形状和纹理值都是FaceGen模式的系数。"
+    },
+    {
+      "Key": "FACEGEN_Properties_Stores_TT",
+      "Text": "FaceParam 存储了每个 FaceGen 滑块（控制项）的值，游戏按照这些值在角色创建器中构建面部。FaceGenParam 直接存储了 FaceGen 模型的 50 个系数。在这两者中，128 是中性值。"
+    },
+    {
+      "Key": "FACEGEN_Group_Template",
+      "Text": "人脸模板"
+    },
+    {
+      "Key": "FACEGEN_Group_Shape",
+      "Text": "形状"
+    },
+    {
+      "Key": "FACEGEN_Group_Texture",
+      "Text": "纹理"
+    },
+    {
+      "Key": "FACEGEN_Group_Eyes",
+      "Text": "眼睛"
+    },
+    {
+      "Key": "FACEGEN_Group_Hair",
+      "Text": "头发"
+    },
+    {
+      "Key": "FACEGEN_Group_Skin",
+      "Text": "皮肤与妆容"
+    },
+    {
+      "Key": "FACEGEN_Group_Accessories",
+      "Text": "配件与贴花"
+    },
+    {
+      "Key": "FACEGEN_Group_Body",
+      "Text": "身体"
+    },
+    {
+      "Key": "FACEGEN_Group_Other",
+      "Text": "其他"
+    },
+    {
+      "Key": "FACEGEN_Field_Shape_Mode",
+      "Text": "形状模式 {0}"
+    },
+    {
+      "Key": "FACEGEN_Field_Texture_Mode",
+      "Text": "纹理模式 {0}"
+    },
+    {
+      "Key": "FACEGEN_Field_FaceGen_Label",
+      "Text": "FaceGen：{0}"
+    },
+    {
+      "Key": "FACEGEN_Field_Game_Value",
+      "Text": "游戏价值：{0}（字节{1}）\n该字节覆盖{2}到{3}的范围。使用Ctrl+点击输入游戏值；存储最近的字节。"
+    },
+    {
+      "Key": "FACEGEN_Field_Byte_Value",
+      "Text": "字节：{0}\n此字段没有游戏价值显示（隐藏的滑块，或者没有FaceRangeParam范围的字段）。"
+    },
+    {
+      "Key": "FACEGEN_Field_Creator_Caption",
+      "Text": "角色创建器：{0}"
+    },
+    {
+      "Key": "FACEGEN_Field_Vanilla_Value",
+      "Text": "从原版({0})更改"
+    },
+    {
+      "Key": "FACEGEN_Value_Reset_Neutral",
+      "Text": "重置为中立状态({0})"
+    },
+    {
+      "Key": "FACEGEN_Value_Revert_Vanilla",
+      "Text": "恢复至原始状态({0})"
+    },
+    {
+      "Key": "FACEGEN_Value_Revert_Vanilla_None",
+      "Text": "恢复为原版（原版中不存在）"
+    },
+    {
+      "Key": "FACEGEN_Properties_No_Vanilla",
+      "Text": "(新面孔)"
+    },
+    {
+      "Key": "FACEGEN_Properties_No_Vanilla_TT",
+      "Text": "原版没有该 ID 的面部，因此没有任何内容被标记为更改，也无法恢复。"
+    },
+    {
+      "Key": "FACEGEN_Group_Copy",
+      "Text": "复制组"
+    },
+    {
+      "Key": "FACEGEN_Group_Copy_TT",
+      "Text": "复制此组中的所有值（不受字段筛选影响），以粘贴到其他人脸。"
+    },
+    {
+      "Key": "FACEGEN_Group_Paste",
+      "Text": "粘贴组“{0}”"
+    },
+    {
+      "Key": "FACEGEN_Group_Paste_TT",
+      "Text": "将复制的组的数值一次性写入到这个面上，作为一个撤销步骤。"
+    },
+    {
+      "Key": "FACEGEN_Group_Paste_Other_Param_TT",
+      "Text": "该组是从{0}复制的。只写入两个参数都拥有的字段。"
+    },
+    {
+      "Key": "FACEGEN_Group_Paste_Selected",
+      "Text": "将组“{0}”粘贴到 {1} 张所选人脸"
+    },
+    {
+      "Key": "FACEGEN_Group_Revert",
+      "Text": "将组恢复为原始状态"
+    },
+    {
+      "Key": "FACEGEN_Group_Revert_TT",
+      "Text": "将此组中的每个字段重置为原始状态的值，就像撤销一步操作那样。"
+    },
+    {
+      "Key": "FACEGEN_Action_Edit_Field",
+      "Text": "编辑 {0}（面部 {1}）"
+    },
+    {
+      "Key": "FACEGEN_Action_Edit_Color",
+      "Text": "编辑颜色 {0}（人脸 {1}）"
+    },
+    {
+      "Key": "FACEGEN_Action_Revert_Field",
+      "Text": "将 {0} 恢复为原始状态（面部 {1}）"
+    },
+    {
+      "Key": "FACEGEN_Action_Revert_Group",
+      "Text": "将 {0} 恢复为原始状态（面部 {1}）"
+    },
+    {
+      "Key": "FACEGEN_Action_Paste_Group",
+      "Text": "粘贴 {0}（面部 {1}）"
+    },
+    {
+      "Key": "FACEGEN_Action_Paste_Group_Rows",
+      "Text": "粘贴 {0}（{1} 张人脸）"
+    },
+    {
+      "Key": "FACEGEN_Tool_Randomise",
+      "Text": "随机化"
+    },
+    {
+      "Key": "FACEGEN_Randomise_Hint",
+      "Text": "随机化显示的面部表情（或列表中选定的每个面部表情），或为大量NPC创建其变体。每次使用视为一次撤销步骤。"
+    },
+    {
+      "Key": "FACEGEN_Randomise_Mode",
+      "Text": "如何"
+    },
+    {
+      "Key": "FACEGEN_Randomise_Mode_TT",
+      "Text": "FaceGen 滑块的起始点。强度（光泽、妆容）和颜色始终围绕人脸自身的值变化。"
+    },
+    {
+      "Key": "FACEGEN_Randomise_Around_Current",
+      "Text": "围绕这个脸"
+    },
+    {
+      "Key": "FACEGEN_Randomise_Around_Current_TT",
+      "Text": "对这张脸的自身值进行小的调整，以调整这张脸的亲属。"
+    },
+    {
+      "Key": "FACEGEN_Randomise_From_Neutral",
+      "Text": "从中立状态"
+    },
+    {
+      "Key": "FACEGEN_Randomise_From_Neutral_TT",
+      "Text": "让 FaceGen 滑块围绕中性值（128）分布，以生成新人脸。"
+    },
+    {
+      "Key": "FACEGEN_Randomise_Strength",
+      "Text": "力量：%.2f"
+    },
+    {
+      "Key": "FACEGEN_Randomise_Parts",
+      "Text": "部件"
+    },
+    {
+      "Key": "FACEGEN_Randomise_Parts_TT",
+      "Text": "头发、胡须、眉毛、眼睛及类似部位可能会变为模型中的其他部分。强度越高，变化越多。"
+    },
+    {
+      "Key": "FACEGEN_Randomise_Colours",
+      "Text": "颜色"
+    },
+    {
+      "Key": "FACEGEN_Randomise_Groups",
+      "Text": "组"
+    },
+    {
+      "Key": "FACEGEN_Randomise_Groups_TT",
+      "Text": "仅更改勾选的组。角色创建器隐藏的部件 ID、标志和滑块绝不会更改。"
+    },
+    {
+      "Key": "FACEGEN_Randomise_Seed",
+      "Text": "种子"
+    },
+    {
+      "Key": "FACEGEN_Randomise_Seed_TT",
+      "Text": "相同的种子、脸部和设置产生相同的结果。每次使用后都会选择新的种子。"
+    },
+    {
+      "Key": "FACEGEN_Randomise_New_Seed",
+      "Text": "新种子"
+    },
+    {
+      "Key": "FACEGEN_Randomise_Face",
+      "Text": "随机化此人脸"
+    },
+    {
+      "Key": "FACEGEN_Randomise_Selected",
+      "Text": "随机化所选的 {0} 个面"
+    },
+    {
+      "Key": "FACEGEN_Randomise_Face_TT",
+      "Text": "将随机值写入到面部（每个选定的面部都有自己的值），作为一步撤销操作。"
+    },
+    {
+      "Key": "FACEGEN_Randomise_Variations",
+      "Text": "变体"
+    },
+    {
+      "Key": "FACEGEN_Randomise_Variations_TT",
+      "Text": "在后续空闲 ID 处创建当前显示人脸的副本，并使用上述设置围绕人脸自身的值生成变化。需要两步撤销：副本，然后是其更改。"
+    },
+    {
+      "Key": "FACEGEN_Randomise_Variation_Count",
+      "Text": "副本"
+    },
+    {
+      "Key": "FACEGEN_Randomise_Make_Variations",
+      "Text": "制作 {0} 种变体"
+    },
+    {
+      "Key": "FACEGEN_Randomise_Make_Variations_TT",
+      "Text": "这些副本会在列表中被选中，因此你可以一起随机化、分配或删除它们。"
+    },
+    {
+      "Key": "FACEGEN_Action_Randomise",
+      "Text": "随机化人脸 {0}"
+    },
+    {
+      "Key": "FACEGEN_Action_Randomise_Rows",
+      "Text": "随机化{0}个面"
+    },
+    {
+      "Key": "FACEGEN_Tool_Face_Check",
+      "Text": "问题"
+    },
+    {
+      "Key": "FACEGEN_Check_Hint",
+      "Text": "检查项目的面部，以及穿戴这些面部的角色，是否存在妨碍游戏按预期显示它们的问题。"
+    },
+    {
+      "Key": "FACEGEN_Check_Run",
+      "Text": "检查人脸"
+    },
+    {
+      "Key": "FACEGEN_Check_Clean",
+      "Text": "未找到任何内容。"
+    },
+    {
+      "Key": "FACEGEN_Check_Missing",
+      "Text": "缺失的面孔({0})"
+    },
+    {
+      "Key": "FACEGEN_Check_Missing_TT",
+      "Text": "指向不存在的面的角色行。游戏显示它们时，要么没有面，要么显示默认的面。右键点击其中一个以根据显示的面创建新的面。"
+    },
+    {
+      "Key": "FACEGEN_Check_Missing_Link_TT",
+      "Text": "在参数编辑器中显示角色行。右键单击创建缺失的人脸。"
+    },
+    {
+      "Key": "FACEGEN_Check_Unknown_Part",
+      "Text": "没有模型的部件({0})"
+    },
+    {
+      "Key": "FACEGEN_Check_Unknown_Part_TT",
+      "Text": "那些没有对应模型值的部分字段，因此游戏不会显示这些部分。对于头部，箭头会显示绘制的头部。"
+    },
+    {
+      "Key": "FACEGEN_Check_Hidden_Slider",
+      "Text": "备注：带有异常值的隐藏滑块({0})"
+    },
+    {
+      "Key": "FACEGEN_Check_Hidden_Slider_TT",
+      "Text": "角色创建器未显示的滑块，其值与大多数人脸不同（括号内）。游戏仍会使用这些值构建人脸，但创建器生成的人脸不会有这些值。对 NPC 而言通常是有意设置。"
+    },
+    {
+      "Key": "FACEGEN_Check_Show_Face_TT",
+      "Text": "显示面部。"
+    },
+    {
+      "Key": "FACEGEN_Check_Unused",
+      "Text": "{0} 中的 {1} 个部件没有被任何角色佩戴。"
+    },
+    {
+      "Key": "FACEGEN_Check_Show_Unused",
+      "Text": "以列表形式显示"
+    },
+    {
+      "Key": "FACEGEN_Check_Fixed",
+      "Text": "（已创建）"
+    },
+    {
+      "Key": "FACEGEN_Check_Create_Face",
+      "Text": "创建面{0}作为面{1}的副本"
+    },
+    {
+      "Key": "FACEGEN_Check_Create_Face_No_Source",
+      "Text": "创建面部 {0}（显示面部以进行首次复制）"
+    },
+    {
+      "Key": "FACEGEN_Check_Create_Face_TT",
+      "Text": "在属性窗口中添加一张显示该角色的面部图像，其ID为该角色指向的对象，并显示该角色的名称。执行一次撤销操作。"
+    },
+    {
+      "Key": "FACEGEN_Assign_Menu",
+      "Text": "分配给角色..."
+    },
+    {
+      "Key": "FACEGEN_Assign_Menu_TT",
+      "Text": "将此面部特征分配给角色行（它们的npcPlayerFaceGenId），从列表中选择。"
+    },
+    {
+      "Key": "FACEGEN_Assign_Menu_Other_Param_TT",
+      "Text": "角色指向另一个面部参数，因此他们无法佩戴此参数的面部。"
+    },
+    {
+      "Key": "FACEGEN_Assign_Title",
+      "Text": "分配面部 {0}"
+    },
+    {
+      "Key": "FACEGEN_Assign_Hint",
+      "Text": "勾选应使用人脸 {0} 的角色，然后单击“应用”。"
+    },
+    {
+      "Key": "FACEGEN_Assign_No_Params",
+      "Text": "此项目中没有具有角色行面孔的参数（npcPlayerFaceGenId）。"
+    },
+    {
+      "Key": "FACEGEN_Assign_Only_With_Face",
+      "Text": "仅穿着面甲的角色"
+    },
+    {
+      "Key": "FACEGEN_Assign_Only_With_Face_TT",
+      "Text": "隐藏没有面部表情的行（npcPlayerFaceGenId低于0）：不是玩家样式的角色。"
+    },
+    {
+      "Key": "FACEGEN_Assign_Tick_Shown",
+      "Text": "勾选所示项（{0}）"
+    },
+    {
+      "Key": "FACEGEN_Assign_Untick_All",
+      "Text": "全部取消勾选"
+    },
+    {
+      "Key": "FACEGEN_Assign_Wears",
+      "Text": "面 {0}"
+    },
+    {
+      "Key": "FACEGEN_Assign_Wears_This",
+      "Text": "这张脸"
+    },
+    {
+      "Key": "FACEGEN_Assign_Apply",
+      "Text": "应用到 {0} 行"
+    },
+    {
+      "Key": "FACEGEN_Assign_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "FACEGEN_Action_Assign",
+      "Text": "将面{0}分配给{1}行"
+    },
+    {
+      "Key": "FACEGEN_Tool_Face_Library",
+      "Text": "面库"
+    },
+    {
+      "Key": "FACEGEN_Library_Hint",
+      "Text": "面部数据被保存为文件：在共享库中（每个项目和游戏），在项目自己的库中，或任何地方。来自其他游戏的面部数据会被适配到该游戏的滑块上。"
+    },
+    {
+      "Key": "FACEGEN_Library_Save_Header",
+      "Text": "保存当前显示的人脸"
+    },
+    {
+      "Key": "FACEGEN_Library_Save_Header_TT",
+      "Text": "保存面部的每个字段、其FaceGen系数（以便其他游戏可以重建它）以及其颜色作为游戏值。"
+    },
+    {
+      "Key": "FACEGEN_Library_Save",
+      "Text": "保存到库"
+    },
+    {
+      "Key": "FACEGEN_Library_Save_TT",
+      "Text": "将文件保存到所选的库中，名称如上所示。现有文件不会被替换，而是会添加一个数字。"
+    },
+    {
+      "Key": "FACEGEN_Library_Export_File",
+      "Text": "导出到文件..."
+    },
+    {
+      "Key": "FACEGEN_Library_Export_File_TT",
+      "Text": "将画面保存到你选择的文件中，以便分享。"
+    },
+    {
+      "Key": "FACEGEN_Library_Saved",
+      "Text": "FaceGen编辑器：将面部图像保存到了{0}。"
+    },
+    {
+      "Key": "FACEGEN_Library_Save_Failed",
+      "Text": "FaceGen编辑器：无法将面部保存到{0}。"
+    },
+    {
+      "Key": "FACEGEN_Library_Shared",
+      "Text": "共享"
+    },
+    {
+      "Key": "FACEGEN_Library_Shared_TT",
+      "Text": "每个项目使用的库 (%LocalAppData%\\Smithbox\\v3\\Data\\Faces)。"
+    },
+    {
+      "Key": "FACEGEN_Library_Project",
+      "Text": "这个项目"
+    },
+    {
+      "Key": "FACEGEN_Library_Project_TT",
+      "Text": "该项目自己的库（<project>\\.smithbox\\Faces），与模组一起保留。"
+    },
+    {
+      "Key": "FACEGEN_Library_List_Header",
+      "Text": "库"
+    },
+    {
+      "Key": "FACEGEN_Library_List_Header_TT",
+      "Text": "点击一张脸来导入它。来自其他游戏的脸会以警告颜色标记。"
+    },
+    {
+      "Key": "FACEGEN_Library_Refresh",
+      "Text": "刷新"
+    },
+    {
+      "Key": "FACEGEN_Library_Open_Folder",
+      "Text": "打开文件夹"
+    },
+    {
+      "Key": "FACEGEN_Library_Import_File",
+      "Text": "从文件导入..."
+    },
+    {
+      "Key": "FACEGEN_Library_Import_File_TT",
+      "Text": "从任意位置选择要导入的人脸文件。"
+    },
+    {
+      "Key": "FACEGEN_Library_Load_Failed",
+      "Text": "FaceGen编辑器：无法读取{0}：{1}"
+    },
+    {
+      "Key": "FACEGEN_Library_Not_Face_File",
+      "Text": "不是Smithbox的面部文件"
+    },
+    {
+      "Key": "FACEGEN_Library_Newer_Version",
+      "Text": "由更新的 Smithbox 版本 {0} 制作"
+    },
+    {
+      "Key": "FACEGEN_Library_Filter_Hint",
+      "Text": "按名称或游戏筛选"
+    },
+    {
+      "Key": "FACEGEN_Library_Empty",
+      "Text": "此处尚未保存任何角色面孔。"
+    },
+    {
+      "Key": "FACEGEN_Library_Unreadable",
+      "Text": "无法阅读"
+    },
+    {
+      "Key": "FACEGEN_Library_Import_Header",
+      "Text": "导入“{0}”"
+    },
+    {
+      "Key": "FACEGEN_Library_Import_Header_TT",
+      "Text": "选择要从文件中提取的内容，然后应用到当前显示的人脸，或添加为新人脸。"
+    },
+    {
+      "Key": "FACEGEN_Library_From",
+      "Text": "来自 {0} {1} {2}，已保存 {3}"
+    },
+    {
+      "Key": "FACEGEN_Library_Other_Game",
+      "Text": "来自 {0}：形状被适配到该游戏的滑块上，颜色通过它们的范围进行转换。部分内容未被继承。"
+    },
+    {
+      "Key": "FACEGEN_Library_Other_Param",
+      "Text": "来自 {0}：该形状已适配到此参数的滑块上。"
+    },
+    {
+      "Key": "FACEGEN_Import_Shape",
+      "Text": "形状与纹理"
+    },
+    {
+      "Key": "FACEGEN_Import_Shape_TT",
+      "Text": "FaceGen滑块（或模式）、年龄、性别、漫画风格和不对称性。"
+    },
+    {
+      "Key": "FACEGEN_Import_Colours",
+      "Text": "颜色与数量"
+    },
+    {
+      "Key": "FACEGEN_Import_Colours_TT",
+      "Text": "皮肤、头发、眼睛和妆容的颜色，以及光泽度和发色深度等参数。来自另一款游戏，这些参数通过每个字段的游戏值进行转换。"
+    },
+    {
+      "Key": "FACEGEN_Import_Parts",
+      "Text": "部件"
+    },
+    {
+      "Key": "FACEGEN_Import_Parts_TT",
+      "Text": "头发、胡须、眉毛、眼睛、头部及类似部件。"
+    },
+    {
+      "Key": "FACEGEN_Import_Parts_Other_Game_TT",
+      "Text": "零件编号指的是另一款游戏中的不同型号，因此零件仅在同一款游戏中进口。"
+    },
+    {
+      "Key": "FACEGEN_Import_Other",
+      "Text": "其他字段"
+    },
+    {
+      "Key": "FACEGEN_Import_Other_TT",
+      "Text": "每个其他字段（标志、身体比例等）。仅来自同一游戏和参数。"
+    },
+    {
+      "Key": "FACEGEN_Import_Apply",
+      "Text": "应用到此人脸"
+    },
+    {
+      "Key": "FACEGEN_Import_Apply_TT",
+      "Text": "将文件中选定的部分一次性写入到显示的界面中。"
+    },
+    {
+      "Key": "FACEGEN_Import_New",
+      "Text": "导入为新面孔"
+    },
+    {
+      "Key": "FACEGEN_Import_New_TT",
+      "Text": "在下一个空闲的ID处，根据文件的值添加一个显示该面孔的副本，并以文件名称命名，作为一步撤销操作。"
+    },
+    {
+      "Key": "FACEGEN_Import_Note_Copied",
+      "Text": "已复制 {0} 个字段。"
+    },
+    {
+      "Key": "FACEGEN_Import_Note_Parts_Skipped",
+      "Text": "未更改的部件：面部来自 {0}。"
+    },
+    {
+      "Key": "FACEGEN_Import_Note_Other_Skipped",
+      "Text": "其他字段保持不变：该角色来自另一款游戏或参数。"
+    },
+    {
+      "Key": "FACEGEN_Import_Note_Colours_Converted",
+      "Text": "颜色转换自{0}的范围。皮肤颜色在某些游戏中表现不同（DS3和BB会添加它；ER会通过它调整色调），因此请检查。"
+    },
+    {
+      "Key": "FACEGEN_Import_Note_No_Shape",
+      "Text": "未导入形状：文件或此游戏没有可用于重建形状的 FaceGen 模型。"
+    },
+    {
+      "Key": "FACEGEN_Import_Note_Other_Model",
+      "Text": "形状未导入：该文件是用不同的FaceGen模型制作的。"
+    },
+    {
+      "Key": "FACEGEN_Import_Note_Fitted",
+      "Text": "从{0}中获得的形状：错误{1}（0是精确的；一个字节步长约为0.08）。"
+    },
+    {
+      "Key": "FACEGEN_Import_Note_Fitted_Texture",
+      "Text": "从{0}获取的形状和纹理存在错误{1}和{2}（0表示完全匹配；一个字节的步长约为0.08）。"
+    },
+    {
+      "Key": "FACEGEN_Import_Note_Poor_Fit",
+      "Text": "此游戏创建器的滑块无法精确生成该人脸（此处的范围较窄），因此使用了最接近的人脸。"
+    },
+    {
+      "Key": "FACEGEN_Import_Note_Nothing",
+      "Text": "没有变化：面部已经具有这些数值。"
+    },
+    {
+      "Key": "FACEGEN_Action_Import",
+      "Text": "导入 {0}（角色 {1}）"
+    },
+    {
+      "Key": "FACEGEN_Camera_Header",
+      "Text": "摄像机"
+    },
+    {
+      "Key": "FACEGEN_Camera_Header_TT",
+      "Text": "将头部或身体进行帧化处理，并从预设角度进行查看。"
+    },
+    {
+      "Key": "FACEGEN_Camera_Angle",
+      "Text": "相机角度"
+    },
+    {
+      "Key": "FACEGEN_Camera_Front",
+      "Text": "前面"
+    },
+    {
+      "Key": "FACEGEN_Camera_ThreeQuarter",
+      "Text": "3/4"
+    },
+    {
+      "Key": "FACEGEN_Camera_Profile",
+      "Text": "配置文件"
+    },
+    {
+      "Key": "FACEGEN_Camera_Back",
+      "Text": "背面"
+    },
+    {
+      "Key": "FACEGEN_Camera_Turntable",
+      "Text": "转盘"
+    },
+    {
+      "Key": "FACEGEN_Camera_Turntable_TT",
+      "Text": "缓慢旋转相机围绕头部（或身体，在“帧身体”之后）。在开启状态下，它控制相机。"
+    },
+    {
+      "Key": "FACEGEN_Camera_Turntable_Speed",
+      "Text": "速度：%.0f°/秒"
+    },
+    {
+      "Key": "FACEGEN_References_Users",
+      "Text": "由 {0} 使用"
+    },
+    {
+      "Key": "FACEGEN_References_Users_TT",
+      "Text": "指向此面孔的角色行（CharaInitParam的npcPlayerFaceGenId）：NPC玩家、入侵者及类似角色。"
+    },
+    {
+      "Key": "FACEGEN_References_None",
+      "Text": "没有角色佩戴此面部表情。"
+    },
+    {
+      "Key": "FACEGEN_References_Link_TT",
+      "Text": "在参数编辑器中显示该行。"
+    },
+    {
+      "Key": "FACEGEN_References_Link_Dress_TT",
+      "Text": "在参数编辑器中显示该行。右键单击可预览此角色着装后的人脸。"
+    },
+    {
+      "Key": "FACEGEN_References_Dress",
+      "Text": "以这种搭配预览"
+    },
+    {
+      "Key": "FACEGEN_References_Dress_TT",
+      "Text": "使用此行中的装备来设置视口角色的外观（使用“角色预览工具”的CharaInitParam选项），以便面部能够显示游戏中的头盔和头罩面具。"
+    },
+    {
+      "Key": "FACEGEN_References_Undress",
+      "Text": "预览版空白"
+    },
+    {
+      "Key": "FACEGEN_References_Dressed",
+      "Text": "（已预览）"
+    },
+    {
+      "Key": "FACEGEN_References_Other_Param",
+      "Text": "角色指向{0}，因此没有行使用此参数的面。"
+    },
+    {
+      "Key": "FACEGEN_References_Missing",
+      "Text": "缺失的面孔({0})"
+    },
+    {
+      "Key": "FACEGEN_References_Missing_TT",
+      "Text": "这些行指向一个不存在的面。箭头显示了它们所指的面ID。"
+    },
+    {
+      "Key": "FACEGEN_Properties_Show_Internal_Names",
+      "Text": "显示内部名称"
+    },
+    {
+      "Key": "FACEGEN_Properties_Show_Internal_Names_TT",
+      "Text": "显示每个字段的内部名称（如 faceGeoData19），而不是其社区名称或面部生成标签。"
+    },
+    {
+      "Key": "FACEGEN_Properties_Randomise_TT",
+      "Text": "{0}，使用随机化工具的当前选项和种子。撤销一步。"
+    },
+    {
+      "Key": "FACEGEN_Properties_Revert",
+      "Text": "将脸恢复到原版状态"
+    },
+    {
+      "Key": "FACEGEN_Properties_Revert_TT",
+      "Text": "将显示脸部的每个值恢复为其原版值，作为一步撤销操作。"
+    },
+    {
+      "Key": "FACEGEN_Properties_Revert_No_Vanilla_TT",
+      "Text": "这张脸不在原版游戏中，因此没有可以回到的原版值。"
+    },
+    {
+      "Key": "FACEGEN_List_Duplicate",
+      "Text": "复制已选内容"
+    },
+    {
+      "Key": "FACEGEN_List_Duplicate_TT",
+      "Text": "使用参数编辑器的复制选项复制选定的面。\n\n快捷方式：{0}"
+    },
+    {
+      "Key": "FACEGEN_List_Delete",
+      "Text": "删除所选内容"
+    },
+    {
+      "Key": "FACEGEN_List_Delete_TT",
+      "Text": "删除选定的脸。\n\n快捷方式：{0}"
+    },
+    {
+      "Key": "FACEGEN_List_Usage",
+      "Text": "显示"
+    },
+    {
+      "Key": "FACEGEN_Open_In_Param_Editor_TT",
+      "Text": "在参数编辑器中打开显示的脸的行。"
+    },
+    {
+      "Key": "FACEGEN_Viewport_Frame_Face_TT",
+      "Text": "将摄像机移动到框选头部位置。"
+    },
+    {
+      "Key": "FACEGEN_Viewport_Frame_Body_TT",
+      "Text": "将摄像机移动到框选整个身体。"
+    },
+    {
+      "Key": "FACEGEN_Viewport_Camera_Angle_TT",
+      "Text": "从{0}角度查看角色。"
+    },
+    {
+      "Key": "FACEGEN_Viewport_Turntable_Speed_TT",
+      "Text": "转盘转动的速度，以每秒度为单位。"
+    }
+  ]
+}

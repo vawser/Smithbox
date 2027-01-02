@@ -1,0 +1,88 @@
+{
+  "Param": "MENU_OFFSCR_REND_PARAM_ST",
+  "Type": "MENU_OFFSCR_REND_PARAM_ST",
+  "Name": "MENU_OFFSCR_REND_PARAM_ST",
+  "Description": "菜单离屏模型渲染的摄像机和光照。游戏按渲染类型选择固定行ID：0角色创建预览（全身，也包括裸体和第二预览），1角色创建特写摄像机，2状态界面全身，3排名全身，10角色创建面部网格，11“KickFace”肖像，12和15状态界面面部，13排名面部，14记号面部，20个人资料肖像。",
+  "Fields": [
+    {
+      "Field": "camAtPosX",
+      "Name": "相机目标X坐标",
+      "Description": "摄像机所看的X点，以模型空间中的米为单位。"
+    },
+    {
+      "Field": "camAtPosY",
+      "Name": "相机目标 Y 轴。",
+      "Description": "摄像机所视点的高度，以模型空间中的米为单位。原版为0.85-0.98适用于身体视图，约1.55适用于面部视图。"
+    },
+    {
+      "Field": "camAtPosZ",
+      "Name": "相机目标Z",
+      "Description": "摄像机注视点的Z坐标，以模型空间中的米为单位。"
+    },
+    {
+      "Field": "camDist",
+      "Name": "相机距离",
+      "Description": "从相机到目标点的起始距离，以米为单位。"
+    },
+    {
+      "Field": "camRotX",
+      "Name": "相机俯角",
+      "Description": "相机围绕目标开始的垂直角度，以度为单位。"
+    },
+    {
+      "Field": "camRotY",
+      "Name": "相机俯仰",
+      "Description": "相机围绕目标开始的水平角度，以度为单位。"
+    },
+    {
+      "Field": "camFov",
+      "Name": "相机视野",
+      "Description": "相机视野范围，以度为单位。"
+    },
+    {
+      "Field": "camDistMin",
+      "Name": "相机距离：最小值",
+      "Description": "玩家能进行的最近的缩放距离，以米为单位。缩放输入被限制在最小值和最大值之间。"
+    },
+    {
+      "Field": "camDistMax",
+      "Name": "相机距离：最大值",
+      "Description": "玩家可以放大相机的最远距离，以米为单位。"
+    },
+    {
+      "Field": "camRotXMin",
+      "Name": "相机俯角：最小值",
+      "Description": "玩家可以将相机转动的最低角度，以度为单位。角度输入被限制在最小值和最大值之间；偏航转动是自由的。"
+    },
+    {
+      "Field": "camRotXMax",
+      "Name": "相机俯角：最大值",
+      "Description": "玩家可以将相机旋转到的最高角度，以度为单位。"
+    },
+    {
+      "Field": "GparamID",
+      "Name": "GPARAM ID",
+      "Description": "用于此渲染的绘制参数（GPARAM）已设置。"
+    },
+    {
+      "Field": "envTexId",
+      "Name": "环境地图ID",
+      "Description": "用于反射的环境地图纹理，加载为GILM<ID>_rem（4位数字）。"
+    },
+    {
+      "Field": "Grapm_ID_forPS4",
+      "Name": "GPARAM ID：PS4",
+      "Description": "在PS4上使用的GPARAM ID。在PC上不读取。"
+    },
+    {
+      "Field": "Grapm_ID_forXB1",
+      "Name": "GPARAM ID：Xbox One",
+      "Description": "在Xbox One上使用了GPARAM ID。在PC上未读取。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

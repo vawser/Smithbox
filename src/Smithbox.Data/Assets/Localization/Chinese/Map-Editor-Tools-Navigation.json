@@ -1,0 +1,2968 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Navigation_Header",
+      "Text": "导航"
+    },
+    {
+      "Key": "MAP_ToolWindow_View_Toggle_Navigation",
+      "Text": "导航编辑器"
+    },
+    {
+      "Key": "MAP_Navigation_Unsupported_Game",
+      "Text": "此工具支持《艾尔登法环》《黑夜君临》《The Duskbloods》《装甲核心 VI》《黑暗之魂 III》《血源诅咒》《只狼》《恶魔之魂》《黑暗之魂》《黑暗之魂 重制版》和《黑暗之魂 II》（包括 SOTFS）。"
+    },
+    {
+      "Key": "MAP_Navigation_Description",
+      "Text": "查看、编辑、生成和检查加载地图的导航数据：即角色用于路径寻找的导航网格以及它们之间的连接方式。从覆盖选项卡开始，该选项卡在视口中绘制导航网格；编辑选项卡则针对所绘制的导航网格进行操作。新建导航网格的典型工作流程是：首先选择模型（生成），然后缝合，接着设置门点，最后检查。"
+    },
+    {
+      "Key": "MAP_Navigation_No_Maps",
+      "Text": "未加载任何地图。"
+    },
+    {
+      "Key": "MAP_Navigation_No_Nva",
+      "Text": "此地图的NVA未加载，因此没有导航数据可以显示或编辑。"
+    },
+    {
+      "Key": "MAP_Navigation_No_Havok",
+      "Text": "由于跳过 Havok 加载，无法读取此地图的导航网格文件。请启用 Havok 加载并重新加载地图。"
+    },
+    {
+      "Key": "MAP_Navigation_Not_Checked",
+      "Text": "点击“验证”以检查此地图。"
+    },
+    {
+      "Key": "MAP_Navigation_Map_Header",
+      "Text": "地图"
+    },
+    {
+      "Key": "MAP_Navigation_Map_Header_TT",
+      "Text": "每个标签页加载的地图都能正常工作。"
+    },
+    {
+      "Key": "MAP_Navigation_Map_TT",
+      "Text": "每个标签页加载的地图都能正常工作。当导航网格跨越不同地图时，会使用相邻且已加载的地图（如Stitch和Check）；否则，每个NVC文件仅使用此地图的一侧。"
+    },
+    {
+      "Key": "MAP_Navigation_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_Navigation_Actions_Header_TT",
+      "Text": "检查地图，或清除结果。"
+    },
+    {
+      "Key": "MAP_Navigation_Validate",
+      "Text": "验证"
+    },
+    {
+      "Key": "MAP_Navigation_Validate_TT",
+      "Text": "如果需要，读取地图的navmesh文件和NVC文件，并进行检查。然后会在后台检查地图的原始数据，以标记游戏文件中也存在的問題。"
+    },
+    {
+      "Key": "MAP_Navigation_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "MAP_Navigation_Clear_TT",
+      "Text": "清除结果。"
+    },
+    {
+      "Key": "MAP_Navigation_Summary_Header",
+      "Text": "摘要"
+    },
+    {
+      "Key": "MAP_Navigation_Summary_Header_TT",
+      "Text": "地图导航数据所包含的内容。"
+    },
+    {
+      "Key": "MAP_Navigation_Summary_Navmeshes",
+      "Text": "NVA：{0}个导航网格条目，用于{1}个模型（{2}个没有面的占位符，{3}个分成四份）。"
+    },
+    {
+      "Key": "MAP_Navigation_Summary_Files",
+      "Text": "Navmesh文件：{0}，其中n集合中包含{1}个面（及其四分之一部分），o集合中包含{2}个。"
+    },
+    {
+      "Key": "MAP_Navigation_Summary_Connectors",
+      "Text": "在地图中：{0} 个连接器，{1} 个连接。"
+    },
+    {
+      "Key": "MAP_Navigation_Summary_Nvc",
+      "Text": "通往相邻地图：{0} 个 NVC 文件，{1} 条连接。"
+    },
+    {
+      "Key": "MAP_Navigation_Summary_Uid",
+      "Text": "地图UID {0}。导航网格文件及其名称ID是根据 {1} 命名的。"
+    },
+    {
+      "Key": "MAP_Navigation_Issues_Header",
+      "Text": "问题"
+    },
+    {
+      "Key": "MAP_Navigation_Issues_Header_TT",
+      "Text": "与游戏文件相比的规则违反情况。错误是游戏文件永远不会出现的状况；警告是少数游戏文件也会出现的异常情况。"
+    },
+    {
+      "Key": "MAP_Navigation_Issues_None_New",
+      "Text": "没有新问题。"
+    },
+    {
+      "Key": "MAP_Navigation_Issues_Counts",
+      "Text": "{0} 个新错误，{1} 个新警告。"
+    },
+    {
+      "Key": "MAP_Navigation_Baseline_Running",
+      "Text": "正在检查原版数据..."
+    },
+    {
+      "Key": "MAP_Navigation_Baseline_Failed",
+      "Text": "无法检查原始数据，因此没有问题被标记为继承：{0}"
+    },
+    {
+      "Key": "MAP_Navigation_Baseline_Inherited",
+      "Text": "{0} 个问题也存在于原版游戏文件中。"
+    },
+    {
+      "Key": "MAP_Navigation_Show_Inherited",
+      "Text": "显示继承的问题"
+    },
+    {
+      "Key": "MAP_Navigation_Show_Inherited_TT",
+      "Text": "同时列出原版游戏文件存在的问题。一些原版NVC文件将开放世界_00图块与_10图块配对，但无法匹配一侧当前的导航网格。"
+    },
+    {
+      "Key": "MAP_Navigation_Column_Severity",
+      "Text": "严重程度"
+    },
+    {
+      "Key": "MAP_Navigation_Column_File",
+      "Text": "文件"
+    },
+    {
+      "Key": "MAP_Navigation_Column_Issue",
+      "Text": "问题"
+    },
+    {
+      "Key": "MAP_Navigation_Severity_Error",
+      "Text": "错误"
+    },
+    {
+      "Key": "MAP_Navigation_Severity_Warning",
+      "Text": "警告"
+    },
+    {
+      "Key": "MAP_Navigation_Severity_Inherited",
+      "Text": "继承"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NvaMissing",
+      "Text": "地图中没有NVA。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_MapUidMissing",
+      "Text": "该NVA没有地图UID（第11节）。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_OEntryUnpaired",
+      "Text": "o 条目 {0}（模型 {1}）没有 NameID 比其小 2,000,000,000 的同模型 n 条目。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NameIdRule",
+      "Text": "在位置{0}的n条目具有NameID {1}，但游戏文件显示的是{2}。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NameIdDuplicate",
+      "Text": "名称ID {0} 被多个navmesh条目使用。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_FaceDataIndex",
+      "Text": "Navmesh {0} 具有 FaceDataIndex {1}。它应该为 {2}，即该条目之前的总面数。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_FaceCountMismatch",
+      "Text": "导航网格 {0} 的 FaceCount 为 {1}，但其文件 {2} 中有 {3} 个面。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_MeshMissing",
+      "Text": "Navmesh {0} 有面，但其文件 {1} 不在 nvmhktbnd 中。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_PlaceholderHasFaces",
+      "Text": "Navmesh {0} 被标记为占位符（Unk4C = 1），但具有 {1} 个面。游戏会跳过占位符条目，因此该网格永远不会加载。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_ModelIdName",
+      "Text": "Navmesh {0} 具有 ModelID {1}，但其文件 {2} 中不包含它。游戏通过地图名称后的6位数字来查找文件。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_QuarterIgnored",
+      "Text": "导航网格 {0} 在 Unk50 中指定了四分块 {1}，但游戏只从版本 4 的导航网格区段中读取四分块（此导航网格版本为 {2}）。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_BinderIdRange",
+      "Text": "该文件具有绑定器ID {0}，游戏将其识别为 {1}，但其名称显示为 {2}。游戏根据ID设置，n 10000-19999，o 20000-29999，quarter k 40000 + 1000k。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_GateNodeNavmeshIndex",
+      "Text": "navmesh的网关节点{0}指的是navmesh索引{1}，但存在{2}个条目。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NodeBankNavmeshMissing",
+      "Text": "节点库 {0} 列出了 navmesh 的 {1} 面，但并未在 NVA 中。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NodeBankFaceRange",
+      "Text": "节点库 {0} 列出了导航网格 {1} 的面 {2}，而该导航网格共有 {3} 个面。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_MediatorMissing",
+      "Text": "该文件有{0}个面，但没有查询中介器，而游戏文件总是有查询中介器的。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_CostGraphMismatch",
+      "Text": "该文件的成本图与其网格不匹配：{0}。游戏是根据面的簇来构建它的。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_ConnectorNavmeshMissing",
+      "Text": "连接器指的是navmesh {0}，它不在{1}中。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_ConnectionFaceRange",
+      "Text": "一条连接引用了导航网格 {0} 的面 {1}，而该导航网格共有 {2} 个面。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_ConnectionEdgeNotOnFace",
+      "Text": "连接指的是navmesh {0}的面{1}的边{2}，但这并不是该面的边之一。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NvcMapUid",
+      "Text": "{0}的UID为{1}，但该地图的NVA有{2}。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NvcNameOrder",
+      "Text": "文件名称在{1}之前为{0}，但游戏只要求先提供地图ID较小的名称，因此该文件从未加载。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NvcNotRequested",
+      "Text": "{0} 和 {1} 不是相邻图块，而开放世界图块只会请求周围 8 个图块的 NVC 文件。"
+    },
+    {
+      "Key": "MAP_Navigation_Tab_Overlay",
+      "Text": "叠加"
+    },
+    {
+      "Key": "MAP_Navigation_Tab_Face_Data",
+      "Text": "面部数据"
+    },
+    {
+      "Key": "MAP_Navigation_Tab_Links",
+      "Text": "链接"
+    },
+    {
+      "Key": "MAP_Navigation_Tab_Stitch",
+      "Text": "缝线"
+    },
+    {
+      "Key": "MAP_Navigation_Tab_Check",
+      "Text": "检查"
+    },
+    {
+      "Key": "MAP_Navigation_View_Description",
+      "Text": "覆盖层绘制的内容：在视口上方绘制一组地图导航网格，其面由面数据着色，边由它们所连接的对象着色，以及其跳跃和梯级链接及门节点。覆盖层和该组内容都显示在标签上方。其他标签则编辑所绘制的组。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Data_Description",
+      "Text": "检查在视口中选取的面部，并通过输入或绘制覆盖来改变面部的数据。"
+    },
+    {
+      "Key": "MAP_Navigation_Links_Description",
+      "Text": "在导航网格的两个面之间添加链接（跳跃、梯子和掉落链接），并编辑或移除所选面的链接。"
+    },
+    {
+      "Key": "MAP_Navigation_Picked_Links_Header",
+      "Text": "拾取面的链接"
+    },
+    {
+      "Key": "MAP_Navigation_Picked_Links_Header_TT",
+      "Text": "所选面部的用户边缘：每个边缘的走向、其被阻挡的标志和边缘数据，以及移除链接。每次更改都相当于一步撤销。"
+    },
+    {
+      "Key": "MAP_Navigation_Picked_Links_Face",
+      "Text": "面对{0}的{1}：有{2}个用户边缘。"
+    },
+    {
+      "Key": "MAP_Navigation_Viewport_Header",
+      "Text": "视口"
+    },
+    {
+      "Key": "MAP_Navigation_Viewport_Header_TT",
+      "Text": "视口显示的内容以及点击视口所产生的影响，无论哪个标签页打开：覆盖层、视口模式、选中的面和模型，以及等待提交的顶点编辑。"
+    },
+    {
+      "Key": "MAP_Navigation_Overlay_Off",
+      "Text": "叠加层已关闭。请勾选选项卡上方的“显示叠加层”以绘制它。"
+    },
+    {
+      "Key": "MAP_Navigation_Mode_None",
+      "Text": "在视口中单击会照常选择地图对象。"
+    },
+    {
+      "Key": "MAP_Navigation_Mode_Pick",
+      "Text": "在视口中点击会选取面（面数据和链接选项卡）。"
+    },
+    {
+      "Key": "MAP_Navigation_Mode_Paint",
+      "Text": "在视口内拖动会绘制面部数据（面部数据选项卡）。"
+    },
+    {
+      "Key": "MAP_Navigation_Mode_Links",
+      "Text": "在视口中单击会添加链接（“链接”选项卡）。"
+    },
+    {
+      "Key": "MAP_Navigation_Mode_Gates",
+      "Text": "在视口中点击并移动大门（大门选项卡）。"
+    },
+    {
+      "Key": "MAP_Navigation_Mode_Vertex_Edit",
+      "Text": "当按住左鼠标按钮时，视口画笔会移动导航网格顶点（编辑选项卡）。点击不会选中。"
+    },
+    {
+      "Key": "MAP_Navigation_Mode_No_Overlay",
+      "Text": "{0} 覆盖层已关闭，因此无需操作。勾选“显示覆盖层”，或停止该模式。"
+    },
+    {
+      "Key": "MAP_Navigation_Mode_Stop_TT",
+      "Text": "停止此模式，使单击重新用于选择地图对象。拾取的面仍保持拾取状态，顶点编辑仍保持待提交。"
+    },
+    {
+      "Key": "MAP_Navigation_Picked_Status",
+      "Text": "选择：{1} 中的 {0} 面（模型 {2:D6}）。"
+    },
+    {
+      "Key": "MAP_Navigation_Picked_Clear_TT",
+      "Text": "清除选中的面部。"
+    },
+    {
+      "Key": "MAP_Navigation_Model_Status",
+      "Text": "选中：模型 {0:D6}（模型选项卡）。"
+    },
+    {
+      "Key": "MAP_Navigation_Model_Clear_TT",
+      "Text": "清除所选模型。"
+    },
+    {
+      "Key": "MAP_Navigation_Pending_Status",
+      "Text": "{0} 个位于 {1} 的 navmesh 文件中有未提交的顶点编辑。请在编辑选项卡中提交或丢弃它们。"
+    },
+    {
+      "Key": "MAP_Navigation_Check_Status_Clean",
+      "Text": "检查：没有新问题。"
+    },
+    {
+      "Key": "MAP_Navigation_Check_Status",
+      "Text": "检查：{0} 个新错误，{1} 个新警告（检查标签页）。"
+    },
+    {
+      "Key": "MAP_Navigation_Check_Status_Stale",
+      "Text": "检查后已有编辑。请重新验证。"
+    },
+    {
+      "Key": "MAP_Navigation_Check_Stale",
+      "Text": "此检查后，地图的导航数据被编辑了。点击“验证”以再次检查；在此之前，前往某个问题区域可能会进入错误的方向。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_Go_To_TT",
+      "Text": "前往这个问题：绘制其集合，然后选择其面，选择其门（门选项卡）或选择其模型，并在视口中框选它。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_Go_To_Missing",
+      "Text": "Navmesh {0} 不再在地图中。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_Go_To_Gate",
+      "Text": "已选择导航网格 {1} 的门 {0}。“门”选项卡中列出了该门。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_Go_To_Face",
+      "Text": "选择了{1}的{0}面。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_Go_To_Navmesh",
+      "Text": "选定的模型 {1:D6}（导航网格 {0}）。"
+    },
+    {
+      "Key": "MAP_Navigation_Help_Overlay",
+      "Text": "1. 勾选选项卡上方的显示覆盖层，并选择 n 或 o 设置。\n2. 开启或关闭层：面、边缘、链接和门。每条线层都显示其颜色。\n3. 其他选项卡编辑叠加内容。视口过滤器菜单中的导航网格过滤器也会显示或隐藏叠加内容。"
+    },
+    {
+      "Key": "MAP_Navigation_Help_Regenerate",
+      "Text": "1. 启用 Havok 和碰撞加载来加载地图；如果需要连接其 NVC 文件，还要加载相邻地图。\n2. 选择选项（默认选项适用于原版地图：保留其导航网格可达的区域、模型、面数据和链接），然后单击“重新生成地图”。n 和 o 设置即“模型”选项卡中的“生成”设置。\n3. 完成后，通过叠加层检查结果，然后单击“检查”选项卡中的“验证”。\n整个重新生成过程是一次撤销步骤。保存地图会写入 NVA、导航网格绑定包和已更改的 NVC 文件。"
+    },
+    {
+      "Key": "MAP_Navigation_Help_Models",
+      "Text": "1. 生成：在视口中选择碰撞部分或资产（需加载地图的碰撞数据），在部分上勾选“阻挡”以进行绕行，选择目标，然后点击生成。\n2. 或者复制一个模型，通过偏移移动，或者删除一个模型，这会留下一个占位符。\n3. 然后点击“Stitch”模型以将新模型连接到其相邻模型。\n每次编辑都是一次撤销步骤。保存地图会写入文件。"
+    },
+    {
+      "Key": "MAP_Navigation_Help_Stitch",
+      "Text": "需要覆盖层。\n1. 选择范围：绘制的集合、被选中角色的导航网格，或选定的模型。\n2. 查找列出损坏的连接和新的配对。目前没有任何变化。\n3. 应用操作会将更改视为一个撤销步骤。当更新门处于开启状态时，它还会重新构建已更改对的门。\n每个组件都是单独缝制的：在标签上方选择n和o，然后再次点击查找。"
+    },
+    {
+      "Key": "MAP_Navigation_Help_Gates",
+      "Text": "需要覆盖层。\n1. 勾选“选择并移动大门”，然后点击面部或大门标记来选择其导航网格。\n在连接发生变化后重建其大门，或者手动添加、移除和拖动大门。\n在移动其顶点后重新计算其成本。\n这些门会加入一个地图的导航网格，用于游戏的远程路径查找。它们从不跨越地图。"
+    },
+    {
+      "Key": "MAP_Navigation_Help_Links",
+      "Text": "需要叠加层。\n1. 勾选“添加链接”，并设置“双向”和边数据（跳跃、下落）。\n2. 单击链接起始的面，然后单击其通往的面。\n3. 拾取一个面以查看、阻挡或移除其链接。\n在《黑暗之魂 III》《血源诅咒》和《只狼》中，链接改为用户边设置：在边缘处和落点处各有一个框，可位于任意导航网格上。"
+    },
+    {
+      "Key": "MAP_Navigation_Help_FaceData",
+      "Text": "需要覆盖层。\n1. 点击选择并点击一个面以查看其数据和边缘，然后输入一个新值。\n2. 或者勾选“Paint”，选择“Set”，添加位或移除位并指定一个值（位，或图例条目的“Use”），然后将值拖动到面身上。\n每笔操作都是一次撤销步骤。面部数据不会改变索引，因此连接保持有效。"
+    },
+    {
+      "Key": "MAP_Navigation_Help_Edit",
+      "Text": "需要覆盖层。\n1. 点击开始导航网格编辑，选择刷子模式（上升、下降、拖动或平滑）及其半径，然后将鼠标移动到绘制的导航网格上：球体会显示刷子的覆盖范围。\n2. 按住左键进行刷涂。按住期间，分别进行上升、下降和平滑操作；拖动鼠标时，会将顶点滑动到刷子下方。\n3. “Commit Changes”会将移动的顶点作为一个撤销步骤写入；“Discard Changes”会恢复它们。在此之前，它们会保留在任何标签页上处于待处理状态。\n移动外部边缘后，再次缝合。进行大范围移动后，重新计算门的成本。"
+    },
+    {
+      "Key": "MAP_Navigation_Help_Check",
+      "Text": "1. 验证功能会根据游戏文件遵循的规则检查地图，然后后台将结果与原版文件进行比较。\n2. 项目中存在新的问题；原始文件中也存在继承的问题。\n3. 点击一个问题以进入其导航网格、面部或大门。\n编辑后再次验证。标题会显示结果是否过时。\n在《艾尔登法环》游戏中，exe文件具有调试开关Game.Navimesh.DisableNvc和Game.Navimesh.DisableNavimesh。使用能够打开调试菜单的工具，关闭和开启NVC可以区分跨地图编辑和地图内编辑的效果。"
+    },
+    {
+      "Key": "MAP_Navigation_Glossary_Header",
+      "Text": "术语表"
+    },
+    {
+      "Key": "MAP_Navigation_Glossary_TT",
+      "Text": "标签页使用的导航术语。"
+    },
+    {
+      "Key": "MAP_Navigation_Glossary_Navmesh",
+      "Text": "导航网格"
+    },
+    {
+      "Key": "MAP_Navigation_Glossary_Navmesh_Text",
+      "Text": "用于路径查找的表面字符：由边缘连接的面（多边形）。地图的NVA文件列出了其导航网格，每个模型和设置对应一个条目。这些网格本身是地图的nvmhktbnd绑定器中的Havok文件。"
+    },
+    {
+      "Key": "MAP_Navigation_Glossary_Sets",
+      "Text": "n和o集合"
+    },
+    {
+      "Key": "MAP_Navigation_Glossary_Sets_Text",
+      "Text": "大多数游戏会为每个模型保存两个导航网格：n 供普通体型角色使用，o 供超大型角色使用（《艾尔登法环》的 exe 将其标为 Huge；其通行高度可达 5.1 米，而 n 为 1.53 米）。o 组通常面数较少。每组有各自的连接和链接，并单独编辑。游戏通过 NameID（前缀 0/1 为 n，2/3 为 o）和文件在 nvmhktbnd 中的 ID（10000 号段为 n，20000 号段为 o）识别各组，而不是通过文件名。《装甲核心 VI》只有 n 组。"
+    },
+    {
+      "Key": "MAP_Navigation_Glossary_NameID",
+      "Text": "名称ID"
+    },
+    {
+      "Key": "MAP_Navigation_Glossary_NameID_Text",
+      "Text": "连接、大门和节点库用于导航网格的ID。游戏根据规则分配n个NameID（基于它们在列表中的位置或模型ID，具体取决于游戏）。一个o条目会重复其n个NameID加上一个固定偏移量（在《艾尔登法环》中为2,000,000,000）。"
+    },
+    {
+      "Key": "MAP_Navigation_Glossary_Placeholder",
+      "Text": "占位符"
+    },
+    {
+      "Key": "MAP_Navigation_Glossary_Placeholder_Text",
+      "Text": "没有面的导航网格条目。一个空闲占位符在两组中都没有面，也没有门，可以容纳生成或复制的模型。移除模型会将其变为占位符。"
+    },
+    {
+      "Key": "MAP_Navigation_Glossary_Quarters",
+      "Text": "季度文件"
+    },
+    {
+      "Key": "MAP_Navigation_Glossary_Quarters_Text",
+      "Text": "一些大型的《艾尔登法环》导航网格被分割为四个q文件，它们的n文件则为空。游戏通过nvmhktbnd中的文件ID（40000 + 1000 × k）以及条目Unk50的高字节来查找四分之一的k。被分割的模型无法移除或复制，拥有它们的地图也无法获得新模型；请在那里使用免费的占位符。\n游戏仅读取导航网格文件名称中地图部分之后的6个模型数字。它不读取地图部分本身，这就是为什么某些_10图块使用其_00图块的名称的原因。"
+    },
+    {
+      "Key": "MAP_Navigation_Glossary_Connections",
+      "Text": "连接（连接器，NVC）"
+    },
+    {
+      "Key": "MAP_Navigation_Glossary_Connections_Text",
+      "Text": "两个导航网格的边界边之间的连接，使路径可以从一个导航网格跨到另一个：地图内使用 NVA 连接器，相邻地图间使用 NVC 文件。没有连接的边界边为开放边。“拼接”选项卡会查找并创建连接。"
+    },
+    {
+      "Key": "MAP_Navigation_Glossary_Links",
+      "Text": "链接（用户边）"
+    },
+    {
+      "Key": "MAP_Navigation_Glossary_Links_Text",
+      "Text": "在一个navmesh的两个面之间跳跃、掉落和使用梯子。每对都是一对用户边缘，分别位于两个面上；一个单向链接的返回边缘被阻塞。边缘数据设定了类型：0x2为跳跃，0x4为掉落，0x10为额外成本。"
+    },
+    {
+      "Key": "MAP_Navigation_Glossary_Gates",
+      "Text": "门节点"
+    },
+    {
+      "Key": "MAP_Navigation_Glossary_Gates_Text",
+      "Text": "地图中两个导航网格的相接点，每个导航网格最多 16 个，每个门都与另一侧的一个门配对。游戏的长距离寻路在门之间移动，使用导航网格内每对门之间存储的行走代价。"
+    },
+    {
+      "Key": "MAP_Navigation_Glossary_Clearance",
+      "Text": "通行高度"
+    },
+    {
+      "Key": "MAP_Navigation_Glossary_Clearance_Text",
+      "Text": "角色可以有多宽才能通过，缓存信息基于navmesh文件中的边缘和顶点进行更新。修改后会重新计算这一数值。"
+    },
+    {
+      "Key": "MAP_Navigation_Glossary_FaceData",
+      "Text": "面部数据"
+    },
+    {
+      "Key": "MAP_Navigation_Glossary_FaceData_Text",
+      "Text": "每个面的一个 32 位值，供寻路读取：不可通行、高代价、熔岩、梯子、门控（运行时开启，例如由门开启）等。“面数据”选项卡会标出已知位的名称，并按值为面上色。"
+    },
+    {
+      "Key": "MAP_Navigation_Glossary_NodeBanks",
+      "Text": "节点银行"
+    },
+    {
+      "Key": "MAP_Navigation_Glossary_NodeBanks_Text",
+      "Text": "在NVA中列出了navmesh面的列表，其中一些带有实体ID。在《艾尔登法环》中，EMEVD 2003[13]可以开启或关闭银行面中不可通过的部分，以阻挡路径，直到事件标志被设置。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Settings_Default",
+      "Text": "{0} 设置（默认）"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Settings_Changed",
+      "Text": "{0} 设置（已更改）"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Select_Under",
+      "Text": "选择模型 {0:D6} 下的碰撞"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Select_Under_TT",
+      "Text": "将视口选择替换为此地图的碰撞部分，其边界与所选模型的导航网格重叠，重叠范围在1米以内。这些是重新生成模型的常用输入。资源未包含在内，需手动添加到选择中。需要加载地图的碰撞数据。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Selected_Under",
+      "Text": "在模型 {1:D6} 中选择了 {0} 个碰撞部分。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Selected_Under_None",
+      "Text": "此地图中没有碰撞部件与模型 {1:D6} 重叠。请检查是否已加载地图碰撞。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Progress_Header",
+      "Text": "进展"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Progress_Header_TT",
+      "Text": "生成过程在后台进行。该条条状图显示当前阶段，而不是剩余时间。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Stage_N",
+      "Text": "正在生成 n 个集合..."
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Stage_O",
+      "Text": "正在生成 o 组..."
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Stage_Files",
+      "Text": "正在构建导航网格文件..."
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Cancel_TT",
+      "Text": "取消此生成。没有任何变化。已经开始的工作在后台完成，其结果被丢弃。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Cancelled",
+      "Text": "制作被取消。没有任何更改。"
+    },
+    {
+      "Key": "MAP_Navigation_Overlay_Header",
+      "Text": "叠加"
+    },
+    {
+      "Key": "MAP_Navigation_Overlay_Header_TT",
+      "Text": "叠加层显示的内容。它绘制在导航网格稍上方，无法被选中。"
+    },
+    {
+      "Key": "MAP_Navigation_Overlay_Show",
+      "Text": "显示覆盖层"
+    },
+    {
+      "Key": "MAP_Navigation_Overlay_Show_TT",
+      "Text": "绘制上述选择的地图的叠加层。首次读取地图的导航网格文件可能需要一些时间。视口过滤器菜单中的导航网格过滤器也可以切换此功能。"
+    },
+    {
+      "Key": "MAP_Navigation_Overlay_Set_N",
+      "Text": "n 集"
+    },
+    {
+      "Key": "MAP_Navigation_Overlay_Set_N_TT",
+      "Text": "n 导航网格（n 文件及其拆分出的 q 文件），即 NVA 条目的前半部分：普通体型角色的地面。"
+    },
+    {
+      "Key": "MAP_Navigation_Overlay_Set_O",
+      "Text": "o 组"
+    },
+    {
+      "Key": "MAP_Navigation_Overlay_Set_O_TT",
+      "Text": "这些o文件，即NVA条目的后半部分：与n相同的底层，用于大型角色（艾尔登法环的exe标签将这一集合称为“巨大”；其清除值达到5.1米，而n为1.53米）。它们通常具有较少的面数。"
+    },
+    {
+      "Key": "MAP_Navigation_Overlay_Opacity",
+      "Text": "面部透明度"
+    },
+    {
+      "Key": "MAP_Navigation_Overlay_Opacity_TT",
+      "Text": "面填充的不透明度。"
+    },
+    {
+      "Key": "MAP_Navigation_Overlay_User_Edges_Without_Target",
+      "Text": "{0} 个用户边缘导致找不到面，因此它们被绘制时没有弧线。"
+    },
+    {
+      "Key": "MAP_Navigation_Layers_Header",
+      "Text": "层"
+    },
+    {
+      "Key": "MAP_Navigation_Layers_Header_TT",
+      "Text": "要绘制的覆盖层的部分及其颜色。"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_Faces",
+      "Text": "面"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_Faces_TT",
+      "Text": "每个面都填充了对应面数据值的颜色。下方的图例列出了这些值。"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_InnerEdges",
+      "Text": "内部边"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_InnerEdges_TT",
+      "Text": "同一导航网格的两个面之间的边缘。在大地图上较为密集。"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_OpenEdges",
+      "Text": "开放边"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_OpenEdges_TT",
+      "Text": "没有连接到另一个导航网格的边界边缘。"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_ConnectedInMap",
+      "Text": "在地图中连接"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_ConnectedInMap_TT",
+      "Text": "该地图中NVA连接器连接的边界边缘与另一个导航网格相连。"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_ConnectedCrossMap",
+      "Text": "已连接到相邻地图"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_ConnectedCrossMap_TT",
+      "Text": "NVC文件与邻近地图中的navmesh连接的边界边缘。"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_UserEdges",
+      "Text": "用户边缘"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_UserEdges_TT",
+      "Text": "跳跃、梯子和掉落链接：边缘，以及通向其表面的弧线。"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_BlockedUserEdges",
+      "Text": "被阻挡的用户边"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_BlockedUserEdges_TT",
+      "Text": "用户边缘也携带了被阻止标志。"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_GateNodes",
+      "Text": "门节点"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_GateNodes_TT",
+      "Text": "NVA的节点与邻居节点的节点配对，以透明钻石标记表示。一个节点及其配对节点共享一个点，因此每个节点都有自己的导航网格中的短标记。"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_GateNodesUnpaired",
+      "Text": "未配对的门节点"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_GateNodesUnpaired_TT",
+      "Text": "没有伙伴的门节点。在游戏的文件中，它们都指向一个已经拥有16个门的导航网格。"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_GateNodesBroken",
+      "Text": "损坏的网关节点"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_GateNodesBroken_TT",
+      "Text": "目标导航网格不存在或未连接到门节点，或者其伙伴节点没有指向回门节点的情况。"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_GateCosts",
+      "Text": "门间代价"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_GateCosts_TT",
+      "Text": "对于在Gates选项卡中选择的navmesh：在其每对门之间画一条可以相互到达的线，并标注以米为单位的成本。"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_RuntimeCuts",
+      "Text": "运行时剪辑"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_RuntimeCuts_TT",
+      "Text": "加载的资产中，其AssetEnvironmentGeometryParam行具有navimeshFlag（障碍、不可通行或高成本）的，以琥珀色填充。游戏在运行时会切割或标记其下的navmesh，并在资产损坏时移除此标记。游戏自身的navmeshes运行在这些资产下方，因此无需从生成的模型中切割出来。只有游戏在绘制集中切割的资产才会显示：navimeshFlagApply类型0会切割n集，类型1会切割o集，类型2会同时切割两者。对于模型已加载的资产，会在每个加载的地图中绘制。"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_FlyingVolume",
+      "Text": "飞行体积"
+    },
+    {
+      "Key": "MAP_Navigation_Layer_FlyingVolume_TT",
+      "Text": "地图飞行导航体积的整体形状（飞行敌人路径通过的.nvvhktbnd），作为轮廓：其底部和顶部外壳以及网格的框架。\n对于地图的每一块区域，地面是地形上方（或屋顶下方）的空气停止下降的地方，而顶部则是该空气的顶端。地形内部或下方的空间，以及形状内部的孔洞，都不会显示。地图每侧最多分为128块区域，因此小细节会被平滑处理。\n从项目的文件中读取，因此显示保存的体积。"
+    },
+    {
+      "Key": "MAP_Navigation_Volume_Read_Failed",
+      "Text": "无法读取{0}的飞行导航卷：{1}"
+    },
+    {
+      "Key": "MAP_Navigation_Legend_Header",
+      "Text": "面部数据"
+    },
+    {
+      "Key": "MAP_Navigation_Legend_Header_TT",
+      "Text": "已绘制面的面数据值及其颜色。游戏导航网格代码读取的位会显示名称；其余仅按值列出。"
+    },
+    {
+      "Key": "MAP_Navigation_Legend_Entry",
+      "Text": "{0} ({1}): {2} 面对"
+    },
+    {
+      "Key": "MAP_Navigation_Legend_No_Flags",
+      "Text": "无标志"
+    },
+    {
+      "Key": "MAP_Navigation_Pick_Header",
+      "Text": "选择"
+    },
+    {
+      "Key": "MAP_Navigation_Pick_Header_TT",
+      "Text": "在视口中单击面以进行检查。"
+    },
+    {
+      "Key": "MAP_Navigation_Pick_Mode",
+      "Text": "在视口中选择面孔"
+    },
+    {
+      "Key": "MAP_Navigation_Pick_Mode_TT",
+      "Text": "当启用时，在视口中的点击会选择所绘制的最近的面部，而不是进行选择。在其他使用所选面部的标签页中保持开启状态；标题栏中的停止按钮可以将其关闭。"
+    },
+    {
+      "Key": "MAP_Navigation_Pick_Needs_Overlay",
+      "Text": "在标签页上方显示覆盖层以选择其外观。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Header",
+      "Text": "面"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Header_TT",
+      "Text": "被选中的脸，其边缘以及每个边缘所指向的内容。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_None",
+      "Text": "未选择面部。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Navmesh",
+      "Text": "Navmesh {0}（模型 {1}），文件 {2}"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Index",
+      "Text": "{1} 的面 {0}：从边 {3} 开始的 {2} 条边"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Point",
+      "Text": "在 {0} 处被选中"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Data",
+      "Text": "面部数据 {0} ({1})"
+    },
+    {
+      "Key": "MAP_Navigation_Edge",
+      "Text": "边缘 {0}（标志 {1}，数据 {2}）：{3}"
+    },
+    {
+      "Key": "MAP_Navigation_Edge_User",
+      "Text": "用户边 {0}（标记 {1}，数据 {2}）：{3}"
+    },
+    {
+      "Key": "MAP_Navigation_Edge_To_Face",
+      "Text": "面对 {0}"
+    },
+    {
+      "Key": "MAP_Navigation_Edge_Open",
+      "Text": "打开"
+    },
+    {
+      "Key": "MAP_Navigation_Edge_To_Navmesh",
+      "Text": "连接到导航网格 {0} 的面 {1}"
+    },
+    {
+      "Key": "MAP_Navigation_Edge_To_Nvc",
+      "Text": "已连接到 {2} 中导航网格 {0} 的面 {1}"
+    },
+    {
+      "Key": "MAP_Navigation_Paint_Header",
+      "Text": "绘制"
+    },
+    {
+      "Key": "MAP_Navigation_Paint_Header_TT",
+      "Text": "通过在视口中将面部元素拖动到相应位置来更改面部数据。每个笔触相当于一次撤销操作。面部数据不会改变索引，因此连接保持有效。保存地图时会写入navmesh文件。"
+    },
+    {
+      "Key": "MAP_Navigation_Paint_Mode",
+      "Text": "在视口中绘制面部数据"
+    },
+    {
+      "Key": "MAP_Navigation_Paint_Mode_TT",
+      "Text": "启用后，在已绘制组的面上按住拾取按钮会绘制这些面，而不是选择它们。这会关闭拾取，并在离开此选项卡时自动关闭。"
+    },
+    {
+      "Key": "MAP_Navigation_Paint_Set",
+      "Text": "设置"
+    },
+    {
+      "Key": "MAP_Navigation_Paint_Set_TT",
+      "Text": "将面部属性值设定为确切的值。"
+    },
+    {
+      "Key": "MAP_Navigation_Paint_Add",
+      "Text": "添加位"
+    },
+    {
+      "Key": "MAP_Navigation_Paint_Add_TT",
+      "Text": "打开该值的位，同时保留面的其他位。"
+    },
+    {
+      "Key": "MAP_Navigation_Paint_Remove",
+      "Text": "移除位元"
+    },
+    {
+      "Key": "MAP_Navigation_Paint_Remove_TT",
+      "Text": "关闭该值的位，保留面的其他位。"
+    },
+    {
+      "Key": "MAP_Navigation_Paint_Value_TT",
+      "Text": "以十六进制表示的绘制值。下方的位和图例中的“使用”按钮也设定了它。该列表包含了游戏导航网格代码读取的每一位，按名称列出，以及被绘制的面使用的任何其他位。"
+    },
+    {
+      "Key": "MAP_Navigation_Paint_Bit_TT",
+      "Text": "已绘制面所使用的一个位。其在游戏中的含义未知。"
+    },
+    {
+      "Key": "MAP_Navigation_Legend_Use",
+      "Text": "使用"
+    },
+    {
+      "Key": "MAP_Navigation_Legend_Use_TT",
+      "Text": "将此值绘制出来。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Data_Edit_TT",
+      "Text": "该角色的数据以十六进制表示。更改它相当于撤销一步操作。"
+    },
+    {
+      "Key": "MAP_Navigation_Edge_Blocked",
+      "Text": "被阻挡"
+    },
+    {
+      "Key": "MAP_Navigation_Edge_Blocked_TT",
+      "Text": "用户边缘的阻塞标志（EDGE_BLOCKED）。更改它相当于撤销一步操作。"
+    },
+    {
+      "Key": "MAP_Navigation_Edge_Data_Edit_TT",
+      "Text": "用户边缘的数据以十六进制表示：0x2表示跳跃，0x4表示下落（高字节中包含十分之一米的变化），0x10表示额外成本，例如游戏文件中的0x204或0x314。更改它相当于撤销一步操作。"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_Unknown",
+      "Text": "（未知）"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_Impassable",
+      "Text": "不可通行"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_Impassable_TT",
+      "Text": "没有任何角色可以穿过面部。在《艾尔登法环》中，EMEVD 2003[13] 在运行时根据节点的实体ID添加或移除这一位，以阻止路径通过，直到事件标志被设置。"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_HighCost",
+      "Text": "高代价"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_HighCost_TT",
+      "Text": "在路径寻找中，跨越该面需要100倍的成本（在密封世界中不计算）。"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_Checked",
+      "Text": "已检查"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_Checked_TT",
+      "Text": "其中一个让游戏在角色穿越面部前进行检查的环节。未找到单独针对此环节的规则。"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_Lava",
+      "Text": "熔岩"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_Lava_TT",
+      "Text": "只有那些NpcThinkParam启用了熔岩导航的NPC，或者处于游戏设定的运行状态时，才能穿越熔岩，否则需要额外费用。"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_Ladder",
+      "Text": "梯子"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_Ladder_TT",
+      "Text": "只有那些NpcThinkParam启用了梯子导航的字符会穿过它。"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_Unlock10000",
+      "Text": "打开0x10000"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_Unlock10000_TT",
+      "Text": "让角色穿过一个值为0x10000的面。游戏文件从未设置过这个值；它是通过运行时为导航网格的动态面标志添加的。"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_Gated10000",
+      "Text": "门控（需要 0x8000）"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_Gated10000_TT",
+      "Text": "除非同时设置0x8000，否则角色不会穿过面部。这种情况在运行时发生：例如，当游戏中的某个物体打开时，比如一个门。"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_HugeEnemy",
+      "Text": "巨大的敌方区域"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_HugeEnemy_TT",
+      "Text": "对于会躲避巨大敌人的角色，此项会根据世界设置提高代价（NpcThinkParam 的 isNoAvoidHugeEnemy 关闭时）。"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_Unlock100000",
+      "Text": "开启 0x100000"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_Unlock100000_TT",
+      "Text": "让角色穿过一个0x100000的面。游戏文件从未设置过这个；它是通过运行时与导航网格的动态面标志添加的。"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_Gated100000",
+      "Text": "已锁定（需要0x80000）"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_Gated100000_TT",
+      "Text": "除非同时设置0x80000，否则没有角色会穿过面部。这会在运行时发生。"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_HighCost2",
+      "Text": "高代价"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_HighCost2_TT",
+      "Text": "在路径寻找过程中，跨越该面需要花费100倍的成本，此外还要加上0x8。"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_CharacterLimit",
+      "Text": "字符限制"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_CharacterLimit_TT",
+      "Text": "角色只有在其物理值（可能是角度）超过navmesh中存储的限制时才会穿过它。该值尚未确定。只有n个面使用它。"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_Jump",
+      "Text": "跳转"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_Jump_TT",
+      "Text": "跳跃链接，可供 NpcThinkParam 的 enableJumpMove（战斗时为 enableJumpMove_onBattle）允许此行为的角色使用。"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_Fall",
+      "Text": "坠落"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_Fall_TT",
+      "Text": "一个掉落链接，由那些NpcThinkParam设置为使用Fall_onNormalCaution（战斗中使用Fall_onSearchBattle）的角色获取。"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_ExtraCost",
+      "Text": "额外费用"
+    },
+    {
+      "Key": "MAP_Navigation_Bit_ExtraCost_TT",
+      "Text": "链接代价更高：跳跃为 4，下落为 2。"
+    },
+    {
+      "Key": "MAP_Navigation_Link_Header",
+      "Text": "链接"
+    },
+    {
+      "Key": "MAP_Navigation_Link_Header_TT",
+      "Text": "添加和移除链接：在相同导航网格的两个面上添加跳跃、梯子和掉落链接。链接是一对用户边缘，分别位于每个面上，如游戏文件中所定义。每组（n和o）都有各自的链接。"
+    },
+    {
+      "Key": "MAP_Navigation_Link_Mode",
+      "Text": "在视口中添加链接"
+    },
+    {
+      "Key": "MAP_Navigation_Link_Mode_TT",
+      "Text": "启用后，在已绘制组上第一次单击会拾取链接起始的面，第二次单击会拾取其通往的面并添加链接。这会关闭拾取和绘制，并在离开此选项卡时自动关闭。"
+    },
+    {
+      "Key": "MAP_Navigation_Link_Both_Ways",
+      "Text": "双向"
+    },
+    {
+      "Key": "MAP_Navigation_Link_Both_Ways_TT",
+      "Text": "角色可以双向使用该链接。当关闭时，返回边缘会被阻挡（EDGE_BLOCKED），就像游戏中的单向链接，例如掉落一样。"
+    },
+    {
+      "Key": "MAP_Navigation_Link_Edge_Data_TT",
+      "Text": "给定到新链接两个边缘的边缘数据（十六进制）。游戏的链接使用2表示跳跃，以04或14结尾的值表示下落，且高位有所不同。"
+    },
+    {
+      "Key": "MAP_Navigation_Link_Clearance",
+      "Text": "通行高度"
+    },
+    {
+      "Key": "MAP_Navigation_Link_Clearance_TT",
+      "Text": "新边缘的清除缓存值：使用链接的角色可以拥有的宽度，作为缓存上限的一部分（254为上限，n集中为1.53米，o集中为5.1米）。游戏的链接使用的值包括69、102、135和168。"
+    },
+    {
+      "Key": "MAP_Navigation_Link_Pick_Start",
+      "Text": "点击从链接开始的脸。"
+    },
+    {
+      "Key": "MAP_Navigation_Link_Pick_Target",
+      "Text": "从{1}的{0}面：点击链接指向的面。"
+    },
+    {
+      "Key": "MAP_Navigation_Link_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "MAP_Navigation_Setup_Header",
+      "Text": "链接（用户边设置）"
+    },
+    {
+      "Key": "MAP_Navigation_Setup_Header_TT",
+      "Text": "这款游戏在加载导航网格时，从用户边缘设置构建跳跃和降落链接：两个盒子，一个作为链接的起点（一个边缘），另一个作为链接的落点。其导航网格本身不包含用户边缘。"
+    },
+    {
+      "Key": "MAP_Navigation_Setup_Mode_TT",
+      "Text": "点击岩架上的一个面，然后观察链接落下的位置（在任何导航网格上）。盒子A落在第一个点击点最近的面的边界上，盒子B落在第二个点。"
+    },
+    {
+      "Key": "MAP_Navigation_Setup_Both_Ways_TT",
+      "Text": "一个双向链接（跳跃或梯级）而不是从A到B的下降。在SDT中，它的游戏成本为其长度的0.9倍。"
+    },
+    {
+      "Key": "MAP_Navigation_Setup_Pick_Start",
+      "Text": "单击链接起始边缘处的一个面。"
+    },
+    {
+      "Key": "MAP_Navigation_Setup_Pick_Target",
+      "Text": "从{1}的{0}面：点击链接落下的位置。"
+    },
+    {
+      "Key": "MAP_Navigation_Setup_None_Picked",
+      "Text": "选择一张脸来查看其导航网格的设置。"
+    },
+    {
+      "Key": "MAP_Navigation_Setup_Count",
+      "Text": "{0}：{1}种设置。"
+    },
+    {
+      "Key": "MAP_Navigation_Setup_Remove",
+      "Text": "移除"
+    },
+    {
+      "Key": "MAP_Navigation_Setup_Remove_TT",
+      "Text": "从导航网格文件中移除此设置。"
+    },
+    {
+      "Key": "MAP_Navigation_Setup_Entry_Both",
+      "Text": "{0}：双向，{1} 米长，{2} 米掉落量（{3}）"
+    },
+    {
+      "Key": "MAP_Navigation_Setup_Entry_One",
+      "Text": "{0}：从A到B，长度为{1}米，掉落量为{2}米（{3}）"
+    },
+    {
+      "Key": "MAP_Navigation_Setup_World",
+      "Text": "世界空间"
+    },
+    {
+      "Key": "MAP_Navigation_Setup_Local",
+      "Text": "本地"
+    },
+    {
+      "Key": "MAP_Navigation_Setup_Added",
+      "Text": "添加了 {0} 的设置。"
+    },
+    {
+      "Key": "MAP_Navigation_Setup_Removed",
+      "Text": "从{0}中移除了一个设置。"
+    },
+    {
+      "Key": "MAP_Navigation_Setup_Error_No_Ledge",
+      "Text": "第一个面没有可作为链接起点的边界边。请拾取边缘处的面。"
+    },
+    {
+      "Key": "MAP_Navigation_Setup_Error_No_Array",
+      "Text": "导航网格文件无法容纳设置。"
+    },
+    {
+      "Key": "MAP_Navigation_Link_Remove",
+      "Text": "移除链接"
+    },
+    {
+      "Key": "MAP_Navigation_Link_Remove_TT",
+      "Text": "移除这个用户边及其在另一侧配对的边，包括它们的顶点和清除缓存条目。后续的用户边将重新编号。撤销一步。"
+    },
+    {
+      "Key": "MAP_Navigation_Link_Error_Same_Face",
+      "Text": "链接必须通往另一个面。"
+    },
+    {
+      "Key": "MAP_Navigation_Link_Error_Face",
+      "Text": "该面部不在导航网格中。"
+    },
+    {
+      "Key": "MAP_Navigation_Link_Error_Other_Navmesh",
+      "Text": "两个面必须位于同一个导航网格文件中。导航网格之间的链接是连接，这并不进行编辑。"
+    },
+    {
+      "Key": "MAP_Navigation_Link_Error_Cache",
+      "Text": "一个角色的清除缓存块没有按照预期布局，因此编辑没有进行。"
+    },
+    {
+      "Key": "MAP_Navigation_Link_Error_Not_User_Edge",
+      "Text": "该边不是用户边。"
+    },
+    {
+      "Key": "MAP_Navigation_Link_Error_Connections",
+      "Text": "连接指的是这个导航网格的用户边缘，因此其边缘无法重新编号。编辑操作尚未进行。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Header",
+      "Text": "缝线"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Header_TT",
+      "Text": "重新连接已绘制的集合中的连接：找到那些边不再符合要求的连接，以及两个导航网格的边界边，这些边界边位于地图内（NVA）并跨越其NVC文件，且带有已加载的邻居。找到显示将会发生的变化；应用则将这些变化作为一个撤销步骤来实施。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Needs_Overlay",
+      "Text": "勾选选项卡上方的“显示叠加层”，以重新拼接已绘制的组。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Scope_All",
+      "Text": "绘制集"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Scope_All_TT",
+      "Text": "检查绘制集中每个导航网格的连接和边缘。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Scope_Picked",
+      "Text": "选中面的导航网格"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Picked_Only_TT",
+      "Text": "仅检查拾取面所属导航网格的连接和边。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Scope_Model",
+      "Text": "选定的模型"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Scope_Model_TT",
+      "Text": "仅在绘制的集合中检查选定模型的navmesh的连接和边缘（n或o）。在“模型”选项卡中选择模型；在“生成”或“复制”后选择模型会自动选中它。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_No_Model",
+      "Text": "首先在“模型”选项卡中选择一个模型，或者选择其他范围。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Model_Quarters",
+      "Text": "所选模型已拆分为四分块（q 文件）。请在要拼接的四分块中拾取一个面，并使用拾取面所属的导航网格范围。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Model_Not_In_Set",
+      "Text": "模型 {0:D6} 在绘制的集合中没有导航网格。请将集合切换到标签上方。"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Stitch",
+      "Text": "Stitch模型 {0:D6}"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Stitch_TT",
+      "Text": "打开该模型的“Stitch”选项卡，更新门的位置，然后找出将其与邻居连接会发生变化的地方。直到你点击“Apply”之前，没有任何变化。为每个集合进行缝合：切换到选项卡上方的另一个集合，然后再次点击“Find”。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Neighbours",
+      "Text": "包括已加载的相邻地图"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Neighbours_TT",
+      "Text": "同时连接此地图的NVC文件中的边，以及加载了导航网格文件的相邻地图。仅使用现有的NVC文件，除非选择了“创建缺失的NVC文件”。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Create_Nvc",
+      "Text": "生成缺失的NVC文件"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Create_Nvc_TT",
+      "Text": "仅包含开放世界瓦片。同时，将边缘与具有此文件的未加载邻近瓦片（包括对角线）连接，并在应用时创建文件，文件名与游戏名称相同：先使用较小的地图ID，存储从该地图到另一个地图的连接。该文件将保存在项目的map/nvc中，当项目重新打开时，项目的文件夹扫描会找到它。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_New_Nvcs",
+      "Text": "应用时新建 NVC 文件：{0}。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Open_Only",
+      "Text": "仅连接开放的边缘"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Open_Only_TT",
+      "Text": "只加入那些尚未连接的边，这会改变游戏数据的程度最小。当关闭此选项时，已经连接过的边可以再次连接，因为游戏中的部分重叠边会如此操作。这能修复更多问题，但也会添加一些游戏未连接的边对。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Separation",
+      "Text": "最大分离度"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Separation_TT",
+      "Text": "两条边连接时允许的最大水平距离（俯视）。游戏中一半的连接为 0，90% 小于 2.3 厘米。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Step",
+      "Text": "最大步高"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Step_TT",
+      "Text": "两个连接边缘重叠时的最大高度差。游戏中99%的地图连接高度都低于0.46米。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Overlap",
+      "Text": "最小重叠"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Overlap_TT",
+      "Text": "两条边要连接所需的最小重叠长度。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Find",
+      "Text": "查找"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Find_TT",
+      "Text": "找出重新拼接已绘制的集合会发生变化的地方，而不改变任何内容。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_No_Pick",
+      "Text": "先选择面部，或者选择另一个瞄准镜。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Result",
+      "Text": "已检查 {0} 条连接：{1} 条断开。新增：地图内 {2} 条，缺少反向 {3} 条，跨地图 {4} 条。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_No_Neighbours",
+      "Text": "未包含任何相邻地图。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_With_Neighbours",
+      "Text": "与邻居们{0}。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Nothing",
+      "Text": "无需更改。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Remove_Broken",
+      "Text": "移除断开的连接"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Remove_Broken_TT",
+      "Text": "移除那些索引不再符合网格要求的连接（面已消失，或者边缘不是其自身或不在边界上），或者那些两条边缘相距超过5米的连接。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Add_New",
+      "Text": "添加新内容"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Add_New_TT",
+      "Text": "在地图上双向连接找到的配对，因为游戏会存储它们，并且在其NVC文件存储的方向上也会连接不同地图的配对。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Apply_TT",
+      "Text": "将发现的更改作为一次撤销步骤应用。保存地图会写入其 NVA 和已更改的 NVC 文件。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Applied",
+      "Text": "移除了{0}个连接并添加了{1}个。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_List_Header",
+      "Text": "更改"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_List_Header_TT",
+      "Text": "每一条将被移除的连接，以及每一对将被连接的连接。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_List_Broken",
+      "Text": "移除（{0}）：{1} 的面 {2} 边 {3} 到 {4} 的面 {5} 边 {6}，{7}"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_List_Bad_Index",
+      "Text": "索引不符合要求"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_List_Added",
+      "Text": "添加：{0} {1} 面 {2} 边 {3} 到 {4} {5} 面 {6} 边 {7}"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_List_More",
+      "Text": "仅列出了每个的第一个 {0}。"
+    },
+    {
+      "Key": "MAP_Navigation_Tab_Models",
+      "Text": "模型"
+    },
+    {
+      "Key": "MAP_Navigation_Tab_Regenerate",
+      "Text": "重新生成"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Description",
+      "Text": "地图的导航网格模型。从视口中选择的碰撞点生成导航网格（作为新模型或替换现有模型），复制模型，或删除模型。"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Header",
+      "Text": "模型"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Header_TT",
+      "Text": "地图中的每个导航网格模型及其在每组中的面数。单击一个模型即可选中。"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Counts",
+      "Text": "{0} 模型：{1} 具有面部，{2} 占位符（{3} 个空闲用于一个副本）。"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Select_Picked",
+      "Text": "选择所选面部的模型"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Select_Picked_TT",
+      "Text": "选择在“面部数据”或“链接”选项卡中选取的面部模型。"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Column_Model",
+      "Text": "模型"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Column_N",
+      "Text": "n 个面"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Column_O",
+      "Text": "o 面"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Column_State",
+      "Text": "状态"
+    },
+    {
+      "Key": "MAP_Navigation_Models_State_Mesh",
+      "Text": "网格"
+    },
+    {
+      "Key": "MAP_Navigation_Models_State_Placeholder",
+      "Text": "占位符"
+    },
+    {
+      "Key": "MAP_Navigation_Models_State_Free",
+      "Text": "占位符（免费）"
+    },
+    {
+      "Key": "MAP_Navigation_Models_State_Quarters",
+      "Text": "分成四份"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Remove_Header",
+      "Text": "移除"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Remove_Header_TT",
+      "Text": "将所选模型变为占位符。"
+    },
+    {
+      "Key": "MAP_Navigation_Models_None_Selected",
+      "Text": "从列表中选择一个模型。"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Selected",
+      "Text": "模型 {0}：名称ID {1}，其他名称ID {2}。"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Selected_N",
+      "Text": "模型 {0}：名称ID {1}。"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Remove",
+      "Text": "移除模型"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Remove_TT",
+      "Text": "移除模型的两个面、其门节点以及通往该门的门，所有引用它的连接（NVA，以及该地图一侧的NVC文件），以及其节点库面。撤销一步。"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Removed",
+      "Text": "模型 {0} 现在是占位符。"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Duplicate_Header",
+      "Text": "复制"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Duplicate_Header_TT",
+      "Text": "复制所选模型的n和o文件，这些文件通过偏移量移动，作为新模型或放入空闲的占位符中。现有文件不会重新编号。"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Duplicate_Needs_Source",
+      "Text": "请选择一个有面且未拆分为四分块的模型进行复制。"
+    },
+    {
+      "Key": "MAP_Navigation_Models_No_Free_Slot",
+      "Text": "地图没有可用的占位符可以复制。"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Slot",
+      "Text": "放入占位符 {0:D6}"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Slot_TT",
+      "Text": "占位符所在的位置：一个在两种集合中都没有面且没有门节点的模型。"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Offset_TT",
+      "Text": "副本相对原模型的移动距离，以米为单位（X、Y、Z）。"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Duplicate",
+      "Text": "复制"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Duplicate_TT",
+      "Text": "将模型复制并移动到占位符中。其顶点、边界和查询树随之移动。复制模型没有连接或门节点；复制后显示的Stitch模型将其连接。撤销一步。"
+    },
+    {
+      "Key": "MAP_Navigation_Models_Duplicated",
+      "Text": "将模型 {0} 复制到 {1} 中。接下来，使用 Stitch 模型将其与邻居连接。"
+    },
+    {
+      "Key": "MAP_Navigation_Model_Error_Quarters",
+      "Text": "模型分为四个季度（q文件）后，无法移除或复制。"
+    },
+    {
+      "Key": "MAP_Navigation_Model_Error_Placeholder",
+      "Text": "该模型已是占位符。"
+    },
+    {
+      "Key": "MAP_Navigation_Model_Error_Source",
+      "Text": "要复制的模型需要n和o文件，不需要四分位数据。"
+    },
+    {
+      "Key": "MAP_Navigation_Model_Error_Slot",
+      "Text": "占位符不再空闲。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Header",
+      "Text": "生成"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Header_TT",
+      "Text": "使用视口中选择的碰撞部件和资产，通过Recast生成模型的n和o导航网格。每个部件的碰撞在部件的位置被使用。结果是一个起点：它覆盖了选择的可行走表面，包括游戏导航网格遗漏的地方（屋顶、岩架）。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_No_Collision",
+      "Text": "地图的碰撞未加载。请在地图编辑器设置中启用碰撞加载并重新加载地图。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Collision_Header",
+      "Text": "选定的部分"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Collision_Header_TT",
+      "Text": "从视口选择中显示的内容：每个碰撞部分的低碰撞值，以及每个资产的自身低碰撞值，位于该部分的位置（高碰撞值用于逆向运动学，且从未被使用）。选择更多部分（在任何已加载的地图中）以包含它们。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Collision_Count",
+      "Text": "选择了{0}个碰撞部件和{1}个资产。在部件上启用阻挡器以在其周围生成，而不是在部件本身上生成。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Replace",
+      "Text": "替换模型 {0:D6} 的导航网格"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Replace_TT",
+      "Text": "将所选模型的n和o文件替换为生成的网格。其连接和节点库面指的是旧的面，因此被删除；之后进行重新拼接。其门节点保持不变。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Into_Slot",
+      "Text": "进入一个免费的占位符"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Into_Slot_TT",
+      "Text": "将生成的网格放入一个没有面的占位符中，作为新模型。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Name_After",
+      "Text": "使用碰撞模型的 ID"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Name_After_TT",
+      "Text": "如果没有其他模型拥有它，就给占位符赋予第一个选择的碰撞模型的ID，就像游戏的模型共享它们的碰撞ID一样。其名称ID不会改变。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_No_Target",
+      "Text": "该地图没有可供编辑的目标：没有模型可以替换，没有空闲的占位符，且无法向其中添加模型。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Set_N",
+      "Text": "n 集"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Set_O",
+      "Text": "o 组"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Set_TT",
+      "Text": "用于生成此集的体素和角色设置。默认设置已调整以匹配游戏的导航网格。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Cell",
+      "Text": "单元格大小"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Cell_TT",
+      "Text": "体素的水平尺寸。较小的值会更紧密地跟随碰撞，但耗时更长。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Radius",
+      "Text": "导航代理半径"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Radius_TT",
+      "Text": "导航网格与墙壁和岩架保持的距离。四舍五入到最接近的整数体素。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Height",
+      "Text": "代理高度"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Height_TT",
+      "Text": "角色所需的头部空间。较低的天花板被排除在外。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Climb",
+      "Text": "最大攀爬高度"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Climb_TT",
+      "Text": "角色能够攀爬的最高台阶。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Slope",
+      "Text": "最大坡度"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Slope_TT",
+      "Text": "角色行走时最陡峭的斜坡。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Cell_Height",
+      "Text": "单元格高度"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Cell_Height_TT",
+      "Text": "体素的垂直尺寸。较小的数值会使面更靠近碰撞的高度，并使台阶更精细地分离，但会占用更多内存。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Edge_Error",
+      "Text": "最大边缘误差"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Edge_Error_TT",
+      "Text": "简化边界可以偏离体素轮廓的程度。较小的值会更紧密地跟随墙壁和岩架，包含更多的角落；较大的值则会避开角落，使网格更远离碰撞结束的位置。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Min_Region",
+      "Text": "最小区域面积"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Min_Region_TT",
+      "Text": "可行走区域中的岛屿较小，包括无人能到达的岩石顶部、板条和道具。0表示保留每个岛屿。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Merge_Region",
+      "Text": "合并区域面积"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Merge_Region_TT",
+      "Text": "小于此尺寸的区域在创建面之前会被合并到其邻近区域，因此地板会生成更少但更大的区域。这改变了Recast的面布局方式，而不是覆盖的内容。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Max_Corners",
+      "Text": "每面最大角点数"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Max_Corners_TT",
+      "Text": "每次重新生成面的最大角数，从3到6。3只生成三角形；更多则生成更少但更大的面。面网格和轮廓分割可以进一步减少角数。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Snap",
+      "Text": "按碰撞点调整"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Snap_TT",
+      "Text": "将每个顶点移动到碰撞表面下方或上方，就像游戏的导航网格一样。当此选项关闭时，顶点会保持在其体素的高度位置，最多偏离碰撞表面一个单元格的高度，并且不会进行轮廓分割（需要碰撞表面）。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Edge",
+      "Text": "最大边长"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Edge_TT",
+      "Text": "边界边缘的最大长度。无限制则为0。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Face_Size",
+      "Text": "面部尺寸"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Shape",
+      "Text": "脸型"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Shape_TT",
+      "Text": "生成面的整体形状。“图块”沿世界网格将网格切割成均匀方块。“三角形”保留可行走区域的形状，与游戏中的导航网格类似：开阔地面上使用较大的三角形，边缘和凸起处使用较小的三角形。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Shape_Tiles",
+      "Text": "瓦片"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Shape_Tiles_TT",
+      "Text": "面部沿面部尺寸的世界网格切割：均匀的瓷砖，到处都一样。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Shape_Triangles",
+      "Text": "三角形"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Shape_Triangles_TT",
+      "Text": "Recast 原生三角形：将长于三角形最大边长的边对半细分，并将细长三角形翻转到另一条对角线，以得到更饱满且仍贴合碰撞的三角形。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Triangle_Edge",
+      "Text": "最大三角形边"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Triangle_Edge_Off",
+      "Text": "最大三角形边：关闭（Recast的大小）"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Triangle_Edge_TT",
+      "Text": "三角形边的最大长度。较长的边在共享它们的两个面上会被减半，直到没有边再长。较小的数值会产生更多、更小的三角形；0则保持Recast的三角形保持其原始大小，这些三角形可以在开阔地带显得又长又细。覆盖情况不变。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Face_Size_Off",
+      "Text": "面大小：关闭（Recast 的面）"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Face_Size_TT",
+      "Text": "将每个面沿着这个大小的世界网格进行分割，使面数量均匀（链接和面数据按面设置），且没有任何面的宽度超过X轴或Z轴的大小。网格线位于大小的整数倍处，因此相邻的模型会以相同的方式分割它们的共享边界。0号面保留Recast的面，这些面的宽度可以达到几米。覆盖情况不变。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Spill",
+      "Text": "泄漏"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Spill_Off",
+      "Text": "溢出：关闭"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Simplify",
+      "Text": "简化结果"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Simplify_TT",
+      "Text": "清理完成的导航网格：折叠短边，将细长三角形翻转到另一条对角线上，使三角形数量减少但更饱满，就像游戏中的导航网格一样。只有在每个面保持在与碰撞误差范围内的情况下才会进行更改，不会翻转或变细任何面，并且轮廓（墙壁、切割、地图边界）保持其形状。这些面将变成三角形。在《黑暗之魂2》中默认启用；在其他地方则禁用，因为面网格会均匀化链接和面数据的面大小。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Simplify_Error",
+      "Text": "简化错误"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Simplify_Error_TT",
+      "Text": "简化后的面部在碰撞中能承受的距离，以米为单位。数值越高，跟随地面的面部越少，且面部跟随地面的程度越低。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Contour",
+      "Text": "贴合碰撞"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Contour_Off",
+      "Text": "遵循碰撞：关闭"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Contour_TT",
+      "Text": "在碰撞作用下，面部能保持多远的距离才会被分割，单位为米。生成的面部仅在轮廓转弯处有角，因此内部的凸起或凹陷会被忽略，面部会平切穿过；游戏的导航网格会跟随地面。开启此选项后，面部会被分割，新的角会放置在碰撞点上，直到没有任何边缘中点或面部中心距离碰撞点更远。较低的值会更紧密地跟随地面，从而产生更多的面部。关闭此选项则保持平面面部不变。\n瓷砖的起始尺寸为0.15米，三角形的起始尺寸为0.4米（之后尺寸将保持接近游戏中的三角形尺寸）。更改面形状时，将其设置为新形状的值，除非您手动进行了更改。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Contour_Edge",
+      "Text": "最短的分裂边缘"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Contour_Edge_TT",
+      "Text": "贴合碰撞时生成的最短边长，以米为单位。小于此值的凸起会保持原样。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Spill_TT",
+      "Text": "让导航网格延伸到其碰撞边缘的远处，与边缘齐平。Recast保持每个边缘的网格距离一个代理半径的距离；溢出部分将边界顶点以渐隐方式移动到边缘及更远的地方，这样跳跃或下落两侧的面会靠近在一起，因为游戏的AI需要使用这个连接点（ER，NR）。与墙壁相对的顶点，或者出路与碰撞或阻挡物相遇的地方，保持原位，而阻挡物仍然切断溢出的面。0表示没有。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Triangles_Only",
+      "Text": "仅三角形"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Triangles_Only_TT",
+      "Text": "将每个面在网格之后分割成三角形。与相邻面共享的直线边缘上的角被保留，因此一些面可能具有四个角。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Links",
+      "Text": "跳跃和下落链接"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Links_TT",
+      "Text": "根据每个边缘和间隙的高度变化，在面之间添加链接。从每个边界边缘，大约每米，第一个可触及的外表面进行链接。在跳跃高度范围内，形成双向跳跃（边缘数据0x2）；在下降到下落高度时，形成单向下落（0x4，高字节中包含十分之一米的变化，就像游戏中的那样）。在空气路径遇到碰撞或阻挡物，或者面之间已经相距较近的情况下，不创建链接。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Jump_Height",
+      "Text": "跳跃高度"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Jump_Height_Off",
+      "Text": "跳跃高度：关闭（仅掉落）"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Jump_Height_TT",
+      "Text": "两端高度差在任一方向上不超过此值时，会以双向跳跃连接。游戏中 n 组的跳跃大多在 2.6 米以内。设为 0 时只生成下落链接，类似游戏中的 o 网格。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Fall_Height",
+      "Text": "跌落高度"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Fall_Height_TT",
+      "Text": "最深的跌落链接下降幅度。下降深度超过跳跃高度，而攀爬是单向跌落。游戏的跌落最大下降幅度约为15米。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Link_Reach",
+      "Text": "链接范围"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Link_Reach_TT",
+      "Text": "从边缘或间隙向外水平查找落点的距离。游戏中的链接在 n 组中可达 5 米，在 o 组中可达 9 米。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Done_Links",
+      "Text": "链接：在n中，{0}跳跃且{1}下落；在o中，{2}跳跃且{3}下落。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Done_Spill",
+      "Text": "泄漏：{0}个顶点在n中移动过了岩脊，{1}个在o中。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Reset",
+      "Text": "重置"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Reset_TT",
+      "Text": "将此集合的设置重置为所选面部形状的默认设置。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Running",
+      "Text": "正在生成..."
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Pick_Collision",
+      "Text": "在视口中选择不是障碍物的碰撞部分或资产，以便进行生成。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate",
+      "Text": "生成"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_TT",
+      "Text": "在后台生成两组，然后将其作为一个撤销步骤放入目标中。新的网格没有连接或门节点；完成后的缝合模型将它们连接起来。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Done",
+      "Text": "将{0}n个面与{1}个面从{3}个碰撞三角形生成到模型{2:D6}中。接下来，通过Stitch模型将其与邻近部分连接起来。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Source_Collision",
+      "Text": "碰撞 {0}（{1}，{2}）"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Source_Asset",
+      "Text": "资源 {0}（{1}，{2}）"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Asset_Failed",
+      "Text": "无法读取资源{0}的碰撞信息"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Missing",
+      "Text": "未找到{0}的碰撞，因此它们被排除在导航网格生成之外。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Blocker",
+      "Text": "阻挡物"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Blocker_TT",
+      "Text": "将此部分标记为阻挡物：其碰撞效果是固定的，但无法行走，因此导航网格围绕其生成，距离一个代理半径之外，且永远不会在其下方或上方。这些标记适用于整个会话，加载的地图中每个被标记的部分都会计入每次生成，无论是否被选中。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Runtime_Cut",
+      "Text": "在运行时裁剪：{0}，位于{1}"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Runtime_Cut_TT",
+      "Text": "此资产的AssetEnvironmentGeometryParam行具有navimeshFlag属性，因此游戏在运行时会切割或标记其下的navmesh，并在资产损坏时移除该属性（大多数资产在损坏后变为None）。其navimeshFlagApply设置了以下navmeshes：类型0仅设置n（普通角色，大多数资产），类型1仅设置o（大型角色），类型2同时设置n和o。游戏自身的navmeshes将在此类资产下方运行。作为阻挡物，除非勾选“在运行时切割资产”，否则它不会被生成。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Runtime_Cut_Obstacle",
+      "Text": "障碍物"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Runtime_Cut_Impassable",
+      "Text": "不可通行"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Runtime_Cut_High_Cost",
+      "Text": "高成本"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Bake_Runtime_Cuts",
+      "Text": "在运行时裁剪资源"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Bake_Runtime_Cuts_TT",
+      "Text": "还将带有 navimeshFlag 的资产所对应的已标记阻挡物切割进生成的导航网格。默认关闭，因为游戏会在运行时切割这些阻挡物下方的导航网格（“不可通行”使面无法通行；“障碍物”和“高代价”提高其代价），并在资产破坏时撤销切割，而烘焙的孔洞会一直保留。对于永远不会破坏或移动且应始终形成孔洞的资产，请勾选此项。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Blockers_Header",
+      "Text": "阻挡者"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Blockers_Header_TT",
+      "Text": "被标记为阻挡物的部分。每一代都会在生成区域内的已加载地图中遍历每一个阻挡物，无论是否被选中。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Blockers_Count",
+      "Text": "{0}个被标记为阻挡物。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Blockers_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Blockers_Clear_TT",
+      "Text": "取消所有阻挡物的标记。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Blockers_Untag",
+      "Text": "未标记"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Failed",
+      "Text": "导航网格生成失败"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Error_No_Collision",
+      "Text": "所选的碰撞模型没有三角形。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Error_Recast",
+      "Text": "Recast 处理所选碰撞失败。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Error_Empty",
+      "Text": "在这些设置下，没有找到可行走的地点。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Error_Template",
+      "Text": "地图没有用于构建新文件的查询中介的导航网格文件。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Error_File",
+      "Text": "生成的文件缺失。"
+    },
+    {
+      "Key": "MAP_Navigation_Generate_Error_Model_Id",
+      "Text": "地图中的另一个模型已使用碰撞模型的 ID。请取消勾选“使用碰撞模型的 ID”。"
+    },
+    {
+      "Key": "MAP_Navigation_Model_Target_New",
+      "Text": "作为新模型"
+    },
+    {
+      "Key": "MAP_Navigation_Model_Target_New_TT",
+      "Text": "在NVA的n个半部分末尾添加一个新的模型：一个n个条目，在其o个半部分末尾添加一个o个条目，顺序与游戏文件相同，名称ID按照游戏规则设置。不更改现有的名称ID，指向o个半部分的门节点也需随之移动。"
+    },
+    {
+      "Key": "MAP_Navigation_Model_Target_New_Id_TT",
+      "Text": "新模型的模型ID，用于命名其文件。它从碰撞模型的ID（生成）或复制模型的下一个ID（复制）开始，或者在其之后的下一个空闲ID开始。"
+    },
+    {
+      "Key": "MAP_Navigation_Model_Target_New_Id_Taken",
+      "Text": "地图中已存在模型 {0:D6}。"
+    },
+    {
+      "Key": "MAP_Navigation_Model_Target_New_Files",
+      "Text": "文件：{0} 和 {1}。"
+    },
+    {
+      "Key": "MAP_Navigation_Model_Target_New_File",
+      "Text": "文件：{0}。"
+    },
+    {
+      "Key": "MAP_Navigation_Model_Error_Add_Quarters",
+      "Text": "此地图的导航网格被划分为四个区域，其名称ID取决于它们在NVA中的位置，因此无法向其中添加模型。请使用免费占位符或替换模型。"
+    },
+    {
+      "Key": "MAP_Navigation_Model_Error_Add_No_Rule",
+      "Text": "此游戏的 NameID 没有工具可复现的规律，因此无法为新模型分配 NameID。请改为复制到空闲占位符中。"
+    },
+    {
+      "Key": "MAP_Navigation_Model_Error_Add_Order",
+      "Text": "地图的NVA在o条目之前没有列出n条目，因此无法安全地添加模型。"
+    },
+    {
+      "Key": "MAP_Navigation_Model_Error_Add_NameID",
+      "Text": "新模型将获得的NameID已经在使用中。"
+    },
+    {
+      "Key": "MAP_Navigation_Overlay_Only_Selected",
+      "Text": "仅选定的型号"
+    },
+    {
+      "Key": "MAP_Navigation_Overlay_Only_Selected_TT",
+      "Text": "仅绘制“模型”选项卡中选择的模型，以便与地图的其他导航网格区分，例如覆盖在游戏导航网格上的生成模型。"
+    },
+    {
+      "Key": "MAP_Navigation_Failed_Read",
+      "Text": "无法读取 {0}"
+    },
+    {
+      "Key": "MAP_Navigation_Failed_Write",
+      "Text": "未能写入 {0}"
+    },
+    {
+      "Key": "MAP_Navigation_Tab_Edit",
+      "Text": "编辑"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Description",
+      "Text": "在视口中编辑绘制出的导航网格（覆盖选项卡）。画笔移动顶点：提升、降低或拖动其下方最近的一个角。面、边和连接保持不变，在提交时，移动顶点周围的导航网格边界、面树和间隙值会被重新计算。移动地图的外边缘可能会将其与邻近地图的导航网格分离，因此可以选择重新拼接（拼接选项卡）或保持原位。添加面按钮点击三次会创建一个新三角形；移除面按钮会移除已点击的面。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Tool_Header",
+      "Text": "工具"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Tool_Header_TT",
+      "Text": "编辑时光标的作用。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Tool_Input_TT",
+      "Text": "选择画笔，用于移动顶点；添加面，用于放置新三角形；或移除面，用于移除点击的面。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Tool_Brush",
+      "Text": "笔刷"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Tool_Add_Face",
+      "Text": "添加面"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Tool_Brush_TT",
+      "Text": "在按钮被按住时，通过画笔提升、降低、拖动或平滑顶点。编辑操作需等待确认。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Tool_AddFace_TT",
+      "Text": "通过三次点击可以放置新三角形的四个角点。在导航网格顶点附近点击时，会使用该顶点，从而使三角形连接其共享的边的面；在其他位置，当光标与绘制的导航网格相交时，或在最后一个角的高度处，会创建一个新顶点。第一个角点必须位于导航网格上，三角形将添加到该网格上。第三次点击将其作为一个可撤销的编辑添加。新面会继承其连接的面的数据（或标志）；在“面数据”选项卡中更改这些数据。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Tool_Remove_Face",
+      "Text": "移除面部"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Tool_RemoveFace_TT",
+      "Text": "光标下的面会显示轮廓，单击即可将其作为一次可撤销编辑移除。该面上的链接及通往它的链接会被移除，曾与它连接的面的边会变为开放边，不再被其他面使用的顶点也会被移除。后续面的序号会减一，因此导航网格的连接和节点库面会更新；引用该面或其边的项会被丢弃（重新拼接可再次连接）。"
+    },
+    {
+      "Key": "MAP_Navigation_Mode_Face_Remove",
+      "Text": "在视口中点击会移除光标下的面部（编辑选项卡）。点击不会选择。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Remove_Header",
+      "Text": "脸"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Remove_Header_TT",
+      "Text": "点击该选项即可移除。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Remove_Hover",
+      "Text": "{1} 的面 {0}（{2} 个角点），已显示轮廓。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Remove_Hover_None",
+      "Text": "指向已绘制的导航网格集的一个面。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Remove_Control_Click",
+      "Text": "{0}：移除轮廓线内的面部。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Removed",
+      "Text": "从{0}中移除了面{1}：{2}与之相连，{3}边缘保持开放，{4}顶点被移除，{5}连接或银行面被移除。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Removed_Graph",
+      "Text": "已从 {0} 移除面 {1}：移除与其相关的 {2} 条链接，留下 {3} 条开放边，丢弃 {4} 个顶点、{5} 个连接或节点库面条目。由于代价图已不再符合网格，已将其重建。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Remove_Failed",
+      "Text": "无法从{0}中移除面部。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Error_Face",
+      "Text": "导航网格没有这样的面。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Error_Last",
+      "Text": "这是导航网格的最后一个面。请改为在“模型”选项卡中移除模型。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Error_Mcg",
+      "Text": "此三角形是某个 MCG 边在其一个节点处列出的唯一三角形。请先在“图”选项卡中移除该节点或重新链接。"
+    },
+    {
+      "Key": "MAP_Navigation_Mode_Face_Add",
+      "Text": "在视口中点击会放置一个新面的角落（编辑选项卡）。点击不会选择任何区域。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Snap_Header",
+      "Text": "间距距离"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Snap_Header_TT",
+      "Text": "顶点必须靠近光标到多少才能使用角部。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Snap_Input_TT",
+      "Text": "以米为单位，从光标下的线起算。使用已有顶点会将新面与周围的面连接。设为 0 时永不使用已有顶点。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Corners_Header",
+      "Text": "角点"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Corners_Header_TT",
+      "Text": "放置得如此之远，下一个将会去的地方。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Target",
+      "Text": "正在添加到{0}。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Placed",
+      "Text": "已放置 {0}/3 个角点。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Corner_Vertex",
+      "Text": "{0}：顶点{1}位于{2}"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Corner_New",
+      "Text": "{0}：位于{1}的新顶点"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Hover_Vertex",
+      "Text": "下一节：顶点 {0}（较大的球体）。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Hover_New",
+      "Text": "下一步：在光标处创建新顶点。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Hover_None_First",
+      "Text": "下一步：指向绘制的导航网格以放置第一个角点。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Hover_None",
+      "Text": "下一行：光标下的内容为空。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Undo_Corner",
+      "Text": "撤销角落"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Undo_Corner_TT",
+      "Text": "移除最后放置的角点。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Clear_TT",
+      "Text": "移除所有已放置的角，这样下一次点击将开始一个新的面。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Control_Click",
+      "Text": "{0}：放置一个角。第三个角添加面部。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Added",
+      "Text": "将面 {1} 添加到 {0}：{2} 条边与现有面相连，{3} 个新顶点。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Added_Graph",
+      "Text": "已向 {0} 添加面 {1}：{2} 条边连接到现有面，新增 {3} 个顶点。由于该面未连接到任何簇或连接到多个簇，已重建代价图。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Failed",
+      "Text": "无法为 {0} 添加面部表情。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Error_Pending",
+      "Text": "{0} 有待处理的刷涂编辑。在添加面部之前，请提交或丢弃它们。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Error_Corners",
+      "Text": "一个面需要三个角。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Error_File",
+      "Text": "无法读取用于编辑的导航网格文件。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Error_Vertex",
+      "Text": "一个角指的是导航网格的面没有使用的顶点（链接自身的顶点，或超出范围的顶点）。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Error_Degenerate",
+      "Text": "从上方看，这个面将没有面积（两个角位于同一位置，或者位于其边缘上）。将最后一个角放在其他地方。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Error_Overlap",
+      "Text": "该面会与共享其一条边的面重叠。将最后一个角放在边的开放侧上。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Error_Edge_Taken",
+      "Text": "该面的一条边两侧已有面。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Error_Edge_Connected",
+      "Text": "角色的其中一个边缘与另一个导航网格相连（在NVA或NVC文件中），因此该角色无法与导航网格相连。请放置角点，使角色不共享该边缘。"
+    },
+    {
+      "Key": "MAP_Navigation_Face_Error_Cache",
+      "Text": "导航网格的清除缓存没有像其面那样进行布局，面会对其进行调整，因此无法保持同步。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Needs_Overlay",
+      "Text": "在标签页上方显示覆盖层以进行编辑。光标在导航网格上工作，覆盖层会绘制出来。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Actions_Header_TT",
+      "Text": "开始或停止编辑，并提交或放弃编辑。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Start",
+      "Text": "开始导航网格编辑"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Start_TT",
+      "Text": "在视口下显示鼠标下的navmesh上的画笔，这样你可以通过按住左键来移动其顶点。在视口中使用点击画笔而不是选择。这关闭了拾取、绘画和链接功能，以及碰撞编辑器的画笔功能，后者使用相同的键位。离开此选项卡时会停止；未提交的编辑将被保留。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Stop",
+      "Text": "停止导航网格编辑"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Stop_TT",
+      "Text": "隐藏光标。未提交的编辑会保留，之后仍可提交或放弃。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Commit",
+      "Text": "提交更改"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Commit_TT",
+      "Text": "将移动后的顶点写入到编辑后的导航网格文件中，重新计算它们的边界、面树和附近间隙值。你可以撤销此操作。保存地图时会写入导航网格绑定器。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Discard",
+      "Text": "放弃更改"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Discard_TT",
+      "Text": "将所有移动的顶点恢复到原始位置。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Discarded",
+      "Text": "已丢弃导航网格编辑。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Committed",
+      "Text": "已提交 {0} 个 navmesh 文件，{1} 个顶点已移动。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Clearance",
+      "Text": "{0}：在{1}缓存中重新计算清除时：{2}个顶点值、{3}条边值和{4}对值发生变化（{5}个缓存保持不变）。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Commit_Failed",
+      "Text": "无法使用移动的顶点重建 {0}。未提交任何更改。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Link_Header",
+      "Text": "链接导航网格"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Link_Header_TT",
+      "Text": "画笔移动了地图中哪些其他的导航网格？同一组中的邻近节点与被画笔处理的导航网格使用相同的衰减效果。画笔中心链接距离内的其他组的顶点会完全移动，然后随着半径的增加逐渐消失。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Link_Neighbours",
+      "Text": "邻近的导航网格"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Link_Neighbours_TT",
+      "Text": "以相同衰减移动笔刷下同组的其他地图导航网格，使与它们连接的边保持连接。关闭时，仅移动光标下的导航网格。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Link_Other_Set",
+      "Text": "其他集合（n和o）"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Link_Other_Set_TT",
+      "Text": "同时移动其他集合的导航网格：编辑n时移动o，编辑o时移动n。这些集合适用于不同代理大小，但它们的顶点很少重合，因此只有位于刷子中心链接距离内的顶点会完全移动。平滑处理使每个集合向自己的平面平滑变形。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Link_Distance_Header",
+      "Text": "链接距离"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Link_Distance_Header_TT",
+      "Text": "另一组的顶点必须距离笔刷中心多近，才能完全随笔刷移动。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Link_Distance_Input_TT",
+      "Text": "以米为单位。超过这个数值之后，顶点会在半径范围内逐渐消失。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Brush_Header",
+      "Text": "笔刷"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Brush_Header_TT",
+      "Text": "按住左键对画笔下的顶点产生的影响。模式键会在不同笔触之间切换。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Brush_Mode_Input_TT",
+      "Text": "笔刷模式。按住按钮时，“抬高”“降低”和“平滑”会在每个间隔应用一次；“拖动”则跟随鼠标。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Brush_Mode_Raise_TT",
+      "Text": "抬高：按住按钮时，每隔一个间隔按步长抬升笔刷下的顶点，中心处幅度最大。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Brush_Mode_Lower_TT",
+      "Text": "在按钮保持按下的情况下，每个间隔阶段将顶点向下推至刷子下方，主要集中在中心位置。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Brush_Mode_Drag_TT",
+      "Text": "拖动：按下按钮时抓取笔刷下的顶点，并随鼠标在其原高度滑动，直到松开按钮。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Brush_Mode_Smooth_TT",
+      "Text": "平滑：按住按钮时，在每个间隔将笔刷下的顶点拉向其最佳拟合平面。凸起会变平；斜坡和坡道保持其角度。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Smooth_Strength_Header",
+      "Text": "强度"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Smooth_Strength_Header_TT",
+      "Text": "每个间隔内，笔刷中心的顶点向平面移动的距离。越外围的顶点移动越少。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Smooth_Strength_Input_TT",
+      "Text": "100%将中心顶点放置在一个区间内的平面上。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Brush_Interval_Header",
+      "Text": "间隔"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Brush_Interval_Header_TT",
+      "Text": "在按钮被按住时，画笔再次应用的频率。当按钮被按下时，也会应用一次。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Brush_Interval_Input_TT",
+      "Text": "两次应用之间的秒数。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Control_Brush",
+      "Text": "按住 {0}：在光标下方刷选导航网格。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Control_Modes",
+      "Text": "{0} 抬高、{1} 降低、{2} 拖动、{3} 平滑：切换笔刷模式。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Cursor_Point",
+      "Text": "刷笔中心：{0}"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Cursor_Moves",
+      "Text": "在这里进行 strokes 操作会在 {1} 个 navmeshes 中移动 {0} 个顶点（半径 {2}）。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Step_Header",
+      "Text": "步长"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Step_Header_TT",
+      "Text": "笔刷中心处的顶点在每个间隔移动的距离。越靠外的顶点移动越少。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Step_Input_TT",
+      "Text": "以米为单位。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Radius_Header",
+      "Text": "半径"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Radius_Header_TT",
+      "Text": "画笔的大小由画笔球体显示。其内的每个顶点都会移动，距离中心越远的顶点移动幅度越小。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Radius_Input_TT",
+      "Text": "以米为单位。如果笔刷内没有顶点，则仅移动其下方面上最近的角点。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Cursor_Opacity_Header",
+      "Text": "光标不透明度"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Cursor_Opacity_Header_TT",
+      "Text": "光标填充的透明度如何。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Cursor_Opacity_Input_TT",
+      "Text": "线框图总是被绘制出来。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Controls_Header",
+      "Text": "控制"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Controls_Header_TT",
+      "Text": "鼠标位于视口上时笔刷生效；按住右键或中键会改为飞行相机。未按住鼠标按钮时，模式快捷键生效。可在按键绑定和鼠标绑定设置中更改。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Cursor_Header",
+      "Text": "光标"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Cursor_Header_TT",
+      "Text": "灌木丛下的导航网格，以及一笔笔画动了多少个顶点。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Cursor_Inactive",
+      "Text": "开始编辑以显示光标。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Cursor_None",
+      "Text": "将鼠标移到已绘制的导航网格上以放置光标。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Cursor_File",
+      "Text": "Navmesh: {0}（名称ID {1}，模型 {2}）"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Pending_Header",
+      "Text": "待处理编辑"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Pending_Header_TT",
+      "Text": "导航网格文件中的顶点已移动但尚未提交。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Pending_None",
+      "Text": "没有编辑。"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Pending_File",
+      "Text": "{0}：{1}个顶点被移动"
+    },
+    {
+      "Key": "MAP_Navigation_Edit_Pending_Other_Map",
+      "Text": "这些编辑位于{0}。选择上方的地图以查看并继续编辑，或者提交或丢弃它们。"
+    },
+    {
+      "Key": "MAP_Navigation_Tab_Gates",
+      "Text": "门"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Description",
+      "Text": "已绘制组的门节点：地图中两个导航网格的相接点，游戏的高层寻路图经过这些点，并带有导航网格内每对门之间的行走代价。门节点不会跨地图。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Pick_Header",
+      "Text": "选择"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Pick_Header_TT",
+      "Text": "在覆盖层中选择一个导航网格和一个门。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Mode",
+      "Text": "在视口中选择并移动大门"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Mode_TT",
+      "Text": "单击门的标记会选择该门及其导航网格；单击面会选择该面所属的导航网格。再次单击所选门并拖动可移动它：它会沿其导航网格的连接边滑向目标，其配对门会随之移动，并在释放时重新计算代价。此期间，单击不会选择地图对象。离开此选项卡时自动关闭。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Navmesh_Header",
+      "Text": "导航网格"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Navmesh_Header_TT",
+      "Text": "下面列出的导航网格的大门。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_None",
+      "Text": "未选择导航网格。在上方开启选择功能，然后点击覆盖层上的面或门。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Navmesh",
+      "Text": "Navmesh {0}（模型 {1}，{2}）：{3}个{4}个门。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Rebuild_One",
+      "Text": "重建此导航网格的门"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Rebuild_One_TT",
+      "Text": "替换该导航网格与其连接的每个地图导航网格之间的门，两侧各一个门：每段连接边缘设置一个门，位于其最长连接重叠部分的中间。成本会重新计算；其邻居其他门之间的成本保持不变。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Recompute",
+      "Text": "重新计算此导航网格的成本"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Recompute_TT",
+      "Text": "在移动其顶点后，重新计算该导航网格的每对门之间的成本。手动设定的成本将被替换。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Recomputed",
+      "Text": "已重新计算代价。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Rebuild_Header",
+      "Text": "重建"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Rebuild_Header_TT",
+      "Text": "根据连接关系构建门，布局如同游戏文件所示。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Join",
+      "Text": "加入"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Join_TT",
+      "Text": "与同一导航网格连接且彼此间距在此距离内的连接边会算作一个连续段，并获得一个门。5 米可在 70% 的导航网格对中匹配游戏的门数量。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Rebuild_All",
+      "Text": "重建所抽取集合中的每个门"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Rebuild_All_TT",
+      "Text": "重建所有绘制集中的navmesh大门。结果遵循游戏规则，但仅将大约40%的大门放置在游戏原有位置，因此这取代了游戏自身的大门。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Problems",
+      "Text": "{0} 个大门虽然目标有空间但未被配对，而 {1} 个已损坏。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_List_Header",
+      "Text": "门"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_List_Header_TT",
+      "Text": "所选导航网格的门。点击一行来选择门。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_List_Empty",
+      "Text": "这个导航网格没有门。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Column_Gate",
+      "Text": "门"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Column_Leads_To",
+      "Text": "通往"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Column_Status",
+      "Text": "状态"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Select_TT",
+      "Text": "选择这个门。视口会将其放大显示。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Leads_To",
+      "Text": "navmesh {0} ({1}), 其门 {2}"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Leads_To_Unpaired",
+      "Text": "导航网格 {0}（{1}），无返回门"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Leads_Nowhere",
+      "Text": "navmesh {0} 不存在"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Status_Paired",
+      "Text": "配对"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Status_Paired_TT",
+      "Text": "它的伙伴点数指向它。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Status_UnpairedFull",
+      "Text": "未配对（目标已满）"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Status_UnpairedFull_TT",
+      "Text": "没有合作伙伴，因为目标导航网格有16个门。游戏的文件也是如此。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Status_Unpaired",
+      "Text": "未配对"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Status_Unpaired_TT",
+      "Text": "尽管目标有空间，但没有合作伙伴，而游戏文件从未提供此选项。重建导航网格的门可以将它们配对。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Status_Broken",
+      "Text": "已断开"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Status_Broken_TT",
+      "Text": "其目标不存在或未连接到此导航网格，或者其伙伴没有指向回程。重建导航网格的门会替换它。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Remove",
+      "Text": "移除"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Remove_TT",
+      "Text": "移除这个门及其伙伴，包括它们的成本行和列。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Removed",
+      "Text": "已移除 {1} 个门。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Selected",
+      "Text": "在 {0} 处进入 {1}。再次点击其标记并拖动以移动它。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Costs_Header",
+      "Text": "成本"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Costs_Header_TT",
+      "Text": "游戏存储的从每个门（行）到另一个门（列）的行走成本，以厘米为单位，最高为655米。'-'表示无法到达。设置一个单元格也会设置其镜像，因为游戏的表格是对称的。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Costs_Not_Stored",
+      "Text": "此游戏的文件不存储门之间的代价（均为 -），因此门编辑不会设置代价。在此输入的代价会按输入值写入。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Cost_TT",
+      "Text": "门{0}和{1}之间的距离，以米为单位；无法到达则用'-'表示。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Cost_Set",
+      "Text": "成本已设定。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Add_Header",
+      "Text": "添加门"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Add_Header_TT",
+      "Text": "在所选导航网格与其连接的一个导航网格之间添加门。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Add_No_Neighbours",
+      "Text": "这个导航网格没有连接到地图中的任何其他导航网格。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Neighbour",
+      "Text": "navmesh {0} ({1}), {2} 个 {3} 个大门"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Add_Target_TT",
+      "Text": "门所连接的导航网格。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Add",
+      "Text": "添加门"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Add_TT",
+      "Text": "在连接到该导航网格的线路上添加一个门，如果那个导航网格有空间的话，也添加其配对物。将其拖到应该放置的位置。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Added",
+      "Text": "添加了{0}个大门。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Rebuilt",
+      "Text": "在{2}导航网格上添加了{0}个大门并移除了{1}个。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Moved",
+      "Text": "已移动门并重新计算其代价。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Error_Not_Connected",
+      "Text": "这两个导航网格没有连接。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Error_Full",
+      "Text": "这个导航网格已经拥有16个门。"
+    },
+    {
+      "Key": "MAP_Navigation_Gates_Error_Broken",
+      "Text": "此门的目标不存在。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Update_Gates",
+      "Text": "更新门"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Update_Gates_TT",
+      "Text": "同时重建每一对地图导航网格中因重新拼接而改变连接的那些网格，这样新的或移动的模型就能获得网格。"
+    },
+    {
+      "Key": "MAP_Navigation_Stitch_Gates_Updated",
+      "Text": "为 {0} 对导航网格重建了门。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_GateCount",
+      "Text": "Navmesh {0} 有 {1} 个门节点，但游戏允许最多16个。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_GateNotConnected",
+      "Text": "导航网格 {0} 的门 {1} 通往导航网格 {2}，但二者并未连接。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_GatePairBroken",
+      "Text": "导航网格的门{1} {0}将导航网格的门{3} {2}列为其合作伙伴，但那扇门并不指向回程。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_GateUnpaired",
+      "Text": "导航网格 {0} 的门 {1} 在导航网格 {2} 中没有配对项，尽管该导航网格尚有空位。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_GateCostCount",
+      "Text": "导航网格的门{1} {0}有{2}个成本，但游戏中的门有16个。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_GateCostSelf",
+      "Text": "导航网格 {0} 的门 {1} 到自身的代价为 {2}，而游戏中的门为 0。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_GateCostAsymmetric",
+      "Text": "导航网格 {0} 的门 {1} 与门 {2} 单向代价为 {3}、反向为 {4}，但游戏的数据表要求对称。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Header",
+      "Text": "重新生成地图"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Header_TT",
+      "Text": "从碰撞和资产重新构建整个地图的导航：每个模型的n和o导航网格、NVA、连接、大门和节点银行，以及加载邻居的NVC文件。撤销一步。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Description",
+      "Text": "基于地图的低精度碰撞，为每组生成一次，碰撞由其碰撞部件（包括新建和编辑的碰撞）以及每个资产的碰撞定位（使用“模型”选项卡“生成”组的 n 和 o 设置）。保留从地图敌人和玩家可达的区域，并精确拆分为每个碰撞模型一个导航网格，且彼此精确连接。对于原版地下墓地或洞穴，此结果可覆盖游戏导航网格的 85-92%，其中 86-98% 位于游戏导航网格上。门、大门和雾墙在输入中被视为实心，因此其后的房间可能被切断；请使用叠加层和“验证”检查结果。不支持含四分块（q）文件的地图。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Error_Quarters",
+      "Text": "此地图的导航网格被划分为四分之一（q）的文件，目前生成功能尚不支持。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Error_Template",
+      "Text": "地图没有包含面片和面树结构的导航网格文件，无法从中构建新文件。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Error_Input",
+      "Text": "没有碰撞需要生成。加载带有碰撞和Havok加载的地图。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Collision_Source",
+      "Text": "碰撞："
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Collision_Source_TT",
+      "Text": "用于生成导航网格的碰撞条件为：每个碰撞部分的低碰撞文件（l）或高碰撞文件（h），以及每个资源自身的相同类型的文件。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Collision_Low",
+      "Text": "低"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Collision_Low_TT",
+      "Text": "低碰撞（l文件），角色行走时使用的，且游戏导航网格也遵循这些文件。推荐。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Collision_High",
+      "Text": "高"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Collision_High_TT",
+      "Text": "高碰撞（h文件），用于逆向运动学（脚在地面上）。它比低碰撞更低且更粗糙，因此用它制作的导航网格会放置得更低，覆盖范围更小。没有高碰撞文件的部件会被排除并记录。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Seed_Current",
+      "Text": "保留当前导航网格可达的区域"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Seed_Current_TT",
+      "Text": "同时，保持生成的面部与地图导航网格当前覆盖的区域相连。在原始地图中，这保留了游戏导航网格能够到达的区域，这些区域很少有敌人能够进入（圆桌会议大厅有六个这样的区域）。如果没有这样做，只有地图上的敌人和玩家能够到达的区域才会被保留。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Keep_Models",
+      "Text": "保留当前模型"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Keep_Models_TT",
+      "Text": "将每个新面放入当前面下方的模型中，这样地图就能保持其自身的导航网格划分。在其他地方，当关闭时，面下方的碰撞模型来决定（游戏的导航网格模型是以碰撞模型命名的）。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Keep_Face_Data",
+      "Text": "保留当前面数据"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Keep_Face_Data_TT",
+      "Text": "将每个新面赋予其下方当前面存在的面部数据，如果存在的话。由碰撞信息无法推断出 authored bits（字符限制、门控、不可通过）。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Current_Face_Height",
+      "Text": "当前面部高度"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Current_Face_Height_TT",
+      "Text": "当前面部模型和数据可以偏离新面部多远才能保持不冲突（高度最接近者获胜），以及节点库面部在其旧位置搜索新面部的最大距离。\n新的导航网格遵循碰撞信息，在开放世界中，这种碰撞信息通常距离游戏的导航网格有1.5到2.5米。过低的值会导致没有面数据的区域，且处于错误的模型中；过高的值则可能占用上方或下方地板的データ。\n按Ctrl+点击键输入数值。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Derive_Face_Data",
+      "Text": "从碰撞派生面数据"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Derive_Face_Data_TT",
+      "Text": "将Lava（0x1000）设置在表面7（Lava）碰撞上，以及表面43和46（Scarlet Swamp）上设置0x20000，就像游戏的导航网格一样。当两者都适用时，保持面数据优先。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Skip_Runtime_Cuts",
+      "Text": "在运行时省略资产"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Skip_Runtime_Cuts_TT",
+      "Text": "将那些 AssetEnvironmentGeometryParam 行具有 navimeshFlag（主要是可破坏的）的资产排除在输入之外。游戏在运行时会切断它们下方的 navmesh，同时它自己的 navmeshes 也会在其下方运行。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Links_N",
+      "Text": "生成跳跃和下落链接（n）"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Links_N_TT",
+      "Text": "在n个面之间找到跳跃和降落，就像“生成组”的链接那样（使用其跳跃、降落和到达设置）。两个导航网格之间的链接会将它落地的面移动到它起始的导航网格中，因为游戏中的链接始终在其导航网格内。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Links_O",
+      "Text": "生成下落链接 (o)"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Links_O_TT",
+      "Text": "还发现了用于o集的掉落物。默认情况下，游戏的o导航网格几乎没有任何掉落物（每张地图只有0-80个，相比之下有数百个），而且发现的掉落物中没有任何一个与游戏中的相符。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Keep_Links",
+      "Text": "保留当前链接"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Keep_Links_TT",
+      "Text": "保留当前导航网格的跳跃和下落链接，其两端必须落在保留的新面上（或距离新面1.5米以内），并保留其边缘数据和方向。生成复制同一链接或连接相同两个面的链接将被排除在外。在普通洞穴和地下通道中，这保留了游戏中88-100%的链接，防止它们被大门后面的区域切断。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Stitch",
+      "Text": "加入已加载的邻居"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Stitch_TT",
+      "Text": "通过它们的NVC文件，将新的导航网格的开放边界边缘连接到已加载的邻近地图，就像Stitch标签页一样。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Snap_Borders",
+      "Text": "保留与相邻地图的边界"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Snap_Borders_TT",
+      "Text": "将新导航网格的边界顶点移动到当前导航网格与其他地图连接的边缘上（即其NVC连接点）。重新构建时，保持网格距离一个代理半径加上最大边缘误差范围内，该范围是从碰撞结束的位置向外延伸的，这个距离太远，无法让重新拼接的网格重新连接到邻居的边缘。只有位于此类边缘上的边界边缘且靠近该边缘的顶点才会发生移动。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Borders_Done",
+      "Text": "边界：n {0} 条边连接到其他地图，{1} 个新顶点移到其上；o {2}，{3}。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Neighbours_Not_Loaded",
+      "Text": "这些地图的连接已被移除且未重新创建，因为它们未加载（或者“加入已加载的邻居”功能已关闭）：{0}。加载它们并使用“缝合”选项卡，或者撤销、加载它们然后重新创建。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Related_Tiles",
+      "Text": "包括父图块和相邻图块的资产"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Related_Tiles_TT",
+      "Text": "也是由加载的地图中重叠的资产的碰撞生成的：它的_01和_02父图块（游戏放置大型资产的区域，跨越多个图块）以及其周围的八个小图块（超出边界的资产）。它们的碰撞被切割到这个图块的区域，因此导航网格保持在这个图块上。首先在地图编辑器中加载父图块；结果会列出未加载的图块。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Related_Done",
+      "Text": "来自父瓷砖和相邻瓷砖：此瓷砖上有碰撞的{0}资产({1});运行时有{2}个被裁剪掉。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Related_Not_Loaded",
+      "Text": "未加载，因此它们的资源被遗漏了：{0}。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate",
+      "Text": "重新生成地图"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_TT",
+      "Text": "在后台重新生成整个地图的导航。编辑将在完成后进行，就像撤销一步那样。之后保存以写入NVA、navmesh绑定器和更改后的NVC文件。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Running",
+      "Text": "正在再生……"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Cancel_TT",
+      "Text": "当再生完成后，丢弃其结果。没有任何变化。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Failed",
+      "Text": "重新生成失败，因此未更改任何内容。请参阅日志。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Done",
+      "Text": "由{0}碰撞部件重新生成（每个部件都包含新编辑的碰撞部分；{18}个低碰撞文件没有遗漏任何部件）以及{1}资产（{2}个在运行时被切割的资产被遗漏），共有{3}个种子。保留的面：n {4}个来自{5}，o {6}个来自{7}。模型：{8}个被替换，{9}个被添加，{10}个被设为占位符。{11}个地图内连接，{12}个连接到邻居，{13}个大门，{14}个跳跃和坠落链接（其中{17}个从当前导航网格中保留下来）。节点库面：{15}个被保留，{16}个被丢弃。请使用覆盖界面检查并验证。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Barriers_Done",
+      "Text": "{0} 个屏障资源（Evergaol 和雾墙：所有材质 29 的碰撞）被遗漏了，因为游戏的导航网格会穿过它们。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Stealth_Done",
+      "Text": "{0} 灌木和草地资源的隐秘音量被遗漏了，因为角色会穿过它们。"
+    },
+    {
+      "Key": "MAP_Navigation_Regenerate_Skipped",
+      "Text": "保持不变（其文件与另一条目共享）：模型 {0}。"
+    }
+  ]
+}

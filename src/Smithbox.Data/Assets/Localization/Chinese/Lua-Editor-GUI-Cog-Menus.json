@@ -1,0 +1,48 @@
+{
+  "Entries": [
+    {
+      "Key": "LUA_FileList_New_TT",
+      "Text": "创建脚本。选中脚本后，将其放入该脚本的地图绑定器（或相同类型的新绑定器）；选中地图绑定器后，放入该绑定器；否则放入新绑定器。"
+    },
+    {
+      "Key": "LUA_FileList_Go_To_Selection",
+      "Text": "转到选择界面"
+    },
+    {
+      "Key": "LUA_FileList_Go_To_Selection_TT",
+      "Text": "滚动列表到所选绑定包或脚本。"
+    },
+    {
+      "Key": "LUA_Script_Line_Numbers_TT",
+      "Text": "在读取脚本时显示行号。"
+    },
+    {
+      "Key": "LUA_Script_Undo_TT",
+      "Text": "撤销上次应用的编辑({0})。"
+    },
+    {
+      "Key": "LUA_Script_Redo_TT",
+      "Text": "重做上一次取消的编辑({0})。"
+    },
+    {
+      "Key": "LUA_Script_Go_To_Problem_TT",
+      "Text": "前往第 {0} 行的问题处。必须修复问题后才能保存脚本。"
+    },
+    {
+      "Key": "LUA_Viewport_Frame",
+      "Text": "帧角色"
+    },
+    {
+      "Key": "LUA_Viewport_Frame_TT",
+      "Text": "移动摄像机，使角色及其目标填满视口。"
+    },
+    {
+      "Key": "LUA_Viewport_First_Person_Exit_TT",
+      "Text": "离开第一人称模式并返回自由摄像机。"
+    },
+    {
+      "Key": "LUA_Viewport_Crosshair_TT",
+      "Text": "在第一人称模式下，在视口中间显示准星。"
+    }
+  ]
+}

@@ -1,0 +1,4988 @@
+{
+  "Game": "ER",
+  "Source": "",
+  "Entries": [
+    {
+      "Type": "Env",
+      "Id": 0,
+      "Name": "IsGeneralAnimEnd",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1,
+      "Name": "IsAttackAnimEnd",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 9,
+      "Name": "AnimIDOffset",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 10,
+      "Name": "AdditiveBlendAnim",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 11,
+      "Name": "AdditiveBlendAnimOfSlot",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 100,
+      "Name": "IsAtkRequest",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。攻击输入是通过ActionRequest（1106）读取的，而非此方式。",
+      "Params": [
+        {
+          "Name": "requestIndex",
+          "Format": "integer",
+          "Description": "攻击请求索引（旧游戏）。",
+          "Optional": true
+        }
+      ],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 101,
+      "Name": "IsAtkReleaseRequest",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 102,
+      "Name": "IsChainAtkRequest",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 103,
+      "Name": "GetAtkDuration",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。使用ActionDuration (1108)表示按键被按住的时间长度。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 104,
+      "Name": "GetWeaponSwitchRequest",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 105,
+      "Name": "GetCommandIDFromEvent",
+      "Description": "该函数接收事件传递给角色的命令ID（官方名称：从事件中获取命令ID）。当可移动的事件动画已完成时，玩家脚本会读取该命令ID，用于拾取梯子指令。",
+      "Params": [
+        {
+          "Name": "index",
+          "Format": "integer, 0 in vanilla",
+          "Description": "读取事件命令列表中的哪个条目。原版脚本始终传递 0。",
+          "Optional": false
+        }
+      ],
+      "Returns": "该事件的命令ID，以整数形式。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 106,
+      "Name": "GetAIActionType",
+      "Description": "本帧获取角色AI所要求的动作。敌人和NPC行为脚本将其与动作编号（例如3019）进行比较，以确定启动何种攻击或移动。\n\n数值为AI脚本要求的数值（其攻击和动作ID），而非动画ID。",
+      "Params": [],
+      "Returns": "请求的AI行动编号，以整数形式；无请求时为 0 或 -1。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 107,
+      "Name": "GetAIChainActionType",
+      "Description": "获取AI已排队的后续（连击）动作，当前动作仍可取消。用于AI取消处理中，将一次攻击衔接为下一次攻击。",
+      "Params": [],
+      "Returns": "队列中的AI动作编号，以整数形式。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 108,
+      "Name": "HasChainEvadeRequest",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 109,
+      "Name": "GetWeaponChangeRequest",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 110,
+      "Name": "GetAnimIDFromMoveParam",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 111,
+      "Name": "IsThereAnyAtkRequest",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 112,
+      "Name": "IsThereAnyChainAtkRequest",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 113,
+      "Name": "IsItemUseMenuOpening",
+      "Description": "判断该物品使用请求是否正在本帧启动（刚刚按下了物品按钮）。玩家脚本在启动物品动画前会进行该判断。",
+      "Params": [],
+      "Returns": "当请求使用物品时为真。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 114,
+      "Name": "IsMagicUseMenuOpening",
+      "Description": "检查当前帧是否为给定手请求施放法术。",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "持催化剂的手。若未指定则默认为1。",
+          "Optional": true
+        }
+      ],
+      "Returns": "当请求施法时为真。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 115,
+      "Name": "IsItemUseMenuOpened",
+      "Description": "判断物品使用请求是否处于激活状态（该请求已被接受且仍被持有）。在使用物品前需与 IsItemUseMenuOpening 联合检查。",
+      "Params": [],
+      "Returns": "当请求使用物品时为真。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 116,
+      "Name": "IsMagicUseMenuOpened",
+      "Description": "判断施法请求是否处于激活状态。在地面、跳跃中途或下落过程中施法前会进行检查。",
+      "Params": [],
+      "Returns": "当请求施法时为真。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 117,
+      "Name": "GetBlendAnimIDFromMoveParam",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 118,
+      "Name": "GetAIChainStepType",
+      "Description": "将AI已排队以链出走的步行动作从当前动作中移除。用于AI取消处理。",
+      "Params": [],
+      "Returns": "队列中的AI步行动作编号，以整数形式。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 119,
+      "Name": "GetTransitionToSpecialStayAnimID",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 120,
+      "Name": "GetAIAtkCancelType",
+      "Description": "获取AI想要取消当前动作的攻击效果。用于AI取消处理。",
+      "Params": [],
+      "Returns": "要取消的AI动作编号，以整数形式。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 121,
+      "Name": "GetWeaponCancelType",
+      "Description": "获取指定手上的武器技能（战灰）的取消类型。玩家脚本直接将结果传递给 Act(2011)，以设定该技能可被取消的方式。",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "读取其技能的之手。",
+          "Optional": false
+        }
+      ],
+      "Returns": "该技能的取消类型以整数形式表示。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 122,
+      "Name": "IsWeaponCancelPossible",
+      "Description": "检查当前动画是否处于可能被取消并转换为武器技能姿态的位置。",
+      "Params": [],
+      "Returns": "当前允许取消技能时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 123,
+      "Name": "GetAIEndureCancelType",
+      "Description": "获取AI要求的动作，但仅在当前动画允许取消忍耐且AI已请求取消时生效（官方名称：获取AI忍耐取消类型）。\n\n该动作与 GetAIActionType (106) 返回的数值相同。原版脚本中没有调用它。",
+      "Params": [],
+      "Returns": "AI动作编号以整数形式表示；取消未开启或未被请求时为 -1。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 124,
+      "Name": "GetAIVersusBackstabCancelType",
+      "Description": "获取AI要求的动作，但仅在当前动画允许针对刺击进行取消且AI已要求取消时生效（官方名称：获取AI反刺击取消类型）。\n\n该动作与 GetAIActionType (106) 返回的数值相同。原版脚本中没有调用它。",
+      "Params": [],
+      "Returns": "AI动作编号以整数形式表示；取消未开启或未被请求时为 -1。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 200,
+      "Name": "IsFalling",
+      "Description": "判断角色是否正在下落（在空中且向下移动）。",
+      "Params": [],
+      "Returns": "坠落时为真。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 201,
+      "Name": "IsLanding",
+      "Description": "检查角色是否处于地面状态。用于结束跳跃和坠落状态。\n\n另见 IsTruelyLanding (248)，跳跃代码使用该值进行更严格的落地检查。",
+      "Params": [],
+      "Returns": "落地时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 202,
+      "Name": "GetReceivedDamageType",
+      "Description": "获取角色刚刚受到的攻击类型：死亡、格挡、格挡、破格挡等。与 DAMAGE_TYPE_* 常量进行比较（DAMAGE_TYPE_DEATH = 2，DAMAGE_TYPE_GUARD = 3，DAMAGE_TYPE_PARRY = 5，DAMAGE_TYPE_GUARDBREAK = 1001…）。",
+      "Params": [],
+      "Returns": "作为整数的 DAMAGE_TYPE_* 值。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 203,
+      "Name": "IsActiveActionValid",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 204,
+      "Name": "GetActionEventNumber",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 205,
+      "Name": "IsNormalDmgPassThroughDuringThrow",
+      "Description": "判断角色处于投掷状态时普通伤害是否仍能穿透（官方名称：投掷期间普通伤害是否通过）。当角色未处于投掷状态时结果为 FALSE。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "1 当投掷过程中普通伤害穿透时，否则为 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 206,
+      "Name": "IsThrowing",
+      "Description": "判断角色是否处于投掷状态（抓握攻击或正被抓取）。当该条件判定为 FALSE 时，投掷状态码会退出该状态。",
+      "Params": [],
+      "Returns": "投掷进行期间为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 207,
+      "Name": "GetWeaponSwitchState",
+      "Description": "了解角色持武器的方式：单手持，或双手持右或左武器。玩家脚本将其存储为 c_Style。",
+      "Params": [],
+      "Returns": "手右（1）单手持，手左双持左武器，手右双持右武器（3）双持右武器。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 209,
+      "Name": "IsEquipmentSwitchPossible",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 210,
+      "Name": "IsAnimCancelPossibleInAtkRelease",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 211,
+      "Name": "IsEmergencyStopAnimPlaying",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 212,
+      "Name": "GetLockRangeState",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 213,
+      "Name": "GetLockAngleState",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 214,
+      "Name": "IsAnimCancelPossibleInDamageHit",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 215,
+      "Name": "IsChangeToScrapeAtk",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 216,
+      "Name": "IsChangeToDeflectAtk",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 217,
+      "Name": "IsChangeToAfterParrySuccess",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 218,
+      "Name": "IsChangeFromNormalToBigAtk",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 219,
+      "Name": "GetMovementType",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 220,
+      "Name": "IsLargeAtkComboPossible",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 221,
+      "Name": "IsMapActionPossible",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 222,
+      "Name": "GetReceivedDamageDirection",
+      "Description": "获取上次击打来源相对于角色的侧边信息。用于选择伤害、踉跄与坠落动画。",
+      "Params": [],
+      "Returns": "左侧伤害通道(0)、右侧伤害通道(1)、前方伤害通道(2)或后方伤害通道(3)。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 223,
+      "Name": "GetReceivedDamageDirectionFrontBack",
+      "Description": "判断最后一次击打是来自正面还是背面，忽略左右方向（官方名称：获取受到的伤害方向是否为正面或背面）。\n\n敌方弱点伤害处理机制会将任何非零数值视为来自背面的命中。",
+      "Params": [],
+      "Returns": "正面攻击计数为0，后方攻击计数为1。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 224,
+      "Name": "GetFallHeight",
+      "Description": "判定角色自离开地面以来跌落了多远。用于判定硬着陆、坠落伤害或坠亡。\n\n数值为米数的百分之一（Env返回整数）：150表示1.5米。",
+      "Params": [],
+      "Returns": "高度以厘米为单位（米×100）。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 225,
+      "Name": "GetEquipWeaponCategory",
+      "Description": "获取给定手中武器的武器类别：弓、弩、法杖、封印、盾牌等。通过与 WEAPON_CATEGORY_* 常量对比来选择动画。",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "用于阅读的手指。",
+          "Optional": false
+        }
+      ],
+      "Returns": "武器类别编号，以整数形式。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 226,
+      "Name": "IsHoldingBow",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。请改用GetEquipWeaponCategory (225)检查武器类别。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 227,
+      "Name": "GetMagicAnimType",
+      "Description": "获取正在施放的法术的动画类型（设置在其Magic Param行中）。通过与MAGIC_REQUEST_*常量进行比较，以选择施法动画，并区分带电、连招、快速及武器增益法术。",
+      "Params": [],
+      "Returns": "魔法请求_*值，以整数形式（0-255）。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 228,
+      "Name": "WasNotLargeAtk",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 229,
+      "Name": "IsBackAtkPossible",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 230,
+      "Name": "IsAfterParryAtkPossible",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 231,
+      "Name": "GetItemAnimType",
+      "Description": "获取所用物品的动画类型（在其 EquipParamGoods 行中设置）。通过与 ITEM_* 常量（ITEM_RECOVER = 0，ITEM_DRINK = 10，ITEM_THROW_KNIFE = 2…）对比来选择使用动画。",
+      "Params": [],
+      "Returns": "作为整数的ITEM_*值。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 232,
+      "Name": "IsMagicUseable",
+      "Description": "检查当前手中法术是否可施放（FP 和属性充足，且契合催化剂条件）。当结果为 FALSE 时，玩家脚本会停止施放。",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "持催化剂的手。默认为 1。",
+          "Optional": true
+        },
+        {
+          "Name": "mode",
+          "Format": "integer, 0 in vanilla",
+          "Description": "其含义尚不明确。原版脚本始终传递 0。",
+          "Optional": true
+        }
+      ],
+      "Returns": "当法术可施放时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 233,
+      "Name": "IsItemUseable",
+      "Description": "检查角色所持物品当前是否可使用（官方名称：该物品是否可用）。所测试的物品尚未确认。原版脚本中无调用该函数的代码。",
+      "Params": [],
+      "Returns": "当该物品可使用时为 TRUE。",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 234,
+      "Name": "IsPrecisionShoot",
+      "Description": "判断角色是否以精准（变焦）瞄准方式瞄准弓。",
+      "Params": [],
+      "Returns": "瞄准时为TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 235,
+      "Name": "IsInLookoutMode",
+      "Description": "检查角色是否拥有状态类型为 435 的活跃特殊效果（在瞭望点使用的 SpEffectParam stateInfo，禁止使用物品）。官方名称：处于瞭望塔模式。原版脚本中无调用该功能的代码。",
+      "Params": [],
+      "Returns": "1 当该效果处于激活状态时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 236,
+      "Name": "GetDamageLevel",
+      "Description": "获取刚接受到的攻击的 stagger 等级，并与 DAMAGE_LEVEL_* 常量（NONE 0、SMALL 1、MIDDLE 2、LARGE 3、EXLARGE 4、PUSH 5、FLING 6、SMALL_BLOW 7、MINIMUM 8、UPPER 9、EX_BLAST 10、BREATH 11）进行比较，以选择伤害动画。",
+      "Params": [],
+      "Returns": "伤害等级_*值；当命中未引发任何反应时为0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 237,
+      "Name": "GetGuardLevelAction",
+      "Description": "获取被格挡击打的守卫反应等级：守卫被击退的严重程度。与 GUARD_LEVEL_* 常量（NONE 0、SMALL 1、MIDDLE 2、LARGE 3、EXLARGE 4）进行比较。",
+      "Params": [],
+      "Returns": "GUARD_LEVEL_* 值，以整数形式。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 238,
+      "Name": "IsNewLeftHandAtkFromStay",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 239,
+      "Name": "IsParryFromIdle",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 240,
+      "Name": "IsGuardFromIdle",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 241,
+      "Name": "IsNewLeftHandAtkFromAtkCancel",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 242,
+      "Name": "IsParryFromAtkCancel",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 243,
+      "Name": "IsGuardFromAtkCancel",
+      "Description": "判断当前攻击是否可转化为护盾。当该值为 FALSE 时，玩家脚本会跳过该护盾。",
+      "Params": [],
+      "Returns": "当允许对外防御攻击时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 244,
+      "Name": "IsTiedUp",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 245,
+      "Name": "IsOutOfAmmo",
+      "Description": "判断弓或弩所使用的箭矢或弩箭槽是否为空。当该值为 TRUE 时，玩家脚本会阻止发射。",
+      "Params": [
+        {
+          "Name": "slot",
+          "Format": "0 or 1",
+          "Description": "弹药槽：0为右手武器的弹药，1为左手武器（社区解读）。",
+          "Optional": false
+        }
+      ],
+      "Returns": "当槽位中没有弹药时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 246,
+      "Name": "IsUseCatLanding",
+      "Description": "检查角色是否拥有状态类型为47的活跃特殊效果（SpEffectParam stateInfo 47，无坠落伤害）。官方名称：猫降落启用。其为GetStateChangeType（305）且类型固定。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "1 当该效果处于激活状态时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 247,
+      "Name": "GetHoverOptionState",
+      "Description": "获取悬浮选项的状态（官方名称：获取悬浮选项状态）。该值来自角色的虚拟函数。原版脚本不会调用它；其效果尚不明确。",
+      "Params": [],
+      "Returns": "整数状态（0-255）。",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 248,
+      "Name": "IsTruelyLanding",
+      "Description": "判断角色是否真正触地，比IsLanding（201）的判定更严格。跳跃与下落代码使用该判定以脱离空气状态。",
+      "Params": [],
+      "Returns": "当角色已落地时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 249,
+      "Name": "IsRightHandMagic",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 250,
+      "Name": "IsChangeToSpecialStayAnim",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 251,
+      "Name": "GetSpecialStayAnimID",
+      "Description": "获取角色特殊 idle 的动画 ID（该 idle 是角色的专属 idle 集合，例如通过其 NPCParam 行或地图放置来确定）。敌方脚本在其专属 idle 状态下播放该动画。",
+      "Params": [],
+      "Returns": "动画ID，以整数形式。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 252,
+      "Name": "AcquireSpecialDamageAnimationID",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 253,
+      "Name": "IsRunTurnAnimPlaying",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 254,
+      "Name": "IsGenerateAction",
+      "Description": "检查角色出现时是否应播放其生成动画。当该值为 TRUE 且动画存在时，敌人脚本会播放 ANIME_ID_GENERATE。",
+      "Params": [],
+      "Returns": "当生成动画应播放时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 255,
+      "Name": "IsBuddySpawning",
+      "Description": "读取角色伤害状态数据的标志（官方名称：友方是否会生成）。它可能涉及灵灰召唤（友方），但具体机制尚不清楚。原版脚本中未调用该标志。",
+      "Params": [],
+      "Returns": "1 当标志位为置位时，否则 0。",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 256,
+      "Name": "HasReceivedAnyDamage",
+      "Description": "检查该角色在本帧是否受到过伤害，无论伤害大小。伤害处理均从该检查开始。",
+      "Params": [],
+      "Returns": "当受到攻击时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 257,
+      "Name": "GetMoveAnimParamID",
+      "Description": "获取当前使用的移动动画设置ID，该ID编码装备负载等级。玩家脚本将其取模20，得到权重等级（WEIGHT_LIGHT、WEIGHT_NORMAL、WEIGHT_HEAVY、WEIGHT_OVERWEIGHT、WEIGHT_SUPERLIGHT）。",
+      "Params": [],
+      "Returns": "运动设置ID为整数。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 258,
+      "Name": "GetGuardLevel",
+      "Description": "获取被阻挡攻击时存储的守卫等级（官方名称：get the guard level）。这是原始等级，GetGuardLevelAction (237) 通过表格将其与第二个值结合，从而生成其 GUARD_LEVEL_* 反应。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "整数形式的原始守卫等级（该表格涵盖0-4）。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 259,
+      "Name": "IsRequestTurnAnimStart",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 260,
+      "Name": "IsTurningWithAnim",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 261,
+      "Name": "IsFlying",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 262,
+      "Name": "IsAbilityInsufficient",
+      "Description": "检查角色在指定手上是否缺乏使用该武器技能所需的属性。玩家脚本使用该函数来决定该技能能否使用。",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "检查武器的那只手。",
+          "Optional": false
+        }
+      ],
+      "Returns": "当数值不足时为真。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 263,
+      "Name": "GetEquipWeightRatioForFalling",
+      "Description": "获取用于下落的装备负载比（官方名称：获取下落时的装备重量比）。该值来自角色的虚拟函数。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "整数形式的比例。",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 264,
+      "Name": "GetFlightMotionState",
+      "Description": "检查角色的飞行移动标志（官方名称：获取飞行移动状态）。ChangeFlightStatus（Act 130）设置并清除该标志。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "1 当标志位为1时，否则0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 265,
+      "Name": "ShouldPlayWeakPointAnim",
+      "Description": "判断本次命中是否击中弱点，以便播放弱点伤害或死亡动画。",
+      "Params": [],
+      "Returns": "当弱点动画应播放时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 266,
+      "Name": "GetMoveAnimBlendRatio",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 267,
+      "Name": "GetLadderActionState",
+      "Description": "获取角色阶梯动作状态编号（官方名称：get the ladder action state）。状态8是IsLadderRightHandStayState (295)测试的右手立单膝而坐状态；其余数值未映射。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "梯子状态以整数形式表示。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 268,
+      "Name": "IsInDisguise",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 269,
+      "Name": "IsCoopWait",
+      "Description": "检查角色是否拥有状态类型为99的活跃特殊效果（SpEffectParam stateInfo 99）。官方名称：正在等待合作，但在艾尔登法环中仅测试该效果类型，该效果无其他内置效果。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "1 当该效果处于激活状态时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 270,
+      "Name": "IsCoop",
+      "Description": "检查角色是否拥有状态类型为100的活跃特殊效果（SpEffectParam stateInfo 100）。官方名称：is co-op，但在艾尔登法环中仅测试该效果类型，该效果无其他内置效果。原版脚本中无调用该函数的代码。",
+      "Params": [],
+      "Returns": "1 当该效果处于激活状态时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 271,
+      "Name": "IsSpecialTransitionPossible",
+      "Description": "检查当前攻击是否允许进行特殊退出过渡（由动画设定）。玩家脚本在选择下一次攻击时会进行检查。",
+      "Params": [],
+      "Returns": "当特殊过渡被允许时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 272,
+      "Name": "GetLandingAnimBlendRatio",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 273,
+      "Name": "GetThrowAnimID",
+      "Description": "从投掷的ThrowParam行中获取角色正在参与的投掷（抓取）的动画ID，该投掷状态会播放该动画。",
+      "Params": [],
+      "Returns": "动画ID，以整数形式。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 274,
+      "Name": "DidOpponentDieFromThrow",
+      "Description": "抓取侧：检查被抓取角色是否因投掷而死亡。敌方脚本随后播放投掷动画ID + 1（若存在）。",
+      "Params": [],
+      "Returns": "当对手死亡时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 275,
+      "Name": "WasThrowEscaped",
+      "Description": "抓取侧：检查被抓取角色是否挣脱。敌方脚本若存在，则播放投掷动画ID + 2。",
+      "Params": [],
+      "Returns": "当投掷被规避时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 276,
+      "Name": "IsThrowSelfDeath",
+      "Description": "针对被抓侧：检查该角色是否因投掷而死亡。",
+      "Params": [],
+      "Returns": "投掷时角色死亡时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 277,
+      "Name": "IsThrowEscapeSuccess",
+      "Description": "针对被抓取侧：检查该角色是否逃脱了投掷。",
+      "Params": [],
+      "Returns": "当逃脱成功时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 278,
+      "Name": "GetGuardMotionCategory",
+      "Description": "获取给定手中武器或护盾的持盾动画风格，通过与 GUARD_STYLE_* 常量（DEFAULT 0、SMALL 1、LARGE 2、TORCH 3、DUELINGSHIELD 4）来选取持盾动画。",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "持守卫物品的手。",
+          "Optional": false
+        }
+      ],
+      "Returns": "GUARD_STYLE_* 值作为整数。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 279,
+      "Name": "IsBeingThrown",
+      "Description": "判断该角色是否为被投掷时抓取的对象（官方名称：是否被投掷）。原版脚本中无调用该函数的代码。",
+      "Params": [],
+      "Returns": "1 被投掷时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 280,
+      "Name": "IsSelfThrow",
+      "Description": "判断该角色是否为投掷中的抓取动作（官方名称：did I throw）。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "1 在投掷时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 281,
+      "Name": "IsThrowDeathState",
+      "Description": "判断角色是否处于投掷死亡状态（官方名称：处于投掷死亡状态）。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "投掷死亡状态下为1，否则为0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 282,
+      "Name": "GetNewLockState",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 283,
+      "Name": "IsOnLadder",
+      "Description": "判断角色是否处于梯子上。用于选择梯子上死亡动画。",
+      "Params": [],
+      "Returns": "爬梯子时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 284,
+      "Name": "GetPhysicalAttribute",
+      "Description": "获取刚刚接受到的攻击的物理伤害类型（斩击、突刺、钝击）。通过与 DAMAGE_PHYSICAL_* 常量对比，以选取死亡动画。",
+      "Params": [],
+      "Returns": "物理伤害值 (0-255)。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 285,
+      "Name": "GetSpecialAttribute",
+      "Description": "获取刚接收到的命中元素或状态。通过与 DAMAGE_ELEMENT_* 常量（MAGIC 10、FIRE 11、LIGHTNING 12、DARK 13、POISON 20、BLIGHT 21、BLOOD 22、FROSTBITE 23、SLEEP 24、MAD 25、CURSE 26；NONE 254）对比，以识别燃烧、中毒及类似反应。",
+      "Params": [],
+      "Returns": "一个 DAMAGE_ELEMENT_* 值（0-255）。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 286,
+      "Name": "GetSpecialStayDeathAnimID",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 287,
+      "Name": "HasReceivedAnyDamage_AnimEnd",
+      "Description": "读取第二个“遭受了任何伤害”标志（官方名称：哪怕受到一点伤害，动画结束）。它是与 HasReceivedAnyDamage (256) 读取的标志分开的；当其被设置且被清除的情况尚不明确。原版脚本中无调用该标志的语句。",
+      "Params": [],
+      "Returns": "1 当标志位为置位时，否则 0。",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 288,
+      "Name": "EggGrowth_IsHeadScratch",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 289,
+      "Name": "EggGrowth_IsBecomeEggHead",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 290,
+      "Name": "IsStop",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 291,
+      "Name": "IsSomeoneOnLadder",
+      "Description": "检查另一个角色是否位于该角色上方的梯子上，且在给定距离范围内。当结果为TRUE时，该梯子攀爬停止。",
+      "Params": [
+        {
+          "Name": "distance",
+          "Format": "decimal, metres",
+          "Description": "检查距离上限。原版使用 LADDER_UP_CHECK_DIST (0.5)。",
+          "Optional": false
+        },
+        {
+          "Name": "unknown",
+          "Format": "decimal, 0 in vanilla",
+          "Description": "其含义尚不明确。原版脚本始终传递 0。",
+          "Optional": false
+        }
+      ],
+      "Returns": "当上方有人挡路时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 292,
+      "Name": "IsSomeoneUnderLadder",
+      "Description": "检查另一个角色是否位于此角色下方的梯子上，且在给定距离范围内。当该值为 TRUE 时，梯子代码会停止攀爬或下滑。",
+      "Params": [
+        {
+          "Name": "distance",
+          "Format": "decimal, metres",
+          "Description": "检查距离有多深。原版采用 0.3（LADDER_DOWN_CHECK_DIST、CONFLICT_DIST_CHR）或 3（CONFLICT_DIST_COAST，滑动时）。",
+          "Optional": false
+        },
+        {
+          "Name": "unknown",
+          "Format": "decimal, 0 in vanilla",
+          "Description": "其含义尚不明确。原版脚本始终传递 0。",
+          "Optional": false
+        }
+      ],
+      "Returns": "当下方有人挡路时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 293,
+      "Name": "GetLadderHandState",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 294,
+      "Name": "DoesLadderHaveCharacters",
+      "Description": "判断给定种类的角色是否在指定距离内位于上方或下方梯子处（官方名称：梯子上有无角色）。玩家脚本在攀爬前以及上下移动前会进行检查。",
+      "Params": [
+        {
+          "Name": "distance",
+          "Format": "decimal, metres",
+          "Description": "检查距离（原版 0、0.3 或 0.5）。",
+          "Optional": false
+        },
+        {
+          "Name": "side",
+          "Format": "UPSIDE (1) / DOWNSIDE (0)",
+          "Description": "检查角色的哪一侧。任何非零值都算作UPSIDE。",
+          "Optional": false
+        },
+        {
+          "Name": "kind",
+          "Format": "PLAYER (1) / ENEMY (0)",
+          "Description": "要寻找哪种角色。任何非零值都算作 PLAYER。",
+          "Optional": false
+        }
+      ],
+      "Returns": "1 当该角色位于该梯子上时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 295,
+      "Name": "IsLadderRightHandStayState",
+      "Description": "判断角色是否正以右手朝上姿势在梯子上立单膝而坐（官方名称：处于梯子上右立单膝状态）。当 GetLadderActionState (267) 为 8 时为 TRUE。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "右手立单膝而坐状态为1，否则为0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 296,
+      "Name": "IsDescendingToFloor",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 297,
+      "Name": "IsInputDirectionMatch",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 298,
+      "Name": "IsSpecialTransition2Possible",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 299,
+      "Name": "IsVersusDivineDamage",
+      "Description": "判断本次受到的伤害是否属于赐福（神圣）伤害（官方名称：是否为对神圣伤害的判定）。\n\n敌人脚本将其复制到 FLAG_HOLY_DAMAGE，以便带有复活效果的不死敌人在被神圣伤害击杀时保持死亡状态。",
+      "Params": [],
+      "Returns": "1 当命中判定为神圣伤害时，否则为 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 300,
+      "Name": "IsGeneralAnimCancelPossible",
+      "Description": "检查当前动画是否可由通用动作取消，如其动画事件所设定。在切换武器或在Torrent上加速前会进行检查。",
+      "Params": [],
+      "Returns": "当前允许全局取消时为真。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 301,
+      "Name": "GetEventEzStateFlag",
+      "Description": "校验状态机当前动画所引发的事件标志之一（官方名称：获取事件EzState标志）。原版脚本大多读取标志0，该标志标记下一个动作可能开始的窗口；标志1-5用于少数攻击和箭矢状态。",
+      "Params": [
+        {
+          "Name": "flag",
+          "Format": "integer 0-31 (0-5 in vanilla)",
+          "Description": "读取哪个标志位。高于 31 的值始终返回 FALSE。",
+          "Optional": false
+        }
+      ],
+      "Returns": "1 当标志升起时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 302,
+      "Name": "IsLadderEventEnd",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 303,
+      "Name": "IsReachBottomOfLadder",
+      "Description": "检查角色是否已到达梯子底部，以便其离开梯子。",
+      "Params": [],
+      "Returns": "底部为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 304,
+      "Name": "IsReachTopOfLadder",
+      "Description": "检查角色是否已到达梯子顶端，以便其离开梯子。",
+      "Params": [],
+      "Returns": "顶部为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 305,
+      "Name": "GetStateChangeType",
+      "Description": "检查角色是否具有给定状态类型的活跃特殊效果（SpEffectParam stateInfo字段）。用于无罐装、石或水晶状态、猫落地以及圣属性等效果。",
+      "Params": [
+        {
+          "Name": "stateType",
+          "Format": "SpEffectParam stateInfo value; CONDITION_TYPE_* / SP_EFFECT_TYPE_* constants",
+          "Description": "待查找的状态类型。默认为 0。",
+          "Optional": false
+        }
+      ],
+      "Returns": "当该类型的效果处于激活状态时为真。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 306,
+      "Name": "IsOnLastRungOfLadder",
+      "Description": "判断角色是否处于梯子的最顶端。梯子代码使用该值来决定是否允许跳下。",
+      "Params": [],
+      "Returns": "最后一级台阶上为TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 311,
+      "Name": "GetWeaponDurability",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 312,
+      "Name": "IsWeaponBroken",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 313,
+      "Name": "IsAnimEndBySkillCancel",
+      "Description": "检查当前动画是否已达到可通过取消提前结束的状态（因为施法状态使用它来让施法完成）。",
+      "Params": [],
+      "Returns": "当前动画可能结束时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 314,
+      "Name": "EggGrowth_IsBecomeEgghead_SecondStage",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 315,
+      "Name": "IsHamariFallDeath",
+      "Description": "判断角色是否因陷入坠落状态应被击杀（官方名称：因坠落被困而击杀）。它将角色保留的坠落计时器与给定值进行比较；exe中的其他条件不予映射。",
+      "Params": [
+        {
+          "Name": "time",
+          "Format": "decimal (vanilla 12 or 20)",
+          "Description": "坠落计时器必须通过的极限值，可能为秒数。",
+          "Optional": false
+        }
+      ],
+      "Returns": "当角色应当死亡时为 TRUE。",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 316,
+      "Name": "IsClient",
+      "Description": "检查在线会话状态（官方名称：is client）。究竟什么算客户端尚未确认。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "当该会话被视为客户端时为真。",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 317,
+      "Name": "IsSlope",
+      "Description": "判断角色是否处于斜坡上（官方名称：是否为斜坡）。exe 测试角色地面移动所保留的斜坡向量是否非零。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "1 在斜坡上，否则为 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 318,
+      "Name": "IsSwitchState",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 319,
+      "Name": "IsPressUpKey",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 320,
+      "Name": "IsSpecialTurning",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 321,
+      "Name": "GetIntValueForTest",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 322,
+      "Name": "IsObjActInterpolatedMotion",
+      "Description": "检查对象动作（ObjAct，如登上梯子）是否仍在将角色移动至位置。",
+      "Params": [],
+      "Returns": "进入位置动作运行时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 323,
+      "Name": "GetObjActTargetDirection",
+      "Description": "获取角色为当前对象动作（ObjAct）必须朝向的方向。",
+      "Params": [],
+      "Returns": "角度，单位：度。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 324,
+      "Name": "GetObjActRemainingInterpolateTime",
+      "Description": "获取对象动作（ObjAct）移动到位后剩余时长。",
+      "Params": [],
+      "Returns": "时间以毫秒为单位（秒×1000）。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 325,
+      "Name": "IsGap",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 326,
+      "Name": "GetSwordArtID",
+      "Description": "获取给定手中武器的武器技能（战灰）ID，玩家脚本使用该ID来选择该技能的动画。",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "用于阅读的手指。",
+          "Optional": false
+        }
+      ],
+      "Returns": "该技能ID（SwordArtsParam行）为整数。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 327,
+      "Name": "IsMovingLaterally",
+      "Description": "检查角色AI是否请求横向（平行）移动（官方名称：正在平行移动）。当为TRUE时，敌人ExecMove会触发W_ParallelMove。",
+      "Params": [],
+      "Returns": "1 当 AI 请求平行移动时；0 否则或针对无 AI 的角色。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 328,
+      "Name": "IsNet",
+      "Description": "检查角色的网络状态（官方名称：is net）。当角色模块之一的标志为清状态时，该值为TRUE；该标志所追踪的内容尚未确认。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "TRUE 或 FALSE。",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 329,
+      "Name": "HasBrokenSA",
+      "Description": "检查刚受到的打击是否破坏了角色的韧性（超级护甲）。",
+      "Params": [],
+      "Returns": "当韧性被打破时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 330,
+      "Name": "IsEmergencyQuickTurnActivated",
+      "Description": "判断是否允许紧急快速转向（敌人可瞬间转身面向目标）。读取敌人的转向状态。",
+      "Params": [],
+      "Returns": "允许快速转向时为真。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 331,
+      "Name": "IsDoubleChantPossible",
+      "Description": "检查当前是否允许双重施法（在法术之后直接再次施法）（官方名称：是否可能进行双重吟唱）。它读取角色状态标志的标记。原版脚本中无调用该函数的代码。",
+      "Params": [],
+      "Returns": "1 当允许双重施法时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 332,
+      "Name": "IsAnimOver",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 333,
+      "Name": "GetFrameDeltaTime",
+      "Description": "获取自上一帧以来的时间。按脚本的GetDeltaTime方式，以秒为单位除以1000。",
+      "Params": [],
+      "Returns": "帧时间以毫秒为单位（秒×1000）。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 334,
+      "Name": "GetBehaviorID",
+      "Description": "检查击中角色的攻击是否携带给定的行为标识符（官方名称：获取Behavior的标识符值）。该角色保留两个标识符槽位；任一匹配均有效。\n\n标识标签用于特殊反应攻击（滚动、无叠加融合、昆虫、魔像混淆、Mariques格挡、Morgott或更高等级的恶魔创伤……）。",
+      "Params": [
+        {
+          "Name": "identifier",
+          "Format": "BEH_IDENTIFIER_* (ROLLING 1, NO_ADD_BLEND 2, INSECT 4, GOLEM_CONFUSION 5, MARIQUES_PARRY 6, TRAUMA_MORGOTT 7, TRAUMA_GREATER_DEMON 8; 3, 9, 10, 13-15 also used)",
+          "Description": "待测试的标识符。",
+          "Optional": false
+        }
+      ],
+      "Returns": "1 当命中具有该标识符时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 335,
+      "Name": "IsTwoHandPossible",
+      "Description": "判断当前手持的武器是否支持双手使用（角色具备该能力）。",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "检查武器的那只手。",
+          "Optional": false
+        }
+      ],
+      "Returns": "双手操作可行时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 336,
+      "Name": "IsPartDamageAdditiveBlendInvalid",
+      "Description": "检查该角色是否关闭针对部件或碎片伤害的小量附加闪避效果，以免播放附加伤害动画。",
+      "Params": [],
+      "Returns": "当附加闪避关闭时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 337,
+      "Name": "IsThrowPosRealign",
+      "Description": "检查字符是否对齐用于投掷（官方名称：投掷位置是否对齐）。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "1 在对齐时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 338,
+      "Name": "IsBoltLoaded",
+      "Description": "检查指定槽位的弩箭是否装填了弩箭。若为 FALSE，攻击会先执行装填动作。",
+      "Params": [
+        {
+          "Name": "slot",
+          "Format": "0 or 1 (hand index)",
+          "Description": "持弩的武器槽位。",
+          "Optional": false
+        }
+      ],
+      "Returns": "当弩箭已装填时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 339,
+      "Name": "IsAnimEnd",
+      "Description": "检查当前动画是否已完成。这是最常用的 Env 调用：几乎每个状态的 onUpdate 都会检查它，以便返回空闲状态或进入下一个状态。",
+      "Params": [
+        {
+          "Name": "index",
+          "Format": "integer, usually 1",
+          "Description": "要检查哪个动画。原版几乎处处为1，部分全身攻击和姿态状态下为0，且仅一次为2（快速转身）。其确切含义尚未确认。",
+          "Optional": false
+        }
+      ],
+      "Returns": "动画结束时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 340,
+      "Name": "IsTwinSwords",
+      "Description": "判断给定槽位的武器是否为配对武器（如双刀类双头剑，可视为一体施力/姿态）。",
+      "Params": [
+        {
+          "Name": "slot",
+          "Format": "0 or 1",
+          "Description": "原版在左手传递值为0，右手为1。",
+          "Optional": false
+        }
+      ],
+      "Returns": "若为配对武器则为 TRUE（非零）。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 341,
+      "Name": "GetTurnAngleForDelayedTurn",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。参见GetDelayTurnAngleDifference (348)。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 342,
+      "Name": "GetThrowEscapeResistCount",
+      "Description": "统计被抓取角色对抗投掷动作的次数。用于融合挣扎动画。",
+      "Params": [],
+      "Returns": "视为整数。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 343,
+      "Name": "IsEmergencyEvasionPossible",
+      "Description": "检查是否具备紧急步法（闪避守卫或姿态动作）。玩家脚本在执行该步法前会同时校验 0 和 1。",
+      "Params": [
+        {
+          "Name": "index",
+          "Format": "0 or 1",
+          "Description": "需进行哪项检查；原版会同时尝试两种。其确切含义尚不明确（很可能是手）。",
+          "Optional": false
+        }
+      ],
+      "Returns": "当紧急步骤可行时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 344,
+      "Name": "HasEnoughArtsPoints",
+      "Description": "检查角色是否拥有足够的FP，用于绑定至指定按键和手部的武器技能。",
+      "Params": [
+        {
+          "Name": "button",
+          "Format": "ACTION_ARM_* (ACTION_ARM_L2 = 3, ACTION_ARM_R2 = 1)",
+          "Description": "触发技能的按钮。",
+          "Optional": false
+        },
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "需要检查的技能对应的那只手。",
+          "Optional": false
+        }
+      ],
+      "Returns": "当FP充足时为TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 345,
+      "Name": "GetEquipWeaponSpecialCategoryNumber",
+      "Description": "获取给定手中武器的特殊类别编号：比武器类别更精细的动画分组，用于选取武器专属攻击、姿态和施法。",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "用于阅读的手指。",
+          "Optional": false
+        }
+      ],
+      "Returns": "特殊类别编号，以整数形式。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 346,
+      "Name": "CheckForEventAnimPlaybackRequest",
+      "Description": "判断事件（EzState 或地图事件）是否要求角色播放动画。随后脚本通过 GetEventAnimID (364) 读取该信息。",
+      "Params": [],
+      "Returns": "当请求事件动画时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 347,
+      "Name": "IsFemale",
+      "Description": "判断玩家角色的身体类型为女性（身体类型B）。",
+      "Params": [],
+      "Returns": "女性身体的 TRUE",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 348,
+      "Name": "GetDelayTurnAngleDifference",
+      "Description": "获取延迟转向所需的转向角度差（官方名称：get the delayed turn angle difference）：目标朝向与角色当前朝向之间的差值。原版脚本中无对该函数的调用。",
+      "Params": [],
+      "Returns": "总度数的角度（截断）。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 349,
+      "Name": "IsDamageMotionOff",
+      "Description": "检查角色是否关闭伤害动画（该角色受到攻击时无闪避动作）。",
+      "Params": [],
+      "Returns": "当伤害动画关闭时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 350,
+      "Name": "HasReachedStatsNeededForWeapon",
+      "Description": "检查角色是否满足武器 EquipParamWeapon attainmentWepStatus 字段中设定的状态阈值，该阈值用于解锁武器行为（官方名称：武器能力解锁状态是否已达到）。必须同时满足全部五个阈值。原版艾尔登法环脚本中均未调用该函数。",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "检查武器的那只手。任何非零值都算作右手。",
+          "Optional": false
+        }
+      ],
+      "Returns": "1 当达到属性值时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 351,
+      "Name": "UpperArmControlOuterAngle",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 352,
+      "Name": "UpperArmControlTopAndBottomAngle",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 353,
+      "Name": "CompleteLadderSlideDown",
+      "Description": "判断梯子下滑操作是否已完成（官方名称：ladder slide-down complete）。它读取角色状态标志的标记值。原版脚本中无调用该函数的代码。",
+      "Params": [],
+      "Returns": "1 当滑动结束时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 354,
+      "Name": "GetLadderRungCount",
+      "Description": "获取梯子的梯级数量（官方名称：获取梯子梯级计数）。该exe根据梯子的尺寸计算得出并取整。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "档数",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 355,
+      "Name": "GetNumberOfRungsBelowOnLadder",
+      "Description": "位于梯子上会下滑处对应的梯级。该梯级代码会判断其为偶数还是奇数，以确定最终哪只手会停在顶部。",
+      "Params": [],
+      "Returns": "档位编号。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 356,
+      "Name": "GetBowAndArrowSlot",
+      "Description": "获取弓的弹药槽值（官方名称：获取弓与箭槽）。仅适用于玩家角色。原版脚本中无调用该函数的记录。",
+      "Params": [
+        {
+          "Name": "index",
+          "Format": "0 or 1",
+          "Description": "读取两个槽位值中的哪一个；各自代表的含义尚未确认。其他值返回 0。",
+          "Optional": false
+        }
+      ],
+      "Returns": "弹药槽以整数形式表示；非玩家角色为 0。",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 357,
+      "Name": "GetWeaponStorageSpotType",
+      "Description": "鞘中时拾取给定手中武器的存放位置（背部、臀部等）。用于选择武器切换及双手动画。",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_LEFT (0) / HAND_RIGHT (1)",
+          "Description": "用于阅读的手指。",
+          "Optional": false
+        }
+      ],
+      "Returns": "存储位置类型，以整数形式。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 358,
+      "Name": "GetStayAnimCategory",
+      "Description": "获取已装备武器的空闲动画类别，即脚本用于选取空闲、守卫和技能动画的基础类别。",
+      "Params": [],
+      "Returns": "作为整数的空闲类别编号。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 359,
+      "Name": "GetWeaponSwitchStatus",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 360,
+      "Name": "IsEquipmentMenuOpen",
+      "Description": "检查装备菜单是否开启（官方名称：装备菜单是否开启）。仅针对本地玩家作答；该函数会同时测试多个菜单状态标志。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "菜单开启时为 TRUE；其他任何情况为 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 361,
+      "Name": "GetRemainingArrowCount",
+      "Description": "获取剩余箭矢或弹丸数量（官方名称：get the remaining arrow count）。仅适用于玩家角色。原版脚本中无调用该函数的代码。",
+      "Params": [
+        {
+          "Name": "slot",
+          "Format": "integer",
+          "Description": "要读取弹药槽位。",
+          "Optional": false
+        }
+      ],
+      "Returns": "弹药数量；非玩家角色为0。",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 362,
+      "Name": "HasSpEffectType",
+      "Description": "检查角色上是否存在给定状态类型的特殊效果（SpEffectParam stateInfo字段），例如中毒、睡眠或瘟疫。",
+      "Params": [
+        {
+          "Name": "stateType",
+          "Format": "SpEffectParam stateInfo value; SP_EFFECT_TYPE_* constants",
+          "Description": "待查找的状态类型。默认为 0。",
+          "Optional": false
+        }
+      ],
+      "Returns": "当该类型的效果处于激活状态时为真。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 363,
+      "Name": "IsPlayerInRangeOfMount",
+      "Description": "判断玩家是否在坐骑Torrent的设定范围内（官方名称：PC是否在马匹的一定范围内）。它读取坐骑数据保存的标志，因此该范围不由脚本设置。",
+      "Params": [
+        {
+          "Name": "unused",
+          "Format": "number (vanilla 6)",
+          "Description": "exe 无视它。原版传递 6。",
+          "Optional": false
+        }
+      ],
+      "Returns": "1 当玩家处于范围内时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 364,
+      "Name": "GetEventAnimID",
+      "Description": "获取动画ID以及事件（EzState或地图事件）要求角色播放的内容。在CheckForEventAnimPlaybackRequest（346）之后进行校验。",
+      "Params": [],
+      "Returns": "动画ID，以整数形式。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 365,
+      "Name": "IsMultiplayer",
+      "Description": "判断当前会话是否为多人模式（存在其他玩家）。",
+      "Params": [],
+      "Returns": "多人模式下为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 366,
+      "Name": "GetSpiritspringJumpHeight",
+      "Description": "获得灵泉跳跃的高度（Torrent上的大跳跃）。在赐福生效期间大于0。\n\n数值为米数的百分之一。",
+      "Params": [],
+      "Returns": "高度以厘米为单位（米×100）；无时为0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 367,
+      "Name": "GetTwistMaxAngle",
+      "Description": "为给定姿态下的身体部位获取扭转角度限制（官方名称：获取姿态控制角度）。常见的扭转代码使用该值来限制手臂、手腕及身体的扭转。该值源自 Param 数据。",
+      "Params": [
+        {
+          "Name": "part",
+          "Format": "integer 0-12",
+          "Description": "读取哪个扭转部位（例如 0 为右臂侧）。数值大于 12 返回 0。默认值为 0。",
+          "Optional": true
+        },
+        {
+          "Name": "posture",
+          "Format": "integer",
+          "Description": "该姿势类型由脚本针对当前姿态设定。默认为 0。",
+          "Optional": true
+        }
+      ],
+      "Returns": "角度以整数（度）表示。",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 368,
+      "Name": "IsAutomaticTesting",
+      "Description": "艾尔登法环对此ID不予理会：它始终返回0。该ID可用于判断游戏是否正在运行自动化测试。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 400,
+      "Name": "GetPoise",
+      "Description": "获取角色当前的韧性（超级护甲）。当韧性为 0 或更低时，下一次攻击会使其踉跄。",
+      "Params": [],
+      "Returns": "当前韧性，向下取整为整数。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 402,
+      "Name": "GetMaxPoise",
+      "Description": "获取角色的最大韧性值。脚本将其与 GetPoise（400）相除，得到比例值。",
+      "Params": [],
+      "Returns": "最大韧性，向下取整。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 403,
+      "Name": "GetSpEffectEventAnimID",
+      "Description": "若要为动画添加特殊效果，需要求角色执行动作。在艾尔登法环中，该返回值始终为0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 404,
+      "Name": "GetNpcAIAttackRequestID",
+      "Description": "获取当前NPC AI请求的攻击的唯一ID。玩家类型脚本在启动该动作时将其返回给游戏，对应Act(2025)。",
+      "Params": [],
+      "Returns": "请求的唯一ID（0-255）。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 405,
+      "Name": "GetNpcAIAttackRequestIDAfterBlend",
+      "Description": "获取过渡确认时的NPC AI攻击请求的唯一ID。传递给act(9103)。",
+      "Params": [],
+      "Returns": "请求的唯一ID（0-255）。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 406,
+      "Name": "GetRollAngle",
+      "Description": "获取所请求掷骰方向与角色的相对方向。该脚本将其乘以0.01。",
+      "Params": [],
+      "Returns": "角度度数×100。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 407,
+      "Name": "GetJumpAngle",
+      "Description": "获取所请求跳跃相对于角色的方向。该脚本将其乘以 0.01。",
+      "Params": [],
+      "Returns": "角度度数×100。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 408,
+      "Name": "GetSwordArtsRollAngle",
+      "Description": "获取用于移动武器技能的方向输入（如碎步）。该脚本将其乘以0.01。",
+      "Params": [],
+      "Returns": "角度度数×100。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 409,
+      "Name": "IsStatusEffectTriggered",
+      "Description": "检查角色是否刚刚触发状态累积（例如流血或冻伤触发）。用于播放状态反应。",
+      "Params": [
+        {
+          "Name": "status",
+          "Format": "STATUS_EFFECT_* (POISON 0, DEADLY_POISON 1, BLOOD 2, CURSE 3, COLD 4, SLEEP 5, MADNESS 6)",
+          "Description": "待核查状态。",
+          "Optional": false
+        }
+      ],
+      "Returns": "当该状态触发时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 500,
+      "Name": "IsOnMount",
+      "Description": "判断角色是否处于骑乘状态（在托伦特或其他坐骑上）。",
+      "Params": [],
+      "Returns": "骑行时为真。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 502,
+      "Name": "IsMount",
+      "Description": "判断角色本身是否为坐骑（可乘坐的生物）。",
+      "Params": [],
+      "Returns": "骑乘为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 504,
+      "Name": "HasMountRequest",
+      "Description": "是否存在登乘请求。",
+      "Params": [],
+      "Returns": "挂载请求时为真。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 505,
+      "Name": "IsMountAlignSuccess",
+      "Description": "用于检查挂载目标对齐挂载成功，以便播放挂载动画。",
+      "Params": [],
+      "Returns": "对齐成功时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 506,
+      "Name": "IsMountAlignFailed",
+      "Description": "是否因挂载目标未对齐而导致挂载尝试失败，因此该尝试被取消。",
+      "Params": [],
+      "Returns": "对齐失败时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 507,
+      "Name": "GetMountRidingAnimID",
+      "Description": "获取骑乘动画ID（官方名称：获取骑乘动画ID）。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "动画ID。",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 520,
+      "Name": "GetDismountingDirection",
+      "Description": "获取侧身下马方向（官方名称：get the dismount direction）。原版脚本中无调用该函数的记录；相关脚本使用IsDismountDirectionSafe（522）来测试侧身下马安全性。",
+      "Params": [],
+      "Returns": "作为整数的下马方向；骑乘数据缺失时为 -1。",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 521,
+      "Name": "GetDismountingDirectionRun",
+      "Description": "在奔跑时获取下马朝向（官方名称：获取下马方向，奔跑）。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "作为整数的下马方向；骑乘数据缺失时为 -1。",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 522,
+      "Name": "IsDismountDirectionSafe",
+      "Description": "判断给定方向上是否有可下马的空间。玩家脚本依次尝试2次、3次、1次，若无安全位置则取消下马操作。",
+      "Params": [
+        {
+          "Name": "direction",
+          "Format": "1, 2 or 3",
+          "Description": "测试下离场方向（2为默认侧）。默认为0。",
+          "Optional": false
+        }
+      ],
+      "Returns": "当该方向清晰时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 530,
+      "Name": "GetMountDamageLevel",
+      "Description": "获取坐骑所受的失衡等级，例如对骑乘使用GetDamageLevel (236)。使用DAMAGE_LEVEL_*常量。",
+      "Params": [],
+      "Returns": "一个 DAMAGE_LEVEL_* 值。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 531,
+      "Name": "GetMountGuardLevel",
+      "Description": "获取命中时存储的骑乘防护等级（被阻挡的骑乘）（官方名称：获取马的防护等级）。骑乘的对应函数GetGuardLevel（258）：原始等级，由GetMountGuardLevelAction（536）转化为反应。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "整数形式的原始守卫等级（该表格涵盖0-4）。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 532,
+      "Name": "GetMountAttackDirection",
+      "Description": "获取击中坐骑的攻击方向（官方名称：get the horse's attack direction）。其是否使用与玩家攻击方向相同的数值尚未确认。原版脚本中未调用该函数。",
+      "Params": [],
+      "Returns": "作为整数的方向编号。",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 533,
+      "Name": "GetMountRecievedDamageAngle",
+      "Description": "获取击中坐骑时的侧方来源，即 GetReceivedDamageDirection (222)。",
+      "Params": [],
+      "Returns": "左侧伤害通道(0)、右侧伤害通道(1)、前方伤害通道(2)或后方伤害通道(3)。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 534,
+      "Name": "GetMountRecievedDamageType",
+      "Description": "获取命中及骑乘所受到的伤害类型，例如 GetReceivedDamageType (202)。使用 DAMAGE_TYPE_* 常量。",
+      "Params": [],
+      "Returns": "一个 DAMAGE_TYPE_* 值。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 535,
+      "Name": "HasMountReceivedAnyDamage",
+      "Description": "检查本次帧中坐骑是否受到过伤害，无论伤害多么微小。",
+      "Params": [],
+      "Returns": "当骑乘目标被击中时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 536,
+      "Name": "GetMountGuardLevelAction",
+      "Description": "获取击马守卫反应等级（被骑乘阻挡时的动作，官方名称：get the horse's guard level action）。其使用的表与玩家的GetGuardLevelAction（237）相同。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "GUARD_LEVEL_* 值。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 537,
+      "Name": "IsMountFalling",
+      "Description": "检查坐骑是否正在坠落。",
+      "Params": [],
+      "Returns": "骑乘者坠落时为TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 538,
+      "Name": "GetMountFallHeight",
+      "Description": "了解坐骑的掉落程度。脚本将其除以100换算为米。",
+      "Params": [],
+      "Returns": "高度以厘米为单位（米×100）。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 539,
+      "Name": "IsMountLanding",
+      "Description": "检查骑乘对象是否位于地面。",
+      "Params": [],
+      "Returns": "落地时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 540,
+      "Name": "IsMountTrulyLanding",
+      "Description": "判断骑乘目标是否确实接触地面，比IsMountLanding（539）的判定更严格。",
+      "Params": [],
+      "Returns": "落地时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 541,
+      "Name": "IsMountFallingDeadly",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。它会判定坐骑是否因坠落卡住而应当死亡。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 542,
+      "Name": "GetPhysicalAttributeMount",
+      "Description": "获取骑乘时受到的攻击的物理伤害类型，例如 GetPhysicalAttribute (284)（官方名称：获取马匹的物理属性）。它位于 GetMountSpecialAttribute (543) 所读取的值旁边。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "物理伤害值 (0-255)。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 543,
+      "Name": "GetMountSpecialAttribute",
+      "Description": "获取命中、骑乘所接收到的元素或状态，如 GetSpecialAttribute (285)。使用 DAMAGE_ELEMENT_* 值。",
+      "Params": [],
+      "Returns": "一个 DAMAGE_ELEMENT_* 值（0-255）。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 544,
+      "Name": "GetSlope",
+      "Description": "获取角色下方地面的坡度（官方名称：获取坡度角）。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "总度数的角度（截断）。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 545,
+      "Name": "GetMountHP",
+      "Description": "获取坐骑当前的HP（官方名称：获取马匹的HP）。玩家脚本将0或以下视为坐骑已死亡。",
+      "Params": [],
+      "Returns": "HP 以整数形式。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 546,
+      "Name": "ShouldMountPlayWeakPointAnim",
+      "Description": "判断骑乘目标是否击中了弱点，以便播放弱点伤害动画。该骑乘目标的 ShouldPlayWeakPointAnim（265）对应参数。",
+      "Params": [],
+      "Returns": "当弱点动画应播放时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 547,
+      "Name": "DoesMountAnimExist",
+      "Description": "检查骑乘对象（被骑角色）是否具有给定的动画。与DoesAnimExist (1114)配合使用，以确保在播放该动画前骑手和骑乘对象均拥有动画。",
+      "Params": [
+        {
+          "Name": "animId",
+          "Format": "animation ID",
+          "Description": "待查找的动画。默认为 -1。",
+          "Optional": false
+        },
+        {
+          "Name": "animId2",
+          "Format": "animation ID",
+          "Description": "ID的第二种形式，适用于DoesAnimExist。默认为-1。",
+          "Optional": true
+        }
+      ],
+      "Returns": "当动画存在时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 548,
+      "Name": "InNoRidingArea",
+      "Description": "判断角色是否处于禁止骑行的区域（此处已解除托伦特的骑乘限制）。",
+      "Params": [],
+      "Returns": "无骑乘区域内为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 549,
+      "Name": "HasMountSpEffect",
+      "Description": "检查坐骑是否启用了给定的特殊效果。坐骑的HasSpEffect对应项（1116），用于Torrent的状态。",
+      "Params": [
+        {
+          "Name": "spEffectId",
+          "Format": "SpEffectParam row ID",
+          "Description": "待查找的特效。默认为 -1。",
+          "Optional": false
+        }
+      ],
+      "Returns": "当坐骑具备该效果时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 550,
+      "Name": "HasMountSpEffectType",
+      "Description": "判断该坐骑是否具有给定状态类型的活跃特殊效果。该坐骑的GetStateChangeType（305）对应方法。",
+      "Params": [
+        {
+          "Name": "stateType",
+          "Format": "SpEffectParam stateInfo value; SP_EFFECT_TYPE_* constants",
+          "Description": "待查找的状态类型。默认为 0。",
+          "Optional": false
+        }
+      ],
+      "Returns": "当该类型的效果处于激活状态时为真。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 551,
+      "Name": "GetMountStateInfo",
+      "Description": "判断坐骑是否具有给定状态类型的任何特殊效果，例如睡眠。该坐骑的 HasSpEffectType（362）对应方法。",
+      "Params": [
+        {
+          "Name": "stateType",
+          "Format": "SpEffectParam stateInfo value; SP_EFFECT_TYPE_* constants",
+          "Description": "待查找的状态类型。默认为 0。",
+          "Optional": false
+        }
+      ],
+      "Returns": "当该类型的效果处于激活状态时为真。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 552,
+      "Name": "IsNewRidingTest",
+      "Description": "读取全局开关，用于较新的骑乘设置（官方名称：is new riding test）。该开关在原版游戏中处于开启状态。\n\n当为 TRUE 时，玩家脚本的 mount-summon 会立即召唤坐骑：它们设置 RideOnSummonTest 并触发 W_RideOn，或在冲刺时触发 W_RideOnDash。",
+      "Params": [],
+      "Returns": "开关开启时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 553,
+      "Name": "GetMountBehaviorID",
+      "Description": "检查击中坐骑的攻击是否携带给定的行为标识符（官方名称：获取行为中马匹的标识符值）。该坐骑的GetBehaviorID（334）对应函数。\n\n对骑手进行测试的是坐骑；对坐骑进行测试的是自身。敌方骑乘伤害处理函数在GetBehaviorID旁对其进行校验。",
+      "Params": [
+        {
+          "Name": "identifier",
+          "Format": "BEH_IDENTIFIER_* (ROLLING 1, …)",
+          "Description": "待测试的标识符。",
+          "Optional": false
+        }
+      ],
+      "Returns": "1 当命中具有该标识符时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 554,
+      "Name": "HasMountStatusEffect",
+      "Description": "检查该坐骑是否刚刚触发了状态累积。坐骑对应的 IsStatusEffectTriggered（409）函数。",
+      "Params": [
+        {
+          "Name": "status",
+          "Format": "STATUS_EFFECT_* (POISON 0, DEADLY_POISON 1, BLOOD 2, CURSE 3, COLD 4, SLEEP 5, MADNESS 6)",
+          "Description": "待核查状态。",
+          "Optional": false
+        }
+      ],
+      "Returns": "当该状态触发时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 555,
+      "Name": "IsRidingPcMount",
+      "Description": "判断角色是否骑乘玩家自身的坐骑（Torrent），而非其他可骑乘的生物。",
+      "Params": [],
+      "Returns": "在托伦特时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 600,
+      "Name": "GetFlyRouteState",
+      "Description": "获取飞行敌人巡逻路线的状态。由飞行敌人（龙等）用于选择巡航、下降、着陆和起飞移动。",
+      "Params": [],
+      "Returns": "AI_FLY_ROUTE_STATE_* 值：NOT_USE_FLY_ROUTE -1，NOMAL_CRUISE 0，NOMAL_CRUISE_LAND_REQUESTED 1，NOMAL_CRUISE_TO_DESCENT 10， DESCENR 11，ON_GROUND 20，ON_GROUND_TAKEOFF_REQUESTED 21，CLIMB 30，CLIMB_TO_NOMAL_CRUISE 31。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 700,
+      "Name": "IsAIJumpRequested",
+      "Description": "判断AI是否要求角色开始跳跃。",
+      "Params": [],
+      "Returns": "当请求AI跳跃时为真。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 701,
+      "Name": "IsAIJumping",
+      "Description": "判断角色是否处于AI驱动的跳跃状态。",
+      "Params": [],
+      "Returns": "AI跳跃期间为TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1000,
+      "Name": "GetHP",
+      "Description": "获取角色当前HP。当HP为0或以下时，角色已死亡。",
+      "Params": [],
+      "Returns": "当前HP为整数。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1001,
+      "Name": "GetStamina",
+      "Description": "获取角色当前的精力值。当精力值为0或低于0时，许多动作会被拒绝。",
+      "Params": [],
+      "Returns": "当前精力数值（整数形式）。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1002,
+      "Name": "IsGhost",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1003,
+      "Name": "GetRandomInt",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。改用Lua的math.random。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1004,
+      "Name": "GetRandomFloat",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。改用Lua的math.random。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1005,
+      "Name": "IsUnableToDie",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1006,
+      "Name": "IsResurrectionPossible",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1007,
+      "Name": "IsCOMPlayer",
+      "Description": "判断角色是否为电脑控制的玩家类角色（NPC或使用玩家脚本召唤的角色），而非人类玩家。",
+      "Params": [],
+      "Returns": "对AI控制的玩家角色为TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1008,
+      "Name": "GetAITargetAwareState",
+      "Description": "获取AI对其目标的感知：处于空闲状态还是战斗中。敌方脚本利用该机制在自身正常与战斗空闲及移动状态之间切换。",
+      "Params": [],
+      "Returns": "AI状态默认（0）或AI状态战斗（1）；其他介于两种状态之间的取值。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1009,
+      "Name": "IsAIChangeToAwareState",
+      "Description": "检查AI的感知状态是否发生变化（官方名称：AI感知状态是否有变化）。原版脚本中无对该函数的调用；二者通过比较GetAITargetAwareState (1008)与GetAITargetAwareStatePreviousFrame (1010)来实现。",
+      "Params": [],
+      "Returns": "1 当状态发生变化时，否则为 0；-1 表示无 AI 的角色。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1010,
+      "Name": "GetAITargetAwareStatePreviousFrame",
+      "Description": "从上一帧获取AI的感知状态，以检测与GetAITargetAwareState (1008)相比是否发生变化。",
+      "Params": [],
+      "Returns": "AI_STATE_* 值。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1100,
+      "Name": "GetTestDamageAnimID",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1101,
+      "Name": "IsInvincibleDebugMode",
+      "Description": "检查调试无敌模式是否开启。开启时死亡判定会跳过坠落死亡。",
+      "Params": [],
+      "Returns": "调试状态下无敌为 TRUE；正常游玩时为始终 FALSE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1102,
+      "Name": "WasGameLaunchedInPGTestMode",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1103,
+      "Name": "IsTiltingStick",
+      "Description": "艾尔登法环中该ID被忽略：始终返回0。使用MovementRequest (1110)。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1104,
+      "Name": "GetGestureRequestNumber",
+      "Description": "执行玩家请求的手势。该手势代码播放对应的动画。",
+      "Params": [],
+      "Returns": "所请求的手势编号作为整数。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1105,
+      "Name": "IsStayState",
+      "Description": "检查角色是否处于闲置（静止不动）状态。",
+      "Params": [],
+      "Returns": "空闲时为真。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1106,
+      "Name": "ActionRequest",
+      "Description": "检查当前帧是否为给定动作对应的按键被按下（输入缓冲区会暂存该值一段时间）。脚本正是通过这种方式读取攻击、掷骰、跳跃、守卫及其他输入。\n\n根据按键保持时长，使用 ActionDuration (1108)。",
+      "Params": [
+        {
+          "Name": "action",
+          "Format": "ACTION_ARM_* (R1 0, R2 1, L1 2, L2 3, ACTION 4, SP_MOVE 5, CHANGE_STYLE 6, USE_ITEM 7, ROLLING 17, BACKSTEP 16, GESTURE 21, GUARD 24, EMERGENCYSTEP 25…)",
+          "Description": "待测试的动作。默认为 0（R1）。",
+          "Optional": false
+        }
+      ],
+      "Returns": "当该动作被请求时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1107,
+      "Name": "ActionCancelRequest",
+      "Description": "检查给定动作的按钮是否被释放，以结束如守卫或蓄力姿态等被按住的动作。",
+      "Params": [
+        {
+          "Name": "action",
+          "Format": "ACTION_ARM_* constants",
+          "Description": "待测试的动作。默认为 0。",
+          "Optional": false
+        }
+      ],
+      "Returns": "当按钮被释放时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1108,
+      "Name": "ActionDuration",
+      "Description": "获取给定动作按钮被按住的时间长度。大于0表示当前正在按住；脚本将其与时间进行比较，以区分轻触和长按。",
+      "Params": [
+        {
+          "Name": "action",
+          "Format": "ACTION_ARM_* constants",
+          "Description": "待测试的动作。默认为 0。",
+          "Optional": false
+        }
+      ],
+      "Returns": "持有时长（毫秒，秒×1000）；未持有时为0或更小。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1109,
+      "Name": "HasActionRequest",
+      "Description": "检查本帧是否有任何操作按钮被按下。",
+      "Params": [],
+      "Returns": "当请求某项操作时为真。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1110,
+      "Name": "MovementRequest",
+      "Description": "检查玩家（或AI）是否请求移动：摇杆已倾斜。状态用于触发移动动作。",
+      "Params": [],
+      "Returns": "当请求移动时为真。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1111,
+      "Name": "MovementRequestDuration",
+      "Description": "获取移动请求时长（持杆时长）。",
+      "Params": [],
+      "Returns": "毫秒时间（秒×1000）；未请求时为0或更小。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1112,
+      "Name": "HasThrowRequest",
+      "Description": "检查该角色是否已启动投掷（抓取、刺击、回击），以便脚本进入投掷状态。",
+      "Params": [],
+      "Returns": "当请求投掷时为真。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1113,
+      "Name": "IsGuardCancelPossible",
+      "Description": "判断当前动画是否可取消进入守卫状态（官方名称：是否可取消守卫）。其读取的取消数据与 IsWeaponCancelPossible（122）一致。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "1 当允许守卫取消时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1114,
+      "Name": "DoesAnimExist",
+      "Description": "检查角色是否拥有给定的过场动画，以便当角色缺少该动画时脚本可做回退处理。\n\n带一个参数即可传入完整的动画ID。带两个参数时，第一个是动画类别（例如TAE章节，如400 + 法术类型），第二个是该类别内的动画。",
+      "Params": [
+        {
+          "Name": "animId",
+          "Format": "animation ID, or a category with the second argument",
+          "Description": "待查找动画（或类别）。默认为 -1。",
+          "Optional": false
+        },
+        {
+          "Name": "subId",
+          "Format": "animation ID within the category",
+          "Description": "首先给出类别内的动画。默认为 -1。",
+          "Optional": true
+        }
+      ],
+      "Returns": "当动画存在时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1115,
+      "Name": "GetAIMovementType",
+      "Description": "获取AI的移动类型（官方名称：获取AI移动类型）。它从角色的Param数据中读取一个值；具体字段尚未确认。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "移动类型（0-255）。",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 1116,
+      "Name": "HasSpEffect",
+      "Description": "检查角色是否已激活给定的特殊效果。行为脚本响应游戏状态的最常见方式：武器、护符、增益与TAE事件会施加效果，脚本会检测其ID。",
+      "Params": [
+        {
+          "Name": "spEffectId",
+          "Format": "SpEffectParam row ID",
+          "Description": "待查找的特效。默认为 -1。",
+          "Optional": false
+        }
+      ],
+      "Returns": "当该效果处于激活状态时为真。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1117,
+      "Name": "IsConversationEnd",
+      "Description": "判断角色对话是否结束（官方名称：has the conversation ended）。用于读取角色对话数据的状态；确切含义尚未确认。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "对话结束时为 TRUE。",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 1118,
+      "Name": "IsLocked",
+      "Description": "判断角色是否锁定目标（官方名称：is locking on）。它读取与TurnToLockonTargetImmediately（Act 2019）同一标志所需的参数。原版脚本不会调用该函数；玩家脚本转而读取IsLockon变量。",
+      "Params": [],
+      "Returns": "1 当锁定目标时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1119,
+      "Name": "GetAtkDirection",
+      "Description": "获取击中角色的攻击方向（攻击上设定的挥击方向）。与伤害侧配合使用以选取伤害动画。",
+      "Params": [],
+      "Returns": "一个 ATTACK_DIR_* 值：FRONT 0、UP 1、DOWN 2、LEFT 3、RIGHT 4。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1120,
+      "Name": "GetPartGroup",
+      "Description": "获取被击中的身体部位组。敌方脚本使用该组来播放对应部位的伤害动画。",
+      "Params": [],
+      "Returns": "该部分组号以整数形式。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 1121,
+      "Name": "GetKnockbackDistance",
+      "Description": "获取刚刚接受到的击打反弹距离。负值表示角色被拉向攻击者，脚本会翻转伤害方向。",
+      "Params": [],
+      "Returns": "距离向下取整；拉力为负。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2000,
+      "Name": "IsMoveCancelPossible",
+      "Description": "检查当前动画是否可能因移动而被取消，如其动画事件所设定。大多数状态通过MovementRequest (1110)检查该情况以允许返回移动。",
+      "Params": [],
+      "Returns": "当前允许取消动作时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2002,
+      "Name": "GetSpecialMovementType",
+      "Description": "获取角色的特殊移动类型（官方名称：获取特殊移动类型）：首个激活的、设置该类型的SpEffectParam moveType。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "移动类型值（SP_EFFECT_MOVE_TYPE）；无活跃效果时值为0，设置一个时为1。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2003,
+      "Name": "GetGeneralTAEFlag",
+      "Description": "校验当前动画通过其TAE事件设置的通用标志。脚本将其用于计时窗口，如守卫取消、冲锋与后步。",
+      "Params": [
+        {
+          "Name": "flag",
+          "Format": "TAE_FLAG_* (GUARD_CANCEL 0, STATE_END 2, DISENABLE_GUARD 4, CHARGING 5, THROWING 10, ENABLE_POWER_RAGDOLL 20, BACKSTEP 50, WEAPONCHANGE_END 51…)",
+          "Description": "待读取的标志。默认为 0。",
+          "Optional": false
+        }
+      ],
+      "Returns": "当标志被设置时为 TRUE。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2004,
+      "Name": "IsSwingHitTarget",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2005,
+      "Name": "GetCeremonyState",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2006,
+      "Name": "GetSuccessiveGuardCount",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2007,
+      "Name": "GetMinLuck",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2008,
+      "Name": "GetAccumulatedLuck",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2009,
+      "Name": "GetMaxLuck",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2010,
+      "Name": "GetMaxStamina",
+      "Description": "获取角色的最大精力值。脚本将其与 GetStamina (1001) 相除，得到比例。",
+      "Params": [],
+      "Returns": "最大精力为整数。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2011,
+      "Name": "GetGeneralMSBParameter",
+      "Description": "从角色地图（MSB）数据中获取通用值（官方名称：获取MSB通用参数）。其读取的MSB字段尚未确认。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "作为整数的数值。",
+      "Verified": false
+    },
+    {
+      "Type": "Env",
+      "Id": 2012,
+      "Name": "IsHitWall",
+      "Description": "判断角色是否面临阻碍（官方名称：撞墙）。读取角色的地面移动标志位。原版脚本中无调用该函数的记录。",
+      "Params": [],
+      "Returns": "1 当触碰墙壁时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2013,
+      "Name": "GetMaxHP",
+      "Description": "获取角色最大HP。脚本将其作用于GetHP（1000）以得到比例值。",
+      "Params": [],
+      "Returns": "最大HP为整数值。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2014,
+      "Name": "IsInCeremony",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2015,
+      "Name": "IsDoingCorpseCarryKeyframe",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2016,
+      "Name": "GetFP",
+      "Description": "获取角色当前的FP（专注点数，游戏数据中称为MP）。",
+      "Params": [],
+      "Returns": "当前FP为整数。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2017,
+      "Name": "IsCeremonyComplete",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 2018,
+      "Name": "IsCeremonyInterrupt",
+      "Description": "艾尔登法环中该ID被忽略：它始终返回0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3000,
+      "Name": "IsSpeaking",
+      "Description": "用于检查角色是否正在说台词，以便 mouth（唇同步）和 talk head 动画应播放。由 talk 脚本使用（c0000_talk）。",
+      "Params": [],
+      "Returns": "发言时为真。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3001,
+      "Name": "GetTalkBehavior",
+      "Description": "获取当前行TalkParam行中设置的行为ID，该ID由对话脚本用于选择说话动画。",
+      "Params": [],
+      "Returns": "作为整数的谈话行为ID。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 3002,
+      "Name": "GetTalkEzStateBehaviourID",
+      "Description": "获取对话的 EzState (ESD) 脚本所请求的说话行为 ID，该说话脚本使用该 ID来选择说话动画。",
+      "Params": [],
+      "Returns": "作为整数的谈话行为ID。",
+      "Verified": true
+    },
+    {
+      "Type": "Env",
+      "Id": 9999,
+      "Name": "Unknown9999",
+      "Description": "艾尔登法环中游戏会忽略该ID：它始终返回0。少数敌方脚本仍将其与数字进行比较，因此这些检查始终看到0。",
+      "Params": [],
+      "Returns": "始终为 0",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 0,
+      "Name": "ChangeGeneralAnim",
+      "Description": "艾尔登法环忽略该ID：游戏Act处理器无匹配项，因此调用不会产生任何效果。该名称源自旧版游戏，当时曾修改全身动画。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 1,
+      "Name": "ChangeUpperBodyAnim",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。该名称源自旧游戏，当时曾更改上半身动画。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2,
+      "Name": "ChangeStayAnim",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3,
+      "Name": "ChangeGeneralAnimCategorized",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。\n\n参数列表（动画类别、动画ID、图层、混合、循环）源自旧游戏。在艾尔登法环中，应通过触发行为事件（hkbFireEvent，或脚本的ExecEvent辅助函数）来更改动画。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 4,
+      "Name": "ChangeUpperBodyAnimCategorized",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 5,
+      "Name": "ChangeGeneralAnimAdditiveCategorized",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 6,
+      "Name": "ChangeUpperBodyAnimAdditiveCategorized",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 7,
+      "Name": "ChangeGeneralAnimCategorizedMatchPlaybackTime",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 8,
+      "Name": "ChangeUpperBodyAnimCategorizedMatchPlaybackTime",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9,
+      "Name": "SetAnimIDOffset",
+      "Description": "为动画ID设置偏移量（官方名称：动画ID偏移量设置）。该参数以五个偏移量中的第一个存储数值，这些偏移量是角色动画数据所保留的。\n\n原版艾尔登法环脚本均未提及该设定，因此偏移量的应用方式尚不明确。",
+      "Params": [
+        {
+          "Name": "offset",
+          "Format": "integer",
+          "Description": "过场动画ID偏移量。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 10,
+      "Name": "SetAdditiveBlendAnimation",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 11,
+      "Name": "SetAdditiveBlendAnimationSlotted",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 12,
+      "Name": "ChangeBlendAnimationCategorized",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 13,
+      "Name": "ChangeUpperAndLowerBodySyncedAnimCategorized",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 100,
+      "Name": "SetActiveActionState",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 101,
+      "Name": "SwitchMotion",
+      "Description": "将角色切换至移动状态（官方名称：移动切换）。它设置角色的移动标志。\n\n原版脚本在行走/奔跑状态激活时返回 TRUE，且在其每次更新时均返回 TRUE（移动、潜行移动、落地进入奔跑状态）。",
+      "Params": [
+        {
+          "Name": "enabled",
+          "Format": "TRUE/FALSE",
+          "Description": "切换移动为TRUE；任何非零值均视为TRUE。原版仅传递TRUE。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 102,
+      "Name": "SetAllowedThrowAttackType",
+      "Description": "根据当前状态设定该角色可能起始的投掷方式（抓取、刺击、回击）。\n\n原版脚本会在状态的每次更新时设置该值，通常通过SetThrowAtkInvalid辅助函数实现。在状态运行时，传入THROW_STATE_INVALID (255)可阻止投掷。",
+      "Params": [
+        {
+          "Name": "throwState",
+          "Format": "THROW_STATE_* constant: 0 default, 1, 2 stealth, 255 invalid",
+          "Description": "允许的投掷类型。255表示无法启动任何投掷。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 103,
+      "Name": "SetAllowedThrowDefenseType",
+      "Description": "设定当前状态下其他角色可对该角色可执行的不同投掷（抓取、刺击、回击）类型。\n\n原版脚本会在状态的每次更新时将其设置为该状态值，例如祈祷或携带物品冲刺时为255，绑定伤害中为0。传入THROW_STATE_INVALID（255）可让角色对该状态下的投掷免疫。",
+      "Params": [
+        {
+          "Name": "throwState",
+          "Format": "THROW_STATE_* constant: 0 default, 2 stealth, 255 invalid",
+          "Description": "可接收的投掷类型。255表示该角色无法被投掷。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 104,
+      "Name": "SwitchEquippedWeapon",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 105,
+      "Name": "SetReadyForAtkFinish",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 106,
+      "Name": "SetEquipmentChangeable",
+      "Description": "艾尔登法环忽略该ID：游戏Act处理器无匹配项，因此调用不会产生任何效果。请改用SetCanChangeEquipmentOn / SetCanChangeEquipmentOff。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 107,
+      "Name": "SetUnableToFall",
+      "Description": "设置角色是否无法坠落（官方名称：set whether falling is impossible）。它设置角色的地面移动标志。\n\n无原版艾尔登法环脚本调用该名称。",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "TRUE/FALSE",
+          "Description": "TRUE 用于防止掉落；任何非零值均视为 TRUE。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 108,
+      "Name": "SendMessageIDToEvents",
+      "Description": "向事件系统发送消息ID（官方名称：向事件发送消息ID）\n\n原版脚本仅在梯子上使用它：LadderSendCommand 传递梯子指令，以便事件方知晓角色是向上攀爬还是向下攀爬。",
+      "Params": [
+        {
+          "Name": "messageId",
+          "Format": "integer; on ladders LADDER_COMMAND_UP (0) or LADDER_COMMAND_DOWN (1)",
+          "Description": "发送至该事件的消息。原版从不发送 LADDER_COMMAND_INVALID（-1）。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 109,
+      "Name": "SetAttackType",
+      "Description": "设置攻击类型（官方名称：攻击类型设置）。仅适用于玩家角色，还会重置 PlayAdditionalWeaponAnim (161) 设置的数值。\n\n原版艾尔登法环脚本并未调用它，因此该类型的影响机制尚不明确。",
+      "Params": [
+        {
+          "Name": "attackType",
+          "Format": "integer; -1 for none",
+          "Description": "攻击类型。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 110,
+      "Name": "SetStaminaRecoveryDisabled",
+      "Description": "阻止精力再生（官方名称：设置精力恢复禁用）。\n\n原版脚本会在护甲伤害状态的每次更新时调用它，在加精力环节就在精力消耗前调用，因此再生不会补充刚刚被消耗的精力。只要再生应当保持关闭状态，就应在每次更新时调用它。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 111,
+      "Name": "SetAIBusyDoingAction",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 112,
+      "Name": "BowTurn",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 113,
+      "Name": "SetBowStance",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 114,
+      "Name": "SetPreciseAimMode",
+      "Description": "艾尔登法环忽略该ID：游戏Act处理器无匹配项，因此调用不会产生任何效果。应使用SetIsPreciseShootingPossible替代。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 115,
+      "Name": "SetSpecialMovement",
+      "Description": "艾尔登法环忽略该ID：游戏Act处理器无匹配项，因此调用不会产生任何效果。其官方名称意为特殊移动切换。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 116,
+      "Name": "SetIsWeaponChanging",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 117,
+      "Name": "SetIsItemInUse",
+      "Description": "艾尔登法环忽略该ID：游戏Act处理器无匹配项，因此调用不会产生任何效果。应使用SetIsItemAnimationPlaying替代。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 118,
+      "Name": "SetIsMagicInUse",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。\n\n原版脚本在魔法与束缚伤害状态中仍会调用它（这是旧游戏的遗留问题）；移除这些调用并不会产生任何影响。",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "TRUE/FALSE",
+          "Description": "忽略。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 119,
+      "Name": "SetHoverState",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 120,
+      "Name": "RemoveBinoculars",
+      "Description": "取下望远镜（官方名称：摘下眼镜）。\n\n原版脚本在间谍镜开始与循环状态下，当角色离开它们去执行其他动作时调用该机制，因此间谍镜视图结束。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 121,
+      "Name": "ChangeToSpecialStay",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 122,
+      "Name": "SetIsHeadTurnPossible",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 123,
+      "Name": "OpenMenuWhenUsingItem",
+      "Description": "开启使用某物品时出现的菜单，而非播放使用动画（官方名称：使用物品时打开菜单）。\n\n原版 ExecItem 会在 Env(IsItemUseMenuOpening) 为 TRUE、ResetRequest 之后调用该函数，随后停止处理该物品请求。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 124,
+      "Name": "OpenMenuWhenUsingMagic",
+      "Description": "开启施法时出现的菜单，而非播放施法动画（官方名称：使用魔法时打开菜单）。\n\n原版 ExecMagic 在重置请求之后，针对施法手，当 env(IsMagicUseMenuOpening) 为 TRUE 时调用该函数。",
+      "Params": [
+        {
+          "Name": "actionArm",
+          "Format": "ACTION_ARM_MAGIC_* constant (R, R2, L, L2); default 19",
+          "Description": "使用该法术所触发的动作请求（按钮）。",
+          "Optional": true
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 125,
+      "Name": "BlowDamageTurn",
+      "Description": "将角色转为甩飞（击退）伤害反应（官方名称：甩飞伤害转向）。\n\n原版艾尔登法环脚本均未提及该内容，因此具体回合不详。",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 126,
+      "Name": "SetDeathStay",
+      "Description": "设置角色是否处于死亡闲置（躺死）状态（官方名称：死亡待机设置）。\n\n原版脚本在死亡闲置状态激活时返回TRUE（亦适用于梯子及骑马场景），在解除该状态时返回FALSE。",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "TRUE/FALSE; default FALSE",
+          "Description": "进入死亡闲置状态时为 TRUE，离开时为 FALSE。",
+          "Optional": true
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 127,
+      "Name": "CloseMenuWhenUsingItem",
+      "Description": "关闭使用时所打开的菜单（官方名称：使用物品时关闭菜单）。OpenMenuWhenUsingItem的对立面。\n\n无原版艾尔登法环脚本调用该名称。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 128,
+      "Name": "CloseMenuWhenUsingMagic",
+      "Description": "闭合施法时打开的菜单（官方名称：使用魔法时关闭菜单）。OpenMenuWhenUsingMagic 的对偶。\n\n无原版艾尔登法环脚本调用该名称。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 129,
+      "Name": "DisallowAdditiveTurning",
+      "Description": "额外转动关闭或重新开启（官方名称：不允许额外转动）。\n\n原版脚本在角色不得持续朝向输入或目标的方向转动的状态每次更新时均传递 TRUE，此类状态包括掷骰、后退、护盾开启与关闭、闲置；当该状态失效时传递 FALSE。",
+      "Params": [
+        {
+          "Name": "disallow",
+          "Format": "TRUE/FALSE",
+          "Description": "TRUE 用于阻止加成转化，FALSE 则允许再次转化。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 130,
+      "Name": "ChangeFlightStatus",
+      "Description": "切换角色的飞行状态（官方名称：飞行状态切换）。它设置或清除 GetFlightMotionState（264）读取的标志。\n\n无原版艾尔登法环脚本将其提及。",
+      "Params": [
+        {
+          "Name": "state",
+          "Format": "0 or 1",
+          "Description": "非零值设置飞行标志，0将其清除。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 131,
+      "Name": "ShowFixedYAxisDirectionDisplay",
+      "Description": "修复角色显示朝向，使其仅围绕垂直（Y）轴旋转（官方名称：fix display direction around the Y axis）。它设置角色地面移动的标志。\n\n无原版艾尔登法环脚本将其提及。",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "TRUE/FALSE",
+          "Description": "TRUE 用于启用修复；任何非零值均视为 TRUE。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 132,
+      "Name": "WhiffPossibility",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。其官方名称意为可能漏击（挥击未命中）。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 133,
+      "Name": "SetLadderActionState",
+      "Description": "告知游戏角色正在执行哪种阶梯动作（官方名称：阶梯动作状态设置）。\n\n原版脚本通过每个梯级状态的LadderSetActionState辅助函数进行调用（起始、攀爬上下、空闲、滑动、攻击、伤害、结束）。",
+      "Params": [
+        {
+          "Name": "state",
+          "Format": "LADDER_ACTION_* constant: -1 invalid, 0 start bottom, 1 start top, 2-5 up/down right/left, 6-7 end top/bottom, 8-9 idle, 10-13 attacks, 14-20 slide (coast), 21-22 damage",
+          "Description": "当前梯子动作。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 134,
+      "Name": "NotifyLadderActionReadyState",
+      "Description": "告知游戏该角色已准备好开始攀爬（官方名称：梯子动作就绪状态通知）。\n\n原版脚本会在每次更新那些将武器移至梯子顶部或底部的状态时进行调用。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 135,
+      "Name": "ForceCancelThrowAnim",
+      "Description": "强制停止投掷（抓取、刺击、回击）动画（官方名称：强制停止投掷动画）。RequestThrowAnimInterrupt 是原版所使用的较柔和请求。\n\n无原版艾尔登法环脚本调用该名称。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 136,
+      "Name": "SetThrowState",
+      "Description": "设置角色的投掷状态（官方名称：投掷状态设置）。\n\n原版脚本在投掷导致角色死亡时设置 THROW_TYPE_DEATH，在投掷死亡idle时设置 THROW_TYPE_INVALID，当投掷状态失效时设置 THROW_STATE_NONE（0）。",
+      "Params": [
+        {
+          "Name": "throwType",
+          "Format": "THROW_TYPE_* constant: 0 invalid / none, 6 death",
+          "Description": "投掷状态。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 137,
+      "Name": "StartSlidingDownLadder",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 138,
+      "Name": "SetIsEventActionPossible",
+      "Description": "设定当前事件动画期间事件动作（交互）是否可行（官方名称：设定事件动作是否可行）。\n\n原版事件状态（EventXXXX，大多位于c0000_talk中）在每次更新时均为TRUE，且在EventCommonFunction移动角色或该状态被停用时仅一次为FALSE。退出时始终需将TRUE与FALSE配对。",
+      "Params": [
+        {
+          "Name": "possible",
+          "Format": "TRUE/FALSE",
+          "Description": "当事件动画允许事件操作时则为 TRUE。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 139,
+      "Name": "RequestThrowAnimInterrupt",
+      "Description": "请求游戏停止投掷（抓取、刺击、反刺）动画（官方名称：投掷动画停止请求）。\n\n原版脚本在闲置激活时、投掷状态解除时，以及投掷攻击、防御和逃脱更新时调用它。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 140,
+      "Name": "SetHandStateOfLadder",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 141,
+      "Name": "SetDamageAnimType",
+      "Description": "设置正在播放的伤害反应大小（官方名称：伤害动画类型设置），以便游戏知晓角色受到击打的程度。\n\n原版脚本在伤害、守卫与排斥处理函数中，就在触发对应伤害事件之前调用它（DAMAGE_FLAG_SMALL 位于 W_Repelled_Small 之前，以此类推）。",
+      "Params": [
+        {
+          "Name": "damageFlag",
+          "Format": "DAMAGE_FLAG_* constant: 0 minimum, 1 small, 2 middle, 3 large, 4 small blow, 5 large blow, 6 fling, 7 upper, 8 push, 10 weak, 11-13 guard small/large/exlarge, 14 guard break",
+          "Description": "伤害反应大小。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 142,
+      "Name": "DownwardSlideTurn",
+      "Description": "通过下滑转动角色（官方名称：下滑转动）。向角色的地面移动传递一个开/关值。\n\n原版艾尔登法环脚本均未调用该机制，因此其确切效果尚不明确。",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "TRUE/FALSE",
+          "Description": "大概会切换回合的开启或关闭；任何非零值都算作TRUE。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 143,
+      "Name": "InterruptAttack",
+      "Description": "告知角色AI其攻击被中断（官方名称：攻击被中断）。若无AI角色则不做任何操作。\n\n无原版艾尔登法环脚本调用该名称。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 144,
+      "Name": "SkyDeathWarp",
+      "Description": "将空中死亡的角色传送（官方名称：空中死亡传送）。仅在当前动画标志已设置时生效，并根据数值计算出位置。\n\n无原版艾尔登法环脚本调用该字段，因此该值的含义尚不明确。",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "integer (0-255)",
+          "Description": "未知；该可执行文件利用低位字节来选择传送位置。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 145,
+      "Name": "ClearSlopeInfo",
+      "Description": "清除角色对其下方地面所保留的坡面信息（官方名称：清除坡面信息）。\n\n原版脚本在登上梯子时调用该功能（梯子的起始端、顶部和底部），此时地面坡度不再生效。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 146,
+      "Name": "ReceiveStateInput",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 147,
+      "Name": "SetCanChangeEquipmentOn",
+      "Description": "允许在当前状态下通过菜单更换装备（官方名称：可通过菜单更换装备）。\n\n原版脚本在状态更新时每次调用它，只要更换装备即可：赐福（篝火）状态、梯子闲置与滑动，以及通过EventCommonFunction处理的事件动画。SetCanChangeEquipmentOff会阻止其调用。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 148,
+      "Name": "SetHavokVariable",
+      "Description": "在角色的Havok行为图上设置行为变量（官方名称：变量设置）。\n\n原版脚本仅通过SetVariable(name, value)辅助函数调用该变量。该变量必须存在于角色的行为文件中；数值、TRUE/FALSE以及hkVector4值会被传递。",
+      "Params": [
+        {
+          "Name": "variable",
+          "Format": "string: behavior variable name",
+          "Description": "该需设置的变量，如行为文件中所命名（例如 \"MoveSpeedIndex\"）。",
+          "Optional": false
+        },
+        {
+          "Name": "value",
+          "Format": "number, boolean or hkVector4, matching the variable's type",
+          "Description": "新数值。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 149,
+      "Name": "AimAtSelfPosition",
+      "Description": "其效果尚不明确。官方名称读作“瞄准自身基地”。\n\n无原版艾尔登法环脚本调用该名称。",
+      "Params": [],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 150,
+      "Name": "SetIsItemAnimationPlaying",
+      "Description": "标记当前是否正在播放物品使用动画（官方名称：设置是否在物品动画中）。\n\n原版脚本在物品状态和辅助函数中，在触发物品使用事件后紧接着调用该函数，并配合 SetNpcAIAttackRequestIDAfterBlend。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 151,
+      "Name": "DoAIReplanningAtCancelTiming",
+      "Description": "鉴于动画已达到取消时机，请求NPC的AI重新规划其下一步行动（官方名称：在取消时机向AI重新规划请求）。\n\n原版脚本通过重规划辅助函数调用它。该机制仅适用于AI驱动的角色。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 152,
+      "Name": "DenyEventAnimPlaybackRequest",
+      "Description": "当前状态运行时拒绝播放事件动画的请求（官方名称：事件动画播放请求拒绝）。\n\n原版脚本在触发时以及每次伤害、死亡和事件状态的更新时都会调用它，因此脚本化事件动画无法与之重叠。应在请求被拒绝时每次更新时调用它。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 153,
+      "Name": "InvokeBackstab",
+      "Description": "启动刺背技（官方名称：刺背激活）。\n\n原版脚本在背刺投掷状态激活时调用该函数。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 154,
+      "Name": "WeaponParameterReference",
+      "Description": "设置攻击所使用的参数，如伤害和攻击行为（官方名称：武器参数参考）。\n\n原版脚本在攻击启动时通过SetAttackHand辅助函数进行调用。",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_* constant: 0 left, 1 right, 2 left two-handed, 3 right two-handed",
+          "Description": "攻击之手",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 155,
+      "Name": "AINotifyAttackType",
+      "Description": "告知附近AI该角色正在发起何种行动（官方名称：AI通知攻击类型），以便敌人的AI可对此作出响应。\n\n原版脚本在攻击或物品使用开始时通过SetInterruptType辅助函数进行调用。",
+      "Params": [
+        {
+          "Name": "type",
+          "Format": "INTERRUPT_* constant: 0 INTERRUPT_FINDATTACK, 1 INTERRUPT_USEITEM",
+          "Description": "攻击或物品使用。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 156,
+      "Name": "SetAutoCaptureTarget",
+      "Description": "选择自动捕捉（自动目标）目标（官方名称：自动捕捉目标设置）。仅在本地玩家生效，当游戏设置允许且玩家未被锁定时。\n\n无原版艾尔登法环脚本调用该名称。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 157,
+      "Name": "ClearAutoCaptureTarget",
+      "Description": "清除自动捕捉（自动目标）目标（官方名称：自动捕捉目标清除）。仅对玩家角色生效。\n\n无原版艾尔登法环脚本调用该名称。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 158,
+      "Name": "RequestAIReplanning",
+      "Description": "艾尔登法环忽略该ID：游戏Act处理器无匹配项，因此调用不会产生任何效果。请改用DoAIReplanningAtCancelTiming。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 159,
+      "Name": "TurnTowardAttacker",
+      "Description": "将角色转向击中它的方向（官方名称：面向攻击者方向）。\n\n原版脚本在伤害与死亡反应触发时调用该参数。多数情况为0；c9997在必须播放朝向背离的命中时设为180。",
+      "Params": [
+        {
+          "Name": "angle",
+          "Format": "integer degrees; vanilla uses 0 or 180",
+          "Description": "朝向角度已添加：0 朝向攻击者，180 背向攻击者。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 160,
+      "Name": "SetGuardWeaponParameterReference",
+      "Description": "用于设定哪只手的武器或盾牌用于格挡（官方名称：guard weapon parameter reference），用于格挡属性，如伤害削减和格挡加成。\n\n原版脚本通过SetGuardHand辅助函数进行调用。",
+      "Params": [
+        {
+          "Name": "hand",
+          "Format": "HAND_* constant: 0 left, 1 right, 2 left two-handed, 3 right two-handed",
+          "Description": "守护之手。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 161,
+      "Name": "PlayAdditionalWeaponAnim",
+      "Description": "设置额外武器动画值（官方名称：额外武器动画播放）。仅适用于玩家角色；该参数存储该值，本身不播放任何内容。SetAttackType (109) 会将其重置。\n\n原版脚本在配对（双持）攻击启动时调用其值为400000。",
+      "Params": [
+        {
+          "Name": "animId",
+          "Format": "integer, -999999 to 999999",
+          "Description": "待存储的值；超出范围的数值将被忽略。原版仅传递 400000。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 162,
+      "Name": "NotifyAIMagicCast",
+      "Description": "告知附近的AI正在施法（官方名称：魔法激活时的AI通知），以便敌人能够做出反应。\n\n原版 ExecMagic、ExecJumpMagic 和 ExecFallMagic 在施法开始时调用该函数。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 163,
+      "Name": "SetCanChangeEquipmentOff",
+      "Description": "在当前状态下，阻止菜单中的装备变更（官方名称：无法在菜单中进行装备变更）。SetCanChangeEquipmentOn 允许此类变更。\n\n原版脚本在攻击、战灰、物品、手势、后撤及梯子端辅助函数中调用它。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 200,
+      "Name": "StateIdentifier",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 1000,
+      "Name": "ChangeHP",
+      "Description": "增加角色的HP（官方名称：HP增加）。负值则减少HP。\n\n无原版艾尔登法环脚本调用该名称。",
+      "Params": [
+        {
+          "Name": "amount",
+          "Format": "integer HP; default 0",
+          "Description": "添加HP；减少负HP。",
+          "Optional": true
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 1001,
+      "Name": "ChangeStamina",
+      "Description": "为角色精力增加（官方名称：精力加成）。原版允许传入负值以消耗精力。\n\n原版脚本通过 AddStamina 辅助函数调用该机制，该函数首先调用 SetStaminaRecoveryDisabled，并直接针对阶梯伤害、阶梯攀爬以及托伦特的冲刺与跳跃。",
+      "Params": [
+        {
+          "Name": "amount",
+          "Format": "integer stamina; STAMINA_REDUCE_* constants (e.g. -12 rolling, -10 jump, -20 Torrent dash)",
+          "Description": "精力用于添加；负值用于消耗。",
+          "Optional": true
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 1100,
+      "Name": "SyncAtInit_Active",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 1101,
+      "Name": "SyncAtInit_Passive",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2001,
+      "Name": "SetMovementScaleMult",
+      "Description": "当前动画使角色移动的距离倍数（官方名称：移动量乘数设置）。1为正常值，0会停止动画对角色的移动。\n\n原版脚本会在每次更新时设置该数值：伤害状态中为0，行走时约为0.96，从梯子上掉落时为随机1.6至2.0。在比例应生效的每次更新时调用它。",
+      "Params": [
+        {
+          "Name": "multiplier",
+          "Format": "float multiplier; 1 = normal",
+          "Description": "移动尺度。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2002,
+      "Name": "AddSpEffect",
+      "Description": "对角色施加特殊效果（官方名称：特殊效果应用）。\n\n原版脚本常在 onUpdate 函数中调用该机制，用于仅在状态持续期间生效的效果：寿命较短的效果只有在每次更新时再次应用才会结束。持续时间较长的效果仅需一次调用即可生效。",
+      "Params": [
+        {
+          "Name": "spEffectId",
+          "Format": "SpEffectParam row ID",
+          "Description": "要应用的特效。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2003,
+      "Name": "SetFastStealthThrowEnabled",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2004,
+      "Name": "SetTurnSpeed",
+      "Description": "设定角色转动的速度（官方名称：转动速度设置）。0为停止转动。\n\n原版脚本通过 SetTurnSpeed 和 SetNpcTurnSpeed 辅助函数调用该机制（后者仅用于计算机控制的玩家角色），以及用于充能的战灰射击。在标注的 c0000 文件中，该名称与脚本自身的 SetTurnSpeed 函数冲突，因此该标注在该处调用 ID SetTurnSpeed_Act。",
+      "Params": [
+        {
+          "Name": "speed",
+          "Format": "float, degrees per second",
+          "Description": "转向速度。原版使用 0 和 360 这类数值。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2005,
+      "Name": "SetCeremonyState",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2006,
+      "Name": "SetDamageMotionBlendRatio",
+      "Description": "设定当前动画中伤害运动融合的强烈程度（官方名称：伤害运动融合比例设置）。\n\n原版 ExecAttack 在攻击启动时将其设为 0。",
+      "Params": [
+        {
+          "Name": "ratio",
+          "Format": "float, 0 to 1",
+          "Description": "混合比例。原版仅通过 0。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2007,
+      "Name": "SetForceTurnTarget",
+      "Description": "设置强制转向的目标（官方名称：forced turn target setting），由ForceTurn（2008）使用。目标为当前朝向加上给定角度。\n\n无原版艾尔登法环脚本调用该名称。",
+      "Params": [
+        {
+          "Name": "angle",
+          "Format": "degrees (float)",
+          "Description": "相对于当前朝向的转动角度。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2008,
+      "Name": "ForceTurn",
+      "Description": "强制角色朝向由 SetForceTurnTarget (2007) 设定的目标转向。\n\n无原版艾尔登法环脚本调用该名称。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2009,
+      "Name": "SpecialTurn",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2010,
+      "Name": "SetInSpecialGuard",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2011,
+      "Name": "SetWeaponCancelType",
+      "Description": "设置装备战灰的取消类型（官方名称：剑艺取消类型设置），该类型决定战灰如何取消攻击。\n\n原版脚本通过SetArtCancelType辅助函数进行调用：来自Env(GetWeaponCancelType)的该值用于战灰之手，若无法使用战灰则取值为0。",
+      "Params": [
+        {
+          "Name": "cancelType",
+          "Format": "integer; the value of env(GetWeaponCancelType, hand); 0 for none",
+          "Description": "取消类型。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2012,
+      "Name": "SetIsPreciseShootingPossible",
+      "Description": "可通过弓、弩或弩炮实现精准瞄准（官方名称：可实现精准射击）\n\n原版脚本会在弓与弩状态每次更新时调用它，在闲置或移动状态下仅在有效手持中持有远程武器时才调用。应允许在瞄准时每次更新时调用它。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2013,
+      "Name": "ChooseBowAndArrowSlot",
+      "Description": "选择下一次射击使用的弹药槽位（官方名称：弓箭槽位选择）。\n\n原版脚本将R1射击选择设为槽位0，R2射击选择设为槽位1，该选择保存在g_ArrowSlot中。",
+      "Params": [
+        {
+          "Name": "slot",
+          "Format": "0 or 1",
+          "Description": "箭矢或弩箭槽位：0 第一个，1 第二个。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2014,
+      "Name": "Set4DirectionMovementThreshold",
+      "Description": "设置方向行走在向前、侧向和向后动画之间切换的角度（官方名称：四向移动阈值设置）。\n\n原版脚本在移动与弩装填状态的每次更新时都会调用该值，取值为固定数值或 MagicRight/LeftWalkAngle 变量。社区注释中列出的顺序为前右、前左、后左、后右；原版脚本会优先传递 FrontLeft 变量，因此前两个顺序可能相反。",
+      "Params": [
+        {
+          "Name": "frontLeft",
+          "Format": "degrees",
+          "Description": "首个正面阈值（原版变量名中的左前方）。",
+          "Optional": false
+        },
+        {
+          "Name": "frontRight",
+          "Format": "degrees",
+          "Description": "第二前线阈值（原版变量名中的右侧前线）。",
+          "Optional": false
+        },
+        {
+          "Name": "backLeft",
+          "Format": "degrees",
+          "Description": "左后方阈值",
+          "Optional": false
+        },
+        {
+          "Name": "backRight",
+          "Format": "degrees",
+          "Description": "右后方阈值。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 2015,
+      "Name": "LockonSystemUnableToTurnAngle",
+      "Description": "锁定时，设定系统不会将角色朝向目标转动的角度范围（官方名称：锁定时系统转动不可行角度）。\n\n原版脚本会在每次更新时设置该值，大多为45、45；对于电脑控制的玩家角色处于空闲状态时设为15、15，当冲刺停止时设为0、0或180、180。",
+      "Params": [
+        {
+          "Name": "angle1",
+          "Format": "degrees, 0 to 180",
+          "Description": "第一视角（可能是朝向的一侧）。",
+          "Optional": false
+        },
+        {
+          "Name": "angle2",
+          "Format": "degrees, 0 to 180",
+          "Description": "第二角度（可能是另一侧）。原版始终传递与angle1相同的值。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2016,
+      "Name": "ReserveArtsPointsUse",
+      "Description": "保留战灰的FP消耗，使其在技能触发时消耗（官方名称：战点使用预留）。\n\n原版脚本在战灰启动时通过SetSwordArtsPointInfo和RequestArtPointConsumption进行调用。",
+      "Params": [
+        {
+          "Name": "button",
+          "Format": "ACTION_ARM_* constant (e.g. ACTION_ARM_L2, ACTION_ARM_R1, ACTION_ARM_R2)",
+          "Description": "该技能所使用的按钮。",
+          "Optional": false
+        },
+        {
+          "Name": "hand",
+          "Format": "HAND_* constant: 0 left, 1 right, 2 left two-handed, 3 right two-handed",
+          "Description": "使用该战灰的手（原版通过c_SwordArtsHand）。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2017,
+      "Name": "SetArtsPointFEDisplayState",
+      "Description": "设置战灰在HUD上的显示方式（官方名称：arts point FE显示状态设置；FE为前端HUD）。\n\n原版GreyOutSwordArtFE在无法使用该技能（或处于格挡状态）时传递1给grey，使其失效，否则为0。",
+      "Params": [
+        {
+          "Name": "state",
+          "Format": "0 normal, 1 greyed out",
+          "Description": "该技能的HUD状态。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2018,
+      "Name": "LockonFixedAngleCancel",
+      "Description": "修复了锁定目标角色始终朝向其目标的问题（官方名称：锁定角度修复发布），使其能够面向自身移动方向。\n\n原版脚本在跳跃、物品冲刺和攻击辅助函数中调用该机制，通常仅在特定特殊效果处于激活状态时生效。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2019,
+      "Name": "TurnToLockonTargetImmediately",
+      "Description": "瞬间将角色朝向锁定目标转动（官方名称：立即转向锁定目标）。当角色未处于锁定状态时，该动作无效果。\n\n原版 ExecAttack、ExecEvasion 和 ExecJump 在锁定目标时调用该函数，FaceDirection 则不然，其角度由摇杆方向（GetRollAngle）加上 0、±90 或 180 构建，以适配方向动画。",
+      "Params": [
+        {
+          "Name": "angle",
+          "Format": "degrees (float)",
+          "Description": "朝向相对于目标方向的角度偏移量。默认为 0。",
+          "Optional": true
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2020,
+      "Name": "SetSpecialInterpolation",
+      "Description": "为下一个动画设置特殊插值（混合）效果（官方名称：特殊插值设置）。当值为 TRUE 时，存储该类型；当值为 FALSE 时，清除该设置并忽略该类型。\n\n原版攻击状态为 0，TRUE 位于即将连锁触发下一次攻击之前（当动画事件标志或结束条件达成时），且在重击开始更新中为 0，FALSE。",
+      "Params": [
+        {
+          "Name": "type",
+          "Format": "integer; vanilla passes 0",
+          "Description": "插值类型。",
+          "Optional": false
+        },
+        {
+          "Name": "enabled",
+          "Format": "TRUE/FALSE",
+          "Description": "TRUE 用于设置类型，FALSE 用于清除它。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2021,
+      "Name": "LadderSlideDownCancel",
+      "Description": "停止沿梯子下滑（官方名称：梯子下滑释放）\n\n原版LadderCoastCommon函数会在滑梯按钮释放、精力耗尽、收到另一条梯子指令或底部临近时调用，随后触发滑梯停止事件。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2022,
+      "Name": "DisableMagicIDSwitching",
+      "Description": "禁止切换所选法术（官方名称：魔法ID切换禁用）。它设置角色状态标志的标记。\n\n无原版艾尔登法环脚本调用该名称。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2023,
+      "Name": "DisableToolIDSwitching",
+      "Description": "禁止切换所选物品（工具）（官方名称：禁用工具ID切换）。它设置角色状态标志的标记。\n\n无原版艾尔登法环脚本调用该名称。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2024,
+      "Name": "UseItemDecision",
+      "Description": "即将使用的物品提交（官方名称：已确定的使用物品），在使用动画前修正选择。\n\n原版 ExecItem、ExecLadderItem 和 ExecRideItem 在确认一次物品使用成功后会调用该函数，随后读取该物品的动画类型。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2025,
+      "Name": "SetNpcAIAttackRequestIDAfterBlend",
+      "Description": "在确认过渡发生时，存储 NPC AI 的攻击请求 ID（官方名称：在过渡确认时保存 NPC AI 攻击请求唯一 ID）。env(GetNpcAIAttackRequestIDAfterBlend) 读取该 ID。\n\n原版脚本在启动各类动作（攻击、规避、物品、魔法、跳跃、武器切换）的每一个 Exec 函数中，均通过 Env(GetNpcAIAttackRequestID) 调用该函数。",
+      "Params": [
+        {
+          "Name": "requestId",
+          "Format": "integer; the value of env(GetNpcAIAttackRequestID)",
+          "Description": "正在处理AI攻击请求。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2026,
+      "Name": "DecideMagicUse",
+      "Description": "即将施法（官方名称：已决定的使用魔法）。\n\n原版 ExecMagic、ExecJumpMagic 和 ExecFallMagic 会在施法被接受时调用一次。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2027,
+      "Name": "FallPreventionAssist",
+      "Description": "开启防止角色从边缘跌落的移动辅助（官方名称：防坠落辅助）。\n\n原版脚本会在攻击、物品和法术的每次更新时调用它，以及在行走速度极慢时调用它。应在辅助生效的每次更新时调用它。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2029,
+      "Name": "FaceDirection",
+      "Description": "一次性将角色转动至指定角度（官方名称：面向指定方向）。该角度会加到当前朝向上。\n\n原版 ExecAttack、ExecEvasion 和 ExecJump 在未锁定目标时调用该函数（否则立即转向锁定目标），其角度由摇杆方向（GetRollAngle）加上 0、±90 或 180 构建，以适配方向动画。",
+      "Params": [
+        {
+          "Name": "angle",
+          "Format": "float, degrees relative to the current facing",
+          "Description": "朝向方向。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2030,
+      "Name": "RequestBuddyRemoval",
+      "Description": "请求游戏移除这个召唤灵（伙伴）（官方名称：移除伙伴请求）。\n\n原版脚本在c9997的伙伴生成与消失状态以及c0000的Event60505结束时调用它。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2031,
+      "Name": "PlayEventSync",
+      "Description": "触发行为事件并将其同步至其他在线玩家（官方名称：事件同步问题）。\n\n原版脚本通过 ExecEventSync 和 ExecEventSyncNoReset 辅助函数进行调用；ExecEventSync 首先调用 ResetRequest。",
+      "Params": [
+        {
+          "Name": "event",
+          "Format": "string: behavior event name",
+          "Description": "该触发事件，如行为文件中命名（例如\"W_Idle\"）。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2040,
+      "Name": "AllowBuddyWarp",
+      "Description": "当前状态下，召唤的灵体（伙伴）会传送至角色（官方名称：设定伙伴传送是否可行）。\n\n原版脚本在空闲、移动、转身和快速转身的每个更新中都调用该机制，因此灵体仅在玩家没有进行任何忙碌操作时通过变形才得以追上。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 2050,
+      "Name": "NotifyAIOfBehaviourState",
+      "Description": "向AI告知角色当前的行为状态（官方名称：向AI的行为状态通知），作为索引和值。敌方AI与角色自身的AI均可读取它。\n\n原版脚本在施法或跳跃且不攻击时，会发送空闲状态下的姿态（索引0）、移动与转向动作，以及状态类型（索引1）。",
+      "Params": [
+        {
+          "Name": "index",
+          "Format": "IDX_AINOTE_* constant: 0 IDX_AINOTE_STYLE, 1 IDX_AINOTE_STATETYPE",
+          "Description": "哪个音符被设定。",
+          "Optional": false
+        },
+        {
+          "Name": "value",
+          "Format": "for STYLE: IDX_AINOTE_STYLE_DEFAULT 0, GUARD 1, PARRY 2; for STATETYPE: IDX_AINOTE_STATETYPE_CHARGEMAGIC 1, JUMP_NONATTACK 2",
+          "Description": "纸条的价值。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3000,
+      "Name": "Mounting",
+      "Description": "托伦特骑乘（官方名称：骑马）\n\n原版 ExecRide 在骑乘动画事件标志到达时触发该机制，物品冲刺与祈祷状态也会触发。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3003,
+      "Name": "FireMountEvent",
+      "Description": "在坐骑上触发行为事件，Torrent（官方名称：向马匹发出事件）。\n\n原版脚本在仅需改变马匹（下半身）动画时，通过 FireRideEvent 和 FireRideEventNoReset 进行调用。",
+      "Params": [
+        {
+          "Name": "event",
+          "Format": "string: behavior event name in the mount's behavior",
+          "Description": "对马匹发动攻击的事件。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3004,
+      "Name": "SetMountVariable",
+      "Description": "在马匹上设置行为变量，Torrent（官方名称：设置马的变量）。骑手自身的变量通过 SetHavokVariable（SetVariable 辅助函数）进行设置。\n\n原版脚本在骑乘时使用它来处理Torrent的混合与索引，例如“Ride_Feed_AddBlend”。",
+      "Params": [
+        {
+          "Name": "variable",
+          "Format": "string: behavior variable name in the mount's behavior",
+          "Description": "要设置的变量。",
+          "Optional": false
+        },
+        {
+          "Name": "value",
+          "Format": "number or TRUE/FALSE, matching the variable's type",
+          "Description": "新数值。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3005,
+      "Name": "Dismount",
+      "Description": "从种子获取（官方名称：骑行释放）\n\n原版脚本在下车时、骑行状态失效时以及骑手被甩落时都会触发该调用。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3006,
+      "Name": "AllowMounting",
+      "Description": "允许在当前状态下骑乘（官方名称：设置是否可骑马）。\n\n原版脚本在每次更新时都会调用该函数，来自空闲与移动辅助组件（仅默认姿态下），以及从骑乘的敌人身上下来时。应在每次更新时调用该函数，而骑乘时应是可行的。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 3007,
+      "Name": "SetMountDamageAnimType",
+      "Description": "设置坐骑的伤害反应大小，Torrent（官方名称：在马匹上设置伤害动画类型）。SetDamageAnimType 的坐骑对应版本。\n\n原版 ExecRideDamage 和 ExecRideWeakDamage 在触发骑乘伤害事件前会调用该函数。",
+      "Params": [
+        {
+          "Name": "damageFlag",
+          "Format": "DAMAGE_FLAG_* constant: 0 minimum, 1 small, 2 middle, 3 large, 5 large blow, 10 weak",
+          "Description": "伤害反应大小。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 4000,
+      "Name": "RequestAIJumpInterupt",
+      "Description": "请求AI停止其跳跃（官方名称：AI跳跃中断请求）。\n\n原版伤害与睡眠抗性处理程序会在AI驱动角色在跳跃过程中受到重击时调用该机制。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 4001,
+      "Name": "NotifyAIOfJumpState",
+      "Description": "告知AI该角色已进入其跳跃状态（官方名称：AI跳跃状态转换通知）。\n\n原版 ExecJump 会在 env(IsAIJumpRequested) 为 TRUE 时调用该函数；被动乘坐与过渡辅助函数也会调用它。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 4002,
+      "Name": "AIJumpState",
+      "Description": "标记角色处于AI跳跃状态（官方名称：AI跳跃状态）。\n\n原版脚本在激活以及跳跃和跳跃攻击状态的每次更新时都会调用它。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9000,
+      "Name": "DebugLogOutput",
+      "Description": "将消息写入游戏的调试日志（官方名称：debug log output）。\n\n原版脚本会记录战灰及其施法请求。其在原版游戏中的具体位置尚未确认。",
+      "Params": [
+        {
+          "Name": "message",
+          "Format": "string",
+          "Description": "待记录的文本；用 ..构建它以包含数值。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": false
+    },
+    {
+      "Type": "Act",
+      "Id": 9001,
+      "Name": "ClearSpEffect",
+      "Description": "移除角色的特殊效果（官方名称：[test] 特殊效果删除）。与 AddSpEffect 相反。\n\n无原版艾尔登法环脚本调用该内容；FromSoftware将其标记为测试指令。",
+      "Params": [
+        {
+          "Name": "spEffectId",
+          "Format": "SpEffectParam row ID",
+          "Description": "移除的特殊效果。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9002,
+      "Name": "Test_SpEffectTypeSpecifyDelete",
+      "Description": "移除角色某一状态类型的当前特殊效果（官方名称：[test] 按类型删除特殊效果）。\n\n无原版艾尔登法环脚本调用该内容；FromSoftware将其标记为测试指令。",
+      "Params": [
+        {
+          "Name": "stateType",
+          "Format": "SpEffectParam stateInfo (effect type) value",
+          "Description": "要移除的效果类型。",
+          "Optional": false
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9003,
+      "Name": "MarkerStart",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9004,
+      "Name": "MarkerEnd",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9100,
+      "Name": "Wait",
+      "Description": "标记角色为待机状态（官方名称：standby）。它设置角色状态标志的标记。\n\n原版脚本在空闲、停止状态以及守卫状态的每次更新时都会调用它。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9101,
+      "Name": "ResetInputQueue",
+      "Description": "清除缓冲输入请求（官方名称：输入接受重置），因此此前按下的按钮不会触发其他操作。\n\n原版脚本通过 ResetRequest 辅助函数进行调用，该辅助函数由 ExecEvent 辅助函数在触发事件前调用，以及在射击或跳跃攻击启动时直接调用。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9102,
+      "Name": "SetIsEventAnim",
+      "Description": "标记角色正在播放事件动画（官方名称：设置是否在事件动画中）。\n\n原版EventCommonFunction会在每次更新时调用该函数，直至达到动画事件标志，且赐福（篝火）状态也会在每次更新时调用该函数。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9103,
+      "Name": "SetAIAttackState",
+      "Description": "告知AI其攻击请求中当前状态所执行的那个（官方名称：AI攻击状态）。\n\n原版脚本通过SetAIActionState以Env(GetNpcAIAttackRequestIDAfterBlend)的方式调用，该ID由SetNpcAIAttackRequestIDAfterBlend存储，在动作状态的每次更新时都会使用。",
+      "Params": [
+        {
+          "Name": "requestId",
+          "Format": "integer; the value of env(GetNpcAIAttackRequestIDAfterBlend); default 0",
+          "Description": "正在执行AI攻击请求。",
+          "Optional": true
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9104,
+      "Name": "SetIsTurnAnimInProgress",
+      "Description": "标记角色正在播放回合动画（官方名称：设定是否在回合动画中）。\n\n原版脚本在激活时以及回合状态的每一次更新时都会调用它（快速180回合、回合事件、Torrent的回合）。",
+      "Params": [],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9105,
+      "Name": "SetTurnAnimCorrectionRate",
+      "Description": "用于确定修正回合动画旋转幅度的大小（官方名称：计算回合动画修正率），使角色最终朝向目标方向。\n\n原版 ExecTurn、ExecRideTurn 以及回合事件会在回合开始时调用该函数，其中角度即为动画转动的幅度。",
+      "Params": [
+        {
+          "Name": "angle",
+          "Format": "degrees; vanilla uses 90 or 180; default 90",
+          "Description": "该旋转即该转向动画的制作对象。",
+          "Optional": true
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Act",
+      "Id": 9999,
+      "Name": "Unknown9999",
+      "Description": "艾尔登法环忽略该ID：游戏的Act处理器无匹配项，因此调用不会产生任何效果。\n\n原版脚本在手换与坠落辅助函数中仍使用 1、2 或 3 进行调用。",
+      "Params": [
+        {
+          "Name": "value",
+          "Format": "1, 2 or 3",
+          "Description": "忽略。",
+          "Optional": true
+        }
+      ],
+      "Returns": "",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "env",
+      "Description": "向游戏引擎询问关于角色的相关问题：其状态、装备、特殊效果、输入、周围环境。每个查询都有一个编号；标注的脚本会为其命名（env(HasSpEffect, 100)）。\n\n答案始终为整数。Yes/no 查询返回 TRUE（1）或 FALSE（0），因此比较时应使用 TRUE/FALSE，而非 true/false。小数值会放大后传入脚本中再还原（例如 env(GetRollAngle) * 0.01）。游戏未处理的 ID 对应答案为 0。\n\n查询的官方日文名称可作为字符串传入，而非数字。",
+      "Params": [
+        {
+          "Name": "id",
+          "Format": "env ID (integer) or its official name string",
+          "Description": "待执行的查询。",
+          "Optional": false
+        },
+        {
+          "Name": "...",
+          "Format": "depends on the query",
+          "Description": "查询的参数，例如手、SpEffectParam行ID或按钮。",
+          "Optional": true
+        }
+      ],
+      "Returns": "整数（用于是/否查询的 TRUE/FALSE）",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "act",
+      "Description": "告知游戏引擎为角色执行某项操作：施加特殊效果、设置转速、允许或阻止动作、通知AI。每个命令都有一个数值；标注的脚本会为其命名（act(AddSpEffect, 100)）。\n\n许多指令均为仅在当前帧有效的标志，这就是为什么原版脚本会在onUpdate函数中重复调用它们。游戏未处理的ID不会产生任何效果。\n\n该指令的官方日文名称可作为字符串传入，而非数字。",
+      "Params": [
+        {
+          "Name": "id",
+          "Format": "act ID (integer) or its official name string",
+          "Description": "运行指令。",
+          "Optional": false
+        },
+        {
+          "Name": "...",
+          "Format": "depends on the command",
+          "Description": "该命令的参数。",
+          "Optional": true
+        }
+      ],
+      "Returns": "无",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbGetVariable",
+      "Description": "读取角色Havok行为图的变量。\n\n原版脚本通过GetVariable辅助函数读取该变量。布尔变量以Lua true/false形式返回，因此需将其与true进行比较（GetVariable(\"IsLockon\") == true），而非TRUE。",
+      "Params": [
+        {
+          "Name": "variable",
+          "Format": "string: behavior variable name",
+          "Description": "读取的变量，如行为文件中所命名（例如\"MoveSpeedLevel\"）。",
+          "Optional": false
+        }
+      ],
+      "Returns": "该变量的取值：数字、布尔值或向量",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbSetVariable",
+      "Description": "直接设置角色的Havok行为图变量。\n\n原版脚本大多使用 SetVariable 辅助函数（Act SetHavokVariable），而在艾尔登法环中，hkbSetVariable 仅出现在 modifier.lua 中，用于其软体拉格达尔切换功能。该变量必须存在于角色的行为文件中。",
+      "Params": [
+        {
+          "Name": "variable",
+          "Format": "string: behavior variable name",
+          "Description": "要设置的变量。",
+          "Optional": false
+        },
+        {
+          "Name": "value",
+          "Format": "number, boolean or hkVector4, matching the variable's type",
+          "Description": "新数值。",
+          "Optional": false
+        }
+      ],
+      "Returns": "无",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbFireEvent",
+      "Description": "在角色的 Havok 行为图上触发行为事件，该事件通常会启动状态或动画以监听该事件。\n\n原版脚本的大部分事件通过 ExecEvent 辅助函数触发，该函数首先调用 ResetRequest 以清除缓冲输入。该事件必须存在于行为文件中；未知名称则不会产生任何效果。",
+      "Params": [
+        {
+          "Name": "event",
+          "Format": "string: behavior event name",
+          "Description": "触发事件（例如：\"W_Idle\"）。",
+          "Optional": false
+        }
+      ],
+      "Returns": "无",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbIsNodeActive",
+      "Description": "检查角色行为图的节点（状态、生成器）是否当前处于激活状态。\n\n它返回一个 Lua 布尔值，因此可直接在 if 语句中使用，而非与 TRUE 进行比较。原版脚本通过 IsNodeActive 辅助函数调用它，该函数可接收多个名称，若任一节点处于激活状态则返回 TRUE。",
+      "Params": [
+        {
+          "Name": "node",
+          "Format": "string: behavior node name",
+          "Description": "该节点需核查，如行为文件中所命名。",
+          "Optional": false
+        }
+      ],
+      "Returns": "布尔（真/假）",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbIsBoneValid",
+      "Description": "检查角色骨骼是否包含名为此名称的骨头。\n\n它用于判断Lua布尔值。在读取或写入并非每个骨架都具备的骨骼之前使用它。原版艾尔登法环脚本中无调用该函数的；只狼的脚本会用它来校验“RootPos”。",
+      "Params": [
+        {
+          "Name": "bone",
+          "Format": "string: bone name",
+          "Description": "要寻找的骨头。",
+          "Optional": false
+        }
+      ],
+      "Returns": "布尔（真/假）",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbGetBoneLocalSpace",
+      "Description": "读取骨骼相对于其父骨骼的变换，基于正在构建的姿态。\n\n原版脚本仅在生成回调 onGenerate 中调用骨骼函数（如 ModifiersLayer_onGenerate），在生成姿态时调用。将其与 hkbSetBoneLocalSpace 配合使用，可将一个骨骼复制到另一个骨骼上。",
+      "Params": [
+        {
+          "Name": "bone",
+          "Format": "string: bone name",
+          "Description": "可读取的骨骼（例如“颈部”）。",
+          "Optional": false
+        }
+      ],
+      "Returns": "hkQsTransform（平移、旋转、缩放）",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbGetBoneModelSpace",
+      "Description": "读取骨骼相对于角色模型（根）的变换，来自正在构建的姿态。\n\n原版脚本在onGenerate回调中调用它，例如将足部骨骼复制到IK目标上：hkbGetBoneModelSpace(\"L_Foot\"):getTranslation()会返回位置为hkVector4。",
+      "Params": [
+        {
+          "Name": "bone",
+          "Format": "string: bone name",
+          "Description": "可读骨骼（例如 \"L_Foot\"）。",
+          "Optional": false
+        }
+      ],
+      "Returns": "hkQsTransform（平移、旋转、缩放）",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbGetOldBoneModelSpace",
+      "Description": "读取由生成器获得的局部姿态构建的骨骼模型空间变换，而非当前变换（官方 Havok 名称：get old bone model space）。当无局部姿态可用时该函数会失败。\n\n原版敌人脚本在 onGenerate 回调中用它来设置瞄准骨骼（例如 \"Head_Target\"）。",
+      "Params": [
+        {
+          "Name": "bone",
+          "Format": "string: bone name",
+          "Description": "可读的骨",
+          "Optional": false
+        }
+      ],
+      "Returns": "hkQsTransform（平移、旋转、缩放）",
+      "Verified": false
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbGetWorldFromModel",
+      "Description": "获取角色在世界中的变换，用于将模型空间的骨骼变换转换为世界坐标：hkbGetWorldFromModel() * hkbGetBoneModelSpace(\"R_Foot\")。\n\n无原版艾尔登法环脚本调用该名称；DS3脚本会调用。",
+      "Params": [],
+      "Returns": "hkQsTransform（平移、旋转、缩放）",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbSetBoneLocalSpace",
+      "Description": "在构建的姿势中覆盖骨骼相对于其父骨骼的变换。\n\n原版脚本仅在onGenerate回调中调用它，此时姿态正在生成；除此之外，该变更并无适用对象。",
+      "Params": [
+        {
+          "Name": "bone",
+          "Format": "string: bone name",
+          "Description": "设定之骨。",
+          "Optional": false
+        },
+        {
+          "Name": "transform",
+          "Format": "hkQsTransform",
+          "Description": "新的局部变换，例如来自 hkbGetBoneLocalSpace。",
+          "Optional": false
+        }
+      ],
+      "Returns": "无",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbSetBoneModelSpace",
+      "Description": "覆盖正在构建姿态中的骨骼相对于角色模型的变换（根）。\n\n原版脚本通过onGenerate回调将其调用，用于放置IK目标（脚部目标）和瞄准骨骼（如\"Eye_Laser\"）。",
+      "Params": [
+        {
+          "Name": "bone",
+          "Format": "string: bone name",
+          "Description": "设定之骨。",
+          "Optional": false
+        },
+        {
+          "Name": "transform",
+          "Format": "hkQsTransform",
+          "Description": "新的模型空间变换。",
+          "Optional": false
+        }
+      ],
+      "Returns": "无",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkVector4",
+      "Description": "Havok的4分量向量类型。使用hkVector4.new(x, y, z, w);创建一个无参数的对象，每个分量均为0。\n\n组件索引从 0 开始（v[0] = x，v[1] = y，v[2] = z）。向量支持通过数字进行 +、- 和 * 运算，以及 normalize3、setCross、dot3 和 setRotatedDir 等方法。方向使用 w = 0 表示。",
+      "Params": [
+        {
+          "Name": "x",
+          "Format": "float",
+          "Description": "X组件。",
+          "Optional": true
+        },
+        {
+          "Name": "y",
+          "Format": "float",
+          "Description": "Y分量（向上）。",
+          "Optional": true
+        },
+        {
+          "Name": "z",
+          "Format": "float",
+          "Description": "Z组件。",
+          "Optional": true
+        },
+        {
+          "Name": "w",
+          "Format": "float",
+          "Description": "W组件；方向为0。",
+          "Optional": true
+        }
+      ],
+      "Returns": "hkVector4（来自 .new）",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkQuaternion",
+      "Description": "Havok的旋转四元数类型。使用hkQuaternion.new(x, y, z, w);创建一个，无参数时为恒等（无旋转）。\n\n组件索引从0开始，w位于索引3处。使用它配合hkQsTransform:setRotation；setSlerp实现两种旋转之间的融合过渡。",
+      "Params": [
+        {
+          "Name": "x",
+          "Format": "float",
+          "Description": "旋转轴部分的X。",
+          "Optional": true
+        },
+        {
+          "Name": "y",
+          "Format": "float",
+          "Description": "旋转轴部分的Y值。",
+          "Optional": true
+        },
+        {
+          "Name": "z",
+          "Format": "float",
+          "Description": "旋转轴部分的Z轴。",
+          "Optional": true
+        },
+        {
+          "Name": "w",
+          "Format": "float",
+          "Description": "真实（角度）部分。",
+          "Optional": true
+        }
+      ],
+      "Returns": "hk四元数（来自 .new）",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkQsTransform",
+      "Description": "Havok的骨骼变换类型：平移、旋转和缩放。使用hkQsTransform.new()（恒等变换）创建一个。\n\n方法：getTranslation / setTranslation（hkVector4），getRotation / setRotation（hkQuaternion），setInverse，setMul。两个变换通过*进行相乘。骨骼获取器返回该类型，骨骼设置器接收它。",
+      "Params": [],
+      "Returns": "hkQsTransform（来自 .new）",
+      "Verified": true
+    },
+    {
+      "Type": "Global",
+      "Name": "hkbGetHandleEventName",
+      "Description": "提供正在处理的行为事件的名称，位于脚本的HandleEvent回调中。该函数会在行为的事件名称中查找该事件的ID，若无对应事件名称或ID超出范围则报错。\n\n无原版艾尔登法环脚本调用该机制；DS3脚本在HandleEvent中校验该机制。",
+      "Params": [],
+      "Returns": "字符串：事件名称",
+      "Verified": true
+    }
+  ]
+}

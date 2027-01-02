@@ -1,0 +1,168 @@
+{
+  "Param": "THROW_DIRECTION_SFX_PARAM_ST",
+  "Type": "THROW_DIRECTION_SFX_PARAM_ST",
+  "Name": "THROW_DIRECTION_SFX_PARAM_ST",
+  "Description": "投掷和抓取时的音效，由被投掷角色的碰撞触发材质产生。行ID是音效材质（如HitEffectSfxConceptParam）：被投掷角色的两个音效材质，因此最多播放两行；投掷者使用其伙伴的材质，在投掷开始时复制。材质139（无）不播放任何音效。时间动作生成FFX（投掷方向）事件根据索引（0–30）选择列，并在其虚拟多边形处生成音效及材质变体。原版填充列0–1、5–6、10–11和15–19。",
+  "Fields": [
+    {
+      "Field": "sfxId_00",
+      "Name": "投掷音效 [0]",
+      "Description": "由Time Act Spawn FFX（投掷方向）事件生成的声音效果ID，索引为0。0或以下：无。"
+    },
+    {
+      "Field": "sfxId_01",
+      "Name": "投掷音效 [1]",
+      "Description": "由Time Act Spawn FFX（投掷方向）事件生成的声音效果ID，索引为1。0或更低：无。"
+    },
+    {
+      "Field": "sfxId_02",
+      "Name": "投掷音效 [2]",
+      "Description": "通过Time Act Spawn FFX（投掷方向）事件产生的SFX ID索引为2.0或更低：无。"
+    },
+    {
+      "Field": "sfxId_03",
+      "Name": "投掷音效 [3]",
+      "Description": "通过Time Act Spawn FFX（投掷方向）事件生成的SFX ID索引为3.0或更低：无。"
+    },
+    {
+      "Field": "sfxId_04",
+      "Name": "投掷音效 [4]",
+      "Description": "通过Time Act Spawn FFX（投掷方向）事件产生的SFX ID索引为4.0或更低：无。"
+    },
+    {
+      "Field": "sfxId_05",
+      "Name": "投掷音效 [5]",
+      "Description": "通过Time Act Spawn FFX（投掷方向）事件生成的SFX ID索引为5.0或更低：无。"
+    },
+    {
+      "Field": "sfxId_06",
+      "Name": "投掷音效 [6]",
+      "Description": "由Time Act Spawn FFX（投掷方向）事件生成，索引为6的SFX ID。0或更低：无。"
+    },
+    {
+      "Field": "sfxId_07",
+      "Name": "投掷音效 [7]",
+      "Description": "通过Time Act Spawn FFX（投掷方向）事件生成的SFX ID索引为7。0或更低：无。"
+    },
+    {
+      "Field": "sfxId_08",
+      "Name": "投掷音效 [8]",
+      "Description": "通过Time Act Spawn FFX（投掷方向）事件生成的SFX ID索引为8。0或更低：无。"
+    },
+    {
+      "Field": "sfxId_09",
+      "Name": "投掷音效 [9]",
+      "Description": "通过Time Act Spawn FFX（投掷方向）事件生成，索引为9的SFX ID。0或更低：无。"
+    },
+    {
+      "Field": "sfxId_10",
+      "Name": "投掷音效 [10]",
+      "Description": "通过Time Act Spawn FFX（投掷方向）事件生成，索引为10的SFX ID。0或更低：无。"
+    },
+    {
+      "Field": "sfxId_11",
+      "Name": "投掷音效 [11]",
+      "Description": "由Time Act Spawn FFX（投掷方向）事件生成的声音效果ID，索引为11。0或更低：无。"
+    },
+    {
+      "Field": "sfxId_12",
+      "Name": "投掷音效 [12]",
+      "Description": "由Time Act Spawn FFX（投掷方向）事件生成的声音效果ID，索引为12。0或更低：无。"
+    },
+    {
+      "Field": "sfxId_13",
+      "Name": "投掷音效 [13]",
+      "Description": "通过Time Act Spawn FFX（投掷方向）事件生成，索引为13的SFX ID。0或更低：无。"
+    },
+    {
+      "Field": "sfxId_14",
+      "Name": "投掷音效 [14]",
+      "Description": "由Time Act Spawn FFX（投掷方向）事件生成的声音效果ID，索引为14。0或更低：无。"
+    },
+    {
+      "Field": "sfxId_15",
+      "Name": "投掷音效 [15]",
+      "Description": "由Time Act Spawn FFX（投掷方向）事件生成，索引为15的SFX ID。0或更低：无。"
+    },
+    {
+      "Field": "sfxId_16",
+      "Name": "投掷音效 [16]",
+      "Description": "通过Time Act Spawn FFX（投掷方向）事件生成，索引为16的SFX ID。0或更低：无。"
+    },
+    {
+      "Field": "sfxId_17",
+      "Name": "投掷音效 [17]",
+      "Description": "通过Time Act Spawn FFX（投掷方向）事件生成，索引为17的SFX ID。0或更低：无。"
+    },
+    {
+      "Field": "sfxId_18",
+      "Name": "投掷音效 [18]",
+      "Description": "通过Time Act Spawn FFX（投掷方向）事件生成，索引为18的SFX ID。0或更低：无。"
+    },
+    {
+      "Field": "sfxId_19",
+      "Name": "投掷音效 [19]",
+      "Description": "由Time Act Spawn FFX（投掷方向）事件生成的声音效果ID，索引为19。0或更低：无。"
+    },
+    {
+      "Field": "sfxId_20",
+      "Name": "投掷音效 [20]",
+      "Description": "通过Time Act Spawn FFX（投掷方向）事件生成，索引为20的SFX ID。0或更低：无。"
+    },
+    {
+      "Field": "sfxId_21",
+      "Name": "投掷音效 [21]",
+      "Description": "通过Time Act Spawn FFX（投掷方向）事件生成，索引为21的SFX ID。0或更低：无。"
+    },
+    {
+      "Field": "sfxId_22",
+      "Name": "投掷音效 [22]",
+      "Description": "由Time Act Spawn FFX（投掷方向）事件生成的声音效果ID，索引为22。0或更低：无。"
+    },
+    {
+      "Field": "sfxId_23",
+      "Name": "投掷音效 [23]",
+      "Description": "通过Time Act Spawn FFX（投掷方向）事件生成，索引为23的SFX ID。0或更低：无。"
+    },
+    {
+      "Field": "sfxId_24",
+      "Name": "投掷音效 [24]",
+      "Description": "通过Time Act Spawn FFX（投掷方向）事件生成，索引为24的SFX ID。0或更低：无。"
+    },
+    {
+      "Field": "sfxId_25",
+      "Name": "投掷音效 [25]",
+      "Description": "通过Time Act Spawn FFX（投掷方向）事件生成，索引为25的SFX ID。0或更低：无。"
+    },
+    {
+      "Field": "sfxId_26",
+      "Name": "投掷音效 [26]",
+      "Description": "通过Time Act Spawn FFX（投掷方向）事件生成，索引为26的SFX ID。0或更低：无。"
+    },
+    {
+      "Field": "sfxId_27",
+      "Name": "投掷音效 [27]",
+      "Description": "通过Time Act Spawn FFX（投掷方向）事件生成，索引为27的SFX ID。0或更低：无。"
+    },
+    {
+      "Field": "sfxId_28",
+      "Name": "投掷音效 [28]",
+      "Description": "由Time Act Spawn FFX（投掷方向）事件生成，索引为28的SFX ID。0或更低：无。"
+    },
+    {
+      "Field": "sfxId_29",
+      "Name": "投掷音效 [29]",
+      "Description": "由Time Act Spawn FFX（投掷方向）事件生成，索引为29的SFX ID。值为0或更低：无。"
+    },
+    {
+      "Field": "sfxId_30",
+      "Name": "投掷音效 [30]",
+      "Description": "通过Time Act Spawn FFX（投掷方向）事件生成，索引为30的SFX ID。0或更低：无。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "CS_GCONFIG_ENABLED_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "CS_GCONFIG启用类型"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Scene Setting"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "场景设置"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Allowed; the scene decides."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "允许；由场景决定。"
         }
       ]
     },
@@ -28,6 +40,10 @@
         {
           "Language": "English",
           "Text": "Force Off"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "强制关闭"
         }
       ]
     },
@@ -37,6 +53,10 @@
         {
           "Language": "English",
           "Text": "Force On"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "强制开启"
         }
       ]
     }

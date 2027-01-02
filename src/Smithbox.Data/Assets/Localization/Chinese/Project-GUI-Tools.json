@@ -1,0 +1,28 @@
+{
+  "Entries": [
+    {
+      "Key": "PROJECT_Tools_Header_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "PROJECT_Tools_View_Project_Merge",
+      "Text": "项目合并"
+    },
+    {
+      "Key": "PROJECT_Tools_Project_Merge",
+      "Text": "合并项目"
+    },
+    {
+      "Key": "PROJECT_Tools_No_Selected_Project",
+      "Text": "未选择项目。"
+    },
+    {
+      "Key": "PROJECT_Tools_No_Tools_Enabled",
+      "Text": "没有工具被启用。请在工具菜单中启用它们。"
+    },
+    {
+      "Key": "PROJECT_Tools_Project_Merge_Requires_Param_Editor",
+      "Text": "合并项目需要参数编辑器，但此项目未启用该编辑器。"
+    }
+  ]
+}

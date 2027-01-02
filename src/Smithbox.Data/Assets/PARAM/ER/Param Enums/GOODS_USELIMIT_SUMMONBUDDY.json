@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "GOODS_USELIMIT_SUMMONBUDDY"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "道具使用限制_召唤同伴"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Requires Spirit Summon Area"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "需要灵力召唤区域"
         }
       ]
     }

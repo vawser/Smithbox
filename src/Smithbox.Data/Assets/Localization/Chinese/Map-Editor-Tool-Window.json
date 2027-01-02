@@ -1,0 +1,496 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_ToolWindow_Create",
+      "Text": "创建"
+    },
+    {
+      "Key": "MAP_ToolWindow_Duplicate",
+      "Text": "复制"
+    },
+    {
+      "Key": "MAP_ToolWindow_Duplicate_To_Map",
+      "Text": "复制到地图"
+    },
+    {
+      "Key": "MAP_ToolWindow_Replicate",
+      "Text": "复制"
+    },
+    {
+      "Key": "MAP_ToolWindow_Translate",
+      "Text": "平移"
+    },
+    {
+      "Key": "MAP_ToolWindow_Rotate",
+      "Text": "旋转"
+    },
+    {
+      "Key": "MAP_ToolWindow_Pull_To_Camera",
+      "Text": "拉向摄像机"
+    },
+    {
+      "Key": "MAP_ToolWindow_Scramble",
+      "Text": "随机散布"
+    },
+    {
+      "Key": "MAP_ToolWindow_Reset_Transform",
+      "Text": "重置变换"
+    },
+    {
+      "Key": "MAP_ToolWindow_Property_Actions",
+      "Text": "属性操作"
+    },
+    {
+      "Key": "MAP_ToolWindow_Selection",
+      "Text": "选择"
+    },
+    {
+      "Key": "MAP_ToolWindow_Selection_Groups",
+      "Text": "选择组"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Hint",
+      "Text": "将地图对象的保存选择作为组保存，以便后续重新选择或编辑。组按项目和地图分别保存。从列表中选择一个组以查看其操作。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_No_Map",
+      "Text": "加载地图以查看其选择组。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_No_Groups",
+      "Text": "此地图目前没有选择组。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Options_Header_TT",
+      "Text": "适用于所有选择组的设置。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Auto_Adjust_Name",
+      "Text": "遵循重命名规则"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Auto_Adjust_Name_TT",
+      "Text": "重命名地图对象时，更新其在所属组中的名称。组按名称存储地图对象，因此不启用此功能，重命名的对象会从其组中移除。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Actions_Header_TT",
+      "Text": "从当前选择中创建一个组。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Create",
+      "Text": "从选择区域创建"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Create_TT",
+      "Text": "从选定的地图对象中创建一个选择组。\n快捷方式：{0}"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Create_Context",
+      "Text": "创建选择组"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Create_Context_TT",
+      "Text": "从当前选择创建选择组。它会列在“工具”窗口的“选择组”部分。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_No_Group_Selected",
+      "Text": "从列表中选择一个组来查看其行为。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Name_Header",
+      "Text": "名称"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Name_Header_TT",
+      "Text": "该组名称所列下的名称。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Name_TT",
+      "Text": "编辑这个组的名称。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Selection_Header",
+      "Text": "选择"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Selection_Header_TT",
+      "Text": "选择此组中的地图对象。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Select",
+      "Text": "选择并框定"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Select_TT",
+      "Text": "将选择项替换为该组中的地图对象，并在视口中框选它们。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Add_To_Selection",
+      "Text": "添加到选择中"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Add_To_Selection_TT",
+      "Text": "将此组中的地图对象添加到当前选择。在列表中按住 Shift 单击该组也有相同效果。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Objects_Header",
+      "Text": "对象"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Objects_Header_TT",
+      "Text": "移动或复制此组中的地图对象。首先选择该组对象。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Pull_To_Camera",
+      "Text": "拉向摄像机"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Pull_To_Camera_TT",
+      "Text": "将此组中的地图对象移动到相机位置。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Duplicate",
+      "Text": "复制"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Duplicate_TT",
+      "Text": "复制该组中的地图对象，并创建一个包含这些副本的组。使用复制工具的设置。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Edit_Contents_Header",
+      "Text": "组内容"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Edit_Contents_Header_TT",
+      "Text": "使用当前选择来更改哪些地图对象属于此组。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Add_Selected",
+      "Text": "添加所选对象"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Add_Selected_TT",
+      "Text": "将选定的地图对象添加到此组中，如果它们尚未在此组中。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Remove_Selected",
+      "Text": "移除选定对象"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Remove_Selected_TT",
+      "Text": "如果选定的地图对象在该组中，将其移除。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Visibility_Header",
+      "Text": "可见性"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Visibility_Header_TT",
+      "Text": "在视口中显示或隐藏此组中的地图对象。这只会改变编辑器视图，不会改变地图本身。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Show",
+      "Text": "显示"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Show_TT",
+      "Text": "在视口中显示该组中的地图对象。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Hide",
+      "Text": "隐藏"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Hide_TT",
+      "Text": "在视口中隐藏此组中的地图对象。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Delete_Header",
+      "Text": "删除"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Delete_Header_TT",
+      "Text": "删除组、其地图对象或两者。删除地图对象可撤消，但删除组不可撤消。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Delete_Group",
+      "Text": "删除组"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Delete_Group_TT",
+      "Text": "删除该组，保持其地图对象不变。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Delete_Group_And_Objects",
+      "Text": "删除组与对象"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Delete_Group_And_Objects_TT",
+      "Text": "删除此组中的地图对象，然后删除该组。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Delete_Objects",
+      "Text": "删除对象"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Delete_Objects_TT",
+      "Text": "删除此组中的地图对象，保留该组。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Contents_Header",
+      "Text": "内容 ({0})"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Contents_Header_TT",
+      "Text": "此组中地图对象的名称。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Contents_Empty",
+      "Text": "这个组不包含任何地图对象。"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Groups_Header",
+      "Text": "组"
+    },
+    {
+      "Key": "MAP_SelectionGroups_Groups_Header_TT",
+      "Text": "当前地图的选择组。\n点击：选择该组。双击：选择并框选其内容。Shift+点击：将其内容添加到选择中。"
+    },
+    {
+      "Key": "MAP_ToolWindow_Viewport_Filters",
+      "Text": "视口筛选器"
+    },
+    {
+      "Key": "MAP_ToolWindow_Editor_Visibility",
+      "Text": "编辑器可见性"
+    },
+    {
+      "Key": "MAP_ToolWindow_Low_Detail",
+      "Text": "低细节度"
+    },
+    {
+      "Key": "MAP_ToolWindow_Session_Preview",
+      "Text": "会话预览"
+    },
+    {
+      "Key": "MAP_ToolWindow_Msb_Validation",
+      "Text": "MSB验证"
+    },
+    {
+      "Key": "MAP_ToolWindow_Entity_Ids",
+      "Text": "实体 ID 分配"
+    },
+    {
+      "Key": "MAP_ToolWindow_Property_Actions_Display_Tab",
+      "Text": "显示"
+    },
+    {
+      "Key": "MAP_ToolWindow_Property_Actions_Logic_Tab",
+      "Text": "逻辑"
+    },
+    {
+      "Key": "MAP_ToolWindow_Property_Actions_Game_Visibility_Tab",
+      "Text": "游戏可见度"
+    },
+    {
+      "Key": "MAP_WallEditor_Header",
+      "Text": "墙体"
+    },
+    {
+      "Key": "MAP_DestructableAssets_Header",
+      "Text": "可破坏物"
+    },
+    {
+      "Key": "MAP_LoadLists_Header",
+      "Text": "加载列表"
+    },
+    {
+      "Key": "MAP_EntryFileLists_Header",
+      "Text": "条目文件列表"
+    },
+    {
+      "Key": "MAP_PartTokenLists_Header",
+      "Text": "部分令牌列表"
+    },
+    {
+      "Key": "MAP_AiThreadInfo_Header",
+      "Text": "AI 线程信息"
+    },
+    {
+      "Key": "MAP_AnimationBrowser_Header",
+      "Text": "动画浏览器"
+    },
+    {
+      "Key": "MAP_ModelBrowser_Header",
+      "Text": "模型浏览器"
+    },
+    {
+      "Key": "MAP_Prefabs_Header",
+      "Text": "预制件"
+    },
+    {
+      "Key": "MAP_AI_Visualization_Header",
+      "Text": "AI 可视化"
+    },
+    {
+      "Key": "MAP_ToolWindow_Visibility",
+      "Text": "可见性"
+    },
+    {
+      "Key": "MAP_ToolWindow_Map_Lists",
+      "Text": "地图列表"
+    },
+    {
+      "Key": "MAP_ToolWindow_Tab_Here",
+      "Text": "就位"
+    },
+    {
+      "Key": "MAP_ToolWindow_Tab_To_Map",
+      "Text": "进行映射"
+    },
+    {
+      "Key": "MAP_ToolWindow_Transfer",
+      "Text": "转移"
+    },
+    {
+      "Key": "MAP_ToolWindow_Tab_Parts",
+      "Text": "部件"
+    },
+    {
+      "Key": "MAP_ToolWindow_Tab_Textures",
+      "Text": "纹理"
+    },
+    {
+      "Key": "MAP_ToolWindow_Transform",
+      "Text": "变换"
+    },
+    {
+      "Key": "MAP_ToolWindow_Snap_To_Floor",
+      "Text": "精确对齐到地板"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Hint",
+      "Text": "将所选对象沿轴移动，直到其边界框在该方向上遇到最近的表面：视口显示的模型（地图部件、资源、角色）、碰撞，或两者，由“目标”设置决定。导航网格永远不作为目标。"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Unavailable",
+      "Text": "需要绘制带有阴影的地图视口来精确定位地板。"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Preview_Waiting",
+      "Text": "预览：正在查找表面..."
+    },
+    {
+      "Key": "MAP_SnapToFloor_Preview_Status",
+      "Text": "预览：选定的{1}个中的{0}个对象将会移动，通过视口中的箭头显示。"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Preview_NoHit",
+      "Text": "预览：在快照方向上范围内没有表面。"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Direction_Header",
+      "Text": "方向"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Direction_Header_TT",
+      "Text": "选定对象沿其移动的世界坐标轴。"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Direction_TT",
+      "Text": "选择移动沿的世界轴。向下移动它会落到下方的地面上。"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Target_Header",
+      "Text": "目标"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Target_Header_TT",
+      "Text": "选择可以落在何处。"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Target_TT",
+      "Text": "选择可以落在何处。\n模型：地图部件、资源和角色，如视口所示。\n碰撞：地图的碰撞区域，即使它在视口中隐藏。仅计算已加载的碰撞。"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Target_Meshes",
+      "Text": "模型"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Target_Collision",
+      "Text": "碰撞"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Target_Both",
+      "Text": "模型与碰撞"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Offset_Header",
+      "Text": "偏移"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Offset_Header_TT",
+      "Text": "选择位置距离表面有多远。"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Offset_TT",
+      "Text": "选择点在表面上的位置距离，沿对齐方向。\n正值会将选择项推入目标区域；负值则会留下一个空隙。"
+    },
+    {
+      "Key": "MAP_SnapToFloor_MaxDistance_Header",
+      "Text": "最大距离"
+    },
+    {
+      "Key": "MAP_SnapToFloor_MaxDistance_Header_TT",
+      "Text": "选择可以移动多远才能到达表面。"
+    },
+    {
+      "Key": "MAP_SnapToFloor_MaxDistance_TT",
+      "Text": "边界框的面可以移动多远才能到达表面。距离较远的表面将被忽略。"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Options_Header_TT",
+      "Text": "选择如何对齐。"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Individually",
+      "Text": "分别吸附每个对象"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Individually_TT",
+      "Text": "通过每个选定对象的自身边界框来对齐它们，而不是通过组合边界框来移动整个选择集。\n这些对象共享同一个深度视图，因此广泛分布的选择会不那么精确地捕捉。"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Apply",
+      "Text": "精确对齐到地板"
+    },
+    {
+      "Key": "MAP_SnapToFloor_Apply_TT",
+      "Text": "将选择沿对齐方向移动，直到它遇到最近的表面。"
+    },
+    {
+      "Key": "MAP_AssignCollisionBelow",
+      "Text": "将碰撞属性分配给部件名称"
+    },
+    {
+      "Key": "MAP_AssignCollisionBelow_TT",
+      "Text": "将选定部分的[2]和[4]部分名称设置为直接位于其下方的碰撞点。"
+    }
+  ]
+}

@@ -1,0 +1,624 @@
+{
+  "Entries": [
+    {
+      "Key": "FX_Merge_Header",
+      "Text": "合并"
+    },
+    {
+      "Key": "FX_Merge_Hint",
+      "Text": "将另一个模组的效果变更引入到这个项目中，而不丢失你的变更。每个效果都会与游戏的副本进行比较：只有他们变更的会被取走，只有你变更的会被保留，而你们双方都变更的相同效果则由你选择。他们的纹理、模型和动画也会随之引入。应用变更只需一步撤销操作；在保存之前没有任何内容被保存。"
+    },
+    {
+      "Key": "FX_Merge_Waiting_Index",
+      "Text": "正在等待效果被索引。"
+    },
+    {
+      "Key": "FX_Merge_From_File_Action",
+      "Text": "从文件合并..."
+    },
+    {
+      "Key": "FX_Merge_From_File_Action_TT",
+      "Text": "从文件合并...\n将特效绑定文件（.ffxbnd）或特效文件（.fxr / .ffx）合并到此项目中，而不会丢失你的更改。使用文件打开合并工具并进行分析；应用前不会更改任何内容。"
+    },
+    {
+      "Key": "FX_Merge_Source_Header",
+      "Text": "目标项目"
+    },
+    {
+      "Key": "FX_Merge_Source_Header_TT",
+      "Text": "合并的另一方来自何处。"
+    },
+    {
+      "Key": "FX_Merge_Source_Project",
+      "Text": "项目"
+    },
+    {
+      "Key": "FX_Merge_Source_Project_TT",
+      "Text": "另一个用于同一游戏的Smithbox项目。只有其自身的文件夹中的效果绑定文件被读取：它没有改变游戏本身的内容。"
+    },
+    {
+      "Key": "FX_Merge_Source_Folder",
+      "Text": "模组文件夹"
+    },
+    {
+      "Key": "FX_Merge_Source_Folder_TT",
+      "Text": "Mod 的文件夹、其 sfx 文件夹或其上级文件夹。Mod 仅包含其更改过的绑定文件，因此其他绑定文件中的特效保持不变。"
+    },
+    {
+      "Key": "FX_Merge_Source_Binder",
+      "Text": "绑定器"
+    },
+    {
+      "Key": "FX_Merge_Source_Binder_TT",
+      "Text": "一个效果绑定文件（.ffxbnd 或 .ffxbnd.dcx），与本项目中的同名绑定文件匹配。单个绑定文件不会移除任何内容。"
+    },
+    {
+      "Key": "FX_Merge_Source_Loose",
+      "Text": "效果文件"
+    },
+    {
+      "Key": "FX_Merge_Source_Loose_TT",
+      "Text": "由“导出”写入的特效文件（.fxr / .ffx）或包含此类文件的文件夹，按文件名中的 ID 匹配。已更改的特效保留你的绑定文件；新特效需要选择绑定文件，因此仅会列出而不会添加。"
+    },
+    {
+      "Key": "FX_Merge_Browse_Folder",
+      "Text": "浏览文件夹..."
+    },
+    {
+      "Key": "FX_Merge_Browse_Folder_TT",
+      "Text": "选择模组的文件夹。"
+    },
+    {
+      "Key": "FX_Merge_Browse_Binder",
+      "Text": "浏览..."
+    },
+    {
+      "Key": "FX_Merge_Browse_Binder_TT",
+      "Text": "选择绑定文件。"
+    },
+    {
+      "Key": "FX_Merge_Browse_Loose_Folder",
+      "Text": "浏览文件夹..."
+    },
+    {
+      "Key": "FX_Merge_Browse_Loose_Folder_TT",
+      "Text": "选择一组效果文件文件夹。"
+    },
+    {
+      "Key": "FX_Merge_Browse_Loose_File",
+      "Text": "浏览文件..."
+    },
+    {
+      "Key": "FX_Merge_Browse_Loose_File_TT",
+      "Text": "选择一个特效文件。"
+    },
+    {
+      "Key": "FX_Merge_No_Path",
+      "Text": "（未选择）"
+    },
+    {
+      "Key": "FX_Merge_No_Projects",
+      "Text": "在Smithbox中，该游戏没有其他项目处于开放状态。"
+    },
+    {
+      "Key": "FX_Merge_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "FX_Merge_Options_Header_TT",
+      "Text": "更改选项会清除分析。"
+    },
+    {
+      "Key": "FX_Merge_Conflict_Label",
+      "Text": "双方都更改了特效时，初始采用："
+    },
+    {
+      "Key": "FX_Merge_Conflict_Label_TT",
+      "Text": "分析后，每个冲突的设定是什么。在应用之前，你可以更改每一个。"
+    },
+    {
+      "Key": "FX_Merge_Conflict_Keep_Mine",
+      "Text": "保留当前"
+    },
+    {
+      "Key": "FX_Merge_Conflict_Keep_Mine_TT",
+      "Text": "冲突初始采用你的版本。"
+    },
+    {
+      "Key": "FX_Merge_Conflict_Take_Theirs",
+      "Text": "采用对方版本"
+    },
+    {
+      "Key": "FX_Merge_Conflict_Take_Theirs_TT",
+      "Text": "冲突初始采用对方版本。"
+    },
+    {
+      "Key": "FX_Merge_Conflict_Ask_Each",
+      "Text": "逐个询问"
+    },
+    {
+      "Key": "FX_Merge_Conflict_Ask_Each_TT",
+      "Text": "冲突开始时未确定；应用操作等待直到每个冲突都被选择。"
+    },
+    {
+      "Key": "FX_Merge_Include_Removals",
+      "Text": "勾选“对方已删除”"
+    },
+    {
+      "Key": "FX_Merge_Include_Removals_TT",
+      "Text": "他们从捆绑包中移除的效果开始被标记，因此在此处应用也会移除这些效果。对于你更改过的效果，从未被标记。"
+    },
+    {
+      "Key": "FX_Merge_Bring_Resources",
+      "Text": "引入纹理、模型和动画"
+    },
+    {
+      "Key": "FX_Merge_Bring_Resources_TT",
+      "Text": "他们的纹理、模型和动画与游戏的初始状态不同，并已添加效果。关闭：它们被列出，未勾选。"
+    },
+    {
+      "Key": "FX_Merge_Actions_Header",
+      "Text": "合并"
+    },
+    {
+      "Key": "FX_Merge_Analyse",
+      "Text": "分析"
+    },
+    {
+      "Key": "FX_Merge_Analyse_TT",
+      "Text": "将源代码与这个项目和游戏进行比较。目前没有任何变化。"
+    },
+    {
+      "Key": "FX_Merge_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "FX_Merge_Apply_TT",
+      "Text": "将勾选的项目作为一个撤销步骤应用。纹理、模型和动画作为导入添加：撤销不会将其恢复，但资源工具会在“移除”选项中列出它们。在保存之前，没有任何内容被保存。"
+    },
+    {
+      "Key": "FX_Merge_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "FX_Merge_Clear_TT",
+      "Text": "忘记分析。"
+    },
+    {
+      "Key": "FX_Merge_Analysing",
+      "Text": "正在分析..."
+    },
+    {
+      "Key": "FX_Merge_Unresolved_Hint",
+      "Text": "{0} 冲突尚未解决：在应用之前，请分别为它们选择“我的”或“他们的”。"
+    },
+    {
+      "Key": "FX_Merge_Unmet",
+      "Text": "{0} 标记的效果使用了未被使用的资源（悬停查看）。"
+    },
+    {
+      "Key": "FX_Merge_Unmet_Line",
+      "Text": "{0} 使用 {1}"
+    },
+    {
+      "Key": "FX_Merge_Plan_Header",
+      "Text": "审阅"
+    },
+    {
+      "Key": "FX_Merge_Plan_Header_TT",
+      "Text": "应用会做什么。点击一个效果以查看它们之间的差异，并在效果列表中选择它。"
+    },
+    {
+      "Key": "FX_Merge_Plan_Summary",
+      "Text": "来自 {0}：{1} 已添加，{2} 已更改，{3} 存在冲突，{4} 已被他们移除，{5} 绑定已更改；{6} 纹理、模型和动画。"
+    },
+    {
+      "Key": "FX_Merge_Plan_Empty",
+      "Text": "没有需要合并的内容：源代码没有对这个项目做任何更改，该项目已经不存在这样的内容。"
+    },
+    {
+      "Key": "FX_Merge_No_Items",
+      "Text": "没有符合筛选条件的特效。"
+    },
+    {
+      "Key": "FX_Merge_Problems_Header",
+      "Text": "备注（{0}）"
+    },
+    {
+      "Key": "FX_Merge_Problems_Header_TT",
+      "Text": "无法读取或使用的内容。"
+    },
+    {
+      "Key": "FX_Merge_More",
+      "Text": "...以及另外 {0} 项"
+    },
+    {
+      "Key": "FX_Merge_Keep_All_Mine",
+      "Text": "全部保留我的版本"
+    },
+    {
+      "Key": "FX_Merge_Keep_All_Mine_TT",
+      "Text": "将每个冲突设置为你的版本。"
+    },
+    {
+      "Key": "FX_Merge_Take_All_Theirs",
+      "Text": "夺取他们的所有东西"
+    },
+    {
+      "Key": "FX_Merge_Take_All_Theirs_TT",
+      "Text": "将每个冲突设置为它们的版本。"
+    },
+    {
+      "Key": "FX_Merge_Filter_TT",
+      "Text": "列表显示哪些特效。"
+    },
+    {
+      "Key": "FX_Merge_Filter_All",
+      "Text": "全部"
+    },
+    {
+      "Key": "FX_Merge_Filter_Added",
+      "Text": "已添加"
+    },
+    {
+      "Key": "FX_Merge_Filter_Changed",
+      "Text": "已更改"
+    },
+    {
+      "Key": "FX_Merge_Filter_Conflicts",
+      "Text": "冲突"
+    },
+    {
+      "Key": "FX_Merge_Filter_Unresolved",
+      "Text": "未决定"
+    },
+    {
+      "Key": "FX_Merge_Filter_Removed",
+      "Text": "对方已删除"
+    },
+    {
+      "Key": "FX_Merge_Filter_Binders",
+      "Text": "绑定器更改"
+    },
+    {
+      "Key": "FX_Merge_Filter_Needs",
+      "Text": "使用其他物品"
+    },
+    {
+      "Key": "FX_Merge_Missing_Binders",
+      "Text": "{0} 绑定了源文件，而该项目没有："
+    },
+    {
+      "Key": "FX_Merge_Missing_Binders_TT",
+      "Text": "仅存储在这些绑定文件中的特效，在绑定文件加入项目之前无法合并。“添加绑定文件”会按原样将其复制到项目中。"
+    },
+    {
+      "Key": "FX_Merge_Cannot_Add_TT",
+      "Text": "来源没有说明这个绑定器在游戏文件夹中的位置。"
+    },
+    {
+      "Key": "FX_Merge_Add_Binders",
+      "Text": "添加绑定器({0})"
+    },
+    {
+      "Key": "FX_Merge_Add_Binders_TT",
+      "Text": "将勾选的绑定文件原样复制到此项目中，然后再次进行分析。未保存的编辑将被保留。无法撤销：系统会先询问您的操作。"
+    },
+    {
+      "Key": "FX_Merge_Add_Confirm_Title",
+      "Text": "添加绑定文件"
+    },
+    {
+      "Key": "FX_Merge_Add_Confirm_Text",
+      "Text": "将 {0} 个绑定器复制到此项目中？这将立即将它们写入项目文件夹，无法撤销。"
+    },
+    {
+      "Key": "FX_Merge_Add_Confirm_Yes",
+      "Text": "添加"
+    },
+    {
+      "Key": "FX_Merge_Add_Confirm_No",
+      "Text": "取消"
+    },
+    {
+      "Key": "FX_Merge_Column_Take",
+      "Text": "采用"
+    },
+    {
+      "Key": "FX_Merge_Column_Effect",
+      "Text": "效果"
+    },
+    {
+      "Key": "FX_Merge_Column_Kind",
+      "Text": "类型"
+    },
+    {
+      "Key": "FX_Merge_Column_Binders",
+      "Text": "绑定文件"
+    },
+    {
+      "Key": "FX_Merge_Column_Needs",
+      "Text": "使用"
+    },
+    {
+      "Key": "FX_Merge_Column_Resource",
+      "Text": "文件"
+    },
+    {
+      "Key": "FX_Merge_Column_Needed_By",
+      "Text": "被游戏使用"
+    },
+    {
+      "Key": "FX_Merge_Column_Value",
+      "Text": "值"
+    },
+    {
+      "Key": "FX_Merge_Column_Mine",
+      "Text": "我的"
+    },
+    {
+      "Key": "FX_Merge_Column_Vanilla",
+      "Text": "游戏"
+    },
+    {
+      "Key": "FX_Merge_Column_Theirs",
+      "Text": "它们的"
+    },
+    {
+      "Key": "FX_Merge_Choice_Mine",
+      "Text": "我的"
+    },
+    {
+      "Key": "FX_Merge_Choice_Theirs",
+      "Text": "它们的"
+    },
+    {
+      "Key": "FX_Merge_Choice_New_Id",
+      "Text": "新 ID"
+    },
+    {
+      "Key": "FX_Merge_Choice_New_Id_TT",
+      "Text": "保留你的，将他们的放在另一个ID下。在合并中使用它们的效果指向新的ID；它们的参数、时间动作和地图仍然使用旧的ID。"
+    },
+    {
+      "Key": "FX_Merge_Removals",
+      "Text": "移除"
+    },
+    {
+      "Key": "FX_Merge_Removals_TT",
+      "Text": "也把它从他们移除它的文件夹里拿出来。"
+    },
+    {
+      "Key": "FX_Merge_Removed_Mine_Changed_TT",
+      "Text": "你已更改此特效，因此不会勾选对方的删除操作。"
+    },
+    {
+      "Key": "FX_Merge_Kind_Added",
+      "Text": "已添加"
+    },
+    {
+      "Key": "FX_Merge_Kind_Changed",
+      "Text": "已更改"
+    },
+    {
+      "Key": "FX_Merge_Kind_Conflict",
+      "Text": "冲突"
+    },
+    {
+      "Key": "FX_Merge_Kind_RemovedByThem",
+      "Text": "对方已删除"
+    },
+    {
+      "Key": "FX_Merge_Kind_Membership",
+      "Text": "绑定文件"
+    },
+    {
+      "Key": "FX_Merge_Reason_Both_Changed",
+      "Text": "你们两个都进行了不同的修改。"
+    },
+    {
+      "Key": "FX_Merge_Reason_Both_Added",
+      "Text": "你们都添加了这个ID，但效果不同。新ID同时保留两者。"
+    },
+    {
+      "Key": "FX_Merge_Reason_Deleted_Changed",
+      "Text": "你删除了它，而对方更改了它。采用对方版本会将其恢复。"
+    },
+    {
+      "Key": "FX_Merge_Reason_Version_Mismatch",
+      "Text": "此ID在不同绑定文件中有不同的版本，它们与你的不一致。"
+    },
+    {
+      "Key": "FX_Merge_Reason_Unreadable",
+      "Text": "他们的副本并不被视为一种效果；只有其字节被进行了比较。"
+    },
+    {
+      "Key": "FX_Merge_Binders_Add",
+      "Text": "添加到{0}"
+    },
+    {
+      "Key": "FX_Merge_Binders_Remove",
+      "Text": "从 {0} 中移除"
+    },
+    {
+      "Key": "FX_Merge_Binders_Missing",
+      "Text": "未包含在此项目中：{0}"
+    },
+    {
+      "Key": "FX_Merge_Binders_Needed",
+      "Text": "没有绑定文件（效果文件）"
+    },
+    {
+      "Key": "FX_Merge_Takes_Reslist",
+      "Text": "他们的资源列表"
+    },
+    {
+      "Key": "FX_Merge_Brings_Records",
+      "Text": "对方的表记录"
+    },
+    {
+      "Key": "FX_Merge_Needed_By",
+      "Text": "被 {0} 使用"
+    },
+    {
+      "Key": "FX_Merge_Diff_Header",
+      "Text": "{0} 中的差异"
+    },
+    {
+      "Key": "FX_Merge_Diff_Header_TT",
+      "Text": "它们的值与你的（或游戏的，你没有的）相比。"
+    },
+    {
+      "Key": "FX_Merge_Diff_Removed",
+      "Text": "对方已将其删除。"
+    },
+    {
+      "Key": "FX_Merge_Diff_New",
+      "Text": "一种新的效果：你和游戏都没有。"
+    },
+    {
+      "Key": "FX_Merge_Diff_Unreadable",
+      "Text": "差异无法显示：一份副本无法读取。"
+    },
+    {
+      "Key": "FX_Merge_Diff_Layout_Only",
+      "Text": "他们的副本在另一种布局中存储相同的值。"
+    },
+    {
+      "Key": "FX_Merge_Absent",
+      "Text": "-"
+    },
+    {
+      "Key": "FX_Merge_Resources_Header",
+      "Text": "纹理、模型和动画 ({0})"
+    },
+    {
+      "Key": "FX_Merge_Resources_Header_TT",
+      "Text": "与游戏不同的他们的文件。在应用时作为导入添加：写入存档，在资源工具中列出，并选择移除。"
+    },
+    {
+      "Key": "FX_Merge_Resource_Missing_Binder_TT",
+      "Text": "它在一个活页夹里，这个项目没有。"
+    },
+    {
+      "Key": "FX_Merge_Resource_Kind_texture",
+      "Text": "纹理"
+    },
+    {
+      "Key": "FX_Merge_Resource_Kind_model",
+      "Text": "模型"
+    },
+    {
+      "Key": "FX_Merge_Resource_Kind_anibnd",
+      "Text": "动画"
+    },
+    {
+      "Key": "FX_Merge_Report_Applied",
+      "Text": "应用了来自{2}的{0}效果和{1}纹理、模型及动画。撤销操作可以恢复这些效果。"
+    },
+    {
+      "Key": "FX_Merge_Report_Retargeted",
+      "Text": "对方的 {0} 个特效已指向新 ID。"
+    },
+    {
+      "Key": "FX_Merge_Report_Problems",
+      "Text": "{0} 注释："
+    },
+    {
+      "Key": "FX_Merge_Report_Binders_Added",
+      "Text": "已将 {0} 个绑定器添加到项目中。"
+    },
+    {
+      "Key": "FX_Merge_Log_Analysed",
+      "Text": "FX合并：分析了{0}：{1}效果、{2}纹理、模型及动画，{3}备注。"
+    },
+    {
+      "Key": "FX_Merge_Log_Analysis_Failed",
+      "Text": "FX 合并：无法分析 {0}。"
+    },
+    {
+      "Key": "FX_Merge_Problem_Not_Found",
+      "Text": "未找到：{0}"
+    },
+    {
+      "Key": "FX_Merge_Problem_No_Binders",
+      "Text": "在 {0} 下没有效果绑定器。"
+    },
+    {
+      "Key": "FX_Merge_Problem_Unknown_Binder",
+      "Text": "该项目没有名为{0}的绑定文件；它被当作独立的绑定文件进行了比较。"
+    },
+    {
+      "Key": "FX_Merge_Problem_Unreadable_Binder",
+      "Text": "无法读取绑定文件 {0}：{1}"
+    },
+    {
+      "Key": "FX_Merge_Problem_Unreadable_Table",
+      "Text": "无法读取效果表 {0}：{1}"
+    },
+    {
+      "Key": "FX_Merge_Problem_Unreadable_Effect",
+      "Text": "不是可读的效果：{0} {1}"
+    },
+    {
+      "Key": "FX_Merge_Problem_No_Id",
+      "Text": "文件名{0}中无效果ID。"
+    },
+    {
+      "Key": "FX_Merge_Problem_No_Effects",
+      "Text": "{0} 中没有特效文件。"
+    },
+    {
+      "Key": "FX_Merge_Problem_Stale",
+      "Text": "{0} 自分析以来已发生变化，因此保持原样。再次进行分析。"
+    },
+    {
+      "Key": "FX_Merge_Problem_Missing_Binder",
+      "Text": "{0} 未合并到 {1}：该项目没有该绑定文件。"
+    },
+    {
+      "Key": "FX_Merge_Problem_No_New_Id",
+      "Text": "{0}：未选择新的ID。"
+    },
+    {
+      "Key": "FX_Merge_Problem_Needs_Binders",
+      "Text": "{0} 是新增内容，且未附带绑定文件（一个特效文件）：请改用“导入”添加。"
+    },
+    {
+      "Key": "FX_Merge_Problem_No_Binder",
+      "Text": "{0} 在此项目中没有可跳转的绑定项。"
+    },
+    {
+      "Key": "FX_Merge_Problem_Version_Delete",
+      "Text": "{0}：一个ID的多个版本无法单独移除。"
+    },
+    {
+      "Key": "FX_Merge_Problem_Id_Taken",
+      "Text": "{0} 现在被此项目占用。"
+    },
+    {
+      "Key": "FX_Merge_Problem_Resource_Not_Read",
+      "Text": "无法重新读取 {1} 中的 {0}，或其自分析后已更改。"
+    },
+    {
+      "Key": "FX_Merge_Problem_Retargeted",
+      "Text": "{0} 现在指向新的 ID ({1})。"
+    },
+    {
+      "Key": "FX_Merge_Problem_Record_Changed",
+      "Text": "{0}：他们在{1}中更改了其表记录。现有效果的记录不会因合并而改变。"
+    },
+    {
+      "Key": "FX_Merge_Problem_Exists",
+      "Text": "{0} 已存在于此项目中。"
+    },
+    {
+      "Key": "FX_Merge_Problem_Write_Failed",
+      "Text": "无法写入 {0}：{1}"
+    },
+    {
+      "Key": "FX_Merge_Problem_Binder_Effect_Differs",
+      "Text": "{0} 在 {1} 中与该 ID 的本项目副本不同；它被保留下来，直到您分析并再次合并。"
+    }
+  ]
+}

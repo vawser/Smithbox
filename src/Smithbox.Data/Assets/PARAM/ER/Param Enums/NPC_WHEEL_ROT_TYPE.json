@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "NPC_WHEEL_ROT_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "NPC车轮旋转类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Type 0 - Default"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型0 - 默认"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Type 1 - Flamethrower Tank"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型1 - 喷火坦克"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Type 2 - Abductor Virgin"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型2 - 掳人少妇"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Type 3 - Silver Tear Orb"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型3 - 银泪球"
         }
       ]
     }

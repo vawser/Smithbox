@@ -1,0 +1,33 @@
+{
+  "Param": "CS_LIGHTING_QUALITY_DETAIL",
+  "Type": "CS_LIGHTING_QUALITY_DETAIL",
+  "Name": "CS_LIGHTING_QUALITY_DETAIL",
+  "Description": "“照明质量”选项的每个级别的本地灯光设置。从系统参数加载，而非regulation.bin。文件中的前5行分别是关闭、低、中等、高和最高级别；行编号被忽略，后续行不会被读取。如果参数版本不是1，则整个参数将被忽略。",
+  "Fields": [
+    {
+      "Field": "localLightDistFactor",
+      "Name": "本地光照距离因子",
+      "Description": "本地（点和位置）灯光的绘制距离乘数；较小的数值使灯光在靠近相机时逐渐消失。原版：低0.5，中等0.75，高1，最大1.2。"
+    },
+    {
+      "Field": "localLightShadowEnabled",
+      "Name": "本地光线阴影已启用。",
+      "Description": "让我们使用本地灯光来投射阴影。原版：关闭、开启和低亮度。"
+    },
+    {
+      "Field": "forwardPassLightingEnabled",
+      "Name": "前向传球照明已启用。",
+      "Description": "在正向渲染过程中启用照明。原版：关闭、开启和低亮度。"
+    },
+    {
+      "Field": "localLightShadowSpecLevelMax",
+      "Name": "本地光影等级限制",
+      "Description": "能够投射阴影的最高局部光照阴影等级；数值越高，更多的光源可以投射阴影。原版：每行为5。"
+    },
+    {
+      "Field": "dmy",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

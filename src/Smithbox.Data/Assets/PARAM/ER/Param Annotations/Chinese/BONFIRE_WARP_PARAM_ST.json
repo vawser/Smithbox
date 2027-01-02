@@ -1,0 +1,408 @@
+{
+  "Param": "BONFIRE_WARP_PARAM_ST",
+  "Type": "BONFIRE_WARP_PARAM_ST",
+  "Name": "BONFIRE_WARP_PARAM_ST",
+  "Description": "赐福点：每一行都是一个赐福资产的世界地图标记和传送（传送列表）条目。在传送列表中，赐福按其所属子类别（BonfireWarpSubCategoryParam）分组，每个子类别又归属于一个页签（BonfireWarpTabParam）。只有已解锁、在当前地图启用且至少一段文本可见的赐福才会显示。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "在网络测试构建中遗漏了行。游戏中似乎未使用（原版在大多数行上设置为未使用，这些行正常工作）。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "eventflagId",
+      "Name": "解锁事件标志ID",
+      "Description": "赐福的已发现标志。当此标志开启时，赐福状态被激活，其标记会出现在世界地图上，并且可用于变形；赐福资产的激活状态会随此标志保持一致。0：始终解锁。原版：71000起，每个赐福状态一个。"
+    },
+    {
+      "Field": "bonfireEntityId",
+      "Name": "格蕾丝实体ID",
+      "Description": "此行描述的赐福资产的实体ID。游戏通过此ID来识别赐福行（其未亮化的SFX、亮化状态、脚本变形），而地图图钉将其作为变形目的地保存。打开赐福的变形列表时，会选中该赐福的标签页。"
+    },
+    {
+      "Field": "pad4",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "bonfireSubCategorySortId",
+      "Name": "子类别中的排序顺序",
+      "Description": "该赐福在亚空间列表中的子类别中的位置，按升序排列。"
+    },
+    {
+      "Field": "forbiddenIconId",
+      "Name": "Warp Prohibition 图标 ID",
+      "Description": "当变形到这个恩惠时，用于替代图标ID的地图图标是不允许的。该图标始终以正常状态创建，没有找到切换到此图标的选项，因此它可能永远不会显示。原版：2。"
+    },
+    {
+      "Field": "dispMinZoomStep",
+      "Name": "显示最小缩放步长。",
+      "Description": "该图钉仅在地图缩放步长至少达到此值时才被绘制（0表示完全缩略，每个缩放级别增加1）。0：始终被绘制。原版：每行均为0。"
+    },
+    {
+      "Field": "selectMinZoomStep",
+      "Name": "选择最小缩放步长",
+      "Description": "只有当地图缩放步长至少为这个值时（0表示完全缩略），才能选择该引脚（光标会自动定位到它）。0：始终。原版：每行都为0。"
+    },
+    {
+      "Field": "bonfireSubCategoryId",
+      "Name": "子类别ID",
+      "Description": "此“Grace”列出现在“BonfireWarpSubCategoryParam”行下；该子类别的Tab ID用于提供传送列表的标签页。如果某个“Grace”的子类别行不存在，或者其标签页的文本ID低于0，则该“Grace”将不会被包含在传送列表中。"
+    },
+    {
+      "Field": "clearedEventFlagId",
+      "Name": "清除事件标志ID",
+      "Description": "当此事件标志开启时，引脚显示其“清除”标记。0：从不显示。原版中未使用。"
+    },
+    {
+      "Field": "iconId",
+      "Name": "图标ID",
+      "Description": "赐福钉的地图图标。在可见的文字为NPC名称时，被NPC图标ID替换。原版：1（失落赐福表：48）。"
+    },
+    {
+      "Field": "dispMask00",
+      "Name": "在 Lands Between 地图（M00）上显示。",
+      "Description": "在显示表面世界地图（M00）时，其标记和亚空间列表条目会出现。"
+    },
+    {
+      "Field": "dispMask01",
+      "Name": "在地下地图（M01）上显示。",
+      "Description": "在显示该地下地图（M01）时，其标记和扭曲列表条目会出现。"
+    },
+    {
+      "Field": "pad1_old",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "dispMask02",
+      "Name": "在暗影地图上显示。",
+      "Description": "在显示幽影之地地图时，其标记和穿越列表条目会出现。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "areaNo",
+      "Name": "地图区域",
+      "Description": "AA 是 mAA_BB_CC_00 地图中位置相关的部分（Lands Between 世界区域的定位为 60，Land of Shadow 的定位为 61）。"
+    },
+    {
+      "Field": "gridXNo",
+      "Name": "地图块X",
+      "Description": "BB是mAA_BB_CC_00地图中位置的相对部分。"
+    },
+    {
+      "Field": "gridZNo",
+      "Name": "地图块Z",
+      "Description": "CC部分mAA_BB_CC_00地图的位置是相对于的。"
+    },
+    {
+      "Field": "pad3",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "posX",
+      "Name": "坐标：X",
+      "Description": "赐福记忆的X坐标，相对于地图区域设定的地图区域/块X/块Z。将标记放置在世界地图上。"
+    },
+    {
+      "Field": "posY",
+      "Name": "坐标：Y",
+      "Description": "赐福的高度坐标，相对于地图而言。当位置转换时，需结合X和Z坐标读取；世界地图本身是自上而下的。"
+    },
+    {
+      "Field": "posZ",
+      "Name": "坐标：Z",
+      "Description": "赐福的Z坐标，相对于地图区域设定的地图/块X/块Z。将标记放置在世界地图上。"
+    },
+    {
+      "Field": "textId1",
+      "Name": "文本ID [1]",
+      "Description": "在地图和传送门列表中显示的赐福文本：一个地点名称或NPC名称条目，由文本类型[1]决定。-1：无。当所有设置的可启用标志开启且所有设置的可禁用标志未开启时，该文本可见。如果没有可见文本，赐福内容将从地图和传送门列表中隐藏。"
+    },
+    {
+      "Field": "textEnableFlagId1",
+      "Name": "文本启用标志ID [1]",
+      "Description": "仅当此事件标志开启时显示文本1。结合文本启用标志ID 2 [1]：所有设置的标志必须开启。0：无条件。"
+    },
+    {
+      "Field": "textDisableFlagId1",
+      "Name": "文本禁用标志ID [1]",
+      "Description": "当此事件标志开启时，文本1将被隐藏，覆盖其他启用标志。结合文本禁用标志ID 2 [1]：只有当所有设置的禁用标志都开启时，文本才会被隐藏。0：无条件。"
+    },
+    {
+      "Field": "textId2",
+      "Name": "文本ID [2]",
+      "Description": "赐福文本2：地名或NPC名称条目，由文本类型[2]选择。-1：无。遵循与文本ID[1]相同的标志规则显示。"
+    },
+    {
+      "Field": "textEnableFlagId2",
+      "Name": "文本启用标志ID [2]",
+      "Description": "仅当此事件标志开启时显示文本2。结合文本启用标志ID 2 [2]：所有设置的标志都必须开启。0：无条件。"
+    },
+    {
+      "Field": "textDisableFlagId2",
+      "Name": "文本禁用标志ID [2]",
+      "Description": "当此事件标志开启时，文本2被隐藏，会覆盖其他启用标志。结合文本禁用标志ID 2 [2]：只有当所有设置的禁用标志都开启时，文本才会被隐藏。0：无条件。"
+    },
+    {
+      "Field": "textId3",
+      "Name": "文本ID [3]",
+      "Description": "赐福的文本第3项：地名或NPC名称条目，由文本类型[3]选择。-1：无。遵循与文本ID[1]相同的标志规则显示。"
+    },
+    {
+      "Field": "textEnableFlagId3",
+      "Name": "文本启用标志ID [3]",
+      "Description": "当此事件标志开启时，仅显示文本3。结合文本启用标志ID 2 [3]：所有设置的标志都必须开启。0：无条件。"
+    },
+    {
+      "Field": "textDisableFlagId3",
+      "Name": "文本禁用标志ID [3]",
+      "Description": "当此事件标志开启时，文本3被隐藏，覆盖其他启用标志。结合文本禁用标志ID 2 [3]：只有当所有设置的禁用标志都开启时，文本才会被隐藏。0：无条件。"
+    },
+    {
+      "Field": "textId4",
+      "Name": "文本ID [4]",
+      "Description": "文本4的“赐福”条目：地点名称或NPC名称，由文本类型[4]选择。-1：无。遵循与文本ID[1]相同的标志规则显示。"
+    },
+    {
+      "Field": "textEnableFlagId4",
+      "Name": "文本启用标志ID [4]",
+      "Description": "当此事件标志开启时，仅显示文本4。结合文本启用标志ID 2 [4]：所有设置的标志都必须开启。0：无条件。"
+    },
+    {
+      "Field": "textDisableFlagId4",
+      "Name": "文本禁用标志ID [4]",
+      "Description": "当此事件标志开启时，文本4被隐藏，覆盖其他启用标志。结合文本禁用标志ID 2 [4]：只有当所有设置的禁用标志都开启时，文本才会被隐藏。0：无条件。"
+    },
+    {
+      "Field": "textId5",
+      "Name": "文本ID [5]",
+      "Description": "赐福的文本5：一个地点名称或NPC名称条目，由文本类型[5]选择。-1：无。遵循与文本ID[1]相同的标志规则显示。"
+    },
+    {
+      "Field": "textEnableFlagId5",
+      "Name": "文本启用标志ID [5]",
+      "Description": "当此事件标志开启时，仅显示文本5。结合文本启用标志ID 2 [5]：所有设置的标志都必须开启。0：无条件。"
+    },
+    {
+      "Field": "textDisableFlagId5",
+      "Name": "文本禁用标志ID [5]",
+      "Description": "当此事件标志开启时，文本5被隐藏，覆盖其他启用标志。结合文本禁用标志ID 2 [5]：该文本仅在所有设置的禁用标志都开启时才隐藏。0：无条件。"
+    },
+    {
+      "Field": "textId6",
+      "Name": "文本ID [6]",
+      "Description": "赐福文本6：一个地点名称或NPC名称条目，由文本类型[6]选择。-1：无。遵循与文本ID[1]相同的标记规则可见。"
+    },
+    {
+      "Field": "textEnableFlagId6",
+      "Name": "文本启用标志ID [6]",
+      "Description": "当此事件标志开启时，仅显示文本6。结合文本启用标志ID 2 [6]：所有设置的标志都必须开启。0：无条件。"
+    },
+    {
+      "Field": "textDisableFlagId6",
+      "Name": "文本禁用标志ID [6]",
+      "Description": "当此事件标志开启时，文本6被隐藏，覆盖其他启用标志。结合文本禁用标志ID 2 [6]：只有当所有设置的禁用标志都开启时，文本才会被隐藏。0：无条件。"
+    },
+    {
+      "Field": "textId7",
+      "Name": "文本ID [7]",
+      "Description": "赐福的第7条文本：一个地点名称或NPC名称条目，由文本类型[7]选择。-1：无。遵循与文本ID[1]相同的标志规则显示。"
+    },
+    {
+      "Field": "textEnableFlagId7",
+      "Name": "文本启用标志ID [7]",
+      "Description": "仅当此事件标志开启时显示文本7。结合文本启用标志ID 2 [7]：所有设置的标志都必须开启。0：无条件。"
+    },
+    {
+      "Field": "textDisableFlagId7",
+      "Name": "文本禁用标志ID [7]",
+      "Description": "当此事件标志开启时，文本7被隐藏，覆盖其他启用标志。结合文本禁用标志ID 2 [7]：只有当所有设置的禁用标志都开启时，文本才会被隐藏。0：无条件。"
+    },
+    {
+      "Field": "textId8",
+      "Name": "文本ID [8]",
+      "Description": "赐福文本的第8项：地点名称或NPC名称条目，由文本类型[8]选择。-1：无。遵循与文本ID[1]相同的标志规则显示。"
+    },
+    {
+      "Field": "textEnableFlagId8",
+      "Name": "文本启用标志ID [8]",
+      "Description": "当此事件标志开启时，文本8才会显示。结合文本启用标志ID 2 [8]：所有设置的标志都必须开启。0：无条件。"
+    },
+    {
+      "Field": "textDisableFlagId8",
+      "Name": "文本禁用标志ID [8]",
+      "Description": "当此事件标志开启时，文本8被隐藏，覆盖其他启用标志。结合文本禁用标志ID 2 [8]：只有当所有设置的禁用标志都开启时，文本才会被隐藏。0：无条件。"
+    },
+    {
+      "Field": "textType1",
+      "Name": "文本类型 [1]",
+      "Description": "哪个文本列表的文本ID [1] 来自：0 地点名称，1 NPC名称（同时会在文本可见时切换为NPC图标）。其他值表示没有文本。"
+    },
+    {
+      "Field": "textType2",
+      "Name": "文本类型 [2]",
+      "Description": "文本列表的文本ID [2]来自：0 地点名称，1 NPC名称（同时会在文本可见时切换为NPC图标）。其他值表示没有文本。"
+    },
+    {
+      "Field": "textType3",
+      "Name": "文本类型 [3]",
+      "Description": "文本列表文本ID [3]来自：0 地点名称，1 NPC名称（同时会在文本可见时切换为NPC图标）。其他值表示没有文本。"
+    },
+    {
+      "Field": "textType4",
+      "Name": "文本类型 [4]",
+      "Description": "文本列表中的文本ID [4] 来自：0 地点名称，1 NPC名称（同时会在文本可见时切换为NPC图标）。其他值表示没有文本。"
+    },
+    {
+      "Field": "textType5",
+      "Name": "文本类型 [5]",
+      "Description": "文本列表文本ID [5]来自：0 地点名称，1 NPC名称（同时会在文本可见时切换为NPC图标）。其他值表示没有文本。"
+    },
+    {
+      "Field": "textType6",
+      "Name": "文本类型 [6]",
+      "Description": "文本列表文本ID [6]来自：0 地点名称，1 NPC名称（同时会在文本可见时切换为NPC图标）。其他值表示没有文本。"
+    },
+    {
+      "Field": "textType7",
+      "Name": "文本类型 [7]",
+      "Description": "文本列表文本ID [7]来自：0 地点名称，1 NPC名称（同时会在文本可见时切换为NPC图标）。其他值表示没有文本。"
+    },
+    {
+      "Field": "textType8",
+      "Name": "文本类型 [8]",
+      "Description": "文本列表文本ID [8]来自：0 地点名称，1 NPC名称（同时会在文本可见时切换为NPC图标）。其他值表示没有文本。"
+    },
+    {
+      "Field": "noIgnitionSfxDmypolyId_0",
+      "Name": "未点亮的声音效果 - 虚拟多边形ID [0]",
+      "Description": "在“Grace”资源中使用了虚拟多边形，其中播放的是未着色的SFX - SFX ID [0]。原版：100。"
+    },
+    {
+      "Field": "noIgnitionSfxId_0",
+      "Name": "未启用的音效 - 音效ID [0]",
+      "Description": "当“赐福”资源加载时，如果“赐福”尚未点亮，则会在SFX上播放声音效果。低于0：无。原版：6410或6411。"
+    },
+    {
+      "Field": "noIgnitionSfxDmypolyId_1",
+      "Name": "未点亮的声音效果 - 虚拟多边形ID [1]",
+      "Description": "在“Grace”资源中使用了虚拟多边形，其中播放了“Unlit SFX - SFX ID [1]”。"
+    },
+    {
+      "Field": "noIgnitionSfxId_1",
+      "Name": "未启用的音效 - 音效ID [1]",
+      "Description": "当加载赐福资源时，如果赐福尚未点亮，就会播放第二个音效。低于0：无。原版中未使用。"
+    },
+    {
+      "Field": "textEnableFlag2Id1",
+      "Name": "文本启用标志ID 2 [1]",
+      "Description": "文本1的第二个启用标志：每个设置的启用标志必须开启。0：无条件。"
+    },
+    {
+      "Field": "textEnableFlag2Id2",
+      "Name": "文本启用标志ID 2 [2]",
+      "Description": "为Text 2设置第二个启用标志：每个设置的启用标志都必须开启。0：无条件。"
+    },
+    {
+      "Field": "textEnableFlag2Id3",
+      "Name": "文本启用标志ID 2 [3]",
+      "Description": "文本3的第二个启用标志：每个设置的启用标志必须开启。0：无条件。"
+    },
+    {
+      "Field": "textEnableFlag2Id4",
+      "Name": "文本启用标志ID 2 [4]",
+      "Description": "文本4的第二个启用标志：每个设置的启用标志必须开启。0：无条件。"
+    },
+    {
+      "Field": "textEnableFlag2Id5",
+      "Name": "文本启用标志ID 2 [5]",
+      "Description": "文本5的第二个启用标志：每个设置的启用标志必须开启。0：无条件。"
+    },
+    {
+      "Field": "textEnableFlag2Id6",
+      "Name": "文本启用标志ID 2 [6]",
+      "Description": "文本6的第二个启用标志：每个设置的启用标志必须开启。0：无条件。"
+    },
+    {
+      "Field": "textEnableFlag2Id7",
+      "Name": "文本启用标志ID 2 [7]",
+      "Description": "文本7的第二个启用标志：每个设置的启用标志必须开启。0：无条件。"
+    },
+    {
+      "Field": "textEnableFlag2Id8",
+      "Name": "文本启用标志ID 2 [8]",
+      "Description": "文本8的第二个启用标志：每个设置的启用标志必须开启。0：无条件。"
+    },
+    {
+      "Field": "textDisableFlag2Id1",
+      "Name": "文本禁用标志ID 2 [1]",
+      "Description": "为Text 1设置第二个禁用标志：只有当所有设置的禁用标志都开启时，该文本才会隐藏。0：无条件。"
+    },
+    {
+      "Field": "textDisableFlag2Id2",
+      "Name": "文本禁用标志ID 2 [2]",
+      "Description": "为Text 2设置第二个禁用标志：只有当所有设置的禁用标志都启用时，该文本才会隐藏。0：无条件。"
+    },
+    {
+      "Field": "textDisableFlag2Id3",
+      "Name": "文本禁用标志ID 2 [3]",
+      "Description": "文本3的第二个禁用标志：只有当所有设置的禁用标志都开启时，该文本才会隐藏。0：无条件。"
+    },
+    {
+      "Field": "textDisableFlag2Id4",
+      "Name": "文本禁用标志ID 2 [4]",
+      "Description": "文本4的第二个禁用标志：只有当所有设置的禁用标志都开启时，该文本才会隐藏。0：无条件。"
+    },
+    {
+      "Field": "textDisableFlag2Id5",
+      "Name": "文本禁用标志ID 2 [5]",
+      "Description": "文本5的第二个禁用标志：只有当所有设置的禁用标志都开启时，该文本才会隐藏。0：无条件。"
+    },
+    {
+      "Field": "textDisableFlag2Id6",
+      "Name": "文本禁用标志ID 2 [6]",
+      "Description": "为Text 6设置第二个禁用标志：只有当所有设置的禁用标志都开启时，该文本才会隐藏。0：无条件。"
+    },
+    {
+      "Field": "textDisableFlag2Id7",
+      "Name": "文本禁用标志ID 2 [7]",
+      "Description": "文本7的第二个禁用标志：只有当所有设置的禁用标志都开启时，该文本才会隐藏。0：无条件。"
+    },
+    {
+      "Field": "textDisableFlag2Id8",
+      "Name": "文本禁用标志ID 2 [8]",
+      "Description": "文本8的第二个禁用标志：只有当所有设置的禁用标志都开启时，该文本才会隐藏。0：无条件。"
+    },
+    {
+      "Field": "iconId_npc",
+      "Name": "NPC 图标 ID",
+      "Description": "当至少有一个可见文本是NPC名称时，显示图标而非图标ID（文本类型1）。原版：在带有NPC文本的情况下为101。"
+    },
+    {
+      "Field": "forbiddenIconId_npc",
+      "Name": "NPC 禁止跃迁图标 ID",
+      "Description": "当在这种赐福中跃迁时，旨在替代NPC图标ID的地图图标是不允许使用的。就像跃迁禁止图标ID一样，没有找到切换到它的方法，因此它可能永远不会显示。原版：在带有NPC文字的赐福上为102。"
+    }
+  ]
+}

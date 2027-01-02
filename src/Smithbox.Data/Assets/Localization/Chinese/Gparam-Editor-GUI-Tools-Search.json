@@ -1,0 +1,260 @@
+{
+  "Entries": [
+    {
+      "Key": "GPARAM_SearchTool_Local_Hint",
+      "Text": "按名称和值在选定的文件中查找组、字段和值。填写任意一项输入：空输入将被忽略，其余必须全部匹配。填写最深的输入来决定查找的内容：组、字段或字段值。点击结果即可跳转到该结果。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Global_Hint",
+      "Text": "按名称和值在项目中的每个文件中查找文件、组、字段和值。填写任意输入项：空输入将被忽略，其余输入必须全部匹配。填写最深的输入项来决定查找的内容：文件、组、字段或字段值。点击结果即可打开其对应的文件并跳转到该文件。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_No_File",
+      "Text": "选择一个文件进行搜索。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_No_Group",
+      "Text": "选择要搜索的组。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_No_Field",
+      "Text": "选择要搜索的字段。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Scope",
+      "Text": "范围"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Scope_TT",
+      "Text": "搜索整个选定文件，或仅搜索选定的组或字段。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Scope_File",
+      "Text": "所选文件"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Scope_Group",
+      "Text": "选定组"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Scope_Field",
+      "Text": "选定字段"
+    },
+    {
+      "Key": "GPARAM_SearchTool_File",
+      "Text": "文件"
+    },
+    {
+      "Key": "GPARAM_SearchTool_File_TT",
+      "Text": "匹配文件名称或别名。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Group",
+      "Text": "组"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Group_TT",
+      "Text": "匹配一组的内部或注释名称。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Field",
+      "Text": "字段"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Field_TT",
+      "Text": "与字段的内部或注释名称匹配。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Value",
+      "Text": "值"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Value_TT",
+      "Text": "根据左侧选择的数值、ID或时间匹配字段的值行。数值也可以根据其枚举选项名称进行匹配。将向量和颜色表示为用逗号分隔的数字（颜色表示为R、G、B、A）。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Value_Target_TT",
+      "Text": "值行中要匹配的部分。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Value_Target_Value",
+      "Text": "值"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Value_Target_ID",
+      "Text": "ID"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Value_Target_Time_Of_Day",
+      "Text": "时间段"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Comparison_Contains",
+      "Text": "包含"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Comparison_Between",
+      "Text": "介于"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Comparison_Contains_TT",
+      "Text": "值包含此文本。启用“完全匹配”时，值必须等于此文本，数字会按数值比较。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Comparison_Equals_TT",
+      "Text": "该值等于输入值。数字按数字进行比较，因此1与1.0相等。一个向量或颜色与具有相同组件数量的列表匹配，或者与其任何组件相等的单个数字匹配。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Comparison_Not_Equals_TT",
+      "Text": "该值不等于输入值。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Comparison_Less_TT",
+      "Text": "该值小于数字。对于向量或颜色，任何组件都算数。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Comparison_Less_Or_Equal_TT",
+      "Text": "值小于或等于此数字。对于向量或颜色，任一分量符合即可。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Comparison_Greater_TT",
+      "Text": "该值大于该数字。对于向量或颜色，任何组件都算数。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Comparison_Greater_Or_Equal_TT",
+      "Text": "该值大于或等于该数字。对于向量或颜色，任何组件都算数。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Comparison_Between_TT",
+      "Text": "该值介于这两个数字之间，包括首尾值。对于向量或颜色，任何组件都算数。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Value_Low_Hint",
+      "Text": "起始值..."
+    },
+    {
+      "Key": "GPARAM_SearchTool_Value_High_Hint",
+      "Text": "为了……"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Value_Between_TT",
+      "Text": "范围包括两端，两端都可以为空。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Options_Header_TT",
+      "Text": "输入如何匹配以及结果如何列出。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Exact",
+      "Text": "完全匹配"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Exact_TT",
+      "Text": "输入必须等于文本本身，而不是包含在其中。数字作为数字进行比较，因此1等于1.0。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Unique_Values",
+      "Text": "仅唯一值"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Unique_Values_TT",
+      "Text": "仅列出找到的每个值的第一个结果，以查看哪些值被使用。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Actions_Header_TT",
+      "Text": "运行搜索，或重新开始。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Search",
+      "Text": "搜索"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Search_TT",
+      "Text": "执行搜索。更改输入后离开输入框，或在输入框中按 Enter，也会执行搜索。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Clear_TT",
+      "Text": "清除输入和结果。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Progress_Header",
+      "Text": "进展"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Progress_Header_TT",
+      "Text": "搜索在后台进行。结果会按照找到的顺序列出。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Progress",
+      "Text": "{0} / {1}"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Searching",
+      "Text": "正在搜索 {0}..."
+    },
+    {
+      "Key": "GPARAM_SearchTool_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Cancel_TT",
+      "Text": "停止搜索。保留目前已找到的结果。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Results_Header",
+      "Text": "结果"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Results_Header_TT",
+      "Text": "点击一个结果即可跳转到该结果。过滤器会缩小列表，无需再次搜索。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Results",
+      "Text": "{0} 个结果"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Results_Truncated",
+      "Text": "结果超过 {0} 条；仅显示前 {0} 条。请缩小搜索范围以查看其余结果。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Results_Filtered",
+      "Text": "（显示 {0} 个）"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Send_To_Mass_Edit",
+      "Text": "发送进行大规模编辑"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Send_To_Mass_Edit_TT",
+      "Text": "在批量编辑中重新查找这些结果，以一次性编辑、删除或复制它们。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Jump_TT",
+      "Text": "跳转到此结果。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Stale_Result",
+      "Text": "搜索结果已不再存在。请再次搜索。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_Failed",
+      "Text": "搜索失败。"
+    },
+    {
+      "Key": "GPARAM_SearchTool_File_Failed",
+      "Text": "无法搜索 {0}。"
+    }
+  ]
+}

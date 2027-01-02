@@ -1,0 +1,264 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_RSE_All_TT",
+      "Text": "选择所有行。"
+    },
+    {
+      "Key": "PARAM_RSE_Modified_TT",
+      "Text": "选择与原始版本不同或添加的行。忽略行名。"
+    },
+    {
+      "Key": "PARAM_RSE_AuxModified_TT",
+      "Text": "选择与辅助版本不同或已添加的行。忽略行名。"
+    },
+    {
+      "Key": "PARAM_RSE_ModifiedFilter_TT",
+      "Text": "选择符合“已修改筛选器”工具规则的已修改行。筛选器关闭或没有启用的规则时，不匹配任何行。"
+    },
+    {
+      "Key": "PARAM_RSE_Named_TT",
+      "Text": "选择名称不为空或 null 的行。"
+    },
+    {
+      "Key": "PARAM_RSE_Selected_TT",
+      "Text": "选择已经手动选中的行。"
+    },
+    {
+      "Key": "PARAM_RSE_Added_TT",
+      "Text": "选择ID不在原版参数中的行。"
+    },
+    {
+      "Key": "PARAM_RSE_Mergable",
+      "Text": "选择那些在主要规则或参数中未修改，并且在其他规则或参数中恰好有一个已修改的相同行的行。"
+    },
+    {
+      "Key": "PARAM_RSE_Conflicts_TT",
+      "Text": "选择在主 regulation 或 parambnd 及附加 regulation 或 parambnd 中，等效行有多个被修改的行。"
+    },
+    {
+      "Key": "PARAM_RSE_ID_Hint_1",
+      "Text": "行 ID（正则表达式）"
+    },
+    {
+      "Key": "PARAM_RSE_ID_Hint",
+      "Text": "选择ID与给定正则表达式匹配的行。"
+    },
+    {
+      "Key": "PARAM_RSE_IdRange_Hint_1",
+      "Text": "行 ID 最小值（包含）"
+    },
+    {
+      "Key": "PARAM_RSE_IdRange_Hint_2",
+      "Text": "行 ID 最大值（包含）"
+    },
+    {
+      "Key": "PARAM_RSE_IdRange_TT",
+      "Text": "选择 ID 落在给定数值范围内的行。"
+    },
+    {
+      "Key": "PARAM_RSE_Name_Hint_1",
+      "Text": "行名称（正则表达式）"
+    },
+    {
+      "Key": "PARAM_RSE_Name_TT",
+      "Text": "选择名称与给定正则表达式匹配的行。"
+    },
+    {
+      "Key": "PARAM_RSE_Prop_Hint_1",
+      "Text": "字段名称"
+    },
+    {
+      "Key": "PARAM_RSE_Prop_Hint_2",
+      "Text": "字段值（正则表达式）"
+    },
+    {
+      "Key": "PARAM_RSE_Prop_Hint_TT",
+      "Text": "选择给定字段的值与给定正则表达式匹配的行。"
+    },
+    {
+      "Key": "PARAM_RSE_PropRange_Hint_1",
+      "Text": "字段名称"
+    },
+    {
+      "Key": "PARAM_RSE_PropRange_Hint_2",
+      "Text": "字段值最小值（包含）"
+    },
+    {
+      "Key": "PARAM_RSE_PropRange_Hint_3",
+      "Text": "字段值最大值（包含）"
+    },
+    {
+      "Key": "PARAM_RSE_PropRange_TT",
+      "Text": "选择指定字段的值位于给定数值范围内的行。"
+    },
+    {
+      "Key": "PARAM_RSE_Positive_Hint_1",
+      "Text": "字段名称"
+    },
+    {
+      "Key": "PARAM_RSE_Positive_TT",
+      "Text": "选择给定字段的值为正数、非零的行。"
+    },
+    {
+      "Key": "PARAM_RSE_Negative_Hint_1",
+      "Text": "字段名称"
+    },
+    {
+      "Key": "PARAM_RSE_Negative_TT",
+      "Text": "选择给定字段的值为负且非零的行。"
+    },
+    {
+      "Key": "PARAM_RSE_PropRef_Hint_1",
+      "Text": "字段名称"
+    },
+    {
+      "Key": "PARAM_RSE_PropRef_Hint_2",
+      "Text": "被引用行名称（正则表达式）"
+    },
+    {
+      "Key": "PARAM_RSE_PropRef_TT",
+      "Text": "选择那些给定字段引用了另一行（在另一个参数中）且该行的名称与给定的正则表达式匹配的行。"
+    },
+    {
+      "Key": "PARAM_RSE_PropWhere_Hint_1",
+      "Text": "字段名称"
+    },
+    {
+      "Key": "PARAM_RSE_PropWhere_Hint_2",
+      "Text": "单元格/字段选择器"
+    },
+    {
+      "Key": "PARAM_RSE_PropWhere_TT",
+      "Text": "选择指定字段出现在给定单元格/字段搜索结果中的行。"
+    },
+    {
+      "Key": "PARAM_RSE_Fmg_Hint_1",
+      "Text": "文本（正则表达式）"
+    },
+    {
+      "Key": "PARAM_RSE_Fmg_TT",
+      "Text": "选择那些带有附加FMG且文本符合给定正则表达式的行。"
+    },
+    {
+      "Key": "PARAM_RSE_VanillaProp_Hint_1",
+      "Text": "字段名称"
+    },
+    {
+      "Key": "PARAM_RSE_VanillaProp_Hint_2",
+      "Text": "字段值（正则表达式）"
+    },
+    {
+      "Key": "PARAM_RSE_VanillaProp_TT",
+      "Text": "选择那些其原始版本对应字段的值符合给定正则表达式的行。"
+    },
+    {
+      "Key": "PARAM_RSE_VanillaPropRange_Hint_1",
+      "Text": "字段名称"
+    },
+    {
+      "Key": "PARAM_RSE_VanillaPropRange_Hint_2",
+      "Text": "字段值最小值（包含）"
+    },
+    {
+      "Key": "PARAM_RSE_VanillaPropRange_Hint_3",
+      "Text": "字段值最大值（包含）"
+    },
+    {
+      "Key": "PARAM_RSE_VanillaPropRange_TT",
+      "Text": "选择那些其原始版本在给定字段上具有给定数值范围内值的行。"
+    },
+    {
+      "Key": "PARAM_RSE_AuxProp_Hint_1",
+      "Text": "parambank 名称"
+    },
+    {
+      "Key": "PARAM_RSE_AuxProp_Hint_2",
+      "Text": "字段名称"
+    },
+    {
+      "Key": "PARAM_RSE_AuxProp_Hint_3",
+      "Text": "字段值（正则表达式）"
+    },
+    {
+      "Key": "PARAM_RSE_AuxProp_TT",
+      "Text": "选择在给定 regulation 或 parambnd 中的等效行，其指定字段值与给定正则表达式匹配的行。\n可用于检查辅助行是否存在。"
+    },
+    {
+      "Key": "PARAM_RSE_AuxProp_Error_Missing_AuxBank",
+      "Text": "无法找到辅助存储{0}"
+    },
+    {
+      "Key": "PARAM_RSE_AuxPropRange_Hint_1",
+      "Text": "parambank 名称"
+    },
+    {
+      "Key": "PARAM_RSE_AuxPropRange_Hint_2",
+      "Text": "字段名称"
+    },
+    {
+      "Key": "PARAM_RSE_AuxPropRange_Hint_3",
+      "Text": "字段值最小值（包含）"
+    },
+    {
+      "Key": "PARAM_RSE_AuxPropRange_Hint_4",
+      "Text": "字段值最大值（包含）"
+    },
+    {
+      "Key": "PARAM_RSE_AuxPropRange_TT",
+      "Text": "选择那些在给定规则或参数中，在给定范围内对于给定字段有值的行。"
+    },
+    {
+      "Key": "PARAM_RSE_AuxPropRange_Error_Missing_AuxBank",
+      "Text": "无法找到辅助存储{0}"
+    },
+    {
+      "Key": "PARAM_RSE_SemiJoin_Hint_1",
+      "Text": "字段名称（当前）"
+    },
+    {
+      "Key": "PARAM_RSE_SemiJoin_Hint_2",
+      "Text": "参数名称（目标）"
+    },
+    {
+      "Key": "PARAM_RSE_SemiJoin_Hint_3",
+      "Text": "字段名称（目标）"
+    },
+    {
+      "Key": "PARAM_RSE_SemiJoin_Hint_4",
+      "Text": "行选择器（目标）"
+    },
+    {
+      "Key": "PARAM_RSE_SemiJoin_TT",
+      "Text": "选择所有满足以下条件的行：指定字段的值等于使用给定行选择器在给定参数中找到的第二个指定字段的任一值。"
+    },
+    {
+      "Key": "PARAM_RSE_SemiJoin_Error_Cannot_Find_Param",
+      "Text": "无法找到参数：{0}"
+    },
+    {
+      "Key": "PARAM_RSE_SemiJoin_Error_Cannot_Find_Field",
+      "Text": "找不到字段：{0}"
+    },
+    {
+      "Key": "PARAM_RSE_Unique_Hint_1",
+      "Text": "字段名称"
+    },
+    {
+      "Key": "PARAM_RSE_Unique_TT",
+      "Text": "选择所有给定字段的值唯一的所有行。"
+    },
+    {
+      "Key": "PARAM_RSE_Unique_Error_Cannot_Find_Field",
+      "Text": "找不到字段：{0}"
+    },
+    {
+      "Key": "PARAM_RSE_Default_Hint_1",
+      "Text": "行 ID 或名称（正则表达式）"
+    },
+    {
+      "Key": "PARAM_RSE_Default_TT",
+      "Text": "选择那些ID或名称与给定正则表达式匹配的行，但在严格/批量编辑模式下除外。"
+    }
+  ]
+}

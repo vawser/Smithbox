@@ -1,0 +1,63 @@
+{
+  "Param": "NPC_AI_ACTION_PARAM_ST",
+  "Type": "NPC_AI_ACTION_PARAM_ST",
+  "Name": "NPC_AI_ACTION_PARAM_ST",
+  "Description": "为角色通过虚拟垫子进行的某个AI动作准备输入键位（人类NPC）。行ID是AI脚本传递给攻击目标的动作ID（NPC_ATK_*常量：0 R1，2 R2，1000+手势）。当该动作运行时，角色按下以下键位并保持移动方向。",
+  "Fields": [
+    {
+      "Field": "moveDir",
+      "Name": "移动方向",
+      "Description": "在动作运行时保持的操纵杆方向：全力时1向上（前进），2上左，3上右，4左，5右，6下（后退），7下左，8下右。0 = 无操纵杆输入。"
+    },
+    {
+      "Field": "key1",
+      "Name": "关键1",
+      "Description": "首先按下动作按钮。0 = 无。手势（22）执行手势ID；爬梯上升/下降（20/21）爬梯子；冲刺（15）将滚动/冲刺按钮当作冲刺操作。10不执行任何操作。"
+    },
+    {
+      "Field": "key2",
+      "Name": "关键2",
+      "Description": "第二个拉杆按钮，与键1同时按下（相同值）。0 = 无。"
+    },
+    {
+      "Field": "key3",
+      "Name": "关键3",
+      "Description": "第三个拉杆按钮，与键1和键2同时按下（相同值）。0表示无。原版从未设置它。"
+    },
+    {
+      "Field": "bMoveDirHold",
+      "Name": "保持移动方向。",
+      "Description": "游戏中似乎未使用：移动方向会应用于整个动作，无论哪种方式。原版会在大多数有方向的行中设置该选项。"
+    },
+    {
+      "Field": "bKeyHold1",
+      "Name": "按住键1",
+      "Description": "开启：例如蓄力攻击和防御时，需要按住键1（长按），而不是轻按。"
+    },
+    {
+      "Field": "bKeyHold2",
+      "Name": "按住键2",
+      "Description": "开启：键2被长按（长按）而不是轻按。"
+    },
+    {
+      "Field": "bKeyHold3",
+      "Name": "按住键3",
+      "Description": "开启时：键3被长按（长按）而不是轻按。原版从未设置该选项。"
+    },
+    {
+      "Field": "gestureId",
+      "Name": "手势ID",
+      "Description": "当按键被手势操作时，执行该操作；作为手势编号传递给角色的行为脚本。其他按键则被忽略。原版中第1000–1150行使用0–150。"
+    },
+    {
+      "Field": "bLifeEndSuccess",
+      "Name": "目标时间结束时成功。",
+      "Description": "开启：当AI目标的时限在此动作期间结束时，目标将以成功而非失败结束。原版将其设置在R1、R2、L1和L2保持行上。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "填充",
+      "Description": "填充。"
+    }
+  ]
+}

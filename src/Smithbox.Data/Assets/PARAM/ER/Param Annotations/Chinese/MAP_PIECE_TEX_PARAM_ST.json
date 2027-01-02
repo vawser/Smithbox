@@ -1,0 +1,53 @@
+{
+  "Param": "MAP_PIECE_TEX_PARAM_ST",
+  "Type": "MAP_PIECE_TEX_PARAM_ST",
+  "Name": "MAP_PIECE_TEX_PARAM_ST",
+  "Description": "保存位置名称和世界地图的每个部分的多人区域（m60；m61使用MapPieceTexParam_m61）。游戏读取玩家所在位置为1024米 tile的地图信息纹理（256 × 256像素，每像素4米，北向上）：玩家下方的像素的红色通道是行ID（0–255）。如果该值没有行，则两个字段都计为-1。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "srcR",
+      "Name": "源图像颜色：红色",
+      "Description": "在绘制的源地图图像中，该区域的颜色为红色。只有转换工具使用它：游戏读取转换后的纹理，其像素中包含行ID。游戏中似乎未使用。"
+    },
+    {
+      "Field": "srcG",
+      "Name": "源图像颜色：绿色",
+      "Description": "在绘制的源地图图像中，该区域的颜色为绿色。只有转换工具使用它：游戏读取转换后的纹理，其像素中包含行ID。游戏中似乎未使用。"
+    },
+    {
+      "Field": "srcB",
+      "Name": "源图像颜色：蓝色",
+      "Description": "在绘制的源地图图像中，该区域的颜色为蓝色。只有转换工具使用它：游戏读取转换后的纹理，其像素中包含行ID。游戏中似乎未使用。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "saveMapNameId",
+      "Name": "保存的地图名称ID",
+      "Description": "此区域中记录的文本为玩家当前所在位置的名称（与屏幕上的位置名称横幅分开）。-1：使用去除符号的MapNameTexParam位置名称。由游戏设置的位置名称（事件或地图覆盖）具有优先权。原版：每行均为-1。"
+    },
+    {
+      "Field": "multiPlayAreaId",
+      "Name": "多玩家区域ID",
+      "Description": "在玩家处于该区域时，成为当前游戏区域（多人区域）的行。-1：游戏区域是从地图ID中派生出来的。由游戏设置的游戏区域（事件或地图覆盖）具有优先权。"
+    }
+  ]
+}

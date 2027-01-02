@@ -1,0 +1,73 @@
+{
+  "Param": "WORLD_MAP_PLACE_NAME_PARAM_ST",
+  "Type": "WORLD_MAP_PLACE_NAME_PARAM_ST",
+  "Name": "WORLD_MAP_PLACE_NAME_PARAM_ST",
+  "Description": "绘制在世界地图上的区域名称。每一行都按其位置放置（非地表图块的地图会通过 WorldMapLegacyConvParam 进行转换），并且仅在所属碎片已揭开时，显示于该碎片对应的地图层上。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "在网络测试构建中遗漏了行。游戏中似乎未使用（原版在大多数行上设置为未使用，这些行正常工作）。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "worldMapPieceId",
+      "Name": "世界地图碎片ID",
+      "Description": "必须揭开WorldMapPieceParam片段才能显示名称；它还选择地图层（片段ID / 100：0为中间地带，1为地下世界，10为暗影之地）。-1或缺失片段：永远不会显示。"
+    },
+    {
+      "Field": "textId",
+      "Name": "放置名称 - 文本ID",
+      "Description": "地图上显示的PlaceName文本。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "areaNo",
+      "Name": "地图区域",
+      "Description": "AA是mAA_BB_CC_00地图中位置的相对参考部分。"
+    },
+    {
+      "Field": "gridXNo",
+      "Name": "地图块X",
+      "Description": "BB是mAA_BB_CC_00地图中位置的相对部分。"
+    },
+    {
+      "Field": "gridZNo",
+      "Name": "地图块Z",
+      "Description": "CC部分mAA_BB_CC_00地图的位置是相对于的。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "posX",
+      "Name": "坐标：X",
+      "Description": "名称的X坐标，相对于地图区域设定的地图/块X/块Z。"
+    },
+    {
+      "Field": "posY",
+      "Name": "坐标：Y",
+      "Description": "Y（高度）坐标，相对于其地图而言。可读，但由于世界地图是自上而下的，因此没有可见的影响。"
+    },
+    {
+      "Field": "posZ",
+      "Name": "坐标：Z",
+      "Description": "名称的Z坐标，相对于地图区域设定的地图/块X/块Z。"
+    }
+  ]
+}

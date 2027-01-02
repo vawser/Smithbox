@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "WEAPON_DERIVATION_LEVEL_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "武器派生等级类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Type 0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型0"
         }
       ]
     }

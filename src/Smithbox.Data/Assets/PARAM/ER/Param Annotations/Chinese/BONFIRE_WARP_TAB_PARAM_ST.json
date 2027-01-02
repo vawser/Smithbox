@@ -1,0 +1,43 @@
+{
+  "Param": "BONFIRE_WARP_TAB_PARAM_ST",
+  "Type": "BONFIRE_WARP_TAB_PARAM_ST",
+  "Name": "BONFIRE_WARP_TAB_PARAM_ST",
+  "Description": "赐福点传送列表的页签。赐福按子类别（BonfireWarpSubCategoryParam）分组，每个子类别指定此处所列的页签。只有包含至少一个可列出赐福的页签才会显示。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "在网络测试构建中遗漏了行。游戏中似乎未使用（原版在大多数行上设置为未使用，这些行正常工作）。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "textId",
+      "Name": "文本ID",
+      "Description": "标签页名称，来自菜单文本。低于0：此标签页中的每一项恩惠都不会被添加到传送列表。"
+    },
+    {
+      "Field": "sortId",
+      "Name": "排序ID",
+      "Description": "标签页的顺序，从左向右排列。原版：在圆桌会议中，-1表示排在最前面。"
+    },
+    {
+      "Field": "iconId",
+      "Name": "图标ID",
+      "Description": "标签页的图标。原版：每个标签页有一个独特的图标（1-69）。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

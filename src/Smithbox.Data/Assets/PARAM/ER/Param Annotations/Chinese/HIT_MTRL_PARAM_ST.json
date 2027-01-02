@@ -1,0 +1,163 @@
+{
+  "Param": "HIT_MTRL_PARAM_ST",
+  "Type": "HIT_MTRL_PARAM_ST",
+  "Name": "HIT_MTRL_PARAM_ST",
+  "Description": "地板和表面材质。行ID是地图碰撞的命中材质ID模100；没有行的材质使用行0。游戏读取角色站立在材质上的行（也用于脚步效果、坠落伤害和声音回声）。",
+  "Fields": [
+    {
+      "Field": "aiVolumeRate",
+      "Name": "AI 声音音量倍增器",
+      "Description": "游戏中似乎未使用。原版设置为五行水为1.75，其他位置为1。"
+    },
+    {
+      "Field": "spEffectIdOnHit0",
+      "Name": "击中时[0] - SpEffect ID",
+      "Description": "该效果在角色身上持续生效，只要它仍附着于该物品上（每次更新都会重新应用）。仅在首次通关时使用：从NG+开始，下方对应的NG+字段将替代使用。-1或0：无。原版游戏在深水区和沼泽地使用这些效果来强制角色缓慢行走。"
+    },
+    {
+      "Field": "spEffectIdOnHit1",
+      "Name": "击中时[1] - SpEffect ID",
+      "Description": "在站在该材料上时施加第二个SpEffect，与“击中时”相同[0]。仅在第一遍通关时使用：从NG+开始，下方对应的NG+字段将被使用。-1或0：无。"
+    },
+    {
+      "Field": "footEffectHeightType",
+      "Name": "脚部效果高度类型",
+      "Description": "脚部效果的高度（FootSfxParam）在此材质上生成。0：跟随脚部。1：锁定到水面高度。2：锁定到效果生成的高度。原版使用1表示水，2表示岩浆。"
+    },
+    {
+      "Field": "footEffectDirType",
+      "Name": "脚部效果方向类型",
+      "Description": "脚部生成的朝向效果在 this material 上生效。0：跟随脚部。1：保持直立（与世界向上方向对齐）。原版使用1表示岩浆。"
+    },
+    {
+      "Field": "floorHeightType",
+      "Name": "地面高度类型",
+      "Description": "1：地面是水面。角色所在的地面高度变为水面，这驱动了涉水、溅水位置以及其他水面相关的检查。0：正常地面。原版在水和沼泽行设置为1。"
+    },
+    {
+      "Field": "disableFallDamage",
+      "Name": "禁用坠落伤害。",
+      "Description": "如果设置，角色在落在这种材料上时不会受到坠落伤害。没有原版设置。"
+    },
+    {
+      "Field": "isHardnessForSoundReverb",
+      "Name": "用于声音混响的硬表面。",
+      "Description": "如果设置，这种材质在声音混响（回声）探测过程中会被视为硬表面。0：软表面。1：硬表面。"
+    },
+    {
+      "Field": "hardnessType",
+      "Name": "硬度类型",
+      "Description": "游戏中似乎未使用。原版设置大多数行为0、1或2。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "spEffectIdOnHit0_ClearCount_2",
+      "Name": "击中时[0] - 未通关+1 - SpEffect ID",
+      "Description": "在第二次通关时，替换了命中后的效果[0]。-1或0：无。原版保留每个NG+字段为-1，因此第一次通关后不会应用命中后的效果。"
+    },
+    {
+      "Field": "spEffectIdOnHit0_ClearCount_3",
+      "Name": "击中时[0] - 不伤害+2 - SpEffect ID",
+      "Description": "在NG+2中替换了“命中时[0]”。-1或0：无。"
+    },
+    {
+      "Field": "spEffectIdOnHit0_ClearCount_4",
+      "Name": "击中时[0] - 不流血+3 - SpEffect ID",
+      "Description": "在NG+3中替换了“命中时[0]”。-1或0：无。"
+    },
+    {
+      "Field": "spEffectIdOnHit0_ClearCount_5",
+      "Name": "击中时[0] - 普通+4 - 效果ID",
+      "Description": "在NG+4中替换了“On Hit”为[0]。-1或0：无。"
+    },
+    {
+      "Field": "spEffectIdOnHit0_ClearCount_6",
+      "Name": "击中时[0] - 普通+5 - SpEffect ID",
+      "Description": "在NG+5中替换了“On Hit”为[0]。-1或0：无。"
+    },
+    {
+      "Field": "spEffectIdOnHit0_ClearCount_7",
+      "Name": "击中时[0] - 普通+6 - SpEffect ID",
+      "Description": "在NG+6中替换了“On Hit”为[0]。-1或0：无。"
+    },
+    {
+      "Field": "spEffectIdOnHit0_ClearCount_8",
+      "Name": "击中时[0] - 不流血+7 - SpEffect ID",
+      "Description": "在NG+7及之后的每次游戏过程中，替换了“命中时[0]”。-1或0：无。"
+    },
+    {
+      "Field": "spEffectIdOnHit1_ClearCount_2",
+      "Name": "击中时效果 [1] - 非致命+1 - SpEffect 标识",
+      "Description": "在第二次游戏过程中，替换了“命中时[1]”的值。-1或0：无。原版将所有“NG+”字段保留为-1。"
+    },
+    {
+      "Field": "spEffectIdOnHit1_ClearCount_3",
+      "Name": "击中时效果 [1] - 普通+2 - SpEffect 标识",
+      "Description": "在NG+2中替换了“命中时[1]”。-1或0：无。"
+    },
+    {
+      "Field": "spEffectIdOnHit1_ClearCount_4",
+      "Name": "击中时[1] - 普通+3 - SpEffect ID",
+      "Description": "在NG+3中替换了“命中时[1]”。-1或0：无。"
+    },
+    {
+      "Field": "spEffectIdOnHit1_ClearCount_5",
+      "Name": "击中时[1] - 普通+4 - SpEffect ID",
+      "Description": "在NG+4中替换了“命中时[1]”。-1或0：无。"
+    },
+    {
+      "Field": "spEffectIdOnHit1_ClearCount_6",
+      "Name": "击中时效果 [1] - 普通+5 - SpEffect 标识",
+      "Description": "在NG+5中替换了“On Hit [1]”。-1或0：无。"
+    },
+    {
+      "Field": "spEffectIdOnHit1_ClearCount_7",
+      "Name": "击中时效果 [1] - 普通+6 - SpEffect 标识",
+      "Description": "在NG+6中替换了“On Hit” [1]。-1或0：无。"
+    },
+    {
+      "Field": "spEffectIdOnHit1_ClearCount_8",
+      "Name": "击中时[1] - 普通+7 - SpEffect ID",
+      "Description": "在NG+7及之后的每次游戏过程中，替换了“命中时[1]”。-1或0：无。"
+    },
+    {
+      "Field": "replaceMateiralId_Rain",
+      "Name": "雨替换材料ID",
+      "Description": "在当前天气为潮湿时，使用此材料代替该材料（WeatherParam Wet Time大于0）。数值必须在0到99之间；-1：无变化。原版中，在雨中，沙子、泥土和矿石会转化为材料44。"
+    },
+    {
+      "Field": "pad4",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "spEffectId_forWet00",
+      "Name": "站立 SpEffect [0] - SpEffect 标识",
+      "Description": "在每次游戏过程中，SpEffect 对该角色的影响会持续存在于该物品上。这五个条目是一起应用的。-1 或 0：无。原版使用它们来表示水、毒液、腐烂和血沼以及岩浆的湿润和沼泽状态。"
+    },
+    {
+      "Field": "spEffectId_forWet01",
+      "Name": "站立的SpEffect [1] - SpEffect ID",
+      "Description": "作为站立状态的SpEffect为[0]。-1或0：无。"
+    },
+    {
+      "Field": "spEffectId_forWet02",
+      "Name": "站立的SpEffect [2] - SpEffect ID",
+      "Description": "作为站立状态的SpEffect为[0]。-1或0：无。"
+    },
+    {
+      "Field": "spEffectId_forWet03",
+      "Name": "站立的SpEffect [3] - SpEffect ID",
+      "Description": "作为站立状态的SpEffect为[0]。-1或0：无。"
+    },
+    {
+      "Field": "spEffectId_forWet04",
+      "Name": "站立的SpEffect [4] - SpEffect ID",
+      "Description": "作为站立状态的SpEffect为[0]。-1或0：无。原版中未使用。"
+    }
+  ]
+}

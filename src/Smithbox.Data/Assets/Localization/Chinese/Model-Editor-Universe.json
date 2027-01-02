@@ -1,0 +1,16 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_Universe_Model_Already_Loaded",
+      "Text": "模型“{0}”已加载。"
+    },
+    {
+      "Key": "MODEL_Universe_Model_Load_Failed",
+      "Text": "无法加载模型“{0}”的资源。"
+    },
+    {
+      "Key": "MODEL_Universe_Model_Open_Failed",
+      "Text": "无法打开模型“{0}”。"
+    }
+  ]
+}

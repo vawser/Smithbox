@@ -1,0 +1,73 @@
+{
+  "Param": "CUTSCENE_GPARAM_TIME_PARAM_ST",
+  "Type": "CUTSCENE_GPARAM_TIME_PARAM_ST",
+  "Name": "CUTSCENE_GPARAM_TIME_PARAM_ST",
+  "Description": "选择过场动画开始时的游戏显示时间。行ID = 过场动画ID (s10_00_0010 → 10000010)；没有自己行的过场动画使用行0。游戏中的时间属于七个时区之一(CutsceneTimezoneConvertParam行0-6)；这里的匹配字段指定了在过场动画播放时使用的时区的时间。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "在网络测试构建中遗漏了行。游戏中似乎未使用（原版在大多数行上设置为未使用，这些行正常工作）。"
+    },
+    {
+      "Field": "disableParam_Debug",
+      "Name": "禁用参数 - 调试",
+      "Description": "标记了仅用于调试的行。游戏中似乎未使用（每个原版行均关闭）。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "DstTimezone_Morning",
+      "Name": "目的地时区：早晨",
+      "Description": "当过场动画在早晨区域开始时使用时区（CutSceneTimezoneConvertParam 行 0；原版 5:45–8:30）。该值是一个 CutSceneTimezoneConvertParam 行（0–6），其过场动画时间显示为动画期间显示的时间；7 或更高表示时间默认为 0。原版默认保持每个区域（0 → 0 … 6 → 6）或强制使用一个区域，例如 4 表示夜间。"
+    },
+    {
+      "Field": "DstTimezone_Noon",
+      "Name": "目的地时区：正午。",
+      "Description": "当过场动画在正午时区开始时使用时区（第1行；原版8:30–12:30）。与目的地时区相同的值：早晨。"
+    },
+    {
+      "Field": "DstTimezone_AfterNoon",
+      "Name": "目的地时区：下午",
+      "Description": "当过场动画在下午时区开始时使用时区（第2行；原版时间12:30–16:30）。与目的地时区相同的值：早晨。"
+    },
+    {
+      "Field": "DstTimezone_Evening",
+      "Name": "目的地时区：傍晚。",
+      "Description": "当过场动画在傍晚区域开始时使用的时区（第3行；原版时间16:30–19:30）。与目的地时区相同的值：早晨。"
+    },
+    {
+      "Field": "DstTimezone_Night",
+      "Name": "目的地时区：夜间",
+      "Description": "当过场动画在夜间区域开始时使用时区（第4行；原版19:30–1:30）。与目的地时区相同的值：早晨。"
+    },
+    {
+      "Field": "DstTimezone_DeepNightA",
+      "Name": "目的地时区：深夜A",
+      "Description": "当过场动画在深夜A区开始时使用的时间区（第5行；原版1:30–3:00）。与目的地时间区相同的值：早晨。"
+    },
+    {
+      "Field": "DstTimezone_DeepNightB",
+      "Name": "目的地时区：深夜B",
+      "Description": "当过场动画在深夜B区开始时使用的时间区（第6行；原版3:00–5:45）。与目的地时间区相同的值：早晨。"
+    },
+    {
+      "Field": "reserved",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "PostPlayIngameTime",
+      "Name": "在游戏中的后过场动画时间。",
+      "Description": "游戏结束时的动画结束后，时钟时间以小时为单位设置（22.5 = 22:30）。显示到整分钟；小时上限为23，分钟上限为59。低于0时，时钟不会更改。原版：大多数行为-1，第11行为22.5。"
+    }
+  ]
+}

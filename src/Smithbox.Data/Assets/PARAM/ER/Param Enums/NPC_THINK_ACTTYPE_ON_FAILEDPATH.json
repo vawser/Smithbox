@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "NPC_THINK_ACTTYPE_ON_FAILEDPATH"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "NPC思考_路径失败时动作类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Return Home"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "返回家园"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Return Home"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "返回家园"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Sidestep with Ranged Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "侧移并进行远程攻击"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Sidestep"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "侧步"
         }
       ]
     }

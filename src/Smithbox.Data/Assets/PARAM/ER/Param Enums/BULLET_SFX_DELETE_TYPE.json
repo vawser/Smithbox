@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "BULLET_SFX_DELETE_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "子弹特效删除类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Emitter Stopped"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "发射器停止"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Deletion"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "删除"
         }
       ]
     }

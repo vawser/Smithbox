@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ASSET_BREAK_ITEM_LOT_TYPE_ENUM"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "资产破坏道具掉落类型枚举"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Type 0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型0"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Type 1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型1"
         }
       ]
     }

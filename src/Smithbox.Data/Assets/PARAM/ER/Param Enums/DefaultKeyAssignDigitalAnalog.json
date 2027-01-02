@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "DefaultKeyAssignDigitalAnalog"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "默认按键分配数字模拟"
     }
   ],
   "Options": []

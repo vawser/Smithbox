@@ -1,0 +1,3080 @@
+{
+  "Entries": [
+    {
+      "Key": "FX_Window_Fx_Editor",
+      "Text": "FX编辑器"
+    },
+    {
+      "Key": "FX_Window_Effect_List",
+      "Text": "效果列表"
+    },
+    {
+      "Key": "FX_Window_Effect_Tree",
+      "Text": "特效树"
+    },
+    {
+      "Key": "FX_Window_Inspector",
+      "Text": "动作检查器"
+    },
+    {
+      "Key": "FX_Menu_Save_TT",
+      "Text": "将所有修改过的效果保存到包含它们的每个绑定器中，包括仍在输入的任何值。"
+    },
+    {
+      "Key": "FX_Menu_SaveAll_TT",
+      "Text": "将所有修改过的效果保存到存储它们的每个绑定器中。"
+    },
+    {
+      "Key": "FX_Menu_Saving",
+      "Text": "正在保存 {0}（{1} / {2}）..."
+    },
+    {
+      "Key": "FX_Menu_Reload",
+      "Text": "重新加载特效"
+    },
+    {
+      "Key": "FX_Menu_Reload_TT",
+      "Text": "丢弃所选效果的未保存更改，并从项目的文件中重新加载它。这将清除撤销历史记录。"
+    },
+    {
+      "Key": "FX_EffectList_Header",
+      "Text": "效果"
+    },
+    {
+      "Key": "FX_EffectList_Header_TT",
+      "Text": "项目中所有效果音效绑定器的效果。存储在多个绑定器中的效果只需编辑一次，然后保存到所有绑定器中。"
+    },
+    {
+      "Key": "FX_EffectList_Indexing",
+      "Text": "阅读效果绑定文件..."
+    },
+    {
+      "Key": "FX_EffectList_Empty",
+      "Text": "在项目音效文件夹中未找到效果。"
+    },
+    {
+      "Key": "FX_EffectList_Binder_Count",
+      "Text": "{0} 个绑定文件"
+    },
+    {
+      "Key": "FX_EffectList_Copy_Id",
+      "Text": "复制 ID"
+    },
+    {
+      "Key": "FX_EffectList_Copy_Id_TT",
+      "Text": "将效果ID复制到剪贴板（如果有多项效果，每行一个）。"
+    },
+    {
+      "Key": "FX_EffectList_Reload",
+      "Text": "重新加载特效"
+    },
+    {
+      "Key": "FX_EffectList_Reload_TT",
+      "Text": "丢弃此效果未保存的更改，并从项目的文件重新加载它。这将清除撤销历史记录。"
+    },
+    {
+      "Key": "FX_EffectTree_Slots",
+      "Text": "插槽"
+    },
+    {
+      "Key": "FX_EffectTree_Slots_TT",
+      "Text": "配置中的固定动作槽位（属性、变形、移动、发射器、形状、扩散、外观等）。为某个槽位选择一种动作类型，或清除可能为空 olan槽位。"
+    },
+    {
+      "Key": "FX_EffectTree_Slots_None_TT",
+      "Text": "此配置类型没有固定槽位。"
+    },
+    {
+      "Key": "FX_EffectTree_Slot_Empty",
+      "Text": "（空）"
+    },
+    {
+      "Key": "FX_EffectTree_Slot_Example_TT",
+      "Text": "将插槽设置为此操作，从{0}复制作为起点（其值使用此游戏的布局）。\n\n{1}"
+    },
+    {
+      "Key": "FX_EffectTree_Slot_No_Example_TT",
+      "Text": "该项目的任何效果都没有此动作，因此没有起始布局。"
+    },
+    {
+      "Key": "FX_EffectTree_Slot_Scanning_TT",
+      "Text": "正在项目的特效中搜索此动作的示例..."
+    },
+    {
+      "Key": "FX_EffectTree_Slot_Clear",
+      "Text": "清除槽位"
+    },
+    {
+      "Key": "FX_EffectTree_Slot_Clear_TT",
+      "Text": "保持该槽位为空，就像原版游戏对未使用的槽位所做的那样。"
+    },
+    {
+      "Key": "FX_Check_Slot_Wrong",
+      "Text": "配置 {0}：{1} 位于插槽 {2} 中，但应位于插槽 {3} 中。"
+    },
+    {
+      "Key": "FX_Check_Slot_Empty",
+      "Text": "配置 {0}：槽位 {1} 不能为空。"
+    },
+    {
+      "Key": "FX_Check_Slot_Extra",
+      "Text": "配置 {0}：在 {2} 处的 {1} 超过了配置的最后一个插槽。"
+    },
+    {
+      "Key": "FX_EffectList_Delete_External",
+      "Text": "被 {0} 个 TAE 事件或地图对象使用：{1}"
+    },
+    {
+      "Key": "FX_ToolWindow_View_Toggle_Search",
+      "Text": "搜索"
+    },
+    {
+      "Key": "FX_ToolWindow_View_Toggle_References",
+      "Text": "引用"
+    },
+    {
+      "Key": "FX_ToolWindow_View_Toggle_Resources",
+      "Text": "资源"
+    },
+    {
+      "Key": "FX_ReferencesTool_Header",
+      "Text": "引用"
+    },
+    {
+      "Key": "FX_ReferencesTool_Hint",
+      "Text": "选择的效果用于什么，以及它的起始状态是什么。点击条目以在编辑器中打开它。"
+    },
+    {
+      "Key": "FX_ReferencesTool_No_Effect",
+      "Text": "在效果列表中选择一个效果。"
+    },
+    {
+      "Key": "FX_ReferencesTool_Effects_Header",
+      "Text": "启动来源"
+    },
+    {
+      "Key": "FX_ReferencesTool_Effects_Header_TT",
+      "Text": "通过代理节点启动此效果（已加载的效果包含其未保存的编辑内容）。"
+    },
+    {
+      "Key": "FX_ReferencesTool_Scan_Effects_TT",
+      "Text": "读取每个效果一次，以找出哪些效果开始哪些（需要几秒钟）。"
+    },
+    {
+      "Key": "FX_ReferencesTool_Starts_Header",
+      "Text": "开始"
+    },
+    {
+      "Key": "FX_ReferencesTool_Starts_Header_TT",
+      "Text": "此特效通过其 Proxy 节点启动的特效。"
+    },
+    {
+      "Key": "FX_ReferencesTool_Params_Header",
+      "Text": "参数"
+    },
+    {
+      "Key": "FX_ReferencesTool_Params_Header_TT",
+      "Text": "参数行中，其效果字段（元数据中标记为ParticleAlias）包含此效果的唯一标识。"
+    },
+    {
+      "Key": "FX_ReferencesTool_External_Header",
+      "Text": "时间动作与地图"
+    },
+    {
+      "Key": "FX_ReferencesTool_External_Header_TT",
+      "Text": "将元标签作为效果的参数化的 TAE 事件（如 SpawnFFX 等），以及具有效果字段的地图对象。通过扫描每次行动和地图来发现它们；结果会随项目一起保存。"
+    },
+    {
+      "Key": "FX_ReferencesTool_External_Unavailable",
+      "Text": "此项目未加载 Time Act 和地图数据。"
+    },
+    {
+      "Key": "FX_ReferencesTool_External_Not_Scanned",
+      "Text": "尚未扫描。每次行动和地图时都进行扫描以查找它们。"
+    },
+    {
+      "Key": "FX_ReferencesTool_External_Status",
+      "Text": "扫描到 {0}：在 {2} 个时间动作源和地图中使用了 {1} 次效果。"
+    },
+    {
+      "Key": "FX_ReferencesTool_External_Stale",
+      "Text": "项目中的某个时间动作或地图自上次扫描以来已被保存。再次扫描以确保无误。"
+    },
+    {
+      "Key": "FX_ReferencesTool_No_Command",
+      "Text": "无法从此处打开资产 Time Act。请在 Time Act 编辑器中打开该资产。"
+    },
+    {
+      "Key": "FX_ReferencesTool_Scan",
+      "Text": "扫描时间生效的地图"
+    },
+    {
+      "Key": "FX_ReferencesTool_Rescan",
+      "Text": "重新扫描"
+    },
+    {
+      "Key": "FX_ReferencesTool_Scan_TT",
+      "Text": "在后台读取每个角色和资产的时间动作以及每张地图的保存版本。这可能需要几分钟时间。结果会保存在项目中，以便后续使用。"
+    },
+    {
+      "Key": "FX_ReferencesTool_Scanning",
+      "Text": "正在扫描 {0} / {1}：{2}"
+    },
+    {
+      "Key": "FX_ReferencesTool_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "FX_ReferencesTool_Cancel_TT",
+      "Text": "停止扫描。如果之前有结果，则保留它。"
+    },
+    {
+      "Key": "FX_References_Scanned",
+      "Text": "[FX Editor] 在 {1} 个时间行动源和地图中发现了 {0} 个效果使用。"
+    },
+    {
+      "Key": "FX_References_Failed",
+      "Text": "[FX Editor] 时间动作和地图扫描失败。"
+    },
+    {
+      "Key": "FX_References_Failed_Source",
+      "Text": "[FX 编辑器] 无法扫描 {0}。"
+    },
+    {
+      "Key": "FX_References_Failed_Load",
+      "Text": "[FX Editor] 无法读取来自{0}的保存引用。"
+    },
+    {
+      "Key": "FX_References_Failed_Save",
+      "Text": "[FX Editor] 无法保存对 {0} 的引用。"
+    },
+    {
+      "Key": "FX_ResourcesTool_Header",
+      "Text": "资源"
+    },
+    {
+      "Key": "FX_ResourcesTool_Hint",
+      "Text": "所选特效使用的纹理和模型，以及游戏查找它们的位置。"
+    },
+    {
+      "Key": "FX_ResourcesTool_List_Header",
+      "Text": "纹理和模型"
+    },
+    {
+      "Key": "FX_ResourcesTool_List_Header_TT",
+      "Text": "每种资源及其使用的操作。将鼠标悬停在资源上以查看包含它的绑定器。"
+    },
+    {
+      "Key": "FX_ResourcesTool_Summary",
+      "Text": "{0} 资源：{1} 没有在音效绑定器中，{2} 仅存在于绑定器中，此效果不在其中。"
+    },
+    {
+      "Key": "FX_ResourcesTool_Kind_texture",
+      "Text": "纹理"
+    },
+    {
+      "Key": "FX_ResourcesTool_Kind_model",
+      "Text": "模型"
+    },
+    {
+      "Key": "FX_ResourcesTool_Kind_anibnd",
+      "Text": "动画"
+    },
+    {
+      "Key": "FX_ResourcesTool_Missing",
+      "Text": "没有音效绑定器将其保留"
+    },
+    {
+      "Key": "FX_ResourcesTool_Elsewhere",
+      "Text": "（仅在其他绑定文件中：它显示其中一个是否已加载）"
+    },
+    {
+      "Key": "FX_ResourcesTool_File",
+      "Text": "{0}，位于 {1} 个绑定文件中"
+    },
+    {
+      "Key": "FX_ResourcesTool_Select_Action",
+      "Text": "选择动作"
+    },
+    {
+      "Key": "FX_ResourcesTool_Select_Action_TT",
+      "Text": "在效果树中选择第一个使用此资源的动作。"
+    },
+    {
+      "Key": "FX_ResourcesTool_Users",
+      "Text": "使用效果"
+    },
+    {
+      "Key": "FX_ResourcesTool_Users_TT",
+      "Text": "在特效列表中列出使用此纹理或模型的所有特效（“使用资源”筛选器）。"
+    },
+    {
+      "Key": "FX_ResourcesTool_Pending_Header",
+      "Text": "导入的，未保存"
+    },
+    {
+      "Key": "FX_ResourcesTool_Pending_Header_TT",
+      "Text": "在动作检查器中导入的纹理和模型。下一次保存会将它们写入列出的绑定文件中。"
+    },
+    {
+      "Key": "FX_ResourcesTool_Pending_New",
+      "Text": "(新)"
+    },
+    {
+      "Key": "FX_ResourcesTool_Pending_Replaces",
+      "Text": "（替换现有文件）"
+    },
+    {
+      "Key": "FX_ResourcesTool_Pending_Remove",
+      "Text": "移除"
+    },
+    {
+      "Key": "FX_ResourcesTool_Pending_Remove_TT",
+      "Text": "丢弃此导入文件。绑定器保留它们拥有的文件，而设置为其ID的插槽则保留该ID。"
+    },
+    {
+      "Key": "FX_SearchTool_Header",
+      "Text": "搜索"
+    },
+    {
+      "Key": "FX_SearchTool_Hint",
+      "Text": "按类型、数值及其范围，或它们使用的纹理或模型来查找所有效果。点击结果以打开其对应的操作。"
+    },
+    {
+      "Key": "FX_SearchTool_Action_Header",
+      "Text": "动作"
+    },
+    {
+      "Key": "FX_SearchTool_Action_Header_TT",
+      "Text": "需要查看哪些操作。"
+    },
+    {
+      "Key": "FX_SearchTool_Action_Hint",
+      "Text": "输入ID或名称，例如603或Billboard"
+    },
+    {
+      "Key": "FX_SearchTool_Action_TT",
+      "Text": "一个数字与动作类型完全匹配；文本与动作名称的一部分匹配。留空则匹配所有动作。"
+    },
+    {
+      "Key": "FX_SearchTool_Value_Header",
+      "Text": "值"
+    },
+    {
+      "Key": "FX_SearchTool_Value_Header_TT",
+      "Text": "按名称指定动作的字段、属性或列表。"
+    },
+    {
+      "Key": "FX_SearchTool_Value_Hint",
+      "Text": "名称，例如颜色或速度"
+    },
+    {
+      "Key": "FX_SearchTool_Value_TT",
+      "Text": "值模式名称的一部分。当存储此类值时，该操作匹配（并且，如果范围存在，值中包含数字）。"
+    },
+    {
+      "Key": "FX_SearchTool_Range",
+      "Text": "在范围内"
+    },
+    {
+      "Key": "FX_SearchTool_Range_TT",
+      "Text": "仅匹配包含介于两个限值之间数值的值：字段的分量、常量或任意曲线关键帧的值。"
+    },
+    {
+      "Key": "FX_SearchTool_Range_Values_TT",
+      "Text": "在动作检查器的显示单位中，匹配的最低值和最高值。"
+    },
+    {
+      "Key": "FX_SearchTool_Resource_Header",
+      "Text": "资源"
+    },
+    {
+      "Key": "FX_SearchTool_Resource_Header_TT",
+      "Text": "仅使用此纹理或模型ID的操作。"
+    },
+    {
+      "Key": "FX_SearchTool_Resource_TT",
+      "Text": "纹理或模型 ID（s88610 对应 88610）。0 匹配任意项。"
+    },
+    {
+      "Key": "FX_SearchTool_Scope_Header",
+      "Text": "范围"
+    },
+    {
+      "Key": "FX_SearchTool_Scope_Header_TT",
+      "Text": "要搜索哪些效果。"
+    },
+    {
+      "Key": "FX_SearchTool_Changed_Only",
+      "Text": "仅更改效果"
+    },
+    {
+      "Key": "FX_SearchTool_Changed_Only_TT",
+      "Text": "仅限项目中已更改的特效：已修改、已添加、未保存或绑定文件有更改。"
+    },
+    {
+      "Key": "FX_SearchTool_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "FX_SearchTool_Actions_Header_TT",
+      "Text": "开始或清除搜索。"
+    },
+    {
+      "Key": "FX_SearchTool_Search",
+      "Text": "搜索"
+    },
+    {
+      "Key": "FX_SearchTool_Search_TT",
+      "Text": "搜索背景中的所有效果（已加载的效果以当前状态进行搜索）。"
+    },
+    {
+      "Key": "FX_SearchTool_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "FX_SearchTool_Clear_TT",
+      "Text": "清除输入和结果。"
+    },
+    {
+      "Key": "FX_SearchTool_Cancel_TT",
+      "Text": "停止搜索。保留目前已找到的结果。"
+    },
+    {
+      "Key": "FX_SearchTool_Progress",
+      "Text": "{0} / {1} 效果，找到 {2} 个"
+    },
+    {
+      "Key": "FX_SearchTool_Results_Header",
+      "Text": "结果"
+    },
+    {
+      "Key": "FX_SearchTool_Results_Header_TT",
+      "Text": "每个匹配动作：其效果、节点路径、配置和名称，以及匹配的值。"
+    },
+    {
+      "Key": "FX_SearchTool_Searching",
+      "Text": "正在搜索..."
+    },
+    {
+      "Key": "FX_SearchTool_Count",
+      "Text": "找到 {0} 个。"
+    },
+    {
+      "Key": "FX_SearchTool_Count_Truncated",
+      "Text": "找到{0}；搜索在{1}处停止。缩小搜索范围以查看其余内容。"
+    },
+    {
+      "Key": "FX_EffectList_Targets",
+      "Text": "{0} 效果被选中"
+    },
+    {
+      "Key": "FX_EffectList_Filter_TT",
+      "Text": "这影响了列表的显示，除了搜索功能之外。"
+    },
+    {
+      "Key": "FX_EffectList_Filter_All",
+      "Text": "所有特效"
+    },
+    {
+      "Key": "FX_EffectList_Filter_All_TT",
+      "Text": "每个效果。"
+    },
+    {
+      "Key": "FX_EffectList_Filter_Modified",
+      "Text": "已修改"
+    },
+    {
+      "Key": "FX_EffectList_Filter_Modified_TT",
+      "Text": "保存副本与游戏中的效果不同的效果。"
+    },
+    {
+      "Key": "FX_EffectList_Filter_Added",
+      "Text": "已添加"
+    },
+    {
+      "Key": "FX_EffectList_Filter_Added_TT",
+      "Text": "游戏中没有的效果：在编辑器中创建或项目添加的。"
+    },
+    {
+      "Key": "FX_EffectList_Filter_Unsaved",
+      "Text": "未保存"
+    },
+    {
+      "Key": "FX_EffectList_Filter_Unsaved_TT",
+      "Text": "编辑或绑定更改的效果尚未保存。"
+    },
+    {
+      "Key": "FX_EffectList_Filter_Favorites",
+      "Text": "收藏"
+    },
+    {
+      "Key": "FX_EffectList_Filter_Favorites_TT",
+      "Text": "标记为收藏的效果（保留在项目中）。"
+    },
+    {
+      "Key": "FX_EffectList_Filter_Recent",
+      "Text": "最近"
+    },
+    {
+      "Key": "FX_EffectList_Filter_Recent_TT",
+      "Text": "本次会话中最最近选择的效果，最新优先。"
+    },
+    {
+      "Key": "FX_EffectList_Filter_UsesResource",
+      "Text": "使用资源"
+    },
+    {
+      "Key": "FX_EffectList_Filter_UsesResource_TT",
+      "Text": "使用以指定数字开头的ID的纹理或模型进行绘制的效果。首次使用时会扫描所有效果。"
+    },
+    {
+      "Key": "FX_EffectList_Filter_Problems",
+      "Text": "问题"
+    },
+    {
+      "Key": "FX_EffectList_Filter_Problems_TT",
+      "Text": "在最后一次项目检查中发现问题的效果。"
+    },
+    {
+      "Key": "FX_EffectList_Resource_Hint",
+      "Text": "例如 88610"
+    },
+    {
+      "Key": "FX_EffectList_Resource_TT",
+      "Text": "纹理或模型ID（s88610或88610）。列出使用以该ID开头的ID的效果。"
+    },
+    {
+      "Key": "FX_EffectList_Scanning",
+      "Text": "扫描效果({0} / {1})..."
+    },
+    {
+      "Key": "FX_EffectList_Scan_Needed",
+      "Text": "需要扫描所有效果。"
+    },
+    {
+      "Key": "FX_EffectList_Scan",
+      "Text": "扫描特效"
+    },
+    {
+      "Key": "FX_EffectList_None",
+      "Text": "（无）"
+    },
+    {
+      "Key": "FX_EffectList_More",
+      "Text": "...以及另外 {0} 项"
+    },
+    {
+      "Key": "FX_EffectList_Missing_Effect",
+      "Text": "{0}（缺失）"
+    },
+    {
+      "Key": "FX_EffectList_Close",
+      "Text": "关闭"
+    },
+    {
+      "Key": "FX_EffectList_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "FX_EffectList_New_Id",
+      "Text": "特效 ID"
+    },
+    {
+      "Key": "FX_EffectList_Leaving_Binder",
+      "Text": "在保存时从{0}中移除"
+    },
+    {
+      "Key": "FX_EffectList_Joining_Binder",
+      "Text": "在保存时添加到{0}"
+    },
+    {
+      "Key": "FX_EffectList_Vanilla_Modified",
+      "Text": "修改版：与游戏的副本不同"
+    },
+    {
+      "Key": "FX_EffectList_Vanilla_Added",
+      "Text": "已添加：游戏中不存在此特效"
+    },
+    {
+      "Key": "FX_EffectList_Duplicate",
+      "Text": "复制到新ID"
+    },
+    {
+      "Key": "FX_EffectList_Duplicate_TT",
+      "Text": "将此效果连同未保存的编辑内容，复制到您选择的新ID中的绑定文件中。文件在保存时添加。"
+    },
+    {
+      "Key": "FX_EffectList_Duplicate_Explain",
+      "Text": "一个带有新ID的{0}副本。保存时会将其添加到每个勾选的绑定中（附带资源列表，每个绑定保留一个资源）。"
+    },
+    {
+      "Key": "FX_EffectList_Duplicate_Binders",
+      "Text": "绑定文件"
+    },
+    {
+      "Key": "FX_EffectList_Duplicate_Confirm",
+      "Text": "复制"
+    },
+    {
+      "Key": "FX_EffectList_Duplicate_Done",
+      "Text": "在{2}绑定器中将{0}重复作为{1}。它已写入存档中。"
+    },
+    {
+      "Key": "FX_EffectList_Binders",
+      "Text": "文件夹..."
+    },
+    {
+      "Key": "FX_EffectList_Binders_TT",
+      "Text": "选择哪个音效绑定器包含此效果。效果仅从游戏中已加载的绑定器播放，因此将其添加到使用该效果的角色、地图或对象的绑定器中。文件在保存时添加或移除。"
+    },
+    {
+      "Key": "FX_EffectList_Binders_Explain",
+      "Text": "包含 {0} 的绑定文件。勾选绑定文件可将特效添加到其中；取消勾选可移除特效。保存前不会有任何更改。"
+    },
+    {
+      "Key": "FX_EffectList_Binders_Explain_Many",
+      "Text": "持有{0}所选效果的绑定器。勾选的绑定器会获得所有效果，未勾选的则不会获得任何效果。带有计数标记的绑定器会保留每个效果的原状，直到你点击它。"
+    },
+    {
+      "Key": "FX_EffectList_Binders_Some",
+      "Text": "{0} 的 {1}"
+    },
+    {
+      "Key": "FX_EffectList_Binders_None",
+      "Text": "某个效果必须至少保留在一个绑定器中。若想将其从所有地方移除，请使用“删除效果”。"
+    },
+    {
+      "Key": "FX_EffectList_Binders_Kept",
+      "Text": "{0} 已保留在其绑定文件中：一个特效必须至少保留在一个绑定文件中。"
+    },
+    {
+      "Key": "FX_EffectList_Binder_Search",
+      "Text": "过滤绑定器"
+    },
+    {
+      "Key": "FX_EffectList_Delete",
+      "Text": "删除效果"
+    },
+    {
+      "Key": "FX_EffectList_Delete_TT",
+      "Text": "在保存时从每个绑定中移除效果。在保存之前或之后，撤销操作会恢复该效果。"
+    },
+    {
+      "Key": "FX_EffectList_Delete_Explain",
+      "Text": "删除 {0} 个特效？保存时会从所有绑定文件中移除其文件。仍使用它们的内容列在下方，并将引用不再存在的特效。"
+    },
+    {
+      "Key": "FX_EffectList_Delete_Binders",
+      "Text": "在{0}个文件夹中"
+    },
+    {
+      "Key": "FX_EffectList_Delete_Started_By",
+      "Text": "由 {0} 个效果启动：{1}"
+    },
+    {
+      "Key": "FX_EffectList_Delete_Params",
+      "Text": "被 {0} 个参数字段使用：{1}"
+    },
+    {
+      "Key": "FX_EffectList_Delete_Confirm",
+      "Text": "删除"
+    },
+    {
+      "Key": "FX_EffectList_Delete_Done",
+      "Text": "已删除 {0} 个特效。保存时会移除其文件。"
+    },
+    {
+      "Key": "FX_EffectList_Change_Id",
+      "Text": "更改 ID"
+    },
+    {
+      "Key": "FX_EffectList_Change_Id_TT",
+      "Text": "将此效果移动到同一绑定器中的新ID，并且，如果愿意，将每个以该新ID开始的效果都指向该新ID。"
+    },
+    {
+      "Key": "FX_EffectList_Change_Id_Explain",
+      "Text": "{0} 移动到其 {1} 绑定器中的新 ID。保存时，旧文件被移除，新文件被添加。"
+    },
+    {
+      "Key": "FX_EffectList_Change_Id_Proxies",
+      "Text": "将启动它的 {0} 个特效指向新 ID"
+    },
+    {
+      "Key": "FX_EffectList_Change_Id_Params",
+      "Text": "{0} 参数字段保留旧的ID且未更改。点击其中一个以打开："
+    },
+    {
+      "Key": "FX_EffectList_Change_Id_Alias",
+      "Text": "别名通过ID保留，因此旧的ID的别名仍与旧ID相关联。"
+    },
+    {
+      "Key": "FX_EffectList_Change_Id_Confirm",
+      "Text": "更改 ID"
+    },
+    {
+      "Key": "FX_EffectList_Change_Id_Done",
+      "Text": "已将 {0} 移至 {1}，并更新了其他特效中的 {2} 处调用。"
+    },
+    {
+      "Key": "FX_EffectList_Revert",
+      "Text": "恢复至原版状态"
+    },
+    {
+      "Key": "FX_EffectList_Revert_TT",
+      "Text": "将效果的内容替换为游戏的副本。这是正常的编辑操作：可以撤销，或者保存以保持原样。绑定更改不会撤销。"
+    },
+    {
+      "Key": "FX_EffectList_Revert_None_TT",
+      "Text": "效果与游戏的副本一致，且没有未保存的编辑。"
+    },
+    {
+      "Key": "FX_EffectList_Revert_Done",
+      "Text": "已将 {0} 个特效恢复为游戏版本。"
+    },
+    {
+      "Key": "FX_EffectList_Compare_Vanilla",
+      "Text": "与原版进行比较"
+    },
+    {
+      "Key": "FX_EffectList_Compare_Vanilla_TT",
+      "Text": "列出所有与游戏副本中的此效果不同的数值。"
+    },
+    {
+      "Key": "FX_EffectList_Compare_Vanilla_Label",
+      "Text": "原版"
+    },
+    {
+      "Key": "FX_EffectList_Compare_With",
+      "Text": "与...对比"
+    },
+    {
+      "Key": "FX_EffectList_Compare_With_TT",
+      "Text": "列出此特效与另一个特效之间所有不同的值。"
+    },
+    {
+      "Key": "FX_EffectList_Compare_With_Explain",
+      "Text": "将 {0} 与效果ID进行比较："
+    },
+    {
+      "Key": "FX_EffectList_Compare_Pair",
+      "Text": "比较这两个"
+    },
+    {
+      "Key": "FX_EffectList_Compare_Pair_TT",
+      "Text": "列出两个选定的效果之间不同的所有值。"
+    },
+    {
+      "Key": "FX_EffectList_Compare",
+      "Text": "比较"
+    },
+    {
+      "Key": "FX_EffectList_Compare_Title",
+      "Text": "比较 {0} 和 {1}"
+    },
+    {
+      "Key": "FX_EffectList_Compare_Same",
+      "Text": "没有差异。"
+    },
+    {
+      "Key": "FX_EffectList_Compare_Count",
+      "Text": "{0} 差异"
+    },
+    {
+      "Key": "FX_EffectList_Compare_Filter",
+      "Text": "按位置筛选"
+    },
+    {
+      "Key": "FX_EffectList_Compare_Note",
+      "Text": "节点根据它们在树中的位置进行匹配，因为游戏会引用它们，所以早期添加的节点会显示为对后期节点的更改。数值以整数形式显示，当可能时，浮点数也会显示。"
+    },
+    {
+      "Key": "FX_EffectList_Compare_Where",
+      "Text": "在哪里"
+    },
+    {
+      "Key": "FX_EffectList_Compare_Absent",
+      "Text": "（缺席）"
+    },
+    {
+      "Key": "FX_EffectList_Used_By",
+      "Text": "使用方"
+    },
+    {
+      "Key": "FX_EffectList_Used_By_TT",
+      "Text": "通过代理节点启动此效果的效果，以及保存其ID的参数字段。点击其中一个即可进入。TAE事件和地图部分未被搜索。"
+    },
+    {
+      "Key": "FX_EffectList_Used_By_Effects",
+      "Text": "效果"
+    },
+    {
+      "Key": "FX_EffectList_Used_By_Params",
+      "Text": "参数"
+    },
+    {
+      "Key": "FX_EffectList_Params_Unavailable",
+      "Text": "参数未加载。"
+    },
+    {
+      "Key": "FX_EffectList_Rescan_Params",
+      "Text": "重新扫描参数"
+    },
+    {
+      "Key": "FX_EffectList_Rescan_Params_TT",
+      "Text": "重新读取参数。上次扫描后所做的参数编辑，必须重新读取才能显示。"
+    },
+    {
+      "Key": "FX_EffectList_Starts",
+      "Text": "开始"
+    },
+    {
+      "Key": "FX_EffectList_Starts_TT",
+      "Text": "这一项通过其代理节点开始生效。点击其中一个即可进入。"
+    },
+    {
+      "Key": "FX_EffectList_Favorite",
+      "Text": "添加到收藏夹"
+    },
+    {
+      "Key": "FX_EffectList_Unfavorite",
+      "Text": "从收藏夹中移除"
+    },
+    {
+      "Key": "FX_EffectList_Favorite_TT",
+      "Text": "收藏项用星号标记，并通过收藏项过滤器列出。它们与项目一起保存。"
+    },
+    {
+      "Key": "FX_EffectList_Edit_Alias",
+      "Text": "编辑别名"
+    },
+    {
+      "Key": "FX_EffectList_Edit_Alias_TT",
+      "Text": "将此效果命名为“此效果”。该名称会立即保存到项目的“粒子”别名中，因此其他编辑器会在其效果字段中显示它。"
+    },
+    {
+      "Key": "FX_EffectList_Alias_Explain",
+      "Text": "{0} 的别名。留空可移除项目别名。"
+    },
+    {
+      "Key": "FX_EffectList_Alias_Save",
+      "Text": "保存"
+    },
+    {
+      "Key": "FX_EffectList_Export",
+      "Text": "导出 {0}"
+    },
+    {
+      "Key": "FX_EffectList_Export_Many",
+      "Text": "将 {0} 文件导出到文件夹中"
+    },
+    {
+      "Key": "FX_EffectList_Export_TT",
+      "Text": "将效果写入{0}文件，包括未保存的编辑内容，以便分享或作为备份保存。"
+    },
+    {
+      "Key": "FX_EffectList_Export_Done",
+      "Text": "已将 {0} 导出到 {1}。"
+    },
+    {
+      "Key": "FX_EffectList_Export_Done_Many",
+      "Text": "将 {0} 个效果导出到 {1}。"
+    },
+    {
+      "Key": "FX_EffectList_Export_Failed",
+      "Text": "无法将 {0} 导出到 {1}。"
+    },
+    {
+      "Key": "FX_EffectList_Import",
+      "Text": "导入 {0}"
+    },
+    {
+      "Key": "FX_EffectList_Import_TT",
+      "Text": "将 {0} 文件读入项目，可在所选绑定文件中创建新特效，或覆盖现有特效的内容。"
+    },
+    {
+      "Key": "FX_EffectList_Import_Explain",
+      "Text": "导入 {0}。"
+    },
+    {
+      "Key": "FX_EffectList_Import_Version",
+      "Text": "该文件是{0}效果，但本项目使用{1}。可能无法正确读取或播放。"
+    },
+    {
+      "Key": "FX_EffectList_Import_Replace",
+      "Text": "替换现有效果的内容"
+    },
+    {
+      "Key": "FX_EffectList_Import_Replace_Explain",
+      "Text": "{0} 保留其绑定文件，其内容将替换为文件中的内容。可通过撤销恢复。"
+    },
+    {
+      "Key": "FX_EffectList_Import_Confirm",
+      "Text": "导入"
+    },
+    {
+      "Key": "FX_EffectList_Import_Done",
+      "Text": "将 {0} 导入为 {1}。它已写入存档中。"
+    },
+    {
+      "Key": "FX_EffectList_Import_Failed",
+      "Text": "无法将 {0} 读取为 {1} 效果文件。"
+    },
+    {
+      "Key": "FX_EffectList_Import_Format",
+      "Text": "该文件是{0}效果，但本项目使用{1}，因此无法在此处使用。"
+    },
+    {
+      "Key": "FX_EffectList_Versions_TT",
+      "Text": "此 ID 在不同绑定文件中保存着不同的特效（版本）。每个版本保留各自的绑定文件，因此无法同时更改所有版本的绑定文件和 ID。"
+    },
+    {
+      "Key": "FX_EffectList_Project_Check",
+      "Text": "项目检查"
+    },
+    {
+      "Key": "FX_EffectList_Project_Check_TT",
+      "Text": "检查项目所更改的每一个效果（修改、添加、未保存或带有绑定更改），以查找结构问题、缺失的纹理和模型，以及未绑定中的效果。"
+    },
+    {
+      "Key": "FX_EffectList_Project_Check_Explain",
+      "Text": "点击问题以打开该节点的效果。只有当没有音效绑定器持有纹理时才会报告纹理，因为效果可以使用来自其他已加载绑定器的纹理。"
+    },
+    {
+      "Key": "FX_EffectList_Project_Check_Summary",
+      "Text": "已检查 {0} 个已更改特效：{2} 个特效中存在 {1} 个问题。"
+    },
+    {
+      "Key": "FX_EffectList_Project_Check_Run",
+      "Text": "再次检查"
+    },
+    {
+      "Key": "FX_EffectList_Project_Check_Clean",
+      "Text": "未发现问题。"
+    },
+    {
+      "Key": "FX_EffectList_Project_Check_Effect",
+      "Text": "效果"
+    },
+    {
+      "Key": "FX_EffectList_Project_Check_Problem",
+      "Text": "问题"
+    },
+    {
+      "Key": "FX_ProjectCheck_Unreadable",
+      "Text": "无法读取此特效。"
+    },
+    {
+      "Key": "FX_ProjectCheck_Resource_Missing",
+      "Text": "使用了{0}，该元素没有对应的音效绑定器。"
+    },
+    {
+      "Key": "FX_ProjectCheck_No_Binder",
+      "Text": "该效果未存储在绑定文件中。"
+    },
+    {
+      "Key": "FX_Favorites_Failed_Load",
+      "Text": "无法读取来自{0}的偏好效果。"
+    },
+    {
+      "Key": "FX_Favorites_Failed_Save",
+      "Text": "无法将收藏的特效保存到 {0}。"
+    },
+    {
+      "Key": "FX_Data_Save_Removals",
+      "Text": "从绑定文件中移除{0}效果文件。"
+    },
+    {
+      "Key": "FX_Data_Saved_Table",
+      "Text": "{0}中的效果表：添加了{1}条记录，删除了{2}条记录。"
+    },
+    {
+      "Key": "FX_Data_Failed_Table",
+      "Text": "无法读取{1}中的效果表{0}。它保持不变。"
+    },
+    {
+      "Key": "FX_Unsaved_Removal",
+      "Text": "移除 {0}"
+    },
+    {
+      "Key": "FX_EffectTree_Header",
+      "Text": "特效树"
+    },
+    {
+      "Key": "FX_EffectTree_Header_TT",
+      "Text": "该效果的状态和节点树。每个节点运行其选择的配置状态，每个配置列出了使用该效果的状态。"
+    },
+    {
+      "Key": "FX_EffectTree_No_Effect",
+      "Text": "未选择任何效果。"
+    },
+    {
+      "Key": "FX_EffectTree_States",
+      "Text": "状态（{0}）"
+    },
+    {
+      "Key": "FX_EffectTree_State",
+      "Text": "状态 {0}"
+    },
+    {
+      "Key": "FX_EffectTree_Config_States",
+      "Text": "({0} 状态)"
+    },
+    {
+      "Key": "FX_EffectTree_Config_Unused",
+      "Text": "未使用"
+    },
+    {
+      "Key": "FX_EffectTree_Visibility_TT",
+      "Text": "在播放时显示或隐藏此节点及其所有子节点。Alt+单击可仅显示此节点的分支。隐藏的节点仍会运行，且可见性不会保存到文件中。"
+    },
+    {
+      "Key": "FX_EffectTree_Show",
+      "Text": "在播放中显示"
+    },
+    {
+      "Key": "FX_EffectTree_Hide",
+      "Text": "在播放中隐藏"
+    },
+    {
+      "Key": "FX_EffectTree_Solo",
+      "Text": "单独"
+    },
+    {
+      "Key": "FX_EffectTree_Solo_TT",
+      "Text": "在播放时仅显示此节点的分支，并隐藏其他所有分支。Alt+单击眼睛图标也有同样效果。"
+    },
+    {
+      "Key": "FX_EffectTree_Show_All_TT",
+      "Text": "在播放中显示每个节点。"
+    },
+    {
+      "Key": "FX_EffectTree_Hide_All_TT",
+      "Text": "在播放中隐藏根的所有分支。再次显示某个分支会显示整个分支。"
+    },
+    {
+      "Key": "FX_EffectTree_Duplicate",
+      "Text": "重复节点"
+    },
+    {
+      "Key": "FX_EffectTree_Duplicate_TT",
+      "Text": "在所选节点之后添加其副本，包含其配置、动作和子节点。"
+    },
+    {
+      "Key": "FX_EffectTree_Delete",
+      "Text": "删除节点"
+    },
+    {
+      "Key": "FX_EffectTree_Delete_TT",
+      "Text": "移除所选节点及其下方的所有内容。根节点不能被移除。"
+    },
+    {
+      "Key": "FX_EffectTree_Copy",
+      "Text": "复制节点"
+    },
+    {
+      "Key": "FX_EffectTree_Copy_TT",
+      "Text": "复制此节点及其所有子节点，可粘贴到此特效或同一游戏的另一个特效中。"
+    },
+    {
+      "Key": "FX_EffectTree_Cut",
+      "Text": "切割节点"
+    },
+    {
+      "Key": "FX_EffectTree_Cut_TT",
+      "Text": "复制该节点及其下方的所有内容，然后将其移除。"
+    },
+    {
+      "Key": "FX_EffectTree_Paste_After",
+      "Text": "粘贴在之后"
+    },
+    {
+      "Key": "FX_EffectTree_Paste_After_TT",
+      "Text": "将复制的节点（来自 {0}）粘贴到此节点之后，作为其同级节点。"
+    },
+    {
+      "Key": "FX_EffectTree_Paste_Child",
+      "Text": "粘贴为子节点"
+    },
+    {
+      "Key": "FX_EffectTree_Paste_Child_TT",
+      "Text": "将复制的节点（来自{0}）粘贴为该节点的最后一个子节点。"
+    },
+    {
+      "Key": "FX_EffectTree_Paste_Empty",
+      "Text": "没有节点被复制。"
+    },
+    {
+      "Key": "FX_EffectTree_Paste_Other_Game",
+      "Text": "副本来自 {0}。各游戏的动作布局不同，因此无法粘贴到此处。"
+    },
+    {
+      "Key": "FX_EffectTree_Paste_Fitted",
+      "Text": "[FX Editor] 从 {0} 粘贴而来。它有 {1} 种状态，此效果有 {2} 个，因此调整了 {3} 个状态配置映射。检查每个状态使用的是什么配置。"
+    },
+    {
+      "Key": "FX_EffectTree_Move_Up",
+      "Text": "向上移动"
+    },
+    {
+      "Key": "FX_EffectTree_Move_Down",
+      "Text": "向下移动"
+    },
+    {
+      "Key": "FX_EffectTree_Move_Lod_TT",
+      "Text": "在细节层次节点下，顺序即为细节层次：第一个子节点表示最详细的层次。"
+    },
+    {
+      "Key": "FX_EffectTree_Drag",
+      "Text": "移动 {0}"
+    },
+    {
+      "Key": "FX_EffectTree_Add_Template",
+      "Text": "从模板中添加"
+    },
+    {
+      "Key": "FX_EffectTree_Add_Template_TT",
+      "Text": "将已保存的模板添加为此节点的最后一个子节点。"
+    },
+    {
+      "Key": "FX_EffectTree_No_Templates",
+      "Text": "该游戏尚未保存任何模板。"
+    },
+    {
+      "Key": "FX_EffectTree_Remove_Template",
+      "Text": "移除模板"
+    },
+    {
+      "Key": "FX_EffectTree_Remove_Template_TT",
+      "Text": "将模板文件移动到模板文件夹内的 .archive 文件夹中。"
+    },
+    {
+      "Key": "FX_EffectTree_Save_Template",
+      "Text": "另存为模板"
+    },
+    {
+      "Key": "FX_EffectTree_Save_Template_TT",
+      "Text": "将节点及其下的所有内容保存为该项目的模板，位于：\n{0}"
+    },
+    {
+      "Key": "FX_EffectTree_Template_Name",
+      "Text": "模板名称："
+    },
+    {
+      "Key": "FX_EffectTree_Template_Exists",
+      "Text": "已经存在名为此的模板，将被替换。"
+    },
+    {
+      "Key": "FX_EffectTree_Frame",
+      "Text": "在视口中框选"
+    },
+    {
+      "Key": "FX_EffectTree_Frame_TT",
+      "Text": "调整视口以容纳此节点的当前粒子（若此节点不绘制粒子，则容纳整个特效）。需要启用“高亮所选”。"
+    },
+    {
+      "Key": "FX_EffectTree_Edit_Note",
+      "Text": "编辑说明："
+    },
+    {
+      "Key": "FX_EffectTree_Edit_Note_TT",
+      "Text": "为这个节点写一条注释。注释保存在项目中，不在效果文件中。"
+    },
+    {
+      "Key": "FX_EffectTree_Note_Hint",
+      "Text": "保留空位以移除注释。对于未保存更改的效果，当效果保存时才会写入注释。"
+    },
+    {
+      "Key": "FX_EffectTree_Save",
+      "Text": "保存"
+    },
+    {
+      "Key": "FX_EffectTree_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "FX_EffectTree_Open_Proxy",
+      "Text": "打开 {0}"
+    },
+    {
+      "Key": "FX_EffectTree_Open_Proxy_TT",
+      "Text": "选择这个代理节点启动的效果。"
+    },
+    {
+      "Key": "FX_EffectTree_Config_Duplicate",
+      "Text": "重复配置"
+    },
+    {
+      "Key": "FX_EffectTree_Config_Duplicate_TT",
+      "Text": "在节点的其他配置之后添加此配置的副本。除非您为状态分配使用，否则没有状态会使用它。"
+    },
+    {
+      "Key": "FX_EffectTree_Config_Delete",
+      "Text": "删除配置"
+    },
+    {
+      "Key": "FX_EffectTree_Config_Delete_TT",
+      "Text": "移除此配置。声明已使用此配置的状态切换为第一个配置。一个节点的唯一配置无法被移除。"
+    },
+    {
+      "Key": "FX_EffectTree_Config_Use_For",
+      "Text": "用于状态"
+    },
+    {
+      "Key": "FX_EffectTree_Config_Use_For_TT",
+      "Text": "使此配置处于运行状态。"
+    },
+    {
+      "Key": "FX_EffectTree_Config_No_Map_TT",
+      "Text": "此节点没有状态配置映射，因此始终使用其第一个配置。"
+    },
+    {
+      "Key": "FX_EffectTree_Action_Copy",
+      "Text": "复制动作"
+    },
+    {
+      "Key": "FX_EffectTree_Action_Copy_TT",
+      "Text": "复制此动作的值，以便粘贴到相同类型的另一个动作上。"
+    },
+    {
+      "Key": "FX_EffectTree_Action_Paste",
+      "Text": "覆盖粘贴"
+    },
+    {
+      "Key": "FX_EffectTree_Action_Paste_TT",
+      "Text": "用复制的动作（来自 {0}）替换此动作，包括其类型和所有值。"
+    },
+    {
+      "Key": "FX_EffectTree_Action_Paste_Empty",
+      "Text": "没有复制任何操作。"
+    },
+    {
+      "Key": "FX_EffectTree_Action_Paste_Slot",
+      "Text": "复制的动作只能替换相同类型的动作({0})。"
+    },
+    {
+      "Key": "FX_EffectTree_No_Matches",
+      "Text": "没有节点与搜索结果匹配。"
+    },
+    {
+      "Key": "FX_EffectTree_Inline_Proxy",
+      "Text": "内联代理"
+    },
+    {
+      "Key": "FX_EffectTree_Inline_Proxy_TT",
+      "Text": "将这个代理节点替换为其起始的节点的副本，这样你就可以在这里编辑它们。先列出内容，并列出任何会有所不同的情况。"
+    },
+    {
+      "Key": "FX_EffectTree_Inline_Refused_emitter",
+      "Text": "这个代理节点位于一个节点发射器之下，该发射器从其子节点中选择，因此其目标的节点无法进入其中。"
+    },
+    {
+      "Key": "FX_EffectTree_Inline_Refused_lod",
+      "Text": "此 Proxy 节点位于“细节层次”节点下，其中每个子节点代表一个层次，因此无法将其目标的节点移入其中。"
+    },
+    {
+      "Key": "FX_EffectTree_Inline_Refused_root",
+      "Text": "根节点无法内联。"
+    },
+    {
+      "Key": "FX_EffectTree_Inline_Confirm",
+      "Text": "将这个Proxy节点替换为{0}的{1}节点的副本？{0}本身不会发生变化。"
+    },
+    {
+      "Key": "FX_EffectTree_Inline_Same",
+      "Text": "它应该效果相同：该效果有一个状态，以相同的方式结束，并且具有相同的效果设置。"
+    },
+    {
+      "Key": "FX_EffectTree_Proxy_Diff_target-states",
+      "Text": "启动的特效具有多个状态。在此处的每个状态中，复制的节点都会运行其在该特效状态 0 中使用的配置，而该特效自身的状态变化会丢失。"
+    },
+    {
+      "Key": "FX_EffectTree_Proxy_Diff_target-conditions",
+      "Text": "起始效果的状态0条件与此效果不同（例如，它在自己的时间结束后结束）。它们被丢失了：当此效果结束时，复制的节点也会结束。"
+    },
+    {
+      "Key": "FX_EffectTree_Proxy_Diff_root-actions",
+      "Text": "该启动效果的根设置（终止模式、视距、初始模拟时间）与此效果不同。复制的节点使用此效果的设置。"
+    },
+    {
+      "Key": "FX_EffectTree_Proxy_Diff_state-timing",
+      "Text": "此效果有几种状态，且该节点并非直接位于根节点之下。新效果的状态时间从Proxy节点首次运行时开始，因此其状态变化可能晚于此效果的状态变化。"
+    },
+    {
+      "Key": "FX_EffectTree_Extract",
+      "Text": "提取为新特效"
+    },
+    {
+      "Key": "FX_EffectTree_Extract_TT",
+      "Text": "将此节点及其下的所有内容移动到一个新的效果中，从代理节点开始。保存时，新效果会添加到包含此效果的所有绑定器中。"
+    },
+    {
+      "Key": "FX_EffectTree_Extract_Explain",
+      "Text": "{0} 节点及其分支进入新的效果，该效果包含其状态及根设置。启动它的代理节点将替换原有节点。"
+    },
+    {
+      "Key": "FX_EffectTree_Extract_Id",
+      "Text": "新效果ID："
+    },
+    {
+      "Key": "FX_EffectTree_Extract_Taken",
+      "Text": "已存在具有此 ID 的特效。"
+    },
+    {
+      "Key": "FX_EffectTree_Extract_Binders",
+      "Text": "它将被添加到包含此效果的{0}绑定器中：{1}。其ffxreslist起始为此效果列表的副本。"
+    },
+    {
+      "Key": "FX_EffectTree_Extract_Confirm",
+      "Text": "提取"
+    },
+    {
+      "Key": "FX_EffectTree_Extract_Done",
+      "Text": "[FX Editor] 从 {1} 中提取了 {0}。它将被写入下一个存档中的 {2} 个绑定器中。"
+    },
+    {
+      "Key": "FX_EffectTree_Build_Starters",
+      "Text": "构建起始模板"
+    },
+    {
+      "Key": "FX_EffectTree_Build_Starters_TT",
+      "Text": "从本项目中的效果中最简单的示例创建每种类型的启动模板（每种出现类型、节点发射器、细节层次）。它们被保存为“Starter - ...”模板；再次构建会替换它们。"
+    },
+    {
+      "Key": "FX_EffectTree_Building_Starters",
+      "Text": "正在构建起始模板... {0} / {1}"
+    },
+    {
+      "Key": "FX_Template_Starters_Built",
+      "Text": "[FX Editor] 在 {1} 中构建了 {0} 个启动模板。"
+    },
+    {
+      "Key": "FX_Template_Starters_Failed",
+      "Text": "[FX 编辑器] 无法构建起始模板。"
+    },
+    {
+      "Key": "FX_EffectTree_State_Start",
+      "Text": "（开始）"
+    },
+    {
+      "Key": "FX_EffectTree_State_Previewed",
+      "Text": "（预览）"
+    },
+    {
+      "Key": "FX_EffectTree_State_Preview",
+      "Text": "预览此状态"
+    },
+    {
+      "Key": "FX_EffectTree_State_Preview_TT",
+      "Text": "在视口的调试形状和节点摘要中显示此状态的配置。播放仍从状态 0 开始，并遵循条件。"
+    },
+    {
+      "Key": "FX_EffectTree_State_Add",
+      "Text": "添加状态"
+    },
+    {
+      "Key": "FX_EffectTree_State_Add_TT",
+      "Text": "在最后添加一个无条件的状态。每个节点都会使用其第一个状态的配置，直到你更改它。"
+    },
+    {
+      "Key": "FX_EffectTree_State_Duplicate",
+      "Text": "重复状态"
+    },
+    {
+      "Key": "FX_EffectTree_State_Duplicate_TT",
+      "Text": "在此状态之后插入其副本，包含其条件以及每个节点在其中使用的配置。后续状态及转移至这些状态的条件会重新编号。"
+    },
+    {
+      "Key": "FX_EffectTree_State_Delete",
+      "Text": "删除状态"
+    },
+    {
+      "Key": "FX_EffectTree_State_Delete_TT",
+      "Text": "移除此状态。将其移到的条件应结束该效果，并且后续状态重新编号。优先处理。"
+    },
+    {
+      "Key": "FX_EffectTree_State_Delete_Last_TT",
+      "Text": "效果至少需要一个状态。"
+    },
+    {
+      "Key": "FX_EffectTree_State_Delete_Confirm",
+      "Text": "删除状态 {0}？"
+    },
+    {
+      "Key": "FX_EffectTree_State_Delete_Into",
+      "Text": "{0}条件移至状态{1}。他们将改为结束效果。"
+    },
+    {
+      "Key": "FX_EffectTree_State_Delete_Renumber",
+      "Text": "状态 {0} 及之后向下移动一位。引用它们的条件和节点配置将被更新。"
+    },
+    {
+      "Key": "FX_EffectTree_State_Delete_Start",
+      "Text": "这是起始状态。效果将在当前状态1中开始。"
+    },
+    {
+      "Key": "FX_EffectTree_State_Move_TT",
+      "Text": "将此状态与上方或下方的状态交换。条件和节点配置随状态一起移动。特效从状态 0 开始。"
+    },
+    {
+      "Key": "FX_Inspector_State_Header",
+      "Text": "状态 {0}"
+    },
+    {
+      "Key": "FX_Inspector_State_Header_TT",
+      "Text": "状态决定了每个节点运行哪些配置。其条件决定了效果何时转移到另一个状态或结束。"
+    },
+    {
+      "Key": "FX_Inspector_State_Start",
+      "Text": "效果以这种状态开始。"
+    },
+    {
+      "Key": "FX_Inspector_State_Config_Changes",
+      "Text": "{0} 个节点在此状态中运行的配置与状态 0 不同。"
+    },
+    {
+      "Key": "FX_Inspector_Condition",
+      "Text": "{0}。{1}"
+    },
+    {
+      "Key": "FX_Inspector_Condition_Left",
+      "Text": "左侧"
+    },
+    {
+      "Key": "FX_Inspector_Condition_Right",
+      "Text": "正确"
+    },
+    {
+      "Key": "FX_Inspector_Condition_Operator",
+      "Text": "比较"
+    },
+    {
+      "Key": "FX_Inspector_Condition_Target",
+      "Text": "那么"
+    },
+    {
+      "Key": "FX_Inspector_Condition_Target_TT",
+      "Text": "当条件为真时，效果去往何处：另一个状态（其状态时间重新开始）或终点，每个节点遵循其终止动作。"
+    },
+    {
+      "Key": "FX_Inspector_Condition_Target_Missing",
+      "Text": "这种状态不存在。"
+    },
+    {
+      "Key": "FX_Inspector_Condition_External_TT",
+      "Text": "游戏设置的外部值 ID（0 = 终止，1 = 降水，2 = 时刻，...）。可在“工具”窗口中设置预览值。"
+    },
+    {
+      "Key": "FX_Inspector_Condition_Remove_TT",
+      "Text": "移除此条件。"
+    },
+    {
+      "Key": "FX_Inspector_Condition_Add",
+      "Text": "添加条件"
+    },
+    {
+      "Key": "FX_Inspector_Condition_Add_TT",
+      "Text": "在最后添加条件：在此状态下，效果在1秒后结束。条件按顺序检查，第一个为真的条件会被采纳。"
+    },
+    {
+      "Key": "FX_Operand_Type_StateTime",
+      "Text": "状态时间"
+    },
+    {
+      "Key": "FX_Operand_Type_StateTime_TT",
+      "Text": "效果进入此状态以来的秒数。"
+    },
+    {
+      "Key": "FX_Operand_Type_Literal",
+      "Text": "数字"
+    },
+    {
+      "Key": "FX_Operand_Type_Literal_TT",
+      "Text": "一个固定数字。"
+    },
+    {
+      "Key": "FX_Operand_Type_External",
+      "Text": "外部值"
+    },
+    {
+      "Key": "FX_Operand_Type_External_TT",
+      "Text": "一个由游戏根据ID设定的值。"
+    },
+    {
+      "Key": "FX_Operand_Type_UnkMinus2",
+      "Text": "未知 (-2)"
+    },
+    {
+      "Key": "FX_Operand_Type_UnkMinus2_TT",
+      "Text": "认为它依赖于移动。预览显示它为0。"
+    },
+    {
+      "Key": "FX_Check_Proxy_Self",
+      "Text": "此 Proxy 节点会启动其自身所在的特效。"
+    },
+    {
+      "Key": "FX_Check_Proxy_Missing",
+      "Text": "这个代理节点启动了{0}，而它并不在任何已加载的绑定器中。"
+    },
+    {
+      "Key": "FX_Check_Proxy_No_Id",
+      "Text": "此代理节点没有效果ID。"
+    },
+    {
+      "Key": "FX_Check_No_Configs",
+      "Text": "此节点没有配置，因此它不执行任何操作。"
+    },
+    {
+      "Key": "FX_Check_Map_Range",
+      "Text": "状态配置映射超出了此节点的 {0} 个配置范围。"
+    },
+    {
+      "Key": "FX_Check_Map_Count",
+      "Text": "状态配置地图有 {0} 个条目，但效果有 {1} 个状态。"
+    },
+    {
+      "Key": "FX_Check_Texture_Missing",
+      "Text": "纹理 {0} 未找到。"
+    },
+    {
+      "Key": "FX_Template_Saved",
+      "Text": "[FX Editor] 将模板 {0} 保存到 {1}。"
+    },
+    {
+      "Key": "FX_Template_Failed_Save",
+      "Text": "[FX 编辑器] 无法保存模板 {0}。"
+    },
+    {
+      "Key": "FX_Template_Failed_Load",
+      "Text": "[FX Editor] 模板 {0} 无法读取。"
+    },
+    {
+      "Key": "FX_Template_Failed_Remove",
+      "Text": "[FX Editor] 模板 {0} 无法移动到存档中。"
+    },
+    {
+      "Key": "FX_Notes_Failed_Load",
+      "Text": "[FX Editor] {0} 中的节点注释无法读取。"
+    },
+    {
+      "Key": "FX_Notes_Failed_Save",
+      "Text": "[FX 编辑器] 无法将节点备注写入 {0}。"
+    },
+    {
+      "Key": "FX_Node_Root",
+      "Text": "根"
+    },
+    {
+      "Key": "FX_Node_Proxy",
+      "Text": "代理"
+    },
+    {
+      "Key": "FX_Node_LevelsOfDetail",
+      "Text": "细节层次"
+    },
+    {
+      "Key": "FX_Node_Basic",
+      "Text": "基础节点"
+    },
+    {
+      "Key": "FX_Node_NodeEmitter",
+      "Text": "节点发射器"
+    },
+    {
+      "Key": "FX_Node_Unknown",
+      "Text": "节点 {0}"
+    },
+    {
+      "Key": "FX_Config_LevelsOfDetail",
+      "Text": "细节层次配置"
+    },
+    {
+      "Key": "FX_Config_Basic",
+      "Text": "基础配置"
+    },
+    {
+      "Key": "FX_Config_NodeEmitter",
+      "Text": "节点发射器配置"
+    },
+    {
+      "Key": "FX_Config_Unknown",
+      "Text": "配置 {0}"
+    },
+    {
+      "Key": "FX_Action_Unknown",
+      "Text": "动作 {0}"
+    },
+    {
+      "Key": "FX_Action_Raw",
+      "Text": "{0}（原始）"
+    },
+    {
+      "Key": "FX_Condition_End",
+      "Text": "结束"
+    },
+    {
+      "Key": "FX_Condition_State",
+      "Text": "状态 {0}"
+    },
+    {
+      "Key": "FX_Operand_External",
+      "Text": "外部 {0}"
+    },
+    {
+      "Key": "FX_Operand_StateTime",
+      "Text": "状态时间"
+    },
+    {
+      "Key": "FX_Operand_UnkMinus2",
+      "Text": "未知 (-2)"
+    },
+    {
+      "Key": "FX_Operand_Unknown",
+      "Text": "操作数 {0}"
+    },
+    {
+      "Key": "FX_Inspector_Header",
+      "Text": "检查员"
+    },
+    {
+      "Key": "FX_Inspector_Header_TT",
+      "Text": "当前所选项。值以显示单位（秒、度）呈现；原始视图显示文件中存储的内容。"
+    },
+    {
+      "Key": "FX_Inspector_No_Selection",
+      "Text": "在效果树中选择一个动作以查看其值。"
+    },
+    {
+      "Key": "FX_Inspector_Conditions_Header",
+      "Text": "条件"
+    },
+    {
+      "Key": "FX_Inspector_Conditions_Header_TT",
+      "Text": "当条件为真时，效果移动到其目标状态或结束。"
+    },
+    {
+      "Key": "FX_Inspector_No_Conditions",
+      "Text": "此状态没有条件。"
+    },
+    {
+      "Key": "FX_Inspector_Node",
+      "Text": "{0}：{1} 个配置，{2} 个操作，{3} 个子节点。"
+    },
+    {
+      "Key": "FX_Inspector_Config",
+      "Text": "{0}：{1}个动作。"
+    },
+    {
+      "Key": "FX_Inspector_Action_Header",
+      "Text": "动作"
+    },
+    {
+      "Key": "FX_Inspector_Action_Header_TT",
+      "Text": "动作的名称、类型和槽位，来自 FXR 架构。"
+    },
+    {
+      "Key": "FX_Inspector_Slot",
+      "Text": "插槽：{0}"
+    },
+    {
+      "Key": "FX_Inspector_Show_Raw_TT",
+      "Text": "准确显示文件中所存储的单词和属性。"
+    },
+    {
+      "Key": "FX_Inspector_Show_Unknown_TT",
+      "Text": "显示那些用途尚不清楚的值（在架构中命名为unk_）。"
+    },
+    {
+      "Key": "FX_Inspector_No_Layout",
+      "Text": "FXR架构在{0}中没有该操作的布局，因此仅显示其原始值。"
+    },
+    {
+      "Key": "FX_Inspector_Does_Not_Fit",
+      "Text": "此操作存储的值比模式描述的多，因此只显示其原始值。"
+    },
+    {
+      "Key": "FX_Inspector_Values_Header",
+      "Text": "值"
+    },
+    {
+      "Key": "FX_Inspector_Values_Header_TT",
+      "Text": "灰色名称不会存储在文件中，并使用架构默认值。编辑其中一项会将其添加到文件中。"
+    },
+    {
+      "Key": "FX_Inspector_Unknown_Header",
+      "Text": "未知值"
+    },
+    {
+      "Key": "FX_Inspector_Unknown_Header_TT",
+      "Text": "目的尚不清楚的值。"
+    },
+    {
+      "Key": "FX_Inspector_Argument",
+      "Text": "由 {0} 驱动"
+    },
+    {
+      "Key": "FX_Inspector_Converted",
+      "Text": "以显示单位（例如秒或度）呈现。文件中存储的是另一种单位。"
+    },
+    {
+      "Key": "FX_Inspector_Not_Stored",
+      "Text": "未存储在文件中。显示的是默认模式。"
+    },
+    {
+      "Key": "FX_Inspector_Curve_Summary",
+      "Text": "{0}, {1} 键{2}"
+    },
+    {
+      "Key": "FX_Inspector_Curve_Loop",
+      "Text": "，循环使用"
+    },
+    {
+      "Key": "FX_Inspector_Component",
+      "Text": "分量 {0}"
+    },
+    {
+      "Key": "FX_Inspector_Modifiers",
+      "Text": "修饰符：{0}"
+    },
+    {
+      "Key": "FX_Reference_Go_To",
+      "Text": "进入 FX 编辑器中的 {0}"
+    },
+    {
+      "Key": "FX_Reference_Go_To_TT",
+      "Text": "打开FX编辑器并选择此效果。按Ctrl+点击数值也能达到同样的效果。"
+    },
+    {
+      "Key": "FX_Reference_Missing",
+      "Text": "{0}：没有 sfx 绑定文件包含此特效"
+    },
+    {
+      "Key": "FX_Jump_Not_Found",
+      "Text": "[FX Editor] 没有音效绑定器可以保存{0}。"
+    },
+    {
+      "Key": "FX_Inspector_Resource_TT",
+      "Text": "一个ID（88300）或文件名（s88300，s88300_a，s88300_a.tpf，s88300.flver）。该文件存储了ID，而插槽决定了加载哪种纹理类型。0表示无。"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Invalid",
+      "Text": "不是ID或资源名称。当你离开该字段时，它将被丢弃。"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Missing",
+      "Text": "{0}：没有 sfx 绑定文件包含此项。"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Pending",
+      "Text": "{0}（导入的，写入下一次存档）"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Browse",
+      "Text": "浏览..."
+    },
+    {
+      "Key": "FX_Inspector_Resource_Browse_Texture_TT",
+      "Text": "选择音效绑定器持有的纹理。当纹理按类型命名时（s88610_a），仅列出此插槽加载的类型。"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Browse_Model_TT",
+      "Text": "选择 sfx 绑定文件中包含的模型。"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Browse_Animation_TT",
+      "Text": "选择动画绑定器持有的动画。"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Browse_Filter",
+      "Text": "按名称或ID筛选"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Browse_Count",
+      "Text": "{0} 已找到"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Browse_Row",
+      "Text": "{0}（{1} 个绑定文件）"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Browse_Row_Pending",
+      "Text": "{0}（导入的，未保存）"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Browse_Own",
+      "Text": "在该效果的绑定器中"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Import",
+      "Text": "导入..."
+    },
+    {
+      "Key": "FX_Inspector_Resource_Import_Texture_TT",
+      "Text": "将文件中的纹理（TPF、DDS、PNG、TGA、TIFF、BMP、JPEG 或 WEBP）添加到此特效的资源绑定文件，并将此槽位设为该纹理。其存储方式与游戏自身的 sfx 纹理相同。游戏所用格式的 DDS 会保持原样；其他图像会转换格式（游戏使用 BC7 时采用 BC7，否则采用 DXT5）并生成 mipmap。文件将在下次保存时写入。"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Import_Model_TT",
+      "Text": "将FLVER文件中的模型添加到此效果的资源绑定中，并将此插槽设置为该模型。它必须是游戏自有音效模型的FLVER类型（Demon's Souls使用FLVER0，其他游戏使用FLVER2）。该文件将在下一次保存时写入。"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Import_Animation_TT",
+      "Text": "将动画从外部文件添加到此效果的资源绑定中，并将此插槽设置为该动画。该文件将在下一次保存时写入。"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Import_Texture",
+      "Text": "导入纹理"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Import_Model",
+      "Text": "导入模型"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Import_Animation",
+      "Text": "导入动画"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Import_Model_Animation",
+      "Text": "动画..."
+    },
+    {
+      "Key": "FX_Inspector_Resource_Import_Model_Animation_TT",
+      "Text": "为这个模型添加动画（anibnd）：该模型使用其自身的ID来播放动画。文件将在下一次保存时写入，而插槽保持原样。"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Import_Animation_Note",
+      "Text": "模型会播放与自身 ID 相同的动画（s04002.flver 旁的 s04002.anibnd），除非特效指定了另一个动画。保存后即可在预览中显示。"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Import_File",
+      "Text": "文件：{0}"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Import_Id",
+      "Text": "ID"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Import_Free",
+      "Text": "免费ID"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Import_Free_TT",
+      "Text": "使用尚未被任何纹理或模型使用的 ID。"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Import_Current",
+      "Text": "当前 ({0})"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Import_Current_TT",
+      "Text": "现在替换该插槽使用的文件。所有使用该ID的效应在相同的绑定文件中都显示新文件。"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Import_Replaces",
+      "Text": "{0} 已存在于 {1} 个绑定器中。保存会将其替换到该效果的绑定器中，适用于所有使用它的效果。"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Import_Binders",
+      "Text": "写入到："
+    },
+    {
+      "Key": "FX_Inspector_Resource_Import_Model_Textures",
+      "Text": "该模型的纹理并未随其一起导入。请将其作为其材质使用的名称导入为纹理，或者使用游戏已拥有的纹理。"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Import_Id_Invalid",
+      "Text": "输入一个大于0的ID。"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Import_Apply",
+      "Text": "导入"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Import_Failed",
+      "Text": "无法导入文件：{0}"
+    },
+    {
+      "Key": "FX_Inspector_Resource_Import_Staged",
+      "Text": "[FX 编辑器] 已将 {0} 作为 {1} 导入到 {2} 个绑定文件。将在下次保存时写入。"
+    },
+    {
+      "Key": "FX_Resource_Import_Empty_Tpf",
+      "Text": "该TPF没有纹理。"
+    },
+    {
+      "Key": "FX_Resource_Import_Console_Tpf",
+      "Text": "TPF用于{0}。只能导入PC版TPF。"
+    },
+    {
+      "Key": "FX_Resource_Import_Not_Flver",
+      "Text": "该文件不是FLVER模型。"
+    },
+    {
+      "Key": "FX_Resource_Import_Wrong_Flver",
+      "Text": "此文件是 {0} 模型，但此游戏的 sfx 模型为 {1}。"
+    },
+    {
+      "Key": "FX_Resource_Import_Not_Anibnd",
+      "Text": "该文件不是动画绑定文件（HKX动画的绑定文件）。"
+    },
+    {
+      "Key": "FX_Inspector_Raw_Header",
+      "Text": "原始值"
+    },
+    {
+      "Key": "FX_Inspector_Raw_Header_TT",
+      "Text": "该动作的存储字段（索引、十六进制、整数、浮点数）及其属性。"
+    },
+    {
+      "Key": "FX_Inspector_Raw_Fields1",
+      "Text": "字段 1"
+    },
+    {
+      "Key": "FX_Inspector_Raw_Fields2",
+      "Text": "字段 2"
+    },
+    {
+      "Key": "FX_Window_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "FX_View_Toggle_Tools",
+      "Text": "工具窗口"
+    },
+    {
+      "Key": "FX_ToolWindow_View_Header",
+      "Text": "查看"
+    },
+    {
+      "Key": "FX_ToolWindow_View_Toggle_Preview",
+      "Text": "效果预览"
+    },
+    {
+      "Key": "FX_ToolWindow_View_Toggle_Grid",
+      "Text": "网格配置"
+    },
+    {
+      "Key": "FX_ToolWindow_View_Toggle_Rendering",
+      "Text": "视口渲染"
+    },
+    {
+      "Key": "FX_PreviewTool_Header",
+      "Text": "预览"
+    },
+    {
+      "Key": "FX_PreviewTool_Hint",
+      "Text": "在视口中播放选定的效果。"
+    },
+    {
+      "Key": "FX_PreviewTool_Display_Billboards",
+      "Text": "广告牌"
+    },
+    {
+      "Key": "FX_PreviewTool_Display_Screen_Effects",
+      "Text": "失真和径向模糊"
+    },
+    {
+      "Key": "FX_PreviewTool_Display_Screen_Effects_TT",
+      "Text": "绘制扭曲粒子（通过法线映射使它们后面的场景发生弯曲、搅动或扭曲）和径向模糊粒子（向中心方向模糊）。它们读取粒子绘制前获取的场景副本，因此它们后面的其他粒子不会受到弯曲影响。"
+    },
+    {
+      "Key": "FX_PreviewTool_Display_Lens_Flares",
+      "Text": "镜头闪光"
+    },
+    {
+      "Key": "FX_PreviewTool_Display_Lens_Flares_TT",
+      "Text": "绘制 LensFlare 层：在源位置绘制精灵，或使其穿过屏幕中心移动，绘制在场景之上，并根据光源的可见程度淡出。DS3 的 LightShaft 也以此方式绘制为源位置的分层辉光。由于此动作几乎没有文档说明，这只是近似效果。"
+    },
+    {
+      "Key": "FX_PreviewTool_Display_Gpu_Particles",
+      "Text": "GPU粒子"
+    },
+    {
+      "Key": "FX_PreviewTool_Display_Gpu_Particles_TT",
+      "Text": "绘制GPU粒子系统（GPUStandardParticle、GPUSparkParticle及其正确版本），在CPU上模拟为广告牌（在追踪时沿其运动拉伸），以及火花。预览最多支持每个系统4000个粒子；而游戏中则包含更多。"
+    },
+    {
+      "Key": "FX_PreviewTool_Display_Billboards_TT",
+      "Text": "将PointSprite、BillboardEx和MultiTextureBillboardEx粒子绘制为带有纹理的四边形，并设置其混合模式。正在加载的纹理，或者没有绑定器持有的纹理，将绘制为柔软的圆形点。"
+    },
+    {
+      "Key": "FX_PreviewTool_Brightness_Header",
+      "Text": "广告牌亮度"
+    },
+    {
+      "Key": "FX_PreviewTool_Brightness_Header_TT",
+      "Text": "调整每个广告牌的颜色。效果颜色是过亮的高动态范围（HDR）值，而游戏如何将其映射到屏幕上尚不清楚，因此使用此设置来匹配游戏的外观。"
+    },
+    {
+      "Key": "FX_PreviewTool_Brightness_TT",
+      "Text": "亮度乘数。1倍时按存储的颜色显示。"
+    },
+    {
+      "Key": "FX_PreviewTool_Billboard_Count",
+      "Text": "{0}个广告牌已绘制完成，分为{1}批。"
+    },
+    {
+      "Key": "FX_PreviewTool_Other_Count",
+      "Text": "{0} 个轨迹和线段，{1} 个模型，{3} 个光源中的 {2} 个。"
+    },
+    {
+      "Key": "FX_PreviewTool_Motion_Header",
+      "Text": "运动"
+    },
+    {
+      "Key": "FX_PreviewTool_Motion_Header_TT",
+      "Text": "在游戏中，效果通常会移动：它像弹丸一样飞行或像武器一样挥舞。轨迹、等距离发射器和分离粒子都依赖于这种运动，因此预览也可以以同样的方式移动效果。"
+    },
+    {
+      "Key": "FX_PreviewTool_Motion_TT",
+      "Text": "仍然：效果保持在原点。向前：它沿+Z方向飞行，像弹丸一样。摆动：它绕圆形移动，像武器尖端在挥击中一样。更改此选项会重新播放效果。"
+    },
+    {
+      "Key": "FX_PreviewTool_Motion_Still",
+      "Text": "静止"
+    },
+    {
+      "Key": "FX_PreviewTool_Motion_Forward",
+      "Text": "向前（弹丸）"
+    },
+    {
+      "Key": "FX_PreviewTool_Motion_Swing",
+      "Text": "挥动（武器）"
+    },
+    {
+      "Key": "FX_PreviewTool_Motion_Speed_Format",
+      "Text": "%.1f 米/秒"
+    },
+    {
+      "Key": "FX_PreviewTool_Motion_Speed_TT",
+      "Text": "特效向前飞行的速度。"
+    },
+    {
+      "Key": "FX_PreviewTool_Swing_Radius_Format",
+      "Text": "半径 %.2f 米"
+    },
+    {
+      "Key": "FX_PreviewTool_Swing_Radius_TT",
+      "Text": "效果围绕Y轴移动的圆的半径。"
+    },
+    {
+      "Key": "FX_PreviewTool_Swing_Speed_Format",
+      "Text": "%.0f 度/秒"
+    },
+    {
+      "Key": "FX_PreviewTool_Swing_Speed_TT",
+      "Text": "特效沿圆周移动的速度。"
+    },
+    {
+      "Key": "FX_PreviewTool_Auto_Frame",
+      "Text": "选中的帧效果"
+    },
+    {
+      "Key": "FX_PreviewTool_Auto_Frame_TT",
+      "Text": "将新选择的效果应用到视图中。在切换效果时关闭该效果以保持相机位置不变（请求时帧仍然工作）。"
+    },
+    {
+      "Key": "FX_PreviewTool_Live_Preview",
+      "Text": "实时编辑"
+    },
+    {
+      "Key": "FX_PreviewTool_Live_Preview_TT",
+      "Text": "输入、拖动或选择值时（在“动作检查器”和“曲线编辑器”中）即在预览中显示，而不是仅在提交后显示。预览会保留其播放时间。每次更改仍为一个撤销步骤。"
+    },
+    {
+      "Key": "FX_PreviewTool_Forces_Header",
+      "Text": "力量"
+    },
+    {
+      "Key": "FX_PreviewTool_Forces_Header_TT",
+      "Text": "风、重力和湍流体积推动具有力运动作用的节点和粒子（节点力速度/加速度，粒子力速度/加速度）。这些效果中的大多数没有自身的力：在游戏中，天气风或其他效果的风会移动它们，而预览风则代表这种移动。"
+    },
+    {
+      "Key": "FX_PreviewTool_Effect_Forces",
+      "Text": "效果自身的力量"
+    },
+    {
+      "Key": "FX_PreviewTool_Effect_Forces_TT",
+      "Text": "让特效自身的 WindForce、GravityForce、TurbulenceForce 和 CancelForce 体积作用于该特效。"
+    },
+    {
+      "Key": "FX_PreviewTool_Wind",
+      "Text": "预览风"
+    },
+    {
+      "Key": "FX_PreviewTool_Wind_TT",
+      "Text": "到处都有稳定的风，代表天气风，以展示力驱动效果如何漂移。"
+    },
+    {
+      "Key": "FX_PreviewTool_Wind_Yaw_Format",
+      "Text": "方向 %.0f°"
+    },
+    {
+      "Key": "FX_PreviewTool_Wind_Yaw_TT",
+      "Text": "风绕垂直轴的方向（0° 为 +Z，即“向前”运动的方向）。"
+    },
+    {
+      "Key": "FX_PreviewTool_Wind_Strength_Format",
+      "Text": "力量 %.1f"
+    },
+    {
+      "Key": "FX_PreviewTool_Wind_Strength_TT",
+      "Text": "风的强度。普通风的风量大约在2到50之间（强度×随机乘数）。"
+    },
+    {
+      "Key": "FX_PreviewTool_Forces_Active",
+      "Text": "{0} 强制作用音量"
+    },
+    {
+      "Key": "FX_PreviewTool_Motion_Follow",
+      "Text": "相机跟随"
+    },
+    {
+      "Key": "FX_PreviewTool_Motion_Follow_TT",
+      "Text": "使用该效果移动相机，使其保持在视野内。线框图保持在该效果开始的位置。"
+    },
+    {
+      "Key": "FX_PreviewTool_Light_Brightness_Header",
+      "Text": "光线亮度"
+    },
+    {
+      "Key": "FX_PreviewTool_Light_Brightness_Header_TT",
+      "Text": "调整效果灯光强度的程度。不同游戏之间灯光强度差异很大（在DS3中约为0.1，在AC6中约为50），它们如何映射到视口中的灯光尚不清楚，因此请使用此选项来匹配游戏。"
+    },
+    {
+      "Key": "FX_PreviewTool_Light_Brightness_TT",
+      "Text": "光强乘数。1x 使用存储的 diffuseMultiplier × 颜色 Alpha。"
+    },
+    {
+      "Key": "FX_PreviewTool_Display_Models",
+      "Text": "模型"
+    },
+    {
+      "Key": "FX_PreviewTool_Display_Models_TT",
+      "Text": "使用FLVER（特效模型s<id>）绘制Model和RichModel粒子，其照明效果与其他模型相同。它们的颜色、UV滚动和动画尚未应用。每次出现最多200个。"
+    },
+    {
+      "Key": "FX_PreviewTool_Display_Lights",
+      "Text": "灯光"
+    },
+    {
+      "Key": "FX_PreviewTool_Display_Lights_TT",
+      "Text": "在视口中添加PointLight和SpotLight粒子作为灯光，照亮视口中的模型。视口最多绘制15个粒子，其中最亮的部分。"
+    },
+    {
+      "Key": "FX_PreviewTool_Display_Light_Markers",
+      "Text": "光源标记"
+    },
+    {
+      "Key": "FX_PreviewTool_Display_Light_Markers_TT",
+      "Text": "在每盏灯光范围内标上十字标记和环标记，并在每个点光源上标出其方向。"
+    },
+    {
+      "Key": "FX_PreviewTool_Missing_Textures",
+      "Text": "没有绑定器保存这些纹理，因此它们会显示为软点：{0}（总共{1}个）。"
+    },
+    {
+      "Key": "FX_PreviewTool_Simulation_Header",
+      "Text": "模拟"
+    },
+    {
+      "Key": "FX_PreviewTool_Simulation_Header_TT",
+      "Text": "正在运行的特效：其当前状态，以及粒子和节点数量。其自身条件会根据时间和下方外部值更改状态。"
+    },
+    {
+      "Key": "FX_PreviewTool_Status_None",
+      "Text": "选择一种效果来运行它。"
+    },
+    {
+      "Key": "FX_PreviewTool_Status_Error",
+      "Text": "效果无法运行：{0}"
+    },
+    {
+      "Key": "FX_PreviewTool_Status_State",
+      "Text": "正在运行，处于状态 {0}。"
+    },
+    {
+      "Key": "FX_PreviewTool_Status_Terminated",
+      "Text": "已终止：发射器已停止，剩余粒子将继续播放直至结束。"
+    },
+    {
+      "Key": "FX_PreviewTool_Status_Finished",
+      "Text": "完成：没有任何效果保留。重新启动以再次播放。"
+    },
+    {
+      "Key": "FX_PreviewTool_Status_Counts",
+      "Text": "{0} 个粒子，{1} 个节点。"
+    },
+    {
+      "Key": "FX_PreviewTool_Status_Limit",
+      "Text": "预览达到了其{0}粒子或{1}节点的限制，因此有些没有创建。"
+    },
+    {
+      "Key": "FX_PreviewTool_Status_Proxy_Missing",
+      "Text": "Proxy 节点启动了项目中不存在的特效，因此不会显示任何内容。"
+    },
+    {
+      "Key": "FX_PreviewTool_Terminate",
+      "Text": "终止"
+    },
+    {
+      "Key": "FX_PreviewTool_Terminate_TT",
+      "Text": "终止效果，因为达到-1状态时会如此：每个节点随后会执行其终止动作。如果重新启动、回滚或编辑，则需要从头开始再次执行它。"
+    },
+    {
+      "Key": "FX_PreviewTool_Display_Particles",
+      "Text": "粒子标记器"
+    },
+    {
+      "Key": "FX_PreviewTool_Display_Particles_TT",
+      "Text": "在每个存活粒子的广告牌上方绘制白色小十字，以显示过小、过淡或隐藏的粒子。最多绘制 20000 个。"
+    },
+    {
+      "Key": "FX_PreviewTool_Playback_Header",
+      "Text": "播放"
+    },
+    {
+      "Key": "FX_PreviewTool_Playback_Header_TT",
+      "Text": "开始、暂停和重启效果的时间计时，并在视口中对效果进行帧渲染。"
+    },
+    {
+      "Key": "FX_PreviewTool_Play",
+      "Text": "播放"
+    },
+    {
+      "Key": "FX_PreviewTool_Pause",
+      "Text": "暂停"
+    },
+    {
+      "Key": "FX_PreviewTool_PlayPause_TT",
+      "Text": "开始或暂停效果的计时。"
+    },
+    {
+      "Key": "FX_PreviewTool_Restart",
+      "Text": "重启"
+    },
+    {
+      "Key": "FX_PreviewTool_Restart_TT",
+      "Text": "从时间0重新开始效果。"
+    },
+    {
+      "Key": "FX_PreviewTool_Frame",
+      "Text": "聚焦特效"
+    },
+    {
+      "Key": "FX_PreviewTool_Frame_TT",
+      "Text": "移动相机，使整个效果都能看到。"
+    },
+    {
+      "Key": "FX_PreviewTool_Time_Header",
+      "Text": "时间"
+    },
+    {
+      "Key": "FX_PreviewTool_Time_Header_TT",
+      "Text": "该效果开始以来的时间，以秒为单位。"
+    },
+    {
+      "Key": "FX_PreviewTool_Time_TT",
+      "Text": "拖动以跳转到指定时间。这会暂停播放。"
+    },
+    {
+      "Key": "FX_PreviewTool_Length_Header",
+      "Text": "长度"
+    },
+    {
+      "Key": "FX_PreviewTool_Length_Header_TT",
+      "Text": "效果播放多久后再循环或停止。效果没有存储的时间长度（它们的状态条件会使其结束），因此需要手动设置。"
+    },
+    {
+      "Key": "FX_PreviewTool_Length_TT",
+      "Text": "播放时长（秒）。"
+    },
+    {
+      "Key": "FX_PreviewTool_Loop",
+      "Text": "循环"
+    },
+    {
+      "Key": "FX_PreviewTool_Loop_TT",
+      "Text": "当播放长度达到时，重新启动效果。否则，播放将停止在那里。"
+    },
+    {
+      "Key": "FX_PreviewTool_Speed_Header",
+      "Text": "速度"
+    },
+    {
+      "Key": "FX_PreviewTool_Speed_Header_TT",
+      "Text": "该效果的时间流逝速度与实际时间相比如何。"
+    },
+    {
+      "Key": "FX_PreviewTool_Speed_TT",
+      "Text": "播放速度。1x 为实时速度。"
+    },
+    {
+      "Key": "FX_PreviewTool_State_Header",
+      "Text": "预览状态"
+    },
+    {
+      "Key": "FX_PreviewTool_State_Header_TT",
+      "Text": "线框图显示的效果状态。每个节点使用其StateConfigMap提供的配置状态。"
+    },
+    {
+      "Key": "FX_PreviewTool_State_TT",
+      "Text": "状态索引，从0到效果的最后状态。"
+    },
+    {
+      "Key": "FX_PreviewTool_External_Header",
+      "Text": "外部值"
+    },
+    {
+      "Key": "FX_PreviewTool_External_Header_TT",
+      "Text": "游戏在运行效果上设定的值。状态条件和某些属性会读取这些值；例如，终止（0）会结束一个效果。未列出的ID视为0。"
+    },
+    {
+      "Key": "FX_PreviewTool_External_Id_TT",
+      "Text": "外部值 {0}。"
+    },
+    {
+      "Key": "FX_PreviewTool_External_Value_TT",
+      "Text": "该ID所对应效果读取的值。"
+    },
+    {
+      "Key": "FX_PreviewTool_External_Remove_TT",
+      "Text": "移除此值。之后其读取值为 0。"
+    },
+    {
+      "Key": "FX_PreviewTool_External_New_TT",
+      "Text": "要添加的外部值的ID。"
+    },
+    {
+      "Key": "FX_PreviewTool_External_Add_TT",
+      "Text": "使用此ID添加外部值。"
+    },
+    {
+      "Key": "FX_PreviewTool_Display_Header",
+      "Text": "显示"
+    },
+    {
+      "Key": "FX_PreviewTool_Display_Header_TT",
+      "Text": "所选效果在视口中绘制的内容。"
+    },
+    {
+      "Key": "FX_PreviewTool_Display_Shapes",
+      "Text": "发射器形状"
+    },
+    {
+      "Key": "FX_PreviewTool_Display_Shapes_TT",
+      "Text": "在节点处绘制每个发射器的形状（点、圆盘、矩形、球体、盒子或圆柱体），如果粒子有初始方向，则用橙色箭头表示。"
+    },
+    {
+      "Key": "FX_PreviewTool_Display_Axes",
+      "Text": "节点轴"
+    },
+    {
+      "Key": "FX_PreviewTool_Display_Axes_TT",
+      "Text": "将每个节点的原点用短红色（X）、绿色（Y）和蓝色（Z）线条标出。代理节点用洋红色十字标记。"
+    },
+    {
+      "Key": "FX_PreviewTool_Display_Count",
+      "Text": "{0} 个节点，已绘制 {1} 个发射器形状。"
+    },
+    {
+      "Key": "FX_External_Terminate",
+      "Text": "0 终止"
+    },
+    {
+      "Key": "FX_External_Precipitation",
+      "Text": "1 降水"
+    },
+    {
+      "Key": "FX_External_TimeOfDay",
+      "Text": "2 时间时刻"
+    },
+    {
+      "Key": "FX_External_Blood",
+      "Text": "10000 血液"
+    },
+    {
+      "Key": "FX_External_Id",
+      "Text": "{0}"
+    },
+    {
+      "Key": "FX_Window_Curve_Editor",
+      "Text": "曲线编辑器"
+    },
+    {
+      "Key": "FX_View_Toggle_Curve_Editor",
+      "Text": "曲线编辑器"
+    },
+    {
+      "Key": "FX_Inspector_Curve_Open_TT",
+      "Text": "单击以在曲线编辑器中编辑此曲线。"
+    },
+    {
+      "Key": "FX_CurveEditor_Header",
+      "Text": "曲线"
+    },
+    {
+      "Key": "FX_CurveEditor_Header_TT",
+      "Text": "在动作检查器中选择的属性：其值随时间的变化、其键及其修饰符。每次更改都是一次撤销步骤，当你释放某个值或拖动某个键时会发生撤销。"
+    },
+    {
+      "Key": "FX_CurveEditor_No_Property",
+      "Text": "在动作检查器中点击某个属性的名称即可在此处编辑它。"
+    },
+    {
+      "Key": "FX_CurveEditor_Not_Property",
+      "Text": "所选值不是此动作的属性。"
+    },
+    {
+      "Key": "FX_CurveEditor_Property_Header",
+      "Text": "属性"
+    },
+    {
+      "Key": "FX_CurveEditor_Property_Header_TT",
+      "Text": "正在编辑的动作和属性，以及驱动它的因素。"
+    },
+    {
+      "Key": "FX_CurveEditor_Argument",
+      "Text": "由 {0} 驱动"
+    },
+    {
+      "Key": "FX_Argument_ParticleAge",
+      "Text": "粒子的年龄"
+    },
+    {
+      "Key": "FX_Argument_ActiveTime",
+      "Text": "节点的活跃时间"
+    },
+    {
+      "Key": "FX_Argument_EmissionTime",
+      "Text": "粒子发射时节点的活跃时间"
+    },
+    {
+      "Key": "FX_Argument_Constant0",
+      "Text": "无：时间0时的数值被使用"
+    },
+    {
+      "Key": "FX_CurveEditor_Function_Header",
+      "Text": "函数"
+    },
+    {
+      "Key": "FX_CurveEditor_Function_Header_TT",
+      "Text": "值的存储方式：常量，或者键以直线或曲线方式逐步连接。"
+    },
+    {
+      "Key": "FX_CurveEditor_Function_TT",
+      "Text": "在更改功能时，尽可能保留键位。当在贝塞尔曲线和赫米特曲线之间切换时，切线会重置为水平，因为它们表示不同的含义。"
+    },
+    {
+      "Key": "FX_Function_Constant",
+      "Text": "恒定"
+    },
+    {
+      "Key": "FX_Function_Constant_TT",
+      "Text": "始终为一个值。"
+    },
+    {
+      "Key": "FX_Function_Stepped",
+      "Text": "已使用"
+    },
+    {
+      "Key": "FX_Function_Stepped_TT",
+      "Text": "每个键的值会保留到下一个键为止。"
+    },
+    {
+      "Key": "FX_Function_Linear",
+      "Text": "线性"
+    },
+    {
+      "Key": "FX_Function_Linear_TT",
+      "Text": "关键帧之间为直线。"
+    },
+    {
+      "Key": "FX_Function_Bezier",
+      "Text": "贝塞尔曲线"
+    },
+    {
+      "Key": "FX_Function_Bezier_TT",
+      "Text": "按键之间的曲线流畅，由每个按键的倾斜度决定。"
+    },
+    {
+      "Key": "FX_Function_Hermite",
+      "Text": "赫米特"
+    },
+    {
+      "Key": "FX_Function_Hermite_TT",
+      "Text": "关键帧之间为缓动曲线，其形状由每段曲线前一个关键帧上存储的两个角度决定。图形近似呈现游戏中的曲线。"
+    },
+    {
+      "Key": "FX_Function_ComponentHermite",
+      "Text": "组件赫米特"
+    },
+    {
+      "Key": "FX_Function_ComponentHermite_TT",
+      "Text": "每个组件对应一条赫米特曲线，每条曲线都有自己的键（AC6和Nightreign）。"
+    },
+    {
+      "Key": "FX_Function_Zero",
+      "Text": "零"
+    },
+    {
+      "Key": "FX_Function_One",
+      "Text": "1"
+    },
+    {
+      "Key": "FX_CurveEditor_Loop",
+      "Text": "循环"
+    },
+    {
+      "Key": "FX_CurveEditor_Loop_TT",
+      "Text": "在其最后一个关键点之后重复曲线。所有关键点都处于0值的循环曲线没有长度，游戏将其视为无效。"
+    },
+    {
+      "Key": "FX_CurveEditor_Duration_TT",
+      "Text": "组件Hermite曲线存储的长度。它增长到覆盖最后一个键。"
+    },
+    {
+      "Key": "FX_CurveEditor_Graph_Header",
+      "Text": "图表"
+    },
+    {
+      "Key": "FX_CurveEditor_Graph_Header_TT",
+      "Text": "值随时间的变化，使用检查器中的单位。阴影带显示随机修改器将值分散到的范围。"
+    },
+    {
+      "Key": "FX_CurveEditor_Graph_Time",
+      "Text": "时间（秒）"
+    },
+    {
+      "Key": "FX_CurveEditor_Graph_Value",
+      "Text": "值"
+    },
+    {
+      "Key": "FX_CurveEditor_Graph_TT",
+      "Text": "拖动键以在时间和数值上移动它；黄色键属于所选组件。双击添加键。滚动进行缩放，右拖动进行平移。"
+    },
+    {
+      "Key": "FX_CurveEditor_Keys_Header",
+      "Text": "键"
+    },
+    {
+      "Key": "FX_CurveEditor_Keys_Header_TT",
+      "Text": "按时间顺序排列的关键帧。提交编辑时会重新排序关键帧。"
+    },
+    {
+      "Key": "FX_CurveEditor_Constant_TT",
+      "Text": "常量值。要将其转换为键，请更改上面的函数。"
+    },
+    {
+      "Key": "FX_CurveEditor_Component",
+      "Text": "组件 %d"
+    },
+    {
+      "Key": "FX_CurveEditor_Component_TT",
+      "Text": "组件Hermite保留每个组件的键。选择要列出并拖动哪个组件的键。"
+    },
+    {
+      "Key": "FX_CurveEditor_Position",
+      "Text": "时间"
+    },
+    {
+      "Key": "FX_CurveEditor_Position_TT",
+      "Text": "钥匙的时长，以驱动该属性的各种单位计秒。"
+    },
+    {
+      "Key": "FX_CurveEditor_Value",
+      "Text": "值"
+    },
+    {
+      "Key": "FX_CurveEditor_Value_TT",
+      "Text": "每个组件对应一个键值。"
+    },
+    {
+      "Key": "FX_CurveEditor_Bezier_Leave",
+      "Text": "倾斜下降"
+    },
+    {
+      "Key": "FX_CurveEditor_Bezier_Leave_TT",
+      "Text": "曲线离开此关键帧时的斜率，以每秒的值变化量表示。"
+    },
+    {
+      "Key": "FX_CurveEditor_Bezier_Arrive",
+      "Text": "倾斜进入"
+    },
+    {
+      "Key": "FX_CurveEditor_Bezier_Arrive_TT",
+      "Text": "曲线到达此关键点时的斜率，以每秒值表示。"
+    },
+    {
+      "Key": "FX_CurveEditor_Hermite_Angle1",
+      "Text": "角度1"
+    },
+    {
+      "Key": "FX_CurveEditor_Hermite_Angle2",
+      "Text": "角度 2"
+    },
+    {
+      "Key": "FX_CurveEditor_Hermite_Angle_TT",
+      "Text": "此关键操作后的线段切线角度，以弧度存储（0到约1.57）。与数值不同，它们不进行转换。"
+    },
+    {
+      "Key": "FX_CurveEditor_Remove_Key_TT",
+      "Text": "移除这个键。曲线至少保留一个键。"
+    },
+    {
+      "Key": "FX_CurveEditor_Add_Key",
+      "Text": "添加关键项"
+    },
+    {
+      "Key": "FX_CurveEditor_Add_Key_TT",
+      "Text": "在最后一个关键帧之后添加关键帧，其值为曲线在该位置的值。"
+    },
+    {
+      "Key": "FX_CurveEditor_Modifiers_Header",
+      "Text": "修改器"
+    },
+    {
+      "Key": "FX_CurveEditor_Modifiers_Header_TT",
+      "Text": "对该属性值进行的更改：每次实例的随机变化，或按外部值进行缩放。范围以检查器中的单位显示。"
+    },
+    {
+      "Key": "FX_CurveEditor_No_Modifiers",
+      "Text": "此属性没有修饰符。"
+    },
+    {
+      "Key": "FX_CurveEditor_Remove_Modifier_TT",
+      "Text": "移除此修改器。"
+    },
+    {
+      "Key": "FX_CurveEditor_Add_Modifier",
+      "Text": "添加修饰符..."
+    },
+    {
+      "Key": "FX_CurveEditor_Add_Modifier_TT",
+      "Text": "添加一个修饰符。它开始时没有效果：范围0或因子1。"
+    },
+    {
+      "Key": "FX_Modifier_RandomDelta_TT",
+      "Text": "每个粒子或节点之间的一个随机值，范围在基数减去增量和基数加上增量之间。"
+    },
+    {
+      "Key": "FX_Modifier_RandomRange_TT",
+      "Text": "为每个粒子或节点添加一个介于最小值和最大值之间的随机值。"
+    },
+    {
+      "Key": "FX_Modifier_RandomFraction_TT",
+      "Text": "基础值的分数范围内的一个随机值（0.5：介于一半到一点五倍之间）。"
+    },
+    {
+      "Key": "FX_Modifier_ExternalValue1_TT",
+      "Text": "将值乘以一个取决于游戏设定的外部值的因子，例如一天中的时间。"
+    },
+    {
+      "Key": "FX_Modifier_ExternalValue2_TT",
+      "Text": "像外部价值1一样，但仅在效果开始时读取（艾尔登法环将其用于血迹可见性，外部价值2000则用于外部价值2000）。"
+    },
+    {
+      "Key": "FX_CurveEditor_Modifier_Delta",
+      "Text": "增量"
+    },
+    {
+      "Key": "FX_CurveEditor_Modifier_Min",
+      "Text": "最低限度"
+    },
+    {
+      "Key": "FX_CurveEditor_Modifier_Max",
+      "Text": "最大"
+    },
+    {
+      "Key": "FX_CurveEditor_Modifier_Fraction",
+      "Text": "分数"
+    },
+    {
+      "Key": "FX_CurveEditor_Modifier_Range_TT",
+      "Text": "每个分量一个值，使用检查器中的单位（分数不会转换）。"
+    },
+    {
+      "Key": "FX_CurveEditor_Modifier_Seeds",
+      "Text": "种子"
+    },
+    {
+      "Key": "FX_CurveEditor_Modifier_Seed_TT",
+      "Text": "用于选择每个组件的随机值的种子。具有相同种子的粒子会一起变化。"
+    },
+    {
+      "Key": "FX_CurveEditor_Modifier_External",
+      "Text": "外部价值"
+    },
+    {
+      "Key": "FX_CurveEditor_Modifier_External_TT",
+      "Text": "设置因子的外部值 ID（0 终止，1 降水，2 时刻，...）。"
+    },
+    {
+      "Key": "FX_CurveEditor_Modifier_Factor",
+      "Text": "按外部价值因素（价值、因素）计算"
+    },
+    {
+      "Key": "FX_CurveEditor_Modifier_Factor_Key_TT",
+      "Text": "因子曲线的关键：外部值，然后是每个组件的因子。"
+    },
+    {
+      "Key": "FX_Display_Loading_Effects",
+      "Text": "加载效果：{0} 个 {1} 正在准备中。播放将等待它们加载完成。"
+    },
+    {
+      "Key": "FX_Display_Loading_Map_Effects",
+      "Text": "正在加载特效：{1} 个中已就绪 {0} 个。每个特效加载完成后即会启动。"
+    },
+    {
+      "Key": "FX_Structure_TT",
+      "Text": "该项目检查读取FXR3效果，因此不适用于该游戏的效果。"
+    },
+    {
+      "Key": "FX_EffectList_Copies_Differ",
+      "Text": "这些绑定器包含此ID的{0}种不同效果。选择要编辑的版本以在效果树中进行修改。每个版本仅保存到其各自的绑定器中。"
+    },
+    {
+      "Key": "FX_EffectList_Version_Binders",
+      "Text": "版本 {0}：{1}"
+    },
+    {
+      "Key": "FX_EffectTree_Version",
+      "Text": "{1} 个版本中的第 {0} 版：{2}"
+    },
+    {
+      "Key": "FX_EffectTree_Version_TT",
+      "Text": "这些绑定器具有不同的效果，这些效果与这个ID相关（Demon's Souls: ds_sfxbnd_main与其他版本不同）。每个版本都单独编辑，并仅保存到与其一起列出的绑定器中。"
+    },
+    {
+      "Key": "FX_Inspector_Exit",
+      "Text": "退出 {0}：{1}"
+    },
+    {
+      "Key": "FX_Inspector_Exit_Target",
+      "Text": "转到"
+    },
+    {
+      "Key": "FX_Inspector_Exit_Target_TT",
+      "Text": "此出口的条件为真时，特效将转移至的状态。"
+    },
+    {
+      "Key": "FX_Inspector_Expr_Compare_TT",
+      "Text": "下面两个值是如何比较的。只有运算符会改变，值保持不变。"
+    },
+    {
+      "Key": "FX_Inspector_Expr_Logic_TT",
+      "Text": "以下两个条件中必须都为真（&&）还是其中一个为真（||）。"
+    },
+    {
+      "Key": "FX_Inspector_Expr_Not",
+      "Text": "不"
+    },
+    {
+      "Key": "FX_Inspector_Expr_Number",
+      "Text": "数字"
+    },
+    {
+      "Key": "FX_Inspector_Expr_Argument",
+      "Text": "参数，未知"
+    },
+    {
+      "Key": "FX_Inspector_Expr_Argument_TT",
+      "Text": "一个通过参数索引传递给效果的值，由两个评估器中的其中一个读取，其差异未知。第二个数字是一个未知的int类型变量（在原始版本中为1或3）。"
+    },
+    {
+      "Key": "FX_Inspector_Resources_Header",
+      "Text": "资源列表"
+    },
+    {
+      "Key": "FX_Inspector_Resources_Header_TT",
+      "Text": "特效列为所需的资源，由游戏构建工具写入（原版列表通常包含未使用的资源）。保存时会保留这些资源，并添加编辑引入的任何 ID，例如新纹理 ID。"
+    },
+    {
+      "Key": "FX_Resource_List_Models",
+      "Text": "模型"
+    },
+    {
+      "Key": "FX_Resource_List_Textures",
+      "Text": "纹理"
+    },
+    {
+      "Key": "FX_Resource_List_Unknown3",
+      "Text": "列出3个未使用的"
+    },
+    {
+      "Key": "FX_Resource_List_Actions",
+      "Text": "操作"
+    },
+    {
+      "Key": "FX_Resource_List_Effects",
+      "Text": "称为效果"
+    },
+    {
+      "Key": "FX_Data_Resources_Appended",
+      "Text": "{0}：已向其资源列表添加 {1} 个新 ID。"
+    },
+    {
+      "Key": "FX_CurveEditor_Fixed_Shape",
+      "Text": "该值的存储类型决定了插值与循环。只能编辑键位。"
+    },
+    {
+      "Key": "FX_EffectTree_Variant",
+      "Text": "变体 {0} 的 {1}"
+    },
+    {
+      "Key": "FX_EffectTree_Variant_TT",
+      "Text": "此效果由多个具有相同ID（Demon's Souls）的完整效果组成。选择其中一个来显示。"
+    },
+    {
+      "Key": "FX_Action_Effect_Params",
+      "Text": "特效参数 {0}"
+    },
+    {
+      "Key": "FX_Action_Effect_Call",
+      "Text": "效果调用：{0}"
+    },
+    {
+      "Key": "FX_Operand_CurrentTick",
+      "Text": "当前刻度"
+    },
+    {
+      "Key": "FX_Operand_TotalTick",
+      "Text": "总计数"
+    },
+    {
+      "Key": "FX_Operand_ArgumentA",
+      "Text": "参数 {0}（eval 2，{1}）"
+    },
+    {
+      "Key": "FX_Operand_ArgumentB",
+      "Text": "参数 {0}（eval 3，{1}）"
+    },
+    {
+      "Key": "FX_Operand_ChildExists",
+      "Text": "存在子节点"
+    },
+    {
+      "Key": "FX_Operand_ParentExists",
+      "Text": "父节点存在"
+    },
+    {
+      "Key": "FX_Operand_DistanceFromCamera",
+      "Text": "与相机的距离"
+    },
+    {
+      "Key": "FX_Operand_EmittersStopped",
+      "Text": "发射器停止了"
+    },
+    {
+      "Key": "FX_Inspector_Ffx_State_TT",
+      "Text": "一个状态自行执行其动作。其退出决定效果何时转移到另一个状态或结束。"
+    },
+    {
+      "Key": "FX_Inspector_State_No_Exits",
+      "Text": "没有出口：效果保持在此状态。"
+    },
+    {
+      "Key": "FX_Inspector_State_Actions",
+      "Text": "动作：{0}"
+    },
+    {
+      "Key": "FX_Inspector_Call_TT",
+      "Text": "调用的动作或效果。点击在效果树中选择它。"
+    },
+    {
+      "Key": "FX_Inspector_Wrapped",
+      "Text": "{0} × {1}"
+    },
+    {
+      "Key": "FX_Inspector_Wrapped_TT",
+      "Text": "一个存储着因子的值。"
+    },
+    {
+      "Key": "FX_Inspector_Argument_Value",
+      "Text": "参数 {0}（{1}）"
+    },
+    {
+      "Key": "FX_Inspector_Value_Type",
+      "Text": "存储为 {0}（类型 {1}）"
+    },
+    {
+      "Key": "FX_Node_Fxr1_Roots",
+      "Text": "效果根源"
+    },
+    {
+      "Key": "FX_Node_Fxr2_Container",
+      "Text": "容器节点 {0}"
+    },
+    {
+      "Key": "FX_Action_Fxr1_ActionData",
+      "Text": "ActionData：{0}（{1}）"
+    },
+    {
+      "Key": "FX_Action_Fxr1_Modifier",
+      "Text": "修饰符：{0} ({1})"
+    },
+    {
+      "Key": "FX_Inspector_Expr_Fixed_TT",
+      "Text": "属于一个填充条件的一部分（黑暗之魂游戏节点类型136到140）。该节点类型设置了其操作符和常量，这些无法更改。你可以编辑其下的参数；在距离条件中（138到140），第二个参数编号始终为1。"
+    },
+    {
+      "Key": "FX_Dlse_Notice_Effects",
+      "Text": "您可以编辑和保存值、退出以及效果中的各个部分（状态、动作、调用）。使用效果列表可以复制、删除、重新编号、在绑定器之间移动、撤销、比较、导出和导入整个效果。"
+    },
+    {
+      "Key": "FX_Dlse_State_Add",
+      "Text": "添加状态"
+    },
+    {
+      "Key": "FX_Dlse_State_Add_TT",
+      "Text": "在末尾添加一个空状态，没有动作也没有退出选项。当效果到达那里时，它将保持在那里。"
+    },
+    {
+      "Key": "FX_Dlse_State_Duplicate_TT",
+      "Text": "在它之后插入一个该状态的副本，包含其动作和退出方式。后续状态以及通往它们的退出方式将被重新编号。"
+    },
+    {
+      "Key": "FX_Dlse_State_Delete_TT",
+      "Text": "移除此状态。退出导致此状态的流程，结束该效果，并重新编号后续状态。优先处理。"
+    },
+    {
+      "Key": "FX_Dlse_State_Delete_Into",
+      "Text": "{0} 个出口通向状态 {1}。它们将改为结束特效。"
+    },
+    {
+      "Key": "FX_Dlse_State_Delete_Renumber",
+      "Text": "状态从{0}到{1}向下移动一位。通往它们的出口已更新。"
+    },
+    {
+      "Key": "FX_Dlse_State_Move_TT",
+      "Text": "将此状态与上面的或下面的状态交换。退出操作与状态相关。效果从状态0开始。"
+    },
+    {
+      "Key": "FX_Dlse_Action_Add",
+      "Text": "添加动作"
+    },
+    {
+      "Key": "FX_Dlse_Action_Add_TT",
+      "Text": "在此状态末尾添加动作。每个动作最初采用此项目特效中最常见的版本。首次打开列表时会构建该列表，这需要读取所有特效一次。"
+    },
+    {
+      "Key": "FX_Dlse_Action_Template",
+      "Text": "a{0} {1} ({2} 次使用)"
+    },
+    {
+      "Key": "FX_Dlse_Templates_None",
+      "Text": "无法读取任何效果以执行操作。"
+    },
+    {
+      "Key": "FX_Dlse_Exit",
+      "Text": "退出 {0}"
+    },
+    {
+      "Key": "FX_Dlse_Exit_Duplicate",
+      "Text": "复制出口"
+    },
+    {
+      "Key": "FX_Dlse_Exit_Duplicate_TT",
+      "Text": "在它之后插入一个具有相同目标和条件的退出副本。"
+    },
+    {
+      "Key": "FX_Dlse_Exit_Delete",
+      "Text": "删除退出"
+    },
+    {
+      "Key": "FX_Dlse_Exit_Delete_TT",
+      "Text": "将此退出状态从状态中移除。"
+    },
+    {
+      "Key": "FX_Dlse_Action_Duplicate",
+      "Text": "复制动作"
+    },
+    {
+      "Key": "FX_Dlse_Action_Duplicate_TT",
+      "Text": "在它之后插入一个该动作的副本，包含其所有值和调用。"
+    },
+    {
+      "Key": "FX_Dlse_Action_Delete",
+      "Text": "删除操作"
+    },
+    {
+      "Key": "FX_Dlse_Action_Delete_TT",
+      "Text": "将该动作从其状态中移除。"
+    },
+    {
+      "Key": "FX_Dlse_Call_Duplicate",
+      "Text": "复制调用"
+    },
+    {
+      "Key": "FX_Dlse_Call_Duplicate_TT",
+      "Text": "在列表中插入此调用的副本及其值，就在它之后。"
+    },
+    {
+      "Key": "FX_Dlse_Call_Delete",
+      "Text": "删除通话"
+    },
+    {
+      "Key": "FX_Dlse_Call_Delete_TT",
+      "Text": "从列表中移除此调用。列表至少保留一个调用。"
+    },
+    {
+      "Key": "FX_Dlse_Call_Fixed_TT",
+      "Text": "此调用填充其动作的固定槽位之一，因此无法复制、移除或移动。只有完全由调用组成的列表才能更改长度。"
+    },
+    {
+      "Key": "FX_Dlse_Move_TT",
+      "Text": "将该项目在列表中向上或向下移动一个位置。状态动作和列表调用的顺序可以改变效果的表现方式。"
+    },
+    {
+      "Key": "FX_Dlse_Exit_Add",
+      "Text": "添加退出"
+    },
+    {
+      "Key": "FX_Dlse_Exit_Add_TT",
+      "Text": "添加一个结束效果的退出选项，使用该项目最常见的退出条件。在检查器中更改其目标和值。"
+    },
+    {
+      "Key": "FX_Dlse_Copy",
+      "Text": "复制"
+    },
+    {
+      "Key": "FX_Dlse_Copy_TT",
+      "Text": "复制此动作或调用及其值和调用，可粘贴到此游戏的另一个状态或列表中。"
+    },
+    {
+      "Key": "FX_Dlse_Paste_After",
+      "Text": "粘贴在之后"
+    },
+    {
+      "Key": "FX_Dlse_Paste_Into_State",
+      "Text": "粘贴操作"
+    },
+    {
+      "Key": "FX_Dlse_Paste_TT",
+      "Text": "插入已复制项目的副本（来自{0}）。一个动作进入状态的动作列表，并调用到调用列表。"
+    },
+    {
+      "Key": "FX_Dlse_Paste_Empty",
+      "Text": "尚未复制此类内容。复制状态动作可粘贴动作，复制调用可粘贴调用。"
+    },
+    {
+      "Key": "FX_Dlse_Paste_Game",
+      "Text": "复制的物品来自{0}。它只能粘贴到同一游戏的效果中。"
+    },
+    {
+      "Key": "FX_Dlse_Value_Type",
+      "Text": "值类型"
+    },
+    {
+      "Key": "FX_Dlse_Value_Type_None",
+      "Text": "在这个游戏的效果中，这个插槽只有一种类型。"
+    },
+    {
+      "Key": "FX_Dlse_Value_Type_TT",
+      "Text": "在游戏自身特效用于此槽位的值类型之间切换，同时保留其值。常量会变为在 0 处有一个关键帧的曲线，曲线会变为其第一个关键帧的常量，曲线之间切换则保留关键帧。"
+    },
+    {
+      "Key": "FX_Usage_Scan_Entry_Failed",
+      "Text": "[FX 编辑器] 效果 {0} 无法从使用方处读取，因此被排除：{1}"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "Param": "CUTSCENE_WEATHER_OVERRIDE_GPARAM_ID_CONVERT_PARAM_ST",
+  "Type": "CUTSCENE_WEATHER_OVERRIDE_GPARAM_ID_CONVERT_PARAM_ST",
+  "Name": "CUTSCENE_WEATHER_OVERRIDE_GPARAM_ID_CONVERT_PARAM_ST",
+  "Description": "选择加载过场动画的哪个天气覆盖GPARAM文件。行ID=过场动画中使用的天气类型（参见CutSceneGparamWeatherParam：0晴天，20雨天，50雾天……）。过场动画会加载sAA_BB_CCCC_WeatherOverride_NN.gparam与其自身的sAA_BB_CCCC.gparam相邻。",
+  "Fields": [
+    {
+      "Field": "weatherOverrideGparamId",
+      "Name": "天气覆盖 GPARAM 编号",
+      "Description": "该天气场景的sAA_BB_CCCC_WeatherOverride_NN.gparam文件中使用的第NN号参数数量（两位数字，5 → 05）。该天气对应的行数为0。原版地图通常会将大多数天气及其变体映射到它们的基础类型（Cloud 11 → 10，Heavy Rain 21 → 20，Storm for Battle 31 → 30，Heavy Fog 51以及Heavy Fog and Rain 52 → 50）。"
+    }
+  ]
+}

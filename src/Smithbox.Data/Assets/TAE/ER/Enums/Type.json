@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "Type"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "0: Simple Lerp"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "0:简单的Lerp"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "1: Ease Out Quadratic"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "1:平滑退出二次曲线"
         }
       ]
     }

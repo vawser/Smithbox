@@ -1,3 +1,4 @@
+﻿using StudioCore.Interface;
 using StudioCore.Interface.CodeEditor;
 using System.Collections.Concurrent;
 using System.Text.Json;
@@ -83,27 +84,49 @@ public static class ScriptDocs
         PropertyNameCaseInsensitive = true,
     };
 
+    static ScriptDocs()
+    {
+        // Project or language switches change which doc file is resolved
+        LocalizedAssets.Changed += ClearCache;
+    }
+
+    /// <summary>Drops every cached doc file (project switch, language switch).</summary>
+    public static void ClearCache() => Cache.Clear();
+
     /// <summary>
-    /// The doc file at Assets/&lt;folder&gt;/&lt;game&gt;.json (folder such as "ESD/Docs"); an empty file when it is missing or broken.
+    /// The doc file for &lt;folder&gt;/&lt;game&gt;.json (folder such as "ESD/Docs"), resolved against the selected
+    /// project and UI language: project current language → base current language → project flat → base English.
+    /// Whole-file fallback: the first existing file is used. An empty doc when none exists or it is broken.
     /// </summary>
     public static ScriptDocFile Load(string folder, ProjectType game)
+        => Load(folder, game, LocalizedAssets.Create());
+
+    /// <summary>Testable overload resolving against an explicit resolver.</summary>
+    public static ScriptDocFile Load(string folder, ProjectType game, LocalizedAssetResolver resolver)
     {
-        var path = Path.Join(AppContext.BaseDirectory, "Assets", folder, $"{game}.json");
-        return Cache.GetOrAdd(path, p =>
+        var relative = $"{folder.Trim('/')}/{game}.json";
+        var candidates = resolver.GetSubfolderLanguageCandidates(relative);
+        var path = resolver.ResolveFirstExisting(candidates);
+        var key = path ?? $"missing|{resolver.ProjectPath}|{resolver.LanguageFolder}|{relative}";
+
+        return Cache.GetOrAdd(key, _ => LoadFile(path, game));
+    }
+
+    private static ScriptDocFile LoadFile(string path, ProjectType game)
+    {
+        if (string.IsNullOrEmpty(path) || !File.Exists(path))
+            return new ScriptDocFile { Game = game.ToString() };
+
+        try
         {
-            if (!File.Exists(p))
-                return new ScriptDocFile { Game = game.ToString() };
-            try
-            {
-                return JsonSerializer.Deserialize<ScriptDocFile>(File.ReadAllText(p), Options)
-                    ?? new ScriptDocFile { Game = game.ToString() };
-            }
-            catch (Exception e)
-            {
-                Smithbox.LogError(typeof(ScriptDocs), LOC.Get("SCRIPT_Docs_Load_Failed", p), e);
-                return new ScriptDocFile { Game = game.ToString() };
-            }
-        });
+            return JsonSerializer.Deserialize<ScriptDocFile>(File.ReadAllText(path), Options)
+                ?? new ScriptDocFile { Game = game.ToString() };
+        }
+        catch (Exception e)
+        {
+            Smithbox.LogError(typeof(ScriptDocs), LOC.Get("SCRIPT_Docs_Load_Failed", path), e);
+            return new ScriptDocFile { Game = game.ToString() };
+        }
     }
 
     /// <summary>

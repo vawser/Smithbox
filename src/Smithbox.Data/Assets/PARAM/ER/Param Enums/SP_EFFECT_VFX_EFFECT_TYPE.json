@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "SP_EFFECT_VFX_EFFECT_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "特殊效果特效效果类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Character"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "角色"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Right Weapon Enchant"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "正确武器附魔"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Left Weapon Enchant"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "左手武器附魔"
         }
       ]
     }

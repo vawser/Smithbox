@@ -1,0 +1,104 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_ToolWindow_Tools_Header",
+      "Text": "工具"
+    },
+    {
+      "Key": "MODEL_ToolWindow_View_Header",
+      "Text": "查看"
+    },
+    {
+      "Key": "MODEL_ToolWindow_View_Instance_Finder",
+      "Text": "模型实例查找器"
+    },
+    {
+      "Key": "MODEL_ToolWindow_View_Mask_Toggler",
+      "Text": "模型遮罩切换器"
+    },
+    {
+      "Key": "MODEL_ToolWindow_View_Animation",
+      "Text": "动画浏览器"
+    },
+    {
+      "Key": "MODEL_ToolWindow_View_Character_Preview",
+      "Text": "角色预览"
+    },
+    {
+      "Key": "MODEL_CharacterPreview_Header",
+      "Text": "角色预览"
+    },
+    {
+      "Key": "MODEL_Animation_Header",
+      "Text": "动画浏览器"
+    },
+    {
+      "Key": "MODEL_ToolWindow_View_Resource_Monitor",
+      "Text": "资源监视器"
+    },
+    {
+      "Key": "MODEL_ToolWindow_View_Model_Export",
+      "Text": "模型导出"
+    },
+    {
+      "Key": "MODEL_ToolWindow_View_Asset_Browser",
+      "Text": "模型浏览器"
+    },
+    {
+      "Key": "MODEL_AssetBrowser_Header",
+      "Text": "模型浏览器"
+    },
+    {
+      "Key": "MODEL_AssetBrowser_Hint",
+      "Text": "双击资源以加载它。"
+    },
+    {
+      "Key": "EDITOR_ModelPreview_List_Mode",
+      "Text": "列表"
+    },
+    {
+      "Key": "EDITOR_ModelPreview_List_Mode_TT",
+      "Text": "以名称列表形式显示模型。"
+    },
+    {
+      "Key": "EDITOR_ModelPreview_Preview_Mode",
+      "Text": "3D 预览"
+    },
+    {
+      "Key": "EDITOR_ModelPreview_Preview_Mode_TT",
+      "Text": "以3D预览的网格形式显示模型。"
+    },
+    {
+      "Key": "EDITOR_ModelPreview_Size",
+      "Text": "预览尺寸"
+    },
+    {
+      "Key": "EDITOR_ModelPreview_Size_TT",
+      "Text": "每个 3D 预览的大小（像素）。"
+    },
+    {
+      "Key": "EDITOR_ModelPreview_Refresh",
+      "Text": "刷新"
+    },
+    {
+      "Key": "EDITOR_ModelPreview_Refresh_TT",
+      "Text": "重新渲染3D预览图以显示模型的变化。"
+    },
+    {
+      "Key": "EDITOR_ModelPreview_Pending",
+      "Text": "正在加载..."
+    },
+    {
+      "Key": "EDITOR_ModelPreview_Unavailable",
+      "Text": "无预览"
+    },
+    {
+      "Key": "EDITOR_ModelPreview_Unsupported",
+      "Text": "3D预览需要Vulkan渲染器。"
+    },
+    {
+      "Key": "MODEL_CharacterPreview_Tab_Equipment",
+      "Text": "装备"
+    }
+  ]
+}

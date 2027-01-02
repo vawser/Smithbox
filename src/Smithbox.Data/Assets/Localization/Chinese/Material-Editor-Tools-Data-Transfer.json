@@ -1,0 +1,60 @@
+{
+  "Entries": [
+    {
+      "Key": "MAT_Tools_DataTransfer_Header",
+      "Text": "数据传输"
+    },
+    {
+      "Key": "MAT_Tools_DataTransfer_Tab_Import",
+      "Text": "导入"
+    },
+    {
+      "Key": "MAT_Tools_DataTransfer_Header_Import",
+      "Text": "导入"
+    },
+    {
+      "Key": "MAT_Tools_DataTransfer_Import_Hint",
+      "Text": "导入JSON数据并将其应用到当前项目中。"
+    },
+    {
+      "Key": "MAT_Tools_DataTransfer_Tab_Export",
+      "Text": "导出"
+    },
+    {
+      "Key": "MAT_Tools_DataTransfer_Export_Hint",
+      "Text": "将当前项目的JSON数据导出。"
+    },
+    {
+      "Key": "MAT_Tools_DataTransfer_Header_Export",
+      "Text": "导出"
+    },
+    {
+      "Key": "MAT_Transfer_Export_Modified",
+      "Text": "导出修改后的文件为JSON格式"
+    },
+    {
+      "Key": "MAT_Transfer_Export_Modified_TT",
+      "Text": "将所有与游戏不同的材质，无论是已更改的还是新增的，写入到一个 JSON 文件中。合并可以将该文件引入另一个项目，并将每个材质重新放入其各自的绑定器中。"
+    },
+    {
+      "Key": "MAT_Transfer_Export_Modified_Binder",
+      "Text": "在 {0} 中导出修改后的文件为 JSON 格式"
+    },
+    {
+      "Key": "MAT_Transfer_Export_Modified_Binder_TT",
+      "Text": "仅针对所选绑定器导出为JSON格式。"
+    },
+    {
+      "Key": "MAT_Transfer_Export_Modified_Loading",
+      "Text": "游戏的素材仍在加载中，以便显示您更改了哪些素材。稍后尝试一次。"
+    },
+    {
+      "Key": "MAT_Transfer_Export_Modified_None",
+      "Text": "没有材质与游戏原版不同：无可导出内容。"
+    },
+    {
+      "Key": "MAT_Transfer_Export_Modified_Done",
+      "Text": "将 {0} 材质导出到 {1}。"
+    }
+  ]
+}

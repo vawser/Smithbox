@@ -1,0 +1,48 @@
+{
+  "Param": "GESTURE_PARAM_ST",
+  "Type": "GESTURE_PARAM_ST",
+  "Name": "GESTURE_PARAM_ST",
+  "Description": "肢体动作。行ID是事件、CharaInitParam和肢体动作菜单使用的肢体动作ID。解锁肢体动作时，如果玩家尚无对应物品，也会获得该物品。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "在网络测试构建中遗漏了行。游戏中似乎未使用（原版在大多数行上设置为未使用，这些行正常工作）。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "itemId",
+      "Name": "商品ID",
+      "Description": "手势的EquipParamGoods行。手势菜单从这一行获取名称和图标，如果玩家没有该物品，解锁手势时会添加此物品。原版：9000+（基础游戏），2009000+（DLC）。"
+    },
+    {
+      "Field": "msgAnimId",
+      "Name": "消息动画ID",
+      "Description": "通过玩家幻影播放的动画，附带此手势的留言。原版：80000 + 10 × 手势ID，适用于大多数行。"
+    },
+    {
+      "Field": "cannotUseRiding",
+      "Name": "骑行时无法使用。",
+      "Description": "在骑着Torrent时无法使用该手势。原版：每行均设置为。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

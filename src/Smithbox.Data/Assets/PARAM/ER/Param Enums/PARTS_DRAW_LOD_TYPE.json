@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "PARTS_DRAW_LOD_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "部件绘制LOD类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Type 0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型0"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Type 1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型1"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Type 2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型2"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Type 3"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型3"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Type 4"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型4"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Type 5"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型5"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Type 6"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型6"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Type 7"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型7"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Type 8"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型8"
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "Type 9"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型9"
         }
       ]
     },
@@ -103,6 +147,10 @@
         {
           "Language": "English",
           "Text": "Type 10"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型10"
         }
       ]
     }

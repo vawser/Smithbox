@@ -1,0 +1,108 @@
+{
+  "Param": "ROLLING_OBJ_LOT_PARAM_ST",
+  "Type": "ROLLING_OBJ_LOT_PARAM_ST",
+  "Name": "ROLLING_OBJ_LOT_PARAM_ST",
+  "Description": "随机为游戏中生成的资产分配位置（如风滚草、发光头骨等）。该行按地图瓦片选择：mAA_BB_CC_00 使用行 AABBCC00（地图区域可以分配自己的位置）。从八个槽位中按重量抽取一个资产；该资产必须具有 AssetEnvironmentGeometryParam 行。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "游戏中似乎未使用。原版设置为第409行，共706行。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "AssetId_0",
+      "Name": "资产 ID [0]",
+      "Description": "资源（AEG）ID为0号插槽，例如800014是AEG800_014。使用该资源的AssetEnvironmentGeometryParam行。-1：当此插槽被绘制时，没有任何东西出现。"
+    },
+    {
+      "Field": "AssetId_1",
+      "Name": "资产ID [1]",
+      "Description": "第1个插槽的资产（AEG）ID。-1：当此插槽被抽取时，没有东西生成。"
+    },
+    {
+      "Field": "AssetId_2",
+      "Name": "资产ID [2]",
+      "Description": "第2个插槽的资产（AEG）ID。-1：当这个插槽被抽取时，没有东西生成。"
+    },
+    {
+      "Field": "AssetId_3",
+      "Name": "资产ID [3]",
+      "Description": "第3个插槽的资产（AEG）ID。-1：当此插槽被抽取时，没有东西生成。"
+    },
+    {
+      "Field": "AssetId_4",
+      "Name": "资产ID [4]",
+      "Description": "第4个插槽的资产（AEG）ID。-1：当此插槽被抽取时，没有东西生成。"
+    },
+    {
+      "Field": "AssetId_5",
+      "Name": "资产ID [5]",
+      "Description": "第5个插槽的资产（AEG）ID。-1：当此插槽被抽取时，没有东西生成。"
+    },
+    {
+      "Field": "AssetId_6",
+      "Name": "资产ID [6]",
+      "Description": "第6个插槽的资产（AEG）ID。-1：当此插槽被抽取时，没有东西生成。"
+    },
+    {
+      "Field": "AssetId_7",
+      "Name": "资产ID [7]",
+      "Description": "第7个插槽的资产（AEG）ID。-1：当此插槽被抽取时，没有东西生成。"
+    },
+    {
+      "Field": "CreateWeight_0",
+      "Name": "外观权重 [0]",
+      "Description": "抽取槽位0的相对概率。概率 = 此权重 / 所有八个权重的总和（原版行的总和为100，因此以百分比表示）。0：从未抽取到。所有权重为0：没有任何东西生成。"
+    },
+    {
+      "Field": "CreateWeight_1",
+      "Name": "外观权重 [1]",
+      "Description": "抽取第1槽位的相对概率（权重/所有八个权重之和）。0：从未抽取过。"
+    },
+    {
+      "Field": "CreateWeight_2",
+      "Name": "外观权重 [2]",
+      "Description": "抽取第2槽位的相对概率（权重/所有八个权重的总和）。0：从未抽取过。"
+    },
+    {
+      "Field": "CreateWeight_3",
+      "Name": "外观权重 [3]",
+      "Description": "抽取第3槽的概率（权重/所有八个权重之和）。0：从未抽取过。"
+    },
+    {
+      "Field": "CreateWeight_4",
+      "Name": "外观权重 [4]",
+      "Description": "抽取第4槽的概率（权重/所有八个权重的总和）。0：从未抽取过。"
+    },
+    {
+      "Field": "CreateWeight_5",
+      "Name": "外观权重 [5]",
+      "Description": "抽取第5槽的概率（权重/所有八个权重之和）。0：从未抽取过。"
+    },
+    {
+      "Field": "CreateWeight_6",
+      "Name": "外观权重 [6]",
+      "Description": "抽取第6槽的概率（权重/所有八个权重之和）。0：从未抽取过。"
+    },
+    {
+      "Field": "CreateWeight_7",
+      "Name": "外观权重 [7]",
+      "Description": "抽取第7槽的概率（权重/所有八个权重之和）。0：从未抽取过。"
+    },
+    {
+      "Field": "Reserve_0",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

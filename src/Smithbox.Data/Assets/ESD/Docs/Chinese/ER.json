@@ -1,0 +1,2776 @@
+{
+  "Game": "ER",
+  "Source": "",
+  "Entries": [
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 1,
+      "Name": "TalkToPlayer",
+      "Description": "使该角色向玩家说出一段对话（语音及字幕）。\n\n原版脚本在 CheckSpecificPersonTalkHasEnded(0) 的调用完成后再继续。",
+      "Params": [
+        {
+          "Name": "talkParamRow",
+          "Format": "",
+          "Description": "发言行的TalkParam行。"
+        },
+        {
+          "Name": "unknown1",
+          "Format": "-1",
+          "Description": "原版脚本中始终为 -1。"
+        },
+        {
+          "Name": "unknown2",
+          "Format": "-1",
+          "Description": "原版脚本中始终为 -1。"
+        },
+        {
+          "Name": "mode",
+          "Format": "0 or 1",
+          "Description": "尽管名称老旧，但它并非事件标志。0会截断正在朗读的任何台词并播放此台词。1仅在未朗读任何台词时播放此台词；否则会被跳过。\n\n可选：未包含，计为0。原版采用0和1的比例大致相当。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 5,
+      "Name": "RemoveMyAggro",
+      "Description": "使该角色不再对玩家表现出敌意。\n\nvanilla 脚本在离开“我被攻击”分支时会执行该操作，因此被击中的角色可以平静下来并再次交谈。",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 8,
+      "Name": "ForceEndTalk",
+      "Description": "打断该角色对话并强制其结束。\n\n无对话运行时无任何效果。原版中仅使用一次，用于说话角色死亡时。",
+      "Params": [
+        {
+          "Name": "unknown",
+          "Format": "",
+          "Description": "记录中断原因。GetTalkInterruptReason 之后会返回该值。原版脚本中为 0。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 9,
+      "Name": "ClearTalkProgressData",
+      "Description": "重置对话状态，终止正在进行的任何对白。\n\n标准清理块的一部分，当对话被中断或结束时，原版脚本会执行该块（通过StopEventAnimWithoutForcingConversationEnd、ForceCloseGenericDialog、ForceCloseMenu和ReportConversationEndToHavokBehavior）。",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 10,
+      "Name": "ShowShopMessage",
+      "Description": "打开由 AddTalkListData 构建的对话菜单（选项列表）。\n\n先调用 ClearTalkListData 和 AddTalkListData，然后等待菜单关闭，再通过 GetTalkListEntryResult 读取选择结果。",
+      "Params": [
+        {
+          "Name": "optionsType",
+          "Format": "",
+          "Description": "菜单样式。原版几乎总是使用Regular。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 11,
+      "Name": "SetEventFlag",
+      "Description": "切换事件标志的开启或关闭。",
+      "Params": [
+        {
+          "Name": "eventFlagId",
+          "Format": "",
+          "Description": "变更事件标志。"
+        },
+        {
+          "Name": "newFlagState",
+          "Format": "",
+          "Description": "开或关。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 12,
+      "Name": "CloseShopMessage",
+      "Description": "在艾尔登法环中无操作：该操作的游戏处理为空。打开的“选项菜单”通过ShowShopMessage会自行关闭。\n\n部分地方仍沿用原版译法。",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 17,
+      "Name": "OpenGenericDialog",
+      "Description": "显示带文本及可选按钮的消息框。\n\n通过GetGenericDialogButtonResult读取玩家按下的按钮。原版在CheckSpecificPersonGenericDialogIsOpen(0)后等待其关闭。",
+      "Params": [
+        {
+          "Name": "boxType",
+          "Format": "",
+          "Description": "该箱子绘制的位置与方式。"
+        },
+        {
+          "Name": "textId",
+          "Format": "",
+          "Description": "用于显示的文本，来自Talk FMG的事件文本。"
+        },
+        {
+          "Name": "defaultResult",
+          "Format": "",
+          "Description": "无选择时放置该箱所得结果。"
+        },
+        {
+          "Name": "boxStyle",
+          "Format": "",
+          "Description": "盒子框架及其包含的按钮。"
+        },
+        {
+          "Name": "unknown",
+          "Format": "1 or 2",
+          "Description": "原版 在 OrnateNoOptions 选项框下为 1，在 CenterBottom2 选项框下为 2。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 18,
+      "Name": "ForceCloseGenericDialog",
+      "Description": "关闭使用OpenGenericDialog打开的任何消息框。\n\n当对话被中断或结束时，标准清理块运行的一部分。",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 19,
+      "Name": "AddTalkListData",
+      "Description": "在对话菜单中添加一项选项。\n\n先调用 ClearTalkListData，添加选项，然后使用 ShowShopMessage 或 OpenConversationChoicesMenu 打开菜单。GetTalkListEntryResult 返回所选选项的位置。",
+      "Params": [
+        {
+          "Name": "slot",
+          "Format": "",
+          "Description": "当选择此选项时 GetTalkListEntryResult 返回的数值。选项按槽位顺序列出。原版中 'Leave' 使用 99。"
+        },
+        {
+          "Name": "textId",
+          "Format": "",
+          "Description": "该选项文本，来自Talk FMG的事件文本。"
+        },
+        {
+          "Name": "unknown",
+          "Format": "-1",
+          "Description": "原版脚本中始终为 -1。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 20,
+      "Name": "ClearTalkListData",
+      "Description": "移除对话菜单中的所有选项。需在添加新对话列表数据时调用该函数。",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 22,
+      "Name": "OpenRegularShop",
+      "Description": "开启商店菜单用于购买物品，以范围形式列出ShopLineupParam行。\n\n原版 在 CheckSpecificPersonMenuIsOpen(5, 0) 执行后等待菜单关闭。",
+      "Params": [
+        {
+          "Name": "StartShopLineupParamRow",
+          "Format": "",
+          "Description": "首条列出清单的ShopLineupParam行。"
+        },
+        {
+          "Name": "EndShopLineupParamRow",
+          "Format": "",
+          "Description": "待列出的最后一个 ShopLineupParam 行（含）。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 24,
+      "Name": "OpenEnhanceShop",
+      "Description": "打开武器升级（锻造）菜单。\n\n原版 会在 CheckSpecificPersonMenuIsOpen 关闭前等待：菜单 9 对应无限范围，菜单 25 对应有限范围。",
+      "Params": [
+        {
+          "Name": "type",
+          "Format": "",
+          "Description": "开启哪个升级菜单：UnlimitedRange是完整锻造者，LimitedRange是受限版。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 28,
+      "Name": "OpenMagicEquip",
+      "Description": "开启记忆法术的菜单。\n\n原版 会在 CheckSpecificPersonMenuIsOpen(11, 0) 关闭前等待。",
+      "Params": [
+        {
+          "Name": "startId",
+          "Format": "-1",
+          "Description": "-1 在原版脚本中。"
+        },
+        {
+          "Name": "endId",
+          "Format": "-1",
+          "Description": "-1 在原版脚本中。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 30,
+      "Name": "OpenRepository",
+      "Description": "打开物品收纳（箱子）菜单。\n\n原版 会在 CheckSpecificPersonMenuIsOpen(3, 0) 关闭前等待。",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 31,
+      "Name": "OpenSoul",
+      "Description": "打开关卡升级菜单。\n\n原版 会在 CheckSpecificPersonMenuIsOpen(10, 0) 关闭前等待。",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 35,
+      "Name": "ClearTalkActionState",
+      "Description": "清除对话交互状态。原生脚本在从对话打开菜单之前调用该函数。",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 38,
+      "Name": "SetUpdateDistance",
+      "Description": "设定该对话脚本持续运行时玩家可距离多远。",
+      "Params": [
+        {
+          "Name": "distance",
+          "Format": "metres (float)",
+          "Description": "该角色的距离。原版 使用的值有 17、30、50、90、100 和 150。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 39,
+      "Name": "ClearPlayerDamageInfo",
+      "Description": "清除玩家被攻击的记录，因此HasPlayerBeenAttacked再次返回0。原版会在玩家在赐福之地休息时调用该函数。",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 40,
+      "Name": "OfferHumanity",
+      "Description": "激活（发现）本脚本所属的赐福地点。\n\n原版 在尚未激活的赐福状态下调用该函数（当 CompareBonfireLevel(NotEqual, 0) 为 false 时），随后执行 UpdatePlayerRespawnPoint。",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 41,
+      "Name": "StartWarpMenuInit",
+      "Description": "打开快速旅行菜单（CheckSpecificPersonMenuIsOpen的菜单2）。在艾尔登法环原版脚本中未使用。",
+      "Params": [
+        {
+          "Name": "bonfireWarpId",
+          "Format": "-1 for none",
+          "Description": "起始的篝火传送参数行号，或 -1。可选。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 42,
+      "Name": "StartBonfireAnimLoop",
+      "Description": "在赐福地点启动玩家的坐卧休息循环，可选重置世界并补充玩家状态。",
+      "Params": [
+        {
+          "Name": "resetWorld",
+          "Format": "0 or 1",
+          "Description": "1次重生敌人。除0以外的任何数值均计为1。"
+        },
+        {
+          "Name": "resetMainCharacter",
+          "Format": "0 or 1",
+          "Description": "1 恢复玩家的 HP 和 FP。"
+        },
+        {
+          "Name": "resetMagicCharges",
+          "Format": "0 or 1",
+          "Description": "1 恢复法术使用次数。"
+        },
+        {
+          "Name": "restoreEstus",
+          "Format": "0 or 1",
+          "Description": "1 补充药剂。"
+        },
+        {
+          "Name": "animationIdOffset",
+          "Format": "",
+          "Description": "剩余动画ID添加了偏移量。原版传递存储的工作值。"
+        },
+        {
+          "Name": "worldResetDelayS",
+          "Format": "seconds (float)",
+          "Description": "世界重置发生前的延迟。默认值为0.5。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 43,
+      "Name": "EndBonfireKindleAnimLoop",
+      "Description": "在赐福地点结束玩家的立单膝而坐循环（将玩家扶起）。",
+      "Params": [
+        {
+          "Name": "animationIdOffset",
+          "Format": "",
+          "Description": "传递给StartBonfireAnimLoop的偏移量相同。原生版本传递相同的存储工作值。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 46,
+      "Name": "OpenSellShop",
+      "Description": "开启出售物品的菜单。\n\n原版 会在 CheckSpecificPersonMenuIsOpen(6, 0) 关闭前等待。",
+      "Params": [
+        {
+          "Name": "StartShopLineupParamRow",
+          "Format": "-1",
+          "Description": "原版脚本中始终为 -1。"
+        },
+        {
+          "Name": "EndShopLineupParamRow",
+          "Format": "-1",
+          "Description": "原版脚本中始终为 -1。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 47,
+      "Name": "ChangePlayerStat",
+      "Description": "按指定数值修改玩家的某项属性，例如添加或移除卢恩。",
+      "Params": [
+        {
+          "Name": "stat",
+          "Format": "",
+          "Description": "要修改的统计数据。仅 vanilla 版本会修改 RunesCollected（持有的卢恩）。"
+        },
+        {
+          "Name": "operation",
+          "Format": "",
+          "Description": "数值的适用方式。"
+        },
+        {
+          "Name": "value",
+          "Format": "",
+          "Description": "数量。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 48,
+      "Name": "OpenEquipmentChangeOfPurposeShop",
+      "Description": "打开战灰菜单，用于将战灰附于武器并更改其亲和性。默认情况下，该菜单在赐福地点和锻造师处打开。\n\n原版 会在 CheckSpecificPersonMenuIsOpen(7, 0) 关闭前等待。",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 49,
+      "Name": "CopyEventFlagToMenuFlag",
+      "Description": "将事件标志的当前状态复制到菜单标志中，菜单读取该标志以开启或关闭功能。仅复制一次：后续对事件标志的修改不会生效。\n\n第一个参数是事件标志，第二个是菜单标志，尽管名称已过时。原版 在打开升级菜单之前，将事件标志 6001 复制到菜单标志 232 至 235 中。",
+      "Params": [
+        {
+          "Name": "menuFlagId",
+          "Format": "event flag",
+          "Description": "尽管名称如此，仍需读取事件标志。-1 或 0 视为关闭状态。原版使用 6001。"
+        },
+        {
+          "Name": "eventFlagId",
+          "Format": "0-350",
+          "Description": "尽管名称如此，该菜单标志用于设置。数值高于350将被忽略。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 50,
+      "Name": "RequestSave",
+      "Description": "请求游戏保存。",
+      "Params": [
+        {
+          "Name": "unknown",
+          "Format": "0",
+          "Description": "原版脚本中为0。游戏对1的处理与其他所有值均不同；1会发生变化的具体内容尚不明确。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 52,
+      "Name": "PlayerEquipmentQuantityChange",
+      "Description": "向玩家背包中添加或移除物品。",
+      "Params": [
+        {
+          "Name": "itemCategory",
+          "Format": "",
+          "Description": "物品类型。"
+        },
+        {
+          "Name": "itemId",
+          "Format": "",
+          "Description": "该物品在该类型的 Param 中的行 ID。"
+        },
+        {
+          "Name": "quantityChange",
+          "Format": "",
+          "Description": "要添加多少个。负数会移除，例如 -1 会移除一个。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 53,
+      "Name": "RequestUnlockTrophy",
+      "Description": "解锁一项成就。未在艾尔登法环原版对话脚本中使用。",
+      "Params": [
+        {
+          "Name": "achievement",
+          "Format": "",
+          "Description": "解锁所需的成就。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 57,
+      "Name": "ShuffleRandomList",
+      "Description": "生成从 0 到 maxValue - 1 的打乱列表，并从该列表的开头开始。NextRandomListValue 随后移动到列表中的下一个数值，而 CompareRandomListValue 则测试当前数值。因此每个数值都会出现一次，之后才会重复。\n\n原版版本会先调用 Once，然后在每次 CompareRandomListValue 测试前调用 NextRandomListValue。",
+      "Params": [
+        {
+          "Name": "maxValue",
+          "Format": "1-100",
+          "Description": "该列表包含多少个数值。大于100的数值将被忽略（旧列表保持不变）。原版使用3、10和100。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 58,
+      "Name": "NextRandomListValue",
+      "Description": "移至由 ShuffleRandomList 生成的列表中的下一个序号。当该列表用尽后，会再次进行洗牌。\n\n原版将其定义为在通过CompareRandomListValue测试数值之前。",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 59,
+      "Name": "ReplaceTool",
+      "Description": "将玩家背包中的一件物品替换为另一件。当玩家未持有该第一件物品时，无任何操作效果。\n\n原版 在赐福地点用它，将水壶替换为升级版。",
+      "Params": [
+        {
+          "Name": "itemIdToReplace",
+          "Format": "",
+          "Description": "要移除的EquipParamGoods行。"
+        },
+        {
+          "Name": "newItemId",
+          "Format": "",
+          "Description": "替代使用的EquipParamGoods行。"
+        },
+        {
+          "Name": "newItemQuantity",
+          "Format": "0 or 1",
+          "Description": "尽管名字如此，并非数值：游戏仅检查是否为1。其效果尚不明确。原版通过1。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 62,
+      "Name": "GiveSpEffectToPlayer",
+      "Description": "向玩家施加SpEffect。\n\n原版 通常在对话或菜单开启期间每隔一段时间在帧内运行该逻辑，以在玩家身上维持临时效果。",
+      "Params": [
+        {
+          "Name": "SpEffectParamRow",
+          "Format": "",
+          "Description": "要应用的SpEffectParam行。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 64,
+      "Name": "AddIzalithRankingPoints",
+      "Description": "在艾尔登法环中无作用：该机制在游戏中并无对应处理方案。源自《黑暗之魂》的遗留内容。",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 66,
+      "Name": "AcquireGestureOld",
+      "Description": "在艾尔登法环中无作用：该游戏对此无处理机制。请改用AcquireGesture。",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 67,
+      "Name": "ForceCloseMenu",
+      "Description": "关闭由该对话脚本打开的任何菜单。\n\n当对话被中断或结束时，标准清理块运行的一部分。",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 68,
+      "Name": "SetTalkTime",
+      "Description": "设置对话计时器。原版极少使用它：按下动作按钮时为0.05，在赐福地点休息后为1。其确切效果尚不明确。",
+      "Params": [
+        {
+          "Name": "time",
+          "Format": "seconds (float)",
+          "Description": "设置时间到了。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 71,
+      "Name": "ReportConversationEndToHavokBehavior",
+      "Description": "告知角色动画（行为）对话已结束，使其退出说话动画。\n\n原版 在行尾结束后以及标准清理块内调用该函数。",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 76,
+      "Name": "OpenConversationChoicesMenu",
+      "Description": "在对话内打开选择列表（例如 yes / no 选项），使用 AddTalkListData 添加的选项。\n\n原版 在 CheckSpecificPersonMenuIsOpen(12, 0) 后等待，随后通过 GetTalkListEntryResult 读取选择结果。",
+      "Params": [
+        {
+          "Name": "unknown",
+          "Format": "0",
+          "Description": "原版脚本中始终为 0。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 80,
+      "Name": "StopEventAnimWithoutForcingConversationEnd",
+      "Description": "打断该角色对话，但不强制使其结束。即不带强制结束的ForceEndTalk。\n\n当未运行对话时，该函数无作用。该行为属于对话被中断或结束时执行的标准清理模块的一部分。",
+      "Params": [
+        {
+          "Name": "unknown",
+          "Format": "",
+          "Description": "记录中断原因。GetTalkInterruptReason 之后会返回该值。原版脚本中始终为 0。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 81,
+      "Name": "OpenCharaMakeMenu",
+      "Description": "打开角色外观菜单。\n\n原版 在 CheckSpecificPersonMenuIsOpen 关闭前等待（模式 0 为菜单 16，模式 1 为 30），并检查 DidYouDoSomethingInTheMenu(1) 以确定外观是否发生变化。",
+      "Params": [
+        {
+          "Name": "mode",
+          "Format": "0 or 1",
+          "Description": "要打开哪个菜单版本？原版 在蕾娜菈为 0，在圆桌厅堂镜像处为 1。其他数值则不会打开任何内容。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 82,
+      "Name": "OpenChooseQuantityDialog",
+      "Description": "开启对话窗口，玩家可选择交付多少件该物品。\n\n原版 首先调用 ClearQuantityValueOfChooseQuantityDialog，在 CheckSpecificPersonMenuIsOpen(13, 0) 处等待，随后通过 GetValueFromNumberSelectDialog 读取该数值。",
+      "Params": [
+        {
+          "Name": "goodsId",
+          "Format": "",
+          "Description": "所选数量的EquipParamGoods行。玩家的该数量上限为最大值。"
+        },
+        {
+          "Name": "textId",
+          "Format": "",
+          "Description": "该对话文本，来自Talk FMG的事件文本。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 83,
+      "Name": "ClearQuantityValueOfChooseQuantityDialog",
+      "Description": "重置数量对话框中选定的数值。需在 OpenChooseQuantityDialog 之前调用该函数。",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 100,
+      "Name": "SetWorkValue",
+      "Description": "将数值存储于对话脚本的工作槽之一中，之后可通过 GetWorkValue 读取。\n\n用于在不同状态之间记忆数值（选择项、代价、计数器）。",
+      "Params": [
+        {
+          "Name": "workValueIndex",
+          "Format": "0-3",
+          "Description": "写入的槽位。"
+        },
+        {
+          "Name": "valueToStore",
+          "Format": "",
+          "Description": "存储的值。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 101,
+      "Name": "UpdatePlayerRespawnPoint",
+      "Description": "使当前赐福地点成为玩家的重生点。",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 102,
+      "Name": "SetMessageTagValue",
+      "Description": "设置用于填充消息文本中标签的数值，例如对话选项中显示的价格。",
+      "Params": [
+        {
+          "Name": "tagIndex",
+          "Format": "0",
+          "Description": "要填入哪个标签？游戏在固定表格中直接查索引，无需校验，因此仅使用 0，即原版使用的数值。"
+        },
+        {
+          "Name": "value",
+          "Format": "",
+          "Description": "显示的数字。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 103,
+      "Name": "TurnCharacterToFaceEntity",
+      "Description": "在角色（通常为玩家）执行动画时使其面向另一个实体。\n\n原版将玩家（10000）作为角色传递，并通过GetWhetherChrEventAnimHasEnded(10000)等待。",
+      "Params": [
+        {
+          "Name": "animationId",
+          "Format": "-1 for none",
+          "Description": "转身时播放的动画。"
+        },
+        {
+          "Name": "CharacterEntityId",
+          "Format": "",
+          "Description": "转身的角色。10000为玩家；0或-1表示该角色。"
+        },
+        {
+          "Name": "unknown1",
+          "Format": "",
+          "Description": "需面对的实体。0或-1表示该角色。通常为-1；原版在少数地方传递脚本参数。"
+        },
+        {
+          "Name": "unknown2",
+          "Format": "float",
+          "Description": "以带分数的形式读取数值。其含义尚不明确。原版脚本中始终为 -1。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 104,
+      "Name": "AwardItemLot",
+      "Description": "向玩家提供物品批次中的物品。",
+      "Params": [
+        {
+          "Name": "itemLotParamRow",
+          "Format": "",
+          "Description": "奖励物品批次参数映射行。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 105,
+      "Name": "OpenEstusAllotMenu",
+      "Description": "打开用于共享 Flask 充能的菜单，该菜单可在绯红泪液（HP）与天蓝泪液（FP）药剂之间进行切换。\n\n原版 会在 CheckSpecificPersonMenuIsOpen(14, 0) 关闭前等待。",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 108,
+      "Name": "EstusAllocationUpdate",
+      "Description": "设置一个药剂拥有的充能数量。另一个药剂保持其充能量。\n\nvanilla 在赐福地点使用黄金种子后增加一次 HP 充能：EstusAllocationUpdate(GetEstusAllocation(HP) + 1, 0)。",
+      "Params": [
+        {
+          "Name": "newFlaskCount",
+          "Format": "",
+          "Description": "该药剂的新充能次数。"
+        },
+        {
+          "Name": "unknown",
+          "Format": "0 or 1",
+          "Description": "哪个药剂：0为绯红泪（HP），1为天蓝泪（FP），数值与GetEstusAllocation相同。其他数值无作用。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 109,
+      "Name": "SetFlaskUpgradeLevel",
+      "Description": "设置 Flask 升级等级，即 GetFlaskUpgradeLevel 返回的值。数值范围保持在 1 到 99 之间。\n\n当玩家在赐福地点给予圣杯露滴时，原版 会将其提升1点，最高可达13点（一个+12药剂）。它还会将其从2点提升至13点，以匹配玩家携带的药剂。",
+      "Params": [
+        {
+          "Name": "newBonfireLevelTotal",
+          "Format": "1-99",
+          "Description": "新关卡。1 为 +0 药剂；原版在 13 处停止。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 110,
+      "Name": "ClearPreviousMenuSelection",
+      "Description": "遗忘对话菜单中最后做出的选择，因此GetTalkListEntryResult不会返回旧答案。原版在构建新菜单之前会调用该函数。",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 111,
+      "Name": "OpenTranspositionShop",
+      "Description": "开启用于用回忆兑换物品的菜单。\n\n原版 会在 CheckSpecificPersonMenuIsOpen(18, 0) 关闭前等待。",
+      "Params": [
+        {
+          "Name": "StartShopLineupParamRow",
+          "Format": "",
+          "Description": "首条列出清单的ShopLineupParam行。"
+        },
+        {
+          "Name": "EndShopLineupParamRow",
+          "Format": "",
+          "Description": "待列出的最后一个 ShopLineupParam 行（含）。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 113,
+      "Name": "ReallocateAttributes",
+      "Description": "打开重生菜单，玩家可在其中重新分配属性点数。\n\n原版 在 CheckSpecificPersonMenuIsOpen(19, 0) 与 DidYouDoSomethingInTheMenu(2) 之间等待，以查看是否进行了重生。",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 117,
+      "Name": "FadeOutAndPassTime",
+      "Description": "画面淡出，将当前时间向前推进，随后淡入，可选情况下重置世界状态，如同休息一般。\n\n检查IsTimePassFadeOutInProgress，以等待其完成。",
+      "Params": [
+        {
+          "Name": "resetWorld",
+          "Format": "0 or 1",
+          "Description": "1次重生敌人。除0以外的任何数值均计为1。"
+        },
+        {
+          "Name": "resetMainCharacter",
+          "Format": "0 or 1",
+          "Description": "1 恢复玩家的 HP 和 FP。"
+        },
+        {
+          "Name": "resetMagicCharges",
+          "Format": "0 or 1",
+          "Description": "1 恢复法术使用次数。"
+        },
+        {
+          "Name": "restoreEstus",
+          "Format": "0 or 1",
+          "Description": "1 补充药剂。"
+        },
+        {
+          "Name": "addHours",
+          "Format": "",
+          "Description": "还需添加小时数到计时器。"
+        },
+        {
+          "Name": "addMinutes",
+          "Format": "",
+          "Description": "还需添加几分钟。"
+        },
+        {
+          "Name": "addSeconds",
+          "Format": "",
+          "Description": "需增加的秒数。"
+        },
+        {
+          "Name": "blackScreenTime",
+          "Format": "seconds (float)",
+          "Description": "屏幕保持黑屏的时间长度。"
+        },
+        {
+          "Name": "clockStartupDelayS",
+          "Format": "seconds (float)",
+          "Description": "时钟开始运转前的延迟。"
+        },
+        {
+          "Name": "clockMoveTimeS",
+          "Format": "seconds (float)",
+          "Description": "时钟移动所需的时间长度。"
+        },
+        {
+          "Name": "clockFinishDelayS",
+          "Format": "seconds (float)",
+          "Description": "时钟停止后的延迟。"
+        },
+        {
+          "Name": "fadeOutTime",
+          "Format": "seconds (float)",
+          "Description": "黑屏淡出时长。"
+        },
+        {
+          "Name": "fadeInTime",
+          "Format": "seconds (float)",
+          "Description": "褪色回位的时长。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 119,
+      "Name": "RunMachine",
+      "Description": "运行该ESD文件的另一个状态机(m...)。\n\n原版 在检查 MachineExists 后的间隔帧块中每帧运行它，并通过 GetMachineResult 读取机器的返回值。",
+      "Params": [
+        {
+          "Name": "machineId",
+          "Format": "",
+          "Description": "运行机器的ID。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 120,
+      "Name": "SetMachineResult",
+      "Description": "设置 GetMachineResult 返回的返回值。它本身无法阻止任何事情。\n\n在原版中，每台机器在其最后一步都会使用自身的机器ID调用该函数。通过RunMachine启动机器的脚本会持续调用该函数，直到GetMachineResult返回该ID为止。",
+      "Params": [
+        {
+          "Name": "machineId",
+          "Format": "",
+          "Description": "要汇报的值。原版会传递正在结束的机器的ID。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 121,
+      "Name": "GiveSpEffectToSelf",
+      "Description": "向该角色（即运行台词脚本的该角色）施加 SpEffect。",
+      "Params": [
+        {
+          "Name": "speffectId",
+          "Format": "",
+          "Description": "要应用的SpEffectParam行。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 122,
+      "Name": "SetBuddySpawnPoint",
+      "Description": "将本次灵体召唤点标记为使用点位，以便可在该处召唤灵体灰烬。原版会在玩家处于范围内时每帧调用此功能。",
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 123,
+      "Name": "RequestAnimation",
+      "Description": "要求角色播放一段对话过场动画。该操作会将动画请求设置到角色的对话模块中，随后其行为脚本会播放该动画。\n\n原版通常会在一段时间块内每帧运行它，因此该状态处于激活状态时动画会持续播放。",
+      "Params": [
+        {
+          "Name": "animationId",
+          "Format": "",
+          "Description": "动画ID（TAE ID），例如90300。"
+        },
+        {
+          "Name": "unknown",
+          "Format": "-1 for this character",
+          "Description": "待动画化角色的实体ID。-1（或任何低于0的值）表示该角色。在原版脚本中始终为-1。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 124,
+      "Name": "GiveSpEffectToEntity",
+      "Description": "以实体ID为参数向角色施加SpEffect。\n\n原版 在灵体召唤脚本中使用它来强化被召唤的灵体。",
+      "Params": [
+        {
+          "Name": "entityId",
+          "Format": "",
+          "Description": "角色实体ID。原版值为35000。"
+        },
+        {
+          "Name": "spEffectId",
+          "Format": "",
+          "Description": "要应用的SpEffectParam行。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 125,
+      "Name": "SetBuddyEliminateTarget",
+      "Description": "设定敌人应攻击的召唤灵体。用于带有GetBuddyStoneEliminateTarget目标的灵体召唤脚本中。",
+      "Params": [
+        {
+          "Name": "unknown1",
+          "Format": "0",
+          "Description": "原版脚本中为 0。"
+        },
+        {
+          "Name": "unknown2",
+          "Format": "0",
+          "Description": "原版脚本中为 0。"
+        },
+        {
+          "Name": "targetEntityId",
+          "Format": "",
+          "Description": "目标实体ID。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 126,
+      "Name": "CreateAssetfollowingSFX",
+      "Description": "为资产附加视觉效果，该效果跟随该资产。",
+      "Params": [
+        {
+          "Name": "assetEntityId",
+          "Format": "",
+          "Description": "该资产的实体ID。原版通过GetEntityID() + 1000获取。"
+        },
+        {
+          "Name": "dummyPolyId",
+          "Format": "",
+          "Description": "要附加的资源的假多面体。"
+        },
+        {
+          "Name": "sfxId",
+          "Format": "",
+          "Description": "效果（音效）ID。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 127,
+      "Name": "DeleteAssetfollowingSFX",
+      "Description": "使用CreateAssetfollowingSFX移除与带有该资产的视觉效果。",
+      "Params": [
+        {
+          "Name": "assetEntityId",
+          "Format": "",
+          "Description": "该资产的实体ID。"
+        },
+        {
+          "Name": "unknown",
+          "Format": "0 or 1",
+          "Description": "切换开关：除0以外的任意数值均计为1。原版脚本中存在1。可能表示该效果是否一次性移除。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 128,
+      "Name": "SpawnDynamicCharacter",
+      "Description": "在运行时创建角色。默认版本仅使用一次，用于在赐福地点出现梅琳娜，并通过移除动态角色将其移除。",
+      "Params": [
+        {
+          "Name": "characterId",
+          "Format": "",
+          "Description": "角色模型编号。原版为2180（c2180）。"
+        },
+        {
+          "Name": "npcParamRow",
+          "Format": "",
+          "Description": "NPCParam行。默认值为21800000。"
+        },
+        {
+          "Name": "unknown1",
+          "Format": "",
+          "Description": "1 在原版脚本中。其含义尚不明确。"
+        },
+        {
+          "Name": "unknown2",
+          "Format": "",
+          "Description": "原版脚本中为3000。其含义尚不明确。"
+        },
+        {
+          "Name": "animationId",
+          "Format": "",
+          "Description": "角色出现的动画（原版中为20000、20001或20006）。"
+        },
+        {
+          "Name": "unknown3",
+          "Format": "",
+          "Description": "1 在原版脚本中。其含义尚不明确。"
+        },
+        {
+          "Name": "unknown4",
+          "Format": "",
+          "Description": "2 在原版脚本中。其含义尚不明确。"
+        },
+        {
+          "Name": "unknown5",
+          "Format": "",
+          "Description": "60 在原版脚本中。其含义尚不明确。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 129,
+      "Name": "RemoveDynamicCharacter",
+      "Description": "移除使用SpawnDynamicCharacter生成的角色。",
+      "Params": [
+        {
+          "Name": "animationId",
+          "Format": "0 for none",
+          "Description": "角色离开时的动画（原版中为20010或20011）。"
+        },
+        {
+          "Name": "delay",
+          "Format": "seconds (float)",
+          "Description": "原版版本1.4。大概是角色消失之前的时期。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 130,
+      "Name": "OpenPhysickMenu",
+      "Description": "打开用于将水晶泪融入灵药圣杯瓶的菜单。\n\n原版 会在 CheckSpecificPersonMenuIsOpen(21, 0) 关闭前等待。",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 131,
+      "Name": "AcquireGesture",
+      "Description": "教玩家一个手势。",
+      "Params": [
+        {
+          "Name": "gestureId",
+          "Format": "",
+          "Description": "手势ID（GestureParam行）。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 132,
+      "Name": "ShowClock",
+      "Description": "显示在赐福地点流逝时间时出现的时钟。原版 将其称为 SetCurrentTime 之前的时间点。",
+      "Params": [
+        {
+          "Name": "unknown",
+          "Format": "seconds (float)",
+          "Description": "存储于HideClock存储其淡出时间的位置，因此大概就是时钟淡入所需的时间长度。原版脚本中为2。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 133,
+      "Name": "HideClock",
+      "Description": "隐藏了使用ShowClock显示的时钟。",
+      "Params": [
+        {
+          "Name": "fadeTime",
+          "Format": "seconds (float)",
+          "Description": "原版 通过 0.5。大概就是时钟消退所需的时间。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 134,
+      "Name": "SetCurrentTime",
+      "Description": "在时钟到达当日时间前消磨时间，伴有淡出与时钟动画，如同在赐福地点出现的“Pass time”。\n\n参数顺序与 FadeOutAndPassTime 一致。原版 从 GetMorningHours、GetNoonHours 或 GetNightHours 以及对应的分钟和秒函数中获取目标时间。",
+      "Params": [
+        {
+          "Name": "resetWorld",
+          "Format": "0 or 1",
+          "Description": "原版脚本中为0。大概对应1次敌人重生，如FadeOutAndPassTime中的设定。"
+        },
+        {
+          "Name": "resetMainCharacter",
+          "Format": "0 or 1",
+          "Description": "原版脚本中为 0。大概 1 能恢复血量。"
+        },
+        {
+          "Name": "resetMagicCharges",
+          "Format": "0 or 1",
+          "Description": "原版脚本中为 0。可能为 1 可恢复法术使用次数。"
+        },
+        {
+          "Name": "restoreEstus",
+          "Format": "0 or 1",
+          "Description": "原版脚本中为 0。可能是 1 会补充药剂。"
+        },
+        {
+          "Name": "hours",
+          "Format": "0-23",
+          "Description": "目标小时。"
+        },
+        {
+          "Name": "minutes",
+          "Format": "0-59",
+          "Description": "目标分钟数。"
+        },
+        {
+          "Name": "seconds",
+          "Format": "0-59",
+          "Description": "目标秒数。"
+        },
+        {
+          "Name": "blackScreenTime",
+          "Format": "seconds",
+          "Description": "原版传入 2.5。"
+        },
+        {
+          "Name": "clockStartupDelayS",
+          "Format": "seconds",
+          "Description": "原版通过率为0.75。"
+        },
+        {
+          "Name": "clockMoveTimeS",
+          "Format": "seconds",
+          "Description": "原版通过2"
+        },
+        {
+          "Name": "clockFinishDelayS",
+          "Format": "seconds",
+          "Description": "原版通过0。"
+        },
+        {
+          "Name": "fadeOutTime",
+          "Format": "seconds",
+          "Description": "原版通过率为0.75。"
+        },
+        {
+          "Name": "fadeInTime",
+          "Format": "seconds",
+          "Description": "原版 通过 0.5。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 135,
+      "Name": "OpenDragonCommunionShop",
+      "Description": "打开龙共融菜单，在该菜单中可将咒语兑换为龙心脏。\n\n原版 会在 CheckSpecificPersonMenuIsOpen(22, 0) 关闭前等待。",
+      "Params": [
+        {
+          "Name": "StartShopLineupParamRow",
+          "Format": "",
+          "Description": "首条列出清单的ShopLineupParam行。"
+        },
+        {
+          "Name": "EndShopLineupParamRow",
+          "Format": "",
+          "Description": "待列出的最后一个 ShopLineupParam 行（含）。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 136,
+      "Name": "OpenBuddyUpgradeMenu",
+      "Description": "打开灵灰升级菜单（灵力调校）。\n\n原版 会在 CheckSpecificPersonMenuIsOpen(23, 0) 关闭前等待。",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 137,
+      "Name": "OpenGreatRuneEquipMenu",
+      "Description": "打开佩戴大卢恩的菜单。\n\n原版 会在 CheckSpecificPersonMenuIsOpen(24, 0) 关闭前等待。",
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 138,
+      "Name": "ChangeCamera",
+      "Description": "切换对话时的镜头。\n\n对话开始时 原版 设置为 1000000，结束时为 -1。",
+      "Params": [
+        {
+          "Name": "cameraId",
+          "Format": "-1 for default",
+          "Description": "要使用的镜头设置。原版仅使用1000000和-1。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 139,
+      "Name": "SetLookAtEntityForTalk",
+      "Description": "设置玩家与本角色交谈时的注视对象。第一个参数用于玩家，第二个参数用于本角色。\n\n原版 在while块内每帧调用SetLookAtEntityForTalk(-1, 10000)，因此二者会相互注视。",
+      "Params": [
+        {
+          "Name": "unknown",
+          "Format": "entity ID",
+          "Description": "玩家注视的内容：该角色为 -1，0 则保持不变，或实体 ID。"
+        },
+        {
+          "Name": "entityId",
+          "Format": "entity ID",
+          "Description": "该角色注视的对象：玩家为 -1，0 则保持不变或实体 ID。10000 为玩家。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 140,
+      "Name": "SetCanOpenMap",
+      "Description": "允许或阻止打开地图。默认状态下开启该功能，在赐福菜单打开时开启，关闭时关闭。",
+      "Params": [
+        {
+          "Name": "canOpen",
+          "Format": "0 or 1",
+          "Description": "1 允许该地图。任何其他值都会阻止其使用。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 141,
+      "Name": "RecordPlayLog",
+      "Description": "原版版本中无效果：该功能的处理对象为空。它原本是用于游戏日志（遥测）的。\n\n原版在打开菜单时会调用该函数，传入CheckSpecificPersonMenuIsOpen用于该操作的相同菜单编号。",
+      "Params": [
+        {
+          "Name": "menuId",
+          "Format": "",
+          "Description": "菜单编号，例如商店为5。未使用。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 142,
+      "Name": "OpenTailoringShop",
+      "Description": "打开修改服装的菜单。\n\n原版 会在 CheckSpecificPersonMenuIsOpen(26, 0) 关闭前等待。",
+      "Params": [
+        {
+          "Name": "StartShopLineupParamRow",
+          "Format": "",
+          "Description": "首条列出清单的ShopLineupParam行。"
+        },
+        {
+          "Name": "EndShopLineupParamRow",
+          "Format": "",
+          "Description": "待列出的最后一个 ShopLineupParam 行（含）。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 143,
+      "Name": "OpenAshOfWarShop",
+      "Description": "打开用于复制战灰（锻造师）的菜单。\n\n原版 会在 CheckSpecificPersonMenuIsOpen(27, 0) 关闭前等待。",
+      "Params": [
+        {
+          "Name": "StartShopLineupParamRow",
+          "Format": "",
+          "Description": "首条列出清单的ShopLineupParam行。"
+        },
+        {
+          "Name": "EndShopLineupParamRow",
+          "Format": "",
+          "Description": "待列出的最后一个 ShopLineupParam 行（含）。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 144,
+      "Name": "OpenPuppetShop",
+      "Description": "打开灵傀儡商店菜单。\n\n原版 会在 CheckSpecificPersonMenuIsOpen(28, 0) 关闭前等待。",
+      "Params": [
+        {
+          "Name": "StartShopLineupParamRow",
+          "Format": "",
+          "Description": "首条列出清单的ShopLineupParam行。"
+        },
+        {
+          "Name": "EndShopLineupParamRow",
+          "Format": "",
+          "Description": "待列出的最后一个 ShopLineupParam 行（含）。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 146,
+      "Name": "OpenDupeShop",
+      "Description": "打开复制菜单，该菜单会复制物品以换取另一件物品。原版 在行走灵庙处使用模式 1 进行记忆的复制。\n\n原版 在 CheckSpecificPersonMenuIsOpen 关闭前等待（模式 1 为菜单 32，模式 0 为 31），并检查 DidYouDoSomethingInTheMenu（模式 1 为 4，模式 0 为 3）。",
+      "Params": [
+        {
+          "Name": "mode",
+          "Format": "0 or 1",
+          "Description": "要打开哪个菜单版本？其他值则不会打开任何内容。"
+        },
+        {
+          "Name": "StartShopLineupParamRow",
+          "Format": "",
+          "Description": "首条列出清单的ShopLineupParam行。"
+        },
+        {
+          "Name": "EndShopLineupParamRow",
+          "Format": "",
+          "Description": "待列出的最后一个 ShopLineupParam 行（含）。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 147,
+      "Name": "SetEventFlagValue",
+      "Description": "将数值存储于连续事件标志序列中，用作位值。通过 GetEventFlagValue 读取该值。",
+      "Params": [
+        {
+          "Name": "baseEventFlagId",
+          "Format": "",
+          "Description": "本次运行的第一个事件标志。"
+        },
+        {
+          "Name": "numberOfUsedFlagBits",
+          "Format": "1-32",
+          "Description": "多少个标志位（比特）存储该数值。"
+        },
+        {
+          "Name": "newValue",
+          "Format": "",
+          "Description": "存储数值。必须能容纳那么多位。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 148,
+      "Name": "OpenChampionsEquipmentShop",
+      "Description": "开启售卖击败首领与英雄护甲的商店。\n\n原版 会在 CheckSpecificPersonMenuIsOpen(33, 0) 关闭前等待。",
+      "Params": [
+        {
+          "Name": "StartShopLineupParamRow",
+          "Format": "",
+          "Description": "首条列出清单的ShopLineupParam行。"
+        },
+        {
+          "Name": "EndShopLineupParamRow",
+          "Format": "",
+          "Description": "待列出的最后一个 ShopLineupParam 行（含）。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 149,
+      "Name": "AddTalkListDataAlt",
+      "Description": "在对话菜单中添加一项选项，包含排序键和可选的“新”标记。配合 ShowShopMessageAlt 使用，使选项按排序键进行排序。\n\n默认情况下，原版常以物品的GetEquipmentSortID作为排序键，因此选项顺序与物品栏顺序一致。",
+      "Params": [
+        {
+          "Name": "slot",
+          "Format": "",
+          "Description": "当选择此选项时 GetTalkListEntryResult 返回的数值。"
+        },
+        {
+          "Name": "textId",
+          "Format": "",
+          "Description": "该选项文本，来自Talk FMG的事件文本。"
+        },
+        {
+          "Name": "unknown",
+          "Format": "event flag, -1 for none",
+          "Description": "该事件标志必须保持开启，方可添加选项。-1 会始终将其开启。原版脚本中始终使用 -1。"
+        },
+        {
+          "Name": "sortId",
+          "Format": "",
+          "Description": "排序键。原版将“Leave”设为 9999999，因此排在最后。"
+        },
+        {
+          "Name": "addIndicator",
+          "Format": "0 or 1",
+          "Description": "1标记该选项为新选项。除0以外的任何值均计为1。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 150,
+      "Name": "ShowShopMessageAlt",
+      "Description": "打开类似ShowShopMessage的对话菜单，带有第二个开关，用于按照AddTalkListDataAlt传入的排序键对选项进行排序。\n\n它打开的菜单与ShowShopMessage（菜单1）相同。",
+      "Params": [
+        {
+          "Name": "optionsType",
+          "Format": "",
+          "Description": "菜单样式，如 ShowShopMessage 所示。原版 大多使用 Regular。"
+        },
+        {
+          "Name": "useSortId",
+          "Format": "0 or 1",
+          "Description": "1 按排序键对选项进行排序。除 0 以外的任何值均计为 1。原版 始终传递 1。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 151,
+      "Name": "OpenArenaMenu",
+      "Description": "打开竞技场比赛菜单。\n\n原版 会在 CheckSpecificPersonMenuIsOpen(34, 0) 关闭前等待。",
+      "Params": [
+        {
+          "Name": "arenaType",
+          "Format": "",
+          "Description": "要打开哪个竞技场菜单。原版会传递脚本参数。"
+        },
+        {
+          "Name": "unlocked1",
+          "Format": "0 or 1",
+          "Description": "原版传入 GetEventFlag(60350)。可能是匹配类型是否被解锁。任何非0的值都计为1。"
+        },
+        {
+          "Name": "unlocked2",
+          "Format": "0 or 1",
+          "Description": "原版传入 GetEventFlag(60360)。"
+        },
+        {
+          "Name": "unlocked3",
+          "Format": "0 or 1",
+          "Description": "原版传入 GetEventFlag(60370)。"
+        }
+      ],
+      "Verified": false
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 152,
+      "Name": "SetScadutreeLevel",
+      "Description": "设置玩家幽影树赐福等级（黄金树之影）。默认情况下，拾取幽影树碎片后会增加一级。",
+      "Params": [
+        {
+          "Name": "level",
+          "Format": "0-20",
+          "Description": "新关卡。原版不再提供20级的升级。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Command",
+      "Kind": "Talk",
+      "Bank": 1,
+      "Id": 153,
+      "Name": "SetReveredSpiritAshLevel",
+      "Description": "设置玩家赐福灵灰等级（黄金树之影）。默认情况下，拾取赐福灵灰后会增加一个。",
+      "Params": [
+        {
+          "Name": "level",
+          "Format": "0-10",
+          "Description": "新关卡。原版不再提供10级后的升级。"
+        }
+      ],
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 0,
+      "Name": "GetWhetherEnemiesAreNearby",
+      "Description": "检查该角色最近的敌人距离是否小于指定距离。",
+      "Params": [
+        {
+          "Name": "distance",
+          "Format": "metres",
+          "Description": "搜索半径。默认值为 8，或传入脚本中的数值。"
+        }
+      ],
+      "Returns": "1 当最近敌人距离小于该距离时，否则 0。0 当没有敌人时。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 1,
+      "Name": "GetDistanceToPlayer",
+      "Description": "获取该角色与玩家之间的距离。\n\n当玩家离开时，原版 会先将其与一段范围进行比较以开始对话，再与更大的范围进行比较以结束对话。",
+      "Returns": "水平距离，单位：米。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 3,
+      "Name": "CheckSelfDeath",
+      "Description": "判断该角色是否死亡。",
+      "Returns": "1 当该角色死亡时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 5,
+      "Name": "IsAttackedBySomeone",
+      "Description": "检查该角色是否已被攻击。原版使用它来切换至对话脚本的敌对分支；RemoveMyAggro再次安抚该角色。",
+      "Returns": "1 当该角色已被攻击时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 6,
+      "Name": "GetSelfHP",
+      "Description": "获取该角色当前HP占其最大HP的百分比。",
+      "Returns": "0到100的百分比，带分数。角色缺失时为0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 8,
+      "Name": "GetRelativeAngleBetweenPlayerAndSelf",
+      "Description": "获取玩家朝向方向与从该玩家到该角色的方向之间的夹角，视角为俯视。数值越小表示玩家正注视该角色。",
+      "Returns": "角度（度，0-180）。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 9,
+      "Name": "IsPlayerAttacking",
+      "Description": "判断玩家是否正在攻击（挥动武器或施放技能）。",
+      "Returns": "1 当玩家正在攻击时，否则 0。",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 10,
+      "Name": "GetRelativeAngleBetweenSelfAndPlayer",
+      "Description": "该值表示此角色朝向方向与从该角色指向玩家方向之间的夹角，视角为俯视。数值越小表示该角色正面向玩家。",
+      "Returns": "角度（度，0-180）。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 12,
+      "Name": "GetTalkInterruptReason",
+      "Description": "当该角色对话被中断时，会记录对应的代码。ForceEndTalk 和 StopEventAnimWithoutForcingConversationEnd 会将它们的参数作为代码记录下来。\n\n仅 vanilla 将其与 6 进行比较，在“玩家离开”距离校验旁进行比对，匹配时则结束对话。",
+      "Returns": "中断原因码。无对话时为 -1。除 6 以外的代码含义尚不明确。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 14,
+      "Name": "GetOneLineHelpStatus",
+      "Description": "检查动作提示（屏幕底部显示的单行帮助）能否显示。\n\n在允许玩家开始对话之前，原版 会与 IsClientPlayer、IsPlayerDead 和 IsCharacterDisabled 一同进行测试。",
+      "Returns": "状态标志（0或1）。",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 15,
+      "Name": "GetEventFlag",
+      "Description": "读取事件标志。",
+      "Params": [
+        {
+          "Name": "eventFlagId",
+          "Format": "",
+          "Description": "待读取的事件标志。"
+        }
+      ],
+      "Returns": "1（开启）当标志位为置位时，否则 0（关闭）。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 16,
+      "Name": "DoesPlayerHaveItem",
+      "Description": "检查玩家是否至少拥有库存中的一件物品。",
+      "Params": [
+        {
+          "Name": "itemCategory",
+          "Format": "",
+          "Description": "物品类型。"
+        },
+        {
+          "Name": "itemId",
+          "Format": "",
+          "Description": "该物品在该类型的 Param 中的行 ID。"
+        }
+      ],
+      "Returns": "1 当玩家持有该物品时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 17,
+      "Name": "DoesPlayerHaveItemEquipped",
+      "Description": "检查玩家是否装备了物品。",
+      "Params": [
+        {
+          "Name": "itemCategory",
+          "Format": "",
+          "Description": "物品类型。"
+        },
+        {
+          "Name": "itemId",
+          "Format": "",
+          "Description": "该物品在该类型的 Param 中的行 ID。"
+        }
+      ],
+      "Returns": "1 当物品被装备时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 19,
+      "Name": "IsClientPlayer",
+      "Description": "判断玩家是否处于他人世界（被召唤或入侵）。默认情况下会阻止在此场景下交谈。",
+      "Returns": "1 当玩家不在自己的世界时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 22,
+      "Name": "GetGenericDialogButtonResult",
+      "Description": "获取玩家在通过 OpenGenericDialog 打开的最后一条消息框中按下的按钮。\n\n原版 主要检查 1（左侧，第一个按键）。",
+      "Returns": "0、1或2（DialogResult值分别为取消、左和右）。无结果时为-1。Leave(3)从不返回。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 23,
+      "Name": "GetTalkListEntryResult",
+      "Description": "获取玩家在对话菜单中选择的选项（ShowShopMessage、ShowShopMessageAlt 或 OpenConversationChoicesMenu）。\n\n在打开新菜单前调用ClearPreviousMenuSelection，以免旧选项再次被读取。",
+      "Returns": "所选选项对应的AddTalkListData槽位编号。若菜单关闭且未选择内容，很可能返回0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 25,
+      "Name": "IsMenuOpen",
+      "Description": "检查菜单是否开启。艾尔登法环原生版本仅将其用于焚火场景，用于检测赐福菜单所在位置。\n\n其余枚举名称源自《黑暗之魂3》，可能与艾尔登法环的菜单不一致。",
+      "Params": [
+        {
+          "Name": "menu",
+          "Format": "",
+          "Description": "用于检查的菜单。"
+        }
+      ],
+      "Returns": "1 当菜单打开时，否则 0。",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 26,
+      "Name": "IsCharacterDisabled",
+      "Description": "检查该角色是否被禁用（被隐藏或被事件关闭）。默认情况下会阻止其说话。",
+      "Returns": "1 当该角色被禁用时，否则 0。",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 27,
+      "Name": "IsPlayerDead",
+      "Description": "检查玩家是否死亡。",
+      "Returns": "1 当玩家死亡时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 28,
+      "Name": "DidYouDoSomethingInTheMenu",
+      "Description": "检查玩家是否在刚刚关闭的菜单中做了某事，例如购买了物品或更改了外观。原版游戏使用该功能来确定角色随后所说的话的台词。",
+      "Params": [
+        {
+          "Name": "actionType",
+          "Format": "0-4",
+          "Description": "需要检查哪种操作。不是菜单编号。原版中商店之后为0，外观菜单之后为1，重生之后为2，复制菜单之后为3和4（OpenDupeShop模式为0和1）。其他数值，例如Talk（11）在原版中仅使用一次，始终返回0。"
+        }
+      ],
+      "Returns": "1 当玩家执行该动作时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 33,
+      "Name": "HasPlayerBeenAttacked",
+      "Description": "检查玩家是否遭到攻击。原版使用该函数将玩家从赐福地点处的立单膝而坐状态扶起。ClearPlayerDamageInfo 会重置该函数，原版在立单膝而坐开始时调用该函数。",
+      "Returns": "1 当玩家遭到攻击时，否则 0。",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 34,
+      "Name": "GetPlayerYDistance",
+      "Description": "获取该角色与玩家之间的垂直距离。在原版中仅使用一次。",
+      "Returns": "高度差以米为单位，始终为0或更大值。任一字符缺失时为-1。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 37,
+      "Name": "CompareBonfireState",
+      "Description": "检查本脚本所属赐福地的状态。\n\n纯原生版本仅允许在赐福状态为1时使用，并在其变为0时让玩家免于休息，因此1很可能表示可用（例如附近没有敌人）。",
+      "Params": [
+        {
+          "Name": "state",
+          "Format": "0 or 1",
+          "Description": "待比较的状态。任何非1的值均判定为0。"
+        }
+      ],
+      "Returns": "1 当赐福处于该状态时，否则 0。",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 38,
+      "Name": "CompareBonfireLevel",
+      "Description": "本脚本所属赐福地点等级与指定值进行比较。原版 将其与 0 对比，以判断赐福是否尚未激活（参见 OfferHumanity）。",
+      "Params": [
+        {
+          "Name": "comparison",
+          "Format": "",
+          "Description": "如何比较。"
+        },
+        {
+          "Name": "level",
+          "Format": "",
+          "Description": "待比较的值。"
+        }
+      ],
+      "Returns": "1 当比较成立时，否则 0。",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 45,
+      "Name": "ComparePlayerStat",
+      "Description": "将玩家的一项属性值与指定值进行比较。",
+      "Params": [
+        {
+          "Name": "stat",
+          "Format": "",
+          "Description": "待比较的数值。原版采用智力值与已收集的卢恩数（持有的卢恩数量）。"
+        },
+        {
+          "Name": "comparison",
+          "Format": "",
+          "Description": "如何比较。"
+        },
+        {
+          "Name": "value",
+          "Format": "",
+          "Description": "待比较的值。"
+        }
+      ],
+      "Returns": "1 当比较成立时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 46,
+      "Name": "RelativeAngleBetweenTwoPlayersWithAxis",
+      "Description": "该值表示此角色朝向与偏移量转动后的角度，以及从该角色到玩家的方向（从上方视角）。当偏移量为 180 时，测量起点为该角色的背部。\n\n偏移量为0时，与GetRelativeAngleBetweenSelfAndPlayer结果一致。",
+      "Params": [
+        {
+          "Name": "axisDegrees",
+          "Format": "degrees",
+          "Description": "该角色朝向所添加的偏移量，例如 180、-135、0 或 15。"
+        }
+      ],
+      "Returns": "角度（度，0-180）。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 47,
+      "Name": "ComparePlayerInventoryNumber",
+      "Description": "比较玩家持有的物品数量与该值的差值。",
+      "Params": [
+        {
+          "Name": "itemCategory",
+          "Format": "",
+          "Description": "物品类型。"
+        },
+        {
+          "Name": "itemId",
+          "Format": "",
+          "Description": "该物品在该类型的 Param 中的行 ID。"
+        },
+        {
+          "Name": "comparison",
+          "Format": "",
+          "Description": "如何比较。"
+        },
+        {
+          "Name": "value",
+          "Format": "",
+          "Description": "用于比较的计数。"
+        },
+        {
+          "Name": "checkStorage",
+          "Format": "0 or 1",
+          "Description": "1 可能也会统计储物中的物品。原版 通常会用 0 和 1 测试同一物品。"
+        }
+      ],
+      "Returns": "1 当比较成立时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 50,
+      "Name": "CompareRandomListValue",
+      "Description": "将 ShuffleRandomList 生成的列表中的当前数值与某个值进行比较，以选取随机对话内容。先调用 NextRandomListValue 以跳转到下一个数值。",
+      "Params": [
+        {
+          "Name": "comparison",
+          "Format": "",
+          "Description": "如何比较。"
+        },
+        {
+          "Name": "value",
+          "Format": "",
+          "Description": "待比较的值。数值范围从 0 到 ShuffleRandomList 给定的最大值减 1。"
+        }
+      ],
+      "Returns": "1 当比较成立时，否则 0。在调用 ShuffleRandomList 之前始终为 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 52,
+      "Name": "IsMultiplayerInProgress",
+      "Description": "判断其他玩家是否在游戏世界中（合作或入侵模式）。",
+      "Returns": "1 在多人游戏中，else 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 55,
+      "Name": "GetPlayerRemainingHP",
+      "Description": "获取玩家当前HP占其最大HP的百分比。原版将其与30进行比较。",
+      "Returns": "0至100的百分比，带分数。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 56,
+      "Name": "CheckActionButtonArea",
+      "Description": "检查玩家是否在围绕该角色的区域内的 ActionButtonParam 行内按下了交谈动作按钮。这就是原版启动对话的方式。",
+      "Params": [
+        {
+          "Name": "actionButtonParamRow",
+          "Format": "",
+          "Description": "动作按钮Param行（范围、角度和提示文本）。"
+        }
+      ],
+      "Returns": "1 当该区域按下动作按钮时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 57,
+      "Name": "CheckSpecificPersonTalkHasEnded",
+      "Description": "判断“TalkToPlayer”开头的行是否已完成。 vanilla 会在每行移动前对其进行检查。",
+      "Params": [
+        {
+          "Name": "unknown",
+          "Format": "0",
+          "Description": "原版脚本中几乎总是为0（少数情况下为1或2）。其含义尚不明确。"
+        }
+      ],
+      "Returns": "1 当行结束时为 1，否则为 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 58,
+      "Name": "CheckSpecificPersonGenericDialogIsOpen",
+      "Description": "检查使用OpenGenericDialog打开的消息框是否仍处于打开状态。",
+      "Params": [
+        {
+          "Name": "unknown",
+          "Format": "0",
+          "Description": "原版脚本中始终为 0。"
+        }
+      ],
+      "Returns": "1 当消息框打开时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 59,
+      "Name": "CheckSpecificPersonMenuIsOpen",
+      "Description": "检查本对话脚本打开的菜单是否仍处于打开状态。原版会在打开菜单后，配合CheckSpecificPersonGenericDialogIsOpen(0)进行校验，以等待玩家关闭该菜单。\n\n原版中出现的菜单编号：1 对话菜单，3 储物，5 商店，6 出售，7 战灰，9 和 25 升级，10 等级提升，11 记忆法术，12 对话选项，13 数量对话，14 药剂分配，16 和 30 外观，18 回忆交易，19 重生，21 药剂，22 龙之共融，24 大秘文，26 改造衣物，27 战灰复制，28 傀儡商店，31 和 32 复制，33 冠军装备，34 竞技场。",
+      "Params": [
+        {
+          "Name": "menuType",
+          "Format": "-1 for any",
+          "Description": "要检查的菜单编号。"
+        },
+        {
+          "Name": "unknown",
+          "Format": "0",
+          "Description": "原版脚本中始终为 0。"
+        }
+      ],
+      "Returns": "1 当菜单开启时，else 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 60,
+      "Name": "DoesSelfHaveSpEffect",
+      "Description": "判断该角色是否处于生效的SpEffect状态。",
+      "Params": [
+        {
+          "Name": "SpEffectParamRow",
+          "Format": "",
+          "Description": "需查找的SpEffectParam行。"
+        }
+      ],
+      "Returns": "1 当效果激活时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 61,
+      "Name": "DoesPlayerHaveSpEffect",
+      "Description": "检查玩家是否处于生效的SpEffect状态。",
+      "Params": [
+        {
+          "Name": "SpEffectParamRow",
+          "Format": "",
+          "Description": "需查找的SpEffectParam行。"
+        }
+      ],
+      "Returns": "1 当效果激活时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 62,
+      "Name": "GetValueFromNumberSelectDialog",
+      "Description": "从通过 OpenChooseQuantityDialog 打开的数量对话框中获取玩家选择的数值。随后 vanilla 会从玩家处移除相应数量的该物品。",
+      "Returns": "所选数量。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 100,
+      "Name": "GetWorkValue",
+      "Description": "读取使用SetWorkValue存储的数值。",
+      "Params": [
+        {
+          "Name": "workValueIndex",
+          "Format": "0-3",
+          "Description": "读取槽位。"
+        }
+      ],
+      "Returns": "存储值。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 101,
+      "Name": "GetEventFlagValue",
+      "Description": "读取存储在连续事件标志序列中的数值，用作位（参见SetEventFlagValue）。",
+      "Params": [
+        {
+          "Name": "baseEventFlagId",
+          "Format": "",
+          "Description": "本次运行的第一个事件标志。"
+        },
+        {
+          "Name": "numberOfUsedFlagBits",
+          "Format": "1-32",
+          "Description": "多少个标志位（比特）存储该数值。"
+        }
+      ],
+      "Returns": "旗帜中持有的数值。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 102,
+      "Name": "GetCurrentStateElapsedFrames",
+      "Description": "获取当前状态已运行了多少帧。原版通常将其与1进行比较以等待一帧，例如在检查动画是否结束之前。",
+      "Returns": "进入状态以来的帧数。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 103,
+      "Name": "GetCurrentStateElapsedTime",
+      "Description": "获取当前状态运行时长。用于等待设定时间。",
+      "Returns": "进入状态以来的秒数。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 104,
+      "Name": "GetPlayerStat",
+      "Description": "获取玩家的某项属性。原版版本将其与卢恩等级（玩家的等级）配合使用。\n\n仅读取值 0 至 16、33（RuneLevel）和 34。其余名称源自《黑暗之魂3》，始终返回 0。",
+      "Params": [
+        {
+          "Name": "stat",
+          "Format": "",
+          "Description": "要读取的状态值。"
+        }
+      ],
+      "Returns": "该属性值。未读取的属性为0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 107,
+      "Name": "GetWhetherChrEventAnimHasEnded",
+      "Description": "判断角色的事件动画（例如由TurnCharacterToFaceEntity启动的动画）是否已完成。",
+      "Params": [
+        {
+          "Name": "CharacterEntityId",
+          "Format": "",
+          "Description": "角色实体ID。10000为玩家。0或-1表示该角色。"
+        }
+      ],
+      "Returns": "1 当动画结束，否则 0。当角色未找到时也为 1。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 109,
+      "Name": "GetEstusAllocation",
+      "Description": "获取一个药剂拥有的充能数量。",
+      "Params": [
+        {
+          "Name": "flaskToCheck",
+          "Format": "",
+          "Description": "绯红泪药剂 HP，天蓝泪药剂 FP。"
+        }
+      ],
+      "Returns": "该药瓶的充能次数。其他任何数值均为0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 110,
+      "Name": "GetFlaskUpgradeLevel",
+      "Description": "通过 SetFlaskUpgradeLevel 设置的酒壶升级等级生效。1 为 +0 酒壶。\n\n原版 在允许再次升级圣杯露滴之前将其与 13（一瓶 +12 药剂）进行比较。",
+      "Returns": "药剂升级等级（1-99；原版最多为13）。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 111,
+      "Name": "GetIsOnline",
+      "Description": "判断游戏是否正在联机游玩。",
+      "Returns": "1 在线时，否则 0。",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 200,
+      "Name": "IsTimeOfDayInRange",
+      "Description": "判断游戏内时钟是否在指定时间范围内。该范围可包含过午夜，例如 20:00:00 至 05:59:59。",
+      "Params": [
+        {
+          "Name": "startingHours",
+          "Format": "0-23",
+          "Description": "开始时间。"
+        },
+        {
+          "Name": "startingMinutes",
+          "Format": "0-59",
+          "Description": "开始分钟。"
+        },
+        {
+          "Name": "startingSeconds",
+          "Format": "0-59",
+          "Description": "开始第二。"
+        },
+        {
+          "Name": "endingHours",
+          "Format": "0-23",
+          "Description": "结束时间。"
+        },
+        {
+          "Name": "endingMinutes",
+          "Format": "0-59",
+          "Description": "最后时刻。"
+        },
+        {
+          "Name": "endingSeconds",
+          "Format": "0-59",
+          "Description": "结束第二。"
+        }
+      ],
+      "Returns": "1 当时间处于该范围内时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 202,
+      "Name": "GetMachineResult",
+      "Description": "获取由 SetMachineResult 设置的数值。\n\n原版 使用 RunMachine 运行机器，直到 GetMachineResult 返回该机器的 ID，该机器通过 SetMachineResult 作为其最后一步进行反馈。",
+      "Returns": "来自SetMachineResult的值，若无则为-1。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 203,
+      "Name": "MachineExists",
+      "Description": "检查该ESD文件是否包含具有ID的状态机。原版会在RunMachine之前进行该检查。",
+      "Params": [
+        {
+          "Name": "machineId",
+          "Format": "",
+          "Description": "待查找的机器ID。"
+        }
+      ],
+      "Returns": "1 当机器存在时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 205,
+      "Name": "GetBuddyStoneIsSpecial",
+      "Description": "仅用于灵体召唤脚本：读取该召唤点是否为特殊点（其 BuddyStoneParam 行中的 isSpecial）。该行即为其对话角色实体 ID 为该角色的行。",
+      "Returns": "1 当召唤点为特殊值时，否则 0。0 当不存在行时。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 206,
+      "Name": "GetBuddyStoneSummonedEventFlag",
+      "Description": "仅用于灵体召唤脚本：在该节点已召唤灵体时设置事件标志（其 BuddyStoneParam 行中为 summonedEventFlagId）。该标志开启期间，该节点无法再次召唤。",
+      "Returns": "事件标志ID。当该行为空（-1）或无行时为0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 207,
+      "Name": "GetBuddyStoneEliminateTarget",
+      "Description": "仅用于灵体召唤脚本：获取此处召唤的灵体应击败的角色或群体（在其 BuddyStoneParam 行中设置 eliminateTargetEntityId）。原版将其传递给 SetBuddyEliminateTarget。",
+      "Returns": "实体ID。无行时为0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 208,
+      "Name": "GetBuddyStoneBuddyID",
+      "Description": "仅用于灵体召唤脚本：获取在特殊召唤点召唤的灵体（其 BuddyStoneParam 行中的 buddyId）。",
+      "Returns": "伙伴Param行ID。默认将其与802400等数值进行比较。无行时为-1。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 209,
+      "Name": "GetBuddyStoneSpEffect",
+      "Description": "仅用于灵体召唤脚本：在召唤前获取灵体所需的 SpEffect（在其 BuddyParam 行中设置 triggerSpEffectId）。原版通过 GetBuddyStoneBuddyID() 实现。",
+      "Params": [
+        {
+          "Name": "buddyId",
+          "Format": "",
+          "Description": "伙伴参数行。"
+        }
+      ],
+      "Returns": "SpEffectParam行ID。未找到该行时为-1。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 210,
+      "Name": "GetBuddyPlatoonEliminateTarget",
+      "Description": "仅用于灵体召唤脚本：使目标获得当前设定的灵体攻击属性。",
+      "Returns": "实体ID，或无时则为0。",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 211,
+      "Name": "GetEntityID",
+      "Description": "获取本次对话脚本所运行角色的身份ID。",
+      "Returns": "实体ID。角色缺失时为0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 212,
+      "Name": "GetBuddyStoneDopingSpEffect",
+      "Description": "仅用于灵体召唤脚本：获取该召唤点位为其灵体提供的 SpEffect（在其 BuddyStoneParam 行中设置 dopingSpEffectId）。 vanilla 通过 GiveSpEffectToEntity 进行应用。",
+      "Returns": "SpEffectParam行ID。无行时为-1。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 213,
+      "Name": "GetIsHost",
+      "Description": "判断玩家是否为世界宿主。",
+      "Returns": "1 当玩家为主人时，否则 0。",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 214,
+      "Name": "IsEliminateTargetInBuddyArea",
+      "Description": "仅用于灵体召唤脚本：检查召唤点目标敌人是否在自身范围内。",
+      "Returns": "1 当目标处于该区域内时，否则 0。",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 215,
+      "Name": "GetBuddyStoneOverwriteActivateRegion",
+      "Description": "仅用于灵体召唤脚本：获取替换召唤点距离检查的区域，如有（在其 BuddyStoneParam 行中覆盖 overwriteActivateRegionEntityId）。原版使用它与 AreaExists 和 IsEntityInArea，并回退至 GetBuddyStoneActivateRange。",
+      "Returns": "区域实体ID。无行时为0，无行则为-1。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 216,
+      "Name": "GetBuddyStoneActivateRange",
+      "Description": "仅用于灵体召唤脚本：获取目标敌人距离召唤点必须有多近才能触发（其 BuddyStoneParam 行中的 activateRange）。",
+      "Returns": "米数。无行时为 -1。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 217,
+      "Name": "AreaExists",
+      "Description": "检查加载的地图中是否存在具有实体ID的区域。",
+      "Params": [
+        {
+          "Name": "areaEntityId",
+          "Format": "",
+          "Description": "该区域的实体ID。-1计为0。"
+        }
+      ],
+      "Returns": "1 当该区域存在时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 218,
+      "Name": "IsEntityInArea",
+      "Description": "判断实体是否在区域内部（或外部）。",
+      "Params": [
+        {
+          "Name": "inArea",
+          "Format": "0 or 1",
+          "Description": "内部测试1次，外部为0次。任何非0的值均计为1次。"
+        },
+        {
+          "Name": "targetEntityId",
+          "Format": "",
+          "Description": "待测试实体。10000为玩家；低于0的数值表示该角色。"
+        },
+        {
+          "Name": "areaEntityId",
+          "Format": "",
+          "Description": "该区域的实体ID。"
+        }
+      ],
+      "Returns": "1 当测试成立时，否则 0。0 当实体未找到时。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 219,
+      "Name": "GetMorningHours",
+      "Description": "获取“赐福”站点上“Pass time”所使用的“早晨”时间时刻（morningIngameHour，位于GameSystemCommonParam中）。与SetCurrentTime配合使用。",
+      "Returns": "小时（0-23）。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 220,
+      "Name": "GetMorningMinutes",
+      "Description": "获取“赐福”站点上“消磨时间”所使用的“早晨”时间分钟数（GameSystemCommonParam 中的 morningIngameMinute）。",
+      "Returns": "分钟（0-59）",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 221,
+      "Name": "GetMorningSeconds",
+      "Description": "在赐福地点获取“Pass time”所使用的“morning”时间中的第二个（GameSystemCommonParam 中的 morningIngameSecond）。",
+      "Returns": "第二个（0-59）。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 222,
+      "Name": "GetNoonHours",
+      "Description": "获取“赐福”站点上“流逝时间”所使用的“正午”时间（GameSystemCommonParam 中的 noonIngameHour）。与 SetCurrentTime 配合使用。",
+      "Returns": "小时（0-23）。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 223,
+      "Name": "GetNoonMinutes",
+      "Description": "获取“赐福”站点上“Pass time”所使用的“中午”时间分钟数（GameSystemCommonParam 中的 noonIngameMinute）。",
+      "Returns": "分钟（0-59）",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 224,
+      "Name": "GetNoonSeconds",
+      "Description": "获取“Pass time”在赐福地点使用的“noon”时间中的第二个值（GameSystemCommonParam 中的 noonIngameSecond）。",
+      "Returns": "第二个（0-59）。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 225,
+      "Name": "GetNightHours",
+      "Description": "获取“Pass time”在赐福地点使用的“夜幕降临”时间时刻（GameSystemCommonParam 中的 nightIngameHour）。与 SetCurrentTime 配合使用。",
+      "Returns": "小时（0-23）。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 226,
+      "Name": "GetNightMinutes",
+      "Description": "获取“赐福”站点上“消磨时间”所使用的“夜幕降临”时刻的分钟数（GameSystemCommonParam 中的 nightIngameMinute）。",
+      "Returns": "分钟（0-59）",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 227,
+      "Name": "GetNightSeconds",
+      "Description": "在赐福地点获取“Pass time”所使用的“夜幕降临”时间中的第二个值（GameSystemCommonParam 中的 nightIngameSecond）。",
+      "Returns": "第二个（0-59）。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 228,
+      "Name": "PlayerDiedFromFallInstantly",
+      "Description": "判断玩家是否因从致死高度坠落而死亡。默认测试使用 PlayerDiedFromFallDamage 来跳过坠落死亡后的行号。",
+      "Returns": "1 当玩家以该方式死亡时，否则 0。",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 229,
+      "Name": "PlayerDiedFromFallDamage",
+      "Description": "检查玩家是否因坠落伤害死亡。",
+      "Returns": "1 当玩家以该方式死亡时，否则 0。",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 230,
+      "Name": "PlayerHasTool",
+      "Description": "在原版中使用过一次，用于决定是否显示对话选项。可能用于检查玩家是否拥有某种工具。其确切效果尚不明确。",
+      "Params": [
+        {
+          "Name": "unknown",
+          "Format": "",
+          "Description": "15 在原版脚本中。"
+        }
+      ],
+      "Returns": "玩家持有时为1，否则为0。",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 231,
+      "Name": "GetRelativeAngleToPlayerWithAxis",
+      "Description": "基于偏移量转动的玩家朝向与从该玩家到该角色的方向之间的夹角，从上方视角观测。当偏移量为 0 时，等同于 GetRelativeAngleBetweenPlayerAndSelf。\n\n原版通过度达90。",
+      "Params": [
+        {
+          "Name": "axisDegrees",
+          "Format": "degrees",
+          "Description": "玩家朝向所添加的偏移量。"
+        }
+      ],
+      "Returns": "角度（度，0-180）。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 233,
+      "Name": "IsTimePassFadeOutInProgress",
+      "Description": "检查由 SetCurrentTime 或 FadeOutAndPassTime 启动的过场淡出是否仍在运行。",
+      "Returns": "1 当褪色过程进行中时，否则 0。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 234,
+      "Name": "GetIsRealMultiplayer",
+      "Description": "判断真实玩家（不仅限于灵体或NPC召唤物）是否处于世界内。",
+      "Returns": "1 在包含真实玩家的多人游戏中，否则 0。",
+      "Verified": false
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 236,
+      "Name": "GetEquipmentSortID",
+      "Description": "获取物品的分类ID及其在库存顺序中的位置。原版将其传递给AddTalkListDataAlt，使选项遵循库存顺序。",
+      "Params": [
+        {
+          "Name": "itemCategory",
+          "Format": "",
+          "Description": "物品类型。除武器、护盾、配饰和商品外的其他值均视为武器。"
+        },
+        {
+          "Name": "itemId",
+          "Format": "",
+          "Description": "该物品在该类型的 Param 中的行 ID。"
+        }
+      ],
+      "Returns": "该物品的分类ID。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 237,
+      "Name": "GetScadutreeLevel",
+      "Description": "获取玩家的幽影树赐福等级（黄金树之影）。",
+      "Returns": "关卡（0-20）。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 238,
+      "Name": "GetReveredSpiritAshLevel",
+      "Description": "获取玩家的赐福灵灰祝福等级（黄金树之影）。",
+      "Returns": "关卡（0-10）。",
+      "Verified": true
+    },
+    {
+      "Type": "Function",
+      "Kind": "Talk",
+      "Id": 239,
+      "Name": "GetItemsBoughtInShop",
+      "Description": "获取玩家在上一商店购买的物品数量。该数值统计单位，而非购买次数：每次购买均按所选数量乘以陈设条目设定的大小（ShopLineupParam setNum，至少为1）。\n\n当商店或兑换商店菜单打开时（以及另一个交易菜单打开时），计数会重置为0，且对话结束时不会清除该计数。其他交易菜单也可能增加该计数；这些路径未被追踪。\n\n在原版中曾使用一次，由店主在开启常规商店后执行：该脚本将其添加到工作值中，并设置事件标志，适用于总计为1、2和3的情况。",
+      "Returns": "购买物品数量（0-65535）。",
+      "Verified": true
+    }
+  ]
+}

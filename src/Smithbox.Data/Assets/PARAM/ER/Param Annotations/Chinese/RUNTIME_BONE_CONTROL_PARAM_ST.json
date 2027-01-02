@@ -1,0 +1,38 @@
+{
+  "Param": "RUNTIME_BONE_CONTROL_PARAM_ST",
+  "Type": "RUNTIME_BONE_CONTROL_PARAM_ST",
+  "Name": "RUNTIME_BONE_CONTROL_PARAM_ST",
+  "Description": "应用于角色动画姿势的辅助骨骼修正（扭转骨、肘骨、膝骨及类似骨骼）。加载角色模型时，所有“角色模型 ID”匹配的行都会按行顺序应用。",
+  "Fields": [
+    {
+      "Field": "chrId",
+      "Name": "角色模型ID",
+      "Description": "该行适用的模型编号是（c3450: 3450）。0：玩家模型（c0000）。所有包含此编号的行都适用于该模型。"
+    },
+    {
+      "Field": "ctrlType",
+      "Name": "骨骼控制类型",
+      "Description": "0 混合：适用的关节被放置在目标关节1和2之间的一半位置（位置、旋转和缩放）。1 目标：适用的关节从其自身的变换和目标关节1的变换中重新定向；目标关节2未被使用。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "applyBone",
+      "Name": "适用的联合",
+      "Description": "移动的骨骼名称。必须完全匹配模型骨架中的骨骼名称（区分大小写）；如果找不到该骨骼或类型所需的目标，则跳过这一行。"
+    },
+    {
+      "Field": "targetBone1",
+      "Name": "目标关节1",
+      "Description": "骨骼名称。类型0：混合体中的第一个骨骼。类型1：适用关节所连接的骨骼。"
+    },
+    {
+      "Field": "targetBone2",
+      "Name": "目标关节2",
+      "Description": "骨骼名称。类型0：混合体中的第二根骨骼。类型1未使用（原版为空）。"
+    }
+  ]
+}

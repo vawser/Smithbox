@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "RHModel"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "RH模型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "-1: Move to Default Location"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "-1:移动到默认位置"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "0: Move to 1H R WPN Location"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "0:移动到1小时R WPN位置"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "1: Move to 1H L WPN Location"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "1:移动到1H L WPN位置"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "2: Move to 2H R WPN Location"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "2:移动到2H R WPN位置"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "3: Move to Sheathed Location"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "3:移动到鞘中位置"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "4: Maintain Previous Change"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "4:维持之前的更改"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "5: Friede's Scythe Override (hardcoded via weapon ID)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "5:弗里德的镰刀替代（通过武器ID硬编码）"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "6: Unknown"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "6:未知"
         }
       ]
     }

@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "WEP_ENCHANT_SFX_SIZE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "武器附魔特效大小"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Size 0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大小0"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Size 1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大小1"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Size 2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大小2"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Size 3"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大小3"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Size 4"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大小4"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Size 5"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大小5"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Size 6"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大小6"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Size 7"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大小7"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Size 8"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大小8"
         }
       ]
     }

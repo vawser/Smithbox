@@ -1,0 +1,28 @@
+{
+  "Param": "SP_EFFECT_SET_PARAM_ST",
+  "Type": "SP_EFFECT_SET_PARAM_ST",
+  "Name": "SP_EFFECT_SET_PARAM_ST",
+  "Description": "最多有4个SpEffects可以赋予由地图放置的角色。MSB敌人部分有4个SpEffectSetParam ID，因此放置的角色可以这种方式容纳最多16个SpEffects。每个有效的SpEffect在角色设置时只应用一次；设置ID为0或-1，或者缺少行，则不会应用任何效果。",
+  "Fields": [
+    {
+      "Field": "spEffectId1",
+      "Name": "特殊效果ID [1]",
+      "Description": "在地图放置的角色设置时应用的SpEffect（当SpEffect过期时不会重新激活）。-1：无。"
+    },
+    {
+      "Field": "spEffectId2",
+      "Name": "特殊效果ID [2]",
+      "Description": "第二个SpEffect应用于地图中放置的角色。-1：无。"
+    },
+    {
+      "Field": "spEffectId3",
+      "Name": "特殊效果ID [3]",
+      "Description": "第三个SpEffect应用于地图中放置的角色。-1：无。"
+    },
+    {
+      "Field": "spEffectId4",
+      "Name": "特殊效果ID [4]",
+      "Description": "第四个SpEffect应用于地图中放置的角色。-1：无。原版中未使用。"
+    }
+  ]
+}

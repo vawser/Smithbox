@@ -1,0 +1,78 @@
+{
+  "Param": "RIDE_PARAM_ST",
+  "Type": "RIDE_PARAM_ST",
+  "Name": "RIDE_PARAM_ST",
+  "Description": "骑手与坐骑配对的安装规则： torrent，以及骑马或使用攻城武器的敌人。当角色尝试骑乘时，游戏会检查每一行中骑手和坐骑模型ID与这两个角色匹配的情况；当距离、高度和角度检查都通过时，该行才可使用。每对角色有若干行，以在不同的接近角度提供不同的骑乘动画效果。",
+  "Fields": [
+    {
+      "Field": "atkChrId",
+      "Name": "骑手模型ID",
+      "Description": "骑手模型编号（cXXXX，例如c3000的3000；0代表玩家）。必须与该骑手的模型匹配，才能使用这一行。"
+    },
+    {
+      "Field": "defChrId",
+      "Name": "山岳模型ID",
+      "Description": "挂载装置的型号（如cXXXX，例如Torrent的8000）。必须与该挂载装置的型号匹配，才能使用此行。"
+    },
+    {
+      "Field": "rideCamParamId",
+      "Name": "骑乘 - 相机参数ID",
+      "Description": "游戏中似乎未使用。原版设置为3010（一个LockCamParam行）在Torrent行中；骑乘相机使用其固定的行。"
+    },
+    {
+      "Field": "atkChrAnimId",
+      "Name": "骑乘动画变体",
+      "Description": "使用此选项时，赋予骑手骑乘动画的值；选择播放哪种骑乘动画。原版：马匹时，从后面为1，从左边为2，从右边为3；弩炮、投石车和火焰喷射器时，分别为1、11和21。"
+    },
+    {
+      "Field": "defChrAnimId",
+      "Name": "挂载 - 骑乘动画变体",
+      "Description": "将此行应用于装备后，赋予坐骑骑乘动画的权重。原版的值始终等于骑手 - 骑乘动画变体。"
+    },
+    {
+      "Field": "defAdjustDmyId",
+      "Name": "安装 - 调整虚拟多边形ID",
+      "Description": "骑手附着的挂载装置上的虚拟多边形（骑手一侧始终使用其虚拟多边形500）。原版：900个 torrent，不同接近侧为511-513个。"
+    },
+    {
+      "Field": "defCheckDmyId",
+      "Name": "Mount - 检查假人多边形ID",
+      "Description": "挂载装置上的虚拟多边形，用于测量距离和角度。-1或缺失的虚拟多边形：挂载装置自身的位置。每行原版数据均为-1。"
+    },
+    {
+      "Field": "diffAngMyToDef",
+      "Name": "骑手面对角度限制",
+      "Description": "骑手朝向方向与坐骑方向之间的最大角度（度）。180：任何朝向。"
+    },
+    {
+      "Field": "dist",
+      "Name": "山距离",
+      "Description": "骑手必须比这个距离（米，直线距离）更靠近坐骑。"
+    },
+    {
+      "Field": "upperYRange",
+      "Name": "距离高度 - 上方最大高度",
+      "Description": "坐骑可以高出骑手多高（米）。"
+    },
+    {
+      "Field": "lowerYRange",
+      "Name": "挂载距离 - 下方最大高度",
+      "Description": "坐骑可能低于骑手的距离有多远（米）。"
+    },
+    {
+      "Field": "diffAngMin",
+      "Name": "接近角度 - 最小值",
+      "Description": "允许的操作窗口起始位置：骑手在坐骑周围的位置，以从坐骑前方计算的度数为准（0表示前方，±180表示后方；一侧为负值，另一侧为正值）。如果最小值大于最大值，则窗口会绕180度循环（例如，150到-150表示在坐骑后方）。-180到180：任意一侧。"
+    },
+    {
+      "Field": "diffAngMax",
+      "Name": "接近角度 - 最大值",
+      "Description": "允许的接近窗口结束，距离挂载物前方角度（参见接近角 - 最小值）。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

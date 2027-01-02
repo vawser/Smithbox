@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "WEP_HANG_POS_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "武器悬挂位置类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Type 0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型0"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Type 1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型1"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Type 2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型2"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Type 3"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型3"
         }
       ]
     }

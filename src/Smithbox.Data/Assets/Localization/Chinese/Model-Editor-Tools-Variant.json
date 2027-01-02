@@ -1,0 +1,140 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_VariantTool_Header",
+      "Text": "变体"
+    },
+    {
+      "Key": "MODEL_VariantTool_No_Asset",
+      "Text": "加载资源或对象以查看其变体选项。"
+    },
+    {
+      "Key": "MODEL_VariantTool_Not_Variant",
+      "Text": "{0} 并非通过“制作变体”创建。在模型的根部（或在地图编辑器中的某个部件上）使用“制作变体”来创建一个副本，这样就能更改其颜色和对碰撞的影响，而无需触及原始对象。"
+    },
+    {
+      "Key": "MODEL_VariantTool_Of",
+      "Text": "{0} 是 {1} 的一种变体。这里只提供其分支版本，因此原始版本使用的内容不会发生变化。"
+    },
+    {
+      "Key": "MODEL_VariantTool_Tint_Header",
+      "Text": "色调"
+    },
+    {
+      "Key": "MODEL_VariantTool_Tint_Header_TT",
+      "Text": "变体派生材质的颜色参数。更改会进入此编辑器的历史记录（可在此撤销；一次拖动计为一步），并在材质编辑器中保存材质时写入。颜色是否显示取决于着色器。"
+    },
+    {
+      "Key": "MODEL_VariantTool_Tint_None",
+      "Text": "该变体没有生成材质，因此没有可供着色的东西。请再次使用材质生成该变体。"
+    },
+    {
+      "Key": "MODEL_VariantTool_Tint_Missing",
+      "Text": "{0}：在材质编辑器中未找到（已移除，或尚未保存且已撤销？）"
+    },
+    {
+      "Key": "MODEL_VariantTool_Tint_No_Colours",
+      "Text": "{0}：没有颜色参数"
+    },
+    {
+      "Key": "MODEL_VariantTool_Shift_Header",
+      "Text": "颜色偏移"
+    },
+    {
+      "Key": "MODEL_VariantTool_Shift_Header_TT",
+      "Text": "调整变体分叉纹理的色调、饱和度和亮度。每次应用都是从原始纹理开始，因此调整不会叠加，而重置则会将副本恢复到分叉前的状态。纹理会一次性写入项目中；每次应用或重置都是该编辑器历史记录中的一步，撤销则会将纹理恢复到原来的状态。"
+    },
+    {
+      "Key": "MODEL_VariantTool_Shift_None",
+      "Text": "该变体没有纹理。在“叉子”材质下勾选纹理后，再次生成该变体。"
+    },
+    {
+      "Key": "MODEL_VariantTool_Shift_Container",
+      "Text": "{0}（{1}的副本）"
+    },
+    {
+      "Key": "MODEL_VariantTool_Shift_Hue_Format",
+      "Text": "色相 %.0f"
+    },
+    {
+      "Key": "MODEL_VariantTool_Shift_Hue_TT",
+      "Text": "色轮上的度数：从红色到绿色旋转120度，到其相反颜色旋转180度。"
+    },
+    {
+      "Key": "MODEL_VariantTool_Shift_Saturation_Format",
+      "Text": "饱和度 x%.2f"
+    },
+    {
+      "Key": "MODEL_VariantTool_Shift_Saturation_TT",
+      "Text": "0为灰色，1保持不变，2的视觉效果是原来的两倍。"
+    },
+    {
+      "Key": "MODEL_VariantTool_Shift_Value_Format",
+      "Text": "亮度 x%.2f"
+    },
+    {
+      "Key": "MODEL_VariantTool_Shift_Value_TT",
+      "Text": "0为黑色，1保持不变，2亮度为原来的两倍。"
+    },
+    {
+      "Key": "MODEL_VariantTool_Shift_Albedo_TT",
+      "Text": "颜色（反射率）纹理：默认偏移。"
+    },
+    {
+      "Key": "MODEL_VariantTool_Shift_Other_TT",
+      "Text": "名称本身不是颜色纹理（正常、遮罩、粗糙度等）：任何变化通常都会破坏它。仅当你知道它包含颜色时勾选此选项。"
+    },
+    {
+      "Key": "MODEL_VariantTool_Shift_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "MODEL_VariantTool_Shift_Apply_TT",
+      "Text": "根据原始贴图应用此偏移来写入副本的贴图（主贴图和低细节配套贴图），并在视口中显示。"
+    },
+    {
+      "Key": "MODEL_VariantTool_Shift_Reset",
+      "Text": "重置"
+    },
+    {
+      "Key": "MODEL_VariantTool_Shift_Reset_TT",
+      "Text": "将副本的纹理写回为原始纹理，未偏移。"
+    },
+    {
+      "Key": "MODEL_VariantTool_Shift_Applied",
+      "Text": "应用效果：色调 {0:0}，饱和度 x{1:0.00}，亮度 x{2:0.00} 应用于 {3}"
+    },
+    {
+      "Key": "MODEL_VariantTool_Shift_Working",
+      "Text": "调整并编码纹理..."
+    },
+    {
+      "Key": "MODEL_VariantTool_Shift_Done",
+      "Text": "{0}：已对 {1} 个贴图应用偏移，写入 {2} 个文件。"
+    },
+    {
+      "Key": "MODEL_VariantTool_Shift_Unsaved",
+      "Text": "{0} 在纹理编辑器中存在未保存的编辑。请先在那里保存或撤销它们：Shift键会重新写入文件。"
+    },
+    {
+      "Key": "MODEL_VariantTool_Collision_Header",
+      "Text": "碰撞材质"
+    },
+    {
+      "Key": "MODEL_VariantTool_Collision_Header_TT",
+      "Text": "在哪里更改变体的材质。"
+    },
+    {
+      "Key": "MODEL_VariantTool_Collision",
+      "Text": "要更改变体的材质组成（脚步声、命中音效和效果），请打开碰撞工具的“材质”选项卡并使用“替换材质”，然后提交并保存模型。"
+    },
+    {
+      "Key": "MODEL_VariantTool_Shift_None_Object",
+      "Text": "该变体没有自己的纹理。重新创建该变体，并分离纹理。"
+    },
+    {
+      "Key": "MODEL_VariantTool_Shift_Console",
+      "Text": "《血源诅咒》中颜色偏移功能不可用：其主机纹理可以复制，但无法重新写入更改。请使用色调替代。"
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "Param": "PHANTOM_PARAM_ST",
+  "Type": "PHANTOM_PARAM_ST",
+  "Name": "PHANTOM_PARAM_ST",
+  "Description": "角色的幽灵外观：材质上幽灵着色器的颜色、边缘发光和透明度。角色的行顺序为：脚本覆盖、当前效果的SpEffectVfxParam幽灵参数覆盖、NpcParam Wander幽灵ID（一种角色类型），然后是其角色的角色Param幽灵ID（召唤、入侵者、幽灵）。EnemyCommonParam的时间激活幽灵ID和NetworkParam的篝火重放ID也指向这里。-1或缺失行：无幽灵外观。",
+  "Fields": [
+    {
+      "Field": "edgeColorA",
+      "Name": "边缘颜色：阿尔法。",
+      "Description": "边缘（边框）颜色的第四个组成部分，直接以R/G/B颜色形式发送给幻影着色器。原版0-1。"
+    },
+    {
+      "Field": "frontColorA",
+      "Name": "前景颜色：阿尔法",
+      "Description": "前侧颜色的第4个组成部分，直接作为前侧颜色R/G/B发送到幻影着色器。原版0-2。"
+    },
+    {
+      "Field": "diffMulColorA",
+      "Name": "扩散颜色：阿尔法。",
+      "Description": "扩散乘数颜色的第四个组成部分，直接发送到幻影着色器。原版0-3，默认1。"
+    },
+    {
+      "Field": "specMulColorA",
+      "Name": "镜面颜色：阿尔法。",
+      "Description": "镜面乘数颜色的第四个组成部分，直接发送到幻影着色器。原版值为0或1。"
+    },
+    {
+      "Field": "lightColorA",
+      "Name": "光颜色：阿尔法",
+      "Description": "光色的第四个组成部分，直接发送到幻影着色器。原版大多为0。"
+    },
+    {
+      "Field": "edgeColorR",
+      "Name": "边缘颜色：R",
+      "Description": "边缘颜色，红色：0-255，作为0-1发送给着色器。"
+    },
+    {
+      "Field": "edgeColorG",
+      "Name": "边缘颜色：G",
+      "Description": "边缘（边缘）颜色，绿色：0-255，作为0-1发送给着色器。"
+    },
+    {
+      "Field": "edgeColorB",
+      "Name": "边缘颜色：B",
+      "Description": "边缘（边缘）颜色，蓝色：0-255，作为0-1发送给着色器。"
+    },
+    {
+      "Field": "frontColorR",
+      "Name": "前景颜色：R",
+      "Description": "正面（朝向）颜色，红色：0-255，作为0-1值传递给着色器。"
+    },
+    {
+      "Field": "frontColorG",
+      "Name": "前景颜色：G",
+      "Description": "正面（朝向）颜色，绿色：0-255，作为0-1值发送到着色器。"
+    },
+    {
+      "Field": "frontColorB",
+      "Name": "前景颜色：B",
+      "Description": "正面（朝向）颜色，蓝色：0-255，作为0-1值发送到着色器。"
+    },
+    {
+      "Field": "diffMulColorR",
+      "Name": "扩散颜色：R",
+      "Description": "扩散乘数颜色，红色：0-255，作为0-1发送给着色器。255：保持不变。"
+    },
+    {
+      "Field": "diffMulColorG",
+      "Name": "扩散颜色：G",
+      "Description": "扩散乘数颜色，绿色：0-255，作为0-1发送给着色器。255：保持不变。"
+    },
+    {
+      "Field": "diffMulColorB",
+      "Name": "扩散颜色：B",
+      "Description": "扩散乘数颜色，蓝色：0-255，作为0-1发送给着色器。255：保持不变。"
+    },
+    {
+      "Field": "specMulColorR",
+      "Name": "镜面颜色：R",
+      "Description": "镜面乘数颜色，红色：0-255，作为0-1发送给着色器。255：保持不变。"
+    },
+    {
+      "Field": "specMulColorG",
+      "Name": "镜面颜色：G",
+      "Description": "镜面乘数颜色，绿色：0-255，作为0-1发送给着色器。255：保持不变。"
+    },
+    {
+      "Field": "specMulColorB",
+      "Name": "镜面颜色：B",
+      "Description": "镜面乘数颜色，蓝色：0-255，作为0-1发送给着色器。255：不变。"
+    },
+    {
+      "Field": "lightColorR",
+      "Name": "光颜色：红",
+      "Description": "光颜色，红色：0-255，作为0-1值发送到着色器。"
+    },
+    {
+      "Field": "lightColorG",
+      "Name": "光颜色：G",
+      "Description": "灯光颜色，绿色：0-255，作为0-1发送给着色器。"
+    },
+    {
+      "Field": "lightColorB",
+      "Name": "光颜色：B",
+      "Description": "光颜色，蓝色：0-255，作为0-1发送给着色器。"
+    },
+    {
+      "Field": "reserve",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "alpha",
+      "Name": "整体阿尔法版本",
+      "Description": "幽影的整体不透明度，发送到着色器。1：不透明，0：不可见。原版0-1。"
+    },
+    {
+      "Field": "blendRate",
+      "Name": "混合率",
+      "Description": "游戏中似乎未使用（原版始终为1）。"
+    },
+    {
+      "Field": "blendType",
+      "Name": "混合类型",
+      "Description": "幻影着色器的混合模式，0-3。其他值不处理（原版第290行使用4）。"
+    },
+    {
+      "Field": "isEdgeSubtract",
+      "Name": "执行边缘颜色减法。",
+      "Description": "如果设置，着色器会减去边缘颜色而不是添加它。仅适用于第290行原版。"
+    },
+    {
+      "Field": "isFrontSubtract",
+      "Name": "执行前颜色减法。",
+      "Description": "如果设置，着色器会减去前景色而不是添加它。"
+    },
+    {
+      "Field": "isNo2Pass",
+      "Name": "仅限一次通过。",
+      "Description": "游戏中似乎未使用（原版始终为0）。"
+    },
+    {
+      "Field": "edgePower",
+      "Name": "边缘力量",
+      "Description": "边缘（边缘）功率被发送到幻影着色器，用于塑造边缘的发光效果。原版为0.1-8，默认值为1。"
+    },
+    {
+      "Field": "glowScale",
+      "Name": "发光强度",
+      "Description": "发光强度发送到幻影着色器。0：无发光。原版0-10。"
+    }
+  ]
+}

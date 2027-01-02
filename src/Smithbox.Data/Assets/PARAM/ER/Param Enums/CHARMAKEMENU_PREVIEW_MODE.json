@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "CHARMAKEMENU_PREVIEW_MODE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "角色创建菜单预览模式"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Top Menu Framing"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "顶部菜单框架"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Body Framing"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "身体取景"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Face Framing"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "面部框选"
         }
       ]
     }

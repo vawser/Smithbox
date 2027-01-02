@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "SOUND_MAP_DEFAULT_REVERB_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "声音地图默认混响类型"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Not Set"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未设置"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Meaning not traced."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "含义未被追踪。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Hall"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大厅"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from the retail aux bus (unverified)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "从原版辅助巴士命名（未验证）。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Large Hall"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大厅"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from the retail aux bus (unverified)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "从原版辅助巴士命名（未验证）。"
         }
       ]
     },
@@ -58,12 +86,20 @@
         {
           "Language": "English",
           "Text": "Underground Tunnel/Cave"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "地下隧道/洞穴"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from the retail aux bus (unverified)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "从原版辅助巴士命名（未验证）。"
         }
       ]
     }

@@ -1,0 +1,488 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_RowWindow_Hint",
+      "Text": "选择一个参数以查看其行信息。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Title",
+      "Text": "行列表"
+    },
+    {
+      "Key": "PARAM_RowWindow_Search_Hint",
+      "Text": "搜索..."
+    },
+    {
+      "Key": "PARAM_RowWindow_Search_TT",
+      "Text": "搜索 <{0}>"
+    },
+    {
+      "Key": "PARAM_RowWindow_Action_Go_To_TT",
+      "Text": "滚动到选定的行。\n动作快捷方式：{0}\n弹出快捷方式：{1}"
+    },
+    {
+      "Key": "PARAM_RowWindow_Toggle_Modified_Background_Visible",
+      "Text": "可见"
+    },
+    {
+      "Key": "PARAM_RowWindow_Toggle_Modified_Background_Hidden",
+      "Text": "隐藏"
+    },
+    {
+      "Key": "PARAM_RowWindow_Toggle_Modified_Background_Hint",
+      "Text": "切换已修改行的背景颜色。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "PARAM_RowWindow_Toggle_Text_Decorator_Visible",
+      "Text": "可见"
+    },
+    {
+      "Key": "PARAM_RowWindow_Toggle_Text_Decorator_Hidden",
+      "Text": "隐藏"
+    },
+    {
+      "Key": "PARAM_RowWindow_Toggle_Text_Decorator_Hint",
+      "Text": "切换行上的 FMG 文本。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "PARAM_RowWindow_Col_ID",
+      "Text": "ID"
+    },
+    {
+      "Key": "PARAM_RowWindow_Select_Table_Group_Hint",
+      "Text": "在表格列表中选择一个表格组以显示其行。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Col_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "PARAM_RowWindow_Row_Drag_TT",
+      "Text": "行 {0}"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Copy",
+      "Text": "复制"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Copy_TT",
+      "Text": "快捷方式：{0}\n\n将选中的行复制到剪贴板。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Paste",
+      "Text": "粘贴"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Paste_TT",
+      "Text": "快捷方式：{0}\n\n将复制的行粘贴到当前参数中。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Delete_TT",
+      "Text": "快捷键：{0}\n\n从参数中删除所选行。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Duplicate_Header",
+      "Text": "复制"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_DuplicateOffset",
+      "Text": "偏移"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_DuplicateOffset_TT",
+      "Text": "复制时应用的ID偏移。\n将行索引参数设置为0以符合预期进行复制。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_DuplicateAmount",
+      "Text": "数量"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_DuplicateAmount_TT",
+      "Text": "重复选择多少次。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_DuplicateApply",
+      "Text": "应用"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_DuplicateApply_TT",
+      "Text": "快捷方式：{0}\n\n复制所选行，自动增加行ID。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_DuplicateTo_Header",
+      "Text": "复制到"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_DuplicateTo_Header_TT",
+      "Text": "将所选行复制到选定的目标参数中。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Jump_Header",
+      "Text": "跳转"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Value_Header",
+      "Text": "值"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_MassEdit_Header",
+      "Text": "批量编辑"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Revert_to_Default",
+      "Text": "还原为默认值"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Revert_to_Default_TT",
+      "Text": "将所选行的字段值恢复为其原始值。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Command_Palette",
+      "Text": "命令面板"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Command_Palette_TT",
+      "Text": "打开浮动命令面板。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Autofill_Header",
+      "Text": "自动填充"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Autofill_Header_TT",
+      "Text": "打开自动填充菜单。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Pinning_Header",
+      "Text": "固定"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Pin",
+      "Text": "固定"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Pin_TT",
+      "Text": "将选中的行固定到行列表的顶部。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Unpin",
+      "Text": "取消固定"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Unpin_TT",
+      "Text": "将选中的行从行列表顶部取消固定。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Unpin_All",
+      "Text": "全部取消固定"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Unpin_All_TT",
+      "Text": "取消固定当前参数中的所有已固定行。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Unpin_All_Params",
+      "Text": "取消所有参数的固定"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Unpin_All_Params_TT",
+      "Text": "取消所有已固定的行在每个参数中的固定。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Edit_Applies_To_Selection",
+      "Text": "当您按回车键或点击其他按钮时，适用于所选的{0}行。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Same_ID_Warning",
+      "Text": "所有 {0} 个所选行都将使用此 ID。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Search_Match_Count",
+      "Text": "{0} / {1} 行"
+    },
+    {
+      "Key": "PARAM_Duplicate_Reference_Header",
+      "Text": "通过重复偏移量来偏移参考字段："
+    },
+    {
+      "Key": "PARAM_Duplicate_Reference_None",
+      "Text": "此参数没有用于偏移的参考字段。"
+    },
+    {
+      "Key": "PARAM_Duplicate_Reference_Attack",
+      "Text": "攻击引用"
+    },
+    {
+      "Key": "PARAM_Duplicate_Reference_Bullet",
+      "Text": "子弹引用"
+    },
+    {
+      "Key": "PARAM_Duplicate_Reference_Behavior",
+      "Text": "行为引用"
+    },
+    {
+      "Key": "PARAM_Duplicate_Reference_SpEffect",
+      "Text": "SpEffect 引用"
+    },
+    {
+      "Key": "PARAM_Duplicate_Reference_Source",
+      "Text": "源引用"
+    },
+    {
+      "Key": "PARAM_Duplicate_Reference_Offset_Zero",
+      "Text": "偏移量为0，因此没有任何参考字段会发生变化。"
+    },
+    {
+      "Key": "PARAM_Duplicate_Reference_Preview",
+      "Text": "这些字段将偏移 {0}（值为 -1 的将保持不变）："
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Search_Header",
+      "Text": "搜索"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Comparison_Header",
+      "Text": "比较"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Set_Compare_Row",
+      "Text": "设置比较行"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Set_Compare_Row_TT",
+      "Text": "将此行设置为字段窗口中的比较行。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Clear_Compare_Row",
+      "Text": "清除比较行"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Clear_Compare_Row_TT",
+      "Text": "清除比较行。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Name_Manipulation_Header",
+      "Text": "名称操作"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Adjust_Header",
+      "Text": "调整"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Inherit_Header",
+      "Text": "继承"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Replace_Header",
+      "Text": "替换"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Clear_Text_From_Name",
+      "Text": "清除名称中的文本"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Clear_Text_From_Name_TT",
+      "Text": "清除所有选定行的名称。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Prepend_Text_To_Name",
+      "Text": "在名称前添加文本"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Prepend_Text_To_Name_TT",
+      "Text": "在所选所有行的名称开头添加文本。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Postpend_Text_To_Name",
+      "Text": "在名称后添加文本"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Postpend_Text_To_Name_TT",
+      "Text": "在所有选定行的名称末尾添加文本。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Remove_Text_To_Name",
+      "Text": "从名称中移除文本"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Remove_Text_To_Name_TT",
+      "Text": "从所有所选行的名称中移除文本。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Text_To_Apply_Input",
+      "Text": "要应用的文本"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Text_To_Apply_Input_TT",
+      "Text": "要添加到现有名称开始或结束处的文本。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Proliferate_Name",
+      "Text": "将名称传播到参数引用"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Proliferate_Name_TT",
+      "Text": "将这一行的名称复制到该行中指定字段所引用的行中。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Inherit_Name_From_Ref",
+      "Text": "从字段参数引用继承名称"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Inherit_Name_From_Ref_TT",
+      "Text": "使用目标字段所引用行的名称。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Inherit_Name_From_FMG",
+      "Text": "从字段 FMG 引用继承名称"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Inherit_Name_From_FMG_TT",
+      "Text": "使用目标字段所引用的 FMG 条目的名称。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Inherit_Name_From_Alias",
+      "Text": "从字段别名继承名称"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Inherit_Name_From_Alias_TT",
+      "Text": "使用目标字段引用的别名名称。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Inherit_Name_From_Row_FMG",
+      "Text": "从行 FMG 引用继承名称"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Inherit_Name_From_Row_FMG_TT",
+      "Text": "使用行链接的FMG条目名称。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Target_Field",
+      "Text": "目标字段"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Target_Field_TT",
+      "Text": "名称操作所针对字段的内部名称。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Target_String",
+      "Text": "目标字符串"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Target_String_TT",
+      "Text": "行名称中要查找的文本。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Replace_String",
+      "Text": "替换字符串"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Replace_String_TT",
+      "Text": "替换行名中目标文本的文本。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Replace",
+      "Text": "替换"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Replace_TT",
+      "Text": "将所选行名称中的目标文本替换为替换文本。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Info_Header",
+      "Text": "信息"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Copy_ID",
+      "Text": "复制行 ID"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Open_In_Projectile_Editor",
+      "Text": "在投射物编辑器中使用"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Open_In_Projectile_Editor_TT",
+      "Text": "在投射物编辑器中显示此行；该编辑器会在 3D 视口中模拟其发射物及效果。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Open_In_FaceGen_Editor",
+      "Text": "在 FaceGen 编辑器中打开"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Open_In_FaceGen_Editor_TT",
+      "Text": "在FaceGen编辑器中显示此面部表情，或者，对于角色行，显示其佩戴的面部表情。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Copy_ID_TT",
+      "Text": "将所选行的ID复制到剪贴板，每行一个。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Copy_Name",
+      "Text": "复制行名称"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Copy_Name_TT",
+      "Text": "将所选行的名称复制到剪贴板，每行一个。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Copy_ID_And_Name",
+      "Text": "复制行 ID 和名称"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Action_Copy_ID_And_Name_TT",
+      "Text": "将所选行的ID和名称分别复制到剪贴板，每行一个。"
+    },
+    {
+      "Key": "PARAM_RowWindow_Context_Row_Selection_Count_TT",
+      "Text": "选择了{0}行。"
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Row_List",
+      "Text": "行列表"
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_GoTo_Action",
+      "Text": "跳转至行"
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_GoTo_Action_TT",
+      "Text": "跳转到行列表中选择行的位置。"
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Filter_Modified_Action",
+      "Text": "按修改时间筛选"
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Filter_Modified_Action_TT",
+      "Text": "将已修改的筛选器添加到搜索栏，如果已存在则清除它。"
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Filter_Added_Action",
+      "Text": "按已添加筛选"
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Filter_Added_Action_TT",
+      "Text": "将添加的筛选器添加到搜索栏，如果已经存在则清除它。"
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Display_Modified_Background",
+      "Text": "显示已修改的背景"
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Display_Modified_Background_TT",
+      "Text": "如果启用，已修改的状态将以绿色背景而不是绿色文本表示。"
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Display_Text_References",
+      "Text": "显示的文本引用"
+    },
+    {
+      "Key": "PARAM_RowWindow_CogMenu_Display_Text_References_TT",
+      "Text": "如果启用，与行ID相关的 FMG 文本将作为行名称的一部分显示。"
+    }
+  ]
+}

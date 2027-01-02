@@ -1,0 +1,228 @@
+{
+  "Entries": [
+    {
+      "Key": "HAVOK_FileView_Header",
+      "Text": "文件列表"
+    },
+    {
+      "Key": "HAVOK_FileView_Header_TT",
+      "Text": "按Ctrl+右键点击可以在文件列表中选择多个文件。"
+    },
+    {
+      "Key": "HAVOK_FileView_No_Source_File_Selected",
+      "Text": "未选择源文件。"
+    },
+    {
+      "Key": "HAVOK_FileView_Bank_Missing_Source_File",
+      "Text": "该银行没有路径为此的源文件。\n{0}"
+    },
+    {
+      "Key": "HAVOK_FileView_FilePath_Display_Short",
+      "Text": "显示短名称"
+    },
+    {
+      "Key": "HAVOK_FileView_FilePath_Display_Full",
+      "Text": "显示完整名称"
+    },
+    {
+      "Key": "HAVOK_FileView_FilePath_Display_TT",
+      "Text": "切换文件列表中使用的显示名称。_x000D_\n_x000D_\n当前模式：_x000D_\n{0}"
+    },
+    {
+      "Key": "HAVOK_FileView_FilePath_Display_Alias_Show",
+      "Text": "显示别名"
+    },
+    {
+      "Key": "HAVOK_FileView_FilePath_Display_Alias_Hide",
+      "Text": "隐藏别名"
+    },
+    {
+      "Key": "HAVOK_FileView_FilePath_Display_Alias_TT",
+      "Text": "切换文件列表中的别名。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "HAVOK_FileView_FilePath_Collision_Type_Filter_Low",
+      "Text": "低精度碰撞"
+    },
+    {
+      "Key": "HAVOK_FileView_FilePath_Collision_Type_Filter_High",
+      "Text": "高精度碰撞"
+    },
+    {
+      "Key": "HAVOK_FileView_FilePath_Collision_Type_Filter_Fall",
+      "Text": "坠落保护碰撞"
+    },
+    {
+      "Key": "HAVOK_FileView_FilePath_Collision_Type_Filter_All",
+      "Text": "所有碰撞"
+    },
+    {
+      "Key": "HAVOK_FileView_FilePath_Collision_Type_Filter_TT",
+      "Text": "根据碰撞类型为源列表设置自动过滤器。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Copy",
+      "Text": "复制"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Copy_TT",
+      "Text": "将选中的文件复制到剪贴板。\n快捷方式：{0}"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Paste",
+      "Text": "粘贴"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Paste_TT",
+      "Text": "将剪贴板内容作为新文件粘贴到当前绑定器中。\n快捷方式：{0}\n\n警告：这会立即更改绑定器文件，且无法撤销。"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Paste_Log",
+      "Text": "已将 {0} 添加到 {1}"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Delete_TT",
+      "Text": "从当前 binder 中删除选定的文件。\n快捷键：{0}\n\n警告：此操作会立即更改 binder 文件，且无法通过撤消还原。"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Delete_Log",
+      "Text": "已从 {1} 删除 {0}"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Rename",
+      "Text": "重命名"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Rename_TT",
+      "Text": "重命名当前绑定中的选定文件。\n\n警告：这会立即更改绑定器文件，且无法撤销。"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Rename_Log",
+      "Text": "已将 {0} 重命名为 {1}"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Insert",
+      "Text": "插入"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Insert_TT",
+      "Text": "将选定的外部HKX文件插入到当前文件夹中。\n\n警告：这会立即更改绑定器文件，且无法撤销。"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Insert_Log",
+      "Text": "已将 {0} 插入到 {1}"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Insert_Select_HKX_Files",
+      "Text": "选择 HKX 文件"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Export",
+      "Text": "导出"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Export_TT",
+      "Text": "将选中的文件导出到项目文件夹中。"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Export_Log",
+      "Text": "将 {0} 导出到项目文件夹。"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_CopyName",
+      "Text": "复制名称"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_CopyName_TT",
+      "Text": "将此文件的名称复制到剪贴板。"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Compress",
+      "Text": "压缩"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Compress_TT",
+      "Text": "压缩这个HKX文件。"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Compress_Log",
+      "Text": "压缩文件：{0} 作为 {1}"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Compress_Skipped_Log",
+      "Text": "已跳过压缩文件：{0}"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Compress_FAIL",
+      "Text": "压缩文件失败：{0}"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_ChangeCompression",
+      "Text": "更改压缩类型"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_ChangeCompression_TT",
+      "Text": "更改此内部文件的压缩类型。"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_ChangeCompression_Log",
+      "Text": "已重新压缩文件 {0}：从 {1} 更改为 {2}"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_ChangeCompression_Skipped_Log",
+      "Text": "跳过文件 {0} 的重新压缩"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_ChangeCompression_FAIL",
+      "Text": "压缩文件失败：{0}"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Rename_Invalid_Name",
+      "Text": "无法重命名为“{0}”：名称必须是一个不是空字符串且不包含路径分隔符或无效字符的文件名。"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Rename_Name_Taken",
+      "Text": "无法重命名为 {0}：{1} 中的另一个文件已使用该名称。"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Insert_Empty_Binder",
+      "Text": "无法插入到 {0}：绑定器没有现有的文件来复制文件夹和标志。"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Loose_File",
+      "Text": "{0} 是一个松散文件，不是文件夹，因此没有文件可以粘贴、删除、重命名、插入或压缩。"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Used_Unsaved_Changes_Log",
+      "Text": "使用了未保存的 {0} 更改。"
+    },
+    {
+      "Key": "HAVOK_FileView_Hidden_Files",
+      "Text": "另有 {0} 个文件未显示"
+    },
+    {
+      "Key": "HAVOK_FileView_Hidden_Files_TT",
+      "Text": "仅列出了.hkx和.hkx.dcx文件。文件夹中还包含其他文件，例如汇编手册，这些文件无法在此处编辑。"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Export_Select_Folder",
+      "Text": "选择要导出文件的文件夹"
+    },
+    {
+      "Key": "HAVOK_FileView_ContextAction_Export_Replaced_Log",
+      "Text": "替换了现有文件：{0}"
+    },
+    {
+      "Key": "HAVOK_FileView_Selection_Count",
+      "Text": "已选择 {0} 项"
+    },
+    {
+      "Key": "HAVOK_FileView_Selection_Count_TT",
+      "Text": "上下文操作（删除、导出、压缩、复制）影响的文件数量。通过Ctrl键点击文件来添加或移除它。"
+    }
+  ]
+}

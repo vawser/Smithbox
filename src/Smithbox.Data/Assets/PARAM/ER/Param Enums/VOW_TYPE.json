@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "VOW_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "誓约类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Type 0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型0"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Merchant"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "商人"
         }
       ]
     }

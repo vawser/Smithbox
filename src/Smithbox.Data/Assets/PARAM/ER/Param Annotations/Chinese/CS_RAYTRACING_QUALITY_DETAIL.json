@@ -1,0 +1,58 @@
+{
+  "Param": "CS_RAYTRACING_QUALITY_DETAIL",
+  "Type": "CS_RAYTRACING_QUALITY_DETAIL",
+  "Name": "CS_RAYTRACING_QUALITY_DETAIL",
+  "Description": "Ray追踪设置适用于Ray Tracing Quality选项的每个级别。从系统参数加载，而非regulation.bin文件。文件中的前5行分别是关闭、低、中等、高和最高级别；行ID被忽略，后续行不再读取。如果参数数据版本不是2，则整个参数将被忽略。",
+  "Fields": [
+    {
+      "Field": "enabled",
+      "Name": "光线追踪已启用",
+      "Description": "为此等级开启光线追踪。原版：仅“关闭”行关闭。"
+    },
+    {
+      "Field": "dirLightShadowEnabled",
+      "Name": "光线追踪太阳阴影",
+      "Description": "允许太阳（方向光）使用光线追踪阴影。"
+    },
+    {
+      "Field": "aoEnabled",
+      "Name": "光线追踪环境光遮蔽",
+      "Description": "启用光线追踪环境光遮蔽。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "dirLightShadowRaySampleScale",
+      "Name": "太阳阴影射线计数比例",
+      "Description": "太阳阴影射线数量 = 基础数量 × 缩放比例 + 偏移量，四舍五入并限制在1–16之间。原版：低0.5，中0.75，高1，最大2。"
+    },
+    {
+      "Field": "dirLightShadowRaySampleOffset",
+      "Name": "太阳光阴影射线数量偏移",
+      "Description": "增加了缩放后的太阳阴影射线计数（参见太阳阴影射线计数缩放）。原版：0。"
+    },
+    {
+      "Field": "aoRaySampleScale",
+      "Name": "AO射线计数比例",
+      "Description": "环境光遮蔽射线计数 = 基础计数 × 缩放比例 + 偏移量，四舍五入并限制在1–32之间。原版：低中档为0.5，高档为1，最高为2。"
+    },
+    {
+      "Field": "aoRaySampleOffset",
+      "Name": "AO 射线数量偏移",
+      "Description": "已添加到缩放的环境光遮蔽光线计数中（参见AO光线计数缩放）。原版：0。"
+    },
+    {
+      "Field": "dirLightShadowConeScale",
+      "Name": "太阳阴影锥比例",
+      "Description": "光线追踪太阳阴影的锥体大小乘数（阴影柔和度）。原版：0.2低，否则为1。"
+    },
+    {
+      "Field": "compositeDistScale",
+      "Name": "光线追踪距离缩放",
+      "Description": "光线追踪在过渡到屏幕空间环境光遮蔽和阴影映射时的距离乘数。原版：0.8 关闭和较低档位为0.9，中等档位为1，最高档位为最大。"
+    }
+  ]
+}

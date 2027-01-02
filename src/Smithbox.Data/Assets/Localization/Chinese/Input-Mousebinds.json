@@ -54,7 +54,7 @@
     },
     {
       "Key": "MOUSE_MapEditor_Select_Map_In_World_Map_TT",
-      "Text": "按下以在世界地图菜单中选择要筛选的地图的按钮。"
+      "Text": "按下此按钮后，可在“地图信息”窗口的世界地图模式下拾取光标下的地图，以便用“选中区块”加载。"
     },
     {
       "Key": "MOUSE_MapEditor_World_Map_Drag_Start",
@@ -71,6 +71,30 @@
     {
       "Key": "MOUSE_MapEditor_World_Map_Drag_End_TT",
       "Text": "释放以结束世界地图拖拽的按钮。"
+    },
+    {
+      "Key": "MOUSE_MapEditor_Map_Information_Paint",
+      "Text": "绘制地图信息"
+    },
+    {
+      "Key": "MOUSE_MapEditor_Map_Information_Paint_TT",
+      "Text": "按住此按钮以使用地图信息编辑器中的当前工具进行绘画、填充或拾取。"
+    },
+    {
+      "Key": "MOUSE_MapEditor_Map_Information_Pick",
+      "Text": "选择地图信息值"
+    },
+    {
+      "Key": "MOUSE_MapEditor_Map_Information_Pick_TT",
+      "Text": "按下此按钮，将光标下的数值作为地图信息编辑器中的绘画值，无论使用什么工具。"
+    },
+    {
+      "Key": "MOUSE_MapEditor_Map_Information_Pan",
+      "Text": "平移地图信息"
+    },
+    {
+      "Key": "MOUSE_MapEditor_Map_Information_Pan_TT",
+      "Text": "按住此按钮可在地图信息编辑器中拖动地图。"
     }
   ]
 }

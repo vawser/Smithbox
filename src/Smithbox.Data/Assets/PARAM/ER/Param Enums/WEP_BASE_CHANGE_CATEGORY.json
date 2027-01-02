@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "WEP_BASE_CHANGE_CATEGORY"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "武器基础变化类别"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Category 0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类别0"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Category 4"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类别4"
         }
       ]
     }

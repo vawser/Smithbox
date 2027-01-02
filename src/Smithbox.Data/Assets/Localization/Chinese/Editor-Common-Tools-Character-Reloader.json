@@ -1,0 +1,124 @@
+{
+  "Entries": [
+    {
+      "Key": "COMMON_CharacterReloader_Title",
+      "Text": "角色重加载器"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Hint",
+      "Text": "重新加载运行中游戏的角色，使其文件（行为、动画、Havok 脚本等）的更改无需重启即可生效。"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Not_Supported",
+      "Text": "此项目类型不支持角色重装器。"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Inclusion_Toggle_All_TT",
+      "Text": "将所有字符添加到重新加载列表。"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Inclusion_Clear_All_TT",
+      "Text": "清除加载列表中的所有字符。"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Inclusion_List_Header",
+      "Text": "要重新加载的角色"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Inclusion_List_Header_TT",
+      "Text": "以下包含的角色已重新加载。"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Actions_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Reload_Characters",
+      "Text": "重新加载角色"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Reload_Characters_TT",
+      "Text": "重新加载上述所有角色。"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Options_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Detect_File_Changes",
+      "Text": "启用文件监视器"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Detect_File_Changes_TT",
+      "Text": "启用后，当已包含角色的某个项目文件被其他程序保存时，会自动重新加载该角色。"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Error_Failed_Create_Watcher",
+      "Text": "创建文件监视器失败。"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Error_Failed_Game_Process",
+      "Text": "无法重新加载角色：游戏未运行，或者Smithbox无法打开其进程。"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Error_WorldChrMan_Not_Loaded",
+      "Text": "角色加载失败：游戏尚未加载到世界中。"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Error_Request_Function_Not_Found",
+      "Text": "重新加载角色失败：未在游戏中找到 RequestReloadChr 模式。可能不支持此游戏版本。"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Warning_Player_Flag_Not_Found",
+      "Text": "游戏中未找到玩家重新加载标志模式，因此玩家角色可能无法重新加载。"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Log_Resolved",
+      "Text": "角色重加载偏移量 {0}：WorldChrMan 全局 {1}，请求重加载Chr {2}，玩家标志 {3}，崩溃补丁 {4}"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Error_Failed_Hot_Reload",
+      "Text": "无法重新加载角色。"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Error_WorldChrMan_Not_Found",
+      "Text": "重新加载角色失败：未在游戏中找到 WorldChrMan 模式。可能不支持此游戏版本。"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Error_Crash_Patch_Not_Found",
+      "Text": "无法重新加载角色：游戏中未找到崩溃补丁模式。游戏版本可能不受支持。"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Error_No_Offsets",
+      "Text": "无法重新加载角色：未找到该游戏的角色重新加载偏移量。"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Error_Invalid_Offsets",
+      "Text": "无法重新加载角色：{0} 的角色重新加载偏移量缺少值或无法读取。"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Error_Failed_Read_Offsets",
+      "Text": "读取角色重载器偏移量失败：{0}"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Warning_Version_Not_Listed",
+      "Text": "游戏版本{0}没有角色重加载偏移量；使用版本{1}的偏移量。"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Error_No_Characters_Enabled",
+      "Text": "未包含任何字符。"
+    },
+    {
+      "Key": "COMMON_CharacterReloader_Log_Reloaded_Character",
+      "Text": "请求重新加载角色 {0}。"
+    }
+  ]
+}

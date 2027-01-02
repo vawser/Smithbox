@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "WEPMOTION_OVERRIDE_CATEGORY"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "武器动作覆盖类别"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Great Knife/Ivory Sickle/Celebrant's Sickle"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大匕首/象牙镰刀/庆祝者镰刀"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Misericorde/Scorpion's Stinger/Glintstone Kris"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "慈悲短剑/蝎尾针/辉石克力士"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Erdsteel Dagger/Blade of Calling/Black Knife"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "厄德钢匕首/召咒魂铃/黑刀"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Wakizashi"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "胁差"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Broadsword/Cane Sword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "阔剑/手杖剑"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Short Sword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "短剑"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Miquellan Knight's Sword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "米凯拉骑士剑"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Carian Knight's Sword/Lazuli Glintstone Sword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "卡利亚骑士剑/青蓝辉石剑"
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "Warhawk's Talon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "战鹰爪形剑"
         }
       ]
     },
@@ -103,6 +147,10 @@
         {
           "Language": "English",
           "Text": "Eleonora's Poleblade"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "艾琉诺拉的双头刀"
         }
       ]
     },
@@ -112,6 +160,10 @@
         {
           "Language": "English",
           "Text": "Godskin Peeler"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "神皮剥制剑"
         }
       ]
     },
@@ -121,6 +173,10 @@
         {
           "Language": "English",
           "Text": "Claymore"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大剑"
         }
       ]
     },
@@ -130,6 +186,10 @@
         {
           "Language": "English",
           "Text": "Flamberge"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "焰形大剑"
         }
       ]
     },
@@ -139,6 +199,10 @@
         {
           "Language": "English",
           "Text": "Sword of Milos/Death's Poker"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "米洛斯剑/死亡 poker"
         }
       ]
     },
@@ -148,6 +212,10 @@
         {
           "Language": "English",
           "Text": "Knight's Greatsword/Banished Knight's Greatsword/Inseparable Sword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "骑士大剑/失乡骑士大剑/ inseparable sword"
         }
       ]
     },
@@ -157,6 +225,10 @@
         {
           "Language": "English",
           "Text": "Dark Moon Greatsword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "暗月大剑"
         }
       ]
     },
@@ -166,6 +238,10 @@
         {
           "Language": "English",
           "Text": "Marais Executioner's Sword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "玛雷家行刑剑"
         }
       ]
     },
@@ -175,6 +251,10 @@
         {
           "Language": "English",
           "Text": "Zweihander/Troll Knight's Sword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "双手大剑/巨魔骑士剑"
         }
       ]
     },
@@ -184,6 +264,10 @@
         {
           "Language": "English",
           "Text": "Greatsword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "巨剑"
         }
       ]
     },
@@ -193,6 +277,10 @@
         {
           "Language": "English",
           "Text": "Ruins Greatsword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "遗迹大剑"
         }
       ]
     },
@@ -202,6 +290,10 @@
         {
           "Language": "English",
           "Text": "Godslayer's Greatsword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "狩猎神祇大剑"
         }
       ]
     },
@@ -211,6 +303,10 @@
         {
           "Language": "English",
           "Text": "Estoc/Noble's Estoc"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "刺剑/贵族刺剑"
         }
       ]
     },
@@ -220,6 +316,10 @@
         {
           "Language": "English",
           "Text": "Rogier's Rapier"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "罗杰尔刺剑"
         }
       ]
     },
@@ -229,6 +329,10 @@
         {
           "Language": "English",
           "Text": "Frozen Needle"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "结冰针"
         }
       ]
     },
@@ -238,6 +342,10 @@
         {
           "Language": "English",
           "Text": "Godskin Stitcher"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "神皮缝针"
         }
       ]
     },
@@ -247,6 +355,10 @@
         {
           "Language": "English",
           "Text": "Great Epee"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大重剑"
         }
       ]
     },
@@ -256,6 +368,10 @@
         {
           "Language": "English",
           "Text": "Shotel/Eclipse Shotel /Nox Flowing Sword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "弯刀/日蚀弯刀/诺克斯流体剑"
         }
       ]
     },
@@ -265,6 +381,10 @@
         {
           "Language": "English",
           "Text": "Scimitar/Shamshir"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "弯刀/沙米尔弯刀"
         }
       ]
     },
@@ -274,6 +394,10 @@
         {
           "Language": "English",
           "Text": "Flowing Curved Sword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "流水曲剑"
         }
       ]
     },
@@ -283,6 +407,10 @@
         {
           "Language": "English",
           "Text": "Mantis Blade"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "螳臂刀"
         }
       ]
     },
@@ -292,6 +420,10 @@
         {
           "Language": "English",
           "Text": "Wing of Astel"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "艾丝缇薄翼"
         }
       ]
     },
@@ -301,6 +433,10 @@
         {
           "Language": "English",
           "Text": "Beastman's Curved Sword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "兽人弯刀"
         }
       ]
     },
@@ -310,6 +446,10 @@
         {
           "Language": "English",
           "Text": "Serpentbone Blade"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "蛇骨刀"
         }
       ]
     },
@@ -319,6 +459,10 @@
         {
           "Language": "English",
           "Text": "Meteoric Ore Blade"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "铁陨石刀"
         }
       ]
     },
@@ -328,6 +472,10 @@
         {
           "Language": "English",
           "Text": "Nagakiba"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "长牙"
         }
       ]
     },
@@ -337,6 +485,10 @@
         {
           "Language": "English",
           "Text": "Hand Axe/Icerind Hatchet/Forked Hatchet"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "手斧/冰霜踏地斧/分叉手斧"
         }
       ]
     },
@@ -346,6 +498,10 @@
         {
           "Language": "English",
           "Text": "Warped Axe/Ripple Blade"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "歪柄斧/波纹剑"
         }
       ]
     },
@@ -355,6 +511,10 @@
         {
           "Language": "English",
           "Text": "Iron Cleaver/Celebrant's Cleaver"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "铁质大砍刀/庆祝者大砍刀"
         }
       ]
     },
@@ -364,6 +524,10 @@
         {
           "Language": "English",
           "Text": "Butchering Knife"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "肢解菜刀"
         }
       ]
     },
@@ -373,6 +537,10 @@
         {
           "Language": "English",
           "Text": "Pickaxe"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "十字镐"
         }
       ]
     },
@@ -382,6 +550,10 @@
         {
           "Language": "English",
           "Text": "Axe of Godrick/Crescent Moon Axe"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "葛瑞克斧/新月斧"
         }
       ]
     },
@@ -391,6 +563,10 @@
         {
           "Language": "English",
           "Text": "Club/Stone Club"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "棍棒/石棍棒"
         }
       ]
     },
@@ -400,6 +576,10 @@
         {
           "Language": "English",
           "Text": "Spiked Club"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "兽牙棒"
         }
       ]
     },
@@ -409,6 +589,10 @@
         {
           "Language": "English",
           "Text": "Morning Star/Scepter of the All-Knowing"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "晨星锤/全知权杖"
         }
       ]
     },
@@ -418,6 +602,10 @@
         {
           "Language": "English",
           "Text": "Mace"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "锤矛"
         }
       ]
     },
@@ -427,6 +615,10 @@
         {
           "Language": "English",
           "Text": "Monk's Flamemace"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "习武修士火纹锤"
         }
       ]
     },
@@ -436,6 +628,10 @@
         {
           "Language": "English",
           "Text": "Prelate's Inferno Crozier"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "主教大火槌"
         }
       ]
     },
@@ -445,6 +641,10 @@
         {
           "Language": "English",
           "Text": "Great Club"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "巨型棍棒"
         }
       ]
     },
@@ -454,6 +654,10 @@
         {
           "Language": "English",
           "Text": "Giant-Crusher"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "粉碎巨人槌"
         }
       ]
     },
@@ -463,6 +667,10 @@
         {
           "Language": "English",
           "Text": "Golem's Halberd"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "魔像戟"
         }
       ]
     },
@@ -472,6 +680,10 @@
         {
           "Language": "English",
           "Text": "Partisan/Spiked Spear/Death Ritual Spear"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "游击矛/尖刺矛/死亡仪式矛"
         }
       ]
     },
@@ -481,6 +693,10 @@
         {
           "Language": "English",
           "Text": "Pike"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "长矛"
         }
       ]
     },
@@ -490,6 +706,10 @@
         {
           "Language": "English",
           "Text": "Cross-Naginata"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "十字刀"
         }
       ]
     },
@@ -499,6 +719,10 @@
         {
           "Language": "English",
           "Text": "Short Spear/Cleanrot Spear"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "短矛/净腐矛"
         }
       ]
     },
@@ -508,6 +732,10 @@
         {
           "Language": "English",
           "Text": "Vyke's War Spear/Siluria's Tree"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "维克战矛/席拉维亚树矛"
         }
       ]
     },
@@ -517,6 +745,10 @@
         {
           "Language": "English",
           "Text": "Treespear"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大树矛"
         }
       ]
     },
@@ -526,6 +758,10 @@
         {
           "Language": "English",
           "Text": "Serpent-Hunter"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大蛇狩猎矛"
         }
       ]
     },
@@ -535,6 +771,10 @@
         {
           "Language": "English",
           "Text": "Halberd/Commander's Standard/Banished Knight's Halberd/Dragon Halberd"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "戟/指挥官军旗/失乡骑士戟/龙戟"
         }
       ]
     },
@@ -544,6 +784,10 @@
         {
           "Language": "English",
           "Text": "Lucerne/Golden Halberd/Nightrider Glaive"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "卢塞恩/黄金戟/黑夜骑兵戟"
         }
       ]
     },
@@ -553,6 +797,10 @@
         {
           "Language": "English",
           "Text": "Guardian's Swordspear/Loretta's War Sickle"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "守护者剑矛/罗蕾塔战镰"
         }
       ]
     },
@@ -562,6 +810,10 @@
         {
           "Language": "English",
           "Text": "Zamor Curved Sword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "萨米尔弯刀"
         }
       ]
     },
@@ -571,6 +823,10 @@
         {
           "Language": "English",
           "Text": "Omen Cleaver/Magma Wyrm's Scalesword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "恶兆大砍刀/熔岩土龙鳞剑"
         }
       ]
     },
@@ -580,6 +836,10 @@
         {
           "Language": "English",
           "Text": "Scythe"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大镰刀"
         }
       ]
     },
@@ -589,6 +849,10 @@
         {
           "Language": "English",
           "Text": "Katar/Veteran's Prosthesis"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "铁爪/老将义手"
         }
       ]
     },
@@ -598,6 +862,10 @@
         {
           "Language": "English",
           "Text": "Caestus"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "搏击手套"
         }
       ]
     },
@@ -607,6 +875,10 @@
         {
           "Language": "English",
           "Text": "Urumi"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "乌鲁米"
         }
       ]
     },
@@ -616,6 +888,10 @@
         {
           "Language": "English",
           "Text": "Raptor Talons"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "猛禽钩爪"
         }
       ]
     },
@@ -625,6 +901,10 @@
         {
           "Language": "English",
           "Text": "Albinauric Bow"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "白金弓"
         }
       ]
     },
@@ -634,6 +914,10 @@
         {
           "Language": "English",
           "Text": "Harp Bow"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "竖琴弓"
         }
       ]
     },
@@ -643,6 +927,10 @@
         {
           "Language": "English",
           "Text": "Pulley Crossbow"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "滑轮弩"
         }
       ]
     },
@@ -652,6 +940,10 @@
         {
           "Language": "English",
           "Text": "Full Moon Crossbow"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "圆月弩"
         }
       ]
     },
@@ -661,6 +953,10 @@
         {
           "Language": "English",
           "Text": "Seal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "圣印记"
         }
       ]
     },
@@ -670,6 +966,10 @@
         {
           "Language": "English",
           "Text": "Sword Lance"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "剑型长矛"
         }
       ]
     },
@@ -679,6 +979,10 @@
         {
           "Language": "English",
           "Text": "Dane's Footwork"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "丹恩流踢击术"
         }
       ]
     },
@@ -688,6 +992,10 @@
         {
           "Language": "English",
           "Text": "Smithscript Spear"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "流纹矛"
         }
       ]
     },
@@ -697,6 +1005,10 @@
         {
           "Language": "English",
           "Text": "Smithscript Axe"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "流纹斧"
         }
       ]
     },
@@ -706,6 +1018,10 @@
         {
           "Language": "English",
           "Text": "Rellana's Twin Blades"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "蕾菈娜的对剑"
         }
       ]
     },
@@ -715,6 +1031,10 @@
         {
           "Language": "English",
           "Text": "Smithscript Greathammer"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "流纹大槌"
         }
       ]
     },
@@ -724,6 +1044,10 @@
         {
           "Language": "English",
           "Text": "Smithscript Cirque"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "流纹圆刃刀"
         }
       ]
     },
@@ -733,6 +1057,10 @@
         {
           "Language": "English",
           "Text": "Swift Spear"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "迅矛"
         }
       ]
     },
@@ -742,6 +1070,10 @@
         {
           "Language": "English",
           "Text": "Black Steel Greathammer"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "黑铁大锤"
         }
       ]
     },
@@ -751,6 +1083,10 @@
         {
           "Language": "English",
           "Text": "Claws of Night"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "黑夜爪"
         }
       ]
     },
@@ -760,6 +1096,10 @@
         {
           "Language": "English",
           "Text": "Falx / Horned Warrior's Sword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "法尔克斯/角斗士剑"
         }
       ]
     },
@@ -769,6 +1109,10 @@
         {
           "Language": "English",
           "Text": "Dancing Blade of Ranah"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "拉纳舞蹈剑"
         }
       ]
     },
@@ -778,6 +1122,10 @@
         {
           "Language": "English",
           "Text": "Death Knight's Twin Axes"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "死骑士对斧"
         }
       ]
     },
@@ -787,6 +1135,10 @@
         {
           "Language": "English",
           "Text": "Golem Fist"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "魔像拳头"
         }
       ]
     },
@@ -796,6 +1148,10 @@
         {
           "Language": "English",
           "Text": "Rabbath's Cannon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "拉巴斯大炮"
         }
       ]
     },
@@ -805,6 +1161,10 @@
         {
           "Language": "English",
           "Text": "Main-gauche"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "左手匕首"
         }
       ]
     },
@@ -814,6 +1174,10 @@
         {
           "Language": "English",
           "Text": "Fire Knight's Greatsword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "火焰骑士大剑"
         }
       ]
     },
@@ -823,6 +1187,10 @@
         {
           "Language": "English",
           "Text": "Lizard Greatsword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大蜥蜴大剑"
         }
       ]
     },
@@ -832,6 +1200,10 @@
         {
           "Language": "English",
           "Text": "Curseblade's Cirque"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "咒剑士圆刃刀"
         }
       ]
     },
@@ -841,6 +1213,10 @@
         {
           "Language": "English",
           "Text": "Spear of the Impaler"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "穿刺者矛"
         }
       ]
     },
@@ -850,6 +1226,10 @@
         {
           "Language": "English",
           "Text": "Bloodfiend's Arm"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "血怪手臂"
         }
       ]
     },
@@ -859,6 +1239,10 @@
         {
           "Language": "English",
           "Text": "Putrescence Cleaver"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "融泥大柴刀"
         }
       ]
     },
@@ -868,6 +1252,10 @@
         {
           "Language": "English",
           "Text": "Nanaya's Torch"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "娜娜亚烛火"
         }
       ]
     },
@@ -877,6 +1265,10 @@
         {
           "Language": "English",
           "Text": "Lamenting Visage"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "喟叹头颅"
         }
       ]
     },
@@ -886,6 +1278,10 @@
         {
           "Language": "English",
           "Text": "Staff of the Great Beyond"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无上远方杖"
         }
       ]
     },
@@ -895,6 +1291,10 @@
         {
           "Language": "English",
           "Text": "Ghostflame Torch"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "灵火火把"
         }
       ]
     },
@@ -904,6 +1304,10 @@
         {
           "Language": "English",
           "Text": "St. Trina's Torch"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "托莉娜烛火"
         }
       ]
     },
@@ -913,6 +1317,10 @@
         {
           "Language": "English",
           "Text": "Carian Sorcery Sword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "卡利亚魔法剑"
         }
       ]
     },
@@ -922,6 +1330,10 @@
         {
           "Language": "English",
           "Text": "Unarmed"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "徒手"
         }
       ]
     },
@@ -931,6 +1343,10 @@
         {
           "Language": "English",
           "Text": "Axe of Godfrey"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "葛孚雷的王斧"
         }
       ]
     },
@@ -940,6 +1356,10 @@
         {
           "Language": "English",
           "Text": "Starscourge Greatsword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "碎星大剑"
         }
       ]
     },
@@ -949,6 +1369,10 @@
         {
           "Language": "English",
           "Text": "Ghiza's Wheel"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "基萨的刺轮"
         }
       ]
     },
@@ -958,6 +1382,10 @@
         {
           "Language": "English",
           "Text": "Ornamental Straight Sword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仪式直剑"
         }
       ]
     }

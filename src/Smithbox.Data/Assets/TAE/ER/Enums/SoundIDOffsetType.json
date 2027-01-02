@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "SoundIDOffsetType"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "声音ID偏移类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "-1: No Offset"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "-1:无偏移量"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "0: Unknown0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "0:未知"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "1: Unknown1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "1:未知1"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "2: EquipParamWeapon.seIdOffset"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "2: 装备武器序号偏移。"
         }
       ]
     }

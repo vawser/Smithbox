@@ -1,0 +1,196 @@
+{
+  "Entries": [
+    {
+      "Key": "CODE_Menu_Undo",
+      "Text": "撤销"
+    },
+    {
+      "Key": "CODE_Menu_Redo",
+      "Text": "重做"
+    },
+    {
+      "Key": "CODE_Menu_Cut",
+      "Text": "剪切"
+    },
+    {
+      "Key": "CODE_Menu_Copy",
+      "Text": "复制"
+    },
+    {
+      "Key": "CODE_Menu_Paste",
+      "Text": "粘贴"
+    },
+    {
+      "Key": "CODE_Menu_Select_All",
+      "Text": "全选"
+    },
+    {
+      "Key": "CODE_Menu_Toggle_Comment",
+      "Text": "切换注释"
+    },
+    {
+      "Key": "CODE_Menu_Find",
+      "Text": "查找"
+    },
+    {
+      "Key": "CODE_Menu_Replace",
+      "Text": "替换"
+    },
+    {
+      "Key": "CODE_Menu_Go_To_Bracket",
+      "Text": "转到匹配括号"
+    },
+    {
+      "Key": "CODE_Menu_Fold",
+      "Text": "折叠"
+    },
+    {
+      "Key": "CODE_Menu_Unfold",
+      "Text": "展开"
+    },
+    {
+      "Key": "CODE_Menu_Fold_All",
+      "Text": "全部折叠"
+    },
+    {
+      "Key": "CODE_Menu_Unfold_All",
+      "Text": "展开全部"
+    },
+    {
+      "Key": "CODE_Find_Hint",
+      "Text": "查找"
+    },
+    {
+      "Key": "CODE_Replace_Hint",
+      "Text": "替换为"
+    },
+    {
+      "Key": "CODE_Find_Match_Case_TT",
+      "Text": "匹配大小写"
+    },
+    {
+      "Key": "CODE_Find_Whole_Word_TT",
+      "Text": "仅全字匹配"
+    },
+    {
+      "Key": "CODE_Find_Regex_TT",
+      "Text": "正则表达式。在替换内容中，$1 插入第一个括号分组。"
+    },
+    {
+      "Key": "CODE_Find_Previous_TT",
+      "Text": "上一个匹配项（Shift+F3，或在搜索框中按 Shift+Enter）"
+    },
+    {
+      "Key": "CODE_Find_Next_TT",
+      "Text": "下一个匹配项（F3，或在搜索框中按 Enter）"
+    },
+    {
+      "Key": "CODE_Find_Close_TT",
+      "Text": "关闭（Escape）"
+    },
+    {
+      "Key": "CODE_Replace_One",
+      "Text": "替换"
+    },
+    {
+      "Key": "CODE_Replace_One_TT",
+      "Text": "替换此匹配项并转到下一个（在替换框中按 Enter）"
+    },
+    {
+      "Key": "CODE_Replace_All",
+      "Text": "全部替换"
+    },
+    {
+      "Key": "CODE_Find_Status_Current",
+      "Text": "第 {0} 个，共 {1} 个"
+    },
+    {
+      "Key": "CODE_Find_Status_Found",
+      "Text": "找到 {0} 个"
+    },
+    {
+      "Key": "CODE_Find_Status_None",
+      "Text": "无结果"
+    },
+    {
+      "Key": "CODE_Find_Status_Invalid",
+      "Text": "无效"
+    },
+    {
+      "Key": "CODE_Find_Status_Replaced",
+      "Text": "{0}已替换"
+    },
+    {
+      "Key": "CODE_Find_Too_Slow",
+      "Text": "表达式耗时过长。"
+    },
+    {
+      "Key": "PREF_Category_UI_Code_Editor",
+      "Text": "脚本编辑器"
+    },
+    {
+      "Key": "PREF_Code_Editor_Tab_Size",
+      "Text": "制表符宽度"
+    },
+    {
+      "Key": "PREF_Code_Editor_Tab_Size_TT",
+      "Text": "制表符显示为多少个空格的宽度，以及按 Tab 键缩进的宽度。"
+    },
+    {
+      "Key": "PREF_Code_Editor_Insert_Spaces",
+      "Text": "Tab 键输入空格"
+    },
+    {
+      "Key": "PREF_Code_Editor_Insert_Spaces_TT",
+      "Text": "按 Tab 键时输入空格直到下一个制表位，而不是制表符。已有的制表符保持不变。"
+    },
+    {
+      "Key": "PREF_Code_Editor_Show_Whitespace",
+      "Text": "显示空格和制表符"
+    },
+    {
+      "Key": "PREF_Code_Editor_Show_Whitespace_TT",
+      "Text": "在脚本编辑器中，每个空格显示一个淡色圆点，每个制表符显示一个箭头。"
+    },
+    {
+      "Key": "PREF_Code_Editor_AutoComplete",
+      "Text": "自动完成"
+    },
+    {
+      "Key": "PREF_Code_Editor_AutoComplete_TT",
+      "Text": "在脚本编辑器中输入名称时，显示匹配的名称列表。使用上下键选择，Tab或Enter键插入，Esc键关闭。Ctrl+Space键可随时显示列表。"
+    },
+    {
+      "Key": "PREF_Code_Editor_HoverDocs",
+      "Text": "悬浮描述"
+    },
+    {
+      "Key": "PREF_Code_Editor_HoverDocs_TT",
+      "Text": "当鼠标停留在脚本编辑器中的函数、命令或条件上时，显示其功能及其所需的值。"
+    },
+    {
+      "Key": "CODE_Hover_Parameters",
+      "Text": "参数"
+    },
+    {
+      "Key": "CODE_Hover_Optional",
+      "Text": "可选"
+    },
+    {
+      "Key": "CODE_Hover_Returns",
+      "Text": "返回：{0}"
+    },
+    {
+      "Key": "CODE_Hover_Unverified",
+      "Text": "未在游戏中确认：请将此描述视为最佳推测。"
+    },
+    {
+      "Key": "CODE_Hover_Failed",
+      "Text": "无法查找 {0} 的描述。"
+    },
+    {
+      "Key": "SCRIPT_Docs_Load_Failed",
+      "Text": "无法读取 {0} 中的脚本描述。"
+    }
+  ]
+}

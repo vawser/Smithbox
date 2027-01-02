@@ -1,0 +1,16 @@
+{
+  "Entries": [
+    {
+      "Key": "PLATFORM_Open_Failed",
+      "Text": "无法打开 {0}。"
+    },
+    {
+      "Key": "PLATFORM_GameMemory_Unavailable",
+      "Text": "在{0}上无法将重新加载的内容应用到正在进行的游戏中。"
+    },
+    {
+      "Key": "PLATFORM_Oodle_Missing",
+      "Text": "在游戏文件夹({1})中未找到{0}的Oodle库。使用Oodle的游戏在添加Oodle库到Smithbox旁边之前无法打开。"
+    }
+  ]
+}

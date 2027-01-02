@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "BUDDY_PC_FOLLOW_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "同伴PC跟随类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Follow/Warp to Player (Needs spEffect 297000)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "跟随/传送至玩家（需要特殊效果297000）"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Wander"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "游荡"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Stay Still"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "原地不动"
         }
       ]
     }

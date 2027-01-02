@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "CHARMAKEMENU_VIEW_CONDITION"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "角色创建菜单查看条件"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Always"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "始终"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Body Type A Only"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅限A体型"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Body Type B Only"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅限体型 B"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "New Character Only"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅限新角色使用"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Not New Character"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "非新角色"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Creator Mode 1 Only"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅创建模式1"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Creator Mode 2 Only"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅限创建模式 2"
         }
       ]
     }

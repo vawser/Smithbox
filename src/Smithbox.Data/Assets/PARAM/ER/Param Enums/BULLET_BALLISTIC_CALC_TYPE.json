@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "BULLET_BALLISTIC_CALC_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "子弹弹道计算类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Direct"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "直接"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Howitzer (Arc to Target)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "曲射炮 (沿弧线射向目标)"
         }
       ]
     }

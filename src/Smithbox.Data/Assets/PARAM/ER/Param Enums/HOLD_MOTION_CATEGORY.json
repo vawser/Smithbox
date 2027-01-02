@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "HOLD_MOTION_CATEGORY"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "HOLD_MOTION_CATEGORY"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "One hand down by hip"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "单手垂于髋侧"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "One hand on shoulder"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "一只手放在肩膀上"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "One hand down and behind hip"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "一只手向下放在臀部后面"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Both hands in front"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "双手置于身前"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Both hands on shoulder"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "双手置于肩上"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Both hands in spear position"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "双手置于长矛位置"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Both hands in bow position"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "双手呈弓形姿势"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Both hands in shield position"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "双手处于盾牌位置"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Both hands in crossbow position"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "双手持弩姿势"
         }
       ]
     }

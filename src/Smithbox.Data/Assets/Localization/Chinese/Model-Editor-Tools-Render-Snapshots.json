@@ -1,0 +1,132 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_ToolWindow_View_Toggle_Render_Snapshots",
+      "Text": "渲染快照"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Header",
+      "Text": "渲染快照"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Hint",
+      "Text": "在 Game 模式下，以固定角度和尺寸截取此游戏快照集中的每个模型，并将每张图保存为 PNG。使用 Tools/RenderSnapshotDiff 将一次运行与基线比较，以查看渲染器更改影响了哪些游戏。运行期间请让视口保持显示在屏幕上。"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Set_Header",
+      "Text": "快照集"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Set_Header_TT",
+      "Text": "要捕获的模型，从Assets/Snapshots/<GAME>.json中读取。使用RenderSnapshotDiff的选取模式进行生成。"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Set_Missing",
+      "Text": "没有为{0}设置快照。使用‘RenderSnapshotDiff pick {0}’生成快照，这将写入{1}。"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Set_Unreadable",
+      "Text": "无法读取快照集 {0}：{1}"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Set_Summary",
+      "Text": "{0} 个模型，{1} x {2}，偏航 {3}°，俯仰 {4}°"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Reload_Set",
+      "Text": "重新加载快照集"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Reload_Set_TT",
+      "Text": "在重新生成或编辑后重新阅读快照集文件。"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Folder_Header",
+      "Text": "输出文件夹"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Folder_Header_TT",
+      "Text": "图像的写入位置。每次运行都会替换 <folder>/<GAME>/Current。"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Folder_Input_TT",
+      "Text": "快照文件夹，例如Smithbox/Claude/Snapshots。图片存储在<folder>/<GAME>/Current中，同时有一个manifest.json文件列出捕获的内容以及使用的设置。"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Actions_Header_TT",
+      "Text": "开始或停止跑步。"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Capture",
+      "Text": "捕获快照集"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Capture_TT",
+      "Text": "依次加载集合中的每个模型，等待其贴图和曝光稳定，然后保存图像。运行期间会关闭 TAA 并暂停材质时钟，结束后恢复两者。"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Cancel_TT",
+      "Text": "停止运行。迄今为止保存的图像将被保留，并且清单将标记该运行为未完成。"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Block_No_Set",
+      "Text": "此游戏没有快照集。"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Block_No_Folder",
+      "Text": "先选择一个输出文件夹。"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Block_Not_Game_Mode",
+      "Text": "快照在 Game 渲染模式下拍摄。请先将视口切换到 Game 模式。"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Block_No_Viewport",
+      "Text": "快照需要Vulkan视口。"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Progress_Header",
+      "Text": "进展"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Progress_Header_TT",
+      "Text": "运行的进度，以及未能捕获的模型。"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Status_Loading",
+      "Text": "正在加载 {0}（第 {1} 个，共 {2} 个）"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Status_Settling",
+      "Text": "等待 {0} 解决（{1} 个 {2}）"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Status_Done",
+      "Text": "已捕获{0}个{1}模型到{2}中"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Status_Cancelled",
+      "Text": "已取消"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Status_No_Viewport",
+      "Text": "已停止：视口已关闭"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Status_Folder_Failed",
+      "Text": "无法创建 {0}：{1}"
+    },
+    {
+      "Key": "MODEL_RenderSnapshot_Failed_Entry",
+      "Text": "{0}：{1}"
+    }
+  ]
+}

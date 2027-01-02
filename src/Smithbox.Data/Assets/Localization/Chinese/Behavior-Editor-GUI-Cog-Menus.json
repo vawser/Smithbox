@@ -1,0 +1,168 @@
+{
+  "Entries": [
+    {
+      "Key": "EDITOR_Search_Clear_TT",
+      "Text": "清除搜索。"
+    },
+    {
+      "Key": "BHV_Cog_Jump_To_Selection",
+      "Text": "跳转到选择位置"
+    },
+    {
+      "Key": "BHV_Cog_Expand_All",
+      "Text": "展开全部"
+    },
+    {
+      "Key": "BHV_Cog_Collapse_All",
+      "Text": "全部折叠"
+    },
+    {
+      "Key": "BHV_FileList_Jump_TT",
+      "Text": "滚动列表到选定的文件。"
+    },
+    {
+      "Key": "BHV_FileList_Expand_All_TT",
+      "Text": "打开每个角色的文件列表。"
+    },
+    {
+      "Key": "BHV_FileList_Collapse_All_TT",
+      "Text": "关闭所有角色的文件列表。"
+    },
+    {
+      "Key": "BHV_StateList_Jump_TT",
+      "Text": "滚动列表到所选状态。"
+    },
+    {
+      "Key": "BHV_AnimationList_Jump_TT",
+      "Text": "滚动列表到选定的动画。"
+    },
+    {
+      "Key": "BHV_AnimationList_Filter_TT",
+      "Text": "按索引或动画ID筛选动画。"
+    },
+    {
+      "Key": "BHV_Havok_Cog_Support_Files",
+      "Text": "显示角色和项目文件"
+    },
+    {
+      "Key": "BHV_Havok_Cog_Support_Files_TT",
+      "Text": "列出每个角色的角色和项目文件以及其行为文件。"
+    },
+    {
+      "Key": "BHV_Viewport_Menu",
+      "Text": "行为"
+    },
+    {
+      "Key": "BHV_Viewport_Frame_Character",
+      "Text": "帧字符"
+    },
+    {
+      "Key": "HAVOK_Cog_Full_Paths",
+      "Text": "显示完整路径"
+    },
+    {
+      "Key": "HAVOK_Cog_Full_Paths_TT",
+      "Text": "显示每个文件的完整路径而非其简称。"
+    },
+    {
+      "Key": "HAVOK_Cog_Aliases",
+      "Text": "显示角色名称"
+    },
+    {
+      "Key": "HAVOK_Cog_Aliases_TT",
+      "Text": "每个文件后显示角色名称。"
+    },
+    {
+      "Key": "HAVOK_Cog_Show_Aliases",
+      "Text": "显示别名"
+    },
+    {
+      "Key": "HAVOK_Cog_Show_Aliases_TT",
+      "Text": "在项目的名称后显示每个条目的别名，例如角色或地图名称。"
+    },
+    {
+      "Key": "HAVOK_Cog_Collision_Type",
+      "Text": "碰撞类型"
+    },
+    {
+      "Key": "HAVOK_Cog_Collision_Type_TT",
+      "Text": "仅列出一种类型的地图碰撞：低、高或坠落保护。"
+    },
+    {
+      "Key": "HAVOK_BinderView_Jump_TT",
+      "Text": "滚动列表到所选绑定包。"
+    },
+    {
+      "Key": "HAVOK_Cog_Community_Names",
+      "Text": "社区字段名称"
+    },
+    {
+      "Key": "HAVOK_Cog_Community_Names_TT",
+      "Text": "显示字段的社区名称而非内部名称。"
+    },
+    {
+      "Key": "HAVOK_Cog_Type_Column",
+      "Text": "显示类型列"
+    },
+    {
+      "Key": "HAVOK_Cog_Type_Column_TT",
+      "Text": "显示一列显示每个字段的类型。"
+    },
+    {
+      "Key": "HAVOK_Cog_Raw_Data",
+      "Text": "显示网格字段"
+    },
+    {
+      "Key": "HAVOK_Cog_Raw_Data_TT",
+      "Text": "显示包含网格数据的字段。"
+    },
+    {
+      "Key": "HAVOK_Cog_Tree_Auto_Open",
+      "Text": "自动展开树节点"
+    },
+    {
+      "Key": "HAVOK_Cog_Tree_Auto_Open_TT",
+      "Text": "自动打开属性树中的节点。"
+    },
+    {
+      "Key": "HAVOK_Cog_Property_Bags",
+      "Text": "显示属性包"
+    },
+    {
+      "Key": "HAVOK_Cog_Property_Bags_TT",
+      "Text": "显示属性包字段。"
+    },
+    {
+      "Key": "HAVOK_Cog_No_Selection",
+      "Text": "未选择任何内容。"
+    },
+    {
+      "Key": "HAVOK_Cog_Back",
+      "Text": "背面"
+    },
+    {
+      "Key": "HAVOK_Cog_Forward",
+      "Text": "转发"
+    },
+    {
+      "Key": "HAVOK_Cog_Sort",
+      "Text": "排序"
+    },
+    {
+      "Key": "HAVOK_Cog_Filter",
+      "Text": "筛选"
+    },
+    {
+      "Key": "HAVOK_Cog_Type_Filter",
+      "Text": "类型"
+    },
+    {
+      "Key": "HAVOK_Cog_Reload_Not_Ready_TT",
+      "Text": "角色的动画仍在加载中。"
+    },
+    {
+      "Key": "HAVOK_GraphView_Show_In_Outline_TT",
+      "Text": "在大纲中显示所选状态或状态机。"
+    }
+  ]
+}

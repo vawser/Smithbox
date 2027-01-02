@@ -1,0 +1,468 @@
+{
+  "Param": "WORLD_MAP_POINT_PARAM_ST",
+  "Type": "WORLD_MAP_POINT_PARAM_ST",
+  "Name": "WORLD_MAP_POINT_PARAM_ST",
+  "Description": "世界地图上的一个点：一个带有图标和最多8个文本的标记（地点或NPC名称）。这些行也是MSB地图点区域的目标（输入一个即可设置区域名称和背景音乐），以及打开地图点的事件命令的目标。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "标记了网络测试构建中遗漏的行。游戏中似乎未使用（原版行设置正常工作）。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "eventFlagId",
+      "Name": "开放事件标志ID",
+      "Description": "当此事件标志开启时，地图上的点会被显示出来。打开地图点的事件命令会激活此标志。0：始终开启。当其“远距离查看”事件标志开启时，该点也被视为开启状态。原版：对于从一开始就开启的点，设置为6001。"
+    },
+    {
+      "Field": "distViewEventFlagId",
+      "Name": "远距离视图事件标志ID",
+      "Description": "当该点被发现时，作为远距离视图标记被开启（从远处可见）。即使其开放标志关闭，开启状态下该点仍视为开放，并显示远距离视图图标而非正常图标。0：无。原版中未使用。"
+    },
+    {
+      "Field": "iconId",
+      "Name": "图标ID",
+      "Description": "该点的地图图标。当该点仅通过“远距离视图”标志可见时，会被替换为NPC图标，而当有可见文本为NPC名称时，则会被替换为“远距离视图”图标。"
+    },
+    {
+      "Field": "bgmPlaceType",
+      "Name": "BGM 地点类型",
+      "Description": "当玩家进入此点的区域（MSB地图点区域）时，背景音乐会切换为此类型。999：无变化（大多数原版行）。"
+    },
+    {
+      "Field": "isAreaIcon",
+      "Name": "区域图标",
+      "Description": "图标标记的是区域而非具体位置：它绘制在地图的区域图标层中，即使没有可见的文字也显示该点。原版中未使用。"
+    },
+    {
+      "Field": "isOverrideDistViewMarkPos",
+      "Name": "覆盖远程视图标记位置",
+      "Description": "如果设置，远程视图标记将放置在远程视图标记地图和坐标上，而不是该点的自身地图和位置。原版中未使用。"
+    },
+    {
+      "Field": "isEnableNoText",
+      "Name": "无文本显示",
+      "Description": "即使没有任何文本可见，它仍然会显示。如果没有这个功能（或者区域图标），只有当至少有一个文本通过标志检查时，才会显示该点。"
+    },
+    {
+      "Field": "pad3",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "areaNo_forDistViewMark",
+      "Name": "远距离视图标记 - 地图区域",
+      "Description": "作为遥远视野标记mAA_BB_CC_00地图的一部分。仅在设置“Override Distant View Mark Position”时使用。"
+    },
+    {
+      "Field": "gridXNo_forDistViewMark",
+      "Name": "远距离视图标记 - 地图块X",
+      "Description": "属于遥远视野标记mAA_BB_CC_00地图的BB部分。仅在设置“Override Distant View Mark Position”时使用。"
+    },
+    {
+      "Field": "gridZNo_forDistViewMark",
+      "Name": "远距离视图标记 - 地图块Z",
+      "Description": "位于遥远视图标记mAA_BB_CC_00地图的CC部分。仅当设置“Override Distant View Mark Position”时才会使用。"
+    },
+    {
+      "Field": "clearedEventFlagId",
+      "Name": "清除事件标志ID",
+      "Description": "当此事件标志开启时，引脚显示其“清除”标记。0：从不显示。原版中未使用。"
+    },
+    {
+      "Field": "dispMask00",
+      "Name": "在 Lands Between 地图（M00）上显示。",
+      "Description": "该点出现在表面世界地图上（M00）。"
+    },
+    {
+      "Field": "dispMask01",
+      "Name": "在地下地图（M01）上显示。",
+      "Description": "该点出现在地下地图（M01）上。"
+    },
+    {
+      "Field": "pad2_0",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "dispMask10",
+      "Name": "在幽影之地地图上显示（M10）",
+      "Description": "该点出现在阴影之地地图上（M10）。"
+    },
+    {
+      "Field": "pad2_0",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "distViewIconId",
+      "Name": "远距离视图图标ID",
+      "Description": "当该点仅通过其“远距离查看”事件标志打开时，显示图标而非图标ID（其“打开”标志仍然关闭）。原版中未使用。"
+    },
+    {
+      "Field": "angle",
+      "Name": "图标角度",
+      "Description": "地图上图标的旋转角度，以度为单位。"
+    },
+    {
+      "Field": "areaNo",
+      "Name": "地图区域",
+      "Description": "AA 是 mAA_BB_CC_00 地图中位置相关的部分（Lands Between 世界区域的定位为 60，Land of Shadow 的定位为 61）。"
+    },
+    {
+      "Field": "gridXNo",
+      "Name": "地图块X",
+      "Description": "BB是mAA_BB_CC_00地图中位置的相对部分。"
+    },
+    {
+      "Field": "gridZNo",
+      "Name": "地图块Z",
+      "Description": "CC部分mAA_BB_CC_00地图的位置是相对于的。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "posX",
+      "Name": "X轴位置",
+      "Description": "该点的X坐标，相对于地图区域、块X或块Z设定的地图。它将标记放置在世界地图上，除非被覆盖，否则它是远程视图的标记位置。"
+    },
+    {
+      "Field": "posY",
+      "Name": "Y坐标位置",
+      "Description": "该点的Y（高度）坐标，相对于其地图而言。在转换位置时，需与X和Z坐标一起读取；世界地图本身是自上而下的。"
+    },
+    {
+      "Field": "posZ",
+      "Name": "Z轴位置",
+      "Description": "该点的Z坐标，相对于地图区域设定的地图/块X/块Z。它将标记放置在世界地图上，除非被覆盖，否则它是远程视图的标记位置。"
+    },
+    {
+      "Field": "textId1",
+      "Name": "文本ID 1",
+      "Description": "文本以点形式显示：由文本类型1选择的地点名称或NPC名称。-1：无。当所有启用标志开启且所有禁用标志关闭时，文本可见。如果未设置显示无文本或设置为区域图标，则没有可见文本的点将隐藏。"
+    },
+    {
+      "Field": "textEnableFlagId1",
+      "Name": "文本1 启用标志ID",
+      "Description": "仅当此事件标志开启时显示文本1。结合文本1启用标志ID 2：所有设置的标志必须开启。0：无条件。"
+    },
+    {
+      "Field": "textDisableFlagId1",
+      "Name": "文本 1 禁用标志 ID",
+      "Description": "当此事件标志开启时，文本1被隐藏，覆盖其他启用标志。结合文本1禁用标志ID 2，该文本仅在所有设置的禁用标志都开启时才隐藏。0：无条件。"
+    },
+    {
+      "Field": "textId2",
+      "Name": "文本ID 2",
+      "Description": "文本以点形式显示：由文本类型2选择的地点名称或NPC名称。-1：无。当所有启用标志开启且所有禁用标志关闭时，文本可见。如果没有任何可见文本，则文本将被隐藏，除非设置了“显示无文本”或“是区域图标”。"
+    },
+    {
+      "Field": "textEnableFlagId2",
+      "Name": "文本2 启用标志ID",
+      "Description": "仅当此事件标志开启时显示文本2。结合文本2启用标志ID 2：所有设置的标志都必须开启。0：无条件。"
+    },
+    {
+      "Field": "textDisableFlagId2",
+      "Name": "文本2 禁用标志ID",
+      "Description": "当此事件标志开启时，文本2被隐藏，覆盖其他启用标志。结合文本2禁用标志ID 2，该文本仅在所有设置的禁用标志开启时才隐藏。0：无条件。"
+    },
+    {
+      "Field": "textId3",
+      "Name": "文本ID 3",
+      "Description": "文本以点形式显示：由文本类型3选择的地点名称或NPC名称条目。-1：无。当所有启用标志开启且所有禁用标志未开启时，文本可见。如果没有任何可见文本的点，则隐藏，除非设置了“显示无文本”或“是区域图标”。"
+    },
+    {
+      "Field": "textEnableFlagId3",
+      "Name": "文本3 启用标志ID",
+      "Description": "当此事件标志开启时，仅显示文本3。结合文本3启用标志ID 2：所有启用标志必须开启。0：无条件。"
+    },
+    {
+      "Field": "textDisableFlagId3",
+      "Name": "文本3 禁用标志ID",
+      "Description": "当此事件标志开启时，文本3被隐藏，覆盖其他启用标志。结合文本3禁用标志ID 2，该文本仅在所有设置的禁用标志开启时才隐藏。0：无条件。"
+    },
+    {
+      "Field": "textId4",
+      "Name": "文本ID 4",
+      "Description": "文本由文本类型4选择显示，为地点名称或NPC名称条目。-1：无。当所有启用标志开启且所有禁用标志未开启时，文本可见。如果未设置显示无文本或设置为区域图标，则没有可见文本的点将隐藏。"
+    },
+    {
+      "Field": "textEnableFlagId4",
+      "Name": "文本 4 启用标志 ID",
+      "Description": "文本4仅在此事件标志开启时显示。结合文本4启用标志ID 2：所有设置的标志都必须开启。0：无条件。"
+    },
+    {
+      "Field": "textDisableFlagId4",
+      "Name": "文本 4 禁用标志 ID",
+      "Description": "当此事件标志开启时，文本4被隐藏，覆盖其他启用标志。结合文本4禁用标志ID 2，该文本仅在所有设置的禁用标志开启时才被隐藏。0：无条件。"
+    },
+    {
+      "Field": "textId5",
+      "Name": "文本ID 5",
+      "Description": "文本显示方式：由文本类型5选择的一个地点名称或NPC名称。-1：无。当所有启用标志开启且所有禁用标志未开启时，该文本可见。如果未设置显示无文本或设置为区域图标，则没有可见文本的文本将被隐藏。"
+    },
+    {
+      "Field": "textEnableFlagId5",
+      "Name": "文本 5 启用标志 ID",
+      "Description": "当此事件标志开启时，仅显示文本5。结合文本5启用标志ID 2：所有启用标志必须开启。0：无条件。"
+    },
+    {
+      "Field": "textDisableFlagId5",
+      "Name": "文本 5 禁用标志 ID",
+      "Description": "当此事件标志开启时，文本5被隐藏，覆盖其他启用标志。结合文本5禁用标志ID 2，该文本仅在所有设置的禁用标志开启时才隐藏。0：无条件。"
+    },
+    {
+      "Field": "textId6",
+      "Name": "文本ID 6",
+      "Description": "文本以点形式显示：由文本类型6选择的地点名称或NPC名称条目。-1：无。当所有启用标志开启且所有禁用标志未开启时，文本可见。如果未设置显示无文本或设置为区域图标，则没有可见文本的点将隐藏。"
+    },
+    {
+      "Field": "textEnableFlagId6",
+      "Name": "文本 6 启用标志 ID",
+      "Description": "当此事件标志开启时，仅显示文本6。结合文本6启用标志ID 2：所有启用标志必须开启。0：无条件。"
+    },
+    {
+      "Field": "textDisableFlagId6",
+      "Name": "文本 6 禁用标志 ID",
+      "Description": "当此事件标志开启时，文本6被隐藏，覆盖其他启用标志。结合文本6禁用标志ID 2，该文本仅在所有设置的禁用标志开启时才被隐藏。0：无条件。"
+    },
+    {
+      "Field": "textId7",
+      "Name": "文本ID 7",
+      "Description": "文本以点形式显示：由文本类型7选择的地点名称或NPC名称条目。-1：无。当所有启用标志开启且所有禁用标志关闭时，该文本可见。如果未设置显示无文本或设置为区域图标，则没有可见文本的点将隐藏。"
+    },
+    {
+      "Field": "textEnableFlagId7",
+      "Name": "文本 7 启用标志 ID",
+      "Description": "仅当此事件标志开启时显示文本7。结合文本7启用标志ID 2：所有设置的标志都必须开启。0：无条件。"
+    },
+    {
+      "Field": "textDisableFlagId7",
+      "Name": "文本 7 禁用标志 ID",
+      "Description": "当此事件标志开启时，文本7被隐藏，覆盖其他启用标志。结合文本7禁用标志ID 2，该文本仅在所有设置的禁用标志开启时才被隐藏。0：无条件。"
+    },
+    {
+      "Field": "textId8",
+      "Name": "文本 ID 8",
+      "Description": "文本以点形式显示：由文本类型8选择的地点名称或NPC名称条目。-1：无。当所有启用标志开启且所有禁用标志未开启时，文本可见。如果未设置显示无文本或设置为区域图标，则没有可见文本的点将隐藏。"
+    },
+    {
+      "Field": "textEnableFlagId8",
+      "Name": "文本 8 启用标志 ID",
+      "Description": "文本8仅在此事件标志开启时显示。结合文本8启用标志ID 2：所有设置的标志都必须开启。0：无条件。"
+    },
+    {
+      "Field": "textDisableFlagId8",
+      "Name": "文本 8 禁用标志 ID",
+      "Description": "当此事件标志开启时，文本8被隐藏，覆盖其他启用标志。结合文本8禁用标志ID 2，该文本仅在所有设置的禁用标志开启时才被隐藏。0：无条件。"
+    },
+    {
+      "Field": "textType1",
+      "Name": "文本类型 1",
+      "Description": "文本列表中的文本ID 1来自：0 地点名称，1 NPC名称（同时会在文本可见时切换为NPC图标）。其他值表示没有文本。"
+    },
+    {
+      "Field": "textType2",
+      "Name": "文本类型2",
+      "Description": "文本列表中的文本ID 2来自：0 地点名称，1 NPC名称（同时会在文本可见时切换为NPC图标）。其他值表示没有文本。"
+    },
+    {
+      "Field": "textType3",
+      "Name": "文本类型 3",
+      "Description": "文本列表中的文本ID 3来自：0 地点名称，1 NPC名称（同时会在文本可见时切换为NPC图标）。其他值表示没有文本。"
+    },
+    {
+      "Field": "textType4",
+      "Name": "文本类型 4",
+      "Description": "文本列表中的文本ID 4来自：0 地点名称，1 NPC名称（同时会在文本可见时切换为NPC图标）。其他值表示没有文本。"
+    },
+    {
+      "Field": "textType5",
+      "Name": "文本类型5",
+      "Description": "文本列表中的文本ID 5来自：0 地点名称，1 NPC名称（同时会在文本可见时切换为NPC图标）。其他值表示没有文本。"
+    },
+    {
+      "Field": "textType6",
+      "Name": "文本类型 6",
+      "Description": "文本列表中的文本ID 6来自：0 地点名称，1 NPC名称（同时会在文本可见时切换为NPC图标）。其他值表示没有文本。"
+    },
+    {
+      "Field": "textType7",
+      "Name": "文本类型 7",
+      "Description": "文本列表中的文本ID 7来自：0 地点名称，1 NPC名称（同时会在文本可见时切换为NPC图标）。其他值表示没有文本。"
+    },
+    {
+      "Field": "textType8",
+      "Name": "文本类型 8",
+      "Description": "文本列表中的文本ID 8来自：0 地点名称，1 NPC名称（同时会在文本可见时切换为NPC图标）。其他值表示没有文本。"
+    },
+    {
+      "Field": "distViewId",
+      "Name": "远距离视图ID 1",
+      "Description": "当这种远距离视图激活时，该点会变成一个远距离视图标记。四个远距离视图ID中的任何一个都可以匹配。-1：无。原版中未使用。"
+    },
+    {
+      "Field": "posX_forDistViewMark",
+      "Name": "远距离视图标记 - X轴位置",
+      "Description": "远处视图标记的X坐标，相对于远处视图标记地图。仅在设置“Override Distant View Mark Position”时使用。"
+    },
+    {
+      "Field": "posY_forDistViewMark",
+      "Name": "远距离视图标记 - Y轴位置",
+      "Description": "远处视图标记的Y坐标，相对于远处视图标记地图。仅在设置“覆盖远处视图标记位置”时使用。"
+    },
+    {
+      "Field": "posZ_forDistViewMark",
+      "Name": "远距离视图标记 - Z轴位置",
+      "Description": "远处视图标记的Z坐标，相对于远处视图标记地图。仅在设置“覆盖远处视图标记位置”时使用。"
+    },
+    {
+      "Field": "distViewId1",
+      "Name": "远距离视图ID 2",
+      "Description": "另一个远距离视角，使该点成为远距离视角的标记。-1：无。"
+    },
+    {
+      "Field": "distViewId2",
+      "Name": "远距离视图ID 3",
+      "Description": "另一个远距离视角，使该点成为远距离视角的标记。-1：无。"
+    },
+    {
+      "Field": "distViewId3",
+      "Name": "远距离视图ID 4",
+      "Description": "另一个远距离视角，使该点成为远距离视角的标记。-1：无。"
+    },
+    {
+      "Field": "dispMinZoomStep",
+      "Name": "显示最小缩放步长。",
+      "Description": "只有当地图缩放步长至少达到此值时才会绘制（0表示完全缩略，每个缩放级别增加1）。0：始终绘制。"
+    },
+    {
+      "Field": "selectMinZoomStep",
+      "Name": "选择最小缩放步长",
+      "Description": "只有在地图缩放步长至少达到此值时才能选择该点（0表示完全缩略，每放大一级加1）。原版：每行为1。"
+    },
+    {
+      "Field": "entryFEType",
+      "Name": "区域名称优先级",
+      "Description": "当玩家同时站在多个地图点区域时，数值最低的点（1之前的0）会提供当前区域名称：其文本ID 1（必须设置）。数值高于1的点永远不会被选择。原版使用0和1。"
+    },
+    {
+      "Field": "pad4_old",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "pad5",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "iconId_npc",
+      "Name": "NPC 图标 ID",
+      "Description": "当至少有一个可见文本是NPC名称时，显示图标而非图标ID（文本类型1）。"
+    },
+    {
+      "Field": "pad4",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "textEnableFlag2Id1",
+      "Name": "文本 1 启用标志 ID 2",
+      "Description": "文本1的第二个显示条件：仅当此事件标志也开启时显示。0或-1：无条件。"
+    },
+    {
+      "Field": "textEnableFlag2Id2",
+      "Name": "文本2 启用标志ID 2",
+      "Description": "文本2的第二个显示条件：仅当此事件标志也开启时显示。0或-1：无条件。"
+    },
+    {
+      "Field": "textEnableFlag2Id3",
+      "Name": "文本3 启用标志ID 2",
+      "Description": "文本3的第二个显示条件：仅当此事件标志也开启时显示。0或-1：无条件。"
+    },
+    {
+      "Field": "textEnableFlag2Id4",
+      "Name": "文本 4 启用标志 ID 2",
+      "Description": "文本4的第二个显示条件：仅当此事件标志也开启时显示。0或-1：无条件。"
+    },
+    {
+      "Field": "textEnableFlag2Id5",
+      "Name": "文本5 启用标志ID 2",
+      "Description": "文本5的第二个显示条件：仅当此事件标志也开启时显示。0或-1：无条件。"
+    },
+    {
+      "Field": "textEnableFlag2Id6",
+      "Name": "文本6 启用标志ID 2",
+      "Description": "文本6的第二个显示条件：仅当此事件标志也开启时显示。0或-1：无条件。"
+    },
+    {
+      "Field": "textEnableFlag2Id7",
+      "Name": "文本 7 启用标志 ID 2",
+      "Description": "文本7的第二个显示条件：仅当此事件标志也开启时显示。0或-1：无条件。"
+    },
+    {
+      "Field": "textEnableFlag2Id8",
+      "Name": "文本 8 启用标志 ID 2",
+      "Description": "文本8的第二个显示条件：仅当此事件标志也开启时显示。0或-1：无条件。"
+    },
+    {
+      "Field": "textDisableFlag2Id1",
+      "Name": "文本 1 禁用标志 ID 2",
+      "Description": "文本1的第二种隐藏条件：当两个禁用标志都被设置时，该文本仅在两个标志都开启时才会被隐藏。0或-1：无条件。"
+    },
+    {
+      "Field": "textDisableFlag2Id2",
+      "Name": "文本2 禁用标志ID 2",
+      "Description": "文本2的第二种隐藏条件。当两个禁用标志都被设置时，该文本仅在两个标志都开启时才会被隐藏。0或-1：无条件。"
+    },
+    {
+      "Field": "textDisableFlag2Id3",
+      "Name": "文本3 禁用标志ID 2",
+      "Description": "文本3的第二种隐藏条件：当两个禁用标志都被设置时，该文本仅在两个标志都开启时才会被隐藏。0或-1：无条件。"
+    },
+    {
+      "Field": "textDisableFlag2Id4",
+      "Name": "文本 4 禁用标志 ID 2",
+      "Description": "文本4的第二种隐藏条件：当两个禁用标志都被设置时，该文本仅在两个标志都开启时才会被隐藏。0或-1：无条件。"
+    },
+    {
+      "Field": "textDisableFlag2Id5",
+      "Name": "文本 5 禁用标志 ID 2",
+      "Description": "文本5的第二种隐藏条件：当两个禁用标志都被设置时，该文本仅在两个标志都开启时才会被隐藏。0或-1：无条件。"
+    },
+    {
+      "Field": "textDisableFlag2Id6",
+      "Name": "文本 6 禁用标志 ID 2",
+      "Description": "文本6的第二种隐藏条件：当两个禁用标志都被设置时，该文本仅在两个标志都开启时才会被隐藏。0或-1：无条件。"
+    },
+    {
+      "Field": "textDisableFlag2Id7",
+      "Name": "文本 7 禁用标志 ID 2",
+      "Description": "文本7的第二种隐藏条件：当两个禁用标志都被设置时，该文本仅在两个标志都开启时才会被隐藏。0或-1：无条件。"
+    },
+    {
+      "Field": "textDisableFlag2Id8",
+      "Name": "文本 8 禁用标志 ID 2",
+      "Description": "文本8的第二种隐藏条件：当两个禁用标志都被设置时，该文本仅在两个标志都开启时才会被隐藏。0或-1：无条件。"
+    }
+  ]
+}

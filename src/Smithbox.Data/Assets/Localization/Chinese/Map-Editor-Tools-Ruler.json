@@ -1,0 +1,180 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Ruler_Header",
+      "Text": "尺子"
+    },
+    {
+      "Key": "MAP_ToolWindow_View_Toggle_Ruler",
+      "Text": "尺子"
+    },
+    {
+      "Key": "MAP_Ruler_Description",
+      "Text": "测量视口中两点之间的距离。单击视口中显示的内容以放置点，然后单击点的球体以使用 Gizmo 移动它。标尺不会随地图保存。"
+    },
+    {
+      "Key": "MAP_Ruler_Label",
+      "Text": "{0} 米"
+    },
+    {
+      "Key": "MAP_Ruler_Measure_Header",
+      "Text": "测量"
+    },
+    {
+      "Key": "MAP_Ruler_Measure_Header_TT",
+      "Text": "将尺子的两个端点放置在视口中。"
+    },
+    {
+      "Key": "MAP_Ruler_Measure",
+      "Text": "测量"
+    },
+    {
+      "Key": "MAP_Ruler_Measure_TT",
+      "Text": "在视口中点击放置起点，然后再次点击放置终点。点会落在光标下方的表面上。"
+    },
+    {
+      "Key": "MAP_Ruler_Cancel",
+      "Text": "取消放置"
+    },
+    {
+      "Key": "MAP_Ruler_Cancel_TT",
+      "Text": "停止放置点数，保留已放置的任意点数。"
+    },
+    {
+      "Key": "MAP_Ruler_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "MAP_Ruler_Clear_TT",
+      "Text": "移除两个点。"
+    },
+    {
+      "Key": "MAP_Ruler_Status_Placing_Start",
+      "Text": "在视口中点击放置起点。"
+    },
+    {
+      "Key": "MAP_Ruler_Status_Placing_End",
+      "Text": "在视口中点击放置终点。"
+    },
+    {
+      "Key": "MAP_Ruler_Status_Nothing_Hit",
+      "Text": "光标下方没有内容。点击表面以放置点。"
+    },
+    {
+      "Key": "MAP_Ruler_Distance_Header",
+      "Text": "距离"
+    },
+    {
+      "Key": "MAP_Ruler_Distance_Header_TT",
+      "Text": "从起点到终点的距离，以米为单位。"
+    },
+    {
+      "Key": "MAP_Ruler_Distance",
+      "Text": "距离：{0} 米"
+    },
+    {
+      "Key": "MAP_Ruler_Horizontal",
+      "Text": "水平方向：{0} 米"
+    },
+    {
+      "Key": "MAP_Ruler_Vertical",
+      "Text": "垂直：{0} 米"
+    },
+    {
+      "Key": "MAP_Ruler_Delta",
+      "Text": "偏移量 (X, Y, Z): {0}, {1}, {2}"
+    },
+    {
+      "Key": "MAP_Ruler_Distance_None",
+      "Text": "将两个点放置在一起以查看距离。"
+    },
+    {
+      "Key": "MAP_Ruler_Start_Header",
+      "Text": "开始"
+    },
+    {
+      "Key": "MAP_Ruler_Start_Header_TT",
+      "Text": "标尺的起始点，以世界坐标表示。"
+    },
+    {
+      "Key": "MAP_Ruler_End_Header",
+      "Text": "终点"
+    },
+    {
+      "Key": "MAP_Ruler_End_Header_TT",
+      "Text": "标尺的终点，以世界坐标为准。"
+    },
+    {
+      "Key": "MAP_Ruler_Point_Not_Set",
+      "Text": "未放置。"
+    },
+    {
+      "Key": "MAP_Ruler_Position_TT",
+      "Text": "该点的世界位置。拖动或输入以移动它。"
+    },
+    {
+      "Key": "MAP_Ruler_Place",
+      "Text": "在视口中放置"
+    },
+    {
+      "Key": "MAP_Ruler_Place_TT",
+      "Text": "在视口中点击将此点放置在光标下的表面上。"
+    },
+    {
+      "Key": "MAP_Ruler_Gizmo",
+      "Text": "使用 Gizmo 移动"
+    },
+    {
+      "Key": "MAP_Ruler_Release_Gizmo",
+      "Text": "发布小工具"
+    },
+    {
+      "Key": "MAP_Ruler_Gizmo_TT",
+      "Text": "将视口 Gizmo 放在此点上，以便拖动。在视口中单击该点的球体效果相同；单击其他位置会释放它。"
+    },
+    {
+      "Key": "MAP_Ruler_From_Selection",
+      "Text": "使用选择功能"
+    },
+    {
+      "Key": "MAP_Ruler_From_Selection_TT",
+      "Text": "将此点移动到所选地图对象的位置，或所选对象的平均位置。"
+    },
+    {
+      "Key": "MAP_Ruler_Display_Header",
+      "Text": "显示"
+    },
+    {
+      "Key": "MAP_Ruler_Display_Header_TT",
+      "Text": "在视口中尺子的绘制方式。"
+    },
+    {
+      "Key": "MAP_Ruler_Point_Size_TT",
+      "Text": "点球体的半径，以米为单位。"
+    },
+    {
+      "Key": "MAP_Ruler_Color",
+      "Text": "颜色"
+    },
+    {
+      "Key": "MAP_Ruler_Color_TT",
+      "Text": "线条、点和距离标签的颜色。"
+    },
+    {
+      "Key": "MAP_Ruler_Selected_Color",
+      "Text": "Gizmo Point 颜色"
+    },
+    {
+      "Key": "MAP_Ruler_Selected_Color_TT",
+      "Text": "Gizmo 所在点的颜色。"
+    },
+    {
+      "Key": "MAP_Ruler_Show_Label",
+      "Text": "显示距离标签"
+    },
+    {
+      "Key": "MAP_Ruler_Show_Label_TT",
+      "Text": "在线的中间显示距离以米为单位。"
+    }
+  ]
+}

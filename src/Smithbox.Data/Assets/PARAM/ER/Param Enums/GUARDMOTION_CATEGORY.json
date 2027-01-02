@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "GUARDMOTION_CATEGORY"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "防御动作类别"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Medium Shield"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "中盾"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Greatshield"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大盾"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Small Shield"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "小盾"
         }
       ]
     }

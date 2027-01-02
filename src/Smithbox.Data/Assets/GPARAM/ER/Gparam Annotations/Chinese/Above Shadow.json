@@ -1,0 +1,7 @@
+{
+  "ID": "AboveShadow ParamEditor",
+  "Name": "头顶阴影",
+  "Description": "使用双范围阴影映射系统控制来自头顶（通常是方向性）光源的阴影渲染。支持高细节近处阴影和较低细节远处阴影，并具备可配置的偏移和稳定性选项。",
+  "IsObsolete": true,
+  "Fields": []
+}

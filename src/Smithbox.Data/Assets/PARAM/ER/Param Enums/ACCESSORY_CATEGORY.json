@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ACCESSORY_CATEGORY"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "饰品类别"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Talisman"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "护符"
         }
       ]
     }

@@ -1,0 +1,188 @@
+{
+  "Entries": [
+    {
+      "Key": "FILE_FileList_Header",
+      "Text": "文件列表"
+    },
+    {
+      "Key": "FILE_FileList_Header_TT",
+      "Text": "该项目可以查看所有文件。按名称搜索，使用扩展名：flver,tpf进行搜索，或者按路径：/chr/c2进行搜索。使用Ctrl+点击和Shift+点击可以选择多个文件。"
+    },
+    {
+      "Key": "FILE_FileList_Reveal_TT",
+      "Text": "滚动文件列表到选定的文件。"
+    },
+    {
+      "Key": "FILE_Bookmarks_Header",
+      "Text": "书签({0})"
+    },
+    {
+      "Key": "FILE_Bookmarks_Add",
+      "Text": "添加书签"
+    },
+    {
+      "Key": "FILE_Bookmarks_Remove",
+      "Text": "移除书签"
+    },
+    {
+      "Key": "FILE_Bookmarks_Missing",
+      "Text": "书签路径不在文件列表中：{0}"
+    },
+    {
+      "Key": "FILE_Bookmarks_Load_Failed",
+      "Text": "无法读取文件浏览器书签：{0}"
+    },
+    {
+      "Key": "FILE_Bookmarks_Save_Failed",
+      "Text": "保存文件浏览器书签失败：{0}"
+    },
+    {
+      "Key": "FILE_Command_Select_Not_Found",
+      "Text": "文件浏览器：在 {0} 处没有文件或文件夹"
+    },
+    {
+      "Key": "FILE_FileList_Project_Files_Only",
+      "Text": "仅项目文件"
+    },
+    {
+      "Key": "FILE_FileList_Project_Files_Only_TT",
+      "Text": "仅显示项目拥有的文件：替换游戏文件的文件，以及仅项目拥有的文件。"
+    },
+    {
+      "Key": "FILE_FileList_Legend_Override",
+      "Text": "覆盖"
+    },
+    {
+      "Key": "FILE_FileList_Legend_Override_TT",
+      "Text": "此颜色的文件属于该项目，并替换了游戏中相同路径的文件。"
+    },
+    {
+      "Key": "FILE_FileList_Legend_Project_Only",
+      "Text": "仅项目"
+    },
+    {
+      "Key": "FILE_FileList_Legend_Project_Only_TT",
+      "Text": "这种颜色的文件仅存在于项目中。未着色的文件来自游戏。"
+    },
+    {
+      "Key": "FILE_Actions_Open_In_Editor",
+      "Text": "在 {0} 中打开"
+    },
+    {
+      "Key": "FILE_Actions_Open_In_Editor_TT",
+      "Text": "切换到该文件的编辑器并在那里打开它。"
+    },
+    {
+      "Key": "FILE_Actions_Editor_Map",
+      "Text": "地图编辑器"
+    },
+    {
+      "Key": "FILE_Actions_Editor_Model",
+      "Text": "模型编辑器"
+    },
+    {
+      "Key": "FILE_Actions_Editor_Texture",
+      "Text": "纹理编辑器"
+    },
+    {
+      "Key": "FILE_Actions_Editor_Gparam",
+      "Text": "图形参数编辑器"
+    },
+    {
+      "Key": "FILE_Actions_Editor_Sound",
+      "Text": "声音编辑器"
+    },
+    {
+      "Key": "FILE_Actions_Copy_Path",
+      "Text": "复制路径"
+    },
+    {
+      "Key": "FILE_Actions_Copy_Name",
+      "Text": "复制名称"
+    },
+    {
+      "Key": "FILE_Actions_Copy_To_Project",
+      "Text": "复制到项目"
+    },
+    {
+      "Key": "FILE_Actions_Copy_To_Project_TT",
+      "Text": "将游戏的此文件版本复制到项目的相同路径中，以便编辑。仅适用于项目尚未拥有的文件。"
+    },
+    {
+      "Key": "FILE_Actions_Copy_To_Project_Done",
+      "Text": "复制到项目：{0}"
+    },
+    {
+      "Key": "FILE_Actions_Copy_To_Project_Exists",
+      "Text": "项目中已有 {0}。未复制任何内容。"
+    },
+    {
+      "Key": "FILE_Actions_Copy_To_Project_Not_Found",
+      "Text": "游戏在 {0} 处没有文件。"
+    },
+    {
+      "Key": "FILE_Actions_Copy_To_Project_Failed",
+      "Text": "无法将 {0} 复制到项目中。"
+    },
+    {
+      "Key": "FILE_Actions_Export",
+      "Text": "导出"
+    },
+    {
+      "Key": "FILE_Actions_Export_TT",
+      "Text": "将此文件导出到导出文件夹中，例如在工具窗口中导出容器文件。"
+    },
+    {
+      "Key": "FILE_Actions_Export_Folder",
+      "Text": "导出文件夹"
+    },
+    {
+      "Key": "FILE_Actions_Show_In_Explorer",
+      "Text": "在资源管理器中显示"
+    },
+    {
+      "Key": "FILE_Actions_Show_In_Explorer_TT",
+      "Text": "在资源管理器中打开项目的副本，或者如果项目没有副本，则打开游戏的独立副本。对于仅存在于游戏存档中的文件，无法访问。"
+    },
+    {
+      "Key": "FILE_Actions_Show_In_Explorer_Missing",
+      "Text": "磁盘上不存在{0}的副本。它仅存在于游戏存档中。"
+    },
+    {
+      "Key": "FILE_FileList_Building",
+      "Text": "构建文件列表..."
+    },
+    {
+      "Key": "FILE_FileList_Build_Failed",
+      "Text": "构建文件浏览器的文件列表失败。"
+    },
+    {
+      "Key": "FILE_FileList_Refresh_Scan_Failed",
+      "Text": "未能扫描项目文件夹中的新文件。列表已刷新，但无新文件。"
+    },
+    {
+      "Key": "FILE_Cog_Reveal_Selected",
+      "Text": "显示已选中的项目"
+    },
+    {
+      "Key": "FILE_Cog_Editor",
+      "Text": "编辑器"
+    },
+    {
+      "Key": "FILE_Cog_Bookmark_TT",
+      "Text": "将选定的文件添加到列表顶部的书签中，或移除它。"
+    },
+    {
+      "Key": "FILE_Cog_Export_Options",
+      "Text": "导出选项"
+    },
+    {
+      "Key": "FILE_Cog_Export_Options_TT",
+      "Text": "文件导出方式。与工具窗口中的选项相同。"
+    },
+    {
+      "Key": "FILE_Cog_Open_Texture_TT",
+      "Text": "切换到纹理编辑器并显示所选纹理。仅适用于纹理文件（TPF、纹理绑定文件）。"
+    }
+  ]
+}

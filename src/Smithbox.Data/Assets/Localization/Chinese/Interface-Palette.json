@@ -1,0 +1,16 @@
+{
+  "Entries": [
+    { "Key": "PALETTE_Title", "Text": "快速打开" },
+    { "Key": "PALETTE_Hint", "Text": "搜索编辑器、参数、行、地图和文本..." },
+    { "Key": "PALETTE_Kind_Editor", "Text": "[编辑器]" },
+    { "Key": "PALETTE_Kind_Param", "Text": "[参数]" },
+    { "Key": "PALETTE_Kind_Row", "Text": "[行]" },
+    { "Key": "PALETTE_Kind_Map", "Text": "[地图]" },
+    { "Key": "PALETTE_Kind_Text", "Text": "[文本]" },
+    { "Key": "PALETTE_Searching", "Text": "搜索中..." },
+    { "Key": "PALETTE_No_Results", "Text": "未找到结果。" },
+    { "Key": "PALETTE_More_Results", "Text": "仅显示前 {0} 条结果：可输入更多内容以缩小范围。" },
+    { "Key": "PALETTE_Go_Failed", "Text": "无法跳转到 {0}。" },
+    { "Key": "PALETTE_Search_Failed", "Text": "搜索过程中数据发生变化，快速打开已停止搜索。" }
+  ]
+}

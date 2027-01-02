@@ -1,0 +1,96 @@
+{
+  "Entries": [
+    {
+      "Key": "DEV_KIT_Window_Name",
+      "Text": "开发者套件"
+    },
+    {
+      "Key": "DEV_KIT_Script_Tab",
+      "Text": "脚本"
+    },
+    {
+      "Key": "DEV_KIT_Data_Sources_Header",
+      "Text": "数据来源"
+    },
+    {
+      "Key": "DEV_KIT_Data_Sources_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "DEV_KIT_Col_Data_Folder",
+      "Text": "数据文件夹"
+    },
+    {
+      "Key": "DEV_KIT_Col_Output_Folder",
+      "Text": "输出文件夹"
+    },
+    {
+      "Key": "DEV_KIT_Col_DES",
+      "Text": "恶魔之魂"
+    },
+    {
+      "Key": "DEV_KIT_Col_DS1",
+      "Text": "黑暗之魂：受死版"
+    },
+    {
+      "Key": "DEV_KIT_Col_DS1R",
+      "Text": "黑暗之魂：重制版"
+    },
+    {
+      "Key": "DEV_KIT_Col_DS2",
+      "Text": "黑暗之魂 II"
+    },
+    {
+      "Key": "DEV_KIT_Col_DS2S",
+      "Text": "黑暗之魂 II：原罪学者"
+    },
+    {
+      "Key": "DEV_KIT_Col_DS3",
+      "Text": "黑暗之魂 III"
+    },
+    {
+      "Key": "DEV_KIT_Col_BB",
+      "Text": "血源诅咒"
+    },
+    {
+      "Key": "DEV_KIT_Col_SDT",
+      "Text": "只狼：影逝二度"
+    },
+    {
+      "Key": "DEV_KIT_Col_ER",
+      "Text": "艾尔登法环"
+    },
+    {
+      "Key": "DEV_KIT_Col_AC6",
+      "Text": "装甲核心 VI：境界天火"
+    },
+    {
+      "Key": "DEV_KIT_Col_NR",
+      "Text": "艾尔登法环：黑夜君临"
+    },
+    {
+      "Key": "DEV_KIT_Action_Generate_Projects",
+      "Text": "生成项目"
+    },
+    {
+      "Key": "DEV_KIT_Action_Generate_Projects_TT",
+      "Text": ""
+    },
+    {
+      "Key": "DEV_KIT_Dialog_Select_Folder",
+      "Text": "选择文件夹"
+    },
+    {
+      "Key": "DEV_KIT_Action_Select",
+      "Text": "选择"
+    },
+    {
+      "Key": "DEV_KIT_No_Projects_Generated_Hint",
+      "Text": "尚未生成任何项目。"
+    },
+    {
+      "Key": "DEV_KIT_Tab_Common",
+      "Text": "通用"
+    }
+  ]
+}

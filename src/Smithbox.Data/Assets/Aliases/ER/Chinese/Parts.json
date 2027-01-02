@@ -1,0 +1,11762 @@
+[
+  {
+    "ID": "am_f_0000",
+    "Name": "空白手臂（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_f_1540",
+    "Name": "链手套（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_f_2310",
+    "Name": "蘑菇臂（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_f_2595",
+    "Name": "米莉森的手套（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_f_2596",
+    "Name": "米莉森的手套（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_0000",
+    "Name": "空白手臂",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1010",
+    "Name": "铁臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1100",
+    "Name": "龙骑士臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1120",
+    "Name": "鳞片臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1130",
+    "Name": "调香师手套",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1140",
+    "Name": "旅行手套",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1160",
+    "Name": "阿尔佩利希臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1170",
+    "Name": "魔法剑士手套",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1180",
+    "Name": "大山羊臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1190",
+    "Name": "浪人臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1210",
+    "Name": "百智臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1220",
+    "Name": "孪生臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1230",
+    "Name": "拼接手套",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1250",
+    "Name": "观星者手套",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1260",
+    "Name": "莱恩尼尔臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1270",
+    "Name": "霍斯劳臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1280",
+    "Name": "流浪骑士臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1290",
+    "Name": "剑士臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1300",
+    "Name": "战场医师手套",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1310",
+    "Name": "王骸臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1320",
+    "Name": "勇敢护腕",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1330",
+    "Name": "聚兽臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1350",
+    "Name": "战鬼臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1360",
+    "Name": "芦苇之地臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1365",
+    "Name": "待殓臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1380",
+    "Name": "勇者臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1390",
+    "Name": "贵族手套",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1400",
+    "Name": "密使手套",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1420",
+    "Name": "旅行女巫手套",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1430",
+    "Name": "魔法教授手套",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1450",
+    "Name": "盗贼腕套",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1460",
+    "Name": "奇异骑士腕套",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1470",
+    "Name": "指痕臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1485",
+    "Name": "渗血腕套",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1490",
+    "Name": "忌讳臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1500",
+    "Name": "卡利亚骑士臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1510",
+    "Name": "离群魔法师腕套",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1520",
+    "Name": "战场魔法师腕套",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1540",
+    "Name": "锁链臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1560",
+    "Name": "皮革手套",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1570",
+    "Name": "骑士臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1600",
+    "Name": "布莱泽臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1610",
+    "Name": "黑刀臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1620",
+    "Name": "玛利喀斯臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1630",
+    "Name": "玛莲妮亚臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1640",
+    "Name": "流刑士兵臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1650",
+    "Name": "失乡骑士臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1660",
+    "Name": "老将臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1670",
+    "Name": "铁棘臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1690",
+    "Name": "黑夜骑兵臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1700",
+    "Name": "苍银手环",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1720",
+    "Name": "异形龙臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1730",
+    "Name": "大树守卫臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1740",
+    "Name": "禁卫骑士臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1750",
+    "Name": "诺克斯武僧手镯",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1800",
+    "Name": "守卫臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1810",
+    "Name": "尊腐骑士臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1820",
+    "Name": "火焰习武修士臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1825",
+    "Name": "黑焰习武修士臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1830",
+    "Name": "火焰主教臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1840",
+    "Name": "凯丹臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1850",
+    "Name": "猎犬骑士臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_1930",
+    "Name": "恶兵臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2000",
+    "Name": "艾尔登之王臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2010",
+    "Name": "拉塔恩臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2050",
+    "Name": "女王手环",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2060",
+    "Name": "使徒手环",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2070",
+    "Name": "贵族手环",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2080",
+    "Name": "堕落调香师手套",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2110",
+    "Name": "熔炉臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2120",
+    "Name": "卢瑟特腕套",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2125",
+    "Name": "亚兹勒腕套",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2160",
+    "Name": "魔法师腕套",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2210",
+    "Name": "旅行腕套",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2230",
+    "Name": "金色腕套",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2260",
+    "Name": "萨米尔腕套",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2310",
+    "Name": "蘑菇腕部",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2320",
+    "Name": "葛瑞克士兵臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2330",
+    "Name": "雷亚卢卡利亚士兵臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2340",
+    "Name": "罗德尔士兵臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2350",
+    "Name": "拉塔恩士兵臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2360",
+    "Name": "灵庙士兵臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2370",
+    "Name": "圣树士兵臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2380",
+    "Name": "格密尔骑士臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2390",
+    "Name": "葛瑞克骑士臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2400",
+    "Name": "杜鹃骑士臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2410",
+    "Name": "罗德尔骑士臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2420",
+    "Name": "红狮子骑士臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2430",
+    "Name": "灵庙骑士臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2440",
+    "Name": "圣树骑士臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2450",
+    "Name": "小兵臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2505",
+    "Name": "强盗臂甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2530",
+    "Name": "恶兆猎人长手套",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2590",
+    "Name": "米莉森的手套",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2600",
+    "Name": "黄金假体",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "am_m_2700",
+    "Name": "落叶派腕套",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_2710",
+    "Name": "铜绿臂甲",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_2720",
+    "Name": "铁铆钉臂甲",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_2730",
+    "Name": "誓约骑士臂甲",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_2740",
+    "Name": "龙形态（空）",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_2750",
+    "Name": "休里耶长手套",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_2760",
+    "Name": "舞娘臂甲",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_2770",
+    "Name": "大祭司长手套",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_2780",
+    "Name": "黑夜臂甲",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_2790",
+    "Name": "编绳腕套",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_2800",
+    "Name": "安帕赫腕套",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_2810",
+    "Name": "弗蕾亚臂甲",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_2820",
+    "Name": "孤牢臂甲",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_2830",
+    "Name": "罗刹臂甲",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_2840",
+    "Name": "哀悼形态（空）",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_2850",
+    "Name": "埃贡臂甲",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_2860",
+    "Name": "皮革腕套",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_3000",
+    "Name": "盖乌斯臂甲",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_3010",
+    "Name": "死骑士臂甲",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_3020",
+    "Name": "修行者手环",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_3030",
+    "Name": "梅瑟莫臂甲",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_3040",
+    "Name": "守墓鸟手环",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_3050",
+    "Name": "梅瑟莫士兵臂甲",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_3060",
+    "Name": "黑骑士臂甲",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_3070",
+    "Name": "士兵臂甲",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_3080",
+    "Name": "角战士臂甲",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_3086",
+    "Name": "神鸟战士臂甲",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_3090",
+    "Name": "蕾菈娜手套",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_3100",
+    "Name": "火焰骑士臂甲",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_3110",
+    "Name": "年少狮子臂甲",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "am_m_3130",
+    "Name": "幽影恶兵臂甲",
+    "Tags": [
+      "armor",
+      "arms",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_f_0000",
+    "Name": "空白护甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1101",
+    "Name": "龙骑士铠甲（改良版，女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1160",
+    "Name": "阿尔贝里奇的长袍（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1161",
+    "Name": "阿尔佩利希上衣（修改版，女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1200",
+    "Name": "布制服装（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1240",
+    "Name": "科林的长袍（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1241",
+    "Name": "预言家长袍（改良，女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1245",
+    "Name": "先知长袍（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1250",
+    "Name": "占星师罗贝（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1251",
+    "Name": "观星者长袍（改良，女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1380",
+    "Name": "勇者肩甲（女）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1390",
+    "Name": "贵族旅行装（女）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1410",
+    "Name": "囚犯布衣（女）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1420",
+    "Name": "旅行女巫长袍（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1421",
+    "Name": "旅行女巫长袍（改良，女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1422",
+    "Name": "旅行女巫长袍 - 变体（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1423",
+    "Name": "血染旅行女巫长袍（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1425",
+    "Name": "指头女巫长袍（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1426",
+    "Name": "指头女巫长袍（改造版，女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1427",
+    "Name": "血染指头女巫长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1451",
+    "Name": "盗贼装束（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1480",
+    "Name": "王后长袍（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1486",
+    "Name": "官吏上衣（女）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1530",
+    "Name": "统治者长袍（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1531",
+    "Name": "上层阶级长袍（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1540",
+    "Name": "链甲（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1560",
+    "Name": "皮革护甲（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1590",
+    "Name": "临终礼服（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1595",
+    "Name": "菲娅的长袍（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1596",
+    "Name": "菲雅长袍（改良，女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1597",
+    "Name": "血染菲雅长袍（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1630",
+    "Name": "玛莲妮亚的护甲（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1631",
+    "Name": "玛莲妮亚铠甲（改造，女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1700",
+    "Name": "苍银铠甲（女）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1701",
+    "Name": "苍银铠甲（改版，女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1750",
+    "Name": "诺克斯修士护甲（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1751",
+    "Name": "诺克斯修士铠甲（改版，女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1755",
+    "Name": "诺克斯剑士铠甲（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1756",
+    "Name": "诺克斯剑士铠甲（改造，女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1760",
+    "Name": "毛皮披风（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1765",
+    "Name": "萨满毛皮（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1770",
+    "Name": "守墓斗篷（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1771",
+    "Name": "守墓斗篷（改版，女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1775",
+    "Name": "腐败守墓斗篷（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1776",
+    "Name": "腐败守墓斗篷（改版，女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1860",
+    "Name": "贵族服饰（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_1861",
+    "Name": "权贵上衣（改良，女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_2130",
+    "Name": "节日盛装（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_2131",
+    "Name": "庆典礼服（改良，女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_2135",
+    "Name": "庆典蓝礼服（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_2160",
+    "Name": "雷亚卢卡利亚长袍（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_2200",
+    "Name": "雪女披风（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_2201",
+    "Name": "雪魔女长袍（改良，女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_2210",
+    "Name": "旅行上衣（女）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_2230",
+    "Name": "金面具的布条（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_2240",
+    "Name": "坠落的预兆斗篷（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_2310",
+    "Name": "蘑菇身体（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_2590",
+    "Name": "米莉森的长袍（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_2595",
+    "Name": "梅琳娜的血染长袍（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_2596",
+    "Name": "米莉森的长袍（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_2600",
+    "Name": "米莉森的束腰外衣（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_2630",
+    "Name": "黑夜女巫铠甲（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_2640",
+    "Name": "蓝宝石长袍（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_f_2720",
+    "Name": "铁铆装甲（女性）",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_f_2730",
+    "Name": "莱达的盔甲（女性）",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_f_2760",
+    "Name": "舞者礼服（女性）",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_f_2761",
+    "Name": "舞娘连身裙（改良版，女性）",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_f_2770",
+    "Name": "大祭司长袍（女性）",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_f_2790",
+    "Name": "编绳长袍（女性）",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_f_2810",
+    "Name": "芙蕾雅的盔甲（女性）",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_f_2811",
+    "Name": "弗蕾亚铠甲（改造，女性）",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_f_3020",
+    "Name": "修行者腰巾（女）",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_f_3030",
+    "Name": "梅瑟莫的盔甲（女性）",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_f_3040",
+    "Name": "守墓鸟黑羽铠甲（女）",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_f_3041",
+    "Name": "墓鸟护甲（女性）",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_0000",
+    "Name": "空白护甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1010",
+    "Name": "鳞甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1100",
+    "Name": "龙骑士铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1101",
+    "Name": "龙骑士铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1120",
+    "Name": "鳞片铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1121",
+    "Name": "鳞片铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1130",
+    "Name": "调香师长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1131",
+    "Name": "调香师长袍（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1140",
+    "Name": "调香师旅行装",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1141",
+    "Name": "调香师旅行装（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1160",
+    "Name": "阿尔佩利希上衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1161",
+    "Name": "阿尔佩利希上衣（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1170",
+    "Name": "魔法剑士旅行装",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1171",
+    "Name": "魔法剑士旅行装（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1180",
+    "Name": "大山羊铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1190",
+    "Name": "浪人铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1191",
+    "Name": "浪人铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1200",
+    "Name": "布质上衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1210",
+    "Name": "百智铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1211",
+    "Name": "百智铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1220",
+    "Name": "孪生铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1221",
+    "Name": "孪生铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1230",
+    "Name": "拼接铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1231",
+    "Name": "拼接铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1240",
+    "Name": "柯林长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1241",
+    "Name": "预言家长袍（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1245",
+    "Name": "预言家长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1250",
+    "Name": "观星者长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1251",
+    "Name": "观星者长袍（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1260",
+    "Name": "莱恩尼尔铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1261",
+    "Name": "莱恩尼尔铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1270",
+    "Name": "霍斯劳铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1271",
+    "Name": "霍斯劳铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1280",
+    "Name": "流浪骑士铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1281",
+    "Name": "流浪骑士铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1290",
+    "Name": "蓝布上衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1300",
+    "Name": "战场医师白上衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1301",
+    "Name": "战场医师白上衣（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1310",
+    "Name": "王骸铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1320",
+    "Name": "勇敢者的战斗装备",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1321",
+    "Name": "勇敢者的战斗服（改造版）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1330",
+    "Name": "聚兽铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1331",
+    "Name": "聚兽铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1350",
+    "Name": "战鬼铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1351",
+    "Name": "战鬼铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1360",
+    "Name": "芦苇之地铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1361",
+    "Name": "芦苇之地铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1365",
+    "Name": "待殓铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1380",
+    "Name": "勇者肩甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1390",
+    "Name": "贵族旅行装",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1400",
+    "Name": "密使铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1401",
+    "Name": "密使铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1410",
+    "Name": "囚犯布衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1411",
+    "Name": "囚犯布衣 - 变体",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1420",
+    "Name": "旅行女巫长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1421",
+    "Name": "旅行女巫长袍（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1422",
+    "Name": "旅行女巫长袍 - 变体",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1425",
+    "Name": "指头女巫长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1426",
+    "Name": "指头女巫长袍（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1430",
+    "Name": "魔法教授长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1431",
+    "Name": "魔法教授长袍（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1450",
+    "Name": "猛禽黑羽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1451",
+    "Name": "盗贼束腰衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1460",
+    "Name": "奇异骑士铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1470",
+    "Name": "指痕铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1471",
+    "Name": "指痕铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1480",
+    "Name": "侧室长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1485",
+    "Name": "玛雷家长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1486",
+    "Name": "官吏上衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1490",
+    "Name": "忌讳铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1500",
+    "Name": "卡利亚骑士铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1501",
+    "Name": "卡利亚骑士铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1510",
+    "Name": "离群魔法师长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1511",
+    "Name": "离群魔法师长袍（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1520",
+    "Name": "战场魔法师长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1530",
+    "Name": "领主长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1531",
+    "Name": "上流阶级长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1540",
+    "Name": "锁子铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1545",
+    "Name": "眼眸筒形外衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1546",
+    "Name": "大树筒形外衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1560",
+    "Name": "皮革铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1570",
+    "Name": "骑士铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1590",
+    "Name": "死眠连身裙",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1595",
+    "Name": "菲雅长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1596",
+    "Name": "菲雅长袍（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1600",
+    "Name": "布莱泽铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1601",
+    "Name": "布莱泽铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1610",
+    "Name": "黑刀铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1611",
+    "Name": "黑刀铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1620",
+    "Name": "玛利喀斯铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1621",
+    "Name": "玛利喀斯铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1630",
+    "Name": "玛莲妮亚铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1631",
+    "Name": "玛莲妮亚铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1640",
+    "Name": "流刑士兵铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1650",
+    "Name": "失乡骑士铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1651",
+    "Name": "失乡骑士铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1652",
+    "Name": "失乡骑士铠甲 - 变体",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1660",
+    "Name": "老将铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1661",
+    "Name": "老将铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1670",
+    "Name": "铁棘铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1671",
+    "Name": "铁棘铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1680",
+    "Name": "随从上衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1681",
+    "Name": "随从上衣（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1685",
+    "Name": "上流随从上衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1686",
+    "Name": "上流随从上衣（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1690",
+    "Name": "黑夜骑兵铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1691",
+    "Name": "黑夜骑兵铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1700",
+    "Name": "苍银铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1701",
+    "Name": "苍银铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1710",
+    "Name": "流浪商人上衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1711",
+    "Name": "流浪商人上衣（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1720",
+    "Name": "异形龙铠",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1730",
+    "Name": "大树守卫铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1731",
+    "Name": "大树守卫铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1740",
+    "Name": "禁卫骑士铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1741",
+    "Name": "禁卫骑士铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1750",
+    "Name": "诺克斯修士铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1751",
+    "Name": "诺克斯修士铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1755",
+    "Name": "诺克斯剑士铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1756",
+    "Name": "诺克斯剑士铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1760",
+    "Name": "毛皮上衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1765",
+    "Name": "祭司毛皮上衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1770",
+    "Name": "守墓斗篷",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1771",
+    "Name": "守墓斗篷（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1775",
+    "Name": "腐败守墓斗篷",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1776",
+    "Name": "腐败守墓斗篷（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1790",
+    "Name": "鲜血贵族长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1800",
+    "Name": "守卫上衣（开花）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1801",
+    "Name": "守卫上衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1810",
+    "Name": "尊腐骑士铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1811",
+    "Name": "尊腐骑士铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1820",
+    "Name": "火焰习武修士铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1825",
+    "Name": "黑焰习武修士铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1830",
+    "Name": "火焰主教铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1831",
+    "Name": "火焰主教铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1840",
+    "Name": "凯丹铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1850",
+    "Name": "猎犬骑士铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1851",
+    "Name": "猎犬骑士铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1860",
+    "Name": "权贵上衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1861",
+    "Name": "权贵上衣（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1870",
+    "Name": "权贵大衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1880",
+    "Name": "年迈权贵长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1930",
+    "Name": "恶兵铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_1940",
+    "Name": "贤者长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2000",
+    "Name": "艾尔登之王铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2001",
+    "Name": "艾尔登之王铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2010",
+    "Name": "拉塔恩狮子铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2011",
+    "Name": "拉塔恩狮子铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2020",
+    "Name": "鲜血君王上衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2021",
+    "Name": "鲜血君王上衣（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2050",
+    "Name": "女王长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2060",
+    "Name": "神皮使徒长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2070",
+    "Name": "神皮贵族长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2080",
+    "Name": "堕落调香师长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2081",
+    "Name": "堕落调香师长袍（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2110",
+    "Name": "熔炉斧形铠",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2111",
+    "Name": "熔炉斧形铠（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2115",
+    "Name": "熔炉树形铠",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2116",
+    "Name": "熔炉树形铠（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2120",
+    "Name": "卢瑟特长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2125",
+    "Name": "亚兹勒长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2130",
+    "Name": "庆典礼服",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2131",
+    "Name": "庆典礼服（简化）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2135",
+    "Name": "庆典蓝礼服",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2140",
+    "Name": "居民上衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2141",
+    "Name": "居民上衣（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2145",
+    "Name": "居民便衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2146",
+    "Name": "居民便衣（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2160",
+    "Name": "雷亚卢卡利亚长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2190",
+    "Name": "人偶兵铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2200",
+    "Name": "雪魔女长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2201",
+    "Name": "雪魔女长袍（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2210",
+    "Name": "旅行上衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2220",
+    "Name": "年幼学徒长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2230",
+    "Name": "金面具的破布",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2240",
+    "Name": "恶兆妖鬼斗篷",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2250",
+    "Name": "骯脏锁子铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2260",
+    "Name": "萨米尔铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2310",
+    "Name": "蘑菇身体",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2320",
+    "Name": "大树与野兽筒形外衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2330",
+    "Name": "杜鹃筒形外衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2340",
+    "Name": "黄金树筒形外衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2350",
+    "Name": "红狮子筒形外衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2360",
+    "Name": "灵庙筒形外衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2370",
+    "Name": "圣树图腾筒形外衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2380",
+    "Name": "格密尔骑士铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2381",
+    "Name": "格密尔骑士铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2390",
+    "Name": "葛瑞克骑士铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2391",
+    "Name": "葛瑞克骑士铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2400",
+    "Name": "杜鹃骑士铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2401",
+    "Name": "杜鹃骑士铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2410",
+    "Name": "罗德尔骑士铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2411",
+    "Name": "罗德尔骑士铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2420",
+    "Name": "红狮子骑士铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2421",
+    "Name": "红狮子骑士铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2430",
+    "Name": "灵庙骑士铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2431",
+    "Name": "灵庙骑士铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2440",
+    "Name": "圣树骑士铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2441",
+    "Name": "圣树骑士铠甲（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2450",
+    "Name": "锁子披肩软铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2460",
+    "Name": "小兵软铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2470",
+    "Name": "皮革披肩软铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2480",
+    "Name": "猩红软铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2490",
+    "Name": "淌血软铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2500",
+    "Name": "象牙披肩软铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2505",
+    "Name": "强盗软铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2530",
+    "Name": "恶兆猎人长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2590",
+    "Name": "米莉森的长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2600",
+    "Name": "米莉森的束腰外衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2630",
+    "Name": "黑夜女巫铠甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2640",
+    "Name": "拉兹利长袍",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "bd_m_2700",
+    "Name": "落叶派长袍",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2701",
+    "Name": "落叶派长袍（轻装）",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2710",
+    "Name": "铜绿铠甲",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2720",
+    "Name": "铁铆钉上衣",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2730",
+    "Name": "蕾妲铠甲",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2735",
+    "Name": "誓约骑士铠甲",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2740",
+    "Name": "龙形态",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2745",
+    "Name": "红色护甲的龙形态",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2750",
+    "Name": "休里耶上衣",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2751",
+    "Name": "休里耶上衣（轻装）",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2755",
+    "Name": "未使用的护甲",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2760",
+    "Name": "舞娘连身裙",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2761",
+    "Name": "舞娘连身裙（轻装）",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2770",
+    "Name": "大祭司长袍",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2775",
+    "Name": "指头长袍",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2780",
+    "Name": "黑夜铠甲",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2790",
+    "Name": "编绳长袍",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2800",
+    "Name": "安帕赫上衣",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2801",
+    "Name": "安帕赫上衣（轻装）",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2810",
+    "Name": "弗蕾亚铠甲",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2811",
+    "Name": "弗蕾亚铠甲（轻装）",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2820",
+    "Name": "孤牢铠甲",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2821",
+    "Name": "孤牢铠甲（轻装）",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2830",
+    "Name": "罗刹铠甲",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2840",
+    "Name": "哀悼形态",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2850",
+    "Name": "埃贡铠甲",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2851",
+    "Name": "埃贡铠甲（轻装）",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2852",
+    "Name": "未知 - 破烂盔甲",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2860",
+    "Name": "荣誉上衣",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_2861",
+    "Name": "高地上衣",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_3000",
+    "Name": "盖乌斯铠甲",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_3010",
+    "Name": "死骑士铠甲",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_3020",
+    "Name": "修行者腰巾",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_3030",
+    "Name": "梅瑟莫铠甲",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_3040",
+    "Name": "守墓鸟黑羽铠甲",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_3041",
+    "Name": "守墓鸟铠甲",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_3050",
+    "Name": "梅瑟莫士兵铠甲",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_3051",
+    "Name": "梅瑟莫士兵铠甲（轻装）",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_3060",
+    "Name": "黑骑士铠甲",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_3070",
+    "Name": "士兵软铠甲",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_3080",
+    "Name": "角战士铠甲",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_3085",
+    "Name": "神兽战士铠甲",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_3086",
+    "Name": "神鸟战士铠甲",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_3090",
+    "Name": "蕾菈娜铠甲",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_3100",
+    "Name": "火焰骑士铠甲",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_3101",
+    "Name": "火焰骑士铠甲（轻装）",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_3110",
+    "Name": "年少狮子铠甲",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_3111",
+    "Name": "年少狮子铠甲（轻装）",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "bd_m_3130",
+    "Name": "幽影恶兵铠甲",
+    "Tags": [
+      "armor",
+      "chest",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "fc_f_0000",
+    "Name": "身体（女性）",
+    "Tags": [
+      "body"
+    ]
+  },
+  {
+    "ID": "fc_f_0001",
+    "Name": "身体（女性）",
+    "Tags": [
+      "body"
+    ]
+  },
+  {
+    "ID": "fc_f_0002",
+    "Name": "身体（女性）",
+    "Tags": [
+      "body"
+    ]
+  },
+  {
+    "ID": "fc_f_0100",
+    "Name": "身体（女性）",
+    "Tags": [
+      "body"
+    ]
+  },
+  {
+    "ID": "fc_f_0101",
+    "Name": "身体（女性）",
+    "Tags": [
+      "body"
+    ]
+  },
+  {
+    "ID": "fc_f_0102",
+    "Name": "身体（女性）",
+    "Tags": [
+      "body"
+    ]
+  },
+  {
+    "ID": "fc_m_0000",
+    "Name": "身体（男性）",
+    "Tags": [
+      "body"
+    ]
+  },
+  {
+    "ID": "fc_m_0000_m",
+    "Name": "身体（男性）",
+    "Tags": [
+      "body"
+    ]
+  },
+  {
+    "ID": "fc_m_0001",
+    "Name": "身体（男性）",
+    "Tags": [
+      "body"
+    ]
+  },
+  {
+    "ID": "fc_m_0002",
+    "Name": "身体（男性）",
+    "Tags": [
+      "body"
+    ]
+  },
+  {
+    "ID": "fc_m_0090",
+    "Name": "身体（男性）",
+    "Tags": [
+      "body"
+    ]
+  },
+  {
+    "ID": "fc_m_0100",
+    "Name": "身体（男性）",
+    "Tags": [
+      "body"
+    ]
+  },
+  {
+    "ID": "fc_m_0101",
+    "Name": "身体（男性）",
+    "Tags": [
+      "body"
+    ]
+  },
+  {
+    "ID": "fc_m_0102",
+    "Name": "身体（男性）",
+    "Tags": [
+      "body"
+    ]
+  },
+  {
+    "ID": "fc_m_0105",
+    "Name": "身体（男性）",
+    "Tags": [
+      "body"
+    ]
+  },
+  {
+    "ID": "fc_m_0202",
+    "Name": "身体（男性） - 缺失腿部",
+    "Tags": [
+      "body"
+    ]
+  },
+  {
+    "ID": "fg_a_0000_m",
+    "Name": "脸",
+    "Tags": [
+      "body"
+    ]
+  },
+  {
+    "ID": "fg_a_0100",
+    "Name": "身体",
+    "Tags": [
+      "body"
+    ]
+  },
+  {
+    "ID": "fg_a_0101",
+    "Name": "脸",
+    "Tags": [
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_0102",
+    "Name": "脸",
+    "Tags": [
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_0110",
+    "Name": "脸",
+    "Tags": [
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_0111",
+    "Name": "脸",
+    "Tags": [
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_0112",
+    "Name": "脸",
+    "Tags": [
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_0120",
+    "Name": "脸",
+    "Tags": [
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_0121",
+    "Name": "脸",
+    "Tags": [
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_0122",
+    "Name": "脸",
+    "Tags": [
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_0130",
+    "Name": "脸",
+    "Tags": [
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_0131",
+    "Name": "脸",
+    "Tags": [
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_0132",
+    "Name": "脸",
+    "Tags": [
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_0140",
+    "Name": "脸",
+    "Tags": [
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_0141",
+    "Name": "脸",
+    "Tags": [
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_0142",
+    "Name": "脸",
+    "Tags": [
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_0150",
+    "Name": "脸",
+    "Tags": [
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_0151",
+    "Name": "脸",
+    "Tags": [
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_0152",
+    "Name": "脸",
+    "Tags": [
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_1500",
+    "Name": "眼球 - 普通",
+    "Tags": [
+      "eyeball",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_1510",
+    "Name": "眼球 - 全部巩膜",
+    "Tags": [
+      "eyeball",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_1511",
+    "Name": "眼球 - 所有瞳孔",
+    "Tags": [
+      "eyeball",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_1512",
+    "Name": "眼球 - 普通",
+    "Tags": [
+      "eyeball",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_2000",
+    "Name": "眉毛 - 类型1",
+    "Tags": [
+      "eyebrow",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_2001",
+    "Name": "眉毛 - 类型2",
+    "Tags": [
+      "eyebrow",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_2002",
+    "Name": "眉毛 - 类型3",
+    "Tags": [
+      "eyebrow",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_2003",
+    "Name": "眉毛 - 类型4",
+    "Tags": [
+      "eyebrow",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_2004",
+    "Name": "眉毛 - 类型5",
+    "Tags": [
+      "eyebrow",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_2005",
+    "Name": "眉毛 - 类型6",
+    "Tags": [
+      "eyebrow",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_2006",
+    "Name": "眉毛 - 第七型",
+    "Tags": [
+      "eyebrow",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_2007",
+    "Name": "眉毛 - 类型8",
+    "Tags": [
+      "eyebrow",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_2008",
+    "Name": "眉毛 - 类型9",
+    "Tags": [
+      "eyebrow",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_2009",
+    "Name": "眉毛 - 类型10",
+    "Tags": [
+      "eyebrow",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_2010",
+    "Name": "眉毛 - 类型11",
+    "Tags": [
+      "eyebrow",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_2011",
+    "Name": "眉毛 - 类型12",
+    "Tags": [
+      "eyebrow",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_2012",
+    "Name": "眉毛 - 类型13",
+    "Tags": [
+      "eyebrow",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_2013",
+    "Name": "眉毛 - 类型14",
+    "Tags": [
+      "eyebrow",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_2014",
+    "Name": "眉毛 - 类型15",
+    "Tags": [
+      "eyebrow",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_2015",
+    "Name": "眉毛 - 类型16",
+    "Tags": [
+      "eyebrow",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_2016",
+    "Name": "眉毛 - 类型17",
+    "Tags": [
+      "eyebrow",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_3000",
+    "Name": "面部毛发 - 类型1",
+    "Tags": [
+      "beard",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_3001",
+    "Name": "面部毛发 - 类型2",
+    "Tags": [
+      "beard",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_3002",
+    "Name": "面部毛发 - 类型3",
+    "Tags": [
+      "beard",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_3003",
+    "Name": "面部毛发 - 类型4",
+    "Tags": [
+      "beard",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_3004",
+    "Name": "面部毛发 - 类型5",
+    "Tags": [
+      "beard",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_3005",
+    "Name": "面部毛发 - 类型6",
+    "Tags": [
+      "beard",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_3006",
+    "Name": "面部毛发 - 类型7",
+    "Tags": [
+      "beard",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_3007",
+    "Name": "面部毛发 - 类型8",
+    "Tags": [
+      "beard",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_3008",
+    "Name": "面部毛发 - 类型9",
+    "Tags": [
+      "beard",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_3009",
+    "Name": "面部毛发 - 类型10",
+    "Tags": [
+      "beard",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_3010",
+    "Name": "面部毛发 - 类型11",
+    "Tags": [
+      "beard",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_3011",
+    "Name": "面部毛发 - 类型12",
+    "Tags": [
+      "beard",
+      "hair",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_5000",
+    "Name": "配件 - 无",
+    "Tags": [
+      "accessory",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_5001",
+    "Name": "配件 - 眼罩（右侧）",
+    "Tags": [
+      "accessory",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_5002",
+    "Name": "配件 - 眼罩（左侧）",
+    "Tags": [
+      "accessory",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_5010",
+    "Name": "配件 - 眼罩",
+    "Tags": [
+      "accessory",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6000",
+    "Name": "刺青 - 类型1",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6001",
+    "Name": "刺青 - 类型2",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6002",
+    "Name": "刺青 - 类型3",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6003",
+    "Name": "刺青 - 类型4",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6004",
+    "Name": "刺青 - 类型5",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6005",
+    "Name": "刺青 - 6型",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6006",
+    "Name": "刺青 - 7型",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6007",
+    "Name": "刺青 - 8型",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6008",
+    "Name": "刺青 - 9型",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6009",
+    "Name": "刺青 - 类型10",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6010",
+    "Name": "刺青 - 类型11",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6011",
+    "Name": "刺青 - 类型12",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6012",
+    "Name": "刺青 - 类型13",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6013",
+    "Name": "刺青 - 类型14",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6014",
+    "Name": "刺青 - 类型15",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6015",
+    "Name": "刺青 - 类型16",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6016",
+    "Name": "刺青 - 类型17",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6017",
+    "Name": "刺青 - 类型18",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6018",
+    "Name": "刺青 - 类型19",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6020",
+    "Name": "刺青 - 类型20",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6021",
+    "Name": "刺青 - 21型",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6022",
+    "Name": "刺青 - 类型22",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6023",
+    "Name": "刺青 - 类型23",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6024",
+    "Name": "刺青 - 类型24",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6025",
+    "Name": "刺青 - 类型25",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6026",
+    "Name": "刺青 - 类型26",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6027",
+    "Name": "刺青 - 类型27",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6028",
+    "Name": "刺青 - 类型28",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6029",
+    "Name": "刺青 - 类型29",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6030",
+    "Name": "刺青 - 类型30",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6031",
+    "Name": "刺青 - 类型31",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6032",
+    "Name": "刺青 - 类型32",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6033",
+    "Name": "刺青 - 类型33",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6034",
+    "Name": "刺青 - 34型",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6035",
+    "Name": "刺青 - 35型",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6036",
+    "Name": "刺青 - 36型",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6037",
+    "Name": "刺青 - 类型37",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_6038",
+    "Name": "刺青 - 38型",
+    "Tags": [
+      "tattoo",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_7000",
+    "Name": "睫毛 - 无",
+    "Tags": [
+      "eyelash",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_7001",
+    "Name": "睫毛 - 短",
+    "Tags": [
+      "eyelash",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_7002",
+    "Name": "睫毛 - 中等长度",
+    "Tags": [
+      "eyelash",
+      "face"
+    ]
+  },
+  {
+    "ID": "fg_a_7003",
+    "Name": "睫毛 - 长",
+    "Tags": [
+      "eyelash",
+      "face"
+    ]
+  },
+  {
+    "ID": "hd_f_0000",
+    "Name": "空白头颅（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_f_1540",
+    "Name": "链帽（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_f_1750",
+    "Name": "诺克斯修女斗篷（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_f_1751",
+    "Name": "诺克斯修士风帽（改良版，女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_f_2230",
+    "Name": "光耀金面具（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_0000",
+    "Name": "空白头颅",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1010",
+    "Name": "铁头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1100",
+    "Name": "龙骑士头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1101",
+    "Name": "龙骑士头盔（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1120",
+    "Name": "鳞片头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1130",
+    "Name": "调香师风帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1140",
+    "Name": "旅行帽子",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1160",
+    "Name": "阿尔佩利希尖帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1161",
+    "Name": "阿尔佩利希尖帽（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1170",
+    "Name": "魔法剑士尖帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1180",
+    "Name": "大山羊头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1190",
+    "Name": "铁笠帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1200",
+    "Name": "罪人风帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1210",
+    "Name": "百智头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1220",
+    "Name": "孪生头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1230",
+    "Name": "拼接帽子",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1231",
+    "Name": "拼接帽子（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1240",
+    "Name": "预言家眼罩",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1250",
+    "Name": "观星者风帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1260",
+    "Name": "莱恩尼尔头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1270",
+    "Name": "霍斯劳头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1275",
+    "Name": "狄亚罗斯头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1280",
+    "Name": "流浪骑士头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1290",
+    "Name": "蓝布头巾",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1300",
+    "Name": "白面具",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1310",
+    "Name": "王骸头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1320",
+    "Name": "勇敢者的绳索护符",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1321",
+    "Name": "勇敢者的战斗服（改造版）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1325",
+    "Name": "勇敢者的皮革头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1330",
+    "Name": "聚兽头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1350",
+    "Name": "战鬼头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1360",
+    "Name": "芦苇之地头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1365",
+    "Name": "老翁面具",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1380",
+    "Name": "勇者头带",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1390",
+    "Name": "暗红风帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1395",
+    "Name": "深蓝风帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1400",
+    "Name": "密使风帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1401",
+    "Name": "密使风帽（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1410",
+    "Name": "囚犯铁面具",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1415",
+    "Name": "流氓铁面具",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1420",
+    "Name": "旅行女巫风帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1425",
+    "Name": "指头女巫帽子",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1430",
+    "Name": "魔法教授大帽子",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1431",
+    "Name": "隐匿面具",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1440",
+    "Name": "草色装饰品",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1450",
+    "Name": "亡骨面具",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1460",
+    "Name": "奇异骑士风帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1461",
+    "Name": "奇异骑士风帽（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1470",
+    "Name": "指痕头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1480",
+    "Name": "侧室面具",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1485",
+    "Name": "玛雷家面具",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1486",
+    "Name": "渗血面具",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1490",
+    "Name": "忌讳头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1500",
+    "Name": "卡利亚骑士头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1510",
+    "Name": "亚罗塔斯辉石头罩",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1520",
+    "Name": "海摩辉石头罩",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1530",
+    "Name": "领主面具",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1540",
+    "Name": "锁子头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1545",
+    "Name": "巨盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1550",
+    "Name": "诺克斯镜面盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1555",
+    "Name": "伊吉镜面盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1560",
+    "Name": "黑布风帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1561",
+    "Name": "盗贼面具",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1570",
+    "Name": "骑士头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1580",
+    "Name": "大风帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1595",
+    "Name": "菲雅风帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1600",
+    "Name": "黑狼面具",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1610",
+    "Name": "黑刀风帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1620",
+    "Name": "玛利喀斯头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1630",
+    "Name": "玛莲妮亚飞翼头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1640",
+    "Name": "流刑士兵风帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1650",
+    "Name": "失乡骑士头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1651",
+    "Name": "失乡骑士头盔（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1660",
+    "Name": "老将头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1670",
+    "Name": "铁棘头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1680",
+    "Name": "随从风帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1685",
+    "Name": "上流随从风帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1690",
+    "Name": "黑夜骑兵头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1691",
+    "Name": "黑夜骑兵头盔（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1700",
+    "Name": "苍银风帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1710",
+    "Name": "流浪商人帽子",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1720",
+    "Name": "异形龙盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1730",
+    "Name": "大树守卫头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1740",
+    "Name": "禁卫骑士头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1750",
+    "Name": "诺克斯修士风帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1751",
+    "Name": "诺克斯修士风帽（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1755",
+    "Name": "诺克斯剑士头冠",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1756",
+    "Name": "诺克斯剑士头冠（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1760",
+    "Name": "大角头带",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1765",
+    "Name": "光角头带",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1770",
+    "Name": "斗士头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1775",
+    "Name": "腐败斗士头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1790",
+    "Name": "鲜血贵族风帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1800",
+    "Name": "守卫面具",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1810",
+    "Name": "尊腐骑士头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1811",
+    "Name": "尊腐骑士头盔（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1820",
+    "Name": "火焰习武修士头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1825",
+    "Name": "黑焰习武修士头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1830",
+    "Name": "火焰主教头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1840",
+    "Name": "凯丹头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1850",
+    "Name": "猎犬骑士头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1860",
+    "Name": "权贵头带",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1870",
+    "Name": "权贵帽子",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1880",
+    "Name": "年迈权贵头巾",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1930",
+    "Name": "恶兵头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1940",
+    "Name": "贤者风帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_1950",
+    "Name": "南瓜头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2000",
+    "Name": "艾尔登之王头冠",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2010",
+    "Name": "拉塔恩红发头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2050",
+    "Name": "女王弯月冠",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2060",
+    "Name": "神皮使徒风帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2070",
+    "Name": "神皮贵族风帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2080",
+    "Name": "堕落调香师帽子",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2110",
+    "Name": "熔炉斧形盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2115",
+    "Name": "熔炉树形盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2120",
+    "Name": "卢瑟特辉石头冠",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2125",
+    "Name": "亚兹勒辉石头冠",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2130",
+    "Name": "庆典风帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2131",
+    "Name": "庆典风帽（简化）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2135",
+    "Name": "庆典蓝风帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2140",
+    "Name": "居民头巾",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2141",
+    "Name": "居民头巾（轻装）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2150",
+    "Name": "众使者大头冠",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2160",
+    "Name": "双贤辉石头罩",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2165",
+    "Name": "奥利维尼斯辉石头罩",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2170",
+    "Name": "拉兹利辉石头罩",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2175",
+    "Name": "卡勒罗斯辉石头罩",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2180",
+    "Name": "人偶兵鸟笼盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2190",
+    "Name": "人偶兵头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2200",
+    "Name": "雪魔女尖帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2220",
+    "Name": "年幼学徒帽子",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2230",
+    "Name": "光耀金面具",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2250",
+    "Name": "白金之子头罩",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2260",
+    "Name": "萨米尔面具",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2270",
+    "Name": "小恶魔头罩（猫）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2280",
+    "Name": "银色泪滴面具",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2290",
+    "Name": "章鱼头罩",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2300",
+    "Name": "壶头罩",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2310",
+    "Name": "蘑菇头部",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2320",
+    "Name": "葛瑞克士兵头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2330",
+    "Name": "雷亚卢卡利亚士兵头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2340",
+    "Name": "罗德尔士兵头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2350",
+    "Name": "拉塔恩士兵头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2370",
+    "Name": "圣树士兵头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2380",
+    "Name": "格密尔骑士头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2390",
+    "Name": "葛瑞克骑士头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2400",
+    "Name": "杜鹃骑士头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2410",
+    "Name": "罗德尔骑士头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2420",
+    "Name": "红狮子骑士头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2440",
+    "Name": "圣树骑士头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2450",
+    "Name": "小兵铁帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2460",
+    "Name": "小兵铁头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2470",
+    "Name": "小兵金帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2480",
+    "Name": "小兵头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2500",
+    "Name": "圣冠铁头盔",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2505",
+    "Name": "强盗风帽",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2510",
+    "Name": "小恶魔头罩（尖牙）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2520",
+    "Name": "小恶魔头罩（耸舌）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2530",
+    "Name": "恶兆笑脸面具",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2540",
+    "Name": "魔女辉石头罩",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2545",
+    "Name": "塞伦的辉石王冠",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2550",
+    "Name": "战灰粪金龟",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2551",
+    "Name": "祷告粪金龟",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2552",
+    "Name": "辉石粪金龟",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2555",
+    "Name": "红露滴粪金龟",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2560",
+    "Name": "蓝露滴粪金龟",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2570",
+    "Name": "小恶魔头罩（长生者）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2575",
+    "Name": "小恶魔头罩（狼）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2580",
+    "Name": "小恶魔头罩（长老）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2610",
+    "Name": "蘑菇王冠",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2620",
+    "Name": "黑头罩",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2630",
+    "Name": "黑夜女巫双生冠",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "hd_m_2700",
+    "Name": "丹恩帽子",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_2710",
+    "Name": "铜绿头盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_2720",
+    "Name": "拉鲁瓦毛皮",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_2721",
+    "Name": "狮牙头盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_2730",
+    "Name": "誓约骑士头盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_2740",
+    "Name": "龙形态（空）",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_2750",
+    "Name": "休里耶面具",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_2760",
+    "Name": "舞娘风帽",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_2770",
+    "Name": "大祭司帽子",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_2780",
+    "Name": "黑夜头盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_2790",
+    "Name": "毛虫面具",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_2800",
+    "Name": "老贤者面具",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_2810",
+    "Name": "弗蕾亚头盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_2815",
+    "Name": "弗蕾亚头盔（头发向前）",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_2820",
+    "Name": "孤牢头盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_2830",
+    "Name": "罗刹头盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_2840",
+    "Name": "哀悼形态（空）",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_2850",
+    "Name": "埃贡头盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_2851",
+    "Name": "埃贡头盔（轻装）",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_2860",
+    "Name": "皮革头带",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_2861",
+    "Name": "皮革头盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_2870",
+    "Name": "托莉娜孤花",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_3000",
+    "Name": "盖乌斯头盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_3010",
+    "Name": "死骑士头盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_3020",
+    "Name": "咒剑士面具",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_3030",
+    "Name": "梅瑟莫头盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_3031",
+    "Name": "梅瑟莫头盔（轻装）",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_3040",
+    "Name": "守墓鸟头盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_3050",
+    "Name": "梅瑟莫士兵头盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_3060",
+    "Name": "黑骑士头盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_3070",
+    "Name": "士兵头盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_3080",
+    "Name": "角战士头盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_3085",
+    "Name": "神兽头盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_3086",
+    "Name": "神鸟头盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_3090",
+    "Name": "蕾菈娜头盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_3100",
+    "Name": "火焰骑士头盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_3105",
+    "Name": "死亡面具头盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_3106",
+    "Name": "带翼蛇头盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_3107",
+    "Name": "萨赞风帽",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_3110",
+    "Name": "年少狮子头盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_3120",
+    "Name": "光芒头冠",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_3130",
+    "Name": "幽影恶兵头盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_3140",
+    "Name": "神兽头部",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_3150",
+    "Name": "熔炉槌形盔",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_3160",
+    "Name": "大壶头罩",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hd_m_3170",
+    "Name": "小恶魔头罩（狮子）",
+    "Tags": [
+      "armor",
+      "head",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "hr_a_0000",
+    "Name": "发型 - 类型1",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0001",
+    "Name": "发型 - 类型4",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0002",
+    "Name": "发型 - 类型16",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0003",
+    "Name": "发型 - 类型5",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0004",
+    "Name": "发型 - 类型17",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0005",
+    "Name": "发型 - 类型7",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0006",
+    "Name": "发型 - 类型12",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0007",
+    "Name": "发型 - 类型13",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0008",
+    "Name": "发型 - 类型11",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0009",
+    "Name": "发型 - 类型10",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0010",
+    "Name": "发型 - 8型",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0100",
+    "Name": "发型 - 类型6",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0101",
+    "Name": "发型 - 类型9",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0102",
+    "Name": "发型 - 类型18",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0103",
+    "Name": "发型 - 类型19",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0104",
+    "Name": "发型 - 类型20",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0105",
+    "Name": "发型 - 类型21",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0106",
+    "Name": "发型 - 类型22",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0107",
+    "Name": "发型 - 类型23",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0108",
+    "Name": "发型 - 类型25",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0109",
+    "Name": "发型 - 类型24",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0110",
+    "Name": "发型 - 类型27",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0111",
+    "Name": "发型 - 类型26",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0112",
+    "Name": "发型 - 类型3",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0113",
+    "Name": "发型 - 类型2",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0114",
+    "Name": "发型 - 类型15",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0115",
+    "Name": "发型 - 类型14",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0116",
+    "Name": "发型 - 类型31",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0117",
+    "Name": "发型 - 类型28",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0118",
+    "Name": "发型 - 类型30",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0119",
+    "Name": "发型 - 类型29",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0120",
+    "Name": "发型 - 类型35",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0121",
+    "Name": "发型 - 类型32",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0122",
+    "Name": "发型 - 类型34",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0123",
+    "Name": "发型 - 36型",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0124",
+    "Name": "发型 - 类型37",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "hr_a_0125",
+    "Name": "发型 - 类型33",
+    "Tags": [
+      "hairstyle",
+      "face"
+    ]
+  },
+  {
+    "ID": "lg_f_0000",
+    "Name": "内衣（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_f_1130",
+    "Name": "调香师纱笼（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_f_1380",
+    "Name": "冠军护腿（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_f_1425",
+    "Name": "指头女巫鞋子（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_f_1590",
+    "Name": "临终小精灵（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_f_1750",
+    "Name": "诺克斯·格雷夫斯（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_f_1760",
+    "Name": "毛皮长裤（女性款）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_f_1765",
+    "Name": "萨满长裤（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_f_1880",
+    "Name": "年迈权贵短靴（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_f_2160",
+    "Name": "魔魔魔法师绑腿（女）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_f_2230",
+    "Name": "金色腰带（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_f_2310",
+    "Name": "蘑菇腿（女性）",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_f_2760",
+    "Name": "舞娘长裤（女性）",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_f_2810",
+    "Name": "芙蕾雅的护甲（女性）",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_f_3030",
+    "Name": "梅瑟莫腿甲（女性）",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_f_3040",
+    "Name": "守墓鸟脚环（女性）",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_0000",
+    "Name": "内衣",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1010",
+    "Name": "皮革长裤",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1100",
+    "Name": "龙骑士腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1120",
+    "Name": "鳞片腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1130",
+    "Name": "调香师腰巾",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1140",
+    "Name": "旅行长裤",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1160",
+    "Name": "阿尔佩利希长裤",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1170",
+    "Name": "魔法剑士长裤",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1180",
+    "Name": "大山羊腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1190",
+    "Name": "浪人腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1200",
+    "Name": "布质长裤",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1210",
+    "Name": "百智腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1220",
+    "Name": "孪生腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1230",
+    "Name": "拼接腰巾",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1240",
+    "Name": "预言家长裤",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1250",
+    "Name": "观星者长裤",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1260",
+    "Name": "莱恩尼尔腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1270",
+    "Name": "霍斯劳腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1280",
+    "Name": "流浪骑士腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1290",
+    "Name": "剑士腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1300",
+    "Name": "战场医师长裤",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1310",
+    "Name": "王骸腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1320",
+    "Name": "勇敢者的护腿布",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1330",
+    "Name": "聚兽腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1350",
+    "Name": "战鬼腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1360",
+    "Name": "芦苇之地腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1365",
+    "Name": "待殓腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1380",
+    "Name": "勇者绑腿",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1390",
+    "Name": "贵族长裤",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1400",
+    "Name": "密使靴子",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1410",
+    "Name": "囚犯长裤",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1420",
+    "Name": "旅行女巫靴子",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1425",
+    "Name": "指头女巫鞋子",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1430",
+    "Name": "魔法教授长裤",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1450",
+    "Name": "盗贼靴子",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1460",
+    "Name": "奇异骑士长裤",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1470",
+    "Name": "指痕腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1480",
+    "Name": "侧室长裤",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1490",
+    "Name": "忌讳腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1500",
+    "Name": "卡利亚骑士腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1510",
+    "Name": "离群魔法师靴子",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1520",
+    "Name": "战场魔法师绑腿",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1540",
+    "Name": "锁子腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1560",
+    "Name": "皮革靴子",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1570",
+    "Name": "骑士腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1590",
+    "Name": "临终小鬼",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1600",
+    "Name": "布莱泽腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1610",
+    "Name": "黑刀腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1620",
+    "Name": "玛利喀斯腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1630",
+    "Name": "玛莲妮亚腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1640",
+    "Name": "流刑士兵腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1650",
+    "Name": "失乡骑士腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1660",
+    "Name": "老将腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1670",
+    "Name": "铁棘腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1680",
+    "Name": "随从长裤",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1690",
+    "Name": "黑夜骑兵腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1700",
+    "Name": "苍银长裙",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1710",
+    "Name": "流浪商人长裤",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1720",
+    "Name": "异形龙腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1730",
+    "Name": "大树守卫腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1740",
+    "Name": "禁卫骑士腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1750",
+    "Name": "诺克斯修士格雷夫斯",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1760",
+    "Name": "毛皮绑腿",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1765",
+    "Name": "祭司绑腿",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1770",
+    "Name": "斗士腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1775",
+    "Name": "腐败斗士腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1790",
+    "Name": "鲜血贵族腰巾",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1800",
+    "Name": "守卫腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1810",
+    "Name": "尊腐骑士腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1820",
+    "Name": "火焰习武修士腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1825",
+    "Name": "黑焰习武修士腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1830",
+    "Name": "火焰主教腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1840",
+    "Name": "凯丹长裤",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1850",
+    "Name": "猎犬骑士腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1860",
+    "Name": "权贵靴子",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1880",
+    "Name": "年迈权贵短靴",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1930",
+    "Name": "恶兵腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_1940",
+    "Name": "贤者长裤",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2000",
+    "Name": "艾尔登之王腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2010",
+    "Name": "拉塔恩腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2050",
+    "Name": "女王长裤",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2060",
+    "Name": "使徒长裤",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2070",
+    "Name": "贵族长裤",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2080",
+    "Name": "堕落调香师长裤",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2110",
+    "Name": "熔炉腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2120",
+    "Name": "古老魔法师绑腿",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2140",
+    "Name": "居民鞋子",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2160",
+    "Name": "魔法师绑腿",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2200",
+    "Name": "雪魔女长裙",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2210",
+    "Name": "旅行靴子",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2230",
+    "Name": "金色腰巾",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2260",
+    "Name": "萨米尔绑腿",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2310",
+    "Name": "蘑菇腿部",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2320",
+    "Name": "葛瑞克士兵腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2330",
+    "Name": "雷亚卢卡利亚士兵腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2340",
+    "Name": "罗德尔士兵腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2350",
+    "Name": "拉塔恩士兵腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2360",
+    "Name": "灵庙士兵腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2370",
+    "Name": "圣树士兵腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2380",
+    "Name": "格密尔骑士腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2390",
+    "Name": "葛瑞克骑士腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2400",
+    "Name": "杜鹃骑士腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2410",
+    "Name": "罗德尔骑士腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2420",
+    "Name": "红狮子骑士腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2430",
+    "Name": "灵庙骑士腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2440",
+    "Name": "圣树骑士腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2450",
+    "Name": "小兵腿甲",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2530",
+    "Name": "恶兆猎人靴子",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2590",
+    "Name": "米莉森的靴子",
+    "Tags": [
+      "armor"
+    ]
+  },
+  {
+    "ID": "lg_m_2700",
+    "Name": "落叶派长靴",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_2710",
+    "Name": "铜绿腿甲",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_2720",
+    "Name": "铁铆钉腿甲",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_2730",
+    "Name": "誓约骑士腿甲",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_2740",
+    "Name": "龙形态（空）",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_2750",
+    "Name": "休里耶长裤",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_2760",
+    "Name": "舞娘长裤",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_2770",
+    "Name": "大祭司衬裤",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_2780",
+    "Name": "黑夜腿甲",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_2790",
+    "Name": "破旧兜裆布",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_2800",
+    "Name": "安帕赫靴子",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_2810",
+    "Name": "弗蕾亚腿甲",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_2820",
+    "Name": "孤牢腿甲",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_2830",
+    "Name": "罗刹腿甲",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_2840",
+    "Name": "哀悼形态（空）",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_2850",
+    "Name": "埃贡腰巾",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_2852",
+    "Name": "未知 - 外衣",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_2860",
+    "Name": "皮革绑腿",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_3000",
+    "Name": "盖乌斯腿甲",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_3010",
+    "Name": "死骑士腿甲",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_3020",
+    "Name": "修行者脚环",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_3030",
+    "Name": "梅瑟莫腿甲",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_3040",
+    "Name": "守墓鸟脚环",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_3050",
+    "Name": "梅瑟莫士兵腿甲",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_3060",
+    "Name": "黑骑士腿甲",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_3070",
+    "Name": "士兵腿甲",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_3080",
+    "Name": "角战士腿甲",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_3086",
+    "Name": "神鸟战士腿甲",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_3090",
+    "Name": "蕾菈娜腿甲",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_3100",
+    "Name": "火焰骑士腿甲",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_3110",
+    "Name": "年少狮子腿甲",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "lg_m_3130",
+    "Name": "幽影恶兵腿甲",
+    "Tags": [
+      "armor",
+      "legs",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0000",
+    "Name": "空白武器",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0001",
+    "Name": "Blank Weapon (Dummy Polygons)",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0100",
+    "Name": "匕首",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0101",
+    "Name": "黑刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0102",
+    "Name": "格挡匕首",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0103",
+    "Name": "慈悲短剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0105",
+    "Name": "逆刺",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0110",
+    "Name": "染血短刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0115",
+    "Name": "结晶小刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0116",
+    "Name": "辉石克力士",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0117",
+    "Name": "蝎尾针",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0118",
+    "Name": "单刃小刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0120",
+    "Name": "胁差",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0122",
+    "Name": "象牙小镰刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0123",
+    "Name": "黄铜短刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0124",
+    "Name": "使命短刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0125",
+    "Name": "左手匕首",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0127",
+    "Name": "火焰骑士短剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0199",
+    "Name": "短剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0200",
+    "Name": "长剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0201",
+    "Name": "阔剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0203",
+    "Name": "失乡骑士大剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0204",
+    "Name": "白王剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0207",
+    "Name": "君王军直剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0209",
+    "Name": "尊腐骑士剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0210",
+    "Name": "看门犬大剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0211",
+    "Name": "权贵细身剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0213",
+    "Name": "亵渎圣剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0214",
+    "Name": "老旧直剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0215",
+    "Name": "仪式直剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0216",
+    "Name": "黄金墓碑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0217",
+    "Name": "诺克斯流体剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0220",
+    "Name": "欧赫宝剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0222",
+    "Name": "秘文剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0223",
+    "Name": "夜与火之剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0224",
+    "Name": "结晶剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0227",
+    "Name": "卡利亚骑士剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0228",
+    "Name": "手杖剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0229",
+    "Name": "米凯拉骑士剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0230",
+    "Name": "托莉娜剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0231",
+    "Name": "战鹰爪形剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0232",
+    "Name": "拉兹利辉石剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0233",
+    "Name": "腐败结晶剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0250",
+    "Name": "细剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0251",
+    "Name": "罗杰尔刺剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0252",
+    "Name": "权贵刺剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0253",
+    "Name": "蚁刺细剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0254",
+    "Name": "结冰针",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0255",
+    "Name": "蕾妲的剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0270",
+    "Name": "卡利亚魔法剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0271",
+    "Name": "连星剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0272",
+    "Name": "石鞘剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0273",
+    "Name": "光明剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0274",
+    "Name": "黑暗剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0275",
+    "Name": "托莉娜暗剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0300",
+    "Name": "刺剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0301",
+    "Name": "神皮缝针",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0302",
+    "Name": "鲜血旋流",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0303",
+    "Name": "大刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0305",
+    "Name": "龙王岩剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0306",
+    "Name": "昆兰的大剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0400",
+    "Name": "短弯刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0401",
+    "Name": "弯刃大刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0402",
+    "Name": "钩剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0404",
+    "Name": "黑王大剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0406",
+    "Name": "分岔手斧",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0408",
+    "Name": "赛施尔长刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0409",
+    "Name": "山贼弯刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0413",
+    "Name": "习武修士火纹刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0414",
+    "Name": "熔岩刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0416",
+    "Name": "庆典小镰刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0417",
+    "Name": "五指剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0418",
+    "Name": "流水曲剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0419",
+    "Name": "艾丝缇薄翼",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0421",
+    "Name": "剥尸曲剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0422",
+    "Name": "日蚀钩剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0423",
+    "Name": "蛇神弯刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0424",
+    "Name": "螳臂刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0425",
+    "Name": "巨型刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0426",
+    "Name": "灵魂剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0427",
+    "Name": "拉纳舞蹈剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0428",
+    "Name": "镰型刀",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0429",
+    "Name": "角战士曲剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0452",
+    "Name": "骑兵马刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0453",
+    "Name": "猎犬长牙",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0454",
+    "Name": "碎星大剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0455",
+    "Name": "土龙鳞剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0456",
+    "Name": "萨米尔弯刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0457",
+    "Name": "恶兆之子大刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0459",
+    "Name": "蒙葛特咒剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0461",
+    "Name": "融泥大柴刀",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0462",
+    "Name": "角战士大曲剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0463",
+    "Name": "弗蕾亚的大剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0464",
+    "Name": "拉塔恩的大剑（王）",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0500",
+    "Name": "兽人弯刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0502",
+    "Name": "兽人大弯刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0503",
+    "Name": "兽人壶盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0550",
+    "Name": "打刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0551",
+    "Name": "长牙",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0552",
+    "Name": "玛莲妮亚的义手刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0553",
+    "Name": "铁陨石刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0554",
+    "Name": "尸山血海",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0556",
+    "Name": "名刀月隐",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0557",
+    "Name": "蛇骨刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0558",
+    "Name": "龙鳞刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0559",
+    "Name": "黑夜刀",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0600",
+    "Name": "混种大剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0601",
+    "Name": "大剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0602",
+    "Name": "王室巨剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0603",
+    "Name": "玛利喀斯的黑剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0604",
+    "Name": "分岔大剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0606",
+    "Name": "铁制大剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0607",
+    "Name": "君王军大剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0608",
+    "Name": "山妖黄金剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0609",
+    "Name": "骑士大剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0610",
+    "Name": "焰形大剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0611",
+    "Name": "双手巨剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0612",
+    "Name": "巨剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0613",
+    "Name": "奥陶琵斯大剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0614",
+    "Name": "紧密孪生剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0617",
+    "Name": "暗月大剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0618",
+    "Name": "神躯化剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0621",
+    "Name": "赫芬尖塔剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0622",
+    "Name": "狩猎神祇大剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0623",
+    "Name": "遗迹大剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0625",
+    "Name": "玛雷家行刑剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0626",
+    "Name": "剑骸大剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0627",
+    "Name": "黄金律法大剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0628",
+    "Name": "灭洛斯剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0629",
+    "Name": "石像鬼大剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0630",
+    "Name": "山妖骑士剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0631",
+    "Name": "死亡钩棒",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0632",
+    "Name": "石像鬼黑剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0633",
+    "Name": "未使用的剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0634",
+    "Name": "剑型长矛",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0635",
+    "Name": "古铁陨石大剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0636",
+    "Name": "大蜥蜴大剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0637",
+    "Name": "永罚大剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0638",
+    "Name": "蕾菈娜的对剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0639",
+    "Name": "孤牢大剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0640",
+    "Name": "火焰骑士大剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0700",
+    "Name": "手斧",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0701",
+    "Name": "战斧",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0705",
+    "Name": "颚齿斧",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0706",
+    "Name": "铁柴刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0707",
+    "Name": "波纹剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0708",
+    "Name": "庆典柴刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0711",
+    "Name": "歪柄斧",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0712",
+    "Name": "恶兆猎人大柴刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0713",
+    "Name": "锈蚀船锚",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0714",
+    "Name": "冻壳斧",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0716",
+    "Name": "高地斧",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0717",
+    "Name": "活祭品斧",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0718",
+    "Name": "罗泽司的斧",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0720",
+    "Name": "风暴鹰斧",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0722",
+    "Name": "梅瑟莫士兵斧",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0723",
+    "Name": "死骑士对斧",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0724",
+    "Name": "分岔舌手斧",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0750",
+    "Name": "巨斧",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0752",
+    "Name": "弦月斧",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0753",
+    "Name": "展翼大角",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0754",
+    "Name": "斗士大斧",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0755",
+    "Name": "葛孚雷的王斧",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0756",
+    "Name": "葛瑞克的王斧",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0758",
+    "Name": "斩身大柴刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0761",
+    "Name": "肢解菜刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0762",
+    "Name": "石像鬼大斧",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0763",
+    "Name": "石像鬼黑斧",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0800",
+    "Name": "棍棒",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0802",
+    "Name": "锤矛",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0803",
+    "Name": "大角槌",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0804",
+    "Name": "斗技锤",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0805",
+    "Name": "弯曲棍棒",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0806",
+    "Name": "习武修士火纹锤",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0807",
+    "Name": "看门犬锡杖",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0809",
+    "Name": "战镐",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0812",
+    "Name": "晨星锤",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0814",
+    "Name": "瓦雷的花束",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0815",
+    "Name": "兽牙棒",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0816",
+    "Name": "石槌",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0817",
+    "Name": "百智权杖",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0818",
+    "Name": "诺克斯流体锤",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0819",
+    "Name": "戒指指头",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0820",
+    "Name": "石棍棒",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0821",
+    "Name": "玛莉卡的石槌",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0850",
+    "Name": "大棍棒",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0851",
+    "Name": "巨型棍棒",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0852",
+    "Name": "巨型锤矛",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0854",
+    "Name": "大龙爪",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0855",
+    "Name": "弯曲大棍棒",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0856",
+    "Name": "主教大火槌",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0860",
+    "Name": "庆典大头盖骨",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0861",
+    "Name": "十字镐",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0862",
+    "Name": "兽爪大锤",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0863",
+    "Name": "尊容烛台",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0864",
+    "Name": "巨星锤",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0865",
+    "Name": "砌石槌",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0866",
+    "Name": "化身仪式杖",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0867",
+    "Name": "星兽半颚",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0869",
+    "Name": "基萨的刺轮",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0870",
+    "Name": "粉碎巨人槌",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0871",
+    "Name": "吞世权杖",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0873",
+    "Name": "山妖大槌",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0874",
+    "Name": "腐败仪式杖",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0875",
+    "Name": "腐败大斧",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0876",
+    "Name": "腐败斗技锤",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0877",
+    "Name": "泥盆亚的大槌",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0878",
+    "Name": "铁砧大锤",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0879",
+    "Name": "黑铁大锤",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0880",
+    "Name": "流纹大槌",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0881",
+    "Name": "血怪手臂",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0882",
+    "Name": "影轮草大花",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0883",
+    "Name": "凝望指头",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0884",
+    "Name": "花岩槌",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0902",
+    "Name": "矛",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0905",
+    "Name": "结晶矛",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0907",
+    "Name": "守卫剑枪",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0909",
+    "Name": "泥人鱼叉",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0910",
+    "Name": "尊腐骑士矛",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0911",
+    "Name": "昆虫剑刃戟",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0918",
+    "Name": "蒙格温圣矛",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0919",
+    "Name": "铁制矛",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0921",
+    "Name": "阔头枪",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0922",
+    "Name": "庆典肋骨钉耙",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0923",
+    "Name": "短矛",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0926",
+    "Name": "长矛",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0929",
+    "Name": "志留亚的树矛",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0930",
+    "Name": "古兰桑克斯的雷电",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0932",
+    "Name": "十字刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0933",
+    "Name": "死亡仪式矛",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0934",
+    "Name": "拷问烛台",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0935",
+    "Name": "大蛇狩猎矛",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0937",
+    "Name": "维克的战矛",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0938",
+    "Name": "骑兵长矛",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0939",
+    "Name": "大树矛",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_0940",
+    "Name": "穿刺者矛",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0941",
+    "Name": "梅瑟莫士兵矛",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0942",
+    "Name": "迅矛",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0943",
+    "Name": "血怪叉矛",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0944",
+    "Name": "血怪圣矛",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_0945",
+    "Name": "倒刺杖矛",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1001",
+    "Name": "戟",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1002",
+    "Name": "琉森戟",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1003",
+    "Name": "失乡骑士戟",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1004",
+    "Name": "老将的军旗",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1005",
+    "Name": "黑夜骑兵剑刃戟",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1006",
+    "Name": "长柄柴刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1007",
+    "Name": "残缺波纹戟",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1009",
+    "Name": "恶兵锯齿刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1012",
+    "Name": "魔像戟",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1013",
+    "Name": "黄金戟",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1014",
+    "Name": "剑刃戟",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1016",
+    "Name": "罗蕾塔的战镰",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1017",
+    "Name": "棘刺棍",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1019",
+    "Name": "龙戟",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1020",
+    "Name": "石像鬼戟",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1021",
+    "Name": "腐败结晶矛",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1022",
+    "Name": "石像鬼黑戟",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1023",
+    "Name": "灵魂剑刃戟",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1024",
+    "Name": "死骑士长柄斧",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1025",
+    "Name": "花蕾刀",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1050",
+    "Name": "大镰刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1052",
+    "Name": "墓地大镰刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1053",
+    "Name": "光环镰刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1054",
+    "Name": "恶兵钩剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1057",
+    "Name": "展翼镰刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1059",
+    "Name": "黑曜薄刀",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1100",
+    "Name": "双头剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1101",
+    "Name": "神皮剥制剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1104",
+    "Name": "艾琉诺拉的双头刀",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1105",
+    "Name": "骑士双头剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1109",
+    "Name": "石像鬼双头剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1110",
+    "Name": "石像鬼黑双头剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1111",
+    "Name": "艾珀莉亚",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1112",
+    "Name": "黑铁双头剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1150",
+    "Name": "搏击手套",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1151",
+    "Name": "毒蛇牙",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1152",
+    "Name": "钩爪",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1153",
+    "Name": "棘刺搏击手套",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1154",
+    "Name": "猎犬弯爪",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1157",
+    "Name": "拳剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1158",
+    "Name": "攀附手骨",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1159",
+    "Name": "老将的义足",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1162",
+    "Name": "接肢飞龙",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1163",
+    "Name": "猛禽钩爪",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1164",
+    "Name": "铁球拳套",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1165",
+    "Name": "秘文帕塔剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1166",
+    "Name": "晨星拳套",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1167",
+    "Name": "休里耶的暗针",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1168",
+    "Name": "毒皮手套",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1169",
+    "Name": "癫狂之手",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1170",
+    "Name": "黑夜爪",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1171",
+    "Name": "魔像拳头",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1172",
+    "Name": "黑夜盾",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1200",
+    "Name": "软鞭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1203",
+    "Name": "荆棘鞭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1204",
+    "Name": "熔岩烛台鞭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1206",
+    "Name": "霍斯劳花瓣鞭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1207",
+    "Name": "巨人红发鞭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1208",
+    "Name": "软鞭剑",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1209",
+    "Name": "畸齿软鞭",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1250",
+    "Name": "连枷",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1251",
+    "Name": "黑夜骑兵连枷",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1252",
+    "Name": "家族头连枷",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1253",
+    "Name": "弃子的繁星",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1255",
+    "Name": "铁块连枷",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1257",
+    "Name": "蛇连枷",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1303",
+    "Name": "结晶杖",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1307",
+    "Name": "格密尔辉石杖",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1309",
+    "Name": "亚人女王杖",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1310",
+    "Name": "辉石杖",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1316",
+    "Name": "罪人杖",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1317",
+    "Name": "挖石杖",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1319",
+    "Name": "观星杖",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1322",
+    "Name": "学院辉石杖",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1323",
+    "Name": "卡利亚辉石杖",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1324",
+    "Name": "陨石杖",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1325",
+    "Name": "卡利亚权杖",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1326",
+    "Name": "白金杖",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1327",
+    "Name": "死王子杖",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1328",
+    "Name": "卡利亚辉剑杖",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1329",
+    "Name": "丧失杖",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1330",
+    "Name": "指头圣印记",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1331",
+    "Name": "狩猎神祇圣印记",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1332",
+    "Name": "巨人圣印记",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1333",
+    "Name": "碎石圣印记",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1334",
+    "Name": "爪痕圣印记",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1336",
+    "Name": "黄金律法圣印记",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1337",
+    "Name": "落叶圣印记",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1338",
+    "Name": "无上远方杖",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1340",
+    "Name": "亚兹勒的辉石杖",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1341",
+    "Name": "卢瑟特的辉石杖",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1342",
+    "Name": "腐败结晶杖",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1343",
+    "Name": "火焰骑士圣印记",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1344",
+    "Name": "母亲杖",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1345",
+    "Name": "螺旋树圣印记",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1370",
+    "Name": "落叶格斗术 / 丹恩流踢击术",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1401",
+    "Name": "复合弓",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1402",
+    "Name": "红木短弓",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1403",
+    "Name": "白金弓",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1404",
+    "Name": "角弓",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1405",
+    "Name": "混种小弓",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1406",
+    "Name": "短弓",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1407",
+    "Name": "魔像大弓",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1408",
+    "Name": "狮子大弓",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1410",
+    "Name": "长弓",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1411",
+    "Name": "竖琴弓",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1413",
+    "Name": "黄金树弓",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1414",
+    "Name": "蛇弓",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1417",
+    "Name": "黄金树大弓",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1418",
+    "Name": "黑弓",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1419",
+    "Name": "滑轮弓",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1420",
+    "Name": "大弓",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1421",
+    "Name": "骸骨弓",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1422",
+    "Name": "埃贡的大弓",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1423",
+    "Name": "安帕赫的长弓",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1501",
+    "Name": "士兵弩",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1503",
+    "Name": "轻弩",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1506",
+    "Name": "钢弩",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1508",
+    "Name": "滑轮弩",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1510",
+    "Name": "携带型弩炮",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1511",
+    "Name": "壶大炮",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1512",
+    "Name": "重弩",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1513",
+    "Name": "圆月弩",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1514",
+    "Name": "克雷普的黑键",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_1515",
+    "Name": "连射弩",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1516",
+    "Name": "多击发弩",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1517",
+    "Name": "拉巴斯大炮",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1530",
+    "Name": "火花调香瓶",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1531",
+    "Name": "寒气调香瓶",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1532",
+    "Name": "癫火调香瓶",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1533",
+    "Name": "雷电调香瓶",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1534",
+    "Name": "剧毒调香瓶",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1550",
+    "Name": "流纹短剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1551",
+    "Name": "流纹矛",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1552",
+    "Name": "流纹斧",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1570",
+    "Name": "咒剑士圆刃刀",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1571",
+    "Name": "反手剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1572",
+    "Name": "流纹圆刃刀",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1600",
+    "Name": "决斗盾",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1601",
+    "Name": "卡利亚突刺盾",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1630",
+    "Name": "红熊爪",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1631",
+    "Name": "野兽之爪",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1650",
+    "Name": "帕塔剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1670",
+    "Name": "猎龙大刀",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1671",
+    "Name": "大刀",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1672",
+    "Name": "罗刹大刀",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_1680",
+    "Name": "仕女剑",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_2001",
+    "Name": "侵蚀木盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2002",
+    "Name": "失乡骑士盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2003",
+    "Name": "龙爪盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2005",
+    "Name": "白金盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2007",
+    "Name": "太阳城盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2008",
+    "Name": "半坏木盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2009",
+    "Name": "木制大盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2010",
+    "Name": "名门大盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2013",
+    "Name": "熔炉角盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2014",
+    "Name": "白银盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2016",
+    "Name": "圆盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2020",
+    "Name": "熨斗形盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2021",
+    "Name": "大乌龟壳",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2024",
+    "Name": "罪人盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2026",
+    "Name": "卡利亚骑士盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2030",
+    "Name": "蓝金鸢形盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2031",
+    "Name": "蝎纹鸢形盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2032",
+    "Name": "双鸟鸢形盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2033",
+    "Name": "鸢形盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2035",
+    "Name": "逆鹰纹熨斗形盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2036",
+    "Name": "日蚀纹熨斗形盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2037",
+    "Name": "蓝纹熨斗形盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2038",
+    "Name": "红纹熨斗形盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2039",
+    "Name": "兽纹熨斗形盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2040",
+    "Name": "鹰纹木盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2041",
+    "Name": "火纹木盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2042",
+    "Name": "烛树纹木盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2043",
+    "Name": "马纹木盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2044",
+    "Name": "大皮盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2045",
+    "Name": "黑皮盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2046",
+    "Name": "梅瑟莫士兵盾",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_2047",
+    "Name": "狼徽章盾",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_2048",
+    "Name": "蛇徽章盾",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_2049",
+    "Name": "黄金狮子盾",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_2098",
+    "Name": "小圆盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2101",
+    "Name": "侵蚀皮盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2103",
+    "Name": "调香师盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2104",
+    "Name": "蛇人盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2106",
+    "Name": "枷锁盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2108",
+    "Name": "红棘木盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2109",
+    "Name": "圣句木盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2110",
+    "Name": "铁铆钉木盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2111",
+    "Name": "蓝白木盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2112",
+    "Name": "盘蛇盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2113",
+    "Name": "旋角盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2115",
+    "Name": "裂缝盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2116",
+    "Name": "铁圆盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2117",
+    "Name": "金黄铁盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2118",
+    "Name": "冰纹铁盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2119",
+    "Name": "熏烧盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2120",
+    "Name": "流纹盾",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_2202",
+    "Name": "铁棘大盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2203",
+    "Name": "黄铜盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2206",
+    "Name": "黄金树大盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2207",
+    "Name": "兽纹黄金盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2208",
+    "Name": "龙塔盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2211",
+    "Name": "水母盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2212",
+    "Name": "指纹石盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2213",
+    "Name": "神圣绘画盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2214",
+    "Name": "独眼盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2216",
+    "Name": "钉墙盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2217",
+    "Name": "颜面盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2218",
+    "Name": "城寨塔盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2219",
+    "Name": "交错树塔盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2220",
+    "Name": "逆鹰塔盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2221",
+    "Name": "蚂蚁头盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2222",
+    "Name": "红狮子大盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2223",
+    "Name": "日蚀纹大盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2224",
+    "Name": "杜鹃大盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2225",
+    "Name": "黄金大盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2226",
+    "Name": "金黄大盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2227",
+    "Name": "圣树纹大盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2228",
+    "Name": "君王军大盾",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_2229",
+    "Name": "黑铁大盾",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_2230",
+    "Name": "铜绿大盾",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_3000",
+    "Name": "火把",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_3001",
+    "Name": "烛台棒",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_3004",
+    "Name": "钢丝火把",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_3006",
+    "Name": "托莉娜烛火",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_3007",
+    "Name": "灵火火把",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_3008",
+    "Name": "哨兵火把",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_3009",
+    "Name": "娜娜亚烛火",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_3011",
+    "Name": "喟叹头颅",
+    "Tags": [
+      "weapon",
+      "shadow of the erdtree",
+      "sote",
+      "dlc"
+    ]
+  },
+  {
+    "ID": "wp_a_4014",
+    "Name": "众使者的笛子",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_4015",
+    "Name": "众使者的长笛子",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_4016",
+    "Name": "众使者的扇形笛子",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_6399",
+    "Name": "箭筒",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_6499",
+    "Name": "螺栓袋",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7000",
+    "Name": "箭矢",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7001",
+    "Name": "箭矢",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7010",
+    "Name": "兽骨箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7011",
+    "Name": "兽骨箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7020",
+    "Name": "兽骨箭（附箭羽）",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7021",
+    "Name": "兽骨箭（附箭羽）",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7030",
+    "Name": "火箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7031",
+    "Name": "火箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7040",
+    "Name": "飞蛇毒箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7041",
+    "Name": "飞蛇毒箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7050",
+    "Name": "宿灵箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7051",
+    "Name": "宿灵箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7060",
+    "Name": "托莉娜箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7061",
+    "Name": "托莉娜箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7110",
+    "Name": "黄金箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7111",
+    "Name": "黄金箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7300",
+    "Name": "大箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7301",
+    "Name": "大箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7310",
+    "Name": "魔像大箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7311",
+    "Name": "魔像大箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7320",
+    "Name": "黄金大箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7321",
+    "Name": "黄金大箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7330",
+    "Name": "魔像魔力箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7331",
+    "Name": "魔像魔力箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7340",
+    "Name": "拉塔恩的矛",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7341",
+    "Name": "拉塔恩的矛",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7350",
+    "Name": "兽骨大箭（附箭羽）",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7351",
+    "Name": "兽骨大箭（附箭羽）",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7500",
+    "Name": "弩箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7501",
+    "Name": "弩箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7520",
+    "Name": "调香弩箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7521",
+    "Name": "调香弩箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7530",
+    "Name": "黑键木桩",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7531",
+    "Name": "黑键木桩",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7570",
+    "Name": "兽骨弩箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7571",
+    "Name": "兽骨弩箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7700",
+    "Name": "弩炮箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7701",
+    "Name": "弩炮箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7710",
+    "Name": "雷电大弩箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7711",
+    "Name": "雷电大弩箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7720",
+    "Name": "爆炸大弩箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7721",
+    "Name": "爆炸大弩箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7730",
+    "Name": "流星弩箭",
+    "Tags": [
+      "weapon"
+    ]
+  },
+  {
+    "ID": "wp_a_7731",
+    "Name": "流星弩箭",
+    "Tags": [
+      "weapon"
+    ]
+  }
+]

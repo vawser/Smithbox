@@ -1,0 +1,2396 @@
+{
+  "Entries": [
+    {
+      "Key": "CUTSCENE_Window_Cutscene_Editor",
+      "Text": "过场动画编辑器"
+    },
+    {
+      "Key": "CUTSCENE_Window_List",
+      "Text": "过场动画"
+    },
+    {
+      "Key": "CUTSCENE_Window_Timeline",
+      "Text": "时间轴"
+    },
+    {
+      "Key": "CUTSCENE_Window_Properties",
+      "Text": "属性"
+    },
+    {
+      "Key": "CUTSCENE_Window_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "CUTSCENE_View_Toggle_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "CUTSCENE_ToolWindow_View_Toggle_Filters",
+      "Text": "过场动画过滤器"
+    },
+    {
+      "Key": "CUTSCENE_ToolWindow_View_Toggle_Character_Preview",
+      "Text": "角色预览"
+    },
+    {
+      "Key": "CUTSCENE_Load_Job_Parts",
+      "Text": "玩家部件"
+    },
+    {
+      "Key": "CUTSCENE_Player_Part_Rig_Failed",
+      "Text": "无法读取 {0} 的骨骼：它将保持静止姿势。"
+    },
+    {
+      "Key": "CUTSCENE_Player_Appearance_Failed",
+      "Text": "无法从角色预览中确定玩家的外观。"
+    },
+    {
+      "Key": "CUTSCENE_Player_Dressed",
+      "Text": "玩家穿着：{0}"
+    },
+    {
+      "Key": "CUTSCENE_Map_Collision_Failed",
+      "Text": "无法读取{0}的碰撞信息：绘制组将不会用于该对象。"
+    },
+    {
+      "Key": "CUTSCENE_Map_Groups_Log",
+      "Text": "绘制组：站立于 {0}（{1} 个组），绘制了 {3} 个地图部件中的 {2} 个，为过场演员排除了 {4} 个"
+    },
+    {
+      "Key": "CUTSCENE_Cast_Msb_Failed",
+      "Text": "无法读取{0}以查找其中的过场动画演员。"
+    },
+    {
+      "Key": "CUTSCENE_Problem_Cast",
+      "Text": "演员的地图部分无法查询：{0}"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Look_Failed",
+      "Text": "无法在CharaInitParam {1}中为{0}设置服装。"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Map_Part",
+      "Text": "地图部件"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Npc_Param",
+      "Text": "Npc参数"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Masks",
+      "Text": " ({0} 个掩码组已显示)"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Chara_Init",
+      "Text": "查拉初始化参数"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Player",
+      "Text": "玩家（由角色预览着装）"
+    },
+    {
+      "Key": "CUTSCENE_Properties_No_Map_Part",
+      "Text": "未找到（未应用掩码）"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Header",
+      "Text": "筛选器"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Hint",
+      "Text": "在视口中显示的内容，以及播放时播放的内容。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Scene_Header",
+      "Text": "场景"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Scene_Header_TT",
+      "Text": "加载到视口中的内容：切割后的地图以及角色的模型。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Map",
+      "Text": "地图"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Map_TT",
+      "Text": "绘制动画播放中的地图背景：包括其地图碎片以及如果启用了地图资源的话，其资源。此处无法编辑地图。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Map_Assets",
+      "Text": "地图资产"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Map_Assets_TT",
+      "Text": "同时绘制地图资产和地图部件。更改此选项会重新加载地图。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Map_Characters",
+      "Text": "地图角色"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Map_Characters_TT",
+      "Text": "将地图自身的角色（其敌方部分）绘制到位，使用它们的NpcParam模型面具，对于c0000，还使用它们的CharaInit装备。被过场动画角色替代的角色将被排除在外。更改此设置将重新加载地图。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Draw_Groups",
+      "Text": "使用绘制组"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Draw_Groups_TT",
+      "Text": "仅绘制玩家可见的地图部件：根据过场镜头起点正下方的玩家碰撞确定绘制组。没有绘制组的部件始终绘制。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Groups_Off",
+      "Text": "已抽取出{0}个{1}部分。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Groups_No_Collision",
+      "Text": "此地图没有可供玩家碰撞的地点：所有{0}部分都被绘制了。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Groups_No_Hit",
+      "Text": "在相机启动时没有碰撞：所有{0}部分都被绘制了。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Groups_Standing",
+      "Text": "站立于 {0}（{1} 个显示组）：绘制了 {3} 个部件中的 {2} 个。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Draw_Groups_Header",
+      "Text": "绘制组"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Draw_Groups_Header_TT",
+      "Text": "地图上哪些部分被绘制：那些在玩家站立的碰撞显示组中的部分。这是切割相机开始时的碰撞，除非你选择其他下方的碰撞。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Groups_No_Map",
+      "Text": "在过场动画之后加载一张地图以使用其绘制组。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Groups_Chosen",
+      "Text": "站立于 {0}（已选择，{1} 个显示组）：绘制了 {3} 个部件中的 {2} 个。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Collision_Auto_Named",
+      "Text": "自动：在相机下方（{0}）"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Collision_Auto_None",
+      "Text": "自动模式：在相机下方（未找到）"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Collision_Auto_TT",
+      "Text": "将碰撞点直接移动到切割点摄像机的起始位置下方。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Collision_Row",
+      "Text": "{0}（{1} 个组）"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Collision_Row_Under",
+      "Text": "{0}（{1}组，在相机下方）"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Collision_List_TT",
+      "Text": "地图上的玩家碰撞点。选择其中一个点来放置玩家，以便在摄像机开始时玩家无法出现的位置进行这段过场动画。此选择适用于该会话中所有过场动画的片段。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Models",
+      "Text": "演员模型"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Models_TT",
+      "Text": "加载过场中角色和资产的模型。没有模型时，演员会绘制为标记。更改此选项会重建过场。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Overlays_Header",
+      "Text": "覆盖层"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Overlays_Header_TT",
+      "Text": "在场景中绘制的内容：摄像机、标记和字幕。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Camera_Path",
+      "Text": "相机路径"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Camera_Path_TT",
+      "Text": "绘制过场相机所遵循的路径及其关键帧的坐标轴。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Camera",
+      "Text": "摄像机"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Camera_TT",
+      "Text": "在播放头处绘制相机的棱镜部分（而不是在通过它查看时）。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Markers",
+      "Text": "标记器"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Subtitles",
+      "Text": "字幕"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Fades",
+      "Text": "淡入淡出"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Fades_TT",
+      "Text": "在视口上叠加切割的淡入淡出事件的颜色（淡入、淡出、淡入淡出）。一个淡入淡出事件会保持其结束时的颜色，直到下一个开始。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Effects",
+      "Text": "效果"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Effects_TT",
+      "Text": "在粒子效果事件（sfxId）运行时，在它们的角色伪体上绘制这些效果。FX编辑器的视口渲染选项控制绘制哪些粒子类型以及它们的亮度如何。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Effects_No_Fx",
+      "Text": "为项目启用 FX 编辑器以显示特效事件。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Effects_Indexing",
+      "Text": "正在读取项目效果：{0}/{1} 个绑定器。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Effects_None",
+      "Text": "此剪辑没有效果事件。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Effects_Status",
+      "Text": "{0} 效果事件：{1} 正在运行（{2} 个粒子）。{3} 未包含在项目的效果中。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Playback_Header",
+      "Text": "播放"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Playback_Header_TT",
+      "Text": "过场播放时要播放的内容。"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Voices",
+      "Text": "字幕语音"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_Sounds",
+      "Text": "声音事件"
+    },
+    {
+      "Key": "CUTSCENE_FiltersTool_No_Sound",
+      "Text": "打开项目的声音编辑器以播放语音和声音事件。"
+    },
+    {
+      "Key": "CUTSCENE_Data_Setup_PASS",
+      "Text": "[过场编辑器] 找到 {0} 个过场动画。"
+    },
+    {
+      "Key": "CUTSCENE_Data_Setup_FAIL",
+      "Text": "[过场动画编辑器] 未能列出过场动画。"
+    },
+    {
+      "Key": "CUTSCENE_File_Load_Failed",
+      "Text": "[过场动画编辑器] 无法读取 {0}。"
+    },
+    {
+      "Key": "CUTSCENE_Build_Failed",
+      "Text": "无法构建该切割。"
+    },
+    {
+      "Key": "CUTSCENE_Load_Job",
+      "Text": "过场模型 {0}"
+    },
+    {
+      "Key": "CUTSCENE_Load_Job_Vertex_Animation",
+      "Text": "过场动画顶点 {0}"
+    },
+    {
+      "Key": "CUTSCENE_Problem_No_Havok_File",
+      "Text": "{0}：该绑定器没有适用于{1}的Havok文件。"
+    },
+    {
+      "Key": "CUTSCENE_Problem_Havok_Read",
+      "Text": "{0}：Havok文件无法读取：{1}"
+    },
+    {
+      "Key": "CUTSCENE_Problem_No_Skeleton",
+      "Text": "{0}：过场的 Havok 文件中没有此名称的骨架。"
+    },
+    {
+      "Key": "CUTSCENE_Actor_No_Model",
+      "Text": "项目中没有模型 {0}。"
+    },
+    {
+      "Key": "CUTSCENE_Actor_No_Rig",
+      "Text": "{0} 的骨骼无法读取。"
+    },
+    {
+      "Key": "CUTSCENE_List_Filter_Hint",
+      "Text": "按名称或别名筛选"
+    },
+    {
+      "Key": "CUTSCENE_List_Cuts",
+      "Text": "{0} 的过场"
+    },
+    {
+      "Key": "CUTSCENE_List_Cutscenes",
+      "Text": "过场动画({0})"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Camera",
+      "Text": "摄像机"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Look_Through",
+      "Text": "通过相机查看"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Look_Through_TT",
+      "Text": "显示其摄像机的切过画面，以及其视野范围。关闭它后，将使用自由摄像机，该摄像机从切过场景摄像机的位置开始。"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Forward_Axis",
+      "Text": "相机朝向"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Up_Axis",
+      "Text": "相机向上是"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Axes_TT",
+      "Text": "相机骨骼将其观察并向上指向。文件中没有说明是哪种：如果视图朝向远离演员，或者被滚动，请尝试另一对，并报告有效的那一对。"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Fov_Horizontal",
+      "Text": "视野是水平的"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Fov_Horizontal_TT",
+      "Text": "将相机的 FOV 轨道读取为水平视场角，而非垂直视场角。"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Load_Models",
+      "Text": "加载模型"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Load_Models_TT",
+      "Text": "加载角色和资源的模型。没有它们，演员会被绘制为标记。"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Display_Camera_Path",
+      "Text": "显示相机路径"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Display_Camera",
+      "Text": "显示相机"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Display_Markers",
+      "Text": "显示标记"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Display_Markers_TT",
+      "Text": "在每个动画的根部（即切割位置）、没有模型的角色（如dNNNN定位器）以及无法加载模型的角色处绘制轴。"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Display_Subtitles",
+      "Text": "显示字幕"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Display_Subtitles_TT",
+      "Text": "沿视口底部显示播放头处字幕事件的文本，文本来自其 TalkParam。需要参数编辑器和文本编辑器。"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Play_Voices",
+      "Text": "播放字幕声音"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Play_Voices_TT",
+      "Text": "在播放过程中，从开始到结束播放每个字幕的TalkParam声音（一种(v)声音）。需要声音编辑器。"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Play_Sounds",
+      "Text": "播放声音事件"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Play_Sounds_TT",
+      "Text": "播放期间，当播放头到达每个声音事件（seId，类别由其 seType 指定）的起点时播放该声音，直到声音结束。暂停或切换过场会停止声音。需要声音编辑器。"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Diagnostics",
+      "Text": "记录每次切割"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Diagnostics_TT",
+      "Text": "在展示时，请写出每个切割部分是由什么材料制成的：其位置、摄像机（包括其第一帧的轴）以及演员。"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Log_Cut",
+      "Text": "记录此剪辑"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Log_Cut_TT",
+      "Text": "将当前所显示过场的构成信息写入日志。"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Nothing_Selected",
+      "Text": "从列表中选择一个过场动画。"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Building",
+      "Text": "正在读取 {0}..."
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Play",
+      "Text": "播放"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Pause",
+      "Text": "暂停"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Frame",
+      "Text": "{0} / {1} ({2:0.00} / {3:0.00} 秒)"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Speed_TT",
+      "Text": "播放速度。"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Loop",
+      "Text": "循环"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Next_Cut",
+      "Text": "连续播放"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Next_Cut_TT",
+      "Text": "在剪辑结束时，继续到下一个剪辑，因为游戏会播放它们。"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Look_Through",
+      "Text": "查看通过"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Camera_Fov",
+      "Text": "{0} 视口 {1:0.0}°"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Empty_Row",
+      "Text": "（时间轴 {0}）"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Event_TT",
+      "Text": "{0}\n事件 {1}\n帧数 {2} - {3}"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Hint",
+      "Text": "点击时间线上的事件以在此处查看。"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Back",
+      "Text": "回到切割处"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Community_Names_TT",
+      "Text": "在内部名称和社区名称之间切换参数名称。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Community_Names_Internal",
+      "Text": "内部"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Community_Names_Community",
+      "Text": "社区"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Parameters_Filtered",
+      "Text": "参数({0} of {1})"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Filter_No_Match",
+      "Text": "没有参数与搜索匹配。"
+    },
+    {
+      "Key": "CUTSCENE_Meta_Load_FAIL",
+      "Text": "无法读取MQB参数元数据：{0}"
+    },
+    {
+      "Key": "CUTSCENE_Meta_Pattern_FAIL",
+      "Text": "跳过了一个不是有效正则表达式的 MQB 参数元模式：{0}"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Event",
+      "Text": "事件"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Event_Id",
+      "Text": "ID"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Frames",
+      "Text": "帧"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Frames_Value",
+      "Text": "{0} - {1}（{2}帧）"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Resource",
+      "Text": "资源"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Type",
+      "Text": "类型"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Value",
+      "Text": "值"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Index",
+      "Text": "索引"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Parent",
+      "Text": "父级"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Path",
+      "Text": "路径"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Model",
+      "Text": "模型"
+    },
+    {
+      "Key": "CUTSCENE_Properties_State",
+      "Text": "状态"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Bones",
+      "Text": "骨骼"
+    },
+    {
+      "Key": "CUTSCENE_Properties_None",
+      "Text": "无"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Parameters",
+      "Text": "参数 ({0})"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Animated",
+      "Text": "（已设置动画，{0} 个关键帧）"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Transforms",
+      "Text": "转换({0})"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Timeline",
+      "Text": "时间线 {0}（父级 {1}）"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Cut",
+      "Text": "{0}（{1}帧）"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Cameras",
+      "Text": "相机（{0}）"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Actors",
+      "Text": "演员({0})"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Placements",
+      "Text": "放置位置({0})"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Origin",
+      "Text": "没有偏移，位于原点"
+    },
+    {
+      "Key": "CUTSCENE_List_Map",
+      "Text": "地图"
+    },
+    {
+      "Key": "CUTSCENE_List_Map_None",
+      "Text": "（无地图）"
+    },
+    {
+      "Key": "CUTSCENE_List_Map_Implied",
+      "Text": "按名称"
+    },
+    {
+      "Key": "CUTSCENE_List_Map_Open_World",
+      "Text": "一个开放世界过场动画：其文件没有说明它播放在哪个瓦片，所以请选择一个。"
+    },
+    {
+      "Key": "CUTSCENE_List_Map_Unavailable",
+      "Text": "此项目需要启用 Vulkan 视口和地图编辑器。"
+    },
+    {
+      "Key": "CUTSCENE_List_Map_Loading",
+      "Text": "正在读取 {0}..."
+    },
+    {
+      "Key": "CUTSCENE_List_Map_Loaded",
+      "Text": "{0}：{1}个地图棋子，{2}个部分被绘制"
+    },
+    {
+      "Key": "CUTSCENE_List_Map_Off",
+      "Text": "地图已关闭（视图 > 加载地图）。"
+    },
+    {
+      "Key": "CUTSCENE_Map_Not_Found",
+      "Text": "[过场动画编辑器] 该项目没有地图 {0}。"
+    },
+    {
+      "Key": "CUTSCENE_Map_Read_Failed",
+      "Text": "[过场编辑器] 无法读取地图 {0}。"
+    },
+    {
+      "Key": "CUTSCENE_Map_Load_Failed",
+      "Text": "[过场动画编辑器] 无法加载地图 {0} 的模型。"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Load_Map",
+      "Text": "加载地图"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Load_Map_TT",
+      "Text": "绘制动画播放中的地图背景：包括其地图碎片以及如果启用了地图资源的话，其资源。此处无法编辑地图。"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Map_Assets",
+      "Text": "地图资产"
+    },
+    {
+      "Key": "CUTSCENE_Menu_Save_TT",
+      "Text": "将选定的过场动画写入项目副本的绑定文件中，并将已删除、重命名和已恢复的过场动画文件移动到项目的备份文件夹中。保存会清除如果添加、重命名或删除过场动画时的撤销历史记录。"
+    },
+    {
+      "Key": "CUTSCENE_Menu_SaveAll_TT",
+      "Text": "将所有修改过的过场动画写入项目中，并将已删除、重命名和回滚的过场动画文件移动到项目的备份文件夹中。保存操作会清除如果添加、重命名或删除过场动画时的撤销历史记录。"
+    },
+    {
+      "Key": "CUTSCENE_Saved",
+      "Text": "[过场动画编辑器] 已保存 {0}。"
+    },
+    {
+      "Key": "CUTSCENE_Save_Failed",
+      "Text": "[过场编辑器] 无法保存 {0}。"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Move",
+      "Text": "移动"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Move_TT",
+      "Text": "移动这个剪辑：拖动视口的小工具，或在属性中编辑其位置和旋转。关闭“透视查看”以从外部观察小工具。"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Placement",
+      "Text": "{0} 的放置位置"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Placement_Hint",
+      "Text": "先位置，后以度为单位的旋转。offset.sib 的每个关键帧都移动相同的量。"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Placement_Fields_TT",
+      "Text": "第一个按键的位置和旋转（度）。拖动或双击进行输入。每次编辑可撤销一步。"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Placement_Done",
+      "Text": "已完成移动"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Remove_TT",
+      "Text": "将 {0} 从此剪辑中移除：包括其事件及所有相关内容（效果、设置）。其动画保留在剪辑的 Havok 文件中，未使用。撤销一步。"
+    },
+    {
+      "Key": "CUTSCENE_Problem_No_Map_Part",
+      "Text": "{0} 在 {1} 中没有对应的同名 Enemy 或 DummyEnemy，因此没有外观，显示为素体。请为其添加 DummyEnemy（“演员”工具）。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_CharaInit_Short",
+      "Text": "查拉初始化 {0}"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Part_No_CharaInit",
+      "Text": "{0} 没有 CharaInit，因此不穿戴任何装备。请在地图编辑器中设置其 CharaInit。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Unresolved",
+      "Text": "未找到"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Unresolved_TT",
+      "Text": "地图中未找到与 {0} 对应的 Enemy 或 DummyEnemy，因此显示为素体。只有 c0000_0000 是玩家。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_CharaInit_Header",
+      "Text": "装备（CharaInit）"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_CharaInit_Header_TT",
+      "Text": "什么人类角色（c0000）穿着：一个CharaInitParam行，设置在新的DummyEnemy上。稍后在地图编辑器中更改它。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_CharaInit_None_Warning",
+      "Text": "没有CharaInit的情况下，这个角色不穿戴任何装备。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_NpcParam_Header",
+      "Text": "NPC（NpcParam）"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_NpcParam_Header_TT",
+      "Text": "新的DummyEnemy的NpcParam行，显示模型的哪些部分，以及角色的其他部分。可选。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Row_None",
+      "Text": "无"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_No_Param",
+      "Text": "{0} 未加载：先打开参数编辑器的数据。"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Move_Header",
+      "Text": "移动角色"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Move_Hint",
+      "Text": "在视口中拖动演员上的 Gizmo，可在整个过场中移动或旋转它。松开会重新写入其动画（单个撤销步骤）。"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Move_Look_Through",
+      "Text": "关闭“查看时间线”功能以查看角色的小工具。"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Move_Writing",
+      "Text": "正在编写移动动画..."
+    },
+    {
+      "Key": "CUTSCENE_Actor_Move_Failed",
+      "Text": "[过场动画编辑器] {0} 无法移动：{1}"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Move_Changed",
+      "Text": "[过场编辑器] {0} 未移动：写入其动画时过场发生了更改。请重新移动。"
+    },
+    {
+      "Key": "CUTSCENE_Tool_No_Cut",
+      "Text": "在过场动画列表中选择一个剪辑以使用此工具。"
+    },
+    {
+      "Key": "CUTSCENE_PlacementTool_Header",
+      "Text": "切割放置"
+    },
+    {
+      "Key": "CUTSCENE_Place_Player_Header",
+      "Text": "玩家"
+    },
+    {
+      "Key": "CUTSCENE_Place_Player_Header_TT",
+      "Text": "过场开始时玩家所站的位置。整个过场会随之移动。"
+    },
+    {
+      "Key": "CUTSCENE_Place_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "CUTSCENE_Place_Actions_Header_TT",
+      "Text": "将切割件移动到上方位置和朝向，或将其放置在视口中。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Header",
+      "Text": "演员"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_In_Cut_Header",
+      "Text": "在此版本中"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_In_Cut_Header_TT",
+      "Text": "过场中的演员，以及每个演员对应的地图角色。✕ 可移除一个。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_None",
+      "Text": "此剪辑没有演员。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Part",
+      "Text": "地图角色"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Player",
+      "Text": "（玩家）"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Add_Header",
+      "Text": "添加演员"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Add_Header_TT",
+      "Text": "过场动画中的头目和敌人代表地图中的角色（敌人或DummyEnemy），这赋予了他们特定的外观。在《艾尔登法环》中，故事角色使用自己的过场动画模型（Melina c2180，Malenia c8900...），而不使用地图角色。可以从地图中添加新的DummyEnemy，或者作为独立角色出现。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Character_Only",
+      "Text": "仅角色使用"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Character_Only_TT",
+      "Text": "添加一个代表无地图角色的角色，就像《艾尔登法环》中的故事角色一样（他们的过场动画模型带有完整的外观）。其名称为角色ID，是一个免费的数字。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Character_Add_TT",
+      "Text": "将角色添加到此过场，在上述位置站立并播放动画。单个撤销步骤。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_C0000_No_Part_Warning",
+      "Text": "一个没有地图角色的c0000在这个游戏中没有自己的装备：它显示为裸体。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Equip_Header",
+      "Text": "装备"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Equip_Header_TT",
+      "Text": "在这个游戏的过场动画中，人物角色（c0000）所穿戴的物品为：玩家自己的装备，或者没有穿戴任何物品。其地图角色的CharaInit未被使用。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Equip_Player",
+      "Text": "玩家装备"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Equip_None",
+      "Text": "没有设备"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Equip_TT",
+      "Text": "此c0000所穿戴的物品（equipDispType {0}）：玩家自己的装备（0或1），或没有（2）。撤销一步。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_From_Map",
+      "Text": "从地图获取"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_From_Map_TT",
+      "Text": "添加过场所在地图中已有的 Enemy 或 DummyEnemy。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_New_Dummy",
+      "Text": "新虚拟敌人"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_New_Dummy_TT",
+      "Text": "在地图中添加一个游戏中不存在的角色：通过地图编辑器在地图中创建了一个假敌人，然后将其添加到角色中。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_No_Map",
+      "Text": "选择过场动画中的地图（在过场动画列表中选择）来添加其角色。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_No_Enemies",
+      "Text": "{0} 没有 Enemy 或 DummyEnemy 部件。请使用“新建 DummyEnemy”添加一个。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Part_In_Use",
+      "Text": "{0} 已经是此过场动画的演员。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Map_Editor_Needed",
+      "Text": "通过地图编辑器在{0}创建了一个新的DummyEnemy，因此必须在该地图中打开它。你需要将其与地图一起保存。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Load_Map",
+      "Text": "在地图编辑器中打开 {0}"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Load_Map_TT",
+      "Text": "在地图编辑器中加载地图。加载完成后返回此处。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Character_TT",
+      "Text": "该角色将作为假敌人放置并添加到剪辑中。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Dummy_Position_TT",
+      "Text": "虚拟敌人放置在地图上的位置，以及角色在剪辑开始时的位置。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Actions_Header",
+      "Text": "添加"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Actions_Header_TT",
+      "Text": "将角色添加到剪辑中，播放动画，站在上方位置。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Actor_Name",
+      "Text": "演员将命名为 {0}。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Add_Dummy",
+      "Text": "添加虚拟敌人（DummyEnemy）和演员（Actor）"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Add_Dummy_TT",
+      "Text": "在地图编辑器中创建一个该角色的虚拟敌人（撤销并保存在那里），然后将其添加到此剪辑中（在此处撤销一步）。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Dummy_Created",
+      "Text": "[过场动画编辑器]在{1}中创建了DummyEnemy {0}。请在地图编辑器中保存地图以保持其状态。"
+    },
+    {
+      "Key": "CUTSCENE_ActorsTool_Dummy_Failed",
+      "Text": "[过场编辑器] 无法在 {1} 中为 {0} 创建 DummyEnemy：此游戏的地图没有 DummyEnemy 部件。"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_No_Hkt",
+      "Text": "此剪辑没有HKT（Havok动画）可以添加角色。"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_Character",
+      "Text": "角色"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_Character_None",
+      "Text": "选择角色..."
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_Reading",
+      "Text": "正在读取 {0} 的动画效果..."
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_No_Animations",
+      "Text": "{0} 没有可读取的动画。"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_Animation",
+      "Text": "动画"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_Animation_None",
+      "Text": "选择一种动画..."
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_Animation_More",
+      "Text": "未显示的更多内容：输入以进行过滤。"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_Animation_TT",
+      "Text": "该角色自己的动画在剪辑中播放，例如a000_000000（闲置）。它从剪辑的第一帧开始播放。"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_Name_Shape",
+      "Text": "{0}：演员名称格式为 cXXXX_NNNN（c2130_9000）。"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_Name_Taken",
+      "Text": "{0}：此过场动画已经存在相同名称的内容。"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_Loop",
+      "Text": "循环动画"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_Loop_TT",
+      "Text": "重复播放动画直到剪辑结束。关闭：只播放一次，然后保持最后一帧。"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_Position_TT",
+      "Text": "过场开始时演员所站的位置，使用地图坐标。"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_Facing_TT",
+      "Text": "角色在剪辑开始时的朝向，以地图部分的Y轴旋转角度（度）表示。"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_Front",
+      "Text": "在玩家面前"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_Front_TT",
+      "Text": "玩家前方有两个单位，面向玩家。"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_Pick_TT",
+      "Text": "然后单击视口中的地图地面以设置位置。"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add",
+      "Text": "添加演员"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_Building",
+      "Text": "正在构建..."
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_TT",
+      "Text": "将角色添加到此剪辑中，播放动画，站在这里。其动画已写入剪辑的Havok文件中。撤销一步。"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_C0000_Warning",
+      "Text": "游戏自身过场中的 c0000 使用的骨骼少于其完整骨架，而此处添加的是完整骨架。请在游戏中检查。"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_No_Havok",
+      "Text": "[过场动画编辑器] 无法找到{0}的Havok文件，因此无法向其中添加任何角色。"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_No_Template",
+      "Text": "[过场动画编辑器] 项目中没有可用于复制角色设置的演员。"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_No_Clip",
+      "Text": "{0} 无法读取。"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_Failed",
+      "Text": "[过场编辑器] 无法添加 {0}：{1}"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Add_Changed",
+      "Text": "[过场动画编辑器] {0} 未被添加：过场动画在构建过程中发生了更改。请再次添加。"
+    },
+    {
+      "Key": "CUTSCENE_Actor_Added",
+      "Text": "[过场动画编辑器] 将 {0} 添加到 {1} {2} ({3})。"
+    },
+    {
+      "Key": "CUTSCENE_Gizmo_Translate",
+      "Text": "平移"
+    },
+    {
+      "Key": "CUTSCENE_Gizmo_Rotate",
+      "Text": "旋转"
+    },
+    {
+      "Key": "CUTSCENE_Gizmo_Mode_TT",
+      "Text": "将视口小工具设置为 {0}（带有视口或属性聚焦的 {1}）。"
+    },
+    {
+      "Key": "CUTSCENE_Place_Gizmo",
+      "Text": "使用 Gizmo 移动"
+    },
+    {
+      "Key": "CUTSCENE_Place_Gizmo_TT",
+      "Text": "在玩家站立的位置上显示小工具，以便在视口中拖动或旋转切片。关闭“透视查看”以从外部观察它；完成后按Esc键。"
+    },
+    {
+      "Key": "CUTSCENE_Offset_Add",
+      "Text": "添加偏移.sib"
+    },
+    {
+      "Key": "CUTSCENE_Offset_Add_TT",
+      "Text": "给这个切割中没有任何放置位置的部分都添加一个偏移量，就像游戏本身的切割一样。它从地图的原点开始，所以直到你移动切割之前，没有任何东西会移动。一步撤销操作。"
+    },
+    {
+      "Key": "CUTSCENE_Place_No_Player",
+      "Text": "此过场没有玩家（c0000），因此无法按玩家定位。"
+    },
+    {
+      "Key": "CUTSCENE_Place_Not_Movable",
+      "Text": "此切割没有偏移量.sib，因此它保持在地图的原点，无法移动。"
+    },
+    {
+      "Key": "CUTSCENE_Place_Now",
+      "Text": "{0} 从 {1} 开始，面向 {2}°，在帧 {3} 上。"
+    },
+    {
+      "Key": "CUTSCENE_Place_Fixed_Warning",
+      "Text": "这部分削减没有偏移量。sib，当其余部分移动时，它保持在原位置。"
+    },
+    {
+      "Key": "CUTSCENE_Place_Position",
+      "Text": "位置"
+    },
+    {
+      "Key": "CUTSCENE_Place_Position_TT",
+      "Text": "在游戏开始时玩家所处的位置，即地图坐标中（由地图编辑器显示）。点击应用以移动切割区域。"
+    },
+    {
+      "Key": "CUTSCENE_Place_Facing",
+      "Text": "面对（度数）"
+    },
+    {
+      "Key": "CUTSCENE_Place_Facing_TT",
+      "Text": "在切割开始时玩家面向的方向，作为地图部分的Y旋转角度。整个切割动作包括摄像机一起围绕玩家旋转。"
+    },
+    {
+      "Key": "CUTSCENE_Place_From_Map",
+      "Text": "从地图获取"
+    },
+    {
+      "Key": "CUTSCENE_Place_From_Map_None",
+      "Text": "在切割场景后加载一张地图（在过场动画列表中的地图），以选择其中的一个点或部分。"
+    },
+    {
+      "Key": "CUTSCENE_Place_From_Map_Hint",
+      "Text": "选择 {0} 的一个点或部分..."
+    },
+    {
+      "Key": "CUTSCENE_Place_From_Map_TT",
+      "Text": "从地图切割后的某个点或区域或部分填写位置和朝向，例如放置在地图编辑器中。然后点击应用。"
+    },
+    {
+      "Key": "CUTSCENE_Place_From_Map_Item_TT",
+      "Text": "位置 {0}，朝向 {1}°"
+    },
+    {
+      "Key": "CUTSCENE_Place_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "CUTSCENE_Place_Apply_TT",
+      "Text": "将整个切割移动，使玩家站在这个位置，并面向这个方向。撤销一步。"
+    },
+    {
+      "Key": "CUTSCENE_Place_Reset",
+      "Text": "重置"
+    },
+    {
+      "Key": "CUTSCENE_Place_Reset_TT",
+      "Text": "将字段恢复至玩家当前所在的位置。"
+    },
+    {
+      "Key": "CUTSCENE_Place_Pick",
+      "Text": "在视口中选择"
+    },
+    {
+      "Key": "CUTSCENE_Place_Picking",
+      "Text": "单击地面..."
+    },
+    {
+      "Key": "CUTSCENE_Place_Pick_TT",
+      "Text": "然后在视口中的地图地面上点击：切割会移动，使玩家站在那里，方向朝上。再次点击取消。"
+    },
+    {
+      "Key": "CUTSCENE_Place_Pick_No_Collision_TT",
+      "Text": "加载一张地图，将碰撞点置于切割线后面，然后点击该点。"
+    },
+    {
+      "Key": "CUTSCENE_Place_Pick_Missed",
+      "Text": "[过场动画编辑器] 那个点击没有触碰到地图的碰撞区域。点击地面。"
+    },
+    {
+      "Key": "CUTSCENE_Place_Failed",
+      "Text": "[过场编辑器] 无法移动过场：它没有玩家或 offset.sib。"
+    },
+    {
+      "Key": "CUTSCENE_Camera_Clip",
+      "Text": "相机裁剪"
+    },
+    {
+      "Key": "CUTSCENE_Camera_Clip_Summary",
+      "Text": "{0}，{1}帧，视口{2}度在播放头处"
+    },
+    {
+      "Key": "CUTSCENE_Camera_Format",
+      "Text": "格式"
+    },
+    {
+      "Key": "CUTSCENE_Camera_Format_Auto",
+      "Text": "自动（在公差范围内使用样条曲线）"
+    },
+    {
+      "Key": "CUTSCENE_Camera_Format_Spline",
+      "Text": "样条曲线"
+    },
+    {
+      "Key": "CUTSCENE_Camera_Format_Interleaved",
+      "Text": "交错式（未压缩）"
+    },
+    {
+      "Key": "CUTSCENE_Camera_Format_TT",
+      "Text": "在保存时，摄像机如何写入Havok文件中的剪辑。当摄像机保持在容差范围内时，自动写入样条线，否则每个帧都进行解压处理（在大型地图上，由于《艾尔登法环6》的特性，快速摄像机非常重要）。"
+    },
+    {
+      "Key": "CUTSCENE_Camera_Written",
+      "Text": "{0} 表示为 {1}：每个块 {2} 字节，{3} 帧，错误率为 {4:0.00}，容忍度为"
+    },
+    {
+      "Key": "CUTSCENE_Camera_Written_Interleaved",
+      "Text": "{0} 以交错格式写入：{1} 字节"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Mode",
+      "Text": "键"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Mode_Vanilla",
+      "Text": "无（游戏的相机）"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Mode_Offset",
+      "Text": "偏移（游戏相机上的修正）"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Mode_Keyed",
+      "Text": "关键帧（通过关键帧的曲线）"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Mode_TT",
+      "Text": "偏移键会添加到游戏自身的摄像机中，因此其细节（摇晃、微小移动）会保留。键控键则通过曲线来替代它。在两种方式之间切换可以清除键控。保存操作会将摄像机写入到Havok文件中，并将键控保存在项目的.smithbox/Cutscenes中。"
+    },
+    {
+      "Key": "CUTSCENE_Keys_No_Vanilla",
+      "Text": "该游戏没有此过场动画的副本，因此偏移键适用于读取时的项目相机，这可能已经包含了更早的烘焙数据。"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Convert",
+      "Text": "转换为键（每N帧一次）"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Convert_TT",
+      "Text": "用相机当前的运动替换关键帧：每 N 帧一个关键帧，并在最后一帧添加一个。然后切换到“关键帧”。"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Vanilla_Hint",
+      "Text": "此相机播放游戏自身的运动。选择“偏移”或“键控”来编辑它。"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Add",
+      "Text": "添加关键项"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Add_TT",
+      "Text": "在播放头添加一个关键帧，取自播放时的摄像机位置。"
+    },
+    {
+      "Key": "CUTSCENE_Keys_From_View",
+      "Text": "从视图设置关键帧"
+    },
+    {
+      "Key": "CUTSCENE_Keys_From_View_TT",
+      "Text": "在播放头添加一个与视口的位置、方向和视野相匹配的键。若要之后移动或旋转一个键，请在表格中选择它并使用视口工具。"
+    },
+    {
+      "Key": "CUTSCENE_Keys_From_View_Disabled_TT",
+      "Text": "关闭“查看透视图”，将视口移动到你想要的场景位置，然后添加该视图的关键帧。"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Delete",
+      "Text": "删除键"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Count",
+      "Text": "{0} 个关键帧"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Frame",
+      "Text": "框选"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Values",
+      "Text": "位置 旋转 视场角"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Interpolation",
+      "Text": "前往下一个"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Interpolation_TT",
+      "Text": "摄像机如何从一个键移动到下一个键：在周围的键之间使用平滑曲线，线性移动则直接前进，保持不动直到下一个键（即中断）。"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Interpolation_Smooth",
+      "Text": "平滑"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Interpolation_Linear",
+      "Text": "线性"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Interpolation_Hold",
+      "Text": "持有"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Key",
+      "Text": "在帧 {0} 处的关键点"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Key_Offset",
+      "Text": "在第 {0} 帧设置偏移关键帧"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Position",
+      "Text": "位置"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Position_TT",
+      "Text": "摄像机所在的位置，在其剪辑的自身空间内（剪辑的位置将其移入地图）。"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Position_Offset_TT",
+      "Text": "添加到游戏的摄像机所在位置，在其剪辑的专属空间内。"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Rotation",
+      "Text": "俯仰、偏航、翻滚"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Rotation_TT",
+      "Text": "度数。俯仰角度在地平线之上，偏航角度围绕切割线向上旋转（0角度沿+Z方向，90角度沿+X方向），滚动角度使视角倾斜。"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Rotation_Offset_TT",
+      "Text": "角度，围绕游戏相机自身的轴旋转：向上俯仰、侧偏偏航、围绕视角滚动。"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Fov",
+      "Text": "视场角（度）"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Fov_Offset",
+      "Text": "FOV 变化（°）"
+    },
+    {
+      "Key": "CUTSCENE_File_Repaired",
+      "Text": "之前的过场动画编辑器保存文件包含了加密的内容 {0}，游戏无法读取。已经解密了；请将过场动画保存为可读版本。"
+    },
+    {
+      "Key": "CUTSCENE_Keys_Load_Failed",
+      "Text": "相机按键在 {0} 无法读取。"
+    },
+    {
+      "Key": "CUTSCENE_Keys_No_Hkt",
+      "Text": "{0} 的相机键未被烘焙：过场动画没有这样的Havok文件。"
+    },
+    {
+      "Key": "CUTSCENE_Vanilla_Read_Failed",
+      "Text": "无法读取 {0} 的游戏副本，因此相机关键帧将应用到项目的副本。"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Unsaved",
+      "Text": "未保存的更改：文件>保存会将它们写入项目中。"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Add_Event",
+      "Text": "添加事件"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Add_Event_TT",
+      "Text": "在播放头添加任何类型的事件，基于项目过场动画中的事件。它会出现在所选事件的时间线上，或者如果没有选择事件的话，则出现在顶部。"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Add_Under",
+      "Text": "位于时间轴 {0} 下，第 {1} 帧"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Add_Root",
+      "Text": "在剪辑的顶端，在第 {0} 帧"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Templates_Reading",
+      "Text": "阅读项目的过场动画模板。"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Templates_None",
+      "Text": "没有模板。"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Template_TT",
+      "Text": "来自 {0}：{1}，{2} 个参数"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Duplicate",
+      "Text": "复制"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Duplicate_TT",
+      "Text": "将事件复制出来，并赋予一个新的ID，将其放在其旁边的一个独立的时间线上。它使用相同的资源。"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Duplicate_New_Resource",
+      "Text": "作为新资源进行复制"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Duplicate_New_Resource_TT",
+      "Text": "复制该事件及其资源，使副本独立（第二个字幕、灯光或音效）。不适用于模型、相机和动画，这些需要剪辑的Havok数据。"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Delete_TT",
+      "Text": "从其时间轴中移除事件。空时间轴会保留，因此其他时间轴的索引不会更改。"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Start",
+      "Text": "开始"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Duration",
+      "Text": "长度"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Frames_End",
+      "Text": "在 {0} 处结束"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Advanced",
+      "Text": "高级"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Unk18_TT",
+      "Text": "一对始终相等的未知值。对于模型、相机、偏移和动画，它们表示事件长度并随其变化。对于其他事件，它们通常为 101。"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Sequence",
+      "Text": "序列 {0}（组件 {1}）"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Key_Add",
+      "Text": "在播放头添加关键帧"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Key_Add_TT",
+      "Text": "在播放头的帧处添加一个键（从事件开始计数），其值为前一个键的值。"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Key_Delete_TT",
+      "Text": "移除此关键帧。序列至少保留一个关键帧。"
+    },
+    {
+      "Key": "CUTSCENE_Type_Unknown",
+      "Text": "输入 {0}"
+    },
+    {
+      "Key": "CUTSCENE_Type_1",
+      "Text": "模型"
+    },
+    {
+      "Key": "CUTSCENE_Type_3",
+      "Text": "摄像机"
+    },
+    {
+      "Key": "CUTSCENE_Type_15",
+      "Text": "渐隐"
+    },
+    {
+      "Key": "CUTSCENE_Type_16",
+      "Text": "淡出"
+    },
+    {
+      "Key": "CUTSCENE_Type_17",
+      "Text": "渐入/渐出"
+    },
+    {
+      "Key": "CUTSCENE_Type_27",
+      "Text": "字幕"
+    },
+    {
+      "Key": "CUTSCENE_Type_28",
+      "Text": "字幕（渐隐）"
+    },
+    {
+      "Key": "CUTSCENE_Type_31",
+      "Text": "手柄振动"
+    },
+    {
+      "Key": "CUTSCENE_Type_37",
+      "Text": "电影"
+    },
+    {
+      "Key": "CUTSCENE_Type_38",
+      "Text": "字幕控制"
+    },
+    {
+      "Key": "CUTSCENE_Type_39",
+      "Text": "字幕控制"
+    },
+    {
+      "Key": "CUTSCENE_Type_103",
+      "Text": "音效"
+    },
+    {
+      "Key": "CUTSCENE_Type_104",
+      "Text": "关闭地图音效"
+    },
+    {
+      "Key": "CUTSCENE_Type_135",
+      "Text": "声音"
+    },
+    {
+      "Key": "CUTSCENE_Type_141",
+      "Text": "背景音乐控制"
+    },
+    {
+      "Key": "CUTSCENE_Type_147",
+      "Text": "贴花"
+    },
+    {
+      "Key": "CUTSCENE_Type_148",
+      "Text": "音量雾效"
+    },
+    {
+      "Key": "CUTSCENE_Type_149",
+      "Text": "关闭体积雾（全部）"
+    },
+    {
+      "Key": "CUTSCENE_Type_150",
+      "Text": "音量模糊关闭"
+    },
+    {
+      "Key": "CUTSCENE_Type_151",
+      "Text": "地图风关"
+    },
+    {
+      "Key": "CUTSCENE_Type_167",
+      "Text": "绘制阿尔法"
+    },
+    {
+      "Key": "CUTSCENE_Type_170",
+      "Text": "材质参数"
+    },
+    {
+      "Key": "CUTSCENE_Type_175",
+      "Text": "幻影着色器"
+    },
+    {
+      "Key": "CUTSCENE_Type_177",
+      "Text": "网格遮罩"
+    },
+    {
+      "Key": "CUTSCENE_Type_178",
+      "Text": "隔间阴影"
+    },
+    {
+      "Key": "CUTSCENE_Type_179",
+      "Text": "布料状态"
+    },
+    {
+      "Key": "CUTSCENE_Type_180",
+      "Text": "湿材质"
+    },
+    {
+      "Key": "CUTSCENE_Type_181",
+      "Text": "网格遮罩（通过ID）"
+    },
+    {
+      "Key": "CUTSCENE_Type_187",
+      "Text": "假光颜色"
+    },
+    {
+      "Key": "CUTSCENE_Type_188",
+      "Text": "材质扩展参数"
+    },
+    {
+      "Key": "CUTSCENE_Type_189",
+      "Text": "顶点动画纹理"
+    },
+    {
+      "Key": "CUTSCENE_Type_190",
+      "Text": "顶点动画"
+    },
+    {
+      "Key": "CUTSCENE_Type_191",
+      "Text": "关闭光线追踪"
+    },
+    {
+      "Key": "CUTSCENE_Type_192",
+      "Text": "光线追踪剔除"
+    },
+    {
+      "Key": "CUTSCENE_Type_197",
+      "Text": "Gparam（全部）"
+    },
+    {
+      "Key": "CUTSCENE_Type_198",
+      "Text": "灯光设置（全部）"
+    },
+    {
+      "Key": "CUTSCENE_Type_199",
+      "Text": "灯光设置（模型）"
+    },
+    {
+      "Key": "CUTSCENE_Type_200",
+      "Text": "阴影设置"
+    },
+    {
+      "Key": "CUTSCENE_Type_201",
+      "Text": "色调映射设置"
+    },
+    {
+      "Key": "CUTSCENE_Type_202",
+      "Text": "镜头模拟设置"
+    },
+    {
+      "Key": "CUTSCENE_Type_203",
+      "Text": "Bloom 设置"
+    },
+    {
+      "Key": "CUTSCENE_Type_205",
+      "Text": "光束设置"
+    },
+    {
+      "Key": "CUTSCENE_Type_206",
+      "Text": "反馈模糊设置"
+    },
+    {
+      "Key": "CUTSCENE_Type_209",
+      "Text": "SSAO 设置"
+    },
+    {
+      "Key": "CUTSCENE_Type_212",
+      "Text": "体积雾设置"
+    },
+    {
+      "Key": "CUTSCENE_Type_213",
+      "Text": "光线追踪设置"
+    },
+    {
+      "Key": "CUTSCENE_Type_232",
+      "Text": "地图灯光关闭（全部）"
+    },
+    {
+      "Key": "CUTSCENE_Type_233",
+      "Text": "地图灯关闭"
+    },
+    {
+      "Key": "CUTSCENE_Type_234",
+      "Text": "环境地图比例"
+    },
+    {
+      "Key": "CUTSCENE_Type_237",
+      "Text": "命中部件"
+    },
+    {
+      "Key": "CUTSCENE_Type_238",
+      "Text": "隐藏附近的草"
+    },
+    {
+      "Key": "CUTSCENE_Type_239",
+      "Text": "游戏内绘图参数"
+    },
+    {
+      "Key": "CUTSCENE_Type_243",
+      "Text": "点光源"
+    },
+    {
+      "Key": "CUTSCENE_Type_244",
+      "Text": "聚光灯"
+    },
+    {
+      "Key": "CUTSCENE_Type_245",
+      "Text": "景深"
+    },
+    {
+      "Key": "CUTSCENE_Type_265",
+      "Text": "偏移 (.sib)"
+    },
+    {
+      "Key": "CUTSCENE_Type_266",
+      "Text": "动画（.HKT）"
+    },
+    {
+      "Key": "CUTSCENE_Link_Param_Named",
+      "Text": "{0} {1}：{2}"
+    },
+    {
+      "Key": "CUTSCENE_Link_Param_Row",
+      "Text": "{0} {1}"
+    },
+    {
+      "Key": "CUTSCENE_Link_Param_Missing",
+      "Text": "{0} 没有行 {1}"
+    },
+    {
+      "Key": "CUTSCENE_Link_Go_Param",
+      "Text": "转到 {0}"
+    },
+    {
+      "Key": "CUTSCENE_Link_Go_Param_New_View",
+      "Text": "在新视图中转到 {0}"
+    },
+    {
+      "Key": "CUTSCENE_Link_Text_Empty",
+      "Text": "（无字幕文本）"
+    },
+    {
+      "Key": "CUTSCENE_Link_Go_Text",
+      "Text": "转到文本输入 {0}"
+    },
+    {
+      "Key": "CUTSCENE_Link_Effect",
+      "Text": "效果 {0}"
+    },
+    {
+      "Key": "CUTSCENE_Link_Go_Effect",
+      "Text": "在FX编辑器中生效 {0}"
+    },
+    {
+      "Key": "CUTSCENE_Link_Flag",
+      "Text": "事件标志 {0}"
+    },
+    {
+      "Key": "CUTSCENE_Link_Go_Flag",
+      "Text": "在 EMEVD 编辑器中搜索事件标志 {0}"
+    },
+    {
+      "Key": "CUTSCENE_Link_Gparam_Group",
+      "Text": "{0}.gparam, {1}, ID {2} ({3} 个字段)"
+    },
+    {
+      "Key": "CUTSCENE_Link_Gparam_File",
+      "Text": "{0}.gparam，ID {1}（分为{2}组）"
+    },
+    {
+      "Key": "CUTSCENE_Link_Gparam_No_Id",
+      "Text": "{0}.gparam {1} 没有 ID {2}"
+    },
+    {
+      "Key": "CUTSCENE_Link_Gparam_No_Group",
+      "Text": "{0}.gparam 没有适用于 {1} 的组"
+    },
+    {
+      "Key": "CUTSCENE_Link_Gparam_No_File",
+      "Text": "该项目没有{0}.gparam"
+    },
+    {
+      "Key": "CUTSCENE_Link_Gparam_No_Data",
+      "Text": "打开图形参数编辑器查看 {0}.gparam 包含的内容"
+    },
+    {
+      "Key": "CUTSCENE_Link_Gparam_Bank_Unknown",
+      "Text": "库 {0}：不是已知的 GPARAM（0 是过场自身的，1 是其地图的）"
+    },
+    {
+      "Key": "CUTSCENE_Link_Go_Gparam_Value",
+      "Text": "前往 {0}.gparam，{1}，ID {2}"
+    },
+    {
+      "Key": "CUTSCENE_Link_Go_Gparam",
+      "Text": "前往 {0}.gparam {1}"
+    },
+    {
+      "Key": "CUTSCENE_Link_Map",
+      "Text": "地图 {0}"
+    },
+    {
+      "Key": "CUTSCENE_Link_Map_Named",
+      "Text": "地图 {0}：{1}"
+    },
+    {
+      "Key": "CUTSCENE_Link_Go_Map",
+      "Text": "在地图编辑器中加载 {0}"
+    },
+    {
+      "Key": "CUTSCENE_Link_Menu_Hint",
+      "Text": "右键点击进入编辑器进行编辑。"
+    },
+    {
+      "Key": "CUTSCENE_Link_Sound",
+      "Text": "声音 {0}"
+    },
+    {
+      "Key": "CUTSCENE_Link_Sound_Named",
+      "Text": "声音 {0}：{1}"
+    },
+    {
+      "Key": "CUTSCENE_Link_Sound_Event",
+      "Text": "{0}"
+    },
+    {
+      "Key": "CUTSCENE_Link_Sound_Missing",
+      "Text": "声音 {0}：未找到声音事件"
+    },
+    {
+      "Key": "CUTSCENE_Link_Sound_Indexing",
+      "Text": "声音 {0}（正在索引声音库...）"
+    },
+    {
+      "Key": "CUTSCENE_Link_Voice",
+      "Text": "语音（{0}）：{1}"
+    },
+    {
+      "Key": "CUTSCENE_Voice_Log",
+      "Text": "字幕语音：TalkParam {0} {1} = {2} -> {3}"
+    },
+    {
+      "Key": "CUTSCENE_Voice_Log_No_Event",
+      "Text": "无（v）声音事件（也不在另一个字母下）"
+    },
+    {
+      "Key": "CUTSCENE_Sound_Log_Missing",
+      "Text": "过场动画声音：{1}{0} 没有声音事件（也不在另一个字母以下）"
+    },
+    {
+      "Key": "CUTSCENE_Voice_Log_Indexing",
+      "Text": "声音索引仍在构建中"
+    },
+    {
+      "Key": "CUTSCENE_Link_Sound_Hint",
+      "Text": "右键点击即可播放，或者进入声音编辑器进行编辑。按Ctrl键加点击即可进入。"
+    },
+    {
+      "Key": "CUTSCENE_Menu_New_TT",
+      "Text": "创建一个过场动画，其中一个空过场位于所选过场旁边（相同的文件夹、绑定和MQB版本）。该过场动画在保存时写入到项目中。"
+    },
+    {
+      "Key": "CUTSCENE_File_New",
+      "Text": "新过场动画"
+    },
+    {
+      "Key": "CUTSCENE_File_New_Starter",
+      "Text": "新建起始过场动画"
+    },
+    {
+      "Key": "CUTSCENE_File_New_Starter_TT",
+      "Text": "创建一个过场动画，其中一个片段已准备好播放：从你选择的游戏中选取的玩家和一台摄像机，其他所有内容都保留不显示。该动画被写入到保存的项目中。"
+    },
+    {
+      "Key": "CUTSCENE_File_New_TT2",
+      "Text": "创建一个过场动画，其中一个空帧位于这个帧旁边（同一文件夹、绑定和MQB版本）。该过场动画在保存时写入到项目中。"
+    },
+    {
+      "Key": "CUTSCENE_File_Rename",
+      "Text": "重命名"
+    },
+    {
+      "Key": "CUTSCENE_File_Rename_TT",
+      "Text": "重命名此过场动画（其ID）。其绑定器、MQB名称和HKT路径已更新。如果游戏仍有旧名称的过场动画，该动画将再次出现。保存时，旧名称的项目文件会被移动到项目的备份文件夹中。"
+    },
+    {
+      "Key": "CUTSCENE_File_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "CUTSCENE_File_Delete_New_TT",
+      "Text": "移除此新建且未保存的过场动画。"
+    },
+    {
+      "Key": "CUTSCENE_File_Delete_Revert_TT",
+      "Text": "恢复到游戏的过场动画。在保存时，项目的副本会被移动到项目的备份文件夹中。"
+    },
+    {
+      "Key": "CUTSCENE_File_Delete_Project_TT",
+      "Text": "移除这个只有项目才有的过场动画。保存时，其文件会被移动到项目的备份文件夹中。"
+    },
+    {
+      "Key": "CUTSCENE_File_Delete_Vanilla_Refused",
+      "Text": "只有游戏有这个过场动画，所以项目没有什么需要删除的。"
+    },
+    {
+      "Key": "CUTSCENE_File_Pending_Revert",
+      "Text": "此过场动画在保存时会还原为游戏版本。请先撤销删除。"
+    },
+    {
+      "Key": "CUTSCENE_File_Copy",
+      "Text": "复制"
+    },
+    {
+      "Key": "CUTSCENE_File_Copy_TT",
+      "Text": "复制此过场动画，然后将其作为新动画粘贴，并另命名。"
+    },
+    {
+      "Key": "CUTSCENE_File_Paste",
+      "Text": "粘贴"
+    },
+    {
+      "Key": "CUTSCENE_File_Paste_TT",
+      "Text": "以新名称复制 {0}，保留其未保存的编辑内容和摄像机键。"
+    },
+    {
+      "Key": "CUTSCENE_File_Paste_None_TT",
+      "Text": "先复制一个过场动画。"
+    },
+    {
+      "Key": "CUTSCENE_File_Copy_Name",
+      "Text": "复制名称"
+    },
+    {
+      "Key": "CUTSCENE_File_Copied",
+      "Text": "[过场编辑器] 已复制 {0}。"
+    },
+    {
+      "Key": "CUTSCENE_File_New_TT",
+      "Text": "新：在保存时写入到项目中。"
+    },
+    {
+      "Key": "CUTSCENE_File_Reverting_TT",
+      "Text": "已删除：保存时返回游戏的过场动画。"
+    },
+    {
+      "Key": "CUTSCENE_File_No_Change",
+      "Text": "过场动画已经有了那个名字。"
+    },
+    {
+      "Key": "CUTSCENE_File_Name_Shape",
+      "Text": "{0}：过场动画的名称即其 ID，格式为 sAA_BB_CCCC（s10_00_0020 作为过场动画 10000020 播放）。"
+    },
+    {
+      "Key": "CUTSCENE_File_Name_Taken",
+      "Text": "{0}：该项目或游戏已经有一个名为该名称的过场动画。"
+    },
+    {
+      "Key": "CUTSCENE_File_Template_Failed",
+      "Text": "[过场动画编辑器]无法读取{0}以从中创建新的过场动画。"
+    },
+    {
+      "Key": "CUTSCENE_File_Not_Loaded",
+      "Text": "[过场动画编辑器] {0} 无法读取。"
+    },
+    {
+      "Key": "CUTSCENE_File_Copy_Failed",
+      "Text": "[过场编辑器] 无法复制 {0}。"
+    },
+    {
+      "Key": "CUTSCENE_File_Moved_To_Backup",
+      "Text": "[过场动画编辑器] 将 {0} 移动到 {1}。"
+    },
+    {
+      "Key": "CUTSCENE_File_Move_To_Backup_Failed",
+      "Text": "[过场动画编辑器] 未能将 {0} 移动到项目的备份文件夹中。"
+    },
+    {
+      "Key": "CUTSCENE_Cut_Add",
+      "Text": "添加切割后"
+    },
+    {
+      "Key": "CUTSCENE_Cut_Add_TT",
+      "Text": "在此过场之后添加一个空的 5 秒过场。"
+    },
+    {
+      "Key": "CUTSCENE_Cut_Add_Starter",
+      "Text": "添加启动剪辑后"
+    },
+    {
+      "Key": "CUTSCENE_Cut_Add_Starter_TT",
+      "Text": "添加一个准备在此之后播放的片段：由你选择的游戏片段中的角色和一台摄像机组成，其他所有内容保持不变。"
+    },
+    {
+      "Key": "CUTSCENE_Starter_From",
+      "Text": "从...开始"
+    },
+    {
+      "Key": "CUTSCENE_Starter_From_TT",
+      "Text": "显示玩家和单个相机的游戏过场，其他角色最少的排在前面。新过场保留此过场的定位、相机运动和玩家动画：之后可移动它并为相机设置关键帧。"
+    },
+    {
+      "Key": "CUTSCENE_Starter_Source",
+      "Text": "{0} {1} ({2} 因素、{3} 状态、{4} 其他参与者)"
+    },
+    {
+      "Key": "CUTSCENE_Starter_Reading",
+      "Text": "寻找与玩家和相机相关的剪辑..."
+    },
+    {
+      "Key": "CUTSCENE_Starter_None",
+      "Text": "此项目中没有切割，会向玩家展示一个且仅一个摄像机。"
+    },
+    {
+      "Key": "CUTSCENE_Starter_Source_Missing",
+      "Text": "[过场编辑器] 无法从 {0} {1} 创建起始过场：它缺失、无法读取，或不再显示玩家和单个相机。"
+    },
+    {
+      "Key": "CUTSCENE_Name_Starter_File",
+      "Text": "新的过场动画，包含启动动画，旁边是{0}"
+    },
+    {
+      "Key": "CUTSCENE_Name_Starter_Cut",
+      "Text": "在 {0} 之后是新的入门套装"
+    },
+    {
+      "Key": "CUTSCENE_Cut_Rename",
+      "Text": "重命名"
+    },
+    {
+      "Key": "CUTSCENE_Cut_Rename_TT",
+      "Text": "重新命名此剪辑。其Havok文件夹、HKT路径和摄像机键已更新。"
+    },
+    {
+      "Key": "CUTSCENE_Cut_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "CUTSCENE_Cut_Delete_TT",
+      "Text": "移除此过场、其 Havok 文件以及任何未被其他过场使用的资源。"
+    },
+    {
+      "Key": "CUTSCENE_Cut_Delete_Last_Refused",
+      "Text": "过场动画至少保留了一个片段。"
+    },
+    {
+      "Key": "CUTSCENE_Cut_Copy",
+      "Text": "复制"
+    },
+    {
+      "Key": "CUTSCENE_Cut_Copy_TT",
+      "Text": "将此片段的当前状态复制，包括其资源、Havok文件以及摄像机键，以便粘贴到任何过场动画中。"
+    },
+    {
+      "Key": "CUTSCENE_Cut_Paste",
+      "Text": "粘贴在之后"
+    },
+    {
+      "Key": "CUTSCENE_Cut_Paste_TT",
+      "Text": "将 {1} 的 {0} 粘贴到此过场之后，并使用新名称。其演员、相机和 HKT 将成为新资源，其事件将获得新 ID。"
+    },
+    {
+      "Key": "CUTSCENE_Cut_Paste_None_TT",
+      "Text": "先复制一个剪辑。"
+    },
+    {
+      "Key": "CUTSCENE_Cut_Copied",
+      "Text": "[过场动画编辑器] 复制了 {0} 的 {1}。"
+    },
+    {
+      "Key": "CUTSCENE_Cut_Name_Shape",
+      "Text": "{0}：一个切割被命名为cutNNNN（cut0010）。"
+    },
+    {
+      "Key": "CUTSCENE_Cut_Name_Taken",
+      "Text": "{0}：此过场动画已包含同名的过场或 Havok 文件夹。"
+    },
+    {
+      "Key": "CUTSCENE_Cut_Paste_Framerate",
+      "Text": "[过场动画编辑器] 粘贴的过场动画在 {0} 帧每秒完成；{2} 个游戏在 {1} 帧每秒运行。"
+    },
+    {
+      "Key": "CUTSCENE_Name_New_File",
+      "Text": "{0} 旁边的新过场动画"
+    },
+    {
+      "Key": "CUTSCENE_Name_Rename_File",
+      "Text": "重命名 {0}"
+    },
+    {
+      "Key": "CUTSCENE_Name_Paste_File",
+      "Text": "将 {0} 的副本粘贴为"
+    },
+    {
+      "Key": "CUTSCENE_Name_New_Cut",
+      "Text": "在 {0} 之后的新剪辑"
+    },
+    {
+      "Key": "CUTSCENE_Name_Rename_Cut",
+      "Text": "重命名 {0}"
+    },
+    {
+      "Key": "CUTSCENE_Name_Paste_Cut",
+      "Text": "在{2}之后粘贴{1}中的{0}"
+    },
+    {
+      "Key": "CUTSCENE_Name_Id",
+      "Text": "过场动画 ID {0}"
+    },
+    {
+      "Key": "CUTSCENE_Name_Create",
+      "Text": "创建"
+    },
+    {
+      "Key": "CUTSCENE_Name_Rename",
+      "Text": "重命名"
+    },
+    {
+      "Key": "CUTSCENE_Name_Paste",
+      "Text": "粘贴"
+    },
+    {
+      "Key": "CUTSCENE_Name_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Play_TT",
+      "Text": "播放播放头中的片段。"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Pause_TT",
+      "Text": "在当前帧暂停播放。"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Restart_TT",
+      "Text": "返回到剪辑的第一帧。"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Step_Back_TT",
+      "Text": "返回上一帧。"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Step_Forward_TT",
+      "Text": "向前移动一个帧。"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Loop_TT",
+      "Text": "播放到达结尾时重新开始该切割。"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Reset_Speed",
+      "Text": "将速度重置为1倍"
+    },
+    {
+      "Key": "CUTSCENE_Timeline_Reset_Speed_TT",
+      "Text": "以正常速度再次播放剪辑。"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Deselect",
+      "Text": "回到切割处"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Deselect_TT",
+      "Text": "取消选择该事件或放置，然后在此处再次显示整个切割。"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Name_Display",
+      "Text": "名称显示"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Name_Display_Internal_TT",
+      "Text": "按游戏文件中使用的名称显示参数。"
+    },
+    {
+      "Key": "CUTSCENE_Properties_Name_Display_Community_TT",
+      "Text": "根据它们的社区名称显示参数，如果有的话。"
+    },
+    {
+      "Key": "CUTSCENE_Clip_Header",
+      "Text": "录制片段"
+    },
+    {
+      "Key": "CUTSCENE_Clip_None",
+      "Text": "该游戏未录制任何相机裁剪片段。请在地图编辑器中通过“工具”>“录制相机”进行录制。"
+    },
+    {
+      "Key": "CUTSCENE_Clip_Refresh",
+      "Text": "刷新"
+    },
+    {
+      "Key": "CUTSCENE_Clip_Refresh_TT",
+      "Text": "再次阅读片段文件夹，以获取自那时以来录制的片段。"
+    },
+    {
+      "Key": "CUTSCENE_Clip_Clip",
+      "Text": "片段"
+    },
+    {
+      "Key": "CUTSCENE_Clip_Clip_TT",
+      "Text": "在地图编辑器中录制的相机裁剪片段（工具 > 录制相机）。这些片段由该游戏的每个项目共享。"
+    },
+    {
+      "Key": "CUTSCENE_Clip_Choose",
+      "Text": "选择片段"
+    },
+    {
+      "Key": "CUTSCENE_Clip_Label",
+      "Text": "{0}（{1}秒）"
+    },
+    {
+      "Key": "CUTSCENE_Clip_Label_Map",
+      "Text": "{0}（{1}秒，{2}）"
+    },
+    {
+      "Key": "CUTSCENE_Clip_Start",
+      "Text": "起始帧"
+    },
+    {
+      "Key": "CUTSCENE_Clip_Start_TT",
+      "Text": "剪辑的帧定位于片段开始的位置。在此之前，摄像机保持片段的第一视图。"
+    },
+    {
+      "Key": "CUTSCENE_Clip_Start_Playhead",
+      "Text": "播放头"
+    },
+    {
+      "Key": "CUTSCENE_Clip_Start_Playhead_TT",
+      "Text": "在播放头的帧处开始片段。"
+    },
+    {
+      "Key": "CUTSCENE_Clip_Key_Step",
+      "Text": "关键每个"
+    },
+    {
+      "Key": "CUTSCENE_Clip_Key_Step_TT",
+      "Text": "每这么多帧切换一次摄像机键，且帧与帧之间呈平滑曲线。0表示每个记录的样本大约有一个摄像机键切换。"
+    },
+    {
+      "Key": "CUTSCENE_Clip_Fit",
+      "Text": "适配切割"
+    },
+    {
+      "Key": "CUTSCENE_Clip_Fit_TT",
+      "Text": "加快片段速度或减慢速度，使其在剪辑的最后一帧结束。关闭时，以录制时的速度播放。"
+    },
+    {
+      "Key": "CUTSCENE_Clip_Too_Long",
+      "Text": "片段长度为 {0} 帧，但切割中仅剩 {1} 帧：其末尾会被截断。开启“适配切割”以保留全部内容。"
+    },
+    {
+      "Key": "CUTSCENE_Clip_Too_Short",
+      "Text": "片段长度为 {0} 帧，剩余 {1} 帧未处理：摄像机会保持最后视图直到结尾。"
+    },
+    {
+      "Key": "CUTSCENE_Clip_Other_Map",
+      "Text": "片段在 {0} 录制，但过场动画在 {1} 显示：摄像机将在其他地方。"
+    },
+    {
+      "Key": "CUTSCENE_Clip_Apply",
+      "Text": "应用片段"
+    },
+    {
+      "Key": "CUTSCENE_Clip_Apply_TT",
+      "Text": "将摄像机的关键帧替换为该片段，并将摄像机切换为关键帧模式。片段的地图位置会转换到切割自身的空间中，并使用其视野。保存时会写入切割的动画中。可撤销。"
+    },
+    {
+      "Key": "CUTSCENE_Clip_Applied",
+      "Text": "应用了 {0}：{1} 个键，帧数从 {2} 到 {3}。"
+    },
+    {
+      "Key": "CUTSCENE_Clip_Applied_Truncated",
+      "Text": "应用了 {0}：{1} 个键，帧数从 {2} 到 {3}。片段的其余部分运行到了裁剪结束之后，因此被遗漏了。"
+    },
+    {
+      "Key": "CUTSCENE_Length_Title",
+      "Text": "更改长度"
+    },
+    {
+      "Key": "CUTSCENE_Length_Change",
+      "Text": "更改长度..."
+    },
+    {
+      "Key": "CUTSCENE_Length_Change_TT",
+      "Text": "将此切割加长或缩短。其事件、关键帧和动画会跟随新的结尾。"
+    },
+    {
+      "Key": "CUTSCENE_Length_Current",
+      "Text": "{0}：{1}帧（0到{2}），{3}秒"
+    },
+    {
+      "Key": "CUTSCENE_Length_Current_Short",
+      "Text": "长度：{0}帧（0到{1}），{2}秒"
+    },
+    {
+      "Key": "CUTSCENE_Length_Frames",
+      "Text": "帧"
+    },
+    {
+      "Key": "CUTSCENE_Length_Frames_TT",
+      "Text": "新长度以帧数表示，从第0帧开始计数。至少2帧。"
+    },
+    {
+      "Key": "CUTSCENE_Length_Seconds",
+      "Text": "秒数"
+    },
+    {
+      "Key": "CUTSCENE_Length_Seconds_TT",
+      "Text": "新的长度以秒为单位，从第一帧到最后一帧。"
+    },
+    {
+      "Key": "CUTSCENE_Length_Mode_Hold",
+      "Text": "持有"
+    },
+    {
+      "Key": "CUTSCENE_Length_Mode_Hold_TT",
+      "Text": "动画以正常速度播放。当动画较长时，会停留在最后一个姿势；当动画较短时，结尾会被切掉。"
+    },
+    {
+      "Key": "CUTSCENE_Length_Mode_Loop",
+      "Text": "循环"
+    },
+    {
+      "Key": "CUTSCENE_Length_Mode_Loop_TT",
+      "Text": "动画以正常速度播放。当动画较长时，会从开头重新开始；当动画较短时，会截短到结尾。"
+    },
+    {
+      "Key": "CUTSCENE_Length_Mode_Stretch",
+      "Text": "拉伸"
+    },
+    {
+      "Key": "CUTSCENE_Length_Mode_Stretch_TT",
+      "Text": "动画、事件和键的播放速度被放慢或加快以适应新长度。"
+    },
+    {
+      "Key": "CUTSCENE_Length_No_Change",
+      "Text": "与现在的长度相同。"
+    },
+    {
+      "Key": "CUTSCENE_Length_Preview_Extended",
+      "Text": "{0} 个事件遵循新的结束。"
+    },
+    {
+      "Key": "CUTSCENE_Length_Preview_Trimmed",
+      "Text": "{0} 个事件被缩短，以结束剪辑。"
+    },
+    {
+      "Key": "CUTSCENE_Length_Preview_Removed",
+      "Text": "{0} 事件将在新结束之后开始，并将被移除："
+    },
+    {
+      "Key": "CUTSCENE_Length_Preview_Event",
+      "Text": "{0}（事件{1}），帧{2}到{3}"
+    },
+    {
+      "Key": "CUTSCENE_Length_Preview_More",
+      "Text": "……以及{0}更多"
+    },
+    {
+      "Key": "CUTSCENE_Length_Preview_Keys",
+      "Text": "{0} 键中超过新结束位置的将被移除。"
+    },
+    {
+      "Key": "CUTSCENE_Length_Preview_Camera_Keys",
+      "Text": "{0} 摄像机键在新的末端之后被移除。"
+    },
+    {
+      "Key": "CUTSCENE_Length_Preview_Havok",
+      "Text": "{0}动画文件的动画效果已重写。这可能需要几秒钟时间。"
+    },
+    {
+      "Key": "CUTSCENE_Length_Preview_No_Havok",
+      "Text": "此切割没有动画文件：只有其事件发生变化。"
+    },
+    {
+      "Key": "CUTSCENE_Length_Encoding",
+      "Text": "重写动画效果..."
+    },
+    {
+      "Key": "CUTSCENE_Length_Failed",
+      "Text": "长度无法更改：{0}"
+    },
+    {
+      "Key": "CUTSCENE_Length_Changed_Meanwhile",
+      "Text": "在重写动画期间切割发生了变化。请再次点击应用。"
+    },
+    {
+      "Key": "CUTSCENE_Length_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "CUTSCENE_Length_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "CUTSCENE_Length_Applied",
+      "Text": "{0} {1}：长度 {2} -> {3} 帧（{4}）：{5} 个事件延长，{6} 个被中断，{7} 个被移除，{8} 个动画文件被重写。"
+    },
+    {
+      "Key": "CUTSCENE_Length_Drag_TT",
+      "Text": "剪辑的结尾。拖动以更改其长度。"
+    },
+    {
+      "Key": "CUTSCENE_Length_Drag_Frames",
+      "Text": "{0} 帧（{1} 秒），现在 {2}"
+    }
+  ]
+}

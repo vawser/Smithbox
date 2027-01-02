@@ -1,0 +1,176 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_CameraRecord_Header",
+      "Text": "录制摄像机"
+    },
+    {
+      "Key": "MAP_CameraRecord_Description",
+      "Text": "在飞行时记录视口摄像机，以便在过场动画编辑器中用作摄像机移动。打开记录模式，然后按快捷键开始剪辑，再次按快捷键停止。剪辑保存在 Smithbox 文件夹中，因此这款游戏的每个项目都可以使用它们。"
+    },
+    {
+      "Key": "MAP_CameraRecord_Record_Header",
+      "Text": "记录"
+    },
+    {
+      "Key": "MAP_CameraRecord_Record_Header_TT",
+      "Text": "开启记录模式，查看当前片段的状态。"
+    },
+    {
+      "Key": "MAP_CameraRecord_Record_Mode",
+      "Text": "记录模式"
+    },
+    {
+      "Key": "MAP_CameraRecord_Record_Mode_TT",
+      "Text": "开启时，{0}开始录制视口摄像机，再次按下它会停止并保存片段。在录制过程中关闭此功能可以保存片段。"
+    },
+    {
+      "Key": "MAP_CameraRecord_Overlay_Ready",
+      "Text": "记录模式：按 {0} 开始"
+    },
+    {
+      "Key": "MAP_CameraRecord_Overlay_Recording",
+      "Text": "正在录制 {0} 秒：按 {1} 停止"
+    },
+    {
+      "Key": "MAP_CameraRecord_Status_No_Viewport",
+      "Text": "没有可用于记录的视口。"
+    },
+    {
+      "Key": "MAP_CameraRecord_Status_Recording",
+      "Text": "录制中。"
+    },
+    {
+      "Key": "MAP_CameraRecord_Status_Not_Perspective",
+      "Text": "录制时，视口不是处于透视视图：片段记录的是摄像机的位置，而不是正字法视图的样子。"
+    },
+    {
+      "Key": "MAP_CameraRecord_Status_Recording_Time",
+      "Text": "录制：{0}秒，{1}个样本。"
+    },
+    {
+      "Key": "MAP_CameraRecord_Status_Too_Short",
+      "Text": "片段太短，无法保留。"
+    },
+    {
+      "Key": "MAP_CameraRecord_Status_Saved",
+      "Text": "保存的片段 {0}：{1} 秒，{2} 个样本。"
+    },
+    {
+      "Key": "MAP_CameraRecord_Status_Map_Not_Loaded",
+      "Text": "片段在 {0} 上录制，但并未加载：播放时就像那个地图位于世界的原点一样。"
+    },
+    {
+      "Key": "MAP_CameraRecord_Settings_Header",
+      "Text": "设置"
+    },
+    {
+      "Key": "MAP_CameraRecord_Settings_Header_TT",
+      "Text": "片段如何录制。这些适用于下一个片段。"
+    },
+    {
+      "Key": "MAP_CameraRecord_Capture_Rate_Format",
+      "Text": "%.0f 样本每秒"
+    },
+    {
+      "Key": "MAP_CameraRecord_Capture_Rate_TT",
+      "Text": "摄像机位置和朝向被记录的频率。过场动画以每秒30帧运行，因此保持30帧不变；较低的频率会减少摄像机关键帧的数量，并使其之间的过渡更加平滑。每个抽取帧最多取一个样本。"
+    },
+    {
+      "Key": "MAP_CameraRecord_Auto_Smooth",
+      "Text": "自动平滑"
+    },
+    {
+      "Key": "MAP_CameraRecord_Auto_Smooth_TT",
+      "Text": "在保存剪辑时使其平滑，以消除手动飞行时的微小抖动。开始和结束位置保持不变。"
+    },
+    {
+      "Key": "MAP_CameraRecord_Smooth_Seconds_Format",
+      "Text": "在 %.2f 秒内平滑处理"
+    },
+    {
+      "Key": "MAP_CameraRecord_Smooth_Seconds_TT",
+      "Text": "每个样本的平均时间是多少。时间越长越流畅，但可以快速完成转弯。"
+    },
+    {
+      "Key": "MAP_CameraRecord_Clips_Header",
+      "Text": "片段"
+    },
+    {
+      "Key": "MAP_CameraRecord_Clips_Header_TT",
+      "Text": "为这款游戏录制的片段，最新优先。它们保存在：\n{0}"
+    },
+    {
+      "Key": "MAP_CameraRecord_No_Clips",
+      "Text": "该游戏尚未录制任何片段。"
+    },
+    {
+      "Key": "MAP_CameraRecord_Refresh",
+      "Text": "刷新"
+    },
+    {
+      "Key": "MAP_CameraRecord_Refresh_TT",
+      "Text": "再次阅读片段文件夹，以获取在 Smithbox 之外添加或移除的片段。"
+    },
+    {
+      "Key": "MAP_CameraRecord_Stop_Playback",
+      "Text": "停止播放"
+    },
+    {
+      "Key": "MAP_CameraRecord_Column_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "MAP_CameraRecord_Column_Length",
+      "Text": "长度"
+    },
+    {
+      "Key": "MAP_CameraRecord_Clip_TT",
+      "Text": "地图：{0}\n录制：{1}\n速率：每秒 {2} 个样本，{3} 个样本\n平滑处理过：{4}秒"
+    },
+    {
+      "Key": "MAP_CameraRecord_Play",
+      "Text": "播放"
+    },
+    {
+      "Key": "MAP_CameraRecord_Stop",
+      "Text": "停止"
+    },
+    {
+      "Key": "MAP_CameraRecord_Play_TT",
+      "Text": "将视口摄像机沿片段移动，以进行检查。在播放时不能移动摄像机。"
+    },
+    {
+      "Key": "MAP_CameraRecord_Rename",
+      "Text": "重命名"
+    },
+    {
+      "Key": "MAP_CameraRecord_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "MAP_CameraRecord_Delete_Confirm",
+      "Text": "确认"
+    },
+    {
+      "Key": "MAP_CameraRecord_Delete_TT",
+      "Text": "删除剪辑的文件。再次点击确认。"
+    },
+    {
+      "Key": "CAMERA_CLIP_Load_Failed",
+      "Text": "无法读取相机裁剪 {0}。"
+    },
+    {
+      "Key": "CAMERA_CLIP_Save_Failed",
+      "Text": "无法保存相机裁剪 {0}。"
+    },
+    {
+      "Key": "CAMERA_CLIP_Delete_Failed",
+      "Text": "无法删除相机裁剪 {0}。"
+    },
+    {
+      "Key": "CAMERA_CLIP_Rename_Taken",
+      "Text": "名为{0}的相机裁剪已存在。"
+    }
+  ]
+}

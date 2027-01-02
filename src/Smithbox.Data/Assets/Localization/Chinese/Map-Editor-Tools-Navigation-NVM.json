@@ -1,0 +1,968 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Navigation_Nvm_Description",
+      "Text": "查看、编辑和检查加载的《恶魔之魂》或《黑暗之魂》地图的导航数据：每个MSB导航网格部分加载的NVM导航网格，MCP房间（每个部分一个），以及MCG图，其节点在导航网格的入口三角形处连接。从叠加选项卡开始，它会在视口中绘制这些导航网格；编辑选项卡则针对其绘制的内容进行操作。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_No_Binder",
+      "Text": "地图 {0} 没有 NVM 绑定器（.nvmbnd），因此没有可显示或编辑的导航数据。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Overlay_Show_TT",
+      "Text": "在地图上绘制地图的NVM三角形（按旗帜颜色区分）、门和实体三角形、MCP房间以及MCG图。标签的视口模式会影响所绘制的内容。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Tab_Flags",
+      "Text": "标志"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Tab_Entities",
+      "Text": "实体"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Tab_Graph",
+      "Text": "图表"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Tab_Overlay_Help",
+      "Text": "叠加层绘制的内容。三角形的每种标志组合都有独立颜色，列于“三角形标志”下。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Tab_Flags_Help",
+      "Text": "选择三角形并绘制它们的旗帜（AI如何对待它们）。每次绘画操作都是一次可撤销的编辑。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Tab_Entities_Help",
+      "Text": "所选三角形的导航网格实体：事件脚本可以通过实体ID禁用的一组三角形。选择三角形以选择导航网格。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Tab_Graph_Help",
+      "Text": "AI用于规划长路线的MCG图：节点位于导航网格之间的门三角形上，边连接不同房间节点之间的成本。还显示了所选导航网格的MCP房间。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Tab_Edit_Help",
+      "Text": "用笔刷移动 NVM 顶点。提交会重建每个编辑过的导航网格的盒树，设置其 MCP 房间盒体，并移动其门上的 MCG 节点，作为一次可撤销的编辑。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Tab_Check_Help",
+      "Text": "检查地图的NVMs、MCP和MCG是否符合游戏文件遵循的规则。那些原始文件也存在的問題被标记为继承。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Mode_Entity",
+      "Text": "点击会在选定的实体上添加三角形（或移除它们）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Mode_Node",
+      "Text": "点击选择MCG节点。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Mode_Connect",
+      "Text": "单击节点可将其连接到所选节点。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Picked_Status",
+      "Text": "选择了 {1} 中的 {0} 个三角形（部分 {2}）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Node_Status",
+      "Text": "选定的MCG节点{0}（{1}条边）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Node_Clear_TT",
+      "Text": "清除所选节点。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Only_Picked_Room",
+      "Text": "仅拾取到的导航网格"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Only_Picked_Room_TT",
+      "Text": "仅绘制所选三角形的导航网格，包括其最小可见点空间和最小可见边界边缘。画笔仅绘制到已绘制的部分。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Layer_Faces",
+      "Text": "三角形"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Layer_Faces_TT",
+      "Text": "三角形被填充，每种旗帜组合对应一种颜色。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Layer_InnerEdges",
+      "Text": "内部边"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Layer_InnerEdges_TT",
+      "Text": "同一导航网格的两个三角形之间的边缘。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Layer_OpenEdges",
+      "Text": "开放边"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Layer_OpenEdges_TT",
+      "Text": "另一侧没有三角形的边缘：导航网格的边界。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Layer_NvmGates",
+      "Text": "门三角形"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Layer_NvmGates_TT",
+      "Text": "三角形轮廓上标有GATE标记，MCG节点将一个导航网格与下一个连接起来。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Layer_NvmEntities",
+      "Text": "实体三角形"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Layer_NvmEntities_TT",
+      "Text": "由NVM实体列出的三角形的轮廓。所选实体的三角形以白色绘制。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Layer_McpRooms",
+      "Text": "MCP 房间"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Layer_McpRooms_TT",
+      "Text": "地图中每个MCP房间的盒子：其导航网格的边界，再加上上方和下方各一米。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Layer_McgNodes",
+      "Text": "MCG 节点"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Layer_McgNodes_TT",
+      "Text": "地图边缘使用的 MCG 节点，用十字标记表示。选中的节点会放大显示，颜色为粉色。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Layer_McgEdges",
+      "Text": "MCG 边"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Layer_McgEdges_TT",
+      "Text": "地图的MCG边缘，即节点之间的线条。选中的边缘以粉色绘制。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Summary_Rooms",
+      "Text": "绑定包中有{0}个navmesh部件，{1}个NVM文件；{2}个部件没有文件。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Summary_Triangles",
+      "Text": "{0} 个三角形，{1} 个实体。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Summary_Mcp",
+      "Text": "MCP：{0} 个房间，其中 {1} 个属于此地图。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Summary_No_Mcp",
+      "Text": "地图没有MCP。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Summary_Mcg",
+      "Text": "MCG：{0} 个节点，{1} 条边，此地图的 {2}。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Summary_No_Mcg",
+      "Text": "地图没有MCG。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Legend_Header",
+      "Text": "三角形标志"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Legend_Header_TT",
+      "Text": "所绘制的三角形的旗帜组合，以它们的叠加颜色显示，以及每种三角形有多少个。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Legend_Entry",
+      "Text": "{0}：{1}个三角形"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Legend_Use_TT",
+      "Text": "使用此标志组合进行绘制（设置）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Flags_None",
+      "Text": "无标志"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Flags_Actions_Header",
+      "Text": "视口"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Flags_Actions_Header_TT",
+      "Text": "在视口中单击所执行的操作。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Pick_Start",
+      "Text": "选择三角形"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Pick_Stop",
+      "Text": "停止挑选"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Pick_TT",
+      "Text": "开启时，在视口中单击会拾取光标下的叠加层三角形，而非选择地图对象。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Paint_Start",
+      "Text": "绘制旗帜"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Paint_Stop",
+      "Text": "停止绘画"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Paint_TT",
+      "Text": "当处于开启状态时，在覆盖层上按住拾取按钮，会将光标下的三角形用下方的标志标记出来。每次绘制都可以撤销一次。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Paint_Header",
+      "Text": "绘制"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Paint_Header_TT",
+      "Text": "绘画如何改变三角形的旗帜，以及哪些旗帜。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Paint_Op_Set_TT",
+      "Text": "给绘有三角形的物品，正好与标记好的旗帜相符。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Paint_Op_Add_TT",
+      "Text": "将勾选的标志添加到绘制的三角形上，保留它们的其他标志。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Paint_Op_Remove_TT",
+      "Text": "从绘制的三角形中移除已勾选的标志，保留其他标志。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Painted",
+      "Text": "在{1}个导航网格中绘制了{0}个三角形。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Picked_Header",
+      "Text": "选择三角形"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Picked_Header_TT",
+      "Text": "被选中的三角形。勾选标志以编辑它（可撤销）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Picked_None",
+      "Text": "未拾取三角形。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Picked_Room",
+      "Text": "房间 {0}：部分 {1}，文件 {2}。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Picked_Vertices",
+      "Text": "顶点 {0}、{1}、{2}。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Picked_Neighbours",
+      "Text": "其边缘的邻近区域：{0}，{1}，{2}（-1：无）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Picked_Obstacles",
+      "Text": "障碍物数量：{0}。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Picked_Entities",
+      "Text": "在实体中：{0}。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Flag_INSIDE_WALL_TT",
+      "Text": "内部墙壁（0x1）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Flag_BLOCK_GATE_TT",
+      "Text": "BLOCK_GATE (0x2)。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Flag_CLOSED_DOOR_TT",
+      "Text": "CLOSED_DOOR（0x4）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Flag_DOOR_TT",
+      "Text": "门（0x8）。有一些实体三角形包含它。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Flag_HOLE_TT",
+      "Text": "HOLE (0x10)。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Flag_LADDER_TT",
+      "Text": "拉杆（0x20）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Flag_LARGE_SPACE_TT",
+      "Text": "LARGE_SPACE（0x40）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Flag_EDGE_TT",
+      "Text": "EDGE (0x80)。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Flag_EVENT_TT",
+      "Text": "事件（0x100）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Flag_LANDING_POINT_TT",
+      "Text": "着陆点（0x200）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Flag_FLOOR_TO_WALL_TT",
+      "Text": "FLOOR_TO_WALL（0x400）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Flag_DEGENERATE_TT",
+      "Text": "退化（0x800）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Flag_WALL_TT",
+      "Text": "墙（0x1000）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Flag_BLOCK_TT",
+      "Text": "块（0x2000）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Flag_GATE_TT",
+      "Text": "GATE（0x4000）：MCG 节点将此导航网格连接到下一个导航网格的三角形。MCG 边会列出其两端的门三角形。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Flag_DISABLE_TT",
+      "Text": "禁用（0x8000）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Entities_Room_Header",
+      "Text": "导航网格"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Entities_Room_Header_TT",
+      "Text": "所选三角形的导航网格实体。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Entities_Pick_First",
+      "Text": "选择一个三角形以选择其导航网格。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Entities_Header",
+      "Text": "实体"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Entities_Header_TT",
+      "Text": "导航网格的实体。每个列表都列出了事件可以通过其实体ID禁用的三角形。选择一个来绘制并编辑它。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Entities_None",
+      "Text": "这个导航网格没有实体。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Entity_Row",
+      "Text": "实体 {0}：{1} 个三角形"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Entity_Row_TT",
+      "Text": "选择实体，并以白色绘制其三角形。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Entity_New_Header",
+      "Text": "新实体"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Entity_New_Header_TT",
+      "Text": "将选中的三角形实体添加到导航网格中。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Entity_New_Id_TT",
+      "Text": "新实体的ID，如事件脚本所使用。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Entity_New",
+      "Text": "添加实体"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Entity_New_TT",
+      "Text": "添加具有此ID的实体和选中的三角形，然后选择它（可撤销）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Entity_Selected_Header",
+      "Text": "选定的实体"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Entity_Selected_Header_TT",
+      "Text": "所选实体的ID和三角形数量。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Entity_Id_TT",
+      "Text": "实体的 ID。离开该字段后更改（可撤销）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Entity_Remove_Clicked",
+      "Text": "点击操作会移除三角形"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Entity_Remove_Clicked_TT",
+      "Text": "当选中时，点击三角形可以将其从实体中移除；否则，点击会向其中添加三角形。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Entity_Edit_Start",
+      "Text": "编辑三角形"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Entity_Edit_Stop",
+      "Text": "停止编辑三角形"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Entity_Edit_TT",
+      "Text": "开启状态下，点击此导航网格中的三角形会将它添加到实体中（如果上述选项已勾选，则将其移除）。每次点击都是一次可撤销的编辑。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Entity_Delete",
+      "Text": "删除实体"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Entity_Delete_TT",
+      "Text": "将实体从导航网格中移除（可撤销）。其三角形保持不变。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Entity_Other_Room",
+      "Text": "选择一个实体，然后单击其导航网格的三角形。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Needs_Overlay",
+      "Text": "显示覆盖层以处理图表。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Graph_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Graph_Actions_Header_TT",
+      "Text": "选择节点，将它们连接起来，并设置MCP房间框体。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Node_Pick_Start",
+      "Text": "选择节点"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Node_Pick_Stop",
+      "Text": "停止选取节点"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Node_Pick_TT",
+      "Text": "当处于激活状态时，在视口中的MCG节点附近点击即可选择它。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Connect_Start",
+      "Text": "连接节点"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Connect_Stop",
+      "Text": "停止连接"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Connect_TT",
+      "Text": "启用后，单击另一个节点会从所选节点向它添加一条边，位置在两节点的门共同所在的房间内（否则在拾取三角形所在的房间内），并以两节点间的距离作为代价（可撤销）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Connect_Exists",
+      "Text": "节点 {0} 和 {1} 已经连接。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Connect_No_Room",
+      "Text": "这两个节点在这张地图中没有共享空间。在边缘应该所在的空间中选择一个三角形，然后再次连接。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Connected",
+      "Text": "连接节点 {0} 和 {1} 在 {2} 中。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Refresh_Rooms",
+      "Text": "设置房间包围盒"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Refresh_Rooms_TT",
+      "Text": "将此地图中的每个MCP房间框从其导航网格设置起来，就像游戏所做的那样：部分放置的NVM边界加上房间的高度边缘（可撤销）。顶点编辑会对其修改的房间执行此操作。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Refresh_Rooms_None",
+      "Text": "每个房间盒子已经适合其导航网格。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Refresh_Rooms_Done",
+      "Text": "设置 {0} 个房间箱子。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Node_None",
+      "Text": "未选择节点。请选择“选取节点”，然后单击视口中的一个节点。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Node_Header",
+      "Text": "节点"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Node_Header_TT",
+      "Text": "所选节点的位置（在地图空间中）以及它所在的门三角形。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Node_Position_TT",
+      "Text": "节点的位置。当你离开该区域时，它会移动，其边缘的成本会随着新长度的变化而变化（可撤销）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Node_To_Picked",
+      "Text": "移动到选定点"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Node_To_Picked_TT",
+      "Text": "将节点移动到最后拾取的三角形的拾取点（可撤销）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Node_Frame",
+      "Text": "帧节点"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Node_Frame_TT",
+      "Text": "将相机移动到该节点。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Node_Unknowns",
+      "Text": "未使用，{0}；未知，{1}。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Node_Gates",
+      "Text": "位于门三角形上：{0}。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Node_No_Gate",
+      "Text": "此地图没有列出该节点的门三角形。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Edges_Header",
+      "Text": "边缘"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Edges_Header_TT",
+      "Text": "节点的边：另一端节点、边跨越的房间以及其成本。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Edges_None",
+      "Text": "该节点没有边。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Edge_Column_Edge",
+      "Text": "边缘"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Edge_Column_Node",
+      "Text": "到"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Edge_Column_Room",
+      "Text": "房间"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Edge_Column_Cost",
+      "Text": "代价"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Edge_Select_TT",
+      "Text": "将这条边绘制成粉色。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Edge_Go_TT",
+      "Text": "选择另一端的节点。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Edge_Other_Map",
+      "Text": "地图 {1} 的第 {0} 个房间"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Edge_Cost_TT",
+      "Text": "边的代价（MCG Unk20）。离开字段时设置（可撤销）。游戏中的代价大多略大于节点间的直线距离，此处该距离为 {0}。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Edge_Remove_TT",
+      "Text": "移除边缘（可撤销）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Rooms_Header",
+      "Text": "房间"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Rooms_Header_TT",
+      "Text": "所选三角形的导航网格的MCP房间：其盒体及其连接的房间。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Room_Box",
+      "Text": "房间 {0}（{1}）：包围盒从 {2} 到 {3}。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Room_Connections",
+      "Text": "连接到：{0}。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Room_Pick",
+      "Text": "选择一個三角形来显示其空间。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Validate_TT",
+      "Text": "检查地图的NVMs（索引、邻居、盒子树、实体）、MCP（房间、盒子、连接）和MCG（边、节点列表、门），然后在后台将问题与原版文件进行比较。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Edit_Commit_TT",
+      "Text": "将每个编辑过的导航网格连同移动的顶点（包括其包围盒树）一起重建，设置其 MCP 房间包围盒，并移动其门上的 MCG 节点，以上作为一次可撤销的编辑。保存地图会写入这些更改。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Edit_Link_Neighbours_TT",
+      "Text": "同时移动地图其他导航网格的顶点到灌木丛下，以确保导航网格之间的门保持连接。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Edit_Cursor_Room",
+      "Text": "Navmesh {0}（部分 {1}）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Edit_Committed",
+      "Text": "已占用 {0} 个导航网格（{1} 个顶点已移动）。已跟踪 {2} 个 MCG 节点，并设置了 {3} 个房间框。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NvmBinderMissing",
+      "Text": "地图没有 NVM 绑定包。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NvmPartFileMissing",
+      "Text": "Navmesh部分{0}正在加载模型{1}，但绑定器没有相应的NVM。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NvmVertexRange",
+      "Text": "三角形 {0} 指的是顶点 {1}，但 NVM 有 {2}。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NvmNeighbourRange",
+      "Text": "三角形 {0} 指的是邻居 {1}，但NVM有 {2} 个三角形。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NvmNeighbourNotShared",
+      "Text": "三角形 {0} 将 {1} 列为邻居，但它们并不共享该边的两个顶点（少数游戏文件存在这种情况）。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NvmNeighbourOneWay",
+      "Text": "三角形 {0} 将 {1} 列为邻居，但 {1} 并未列出 {0}。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NvmVertexOutsideRoot",
+      "Text": "{0}个顶点位于NVM的根盒之外。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NvmTriangleNotInTree",
+      "Text": "{0}个三角形不在盒子树的任何叶节点中，因此游戏无法找到它们。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NvmTreeExtraTriangle",
+      "Text": "{0} 个包围盒树叶子条目引用了未接触该叶子的三角形（无害；少数游戏文件存在这种情况）。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_NvmEntityTriangleRange",
+      "Text": "实体 {0} 列出了 NVM 没有的 {1} 个三角形。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_McpMissing",
+      "Text": "地图没有MCP。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_McpRoomCount",
+      "Text": "该地图中MCP有{0}个房间，但MSB有{1}个导航网格部分。房间r就是部分r。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_McpRoomBox",
+      "Text": "MCP 房间 {0}（{1}）不符合其导航网格的边界。请使用“图”选项卡中的“设置房间包围盒”进行修复。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_McpConnectionRange",
+      "Text": "MCP房间{0}与不存在的房间{1}相连。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_McpConnectionAsymmetric",
+      "Text": "MCP房间{0}与房间{1}相连，但反之则不行。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_McgMissing",
+      "Text": "地图没有MCG。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_McgEdgeNodeRange",
+      "Text": "MCG 边 {0} 连接节点 {1} 和 {2}，但这些节点并非都存在。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_McgEdgeRoomRange",
+      "Text": "节点 {0} 之间的 MCG 边缘位于不存在的 MCP 房间 {1} 中。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_McgNodeEdgeMismatch",
+      "Text": "MCG的节点列表和边在{0}处不一致。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_McgEdgeTriangleRange",
+      "Text": "节点 {0} 之间的 MCG 边缘列出了 navmesh {1} 没有的门三角形。"
+    },
+    {
+      "Key": "MAP_Navigation_Issue_McgNodeOffGate",
+      "Text": "MCG 节点 {0} 距最近的门三角形 {1} 米。游戏中的节点位于门三角形上。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Tab_Models_Help",
+      "Text": "地图的导航网格：每个MSB导航网格部分、它加载的NVM以及其MCP房间。生成或复制会创建一个新的（新的部分、NVM和房间），而删除则会删除一个。为了让AI进入新的导航网格，需要标记其门并添加MCG节点（图形选项卡）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Models_Header",
+      "Text": "导航网格"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Models_Header_TT",
+      "Text": "地图的导航网格部分按MSB顺序（MCP房间r是部分r），NVM文件各自加载的内容，以及其三角形和实体。请选择其中一个用于下面的操作。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Models_Counts",
+      "Text": "{0} 个导航网格部件，{1} 个NVM文件；{2} 个文件没有部件加载。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Models_Select_Picked",
+      "Text": "选择拾取的导航网格"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Models_Select_Picked_TT",
+      "Text": "选择选中的三角形的导航网格。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Models_Column_Room",
+      "Text": "房间"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Models_Column_Part",
+      "Text": "部件"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Models_Column_File",
+      "Text": "文件"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Models_Column_Triangles",
+      "Text": "三角形"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Models_Column_Entities",
+      "Text": "实体"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Models_No_File",
+      "Text": "（无文件）"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Models_Select_First",
+      "Text": "在上面的列表中选择一个navmesh。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Models_No_Name",
+      "Text": "此地图已没有可用的导航网格模型编号。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Generate_Header",
+      "Text": "生成"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Generate_Header_TT",
+      "Text": "根据视口中选择的碰撞部分创建导航网格：要么创建一个新的导航网格部分（位于地图的原点），包含其NVM和MCP房间，要么为选定的导航网格创建一个新的NVM。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Generate_Sources",
+      "Text": "选择了{0}个碰撞部分。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Generate_More",
+      "Text": "  以及{0}更多。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Generate_Select",
+      "Text": "在视口中选择要供行走的碰撞部件。导航网格将由其低精度碰撞（l####）生成。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Generate_Replace",
+      "Text": "替换 {0} 的 NVM"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Generate_Replace_TT",
+      "Text": "将选定的navmesh的NVM替换为生成的NVM，保留其部分。其MCP框由其确定，其MCG边缘再次找到其门三角形。否则，将创建一个新的navmesh。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Generate_Mark_Gates",
+      "Text": "标记出它与其他导航网格相交的边界"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Generate_Mark_Gates_TT",
+      "Text": "在开放边位于另一导航网格开放边上的三角形两侧标记 GATE，作用同“标记门”。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Generate_Settings",
+      "Text": "算了"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Generate",
+      "Text": "生成"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Generate_TT",
+      "Text": "从选定的碰撞体生成背景中的导航网格（因为旧游戏将碰撞体存储在其他方向，所以需调整为向上方向），然后将其作为可撤销的编辑项添加。不会创建链接，因为NVM没有链接功能。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Generate_Cancel_TT",
+      "Text": "丢弃正在运行的生成结果。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Generate_Running",
+      "Text": "正在生成..."
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Generate_Started",
+      "Text": "从{0}碰撞三角形生成（已选中的{1}部分没有加载碰撞数据）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Generate_No_Collision",
+      "Text": "所选部分没有加载的碰撞效果（{0} 没有文件）。开启碰撞加载并重新加载地图。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Generate_Failed",
+      "Text": "导航网格生成失败。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Generated",
+      "Text": "已生成 {0}（{1}.nvm，{2} 个三角形，标记了 {3} 个门三角形）。保存地图以写入新的 NVM。重新加载地图后，地图编辑器才会绘制其部件。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Regenerated",
+      "Text": "恢复了{0}的NVM：{1}个三角形，{2}个门形三角形已标记。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Duplicate_Header",
+      "Text": "复制"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Duplicate_Header_TT",
+      "Text": "从选定的Navmesh的NVM中创建一个新的部分，该部分通过偏移量移动，并拥有自己的MCP房间。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Duplicate_Offset_TT",
+      "Text": "在地图空间中，将副本的部分与源部分移动多远。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Duplicate",
+      "Text": "复制 {0}"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Duplicate_TT",
+      "Text": "添加一个导航网格部件，包含此NVM的副本（清除门标志和实体，然后将门标记在其新位置），按照游戏的名称方式命名，并为其提供一个MCP房间（可撤销）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Duplicated",
+      "Text": "添加了 {0}（{1}.nvm，{2}个三角形，{3}个门三角形已标记）。保存地图以写入新的NVM。地图编辑器在地图重新加载后绘制其部分内容。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Mark_Gates_Header",
+      "Text": "门"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Mark_Gates_Header_TT",
+      "Text": "在所选导航网格与其他导航网格相接处的两侧标记 GATE：即开放边位于另一导航网格开放边上的三角形。随后 MCG 节点会位于这些三角形上（“图”选项卡）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Mark_Gates_Tolerance_TT",
+      "Text": "两个开放边缘的两端必须相距多近（以米为单位）才能被视为同一边缘。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Mark_Gates",
+      "Text": "标记 {0} 的马克盖茨"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Mark_Gates_TT",
+      "Text": "在这个导航网格与其他网格相交的三角形上标记“Flag GATE”（可撤销）。游戏还会在距离边缘更远的某些三角形上标记；如果需要，可以手动绘制这些三角形。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Mark_Gates_None",
+      "Text": "{0} 未与其他导航网格共享任何未标记的开放边。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Mark_Gates_Done",
+      "Text": "在{1}导航网格中标记了{0}个门三角形。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Remove_Header",
+      "Text": "移除"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Remove_Header_TT",
+      "Text": "将选中的导航网格从地图中移除：其MSB部分、其MCP房间及其中的MCG边缘，以及其NVM，除非有另一部分加载它。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Remove",
+      "Text": "移除 {0}"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Remove_TT",
+      "Text": "移除导航网格部分、其房间（后续房间向下移动一个位置）及其边缘，作为一个可撤销的编辑操作。其MCG节点保持不变；如果其他边不再使用这些节点，则将其从“图”选项卡中移除。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Remove_No_Part",
+      "Text": "部分 {0} 在地图中未找到。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Removed",
+      "Text": "已移除 {0}（{1} NVM文件，{2} MCG边缘）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Nodes_Header",
+      "Text": "节点"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Nodes_Header_TT",
+      "Text": "添加和移除 MCG 节点，并加入导航网格的节点。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Node_Add",
+      "Text": "在选定点添加节点"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Node_Add_TT",
+      "Text": "在选定的位置添加一个MCG节点并选择它（可撤销）。将其放置在两个导航网格之间的门三角形上，然后对每个节点使用链接房间功能。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Node_Remove",
+      "Text": "移除所选节点"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Node_Remove_TT",
+      "Text": "移除所选节点及其边。后续节点向下移动一个位置（可撤销）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Room_Link",
+      "Text": "链接房间"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Room_Link_TT",
+      "Text": "将选中的navmesh的门三角形内2米范围内每一对节点连接起来，使用其房间内的边作为成本，就像游戏中的大多数房间一样。同时将其MCP房间连接到这些节点能够到达的每个房间（可撤销）。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Room_Link_None",
+      "Text": "{0} 的所有节点均已连接。"
+    },
+    {
+      "Key": "MAP_Navigation_Nvm_Room_Linked",
+      "Text": "链接 {0}：添加了 {1} 条边。"
+    }
+  ]
+}

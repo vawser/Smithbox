@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "CUTSCENE_INDOOR_OUTDOOR_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "过场动画室内外类型"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Outdoor"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "户外"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Outdoor weather SFX and wind."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "户外天气音效和风声。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Indoor"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "室内"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Indoor weather SFX only, no wind."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅室内天气音效，无风。"
         }
       ]
     }

@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "MENU_COLOR_LERP_MODE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "菜单颜色插值模式"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Default Colour"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "默认颜色"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Shows the default colour."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "显示默认颜色。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Three Points"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "三点"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Steps 0-5 blend point 1 to point 2, steps 5-10 blend point 2 to point 3."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "步骤0-5将点1与点2合并，步骤5-10将点2与点3合并。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Two Points"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "两点"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Blends point 1 to point 2 across the 11 steps."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在11个步骤中将点1与点2混合。"
         }
       ]
     }

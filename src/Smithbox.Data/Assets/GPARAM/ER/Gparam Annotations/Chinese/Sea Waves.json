@@ -1,0 +1,311 @@
+{
+  "ID": "SeaWave:Editor",
+  "Name": "海浪",
+  "Description": "控制一个程序化的海洋表面模拟，包括波浪生成、波浪起伏、阴影效果、反射以及模拟时间行为。",
+  "Fields": [
+    {
+      "ID": "Sea Wave BubbleTex: Id",
+      "Name": "气泡漫反射纹理 ID",
+      "Description": "用于波浪交互视觉中海泡沫与水面气泡漫反射外观的纹理 ID。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave BubbleMask: Id",
+      "Name": "气泡遮罩纹理 ID",
+      "Description": "定义泡沫/气泡可见位置的纹理 ID，通常用于控制泡沫效果的位置与遮罩。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave Normal: Id",
+      "Name": "法线纹理 ID",
+      "Description": "用于模拟水面细浪细节与微小水面扰动的法线贴图。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave Light: Id",
+      "Name": "光源 ID",
+      "Description": "用于水面着色与高光反射计算的光源引用。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave Time Rate",
+      "Name": "时间费率",
+      "Description": "控制波浪动画速度和程序化时间进度的乘数。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave  Enable",
+      "Name": "启用海浪效果",
+      "Description": "启用或禁用程序化海浪模拟。",
+      "Type": "ByteField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "Sea Wave Wave Angle",
+      "Name": "波角",
+      "Description": "波传播的主要方向，以度数或弧度表示，具体取决于引擎约定。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave Wavelength Scale",
+      "Name": "波长刻度",
+      "Description": "放大波浪的大小，影响波浪峰之间的距离。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave Amplitude Scale",
+      "Name": "振幅比例",
+      "Description": "控制波浪高度，增加或减少整体波浪强度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave  Enable Choppy",
+      "Name": "启用波涛汹涌效果",
+      "Description": "使波峰更加尖锐，更具物理细节，而不是平滑的正弦波。",
+      "Type": "ByteField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "Sea Wave WindAng",
+      "Name": "风的角度",
+      "Description": "影响波浪方向和次级波浪行为的风向。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave WindSpeed",
+      "Name": "风速",
+      "Description": "风的力量影响波浪的能量、规模以及运动强度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave WaveAmp",
+      "Name": "波动振幅",
+      "Description": "在应用额外的缩放因子之前，波的基幅。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave WaveNumberCoef",
+      "Name": "波数系数",
+      "Description": "控制波浪频率分布和整体波浪密度的系数。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave Blend Begin Depth",
+      "Name": "混合开始深度",
+      "Description": "表面波与水下视觉效果开始融合的深度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave Blend End Depth",
+      "Name": "混合结束深度",
+      "Description": "应用完整水下混合的深度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave Reflection Max",
+      "Name": "最大反射值",
+      "Description": "水面镜面反射的最大反射强度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave Reflection Min",
+      "Name": "反射最小值",
+      "Description": "在掠射或低反射角度下使用的最低反射强度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave Reflectance",
+      "Name": "反射率",
+      "Description": "水面整体反射率，用于控制其反射环境的强度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave Shininess",
+      "Name": "光泽度",
+      "Description": "控制水面上的镜面高光清晰度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave Reflection Distortion Scale(near)",
+      "Name": "反射畸变比例：接近",
+      "Description": "在近距离观察时，应用于反射的扭曲程度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave Reflection Distortion Scale(far)",
+      "Name": "反射畸变比例：远",
+      "Description": "应用于远距离视距反射效果的扭曲程度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave FFT Tex Tiling Size",
+      "Name": "FFT纹理平铺尺寸",
+      "Description": "控制基于FFT的波动模拟纹理的平铺比例。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave BumpMap Tiling Size",
+      "Name": "凸显贴图铺装尺寸",
+      "Description": "用于精细表面细节的凹凸贴图比例。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave Basis Height",
+      "Name": "基础高度",
+      "Description": "用作波浪位移参考的基准海平面高度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave Depth Limit",
+      "Name": "深度限制",
+      "Description": "用于基于深度的混合和阴影过渡的最大深度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave Area Max",
+      "Name": "最大区域",
+      "Description": "定义波浪模拟或渲染边界的最大影响范围。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave Transparent Depth",
+      "Name": "透明深度",
+      "Description": "控制水透明度和地下可见度的深度阈值。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave Border Feed Depth",
+      "Name": "边界饲料深度",
+      "Description": "用于混合场景边界处的波动模拟的深度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave Border Bubble Depth",
+      "Name": "边界气泡深度",
+      "Description": "控制泡沫/气泡在水边出现的深度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave Border Bubble Flat Scale",
+      "Name": "边界气泡平面比例",
+      "Description": "控制气泡效果在边界附近的平坦化和缩放。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave Border Wave Scale",
+      "Name": "边界波动规模",
+      "Description": "调整场景边界附近的波动强度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave Shallow Water",
+      "Name": "浅水",
+      "Description": "颜色 tint 应用于浅水区域。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave Deep Water",
+      "Name": "深水",
+      "Description": "颜色色调应用于深水区域。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Sea Wave Use Inner Simulation Time",
+      "Name": "使用内部模拟时间",
+      "Description": "为波浪模拟启用独立内部时间步长。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "Sea Wave Enable Average Inner Simulation Time",
+      "Name": "启用平均内部模拟时间",
+      "Description": "通过平均内部时间步骤来平滑模拟时间。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "Sea Wave Enable Fixed Inner Simulation Time",
+      "Name": "启用固定的内部模拟时间。",
+      "Description": "将模拟锁定在固定的时间步长，以实现确定性的波动行为。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "Sea Wave Fix Fps",
+      "Name": "固定的帧率",
+      "Description": "固定模拟计时启用时的帧率。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    }
+  ]
+}

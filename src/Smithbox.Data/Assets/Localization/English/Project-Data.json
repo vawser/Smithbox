@@ -1,4 +1,4 @@
-{
+﻿{
   "Entries": [
     {
       "Key": "PROJECT_Data_Setup_Aliases_PASS",
@@ -175,6 +175,10 @@
     {
       "Key": "PROJECT_Data_Setup_Common_Data_FAIL",
       "Text": "[Project] Failed to set up the common data."
+    },
+    {
+      "Key": "L10N_Refresh_Project_Data_Failed",
+      "Text": "[Localization] Failed to refresh the localized data of project '{0}'."
     }
   ]
 }

@@ -1,0 +1,47 @@
+{
+  "ID": "FurBlur-Editor",
+  "Name": "毛皮模糊",
+  "Description": "应用方向模糊效果到毛发渲染上，以模拟毛发的柔软度并减少伪影。通常用于基于壳或卡片的毛发系统，以提高视觉密度和真实感。",
+  "Fields": [
+    {
+      "ID": "FurBlur-Enable",
+      "Name": "启用毛皮模糊效果",
+      "Description": "启用或禁用毛发模糊效果。当禁用时，毛发纹理保持清晰且未经过滤。",
+      "Type": "ByteField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "FurBlur Fur Blur Intensity",
+      "Name": "毛皮模糊强度",
+      "Description": "控制应用于毛发纤维的模糊的整体强度。较高的值会增加柔软度并减少可见的纤维分离。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FurBlur Blur Max Length",
+      "Name": "模糊最大距离",
+      "Description": "fur像素采样和模糊的最大距离。数值越高，产生的毛发混合效果越长且更模糊。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FurBlur Sample Count",
+      "Name": "样本计数",
+      "Description": "沿模糊方向采集的样本数量。较高的值可以提高质量，但会增加性能成本。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FurBlur Blur RecurrenceCount",
+      "Name": "模糊通过计数",
+      "Description": "应用的迭代模糊次数。较高的数值模拟了毛皮阴影中更强的扩散和体积柔和效果。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    }
+  ]
+}

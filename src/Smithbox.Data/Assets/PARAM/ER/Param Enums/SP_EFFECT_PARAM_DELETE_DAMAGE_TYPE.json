@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "Delete On Damage Criteria"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "删除伤害标准"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Never"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "永不"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Taking damage never ends this effect."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "承受伤害永远不会终止此效果。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Any Damage"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "任意伤害"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The effect ends when the character takes any hit that deals damage."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "当角色受到任何造成伤害的攻击时，效果结束。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Physical Type Hit"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "物理类型攻击"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The effect ends on a damaging hit whose Physical Attribute is not None (254)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "效果在物理属性不为空（254）的伤害击中时结束。"
         }
       ]
     },
@@ -58,12 +86,20 @@
         {
           "Language": "English",
           "Text": "Special Attribute Hit"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "特殊属性命中"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The effect ends on a damaging hit whose Special Attribute is not Default (0). This includes 254 (None), so only hits with Special Attribute 0 leave it."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "效果在特殊属性非默认值（0）的伤害击中时结束。这包括254（无），因此只有特殊属性为0的击中才会产生效果。"
         }
       ]
     },
@@ -73,12 +109,20 @@
         {
           "Language": "English",
           "Text": "Slash Hit"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "斩击命中"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The effect ends on a damaging hit with Physical Attribute Slash (0)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "效果在造成物理属性切割伤害时结束（0）。"
         }
       ]
     },
@@ -88,12 +132,20 @@
         {
           "Language": "English",
           "Text": "Strike Hit"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "打击命中"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The effect ends on a damaging hit with Physical Attribute Strike (1)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "效果在造成物理属性打击（1）时结束。"
         }
       ]
     },
@@ -103,12 +155,20 @@
         {
           "Language": "English",
           "Text": "Pierce Hit"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "穿刺打击"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The effect ends on a damaging hit with Physical Attribute Pierce (2)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "效果在造成物理属性伤害时结束，带有物理属性穿透（2）。"
         }
       ]
     },
@@ -118,12 +178,20 @@
         {
           "Language": "English",
           "Text": "Standard Hit"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "标准命中"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The effect ends on a damaging hit with Physical Attribute Standard (3)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "效果在造成物理属性标准伤害时结束（3）。"
         }
       ]
     },
@@ -133,12 +201,20 @@
         {
           "Language": "English",
           "Text": "Magic Hit"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "魔法命中"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The effect ends on a damaging hit with Special Attribute Magic (10)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "效果在带有特殊属性魔法的伤害命中时结束（10）。"
         }
       ]
     },
@@ -148,12 +224,20 @@
         {
           "Language": "English",
           "Text": "Fire Hit"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "火焰命中"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The effect ends on a damaging hit with Special Attribute Fire (11). Vanilla uses it so fire washes off oil and frost build-up."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "效果在带有特殊属性火（11）的伤害击中时结束。普通模式使用它，因此火可以洗掉油渍和霜冻的积累。"
         }
       ]
     },
@@ -163,12 +247,20 @@
         {
           "Language": "English",
           "Text": "Lightning Hit"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "闪电打击"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The effect ends on a damaging hit with Special Attribute Lightning (12)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "效果在带有特殊属性闪电的伤害击中时结束（12）。"
         }
       ]
     },
@@ -178,12 +270,20 @@
         {
           "Language": "English",
           "Text": "Holy Hit"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "神圣打击"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The effect ends on a damaging hit with Special Attribute Holy (13)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "效果在带有特殊属性神圣（13）的伤害击中时结束。"
         }
       ]
     }

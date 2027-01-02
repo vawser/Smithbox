@@ -1,0 +1,138 @@
+{
+  "Param": "OBJ_ACT_PARAM_ST",
+  "Type": "OBJ_ACT_PARAM_ST",
+  "Name": "OBJ_ACT_PARAM_ST",
+  "Description": "对象动作：对门、拉杆、箱子和电梯等资产的互动。该行是当在资产上设置动作时给出的ObjAct ID；-1使用资产自身的默认值，否则为10000行。包含提示和失败消息、条件、动画、事件计时以及预动作音效。",
+  "Fields": [
+    {
+      "Field": "actionEnableMsgId",
+      "Name": "动作已启用 - 消息ID",
+      "Description": "显示给动作提示的文本（动作按钮文本）。-1：无。"
+    },
+    {
+      "Field": "actionFailedMsgId",
+      "Name": "操作失败 - 消息ID",
+      "Description": "当尝试执行该操作但条件不满足时显示的文本（操作按钮文本）。-1：无。"
+    },
+    {
+      "Field": "spQualifiedPassEventFlag",
+      "Name": "条件旁路标志",
+      "Description": "当此事件标志开启时，条件（限定ID类型[1]/[2]）将被跳过，且操作始终成功。0：不允许绕过。"
+    },
+    {
+      "Field": "playerAnimId",
+      "Name": "玩家动画ID",
+      "Description": "玩家执行该动作时的动画。某些对象类型会添加偏移量（例如，对象使用的侧面）。"
+    },
+    {
+      "Field": "chrAnimId",
+      "Name": "角色动画ID",
+      "Description": "非玩家角色为执行该动作而进行的动画。某些对象类型会添加偏移量，如玩家动画ID所示。"
+    },
+    {
+      "Field": "validDist",
+      "Name": "有效距离",
+      "Description": "距离以厘米为单位（150等于1.5米）。角色滑入动作位置；从这一距离或更远开始，滑行的完整时间保持不变，在更近的距离时则成比例减少。"
+    },
+    {
+      "Field": "spQualifiedId_old",
+      "Name": "（已弃用）条件限定ID [1]",
+      "Description": "旧的16位条件限定ID格式[1]。仅在参数数据版本为2或更低时使用；原版为版本3，因此使用条件限定ID[1]代替。"
+    },
+    {
+      "Field": "spQualifiedId2_old",
+      "Name": "（已弃用）条件限定ID [2]",
+      "Description": "旧的16位条件限定ID格式[2]。仅在参数数据版本为2或更低时使用；原版为版本3，因此使用条件限定ID[2]代替。"
+    },
+    {
+      "Field": "objDummyId",
+      "Name": "对象假体多边形ID",
+      "Description": "标记动作位置的物体上的虚拟多边形。某些物体类型在每侧路径上会添加固定偏移。"
+    },
+    {
+      "Field": "isEventKickSync",
+      "Name": "同步事件触发",
+      "Description": "开启时，该动作的事件会在事件执行时间通过同步路径触发。原版将其设置为28行。"
+    },
+    {
+      "Field": "objAnimId",
+      "Name": "对象动画ID",
+      "Description": "该对象执行动作时的动画。某些对象类型会添加偏移量，如玩家动画ID所示。"
+    },
+    {
+      "Field": "validPlayerAngle",
+      "Name": "有效的玩家角度。",
+      "Description": "游戏中似乎未使用（每行原版为30或60）。"
+    },
+    {
+      "Field": "spQualifiedType",
+      "Name": "合格身份类型 [1]",
+      "Description": "条件限定ID的条件类型 [1]。无：该动作没有条件。物品：玩家必须拥有该物品在库存中（非玩家角色失败）。SpEffect：执行该动作的角色必须激活该SpEffect。如果满足条件 [1] 或条件 [2]，则动作成功。"
+    },
+    {
+      "Field": "spQualifiedType2",
+      "Name": "合格身份类型 [2]",
+      "Description": "条件限定ID的条件类型[2]，在条件[1]不满足时选中。无：没有第二个条件。商品和SpEffect的行为与限定ID类型[1]相同。"
+    },
+    {
+      "Field": "validObjAngle",
+      "Name": "有效对象角度",
+      "Description": "游戏中似乎未使用（每行原版为30或60）。"
+    },
+    {
+      "Field": "chrSorbType",
+      "Name": "角色吸收类型",
+      "Description": "该角色在动作执行时如何与动作位置对齐。"
+    },
+    {
+      "Field": "eventKickTiming",
+      "Name": "事件执行时间",
+      "Description": "当同步事件触发时：在动画播放之前（在动作开始时）或之后。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "actionButtonParamId",
+      "Name": "动作按钮参数ID",
+      "Description": "动作提示的ActionButtonParam行。−1：未注册提示。"
+    },
+    {
+      "Field": "enableTreasureDelaySec",
+      "Name": "宝藏启用延迟",
+      "Description": "仅宝藏物品：在行动发生后几秒，宝藏才变得可用。"
+    },
+    {
+      "Field": "preActionSfxDmypolyId",
+      "Name": "预动作音效假体多边形ID",
+      "Description": "对象伪体多边形，预动作音效将在此处生成。值为-1或没有此ID的伪体多边形：对象的原点。"
+    },
+    {
+      "Field": "preActionSfxId",
+      "Name": "预动作音效ID",
+      "Description": "在动作发生之前，该对象上产生了音效。−1：无。"
+    },
+    {
+      "Field": "pad2_old",
+      "Name": "",
+      "Description": "填充（仅限旧布局）。"
+    },
+    {
+      "Field": "spQualifiedId_new",
+      "Name": "条件限定ID [1]",
+      "Description": "根据合格的ID类型，该物品为[1]条件对应的Item (EquipParamGoods)或SpEffect ID。"
+    },
+    {
+      "Field": "spQualifiedId2_new",
+      "Name": "条件限定身份 [2]",
+      "Description": "根据合格的ID类型，该物品为[2]条件的Item (EquipParamGoods)或SpEffect ID [2]。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

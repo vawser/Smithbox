@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ATK_PARAM_HIT_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "攻击参数命中类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Normal (tip)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "普通（尖端）"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Middle"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "中段"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Root"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根部"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Map Collision Detection"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "地图碰撞检测"
         }
       ]
     }

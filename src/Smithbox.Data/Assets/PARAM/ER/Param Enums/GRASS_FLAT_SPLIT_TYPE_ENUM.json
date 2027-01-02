@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "GRASS_FLAT_SPLIT_TYPE_ENUM"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "草平面分割类型枚举"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Half"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "一半"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Full"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "完整"
         }
       ]
     }

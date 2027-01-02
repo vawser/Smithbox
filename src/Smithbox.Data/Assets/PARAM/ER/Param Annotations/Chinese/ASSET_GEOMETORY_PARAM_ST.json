@@ -1,0 +1,648 @@
+{
+  "Param": "ASSET_GEOMETORY_PARAM_ST",
+  "Type": "ASSET_GEOMETORY_PARAM_ST",
+  "Name": "ASSET_GEOMETORY_PARAM_ST",
+  "Description": "每个模型资产（AEG）的设置。行ID是资产模型编号（AEG001_234 → 1234）。该设置适用于该模型的所有放置或生成的资产：行为类型、破坏、拾取、燃烧、声音、效果、导航网格和光线追踪。",
+  "Fields": [
+    {
+      "Field": "soundBankId",
+      "Name": "音效库ID",
+      "Description": "声音库资产加载文件（sound\\aeg###_###.bnk）。-1：无声音库。"
+    },
+    {
+      "Field": "soundBreakSEId",
+      "Name": "破坏声音ID",
+      "Description": "当资源损坏时播放的声音。-1：使用了资源模型编号×1000。"
+    },
+    {
+      "Field": "refDrawParamId",
+      "Name": "绘制参数参考ID",
+      "Description": "PartsDrawParam 用于绘制资产的行。-1：默认绘制设置。"
+    },
+    {
+      "Field": "hitCreateType",
+      "Name": "点击创建类型。",
+      "Description": "该资产如何构建碰撞机制。传递给碰撞设置；仅适用于静态资产。原版：大多数行为1，也使用0和2。"
+    },
+    {
+      "Field": "behaviorType",
+      "Name": "资产行为类型",
+      "Description": "动态：完整资产（可破坏、可拾取、可燃烧、具有物理效果）。静态：功能有限的轻量级资产；它不会破坏且不是运行时创建的。部分静态：部分静态。大多数功能会先检查此状态。"
+    },
+    {
+      "Field": "collisionType",
+      "Name": "碰撞检测类型",
+      "Description": "选择碰撞过滤器集。0：默认（取决于行为类型）。11–16：特殊过滤器集（13在原版中最为常见）。1–10不处理。MSB部分的非零碰撞类型设置会覆盖此设置。"
+    },
+    {
+      "Field": "rainBlockingType",
+      "Name": "降雨阻挡类型",
+      "Description": "该资源如何阻挡雨水（雨效果以及下方的湿润效果）。在资源设置完成后以及过场动画演员播放时读取。"
+    },
+    {
+      "Field": "hp",
+      "Name": "生命值",
+      "Description": "需要造成的伤害才能破坏该资产。-1：不可破坏。只有生命值≥0的动态资产才可被破坏；碰撞破坏标志也需要此值。在拾取时已被破坏的资产得分为0。"
+    },
+    {
+      "Field": "defense",
+      "Name": "防御",
+      "Description": "只有当其对象攻击力高于此值时，攻击才会破坏或损坏该资产。"
+    },
+    {
+      "Field": "breakStopTime",
+      "Name": "破坏停止时间",
+      "Description": "在碎片物理被强制停止后的几秒。0：从未强制停止。"
+    },
+    {
+      "Field": "breakSfxId",
+      "Name": "Break 音效 ID",
+      "Description": "当资源损坏时播放的效果。-1：默认效果 810030。"
+    },
+    {
+      "Field": "breakSfxCpId",
+      "Name": "破坏音效假体多边形ID",
+      "Description": "播放断裂效果的虚拟多边形；该效果会在此ID的所有虚拟多边形上播放。-1：在资产的定位处。"
+    },
+    {
+      "Field": "breakLandingSfxId",
+      "Name": "破落着陆音效列",
+      "Description": "当损坏的资源首次落地时使用的AssetMaterialSfxParam列（0–31）：该列表示它落地的材质。-1：无落地效果。原版中未使用。"
+    },
+    {
+      "Field": "breakBulletBehaviorId",
+      "Name": "破坏子弹行为ID",
+      "Description": "当资源断裂时，发射的子弹的行为参数行，如果“断裂子弹伤害条件”允许的话。-1：无。9位ID：十位数字被当前NG+周期替代（0–7）。"
+    },
+    {
+      "Field": "breakBulletCpId",
+      "Name": "破坏子弹假想物多边形ID",
+      "Description": "假象多边形，破弹子弹从这里发射。-1：该资产的位置。"
+    },
+    {
+      "Field": "FragmentInvisibleWaitTime",
+      "Name": "碎片淡出延迟",
+      "Description": "在碎片开始消失前的几秒。"
+    },
+    {
+      "Field": "FragmentInvisibleTime",
+      "Name": "碎片褪色时间",
+      "Description": "碎片消失需要几秒钟。"
+    },
+    {
+      "Field": "BreakAiSoundID",
+      "Name": "破坏AI声音ID",
+      "Description": "当资源损坏时发出的AiSoundParam行，以便敌人可以听到。0：无。"
+    },
+    {
+      "Field": "breakItemLotType",
+      "Name": "打破物品批次类型",
+      "Description": "“Break Item Lot Param ID”的授予方式：0和1使用两种不同的授予程序。具体差异未明确。原版：8行中1行为1。"
+    },
+    {
+      "Field": "animBreakIdMax",
+      "Name": "动画中断计数",
+      "Description": "具有动画化破坏效果：该资源拥有的额外打断动画数量。原版使用0或1。"
+    },
+    {
+      "Field": "breakBulletAttributeDamageType",
+      "Name": "破甲子弹伤害条件",
+      "Description": "当破击子弹发射时。0：从未。1：在任何破击时。2–5：仅当最后一次攻击是特定类型的攻击时（内部代码11、12、10和13）。"
+    },
+    {
+      "Field": "isBreakByPlayerCollide",
+      "Name": "在玩家碰撞时被摧毁。",
+      "Description": "当玩家触摸时断裂。仅适用于可断裂的动态资源。"
+    },
+    {
+      "Field": "isBreakByEnemyCollide",
+      "Name": "在敌人碰撞时被摧毁。",
+      "Description": "当敌人触碰时断裂。仅适用于可断裂的动态资源。"
+    },
+    {
+      "Field": "isBreak_ByChrRide",
+      "Name": "通过骑行被摧毁。",
+      "Description": "当角色站在上面时会发生断裂。"
+    },
+    {
+      "Field": "isDisableBreakForFirstAppear",
+      "Name": "首次出现时不可破坏。",
+      "Description": "该资源首次出现时无法破坏。"
+    },
+    {
+      "Field": "isAnimBreak",
+      "Name": "动画化破坏",
+      "Description": "通过播放中断动画而不是物理破坏来中断。请参阅动画中断计数。"
+    },
+    {
+      "Field": "isDamageCover",
+      "Name": "阻挡攻击。",
+      "Description": "阻挡攻击：击中此资产的攻击不会传递到其后面的目标。"
+    },
+    {
+      "Field": "isAttackBacklash",
+      "Name": "攻击产生后坐力。",
+      "Description": "近战攻击击中目标后，该目标会反弹。原版：大多数目标为开启状态。"
+    },
+    {
+      "Field": "isNoRayTracing_unused",
+      "Name": "不进行光线追踪",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "Reserve_2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "isLadder",
+      "Name": "是梯子吗？",
+      "Description": "该资产是一个梯子：它已注册在地图块的梯子列表中。"
+    },
+    {
+      "Field": "isMoveObj",
+      "Name": "移动物体",
+      "Description": "标记移动物体，用于多人在线游戏中的移动处理。"
+    },
+    {
+      "Field": "isSkydomeFlag",
+      "Name": "是天球吗？",
+      "Description": "游戏中似乎未使用。原版设置为112个天空穹顶模型。"
+    },
+    {
+      "Field": "isAnimPauseOnRemoPlay",
+      "Name": "在过场动画期间暂停。",
+      "Description": "当过场动画播放时，该资产的动画会暂停。"
+    },
+    {
+      "Field": "isBurn",
+      "Name": "易燃",
+      "Description": "该资源可以燃烧。参见燃烧字段。原版：一行测试数据。"
+    },
+    {
+      "Field": "isEnableRepick",
+      "Name": "可以重新绘制。",
+      "Description": "该资源在重生后可以再次拾取：使用Repick区域而不是Pickup区域。"
+    },
+    {
+      "Field": "isBreakOnPickUp",
+      "Name": "在拾取时被销毁。",
+      "Description": "拾取该资源会使其断裂，而不是播放拾取的动画。"
+    },
+    {
+      "Field": "isBreakByHugeenemyCollide",
+      "Name": "被巨兽碰撞摧毁。",
+      "Description": "当巨型敌人触碰它时，它会断裂。"
+    },
+    {
+      "Field": "navimeshFlag",
+      "Name": "预销毁导航网格标志",
+      "Description": "在资产损坏之前，对其进行Navmesh标记。在运行时由Navmesh系统读取。"
+    },
+    {
+      "Field": "burnBulletInterval",
+      "Name": "燃烧子弹间隔",
+      "Description": "燃烧时子弹扩散的间隔（可能是帧数）。"
+    },
+    {
+      "Field": "clothUpdateDist",
+      "Name": "更新布料时的相机距离。",
+      "Description": "布料模拟仅在此相机距离内运行（米）。0：始终运行。"
+    },
+    {
+      "Field": "lifeTime_forRuntimeCreate",
+      "Name": "运行时创建的生命周期",
+      "Description": "由运行时生成的资产（由子弹、效果或事件触发生成）在移除之前会保留。0：保留。未被静态资产使用。"
+    },
+    {
+      "Field": "contactSeId",
+      "Name": "联系SE ID",
+      "Description": "当本地玩家触摸该资源时播放的声音。-1：无。"
+    },
+    {
+      "Field": "repickAnimIdOffset",
+      "Name": "重新选择动画ID偏移量",
+      "Description": "重新生成时，未收集的和已收集的动画通过此值进行偏移（已收集 = 偏移 + 1）。"
+    },
+    {
+      "Field": "windEffectRate_0",
+      "Name": "风效应率 - 破坏前",
+      "Description": "资产断裂前的风力强度乘数。"
+    },
+    {
+      "Field": "windEffectRate_1",
+      "Name": "风效应率 - 破坏后",
+      "Description": "资产断裂后的风力强度乘数。"
+    },
+    {
+      "Field": "windEffectType_0",
+      "Name": "风效应类型 - 破坏前",
+      "Description": "风如何在它断裂之前影响该资产。"
+    },
+    {
+      "Field": "windEffectType_1",
+      "Name": "风效应类型 - 破坏后",
+      "Description": "风在它断裂后如何影响该资产。"
+    },
+    {
+      "Field": "overrideMaterialId",
+      "Name": "覆盖材质ID",
+      "Description": "替换模型的碰撞材质（碰撞效果、声音、脚步声）。-1：使用模型的材质。梯子仅从此字段获取其材质。"
+    },
+    {
+      "Field": "autoCreateOffsetHeight",
+      "Name": "自动生成高度偏移",
+      "Description": "当资产自动创建时，其高度（米）为放置点距地面的高度。从创建行开始的正高度会覆盖此值。"
+    },
+    {
+      "Field": "burnTime",
+      "Name": "燃烧时间",
+      "Description": "该资源燃烧的时间。0：无限期燃烧。"
+    },
+    {
+      "Field": "burnBraekRate",
+      "Name": "燃烧中断阈值",
+      "Description": "燃烧进度（0–1），在此进度时燃烧资源会失效。"
+    },
+    {
+      "Field": "burnSfxId",
+      "Name": "燃烧特效 ID [0]",
+      "Description": "燃烧时播放效果0。-1：无。"
+    },
+    {
+      "Field": "burnSfxId_1",
+      "Name": "燃烧特效 ID [1]",
+      "Description": "在燃烧期间播放效果1。-1：无。"
+    },
+    {
+      "Field": "burnSfxId_2",
+      "Name": "燃烧特效 ID [2]",
+      "Description": "在燃烧期间播放效果2。-1：无。"
+    },
+    {
+      "Field": "burnSfxId_3",
+      "Name": "燃烧特效 ID [3]",
+      "Description": "在燃烧状态下播放效果3。-1：无。"
+    },
+    {
+      "Field": "burnSfxDelayTimeMin",
+      "Name": "燃烧特效的最小延迟时间[0]",
+      "Description": "燃烧效果在最小和最大时间之间随机延迟后开始，持续时间为0秒。"
+    },
+    {
+      "Field": "burnSfxDelayTimeMin_1",
+      "Name": "燃烧特效的最小延迟时间 [1]",
+      "Description": "燃烧效果1在最小和最大时间之间随机延迟后开始（秒）。"
+    },
+    {
+      "Field": "burnSfxDelayTimeMin_2",
+      "Name": "燃烧特效的最小延迟时间 [2]",
+      "Description": "燃烧效果在最小和最大时间之间随机延迟后开始（秒）。"
+    },
+    {
+      "Field": "burnSfxDelayTimeMin_3",
+      "Name": "燃烧特效的最小延迟时间 [3]",
+      "Description": "燃烧效果在最小和最大时间之间随机延迟后开始（秒）。"
+    },
+    {
+      "Field": "burnSfxDelayTimeMax",
+      "Name": "燃烧特效最大延迟时间 [0]",
+      "Description": "燃烧效果开始之前的最大延迟（秒）。"
+    },
+    {
+      "Field": "burnSfxDelayTimeMax_1",
+      "Name": "燃烧特效最大延迟时间 [1]",
+      "Description": "燃烧效果1开始之前的最大延迟（秒）。"
+    },
+    {
+      "Field": "burnSfxDelayTimeMax_2",
+      "Name": "燃烧特效最大延迟时间 [2]",
+      "Description": "燃烧效果2开始之前的最大延迟（秒）。"
+    },
+    {
+      "Field": "burnSfxDelayTimeMax_3",
+      "Name": "燃烧特效最大延迟时间 [3]",
+      "Description": "燃烧效果3开始之前的最大延迟（秒）。"
+    },
+    {
+      "Field": "burnBulletBehaviorId",
+      "Name": "燃烧子弹行为ID [0]",
+      "Description": "行为参数行显示子弹扩散效果为0，同时处于燃烧状态。-1：无。"
+    },
+    {
+      "Field": "burnBulletBehaviorId_1",
+      "Name": "燃烧子弹行为ID [1]",
+      "Description": "行为参数行显示子弹1在燃烧时的火焰扩散情况。-1：无。"
+    },
+    {
+      "Field": "burnBulletBehaviorId_2",
+      "Name": "燃烧子弹行为ID [2]",
+      "Description": "行为参数行显示燃烧中的扩散子弹2。-1：无。"
+    },
+    {
+      "Field": "burnBulletBehaviorId_3",
+      "Name": "燃烧子弹行为ID [3]",
+      "Description": "行为参数行显示子弹3在燃烧时的火焰扩散情况。-1：无。"
+    },
+    {
+      "Field": "burnBulletDelayTime",
+      "Name": "燃烧子弹延迟时间",
+      "Description": "火势蔓延的子弹开始燃烧几秒钟。"
+    },
+    {
+      "Field": "paintDecalTargetTextureSize",
+      "Name": "贴图贴纸目标纹理大小",
+      "Description": "资产上用于绘制贴花（如血迹）的纹理大小。0：无贴花。2的幂次直到4096。已传递给模型设置。"
+    },
+    {
+      "Field": "navimeshFlag_after",
+      "Name": "破坏后导航网格标志",
+      "Description": "该资源在损坏后显示的Navmesh标志。"
+    },
+    {
+      "Field": "camNearBehaviorType",
+      "Name": "接近相机的行为类型",
+      "Description": "当摄像机靠近时，该资产如何被绘制。当资产的模型设置好后，如何读取。"
+    },
+    {
+      "Field": "breakItemLotParamId",
+      "Name": "被销毁的物品批次参数ID",
+      "Description": "当资源损坏时，授予的ItemLotParam_map行。-1：无。在MSB部分设置的批次会覆盖它。"
+    },
+    {
+      "Field": "pickUpActionButtonParamId",
+      "Name": "拾取动作按钮参数ID",
+      "Description": "用于选择资产的ActionButtonParam行。-1：不选择（除非设置了替代选择）。"
+    },
+    {
+      "Field": "pickUpItemLotParamId",
+      "Name": "拾取物品批次参数ID",
+      "Description": "拾取时授予的ItemLotParam_map行。-1：无法拾取。设置在MSB部分上的拾取集会覆盖它。"
+    },
+    {
+      "Field": "autoDrawGroupBackFaceCheck",
+      "Name": "自动绘制组：背面检查",
+      "Description": "游戏中似乎未使用（可能在构建绘制组时使用）。"
+    },
+    {
+      "Field": "autoDrawGroupDepthWrite",
+      "Name": "自动绘制组：深度写入",
+      "Description": "游戏中似乎未使用（可能在构建绘制组时使用）。"
+    },
+    {
+      "Field": "autoDrawGroupShadowTest",
+      "Name": "自动绘制组：阴影测试",
+      "Description": "游戏中似乎未使用（可能在构建绘制组时使用）。"
+    },
+    {
+      "Field": "debug_isHeightCheckEnable",
+      "Name": "是否启用了高度检查？",
+      "Description": "游戏中似乎未使用（对资产地面高度的地图工具检查）。"
+    },
+    {
+      "Field": "hitCarverCancelAreaFlag",
+      "Name": "如果低于击中值，则从子地板导航网格中排除。",
+      "Description": "游戏中似乎未使用（导航网格构建设置）。"
+    },
+    {
+      "Field": "assetNavimeshNoCombine",
+      "Name": "块式导航网格合并",
+      "Description": "游戏中似乎未使用（导航网格构建设置）。"
+    },
+    {
+      "Field": "navimeshFlagApply",
+      "Name": "Navmesh 标志应用类型",
+      "Description": "资产导航网格标志（在断裂之前）应用的位置。在运行时由导航网格系统读取。"
+    },
+    {
+      "Field": "navimeshFlagApply_after",
+      "Name": "Navmesh 标志应用类型 - 已销毁",
+      "Description": "资产导航网格标志在破坏后应用的位置。"
+    },
+    {
+      "Field": "autoDrawGroupPassPixelNum",
+      "Name": "自动绘制组：通过像素数量",
+      "Description": "游戏中似乎未使用（可能在构建绘制组时使用）。"
+    },
+    {
+      "Field": "pickUpReplacementEventFlag",
+      "Name": "拾取替换 - 事件标志",
+      "Description": "当此事件标志开启时，使用拾取替换字段代替。0或-1：从不。"
+    },
+    {
+      "Field": "pickUpReplacementAnimIdOffset",
+      "Name": "拾取替换 - 动画ID偏移",
+      "Description": "开启替换标志后，未收集与已收集的动画通过此值进行偏移（已收集 = 偏移 + 1）。"
+    },
+    {
+      "Field": "pickUpReplacementActionButtonParamId",
+      "Name": "拾取替换 - 动作按钮参数ID",
+      "Description": "当替换标志开启时，ActionButtonParam行用于拾取。"
+    },
+    {
+      "Field": "pickUpReplacementItemLotParamId",
+      "Name": "拾取替换 - 物品批次参数ID",
+      "Description": "当替换标志开启时，在拾取时授予的ItemLotParam_map行。"
+    },
+    {
+      "Field": "slidingBulletHitType",
+      "Name": "滑动子弹打击类型",
+      "Description": "地面跟踪子弹在撞击资产时是否滑动。0：仅适用于静态资产。1：从不。2：总是。"
+    },
+    {
+      "Field": "isBushesForDamage",
+      "Name": "仅被灌木攻击损坏。",
+      "Description": "只有特殊攻击能够伤害该资产（灌木丛）：必须为其标记攻击，并且其对象攻击力需高于防御力。"
+    },
+    {
+      "Field": "penetrationBulletType",
+      "Name": "穿透子弹类型",
+      "Description": "哪个子弹穿透标志决定子弹是否穿透。0：地图是静态的，物体是动态的。1：地图的。2：物体的。3：角色的。4：子弹总是穿透。当设置为1时，子弹在物体上的无命中特效标志将被忽略。"
+    },
+    {
+      "Field": "rayTracingCullingMode",
+      "Name": "光线追踪剔除模式",
+      "Description": "资产在光线追踪中使用的剔除模式。会传递给模型设置。"
+    },
+    {
+      "Field": "overrideRayTracingEnableDist",
+      "Name": "光线追踪有效距离覆盖",
+      "Description": "资产被纳入光线追踪的距离（米）。0或更小：无覆盖。"
+    },
+    {
+      "Field": "soundBreakSECpId",
+      "Name": "Break Sound Dummy 多边形 ID",
+      "Description": "播放断音效果的虚拟多边形；具有此ID的每个虚拟多边形都会播放断音效果。-1：在资产的定位处。"
+    },
+    {
+      "Field": "debug_HeightCheckCapacityMin",
+      "Name": "调试 - 高度检查最小值",
+      "Description": "游戏中似乎未使用（对资产地面高度的地图工具检查）。"
+    },
+    {
+      "Field": "debug_HeightCheckCapacityMax",
+      "Name": "调试 - 高度检查最大值",
+      "Description": "游戏中似乎未使用（对资产地面高度的地图工具检查）。"
+    },
+    {
+      "Field": "repickActionButtonParamId",
+      "Name": "重新选择 - 动作按钮ID",
+      "Description": "当重新选择时使用的ActionButtonParam行。"
+    },
+    {
+      "Field": "repickItemLotParamId",
+      "Name": "重新选择 - 物品批次参数ID",
+      "Description": "重新拾取时授予的ItemLotParam_map行。"
+    },
+    {
+      "Field": "repickReplacementAnimIdOffset",
+      "Name": "重新更换 - 动画ID偏移",
+      "Description": "当使用替换标志进行重新拾取时，未收集的和已收集的动画会被此值偏移（收集 = 偏移 + 1）。"
+    },
+    {
+      "Field": "repickReplacementActionButtonParamId",
+      "Name": "重新选择 - 动作按钮参数ID",
+      "Description": "当使用替换标志重新选择时，ActionButtonParam行会被使用。"
+    },
+    {
+      "Field": "repickReplacementItemLotParamId",
+      "Name": "重新更换 - 物品批次ID",
+      "Description": "当使用替换标志重新拾取时，授予的ItemLotParam_map行。"
+    },
+    {
+      "Field": "noGenerateCarver",
+      "Name": "是否阻止命中雕刻器生成",
+      "Description": "游戏中似乎未使用（导航网格构建设置）。"
+    },
+    {
+      "Field": "noHitHugeAfterBreak",
+      "Name": "休息后没有巨大碰撞。",
+      "Description": "破坏后，该资源使用的碰撞过滤器使得巨型敌人不会与其发生碰撞。"
+    },
+    {
+      "Field": "isEnabledBreakSync",
+      "Name": "破坏是否同步？",
+      "Description": "在多人游戏中同步资源（初始状态、地图激活和销毁）。关闭：不同步，远程玩家的攻击无法击中它。"
+    },
+    {
+      "Field": "isHiddenOnRepick",
+      "Name": "被隐藏在重新选择中。",
+      "Description": "重新拾取时，如果无法获得该物品批次，该资产将被隐藏。"
+    },
+    {
+      "Field": "isCreateMultiPlayOnly",
+      "Name": "仅适用于多人游戏。",
+      "Description": "该资源仅存在于多人游戏中。动态资源。"
+    },
+    {
+      "Field": "isDisableBulletHitSfx",
+      "Name": "子弹撞击音效是否被禁用？",
+      "Description": "击中该资产的子弹无论是否穿透或落地都不会产生命中效果。"
+    },
+    {
+      "Field": "isEnableSignPreBreak",
+      "Name": "在破坏之前是否启用了血迹/标志？",
+      "Description": "可以在资产损坏之前召唤符号和血迹。"
+    },
+    {
+      "Field": "isEnableSignPostBreak",
+      "Name": "破坏后是否启用血迹/标志？",
+      "Description": "破毁后，可以在该资产上放置召唤记号和血迹。"
+    },
+    {
+      "Field": "rayTracingTargetType",
+      "Name": "光线追踪目标类型",
+      "Description": "资产是否纳入光线追踪。0：自动（按 Behavior Type）；1 和 2：显式类型；3：排除。"
+    },
+    {
+      "Field": "generateMultiForbiddenRegion",
+      "Name": "多人游戏禁止区域类型",
+      "Description": "游戏中似乎未使用（召唤和入侵禁区生成，可能是地图工具设置）。"
+    },
+    {
+      "Field": "residentSeId0",
+      "Name": "居民SE ID [0]",
+      "Description": "循环声音0附加到资源上。≤ 0：无。"
+    },
+    {
+      "Field": "residentSeId1",
+      "Name": "居民SE ID [1]",
+      "Description": "循环音效1已附加到资源中。≤ 0：无。"
+    },
+    {
+      "Field": "residentSeId2",
+      "Name": "居民SE ID [2]",
+      "Description": "循环音效2已附加到资源上。≤ 0：无。"
+    },
+    {
+      "Field": "residentSeId3",
+      "Name": "居民SE ID [3]",
+      "Description": "循环音效3附加到资源上。≤ 0：无。"
+    },
+    {
+      "Field": "residentSeDmypolyId0",
+      "Name": "居民SE ID - 虚拟多边形 [0]",
+      "Description": "附加了0的虚拟多边形循环声音。-1：该资源的位置。"
+    },
+    {
+      "Field": "residentSeDmypolyId1",
+      "Name": "居民SE ID - 虚拟多边形 [1]",
+      "Description": "附加了虚拟多边形循环声音1。-1：该资产的定位。"
+    },
+    {
+      "Field": "residentSeDmypolyId2",
+      "Name": "居民SE ID - 虚拟多边形 [2]",
+      "Description": "附加了Dummy poly looping声音2。-1：该资源的位置。"
+    },
+    {
+      "Field": "residentSeDmypolyId3",
+      "Name": "居民SE ID - 虚拟多边形 [3]",
+      "Description": "附加了Dummy poly looping声音3。-1：该资源的位置。"
+    },
+    {
+      "Field": "excludeActivateRatio_Xboxone_Grid",
+      "Name": "排除激活比例 - Xbox One网格",
+      "Description": "仅适用于 Xbox One（开放世界模块）：这些资源被保留以节省资源。未在 PC 上使用。在 MSB 部分设置的数值会覆盖此设置。"
+    },
+    {
+      "Field": "excludeActivateRatio_Xboxone_Legacy",
+      "Name": "排除激活比例 - Xbox One 遗产版",
+      "Description": "仅限 Xbox One 平台（传统地下城）：为节省资源而保留这些资源的比例。未在 PC 上使用。在 MSB 部分设置的数值会覆盖它。"
+    },
+    {
+      "Field": "excludeActivateRatio_PS4_Grid",
+      "Name": "排除激活比例 - PS4网格",
+      "Description": "仅限PS4（开放世界模块）：这些资源被保留以节省资源的比例。PC上未使用。在MSB部分设置的值会覆盖此设置。"
+    },
+    {
+      "Field": "excludeActivateRatio_PS4_Legacy",
+      "Name": "排除激活比例 - PS4 遗产版",
+      "Description": "仅限PS4（传统地下城）：为节省资源而保留这些资源的比例。在PC上未使用。在MSB部分设置的数值会覆盖它。"
+    },
+    {
+      "Field": "autoBreakAnimDistance",
+      "Name": "自动销毁距离",
+      "Description": "当玩家进入此距离内时，该资源会播放其破坏动画。≤ 0：关闭。需要动画破坏效果。"
+    },
+    {
+      "Field": "rayTracingBLASRebuildTypePreBreak",
+      "Name": "光线追踪BLAS重建设置（破坏前）",
+      "Description": "资产破坏前的光线追踪 BLAS 重建设置。0：自动。"
+    },
+    {
+      "Field": "rayTracingBLASRebuildTypePostBreak",
+      "Name": "光线追踪BLAS重建设置（破坏后）",
+      "Description": "当资源损坏后，光线追踪BLAS重建设置为0：自动。"
+    },
+    {
+      "Field": "NoneBoostLodDrawParamID",
+      "Name": "正常模式下的LOD参数ID",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "Reserve_0",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

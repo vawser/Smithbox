@@ -1,0 +1,228 @@
+{
+  "Param": "EQUIP_PARAM_ACCESSORY_ST",
+  "Type": "EQUIP_PARAM_ACCESSORY_ST",
+  "Name": "EQUIP_PARAM_ACCESSORY_ST",
+  "Description": "定义护符。护符的被动效果是其SpEffects：参考ID（当参考类型为SpEffect时）以及被动SpEffect ID 1-4，这些效果在护符装备时生效。共享同一配件组的护符不能同时佩戴。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "网络测试版本的开发标志。原版游戏未读取此标志。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "保留。游戏中似乎未使用。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "保留。游戏中似乎未使用。"
+    },
+    {
+      "Field": "refId",
+      "Name": "参考ID",
+      "Description": "护符的第一个被动效果，在装备时生效。仅当参考类型为2（被动效果）时才会使用；其他类型时此字段无值。原版：每个护符都使用类型2。"
+    },
+    {
+      "Field": "sfxVariationId",
+      "Name": "特效变化ID",
+      "Description": "游戏中似乎未使用。原版：始终为 -1。"
+    },
+    {
+      "Field": "weight",
+      "Name": "重量",
+      "Description": "重量。与其他已穿戴装备一起计入装备负重。"
+    },
+    {
+      "Field": "behaviorId",
+      "Name": "行为ID",
+      "Description": "游戏中似乎未使用。原版：始终为0。"
+    },
+    {
+      "Field": "basicPrice",
+      "Name": "基础价格",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "sellValue",
+      "Name": "出售价值",
+      "Description": "出售护符时获得的卢恩。"
+    },
+    {
+      "Field": "sortId",
+      "Name": "排序ID",
+      "Description": "物品栏排序顺序。"
+    },
+    {
+      "Field": "qwcId",
+      "Name": "QWC ID",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "equipModelId",
+      "Name": "装备模型ID",
+      "Description": "游戏中似乎未使用：护符没有模型。原版：始终为 0。"
+    },
+    {
+      "Field": "iconId",
+      "Name": "图标ID",
+      "Description": "菜单图标ID。"
+    },
+    {
+      "Field": "shopLv",
+      "Name": "商店等级",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "trophySGradeId",
+      "Name": "成就等级ID",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "trophySeqId",
+      "Name": "成就顺序ID",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "equipModelCategory",
+      "Name": "装备模型类别",
+      "Description": "游戏中似乎未使用：护符没有模型。原版：始终为 0。"
+    },
+    {
+      "Field": "equipModelGender",
+      "Name": "装备模型性别",
+      "Description": "游戏中似乎未使用：护符没有模型。原版：始终为 0。"
+    },
+    {
+      "Field": "accessoryCategory",
+      "Name": "配件类别",
+      "Description": "装备类别。当游戏确定物品可以装备的位置时，只有0（护符）被映射到护符装备槽位。原版：始终为0。"
+    },
+    {
+      "Field": "refCategory",
+      "Name": "参考类型",
+      "Description": "哪个参考ID指向。仅使用了2个（SpEffect）：然后参考ID作为被动的SpEffect应用。原版：始终为2。"
+    },
+    {
+      "Field": "spEffectCategory",
+      "Name": "特殊效果类别",
+      "Description": "游戏中似乎未使用。原版：始终为 0。"
+    },
+    {
+      "Field": "sortGroupId",
+      "Name": "排序组ID",
+      "Description": "排序组：按物品类型排序时，具有相同组的物品会列在一起。255：无。"
+    },
+    {
+      "Field": "vagrantItemLotId",
+      "Name": "流浪道具掉落ID",
+      "Description": "游戏中似乎未使用。原版：始终为 -1。"
+    },
+    {
+      "Field": "vagrantBonusEneDropItemLotId",
+      "Name": "Vagrant 额外敌人掉落编号ID",
+      "Description": "游戏中似乎未使用。原版：始终为 -1。"
+    },
+    {
+      "Field": "vagrantItemEneDropItemLotId",
+      "Name": "流浪敌人掉落抽选 ID",
+      "Description": "游戏中似乎未使用。原版：始终为 -1。"
+    },
+    {
+      "Field": "isDeposit",
+      "Name": "可存入收纳箱",
+      "Description": "道具可存入收纳箱。"
+    },
+    {
+      "Field": "isEquipOutBrake",
+      "Name": "卸下时销毁",
+      "Description": "似乎未被游戏使用。游戏原版：始终关闭。"
+    },
+    {
+      "Field": "disableMultiDropShare",
+      "Name": "无法为他人丢弃",
+      "Description": "掉落的副本无法与其他玩家在多人游戏中共享。"
+    },
+    {
+      "Field": "isDiscard",
+      "Name": "可丢弃",
+      "Description": "该物品可以从库存中丢弃。"
+    },
+    {
+      "Field": "isDrop",
+      "Name": "可以丢弃",
+      "Description": "该物品可以丢在地上。原版：仅在缠绕的脐带和一行未命名的位置关闭。"
+    },
+    {
+      "Field": "showLogCondType",
+      "Name": "显示在获得日志中",
+      "Description": "获得道具时，该道具会显示在道具获得日志中。原版：始终开启。"
+    },
+    {
+      "Field": "showDialogCondType",
+      "Name": "获得对话框条件",
+      "Description": "控制获取物品时显示的弹出窗口。原版：始终为2。"
+    },
+    {
+      "Field": "rarity",
+      "Name": "稀有度",
+      "Description": "道具稀有度，显示在菜单和获得道具时的弹出窗口中。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "saleValue",
+      "Name": "商店价格",
+      "Description": "默认商店价格：当某商店行自身的价格为负数时，将使用此值代替（仍然按该行价格乘数进行缩放和偏移）。-1还会使一个商店菜单检查拒绝该物品。原版：始终为0。"
+    },
+    {
+      "Field": "accessoryGroup",
+      "Name": "饰品组",
+      "Description": "同组护符不能同时装备：装备菜单会标出与已装备护符同组的护符。-1：无分组。原版：同一护符的各个阶级共用一个组（例如所有红琥珀链坠均为 1000）。"
+    },
+    {
+      "Field": "isDisableGet",
+      "Name": "无法获得",
+      "Description": "该物品无法获得，已持有的副本会被库存检查移除。原版：始终为0。"
+    },
+    {
+      "Field": "pad3",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "compTrophySedId",
+      "Name": "完成成就 ID",
+      "Description": "游戏中似乎未使用。原版：8个传奇护符时为17（与传奇护符成就匹配），其他情况下为-1。"
+    },
+    {
+      "Field": "residentSpEffectId1",
+      "Name": "被动 SpEffect ID [1]",
+      "Description": "在护符装备时应用了SpEffect，同时还有参考ID和其他被动SpEffects。原版中适用于0表示无。"
+    },
+    {
+      "Field": "residentSpEffectId2",
+      "Name": "被动 SpEffect ID [2]",
+      "Description": "在护符装备时，额外应用了第二个SpEffect。原版中，如果没有应用，则使用0。"
+    },
+    {
+      "Field": "residentSpEffectId3",
+      "Name": "被动 SpEffect ID [3]",
+      "Description": "在护符装备时，额外应用了第三个SpEffect。原版中适用于“无”的情况为0。"
+    },
+    {
+      "Field": "residentSpEffectId4",
+      "Name": "被动 SpEffect ID [4]",
+      "Description": "在护符装备时，额外应用了第四个SpEffect。原版中对于无效果使用0。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

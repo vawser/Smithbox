@@ -1,0 +1,724 @@
+{
+  "Entries": [
+    {
+      "Key": "PROJECTILE_Header_Bullet",
+      "Text": "子弹"
+    },
+    {
+      "Key": "PROJECTILE_Header_Bullet_TT",
+      "Text": "正在模拟什么？在子弹窗口中选择一行以进行更改。"
+    },
+    {
+      "Key": "PROJECTILE_No_Bullet",
+      "Text": "在子弹窗口中选择一行来模拟它。"
+    },
+    {
+      "Key": "PROJECTILE_Spell_Bullets",
+      "Text": "同时发射的子弹："
+    },
+    {
+      "Key": "PROJECTILE_Slot_Charged",
+      "Text": "已充电"
+    },
+    {
+      "Key": "PROJECTILE_Slot_None",
+      "Text": ""
+    },
+    {
+      "Key": "PROJECTILE_Spell_No_Bullets",
+      "Text": "这一行没有子弹。"
+    },
+    {
+      "Key": "PROJECTILE_Enemy_Attacks",
+      "Text": "优先应对敌方攻击"
+    },
+    {
+      "Key": "PROJECTILE_Enemy_Attacks_TT",
+      "Text": "某些攻击 ID 同时存在于玩家和敌人中。此项会优先检查 AtkParam_Npc，而不是 AtkParam_Pc。"
+    },
+    {
+      "Key": "PROJECTILE_Attack",
+      "Text": "攻击 {0}，达到 {1:F2} 米。"
+    },
+    {
+      "Key": "PROJECTILE_Damage_Total",
+      "Text": "{0} 次命中：{1}"
+    },
+    {
+      "Key": "PROJECTILE_Damage_Attacker",
+      "Text": "攻击者的力量"
+    },
+    {
+      "Key": "PROJECTILE_Damage_None",
+      "Text": "无"
+    },
+    {
+      "Key": "PROJECTILE_Damage_Physical",
+      "Text": "物理"
+    },
+    {
+      "Key": "PROJECTILE_Damage_Magic",
+      "Text": "魔法"
+    },
+    {
+      "Key": "PROJECTILE_Damage_Fire",
+      "Text": "火"
+    },
+    {
+      "Key": "PROJECTILE_Damage_Lightning",
+      "Text": "闪电"
+    },
+    {
+      "Key": "PROJECTILE_Damage_Dark",
+      "Text": "暗"
+    },
+    {
+      "Key": "PROJECTILE_Damage_Holy",
+      "Text": "神圣"
+    },
+    {
+      "Key": "PROJECTILE_Damage_Stamina",
+      "Text": "精力"
+    },
+    {
+      "Key": "PROJECTILE_Unsupported_Layout",
+      "Text": "此参数的字段在该游戏中未知，因此无法模拟。"
+    },
+    {
+      "Key": "PROJECTILE_Header_Setup",
+      "Text": "设置"
+    },
+    {
+      "Key": "PROJECTILE_Launch_Height",
+      "Text": "启动高度"
+    },
+    {
+      "Key": "PROJECTILE_Emit_Height",
+      "Text": "发射高度"
+    },
+    {
+      "Key": "PROJECTILE_Emit_Height_TT",
+      "Text": "子弹在发射位置为“更高高度”时，其发射距离如何确定？游戏未定义此距离，该距离决定了沿地面跳跃的链条的间距。"
+    },
+    {
+      "Key": "PROJECTILE_Fixed_Emit_Radius",
+      "Text": "发射半径"
+    },
+    {
+      "Key": "PROJECTILE_Fixed_Emit_Radius_TT",
+      "Text": "围绕铸造点风暴法术能发射多远。这款游戏使用固定的距离，但并未在参数中列出，因此这是一个估算值。"
+    },
+    {
+      "Key": "PROJECTILE_Behind_Target_Height",
+      "Text": "超出目标高度"
+    },
+    {
+      "Key": "PROJECTILE_Behind_Target_Distance",
+      "Text": "目标距离之后"
+    },
+    {
+      "Key": "PROJECTILE_Behind_Target_TT",
+      "Text": "发射位置为“目标上方和后方”的子弹从此位置开始。参数未定义此距离，因此这是估计值。"
+    },
+    {
+      "Key": "PROJECTILE_Emitter_Duration",
+      "Text": "发射器持续时间"
+    },
+    {
+      "Key": "PROJECTILE_Emitter_Duration_TT",
+      "Text": "动画的子弹事件持续的时间。在事件持续期间，具有射击间隔的子弹会在每个间隔再次发射整个弹幕。当值为0时，它只发射一次。"
+    },
+    {
+      "Key": "PROJECTILE_Distance_Scale",
+      "Text": "范围乘数"
+    },
+    {
+      "Key": "PROJECTILE_Distance_Scale_TT",
+      "Text": "发射子弹的武器或触媒的射程加成。超过其距离与此值的乘积后，子弹会切换到超出射程的重力和加速度，并开始损失伤害。"
+    },
+    {
+      "Key": "PROJECTILE_Distance_Up_Effect",
+      "Text": "范围提升效果"
+    },
+    {
+      "Key": "PROJECTILE_Distance_Up_Effect_TT",
+      "Text": "射击者是否具有将子弹距离乘以其特殊效果距离率的特殊效果。"
+    },
+    {
+      "Key": "PROJECTILE_Cast_Orientation",
+      "Text": "投掷方向"
+    },
+    {
+      "Key": "PROJECTILE_Cast_Orientation_TT",
+      "Text": "第一批子弹的朝向。在游戏中，它来自施法动画而非行，并且子弹的所有角度均相对于它。"
+    },
+    {
+      "Key": "PROJECTILE_Orientation_Forward",
+      "Text": "转发"
+    },
+    {
+      "Key": "PROJECTILE_Orientation_Down",
+      "Text": "向下"
+    },
+    {
+      "Key": "PROJECTILE_Orientation_Up",
+      "Text": "向上"
+    },
+    {
+      "Key": "PROJECTILE_Reroll",
+      "Text": "重新随机生成数值"
+    },
+    {
+      "Key": "PROJECTILE_Reroll_TT",
+      "Text": "子弹可以改变瞄准、生命和创造的时间。尝试另一组随机值。"
+    },
+    {
+      "Key": "PROJECTILE_Ground_Collision",
+      "Text": "地面碰撞"
+    },
+    {
+      "Key": "PROJECTILE_Ground_Collision_TT",
+      "Text": "子弹落在地面上。否则，它们会穿过地面。"
+    },
+    {
+      "Key": "PROJECTILE_Simulate_Wall",
+      "Text": "墙"
+    },
+    {
+      "Key": "PROJECTILE_Simulate_Wall_TT",
+      "Text": "在子弹射程范围内放置一堵墙，以便子弹能够击中。"
+    },
+    {
+      "Key": "PROJECTILE_Simulate_Target",
+      "Text": "目标"
+    },
+    {
+      "Key": "PROJECTILE_Simulate_Target_TT",
+      "Text": "放置一个目标，让归航子弹转向该目标。到达目标的子弹视为击中了角色。但射手仍然会直接向前射击。"
+    },
+    {
+      "Key": "PROJECTILE_Target_Right",
+      "Text": "目标右侧"
+    },
+    {
+      "Key": "PROJECTILE_Target_Height",
+      "Text": "目标高度"
+    },
+    {
+      "Key": "PROJECTILE_Target_Forward",
+      "Text": "目标前进"
+    },
+    {
+      "Key": "PROJECTILE_Target_Motion",
+      "Text": "目标运动"
+    },
+    {
+      "Key": "PROJECTILE_Target_Motion_TT",
+      "Text": "模拟期间让目标在其位置周围移动，以显示子弹跟随目标的能力。速度是目标在其射程中点的最高速度。"
+    },
+    {
+      "Key": "PROJECTILE_Motion_Still",
+      "Text": "静止"
+    },
+    {
+      "Key": "PROJECTILE_Motion_Strafe",
+      "Text": "鞭打"
+    },
+    {
+      "Key": "PROJECTILE_Motion_Advance",
+      "Text": "前进与后退"
+    },
+    {
+      "Key": "PROJECTILE_Motion_Circle",
+      "Text": "圆形"
+    },
+    {
+      "Key": "PROJECTILE_Target_Speed",
+      "Text": "目标速度"
+    },
+    {
+      "Key": "PROJECTILE_Target_Range",
+      "Text": "目标范围"
+    },
+    {
+      "Key": "PROJECTILE_Target_Radius",
+      "Text": "目标半径"
+    },
+    {
+      "Key": "PROJECTILE_Wall_Distance",
+      "Text": "墙壁距离"
+    },
+    {
+      "Key": "PROJECTILE_Wall_Width",
+      "Text": "墙宽度"
+    },
+    {
+      "Key": "PROJECTILE_Wall_Height",
+      "Text": "墙的高度"
+    },
+    {
+      "Key": "PROJECTILE_Surface_TT",
+      "Text": "地面和墙壁的材质是什么。这决定了子弹是否能够穿透，以及满足哪些连锁条件。"
+    },
+    {
+      "Key": "PROJECTILE_Surface_Map",
+      "Text": "地图"
+    },
+    {
+      "Key": "PROJECTILE_Surface_Water",
+      "Text": "水"
+    },
+    {
+      "Key": "PROJECTILE_Header_Warnings",
+      "Text": "备注"
+    },
+    {
+      "Key": "PROJECTILE_Header_Warnings_TT",
+      "Text": "这种模拟与游戏的不同之处。"
+    },
+    {
+      "Key": "PROJECTILE_Warning_Projectile_Limit",
+      "Text": "在 {0} 的限制下停止生成子弹。"
+    },
+    {
+      "Key": "PROJECTILE_Warning_Time_Limit",
+      "Text": "在{0}秒的限制处停止。"
+    },
+    {
+      "Key": "PROJECTILE_Warning_Missing_Row",
+      "Text": "某个子弹引用了不存在的行，因此已跳过该子弹。"
+    },
+    {
+      "Key": "PROJECTILE_Warning_Self_Reference",
+      "Text": "子弹指的是它自己，所以被跳过了。"
+    },
+    {
+      "Key": "PROJECTILE_Warning_Absorbed_Condition",
+      "Text": "子弹只有在吸收另一个子弹时才会连锁，但这并未被模拟。"
+    },
+    {
+      "Key": "PROJECTILE_Ignored_Homing",
+      "Text": "瞄准需要目标，所以这颗子弹直线飞行。"
+    },
+    {
+      "Key": "PROJECTILE_Ignored_Emit_Position",
+      "Text": "一些子弹在目标附近生成，因此没有目标时会从其来源生成。"
+    },
+    {
+      "Key": "PROJECTILE_Ignored_Following",
+      "Text": "跟随射击者并未被模拟。"
+    },
+    {
+      "Key": "PROJECTILE_Ignored_Arc",
+      "Text": "这枚子弹自行飞向目标，因此如果没有目标，它的轨迹就无法计算。"
+    },
+    {
+      "Key": "PROJECTILE_Header_Projectiles",
+      "Text": "投射物"
+    },
+    {
+      "Key": "PROJECTILE_Header_Projectiles_TT",
+      "Text": "模拟中的每个子弹，按出现顺序排列并显示出现时间。每一代子弹都有各自的颜色。"
+    },
+    {
+      "Key": "PROJECTILE_Origin_Root",
+      "Text": "直接被发射。"
+    },
+    {
+      "Key": "PROJECTILE_Origin_Chain",
+      "Text": "被 {0} 链接。"
+    },
+    {
+      "Key": "PROJECTILE_Origin_Interval",
+      "Text": "由 {0} 发出。"
+    },
+    {
+      "Key": "PROJECTILE_End_Hit_Wall",
+      "Text": "在 {0:F2} 秒时击中墙壁。"
+    },
+    {
+      "Key": "PROJECTILE_End_Hit_Ground",
+      "Text": "在 {0:F2} 秒时落地。"
+    },
+    {
+      "Key": "PROJECTILE_End_Hit_Target",
+      "Text": "在 {0:F2} 秒时击中目标。"
+    },
+    {
+      "Key": "PROJECTILE_End_Expired",
+      "Text": "在 {0:F2} 秒后过期。"
+    },
+    {
+      "Key": "PROJECTILE_End_Time_Limit",
+      "Text": "模拟在 {0:F2} 秒停止时，子弹仍处于活动状态。"
+    },
+    {
+      "Key": "PROJECTILE_Chain_Withheld",
+      "Text": "其启动条件未满足，因此未能链接。"
+    },
+    {
+      "Key": "PROJECTILE_Play",
+      "Text": "播放"
+    },
+    {
+      "Key": "PROJECTILE_Pause",
+      "Text": "暂停"
+    },
+    {
+      "Key": "PROJECTILE_Stop",
+      "Text": "停止"
+    },
+    {
+      "Key": "PROJECTILE_Frame",
+      "Text": "框选"
+    },
+    {
+      "Key": "PROJECTILE_Loop",
+      "Text": "循环"
+    },
+    {
+      "Key": "PROJECTILE_Speed",
+      "Text": "速度"
+    },
+    {
+      "Key": "PROJECTILE_Window_Projectile_Editor",
+      "Text": "投射物编辑器"
+    },
+    {
+      "Key": "PROJECTILE_Window_List",
+      "Text": "子弹"
+    },
+    {
+      "Key": "PROJECTILE_Window_Properties",
+      "Text": "属性"
+    },
+    {
+      "Key": "PROJECTILE_Select_Missing_Row",
+      "Text": "投射编辑器：{0} 没有第 {1} 行，或者不是子弹或法术参数。"
+    },
+    {
+      "Key": "PROJECTILE_Menu_Save_Params",
+      "Text": "保存参数"
+    },
+    {
+      "Key": "PROJECTILE_Menu_Save_Params_TT",
+      "Text": "保存参数，就像使用参数编辑器一样。项目弹丸编辑器编辑参数编辑器的参数，因此它的编辑内容会随之保存。"
+    },
+    {
+      "Key": "PROJECTILE_Display_Fx",
+      "Text": "特效"
+    },
+    {
+      "Key": "PROJECTILE_Display_Fx_TT",
+      "Text": "在视口中播放子弹的效果。当此功能开启时，飞行效果和命中效果会决定播放哪种效果。该项目需要启用FX编辑器。"
+    },
+    {
+      "Key": "PROJECTILE_Display_Effects",
+      "Text": "飞行效果"
+    },
+    {
+      "Key": "PROJECTILE_Display_Effects_TT",
+      "Text": "在子弹飞行时播放每个子弹的飞行效果（sfxId_Bullet）。该项目需要启用FX编辑器。"
+    },
+    {
+      "Key": "PROJECTILE_Display_Hit_Effects",
+      "Text": "命中效果"
+    },
+    {
+      "Key": "PROJECTILE_Display_Hit_Effects_TT",
+      "Text": "播放每个子弹撞击地面、墙壁或目标时的效果（sfxId_Hit）。"
+    },
+    {
+      "Key": "PROJECTILE_Display_Trails",
+      "Text": "轨迹"
+    },
+    {
+      "Key": "PROJECTILE_Display_Trails_TT",
+      "Text": "绘制每个子弹迄今为止的路径。"
+    },
+    {
+      "Key": "PROJECTILE_Display_Reach",
+      "Text": "攻击范围"
+    },
+    {
+      "Key": "PROJECTILE_Display_Reach_TT",
+      "Text": "在攻击力超过子弹本身的子弹周围画一个环。"
+    },
+    {
+      "Key": "PROJECTILE_Display_Damage",
+      "Text": "伤害"
+    },
+    {
+      "Key": "PROJECTILE_Display_Damage_TT",
+      "Text": "显示对目标造成的伤害，如果有的话。"
+    },
+    {
+      "Key": "PROJECTILE_Display_Ground_Grid",
+      "Text": "地面网格"
+    },
+    {
+      "Key": "PROJECTILE_Display_Ground_Grid_TT",
+      "Text": "将地面绘制成1米见方的网格，每5米用更亮的线条分隔。"
+    },
+    {
+      "Key": "PROJECTILE_Display_Bullets",
+      "Text": "子弹"
+    },
+    {
+      "Key": "PROJECTILE_Display_Bullets_TT",
+      "Text": "在飞行过程中，将每个子弹绘制为其击中半径的球体，并根据其生成方式进行着色。"
+    },
+    {
+      "Key": "PROJECTILE_Display_Impacts",
+      "Text": "撞击"
+    },
+    {
+      "Key": "PROJECTILE_Display_Impacts_TT",
+      "Text": "在子弹击中的位置留下一个攻击范围的短暂区域。"
+    },
+    {
+      "Key": "PROJECTILE_Display_Target",
+      "Text": "目标"
+    },
+    {
+      "Key": "PROJECTILE_Display_Target_TT",
+      "Text": "绘制模拟目标为半径的球体，并有一条线延伸到地面。当此选项关闭时，目标仍然是模拟的。"
+    },
+    {
+      "Key": "PROJECTILE_Display_Target_Path",
+      "Text": "目标路径"
+    },
+    {
+      "Key": "PROJECTILE_Display_Target_Path_TT",
+      "Text": "绘制移动目标所遵循的路径。当此选项关闭时，它仍然处于模拟状态。"
+    },
+    {
+      "Key": "PROJECTILE_Display_Wall",
+      "Text": "墙"
+    },
+    {
+      "Key": "PROJECTILE_Display_Wall_TT",
+      "Text": "将模拟墙壁绘制为1米单元格的网格。当此选项关闭时，墙壁仍然能阻挡子弹。"
+    },
+    {
+      "Key": "PROJECTILE_Frame_On_Select",
+      "Text": "选中时聚焦"
+    },
+    {
+      "Key": "PROJECTILE_Frame_On_Select_TT",
+      "Text": "每次选择一行时都进行模拟帧化。否则，只有第一行会被帧化，且相机会保持在你放置它的位置。"
+    },
+    {
+      "Key": "PROJECTILE_Show_Community_Names",
+      "Text": "社区字段名称"
+    },
+    {
+      "Key": "PROJECTILE_Show_Community_Names_TT",
+      "Text": "在属性窗口中按社区名称而不是内部名称显示字段。参数编辑器的字段名称设置决定其内部名称是否在其旁边显示。"
+    },
+    {
+      "Key": "PROJECTILE_List_No_Params",
+      "Text": "项目中没有子弹或法术参数。"
+    },
+    {
+      "Key": "PROJECTILE_List_Spell",
+      "Text": "法术"
+    },
+    {
+      "Key": "PROJECTILE_List_Param_TT",
+      "Text": "列出行数的参数。子弹行自行模拟；法术行会发射其槽位中的子弹。"
+    },
+    {
+      "Key": "PROJECTILE_List_Filter_Hint",
+      "Text": "按 ID 或名称筛选"
+    },
+    {
+      "Key": "PROJECTILE_List_Count",
+      "Text": "{0}/{1} 行"
+    },
+    {
+      "Key": "PROJECTILE_Open_In_Param_Editor",
+      "Text": "在参数编辑器中打开"
+    },
+    {
+      "Key": "PROJECTILE_Properties_None",
+      "Text": "在子弹窗口中选择一行。"
+    },
+    {
+      "Key": "PROJECTILE_Properties_Filter_Hint",
+      "Text": "筛选字段"
+    },
+    {
+      "Key": "PROJECTILE_Properties_Row_TT",
+      "Text": "右键单击以在参数编辑器中打开此行。"
+    },
+    {
+      "Key": "PROJECTILE_Properties_No_Attack",
+      "Text": "这发子弹没有攻击力。"
+    },
+    {
+      "Key": "PROJECTILE_Properties_Missing_Attack",
+      "Text": "攻击 {0} 不在玩家的或敌人的攻击参数中。"
+    },
+    {
+      "Key": "PROJECTILE_Properties_Attack_Used",
+      "Text": "被模拟程序使用"
+    },
+    {
+      "Key": "PROJECTILE_Properties_Child_Bullets",
+      "Text": "创建的子弹"
+    },
+    {
+      "Key": "PROJECTILE_Properties_Child_Bullets_TT",
+      "Text": "这一行发射的子弹。点击一个即可显示，或右键点击在参数编辑器中打开。"
+    },
+    {
+      "Key": "PROJECTILE_Properties_Spell_Bullets",
+      "Text": "法术子弹"
+    },
+    {
+      "Key": "PROJECTILE_Properties_Missing_Row",
+      "Text": "缺失"
+    },
+    {
+      "Key": "PROJECTILE_Properties_Bullet_Link_TT",
+      "Text": "单独显示此子弹。"
+    },
+    {
+      "Key": "PROJECTILE_Properties_No_Param_Editor",
+      "Text": "由于参数编辑器未加载，无法显示这些字段。"
+    },
+    {
+      "Key": "PROJECTILE_Properties_Attack_Tab_Used_TT",
+      "Text": "在模拟中，子弹造成的攻击效果。"
+    },
+    {
+      "Key": "PROJECTILE_Properties_Attack_Tab_Other_TT",
+      "Text": "在另一个攻击参数中使用了相同的攻击ID，当你切换敌人攻击设置时，模拟也会使用这个ID。"
+    },
+    {
+      "Key": "PROJECTILE_Show_Bullet",
+      "Text": "显示此子弹"
+    },
+    {
+      "Key": "PROJECTILE_Show_Bullet_TT",
+      "Text": "选择此子弹的行并单独模拟它。"
+    },
+    {
+      "Key": "PROJECTILE_Frame_TT",
+      "Text": "将相机向后移动，直到整个模拟场景都能看到。"
+    },
+    {
+      "Key": "PROJECTILE_Auto_Play_On_Select",
+      "Text": "选择后自动播放"
+    },
+    {
+      "Key": "PROJECTILE_Auto_Play_On_Select_TT",
+      "Text": "选择行时开始播放模拟。关闭时，所选行会停在起点，直到你点击“播放”。"
+    },
+    {
+      "Key": "PROJECTILE_Effects_Off",
+      "Text": "效果关闭（FX，在模拟过滤器工具中）。"
+    },
+    {
+      "Key": "PROJECTILE_Effects_Unsupported",
+      "Text": "该游戏不支持子弹效果。"
+    },
+    {
+      "Key": "PROJECTILE_Effects_Need_Fx_Editor",
+      "Text": "为该项目启用FX编辑器以查看子弹的效果。"
+    },
+    {
+      "Key": "PROJECTILE_Effects_Indexing",
+      "Text": "正在读取项目的效果..."
+    },
+    {
+      "Key": "PROJECTILE_Effects_Status",
+      "Text": "效果：{0}，播放{1}，粒子{2}"
+    },
+    {
+      "Key": "PROJECTILE_Effects_Missing",
+      "Text": "({0} 不在项目中)"
+    },
+    {
+      "Key": "PROJECTILE_Window_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "PROJECTILE_Tool_Playback",
+      "Text": "播放"
+    },
+    {
+      "Key": "PROJECTILE_Tool_Simulation_Filters",
+      "Text": "模拟筛选器"
+    },
+    {
+      "Key": "PROJECTILE_SimulationFilters_Hint",
+      "Text": "视口和属性窗口显示的内容。这些设置都不会改变模拟本身。"
+    },
+    {
+      "Key": "PROJECTILE_SimulationFilters_Effects_Header",
+      "Text": "效果"
+    },
+    {
+      "Key": "PROJECTILE_SimulationFilters_Effects_Header_TT",
+      "Text": "子弹自身的效果，通过项目的FX文件播放。需要为该项目启用FX编辑器。"
+    },
+    {
+      "Key": "PROJECTILE_SimulationFilters_Overlays_Header",
+      "Text": "覆盖层"
+    },
+    {
+      "Key": "PROJECTILE_SimulationFilters_Overlays_Header_TT",
+      "Text": "绘制在视口上的线条和文本，用于显示模拟正在执行的操作。"
+    },
+    {
+      "Key": "PROJECTILE_SimulationFilters_Camera_Header",
+      "Text": "摄像机"
+    },
+    {
+      "Key": "PROJECTILE_SimulationFilters_Properties_Header",
+      "Text": "属性"
+    },
+    {
+      "Key": "PROJECTILE_Playback_Time_Header",
+      "Text": "时间"
+    },
+    {
+      "Key": "PROJECTILE_Playback_Time_Header_TT",
+      "Text": "模拟的当前时间。拖动滑块将其暂停在那里。"
+    },
+    {
+      "Key": "PROJECTILE_Playback_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "PROJECTILE_Playback_Effects_Header",
+      "Text": "效果"
+    },
+    {
+      "Key": "PROJECTILE_Playback_Effects_Header_TT",
+      "Text": "子弹有多少效果，当前播放了多少效果，以及它们有多少粒子。"
+    },
+    {
+      "Key": "PROJECTILE_Frame_Simulation",
+      "Text": "帧模拟"
+    },
+    {
+      "Key": "PROJECTILE_Play_Pause_TT",
+      "Text": "快捷方式：{0}\n\n播放或暂停模拟。"
+    },
+    {
+      "Key": "PROJECTILE_Stop_TT",
+      "Text": "停止模拟并返回开始状态。"
+    },
+    {
+      "Key": "PROJECTILE_Loop_TT",
+      "Text": "模拟在到达结尾时再次开始。"
+    },
+    {
+      "Key": "PROJECTILE_Open_In_Param_Editor_TT",
+      "Text": "在参数编辑器中显示选中的行。"
+    }
+  ]
+}

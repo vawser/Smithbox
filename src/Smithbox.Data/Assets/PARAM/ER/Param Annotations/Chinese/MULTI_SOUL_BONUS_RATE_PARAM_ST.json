@@ -1,0 +1,93 @@
+{
+  "Param": "MULTI_SOUL_BONUS_RATE_PARAM_ST",
+  "Type": "MULTI_SOUL_BONUS_RATE_PARAM_ST",
+  "Name": "MULTI_SOUL_BONUS_RATE_PARAM_ST",
+  "Description": "当会话中的其他玩家被击败时授予卢恩：卢恩 = 价值 × 被击败玩家当前等级的卢恩成本（等级提升成本公式），向下取整，然后加到接收玩家的卢恩上（负值将计入卢恩，永远不会低于0）。行数由接收玩家加入的方式决定：0表示主机或无加入类型（仅在满足会话条件时；否则不给予任何奖励），1000/1100/1200表示通过召唤记号的协作者（None/Umbasa/Berserker），2000/2100/2200表示红色召唤记号的入侵者，3000/3500/3600表示入侵者，4000/4100表示猎人1/2，5000表示森林守护者，5100表示Anor守护者，6000表示竞技场，7000表示黄色僧侣。列数也以相同方式决定被击败玩家的。",
+  "Fields": [
+    {
+      "Field": "host",
+      "Name": "卢恩奖励倍数 - 宿主",
+      "Description": "当被击败的玩家是主持人时（或没有加入类型时），卢恩乘数。原版：对于入侵者为0.04，对于红色召唤记号入侵者为0.01。"
+    },
+    {
+      "Field": "WhiteGhost_None",
+      "Name": "卢恩奖励倍数 - 白色幻影 - 无",
+      "Description": "当被召唤记号召唤的玩家是合作者时，卢恩乘数。"
+    },
+    {
+      "Field": "WhiteGhost_Umbasa",
+      "Name": "卢恩奖励倍数 - 白色幻影 - 黄金",
+      "Description": "当被击败的玩家是由召唤记号召唤的黄金（Umbasa加入类型）合作者时，法术倍率增加。"
+    },
+    {
+      "Field": "WhiteGhost_Berserker",
+      "Name": "卢恩奖励倍数 - 白色幻影 - 狂战士",
+      "Description": "当被击败的玩家是由召唤记号召唤的狂战士加入型合作者时，法术倍率增加。"
+    },
+    {
+      "Field": "BlackGhost_None_Sign",
+      "Name": "卢恩奖励倍数 - 黑影 - 无",
+      "Description": "当被红色召唤记号召唤的入侵者被击败时，卢恩乘数。"
+    },
+    {
+      "Field": "BlackGhost_Umbasa_Sign",
+      "Name": "卢恩奖励倍数 - 黑色幻影 - 黄金",
+      "Description": "当被击败的玩家是由红色召唤记号召唤的金色（Umbasa加入类型）入侵者时，法术倍率增加。"
+    },
+    {
+      "Field": "BlackGhost_Berserker_Sign",
+      "Name": "卢恩奖励倍数 - 黑幻影 - 狂战士",
+      "Description": "当被击败的玩家是由红色召唤记号召唤的狂战士型入侵者时，法术倍率增加。"
+    },
+    {
+      "Field": "BlackGhost_None_Invade",
+      "Name": "卢恩奖励倍数 - 黑色幻影 - 无 - 入侵",
+      "Description": "当被击败的玩家是入侵者时，卢恩乘数。原版：对于宿主为0.15，对于合作者为0.05。"
+    },
+    {
+      "Field": "BlackGhost_Umbasa_Invade",
+      "Name": "卢恩奖励倍数 - 黑色幻影 - 金色 - 入侵",
+      "Description": "当被击败的玩家是入侵的黄金（Umbasa加入类型）侵略者时，获得卢恩乘数。"
+    },
+    {
+      "Field": "BlackGhost_Berserker_Invade",
+      "Name": "卢恩奖励倍数 - 黑幻影 - 狂战士 - 入侵",
+      "Description": "当被击败的玩家是加入类型的狂战士入侵者时，会获得卢恩乘数。"
+    },
+    {
+      "Field": "RedHunter1",
+      "Name": "卢恩奖励倍数 - 红色猎手 [1]",
+      "Description": "当被击败的玩家是猎人（首次加入的猎人类型）被召唤来猎杀入侵者时，卢恩乘数。"
+    },
+    {
+      "Field": "RedHunter2",
+      "Name": "卢恩奖励倍数 - 红色猎手 [2]",
+      "Description": "当被击败的玩家是猎人时（第二种猎人加入类型），召唤来猎杀入侵者的卢恩乘数。"
+    },
+    {
+      "Field": "GuardianOfForest",
+      "Name": "卢恩奖励倍数 - 森林守护者",
+      "Description": "当被击败的玩家是森林守护者（区域守护者加入类型）时，卢恩乘数。"
+    },
+    {
+      "Field": "GuardianOfAnor",
+      "Name": "卢恩奖励倍数 - 阿诺尔守护者",
+      "Description": "当被击败的玩家是安诺守护者（区域守护者加入类型）时，卢恩乘数。"
+    },
+    {
+      "Field": "BattleRoyal",
+      "Name": "卢恩奖励倍数 - 竞技场",
+      "Description": "当被击败的玩家是竞技场对手时，卢恩乘数。原版：0。"
+    },
+    {
+      "Field": "YellowMonk",
+      "Name": "卢恩奖励倍数 - 黄衣僧侣",
+      "Description": "当被击败的玩家是黄色武僧幻影时，卢恩乘数。原版：0。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

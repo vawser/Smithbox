@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "SOUND_BGM_MAP_PLACE_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "声音BGM地图场所类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Type 0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型0"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Type 10"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型10"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Type 20"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型20"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Type 30"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型30"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Type 40"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型40"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Type 41"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型41"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Type 100"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型100"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Type 110"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型110"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Type 111"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型111"
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "Type 120"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型120"
         }
       ]
     },
@@ -103,6 +147,10 @@
         {
           "Language": "English",
           "Text": "Type 130"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型130"
         }
       ]
     },
@@ -112,6 +160,10 @@
         {
           "Language": "English",
           "Text": "Type 140"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型140"
         }
       ]
     },
@@ -121,6 +173,10 @@
         {
           "Language": "English",
           "Text": "Type 150"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型150"
         }
       ]
     },
@@ -130,6 +186,10 @@
         {
           "Language": "English",
           "Text": "Type 160"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型160"
         }
       ]
     },
@@ -139,6 +199,10 @@
         {
           "Language": "English",
           "Text": "Type 190"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型190"
         }
       ]
     },
@@ -148,6 +212,10 @@
         {
           "Language": "English",
           "Text": "Type 300"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型300"
         }
       ]
     },
@@ -157,6 +225,10 @@
         {
           "Language": "English",
           "Text": "Type 310"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型310"
         }
       ]
     },
@@ -166,6 +238,10 @@
         {
           "Language": "English",
           "Text": "Type 320"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型320"
         }
       ]
     },
@@ -175,6 +251,10 @@
         {
           "Language": "English",
           "Text": "Type 340"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型340"
         }
       ]
     },
@@ -184,6 +264,10 @@
         {
           "Language": "English",
           "Text": "Type 350"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型350"
         }
       ]
     },
@@ -193,6 +277,10 @@
         {
           "Language": "English",
           "Text": "Type 390"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型390"
         }
       ]
     },
@@ -202,6 +290,10 @@
         {
           "Language": "English",
           "Text": "Type 500"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型500"
         }
       ]
     },
@@ -211,6 +303,10 @@
         {
           "Language": "English",
           "Text": "Type 501"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型501"
         }
       ]
     },
@@ -219,7 +315,11 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "No Change"
+          "Text": "Type 999"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无变化"
         }
       ]
     }

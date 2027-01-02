@@ -1,0 +1,84 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_Editor_View_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "MODEL_Editor_View_Screenshot_Mode",
+      "Text": "截图模式"
+    },
+    {
+      "Key": "MODEL_Editor_View_Screenshot_Mode_TT",
+      "Text": "隐藏除视口外的所有窗口。"
+    },
+    {
+      "Key": "MODEL_Editor_Option_Container_Header",
+      "Text": "容器"
+    },
+    {
+      "Key": "MODEL_Editor_Option_Files_Header",
+      "Text": "文件"
+    },
+    {
+      "Key": "MODEL_Editor_Option_Contents_Header",
+      "Text": "内容"
+    },
+    {
+      "Key": "MODEL_Editor_Container_Include_Alias_in_Search",
+      "Text": "在搜索中包含别名"
+    },
+    {
+      "Key": "MODEL_Editor_Container_Include_Alias_in_Search_TT",
+      "Text": "启用后，筛选源列表时也会匹配别名。这可能会降低速度。"
+    },
+    {
+      "Key": "MODEL_Editor_Files_AutoSelect_First",
+      "Text": "自动选择第一个条目"
+    },
+    {
+      "Key": "MODEL_Editor_Files_AutoSelect_First_TT",
+      "Text": "启用后，列表中的第一个条目会自动加载。"
+    },
+    {
+      "Key": "MODEL_Editor_Contents_Display_Node_Name_in_Mesh_Entry",
+      "Text": "在网格条目中显示节点名称"
+    },
+    {
+      "Key": "MODEL_Editor_Contents_Display_Node_Name_in_Mesh_Entry_TT",
+      "Text": "启用时，网格条目会显示其链接节点的名称。"
+    },
+    {
+      "Key": "MODEL_Editor_Option_Viewport_Header",
+      "Text": "视口"
+    },
+    {
+      "Key": "MODEL_Editor_Viewport_Live_Preview",
+      "Text": "实时预览"
+    },
+    {
+      "Key": "MODEL_Editor_Viewport_Live_Preview_TT",
+      "Text": "启用后，模型会在每次更改后不久根据编辑内容重新绘制，因此视口显示的是模型保存后的样子。\n禁用后，视口会显示已存储的模型，直到使用“刷新视口”。"
+    },
+    {
+      "Key": "MODEL_Editor_Viewport_Refresh",
+      "Text": "刷新视口"
+    },
+    {
+      "Key": "MODEL_Editor_Viewport_Refresh_TT",
+      "Text": "现在重新绘制已加载的模型，去除其编辑内容。"
+    },
+    {
+      "Key": "MODEL_Preview_Write_Failed",
+      "Text": "无法构建{0}的视口预览：编辑后的模型无法写入。视口显示的是最后的预览。"
+    },
+    {
+      "Key": "MODEL_Editor_Invalid_Save_Project_Type_DES",
+      "Text": "模型编辑器不支持 DES。"
+    },
+    {
+      "Key": "MODEL_Editor_Unsaved_Count",
+      "Text": "({0} 未保存)"
+    }
+  ]
+}

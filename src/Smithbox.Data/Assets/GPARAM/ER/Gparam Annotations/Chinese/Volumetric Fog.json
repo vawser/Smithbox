@@ -1,0 +1,367 @@
+{
+  "ID": "VolumetricFog ParamEditor",
+  "Name": "体积雾",
+  "Description": "涵盖与体积雾相关的参数。",
+  "Fields": [
+    {
+      "ID": "VolumetricFog Enable",
+      "Name": "启用体积雾效。",
+      "Description": "启用或禁用体积雾系统。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "VolumetricFog VolumeWidth",
+      "Name": "卷幅宽度",
+      "Description": "定义体积雾网格的水平分辨率。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog VolumeDepth",
+      "Name": "卷深度",
+      "Description": "定义体积雾体的深度分辨率。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog GameScale",
+      "Name": "游戏规模",
+      "Description": "将雾模拟相对于世界规模进行缩放。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog NearDepth",
+      "Name": "近深度",
+      "Description": "从相机开始产生体积雾气的距离。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog FarDepth",
+      "Name": "远深度",
+      "Description": "体积雾气达到完全密度或终止的距离。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog NearOffset",
+      "Name": "接近偏移",
+      "Description": "调整近雾边界，以精细调节局部雾气起始位置。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog FogEndDepth",
+      "Name": "雾端深度",
+      "Description": "定义雾气影响消失的最大深度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog DrawTiming",
+      "Name": "雾气绘制时间",
+      "Description": "控制管道中体积雾的渲染时机。",
+      "Type": "IntField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog EnableAnalyticalFog",
+      "Name": "启用分析性雾效。",
+      "Description": "启用分析性（非体积）雾气贡献。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "VolumetricFog VolumeSliceSampleOffset",
+      "Name": "卷片样本偏移量",
+      "Description": "在雾状切片中偏移采样位置以减少带状伪影。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog CullingBySceneDepth",
+      "Name": "按场景深度筛选",
+      "Description": "基于场景深度缓冲信息启用雾渲染优化。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "VolumetricFog CancelInScatteringRateFromSSR",
+      "Name": "取消SSR的散射率。",
+      "Description": "根据屏幕空间反射减少散射中的雾效贡献。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog Global FixedDensity",
+      "Name": "全球固定密度",
+      "Description": "为体积雾设定统一的基密度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog Global ScatteringG",
+      "Name": "全球散射",
+      "Description": "控制雾中光散射的各向异性（前向/后向散射偏差）。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog Global LocalLightScale",
+      "Name": "全局本地光照强度",
+      "Description": "放大影响体积雾的局部光贡献。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog Global LocalLightDistScale",
+      "Name": "全球本地光照距离比例",
+      "Description": "控制雾中局部光线影响随距离衰减的方式。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog Global HeightFogDistribution",
+      "Name": "全球高度雾气分布",
+      "Description": "定义雾气密度在垂直方向上的分布方式。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog Global HeightFogOffset",
+      "Name": "全球高度雾偏移",
+      "Description": "调整基于高度的雾的垂直位置。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog Global HeightFogReferenceOffset",
+      "Name": "全球高度雾气参考偏移",
+      "Description": "用于高度雾度校准的参考偏移。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog Global HeightFogReferenceModeRate",
+      "Name": "全球高度雾参考模式速率",
+      "Description": "高度雾效参考模式转换的混合率。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog Global HeightFogDensity Scale",
+      "Name": "全球高度雾密度等级",
+      "Description": "全局调整基于高度的雾的密度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog Global AbsorptionScale",
+      "Name": "全球吸收规模",
+      "Description": "控制雾气在RGB通道中吸收光线的强度。",
+      "Type": "Vector3Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog SkyLight SkyColor",
+      "Name": "天空之光：天空颜色",
+      "Description": "天空颜色对体积雾灯光的贡献。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog SkyLight HeightAtten",
+      "Name": "天空之光：高度衰减",
+      "Description": "控制雾中天空照明随高度降低的衰减程度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog SkyLight StartDist",
+      "Name": "天空之光：起始距离",
+      "Description": "天空照明开始影响雾气的距离。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog DirLight LightBankId",
+      "Name": "定向光：光库ID",
+      "Description": "用于雾灯照明的方向性灯光库标识符。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog DirLight LightId",
+      "Name": "定向光：光ID",
+      "Description": "影响体积雾的定向光源标识符。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog DirLight DirectColor",
+      "Name": "定向光：直接颜色",
+      "Description": "雾气散射中直接光线的颜色贡献。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog DirLight OppositeColor",
+      "Name": "定向光：相反颜色",
+      "Description": "来自相反散射方向的颜色贡献。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog DirLight HeightAtten",
+      "Name": "垂直方向光：高度衰减",
+      "Description": "随着高度的增加，方向性光影响的减弱。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog DirLight StartDist",
+      "Name": "定向光：起始距离",
+      "Description": "方向光开始影响雾气的距离。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog DirLight ShadowSampleCount",
+      "Name": "定向光：阴影采样计数",
+      "Description": "用于雾中方向光阴影样本的数量。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog DirLight ShadowDither",
+      "Name": "定向光：阴影抖动",
+      "Description": "应用于雾中方向光阴影的抖动量。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog DirLight AngleClip",
+      "Name": "定向光：角度限制",
+      "Description": "根据角度阈值剪辑方向光影响。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog DirLight EnableReproj",
+      "Name": "定向光：启用重投影",
+      "Description": "支持雾中方向性光线的临时重新投影。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "VolumetricFog DirLight JitterCount",
+      "Name": "定向光：抖动计数",
+      "Description": "方向光散射的抖动样本数量。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog DirLight JitterXYSize",
+      "Name": "定向光：XY尺寸抖动",
+      "Description": "应用于方向光采样的抖动空间大小。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog DirLight FeedbackWeight",
+      "Name": "定向光：反馈权重",
+      "Description": "用于方向光雾贡献的时间累积权重。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog FogVolume InjectingSampleCount",
+      "Name": "雾气量：注入样本数量",
+      "Description": "注入局部雾气体积时使用的样本数量。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog FogVolume InjectingDither",
+      "Name": "雾气量：注入抖动",
+      "Description": "在雾气音量注入过程中应用了抖动技术以减少条纹现象。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog FogVolume InjectingReprojEnabled",
+      "Name": "雾气量：启用重新投影功能",
+      "Description": "支持雾气体积注入时的临时重投影。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "VolumetricFog FogVolume InjectingFeedbackWeight",
+      "Name": "雾气体积：注入反馈权重",
+      "Description": "用于雾气体积注入的时间反馈权重。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog Config SampleCount",
+      "Name": "样本计数",
+      "Description": "每帧体积雾光栅化采样数量。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "VolumetricFog Config Dither",
+      "Name": "抖动",
+      "Description": "应用于体积雾采样的不透明度调整量。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    }
+  ]
+}

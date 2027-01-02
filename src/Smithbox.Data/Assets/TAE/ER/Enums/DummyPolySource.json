@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "DummyPolySource"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "虚拟多源文件"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "0: Body"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "0:身体"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "1: Left Weapon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "1:左武器"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "2: Right Weapon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "2:右武器"
         }
       ]
     }

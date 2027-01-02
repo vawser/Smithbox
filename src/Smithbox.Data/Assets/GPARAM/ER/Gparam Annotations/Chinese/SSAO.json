@@ -1,0 +1,143 @@
+{
+  "ID": "SSAO Editor",
+  "Name": "屏幕空间环境光遮蔽",
+  "Description": "涵盖与屏幕空间环境光遮蔽相关的参数。",
+  "Fields": [
+    {
+      "ID": "SSAO - Edit-UseNormal",
+      "Name": "使用普通模式",
+      "Description": "在计算环境光遮蔽时启用表面法线使用，以提高边缘和褶皱处的准确性。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "SSAO - Edit-UseReProj",
+      "Name": "使用重投影",
+      "Description": "使用时间重投影来稳定随时间变化的SSAO，减少帧与帧之间的闪烁。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "SSAO - Edit-PreventGhost",
+      "Name": "防止幽灵现象",
+      "Description": "减少在动作密集的场景中先前帧数据错误残留的时间伪影。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "SSAO - Edit-EnableUpScale",
+      "Name": "启用放大功能",
+      "Description": "允许从较低的内部分辨率进行SSAO放大，以提高性能。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "SSAO - Edit-Ver2 Sample Offset",
+      "Name": "样本偏移量",
+      "Description": "调整在收集像素周围的遮挡样本时使用的采样半径偏移。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SSAO - Edit-Ver2 AO Scale",
+      "Name": "环境光遮蔽比例",
+      "Description": "控制环境光遮蔽阴影的整体强度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SSAO - Edit-Ver2 AO Offset",
+      "Name": "环境光遮蔽偏移",
+      "Description": "调整SSAO结果以减少过暗或过亮的遮挡反应。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SSAO - Edit-Ver2 Kernel Scale Base Dist",
+      "Name": "核心尺度基距离",
+      "Description": "定义了SSAO采样核缩放的中心参考距离。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SSAO - Edit-Ver2 Kernel Scale Min",
+      "Name": "核心尺度最小值",
+      "Description": "近距离下SSAO采样核的最小允许尺寸。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SSAO - Edit-Ver2 Kernel Scale Max",
+      "Name": "内核尺度最大值",
+      "Description": "在远距离下，SSAO采样核的最大允许大小。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SSAO - Edit-Ver2 PrevFrame Strengh",
+      "Name": "上一帧强度",
+      "Description": "控制前一帧的SSAO效果对当前帧的影响强度，以实现时间稳定性。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SSAO - Edit-Ver2 DepthFadeStart",
+      "Name": "深度渐隐开始",
+      "Description": "根据深度，SSAO开始逐渐消失的距离，以减少远距处的伪影。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SSAO - Edit-Ver2 DepthFadeRange",
+      "Name": "深度渐变范围",
+      "Description": "随着深度增加而逐渐消失的SSAO范围。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SSAO - Edit-Ver2 PrecisionDepth",
+      "Name": "精度深度",
+      "Description": "提高了用于SSAO计算的深度缓冲精度，以减少带状伪影和伪像。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SSAO - Edit-Ver2 PrevFrame Depth Aware",
+      "Name": "前一帧深度感知",
+      "Description": "启用深度感知的时间累积，以更好地拒绝不匹配的历史样本。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SSAO - Edit-Ver2 Depth Reject Rate",
+      "Name": "深度拒绝率",
+      "Description": "控制如何在时间遮挡阴影光照中拒绝过时或不匹配的深度样本。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SSAO - Edit-Ver2 Geom Bent Offset",
+      "Name": "几何弯曲偏移",
+      "Description": "调整应用于用于方向环境光遮蔽阴影的弯曲法线的偏差。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    }
+  ]
+}

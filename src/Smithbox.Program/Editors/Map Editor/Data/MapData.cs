@@ -1,4 +1,5 @@
-﻿using StudioCore.Editors.ParamEditor;
+﻿using StudioCore.Editors.Common;
+using StudioCore.Editors.ParamEditor;
 using StudioCore.Formats;
 using StudioCore.Logger;
 using System.Text;
@@ -260,41 +261,12 @@ public class MapData : IDisposable
     {
         await Task.Yield();
 
-        var srcDir = Path.Combine(AppContext.BaseDirectory, "Assets", "MSB", ProjectUtils.GetGameDirectory(Project), "Map Object Names");
+        var resolver = LocalizedAssets.CreateForProjectPath(Project.Descriptor.ProjectPath);
+        var game = ProjectUtils.GetGameDirectory(Project);
 
-        var projDir = Path.Combine(Project.Descriptor.ProjectPath, ".smithbox", "Project", "Map Object Names");
-
-        if (Directory.Exists(projDir))
-        {
-            srcDir = projDir;
-        }
-
-        MapObjectNameLists = new();
-
-        if (Directory.Exists(srcDir))
-        {
-            foreach (var file in Directory.EnumerateFiles(srcDir))
-            {
-                try
-                {
-                    var filestring = await File.ReadAllTextAsync(file);
-
-                    var item = JsonSerializer.Deserialize(filestring, MapEditorJsonSerializerContext.Default.MapObjectNameMapEntry);
-
-                    if (item != null)
-                    {
-                        if(!MapObjectNameLists.ContainsKey(item.Name))
-                        {
-                            MapObjectNameLists.Add(item.Name, item);
-                        }
-                    }
-                }
-                catch (Exception e)
-                {
-                    Smithbox.LogError(this, LOC.Get("MAP_Data_Setup_Map_Object_Name_Lists_FAIL", file), e);
-                }
-            }
-        }
+        // Priority: project current language > base current language > project flat > base English
+        MapObjectNameLists = await LocalizedMapObjectNames.LoadAsync(resolver, game,
+            (file, e) => Smithbox.LogError(this, LOC.Get("MAP_Data_Setup_Map_Object_Name_Lists_FAIL", file), e));
 
         return true;
     }
@@ -361,56 +333,38 @@ public class MapData : IDisposable
     {
         await Task.Yield();
 
-        AssetMasks = new();
+        var resolver = LocalizedAssets.CreateForProjectPath(Project.Descriptor.ProjectPath);
+        var game = ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType);
 
-        // Build project-local first, so it takes precedence over the base versions
-        var projectFolder = Path.Join(Project.Descriptor.ProjectPath, ".smithbox", "Assets", "MSB", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Asset Masks");
+        // Priority: project current language > base current language > project flat > base English
+        var current = $"MSB/{game}/Asset Masks/{resolver.LanguageFolder}";
+        var flat = $"MSB/{game}/Asset Masks";
+        var directories = resolver.GetCandidates(current, current, flat, flat);
 
-        if (Path.Exists(projectFolder))
+        var masks = new AssetMasks();
+
+        foreach (var directory in LocalizedAssetResolver.MergeOrder(directories))
         {
-            foreach (var entry in Directory.EnumerateFiles(projectFolder))
+            if (!Directory.Exists(directory.Path))
+                continue;
+
+            foreach (var entry in Directory.EnumerateFiles(directory.Path, "*.json"))
             {
-                var file = await File.ReadAllTextAsync(entry);
                 try
                 {
+                    var file = await File.ReadAllTextAsync(entry);
                     var layout = JsonSerializer.Deserialize(file, MapEditorJsonSerializerContext.Default.AssetMaskEntry);
 
-                    if (!AssetMasks.List.Any(e => e.model == layout.model))
-                    {
-                        AssetMasks.List.Add(layout);
-                    }
+                    LocalizedDataMerge.MergeAssetMaskEntries(masks.List, layout);
                 }
                 catch (Exception e)
                 {
-                    Smithbox.LogError(this,
-                        LOC.Get("MAP_Data_Setup_Failed_Deserialize_Asset_Entry", file), e);
+                    Smithbox.LogError(this, LOC.Get("MAP_Data_Setup_Failed_Deserialize_Asset_Entry", entry), e);
                 }
             }
         }
 
-        var sourceFolder = Path.Join(AppContext.BaseDirectory, "Assets", "MSB", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Asset Masks");
-
-        if (Path.Exists(sourceFolder))
-        {
-            foreach (var entry in Directory.EnumerateFiles(sourceFolder))
-            {
-                var file = await File.ReadAllTextAsync(entry);
-                try
-                {
-                    var layout = JsonSerializer.Deserialize(file, MapEditorJsonSerializerContext.Default.AssetMaskEntry);
-
-                    if (!AssetMasks.List.Any(e => e.model == layout.model))
-                    {
-                        AssetMasks.List.Add(layout);
-                    }
-                }
-                catch (Exception e)
-                {
-                    Smithbox.LogError(this,
-                        LOC.Get("MAP_Data_Setup_Failed_Deserialize_Asset_Entry", file), e);
-                }
-            }
-        }
+        AssetMasks = masks;
 
         return true;
     }

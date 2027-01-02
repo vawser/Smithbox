@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "Defence Material (SE)"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "防御材质（SE）"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Material 0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "材质0"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material 0."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击中音效材料 0."
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Material 50"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "材质 50"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Material 50). Appears to select HitEffectSeParam row 0 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击打音效材料（材料50）。似乎选择的是击打效果参数行0的材料（从匹配的行名推断，材料为50减1）。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Weapon Iron"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "武器铁"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Weapon Iron). Appears to select HitEffectSeParam row 50 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "打击音效材料（武器铁）。似乎选择打击效果参数行50（从匹配的行名推断，减去50）。"
         }
       ]
     },
@@ -58,12 +86,20 @@
         {
           "Language": "English",
           "Text": "Weapon Wood"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "武器木材"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Weapon Wood). Appears to select HitEffectSeParam row 52 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击打音效材料（武器木材）。似乎选择击打效果参数行52（从匹配的行名称推断，减去50后的材料）。"
         }
       ]
     },
@@ -73,12 +109,20 @@
         {
           "Language": "English",
           "Text": "Weapon Flesh"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "武器肉身"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Weapon Flesh). Appears to select HitEffectSeParam row 53 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击打音效材料（武器 flesh）。似乎选择的是击打效果参数中的第53行材料（根据匹配的行名称推断，减去50）。"
         }
       ]
     },
@@ -88,12 +132,20 @@
         {
           "Language": "English",
           "Text": "Shield Iron"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "盾铁"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Shield Iron). Appears to select HitEffectSeParam row 54 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "命中音效材料（护盾铁）。似乎选择命中效果参数行54（材料减去50，根据匹配的行名推断）。"
         }
       ]
     },
@@ -103,12 +155,20 @@
         {
           "Language": "English",
           "Text": "Shield Wood"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "盾木材"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Shield Wood). Appears to select HitEffectSeParam row 55 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击打音效材料（护盾木材）。似乎选择击打效果参数行的第55行（根据匹配的行名推断，减去50后所得）。"
         }
       ]
     },
@@ -118,12 +178,20 @@
         {
           "Language": "English",
           "Text": "Iron"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "铁"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Iron). Appears to select HitEffectSeParam row 56 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "撞击音效材料（铁）。似乎选择撞击效果参数行的第56行（根据匹配的行名称推断，减去50后）。"
         }
       ]
     },
@@ -133,12 +201,20 @@
         {
           "Language": "English",
           "Text": "Dried Flesh"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "干枯血肉"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Dried Flesh). Appears to select HitEffectSeParam row 57 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "打击音效材料（干肉）。似乎选择打击效果参数行的第57行（材料减去50，根据匹配的行名推断）。"
         }
       ]
     },
@@ -148,12 +224,20 @@
         {
           "Language": "English",
           "Text": "Leather Armor"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "皮革铠甲"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Leather Armor). Appears to select HitEffectSeParam row 58 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "打击音效材料（皮革护甲）。似乎选择打击效果参数行58中的材料（从匹配的行名推断，减去50）。"
         }
       ]
     },
@@ -163,12 +247,20 @@
         {
           "Language": "English",
           "Text": "Flesh"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "肉体"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Flesh). Appears to select HitEffectSeParam row 59 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "撞击音效材料（肉体）。似乎选择撞击效果参数行的第59行（从匹配的行名推断，减去50后）。"
         }
       ]
     },
@@ -178,12 +270,20 @@
         {
           "Language": "English",
           "Text": "Flesh (Weak Point)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "肉体（弱点）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Flesh (Weak Point)). Appears to select HitEffectSeParam row 60 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "打击音效材料（肉身（弱点））。似乎选择打击效果参数行的第60行（材料减去50，根据匹配的行名推断）。"
         }
       ]
     },
@@ -193,12 +293,20 @@
         {
           "Language": "English",
           "Text": "Flesh (Large Weak Point)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "肉体（大弱点）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Flesh (Large Weak Point)). Appears to select HitEffectSeParam row 61 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击打音效材料（肉体（大弱点））。似乎选择的是击打效果参数行的第61行（材料减去50，根据匹配的行名推断）。"
         }
       ]
     },
@@ -208,12 +316,20 @@
         {
           "Language": "English",
           "Text": "Heavy Iron"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "重铁"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Heavy Iron). Appears to select HitEffectSeParam row 62 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "打击音效材料（重铁）。似乎选择打击效果参数行62（从匹配的行名推断，减去50后的材料）。"
         }
       ]
     },
@@ -223,12 +339,20 @@
         {
           "Language": "English",
           "Text": "Cloth"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "布"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Cloth). Appears to select HitEffectSeParam row 63 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "碰撞音效材料（布料）。似乎选择碰撞效果参数行63（材料减50，根据匹配的行名推断）。"
         }
       ]
     },
@@ -238,12 +362,20 @@
         {
           "Language": "English",
           "Text": "Rune"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "卢恩"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Rune). Appears to select HitEffectSeParam row 64 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "打击音效材料（卢恩）。似乎选择打击效果参数行64（材料减去50，根据匹配的行名推断）。"
         }
       ]
     },
@@ -253,12 +385,20 @@
         {
           "Language": "English",
           "Text": "Stone (Soft)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "石头（柔软）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Stone (Soft)). Appears to select HitEffectSeParam row 66 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击打音效材料（石头（柔软））。似乎对应于击打效果参数行的第66行（从匹配的行名推断，减去50后）。"
         }
       ]
     },
@@ -268,12 +408,20 @@
         {
           "Language": "English",
           "Text": "Stone"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "石头"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Stone). Appears to select HitEffectSeParam row 67 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "打击音效材料（石头）。似乎选择打击效果参数行67中的材料（从匹配的行名推断，减去50）。"
         }
       ]
     },
@@ -283,12 +431,20 @@
         {
           "Language": "English",
           "Text": "Lava (Weak Point)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "熔岩 (弱点)"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Lava (Weak Point)). Appears to select HitEffectSeParam row 69 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "碰撞音效材料（熔岩（弱点））。似乎选择的是碰撞效果参数行的第69行（材料减50，根据匹配的行名推断）。"
         }
       ]
     },
@@ -298,12 +454,20 @@
         {
           "Language": "English",
           "Text": "Crystal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "水晶"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Crystal). Appears to select HitEffectSeParam row 72 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "碰撞音效材料（水晶）。似乎对应于“碰撞效果参数”行72（从匹配的行名称推断，减去50后的材料）。"
         }
       ]
     },
@@ -313,12 +477,20 @@
         {
           "Language": "English",
           "Text": "Shell"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "外壳"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Shell). Appears to select HitEffectSeParam row 73 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "碰撞音效材料（外壳）。似乎选择的是碰撞效果参数行的第73行（从匹配的行名推断，减去50后）。"
         }
       ]
     },
@@ -328,12 +500,20 @@
         {
           "Language": "English",
           "Text": "Bone"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "骨头"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Bone). Appears to select HitEffectSeParam row 74 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "碰撞音效材料（骨骼）。似乎选择的是碰撞效果参数行74的材料（根据匹配的行名称推断，减去50）。"
         }
       ]
     },
@@ -343,12 +523,20 @@
         {
           "Language": "English",
           "Text": "Spirit Jellyfish (Weak Point)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "灵魂水母 (弱点)"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Spirit Jellyfish (Weak Point)). Appears to select HitEffectSeParam row 76 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "打击音效材料（灵 jellyfish（弱点））。似乎选择打击效果参数行76中的材料（从匹配的行名推断，减去50）。"
         }
       ]
     },
@@ -358,12 +546,20 @@
         {
           "Language": "English",
           "Text": "Shield Stone"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "护盾石"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Shield Stone). Appears to select HitEffectSeParam row 77 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "命中音效材料（护盾石）。似乎对应于命中效果参数行的第77行（从匹配的行名推断，减去50后所得）。"
         }
       ]
     },
@@ -373,12 +569,20 @@
         {
           "Language": "English",
           "Text": "Shield Heavy Iron"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "重型护盾铁"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Shield Heavy Iron). Appears to select HitEffectSeParam row 79 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "命中音效材料（重型铁盾）。似乎选择命中效果参数行79（从匹配的行名推断，减去50后的材料）。"
         }
       ]
     },
@@ -388,12 +592,20 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "None: HitEffectSeParam row 89 (None), so no material hit sound (inferred mapping)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无：命中效果参数第89行为“无”，因此没有物质命中声音（推断映射）。"
         }
       ]
     },
@@ -403,12 +615,20 @@
         {
           "Language": "English",
           "Text": "Shadow (Weak Point)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "暗影 (弱点)"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Shadow (Weak Point)). Appears to select HitEffectSeParam row 91 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "命中音效材料（暗影（弱点））。似乎选择的是命中效果参数行91的材料（从匹配的行名推断，减去50）。"
         }
       ]
     },
@@ -418,12 +638,20 @@
         {
           "Language": "English",
           "Text": "Spirit (Weak Point)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "精神（弱点）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Spirit (Weak Point)). Appears to select HitEffectSeParam row 93 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击打音效材料（精神（弱点））。似乎选择的是击打效果参数行93的材料（从匹配的行名称推断，减去50）。"
         }
       ]
     },
@@ -433,12 +661,20 @@
         {
           "Language": "English",
           "Text": "Chainmail"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "锁甲"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Chainmail). Appears to select HitEffectSeParam row 94 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "打击音效材料（链甲）。似乎选择打击效果参数行94（从匹配的行名推断，减去50后的材料）。"
         }
       ]
     },
@@ -448,12 +684,20 @@
         {
           "Language": "English",
           "Text": "Body Fluid"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "体液"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Body Fluid). Appears to select HitEffectSeParam row 95 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "撞击音效材料（体液）。似乎选择的是撞击效果参数行的第95行（从匹配的行名推断，减去50后）。"
         }
       ]
     },
@@ -463,12 +707,20 @@
         {
           "Language": "English",
           "Text": "Body Fluid (Weak Point)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "体液 (弱点)"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Body Fluid (Weak Point)). Appears to select HitEffectSeParam row 96 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "碰撞音效材料（体液（弱点））。似乎选择的是碰撞效果参数中的第96行材料（从匹配的行名推断，减去50）。"
         }
       ]
     },
@@ -478,12 +730,20 @@
         {
           "Language": "English",
           "Text": "Rot (Weak Point)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "旋转（弱点）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Rot (Weak Point)). Appears to select HitEffectSeParam row 98 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "碰撞音效材料（弱点）。似乎选择的是碰撞效果参数行的第98行（材料减50，根据匹配的行名推断）。"
         }
       ]
     },
@@ -493,12 +753,20 @@
         {
           "Language": "English",
           "Text": "Material 149"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "材质149"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Material 149). Appears to select HitEffectSeParam row 99 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击打音效材料（材料149）。似乎选择的是击打效果参数行99的材料（根据匹配的行名称推断，减去50）。"
         }
       ]
     },
@@ -508,12 +776,20 @@
         {
           "Language": "English",
           "Text": "Material 150"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "材质 150"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Material 150). Appears to select HitEffectSeParam row 100 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击打音效材料（材料150）。似乎选择的是击打效果参数行100（从匹配的行名称推断，减去50后的材料）。"
         }
       ]
     },
@@ -523,12 +799,20 @@
         {
           "Language": "English",
           "Text": "Material 151"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "材质 151"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Material 151). Appears to select HitEffectSeParam row 101 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击打音效材料（材料151）。似乎选择的是击打效果参数行101的材料（根据匹配的行名称推断，减去50）。"
         }
       ]
     },
@@ -538,12 +822,20 @@
         {
           "Language": "English",
           "Text": "Material 152"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "材质152"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Material 152). Appears to select HitEffectSeParam row 102 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击打音效材料（材料152）。似乎选择的是击打效果参数行102的材料（从匹配的行名称推断，减去50）。"
         }
       ]
     },
@@ -553,12 +845,20 @@
         {
           "Language": "English",
           "Text": "Material 153"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "材质153"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Material 153). Appears to select HitEffectSeParam row 103 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击打音效材料（材料153）。似乎选择的是击打效果参数行103的材料（根据匹配的行名称推断，减去50）。"
         }
       ]
     },
@@ -568,12 +868,20 @@
         {
           "Language": "English",
           "Text": "Material 154"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "材质 154"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Material 154). Appears to select HitEffectSeParam row 104 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击打音效材料（材料154）。似乎选择的是击打效果参数行104的材料（从匹配的行名称推断，减去50）。"
         }
       ]
     },
@@ -583,12 +891,20 @@
         {
           "Language": "English",
           "Text": "Material 155"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "材质 155"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Material 155). Appears to select HitEffectSeParam row 105 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击打音效材料（材料155）。似乎选择的是击打效果参数行105的材料（根据匹配的行名称推断，减去50）。"
         }
       ]
     },
@@ -598,12 +914,20 @@
         {
           "Language": "English",
           "Text": "Material 156"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "材质156"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Material 156). Appears to select HitEffectSeParam row 106 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击打音效材料（材料156）。似乎选择的是击打效果参数行106的材料（从匹配的行名称推断，减去50）。"
         }
       ]
     },
@@ -613,12 +937,20 @@
         {
           "Language": "English",
           "Text": "Material 157"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "材质157"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Material 157). Appears to select HitEffectSeParam row 107 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击打音效材料（材料157）。似乎选择的是击打效果参数行107的材料（根据匹配的行名称推断，减去50）。"
         }
       ]
     },
@@ -628,12 +960,20 @@
         {
           "Language": "English",
           "Text": "Material 158"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "材质 158"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Material 158). Appears to select HitEffectSeParam row 108 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击打音效材料（材料158）。似乎选择的是击打效果参数行108的材料（根据匹配的行名称推断，减去50）。"
         }
       ]
     },
@@ -643,12 +983,20 @@
         {
           "Language": "English",
           "Text": "Material 159"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "材质 159"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Material 159). Appears to select HitEffectSeParam row 109 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击打音效材料（材料159）。似乎选择的是击打效果参数行109的材料（根据匹配的行名称推断，减去50）。"
         }
       ]
     },
@@ -658,12 +1006,20 @@
         {
           "Language": "English",
           "Text": "Material 160"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "材质160"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Material 160). Appears to select HitEffectSeParam row 110 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击打音效材料（材料160）。似乎选择的是击打效果参数行110的材料（从匹配的行名称推断，减去50）。"
         }
       ]
     },
@@ -673,12 +1029,20 @@
         {
           "Language": "English",
           "Text": "Material 161"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "材质161"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Material 161). Appears to select HitEffectSeParam row 111 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击打音效材料（材料161）。似乎选择的是击打效果参数行111的材料（根据匹配的行名称推断，减去50）。"
         }
       ]
     },
@@ -688,12 +1052,20 @@
         {
           "Language": "English",
           "Text": "Material 162"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "材质 162"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Material 162). Appears to select HitEffectSeParam row 112 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击打音效材料（材料162）。似乎选择的是击打效果参数行112的材料（根据匹配的行名称推断，减去50）。"
         }
       ]
     },
@@ -703,12 +1075,20 @@
         {
           "Language": "English",
           "Text": "Material 164"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "材质 164"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Material 164). Appears to select HitEffectSeParam row 114 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击打音效材料（材料164）。似乎选择的是击打效果参数行114的材料（从匹配的行名称推断，减去50）。"
         }
       ]
     },
@@ -718,12 +1098,20 @@
         {
           "Language": "English",
           "Text": "Material 165"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "材质165"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Material 165). Appears to select HitEffectSeParam row 115 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击打音效材料（材料165）。似乎选择的是击打效果参数行115的材料（从匹配的行名称推断，减去50）。"
         }
       ]
     },
@@ -733,12 +1121,20 @@
         {
           "Language": "English",
           "Text": "Scales"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "比例"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Scales). Appears to select HitEffectSeParam row 121 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "碰撞音效材料（等级）。似乎选择的是碰撞效果参数行的第121行（材料减去50，根据匹配的行名推断）。"
         }
       ]
     },
@@ -748,12 +1144,20 @@
         {
           "Language": "English",
           "Text": "Scales (Weak Point)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "鳞片 (弱点)"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Scales (Weak Point)). Appears to select HitEffectSeParam row 122 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "碰撞音效材料（等级（弱点））。似乎选择的是碰撞效果参数行的第122行（材料减去50，根据匹配的行名推断）。"
         }
       ]
     },
@@ -763,12 +1167,20 @@
         {
           "Language": "English",
           "Text": "Scales (Large Weak Point)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "鳞片 (大型弱点)"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Hit-sound material (Scales (Large Weak Point)). Appears to select HitEffectSeParam row 123 (material minus 50, inferred from matching row names)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "碰撞音效材料（等级（大弱点））。似乎选择的是碰撞效果参数行的第123行（从匹配的行名推断，减去50后的材料）。"
         }
       ]
     },
@@ -778,12 +1190,20 @@
         {
           "Language": "English",
           "Text": "Use Weapon Material"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "使用武器材质"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "AtkParam only: a player uses the guarding weapon's own defence material. Other characters keep their body material."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅AtkParam：玩家使用防护武器自身的防御材料。其他角色保留其身体材料。"
         }
       ]
     }

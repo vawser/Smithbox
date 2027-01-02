@@ -1,0 +1,76 @@
+{
+  "Entries": [
+    {
+      "Key": "EDITOR_Menubar_Action_Save",
+      "Text": "保存"
+    },
+    {
+      "Key": "EDITOR_Menubar_Action_Save_TT",
+      "Text": "保存当前选中的文件。"
+    },
+    {
+      "Key": "EDITOR_Menubar_Action_SaveAll",
+      "Text": "保存所有修改内容"
+    },
+    {
+      "Key": "EDITOR_Menubar_Action_SaveAll_TT",
+      "Text": "保存所有修改过的文件。"
+    },
+    {
+      "Key": "EDITOR_Menubar_Allow_Unmodified_Save",
+      "Text": "允许保存未修改内容"
+    },
+    {
+      "Key": "EDITOR_Menubar_Allow_Unmodified_Save_TT",
+      "Text": "允许保存未修改的文件。"
+    },
+    {
+      "Key": "EDITOR_Menubar_Allow_Automatic_Save",
+      "Text": "允许自动保存"
+    },
+    {
+      "Key": "EDITOR_Menubar_Allow_Automatic_Save_TT",
+      "Text": "允许自动保存。"
+    },
+    {
+      "Key": "EDITOR_Data_Save_File",
+      "Text": "已保存文件：{0}"
+    },
+    {
+      "Key": "EDITOR_Data_Skip_File_Save",
+      "Text": "跳过保存未修改的文件：{0}"
+    },
+    {
+      "Key": "EDITOR_Data_Failed_Locate_Container",
+      "Text": "无法找到容器文件：{0}"
+    },
+    {
+      "Key": "EDITOR_Data_Failed_Read_Container",
+      "Text": "无法读取容器文件：{0}"
+    },
+    {
+      "Key": "EDITOR_Data_Failed_Locate_Internal_File",
+      "Text": "无法定位内部文件：{0}"
+    },
+    {
+      "Key": "EDITOR_Data_Failed_Read_Internal_File",
+      "Text": "无法读取内部文件：{0}"
+    },
+    {
+      "Key": "EDITOR_Data_Failed_Locate_External_File",
+      "Text": "无法找到外部文件：{0}"
+    },
+    {
+      "Key": "EDITOR_Data_Failed_Read_External_File",
+      "Text": "无法读取外部文件：{0}"
+    },
+    {
+      "Key": "EDITOR_Data_Failed_Write_Container",
+      "Text": "无法写入容器：{0}"
+    },
+    {
+      "Key": "EDITOR_Data_Failed_Write_File",
+      "Text": "无法写入文件：{0}"
+    }
+  ]
+}

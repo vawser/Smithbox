@@ -1,0 +1,448 @@
+{
+  "Entries": [
+    {
+      "Key": "PROJECT_Configuration_Global_Context_Load",
+      "Text": "加载"
+    },
+    {
+      "Key": "PROJECT_Configuration_Global_Context_Reload",
+      "Text": "重新加载"
+    },
+    {
+      "Key": "PROJECT_Configuration_Global_Context_Unload",
+      "Text": "卸载"
+    },
+    {
+      "Key": "PROJECT_Configuration_Global_Context_Header_Information",
+      "Text": "信息"
+    },
+    {
+      "Key": "PROJECT_Configuration_Global_Context_Copy_GUID",
+      "Text": "复制 GUID"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Update_Project",
+      "Text": "更新项目"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Update_Project_TT",
+      "Text": "将新设置应用于选定的项目。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Delete_Backup_Files",
+      "Text": "删除备份文件"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Delete_Backup_Files_TT",
+      "Text": "删除所选项目文件夹中的 .prev 和 .bak 文件。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Launch_Mod",
+      "Text": "启动 Mod"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Launch_Mod_TT",
+      "Text": "使用 ME3 启动此项目。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Create_Mod_Profile",
+      "Text": "创建配置文件"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Create_Mod_Profile_TT",
+      "Text": "为此项目创建基本的 ME3 配置文件。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Dialog_Select_ME3_Profile_Dir",
+      "Text": "选择 ME3 配置文件目录"
+    },
+    {
+      "Key": "PROJECT_Configuration_Header_Available_Editors",
+      "Text": "可用编辑器"
+    },
+    {
+      "Key": "PROJECT_Configuration_Header_Available_Editors_TT",
+      "Text": "此项目将使用哪些编辑器。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Visual_Map_Editor",
+      "Text": "地图编辑器"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Visual_Map_Editor_TT",
+      "Text": "初始化此项目的地图编辑器及其数据。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Map_Data_Editor",
+      "Text": "地图数据编辑器"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Map_Data_Editor_TT",
+      "Text": "初始化地图数据编辑器及其数据以用于此项目。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Model_Editor",
+      "Text": "模型编辑器"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Model_Editor_TT",
+      "Text": "初始化模型编辑器及其数据以用于此项目。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_TimeAct_Editor",
+      "Text": "时间动作编辑器"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_TimeAct_Editor_TT",
+      "Text": "为此项目初始化时间动作编辑器及其数据。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Param_Editor",
+      "Text": "参数编辑器"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Param_Editor_TT",
+      "Text": "初始化参数编辑器及其数据以用于此项目。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Text_Editor",
+      "Text": "文本编辑器"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Text_Editor_TT",
+      "Text": "初始化文本编辑器及其数据以用于该项目。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Anim_Editor",
+      "Text": "动画编辑器"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Anim_Editor_TT",
+      "Text": "初始化动画编辑器及其数据以用于此项目。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Havok_Editor",
+      "Text": "Havok 编辑器"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Havok_Editor_TT",
+      "Text": "为此项目初始化 Havok 编辑器及其数据。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Fx_Editor",
+      "Text": "FX编辑器"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Fx_Editor_TT",
+      "Text": "为本项目初始化FX编辑器（粒子效果、FXR）及其数据。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Cutscene_Editor",
+      "Text": "过场动画编辑器"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Cutscene_Editor_TT",
+      "Text": "为此项目初始化过场动画编辑器（MQB 过场动画，使用其摄像机和角色播放）及其过场动画列表。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Animation_Editor",
+      "Text": "动画编辑器"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Animation_Editor_TT",
+      "Text": "为本项目初始化动画编辑器（角色Havok动画：修剪、重新计时、反转、镜像和拼接片段，并将其保存为新的动画）。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Projectile_Editor",
+      "Text": "投射物编辑器"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Projectile_Editor_TT",
+      "Text": "为本项目初始化子弹和法术行编辑器（在3D视口中模拟其效果）。它编辑参数编辑器中的参数，因此也需要参数编辑器。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_FaceGen_Editor",
+      "Text": "FaceGen 编辑器"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_FaceGen_Editor_TT",
+      "Text": "为本项目初始化FaceGen编辑器（玩家类角色的面部、滑块、颜色和部件）。它编辑Param编辑器中的面部参数，因此也需要Param编辑器。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Behavior_Editor",
+      "Text": "行为编辑器"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Behavior_Editor_TT",
+      "Text": "初始化行为编辑器（AC6 .bhv状态机在chr behbnds中）及其数据，用于此项目。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Emevd_Editor",
+      "Text": "EMEVD 编辑器"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Emevd_Editor_TT",
+      "Text": "初始化EMEVD编辑器（事件脚本，以块形式显示）及其数据，用于此项目。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Esd_Editor",
+      "Text": "ESD 编辑器"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Esd_Editor_TT",
+      "Text": "初始化此项目的ESD编辑器（EzState机器：NPC对话、角色、菜单以及DS2 AI/事件脚本，以块形式显示）及其数据。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Lua_Editor",
+      "Text": "Lua 编辑器"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Lua_Editor_TT",
+      "Text": "初始化此项目的Lua编辑器（.luabnd绑定器中的Lua脚本：敌方AI，以文本形式显示和编辑）及其数据。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Sound_Editor",
+      "Text": "声音编辑器"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Sound_Editor_TT",
+      "Text": "初始化声音编辑器（列出FMOD .fsb或Wwise .bnk/.wem声音库并播放它们的声音）及其数据，用于此项目。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Gparam_Editor",
+      "Text": "图形参数编辑器"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Gparam_Editor_TT",
+      "Text": "初始化该项目的图形参数编辑器及其数据。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Material_Editor",
+      "Text": "材质编辑器"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Material_Editor_TT",
+      "Text": "初始化材质编辑器及其数据以用于该项目。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Texture_Viewer",
+      "Text": "纹理编辑器"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Texture_Viewer_TT",
+      "Text": "初始化纹理编辑器及其数据以用于该项目。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_File_Browser",
+      "Text": "文件浏览器"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_File_Browser_TT",
+      "Text": "为此项目初始化文件浏览器及其数据。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Material_Data",
+      "Text": "材质数据"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Material_Data_TT",
+      "Text": "使地图编辑器和模型编辑器加载所有所需的纹理数据。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Header_Project_Name",
+      "Text": "项目名称"
+    },
+    {
+      "Key": "PROJECT_Configuration_Header_Project_Name_TT",
+      "Text": "项目的名称。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Project_Name_Input_Hint",
+      "Text": "输入项目名称..."
+    },
+    {
+      "Key": "PROJECT_Configuration_Header_Project_Type",
+      "Text": "项目类型"
+    },
+    {
+      "Key": "PROJECT_Configuration_Header_Project_Type_TT",
+      "Text": "此项目所针对的游戏。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Header_Project_Directory",
+      "Text": "项目目录"
+    },
+    {
+      "Key": "PROJECT_Configuration_Header_Project_Directory_TT",
+      "Text": "项目的位置。\n提示：对于大多数模组，这是存放模组regulation.bin的文件夹。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Project_Directory_Path_Hint",
+      "Text": "进入你的模组文件夹..."
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Select_Project_Directory",
+      "Text": "选择项目目录"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Select_Project_Directory_TT",
+      "Text": "选择项目文件所在的文件夹。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Open_Project_Directory",
+      "Text": "打开项目目录"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Open_Project_Directory_TT",
+      "Text": "打开项目文件夹。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Select_Data_Directory",
+      "Text": "选择数据目录"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Select_Data_Directory_TT",
+      "Text": "选择游戏数据文件的文件夹。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Open_Data_Directory",
+      "Text": "打开数据目录"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Open_Data_Directory_TT",
+      "Text": "打开数据文件夹。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Header_Data_Directory",
+      "Text": "数据目录"
+    },
+    {
+      "Key": "PROJECT_Configuration_Header_Data_Directory_TT_Base",
+      "Text": "游戏数据的位置。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Header_Data_Directory_TT_DES",
+      "Text": "\n选择 USRDIR 文件夹。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Header_Data_Directory_TT_BB",
+      "Text": "\n选择 dvdroot_ps4 文件夹。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Header_Data_Directory_TT_Default",
+      "Text": "\n选择包含游戏可执行文件的文件夹。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Data_Directory_Path_Hint",
+      "Text": "进入游戏数据文件夹..."
+    },
+    {
+      "Key": "PROJECT_Configuration_Data_Header_Group_Tag",
+      "Text": "分组标签"
+    },
+    {
+      "Key": "PROJECT_Configuration_Data_Header_Group_Tag_TT",
+      "Text": "此项目的标签，用于将其分组在选择列表的可折叠部分中。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Group_Tag_Hint",
+      "Text": "输入该项目的标签..."
+    },
+    {
+      "Key": "PROJECT_Configuration_Dialog_Select_Project_Directory",
+      "Text": "选择项目目录"
+    },
+    {
+      "Key": "PROJECT_Configuration_Dialog_Select_Game_Directory",
+      "Text": "选择游戏目录"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Select_Project_JSON",
+      "Text": "选择项目 JSON"
+    },
+    {
+      "Key": "PROJECT_Configuration_Dialog_Delete_Project",
+      "Text": "从 Smithbox 中移除项目 \"{0}\"？\n\n仅移除 Smithbox 项目条目。项目文件夹中的文件不会改动。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Dialog_No_Backup_Files",
+      "Text": "项目文件夹中未找到备份文件。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Dialog_Backup_Bak_Excluded",
+      "Text": "\n\n.bak 文件被保留下来，因为项目文件夹就是游戏文件夹，它们保存了原始游戏文件。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Dialog_Delete_Backup_Files_Summary",
+      "Text": "这将删除 {0}.bak 和 {1}.prev 文件（共 {2} 个）：\n{3}"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Delete_Comprehensive_Backups",
+      "Text": "删除带时间戳的备份"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Delete_Comprehensive_Backups_TT",
+      "Text": "删除综合备份选项写入到项目 .backup 文件夹中的带时间戳的备份文件夹。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Dialog_No_Comprehensive_Backups",
+      "Text": "在项目的.backup文件夹中未找到带有时间戳的备份。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Dialog_Delete_Comprehensive_Backups",
+      "Text": "这会删除 {0} 个带时间戳的备份文件夹（{1}），范围从 {2} 到 {3}。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Revert_Project",
+      "Text": "还原"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Revert_Project_TT",
+      "Text": "放弃此处所做的更改，恢复项目的保存设置。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Warning_Project_In_Data_Dir",
+      "Text": "项目文件夹就是游戏文件夹，或者在其内部，因此保存会覆盖游戏文件。建议创建一个单独的模组文件夹。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Warning_Duplicate_Project_Path",
+      "Text": "项目“{0}”已经使用了此项目文件夹。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Warning_Missing_Game_Executable",
+      "Text": "数据文件夹不包含 {0}。请检查它是否为所选项目类型的游戏文件夹。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Use_Steam_Data_Directory",
+      "Text": "使用Steam安装"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Use_Steam_Data_Directory_TT",
+      "Text": "将数据文件夹设置为游戏的Steam安装目录：\n{0}"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Enable_All_Editors",
+      "Text": "全部启用"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Enable_All_Editors_TT",
+      "Text": "启用所有编辑器。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Disable_All_Editors",
+      "Text": "全部禁用"
+    },
+    {
+      "Key": "PROJECT_Configuration_Action_Disable_All_Editors_TT",
+      "Text": "禁用所有编辑器。"
+    },
+    {
+      "Key": "PROJECT_Configuration_Checkbox_Unsupported_TT",
+      "Text": "此编辑器不支持所选的项目类型。"
+    },
+    {
+      "Key": "PROJECT_List_Entry_TT",
+      "Text": "{0}\n项目：{1}\n数据：{2}\n\n双击加载项目，或者如果已经加载了，则切换到该项目。"
+    }
+  ]
+}

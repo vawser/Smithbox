@@ -1,0 +1,43 @@
+{
+  "Param": "SIGN_PUDDLE_TAB_PARAM_ST",
+  "Type": "SIGN_PUDDLE_TAB_PARAM_ST",
+  "Name": "SIGN_PUDDLE_TAB_PARAM_ST",
+  "Description": "召唤池地图列表的标签页。池子被分为子类别（SignPuddleSubCategoryParam），每个子类别都在此处列出其对应的标签页。只有包含至少一个列出池的标签页才会显示。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "标记了网络测试构建中遗漏的行。游戏中似乎未使用（原版在DLC标签上设置，这些标签正常工作）。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "textId",
+      "Name": "文本ID",
+      "Description": "标签页名称，来自菜单文本。低于0：此标签页中的每个池都未包含在列表中。"
+    },
+    {
+      "Field": "sortId",
+      "Name": "排序ID",
+      "Description": "标签页的顺序，从左侧递增。原版：圆桌会议中为-1，所以它排在最前面。"
+    },
+    {
+      "Field": "iconId",
+      "Name": "图标ID",
+      "Description": "标签页的图标。游戏原版：每个标签页使用不同图标（1-69）。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

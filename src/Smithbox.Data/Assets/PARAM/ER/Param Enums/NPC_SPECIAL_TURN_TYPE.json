@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "NPC_SPECIAL_TURN_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "NPC特殊转向类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Type 0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型0"
         }
       ]
     }

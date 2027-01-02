@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "SP_EFFECT_VFX_SFX_ID_OFFSET_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "特殊效果特效特效ID偏移类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -22,12 +30,20 @@
         {
           "Language": "English",
           "Text": "Character Offset (Unverified)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "角色偏移（未验证）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Adds an offset taken from per-character data. No retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "添加了一个从每个字符数据中提取的偏移量。不用于原版销售。"
         }
       ]
     },
@@ -37,12 +53,20 @@
         {
           "Language": "English",
           "Text": "Mimic Disguise"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "拟态伪装"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Takes the SFX from the MapMimicryEstablishmentParam row of the current disguise; no row means no VFX."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "采用当前伪装中的MapMimicryEstablishmentParam行的音效；没有行则表示没有视觉特效。"
         }
       ]
     }

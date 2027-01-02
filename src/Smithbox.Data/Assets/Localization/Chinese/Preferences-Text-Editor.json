@@ -134,7 +134,7 @@
     },
     {
       "Key": "PREF_TextEditor_Text_Export_Enable_Quick_Export_TT",
-      "Text": "启用后，导出文件将自动命名，而不是向用户显示导出文本提示。每次都会覆盖现有的快速导出文件。"
+      "Text": "自动为导出文件命名，而不显示“导出文本”提示。文件名由 quick_export、导出内容以及日期和时间组成（例如 quick_export-item.msgbnd-english-20261125-143000），因此会保留较早的快速导出文件。"
     },
     {
       "Key": "PREF_TextEditor_Language_Sync_Display_Primary_Only",

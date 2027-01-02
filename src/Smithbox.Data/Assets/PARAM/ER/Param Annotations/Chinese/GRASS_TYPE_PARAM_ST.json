@@ -1,0 +1,198 @@
+{
+  "Param": "GRASS_TYPE_PARAM_ST",
+  "Type": "GRASS_TYPE_PARAM_ST",
+  "Name": "GRASS_TYPE_PARAM_ST",
+  "Description": "散落在画布上的草和小道具（实例化模型、扁平的草丛和广告牌）。质量等级（0–2）选择草丛类型参数、GrassTypeParam_Lv1或GrassTypeParam_Lv2；如果所选等级缺少ID，则回退到下一个较低等级，最终回到GrassTypeParam。",
+  "Fields": [
+    {
+      "Field": "lodRange",
+      "Name": "LOD范围ID",
+      "Description": "GrassLodRangeParam 行表示三个 LOD 级别的距离。每个 LOD 在其范围结束后会逐渐消失，并在其播放距离内逐渐淡出。如果某行缺失，则表示距离为零。"
+    },
+    {
+      "Field": "lod0ClusterType",
+      "Name": "LOD 0 - 集群类型",
+      "Description": "LOD 0（最近）绘制的内容：无、模型、广告牌、平面草丛、简单模型或类型5。游戏原版：几乎每行均为1（模型）。"
+    },
+    {
+      "Field": "lod1ClusterType",
+      "Name": "LOD 1 - 集群类型",
+      "Description": "在LOD 1级别，使用类型5的渲染行几乎总是设置模型名称[1]；使用类型4的渲染行设置简单模型名称；使用类型2的渲染行则使用广告牌纹理。"
+    },
+    {
+      "Field": "lod2ClusterType",
+      "Name": "LOD 2 - 集群类型",
+      "Description": "在 LOD 2 距离下（最远）绘制的是什么？在这个距离下，0 不绘制任何内容（大多数行上的原版为 0）。"
+    },
+    {
+      "Field": "pad0",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "distributionType",
+      "Name": "放置方法",
+      "Description": "实例的放置方式。0：随机散布，数量由Base Density设置。1：按Model Spacing设置的标准网格放置，并由Dithering稀疏化。游戏原版：除一行外均为0。"
+    },
+    {
+      "Field": "baseDensity",
+      "Name": "基础密度",
+      "Description": "随机放置：每单位地面面积的实例数，乘以三角形的绘制草料重量（小数部分会传递到下一个三角形）。网格放置：乘以决定网格点是否填充的绘制重量。原版：0.05–10，大多为1。"
+    },
+    {
+      "Field": "model0Name",
+      "Name": "模型名称 [0]",
+      "Description": "主要资产模型（例如AEG001_254）。所有GrassTypeParam行的模型会预先加载。"
+    },
+    {
+      "Field": "flatTextureName",
+      "Name": "平面纹理名称",
+      "Description": "平面簇的纹理（簇类型3），例如AET005_004_a。未使用时保持为空。"
+    },
+    {
+      "Field": "billboardTextureName",
+      "Name": "公告板纹理名称",
+      "Description": "广告牌（簇类型2）的纹理，例如AET005_004_a。未使用时留空。"
+    },
+    {
+      "Field": "normalInfluence",
+      "Name": "坡度对齐百分比",
+      "Description": "每个实例按照地面法线倾斜的百分比（÷100）。0表示保持直立。原版：大多数行中为90或100。"
+    },
+    {
+      "Field": "inclinationMax",
+      "Name": "最大倾斜角度",
+      "Description": "度数。该实例的最终倾斜角度上限为这个数值。原版：大多数行中为30度，范围在0到180度之间。"
+    },
+    {
+      "Field": "inclinationJitter",
+      "Name": "随机倾斜",
+      "Description": "度数。每个水平轴上随机额外的倾斜度，范围从0到这个值。原版：0、5或10。"
+    },
+    {
+      "Field": "scaleBaseMin",
+      "Name": "宽度比例 - 最小值",
+      "Description": "百分比。每个实例的水平尺寸在Width Scale - Min与Max之间随机选取（100 = 模型尺寸）。"
+    },
+    {
+      "Field": "scaleBaseMax",
+      "Name": "宽度比例 - 最大值",
+      "Description": "百分比。随机水平尺寸的上限（参见宽度缩放 - 最小值）。"
+    },
+    {
+      "Field": "scaleHeightMin",
+      "Name": "高度缩放 - 最小值",
+      "Description": "百分比。每个实例的高度是随机在高度缩放值减去最小值和最大值之间选取的，与宽度无关。"
+    },
+    {
+      "Field": "scaleHeightMax",
+      "Name": "高度缩放 - 最大值",
+      "Description": "百分比。随机高度的上限（参见高度缩放 - 最小值）。"
+    },
+    {
+      "Field": "colorShade1_r",
+      "Name": "颜色阴影 [1] R",
+      "Description": "颜色明暗1的红色分量，为0–255的倍率（255 = 无着色）。"
+    },
+    {
+      "Field": "colorShade1_g",
+      "Name": "颜色阴影 [1] G",
+      "Description": "颜色色调为1的绿色，作为0-255的乘数（255表示无色调）。"
+    },
+    {
+      "Field": "colorShade1_b",
+      "Name": "颜色阴影 [1] B",
+      "Description": "颜色为蓝色，颜色等级为1，作为0-255的乘数（255表示无色调）。"
+    },
+    {
+      "Field": "colorShade2_r",
+      "Name": "颜色阴影 [2] R",
+      "Description": "颜色 shade 2的红色，作为0–255的乘数（255表示无色调）。原版：255，除了两行。"
+    },
+    {
+      "Field": "colorShade2_g",
+      "Name": "颜色阴影 [2] G",
+      "Description": "颜色明暗2的绿色分量，为0–255的倍率（255 = 无着色）。"
+    },
+    {
+      "Field": "colorShade2_b",
+      "Name": "颜色阴影 [2] B",
+      "Description": "颜色为2的蓝色，作为0-255的乘数（255表示无色调）。"
+    },
+    {
+      "Field": "flatSplitType",
+      "Name": "平面分裂类型",
+      "Description": "平面簇：平面在180°（0，半）或360°（1，全）范围内均匀分布，因此平面之间的角度为180°或360°除以平面数量。"
+    },
+    {
+      "Field": "flatBladeCount",
+      "Name": "飞机数量",
+      "Description": "平面簇：平面数量，限制为1-8。原版：大多数行上为2个。"
+    },
+    {
+      "Field": "flatSlant",
+      "Name": "平面角度",
+      "Description": "平面草丛：平面的倾斜角度，单位为度（负值向另一方向倾斜）。游戏原版：除三行（−30、30、5）外均为0。"
+    },
+    {
+      "Field": "flatRadius",
+      "Name": "平面距离",
+      "Description": "平面簇偏移：平面与中心的距离。原版：0，或者两行平面簇偏移为0.4。"
+    },
+    {
+      "Field": "castShadow",
+      "Name": "投下阴影",
+      "Description": "1个投射阴影，0个不投射。原版：几乎所有草地上为0，9行中为1。"
+    },
+    {
+      "Field": "windAmplitude",
+      "Name": "风幅",
+      "Description": "风摆强度。嵌入模型的顶点中，按模型中每个顶点的高度进行缩放（基础部分保持不动），上限为255。0禁用风摆。原版：80，7行中为0。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "windCycle",
+      "Name": "风速",
+      "Description": "风摆周期，与风幅一起传递给着色器。原版：40，振幅为0时的0。"
+    },
+    {
+      "Field": "orientationAngle",
+      "Name": "方向",
+      "Description": "度数。每个实例的朝向。负数（-1）表示在完整的360°范围内随机朝向；否则，朝向将在方向-方向范围与方向+方向范围之间选择。"
+    },
+    {
+      "Field": "orientationRange",
+      "Name": "方向范围",
+      "Description": "方向两侧的角度可能会有所不同。仅在方向为0或更大时使用。"
+    },
+    {
+      "Field": "spacing",
+      "Name": "网格间距",
+      "Description": "仅网格放置（放置方法1）：网格点之间的距离；每隔一行移动半步。原版：除两行（2和1）外均为0。"
+    },
+    {
+      "Field": "dithering",
+      "Name": "网格抖动",
+      "Description": "仅网格放置：绘制的草地权重如何使网格稀疏。0：8×8有序抖动。1：4×4有序抖动。2：权重至少为50%的位置填满。3：填满每个网格点。游戏原版：0。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "simpleModelName",
+      "Name": "简单模型名称",
+      "Description": "低细节度资产模型（集群类型4）。未使用时保持为空。"
+    },
+    {
+      "Field": "model1Name",
+      "Name": "模型名称 [1]",
+      "Description": "第二种资产模型。设置此选项的原版行大多使用5型集群用于LOD 1或2。"
+    }
+  ]
+}

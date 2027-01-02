@@ -1,0 +1,194 @@
+{
+  "Methods": [
+    {
+      "Receiver": "ai",
+      "Name": "GetDist",
+      "Args": "target",
+      "Returns": "number",
+      "Description": "目标距离减去该角色的大小值（在艾尔登法环中校验）。GetOriginDist 不带该值时测量结果相同。"
+    },
+    {
+      "Receiver": "ai",
+      "Name": "GetDistXZ",
+      "Args": "target",
+      "Returns": "number",
+      "Description": "地面平面上目标距离，忽略高度。"
+    },
+    {
+      "Receiver": "ai",
+      "Name": "GetDistY",
+      "Args": "target",
+      "Returns": "number",
+      "Description": "目标高度差。"
+    },
+    {
+      "Receiver": "ai",
+      "Name": "GetDistYSigned",
+      "Args": "target",
+      "Returns": "number",
+      "Description": "与目标的高度差，低于时为负。"
+    },
+    {
+      "Receiver": "ai",
+      "Name": "GetOriginDist",
+      "Args": "target",
+      "Returns": "number",
+      "Description": "角色起源之间的距离。",
+      "Games": [
+        "ER",
+        "NR",
+        "AC6"
+      ]
+    },
+    {
+      "Receiver": "ai",
+      "Name": "GetToTargetAngle",
+      "Args": "target",
+      "Returns": "number",
+      "Description": "该角色所面对方向的朝向目标角度，顺时针方向 0 至 360 度。"
+    },
+    {
+      "Receiver": "ai",
+      "Name": "GetRelativeAngleFromTarget",
+      "Args": "target",
+      "Returns": "number",
+      "Description": "该角色朝向目标的方位角，顺时针从0到360度。"
+    },
+    {
+      "Receiver": "ai",
+      "Name": "IsInsideTarget",
+      "Args": "target, direction, angle",
+      "Returns": "boolean",
+      "Description": "目标是否处于该角色前方、后方或侧方的区域。方向为 AI_DIR_TYPE_* 值；角度为该区域的宽度（度）。"
+    },
+    {
+      "Receiver": "ai",
+      "Name": "IsInsideTargetEx",
+      "Args": "looker, target, direction, angle, range",
+      "Returns": "boolean",
+      "Description": "判定角色是否在观察者视角下可见的区域内、处于有效范围内。方向为 AI_DIR_TYPE_* 值；角度为该区域的宽度（度）。"
+    },
+    {
+      "Receiver": "ai",
+      "Name": "IsInsideTargetCustom",
+      "Args": "looker, target, direction, angle, ?, range",
+      "Returns": "boolean",
+      "Description": "判定角色是否在观察者视角下可见的区域内、处于有效范围内。方向为 AI_DIR_TYPE_* 值；角度为该区域的宽度（度）。"
+    },
+    {
+      "Receiver": "ai",
+      "Name": "HasSpecialEffectId",
+      "Args": "target, spEffectId",
+      "Returns": "boolean",
+      "Description": "该角色是否开启SpEffect。"
+    },
+    {
+      "Receiver": "ai",
+      "Name": "AddObserveSpecialEffectAttribute",
+      "Args": "target, spEffectId",
+      "Description": "当角色获得SpEffect时触发中断。"
+    },
+    {
+      "Receiver": "ai",
+      "Name": "DeleteObserveSpecialEffectAttribute",
+      "Args": "target, spEffectId",
+      "Description": "停止 SpEffect 的中断。"
+    },
+    {
+      "Receiver": "ai",
+      "Name": "GetSpecialEffectActivateInterruptId",
+      "Args": "spEffectId"
+    },
+    {
+      "Receiver": "ai",
+      "Name": "IsInterupt",
+      "Args": "INTERUPT_*",
+      "Returns": "boolean",
+      "Description": "在中断中，无论其是否为此类。"
+    },
+    {
+      "Receiver": "ai",
+      "Name": "GetMapHitRadius",
+      "Args": "?",
+      "Returns": "number",
+      "Description": "角色的攻击半径（NPCParam hitRadius字段）。"
+    },
+    {
+      "Receiver": "ai",
+      "Name": "IsTargetGuard",
+      "Args": "?",
+      "Returns": "boolean",
+      "Description": "目标是否处于守卫状态。"
+    },
+    {
+      "Receiver": "ai",
+      "Name": "GetTeamOrder",
+      "Args": "ORDER_TYPE_*",
+      "Returns": "number",
+      "Description": "以ORDER_TYPE_Role，该角色在其队伍中的角色定位（一个ROLE_TYPE_*值）。"
+    },
+    {
+      "Receiver": "ai",
+      "Name": "GetExcelParam",
+      "Args": "AI_EXCEL_THINK_PARAM_TYPE__*",
+      "Description": "角色NPCThinkParam行的字段。"
+    },
+    {
+      "Receiver": "ai",
+      "Name": "GetRandam_Int",
+      "Args": "min, max",
+      "Returns": "number",
+      "Description": "从 min 到 max 的随机整数。"
+    },
+    {
+      "Receiver": "ai",
+      "Name": "GetRandam_Float",
+      "Args": "min, max",
+      "Returns": "number",
+      "Description": "从 min 到 max 的随机数。"
+    },
+    {
+      "Receiver": "ai",
+      "Name": "GetStringIndexedNumber",
+      "Args": "name",
+      "Returns": "number",
+      "Description": "AI 以名称存储的一个数值（通过 SetStringIndexedNumber 设置）。"
+    },
+    {
+      "Receiver": "ai",
+      "Name": "SetStringIndexedNumber",
+      "Args": "name, value",
+      "Description": "在名称下保存数值（通过GetStringIndexedNumber读取）。"
+    },
+    {
+      "Receiver": "ai",
+      "Name": "Replaning",
+      "Args": "",
+      "Description": "让AI重新选择其目标。"
+    },
+    {
+      "Receiver": "goal",
+      "Name": "AddSubGoal",
+      "Args": "goal, life, ...",
+      "Description": "添加子目标（一个GOAL_* ID）；生命值表示其可运行时长，单位为秒。对于攻击目标，第三个参数为动画ID。"
+    },
+    {
+      "Receiver": "goal",
+      "Name": "AddSubGoal_Front",
+      "Args": "goal, life, ...",
+      "Description": "在已有子目标之前添加子目标。对于攻击目标，第三个参数为动画ID。"
+    },
+    {
+      "Receiver": "ai",
+      "Name": "AddTopGoal",
+      "Args": "goal, life, ...",
+      "Description": "添加顶层目标。对于攻击目标，第三个参数为动画ID。在AI上调用，而非在目标上调用。"
+    },
+    {
+      "Receiver": "goal",
+      "Name": "ClearSubGoal",
+      "Args": "",
+      "Description": "移除目标的子目标。"
+    }
+  ]
+}

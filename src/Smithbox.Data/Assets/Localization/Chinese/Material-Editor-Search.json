@@ -1,0 +1,316 @@
+{
+  "Entries": [
+    {
+      "Key": "MAT_SearchTool_Header",
+      "Text": "搜索"
+    },
+    {
+      "Key": "MAT_ToolWindow_View_Toggle_Material_Search",
+      "Text": "材质搜索"
+    },
+    {
+      "Key": "MAT_SearchTool_Hint",
+      "Text": "在当前选项卡的绑定包中查找材质及其中的参数、采样器和贴图。每个已填写的框都必须匹配。随后可以一起编辑结果。"
+    },
+    {
+      "Key": "MAT_SearchTool_Scope_Header",
+      "Text": "范围"
+    },
+    {
+      "Key": "MAT_SearchTool_Scope_Header_TT",
+      "Text": "需要调查哪些文件夹。"
+    },
+    {
+      "Key": "MAT_SearchTool_Scope_All",
+      "Text": "此标签页中的每个绑定文件"
+    },
+    {
+      "Key": "MAT_SearchTool_Scope_Binder",
+      "Text": "所选绑定包"
+    },
+    {
+      "Key": "MAT_SearchTool_No_Binder",
+      "Text": "先选择一个文件夹。"
+    },
+    {
+      "Key": "MAT_SearchTool_Material_Header",
+      "Text": "材质名称"
+    },
+    {
+      "Key": "MAT_SearchTool_Material_Header_TT",
+      "Text": "材质名称的一部分（例如 c4800_ 或 AEG007）。"
+    },
+    {
+      "Key": "MAT_SearchTool_Shader_Header",
+      "Text": "着色器"
+    },
+    {
+      "Key": "MAT_SearchTool_Shader_Header_TT",
+      "Text": "材质着色路径的一部分（例如[Sway]或DetailBlend）。"
+    },
+    {
+      "Key": "MAT_SearchTool_Entry_Header",
+      "Text": "参数/采样器名称"
+    },
+    {
+      "Key": "MAT_SearchTool_Entry_Header_TT",
+      "Text": "作为参数名称的一部分，或者采样器或纹理的类型（例如snp_0_color或AlbedoMap）。当此值或路径被填充时，结果将是条目，而不是材质。"
+    },
+    {
+      "Key": "MAT_SearchTool_Value_Header",
+      "Text": "参数值"
+    },
+    {
+      "Key": "MAT_SearchTool_Value_Header_TT",
+      "Text": "一个参数的值。用逗号分隔列出数字列表（1, 0.5, 0）。除了“包含”比较外，所有比较都将其视为一个数字，当列表中的任何数字匹配时，列表即匹配。"
+    },
+    {
+      "Key": "MAT_SearchTool_Comparison_TT",
+      "Text": "该值如何进行比较。"
+    },
+    {
+      "Key": "MAT_SearchTool_Comparison_Contains",
+      "Text": "包含"
+    },
+    {
+      "Key": "MAT_SearchTool_Comparison_Equals",
+      "Text": "等于（数字）"
+    },
+    {
+      "Key": "MAT_SearchTool_Comparison_LessThan",
+      "Text": "少于"
+    },
+    {
+      "Key": "MAT_SearchTool_Comparison_GreaterThan",
+      "Text": "大于"
+    },
+    {
+      "Key": "MAT_SearchTool_Path_Header",
+      "Text": "纹理路径"
+    },
+    {
+      "Key": "MAT_SearchTool_Path_Header_TT",
+      "Text": "采样器或贴图路径的一部分（例如 _a.tif 或 AEG007）。"
+    },
+    {
+      "Key": "MAT_SearchTool_Exact",
+      "Text": "精确"
+    },
+    {
+      "Key": "MAT_SearchTool_Exact_TT",
+      "Text": "文本必须等于输入内容，而不是包含输入内容（不区分大小写）。精确的数字将作为数字进行比较，因此1与1.0视为相同。"
+    },
+    {
+      "Key": "MAT_SearchTool_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAT_SearchTool_Actions_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "MAT_SearchTool_Search",
+      "Text": "搜索"
+    },
+    {
+      "Key": "MAT_SearchTool_Search_TT",
+      "Text": "找出与每个填写的框都匹配的内容。"
+    },
+    {
+      "Key": "MAT_SearchTool_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "MAT_SearchTool_Clear_TT",
+      "Text": "清除输入和结果。"
+    },
+    {
+      "Key": "MAT_SearchTool_Results_Header",
+      "Text": "结果"
+    },
+    {
+      "Key": "MAT_SearchTool_Results_Header_TT",
+      "Text": "点击一个结果以打开材质，并搜索其属性中的相关条目。"
+    },
+    {
+      "Key": "MAT_SearchTool_Not_Run",
+      "Text": "尚未运行。"
+    },
+    {
+      "Key": "MAT_SearchTool_Results_Summary",
+      "Text": "{0} 产生 {1} 种材质。"
+    },
+    {
+      "Key": "MAT_SearchTool_Results_Capped",
+      "Text": "列表仅显示前 {0} 条，但编辑会应用于所有结果。"
+    },
+    {
+      "Key": "MAT_SearchTool_Edit_Values_Header",
+      "Text": "编辑参数值({0})"
+    },
+    {
+      "Key": "MAT_SearchTool_Edit_Values_Header_TT",
+      "Text": "更改结果中每个参数的值。每个参数都保持其类型和长度。"
+    },
+    {
+      "Key": "MAT_SearchTool_Operation_TT",
+      "Text": "设置：要使用的数值（每个组件一个数字，或每个组件一个数值；布尔值使用true/false）。加/乘：要加到每个组件上或乘以每个组件。"
+    },
+    {
+      "Key": "MAT_SearchTool_Operation_Set",
+      "Text": "设置"
+    },
+    {
+      "Key": "MAT_SearchTool_Operation_Add",
+      "Text": "添加"
+    },
+    {
+      "Key": "MAT_SearchTool_Operation_Multiply",
+      "Text": "乘以"
+    },
+    {
+      "Key": "MAT_SearchTool_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "MAT_SearchTool_Apply_Values_TT",
+      "Text": "将每个参数结果合并为一个撤销步骤。不符合输入的值保持不变。"
+    },
+    {
+      "Key": "MAT_SearchTool_Edit_Paths_Header",
+      "Text": "编辑纹理路径({0})"
+    },
+    {
+      "Key": "MAT_SearchTool_Edit_Paths_Header_TT",
+      "Text": "替换结果中每个采样器或贴图路径内的文本（不区分大小写），例如将其指向您自己的贴图。"
+    },
+    {
+      "Key": "MAT_SearchTool_Find",
+      "Text": "查找"
+    },
+    {
+      "Key": "MAT_SearchTool_Replace",
+      "Text": "替换为"
+    },
+    {
+      "Key": "MAT_SearchTool_Apply_Paths_TT",
+      "Text": "将包含该文本的每个路径结果都更改为一个撤销步骤。"
+    },
+    {
+      "Key": "MAT_SearchTool_Applied",
+      "Text": "已更改 {0} 项，另有 {1} 项因输入不符合要求而未更改。"
+    },
+    {
+      "Key": "MAT_Transfer_Menu_Hint",
+      "Text": "在文件列表中右键点击一个材质以复制、粘贴、导出或导入为JSON格式。"
+    },
+    {
+      "Key": "MAT_Transfer_Copy",
+      "Text": "复制为 JSON"
+    },
+    {
+      "Key": "MAT_Transfer_Copy_TT",
+      "Text": "将整个材质作为JSON复制到剪贴板，以便粘贴到另一个材质上或保存在其他地方。"
+    },
+    {
+      "Key": "MAT_Transfer_Paste",
+      "Text": "覆盖粘贴"
+    },
+    {
+      "Key": "MAT_Transfer_Paste_TT",
+      "Text": "将剪贴板中的材质内容替换为此材质的内容（复制为JSON格式）。名称保持不变。一次撤销操作可以恢复它。"
+    },
+    {
+      "Key": "MAT_Transfer_Export",
+      "Text": "导出为JSON..."
+    },
+    {
+      "Key": "MAT_Transfer_Export_TT",
+      "Text": "将材质保存为JSON文件，以便分享或手动编辑。"
+    },
+    {
+      "Key": "MAT_Transfer_Import",
+      "Text": "导入 JSON 作为新材质..."
+    },
+    {
+      "Key": "MAT_Transfer_Import_TT",
+      "Text": "将JSON文件中的材质添加到这个绑定文件中，先添加到这个文件，然后添加到其文件夹中，使用文件中的名称（如果已编号则编号）。"
+    },
+    {
+      "Key": "MAT_Transfer_Copied",
+      "Text": "将 {0} 复制至剪贴板为 JSON 格式。"
+    },
+    {
+      "Key": "MAT_Transfer_Pasted",
+      "Text": "已粘贴到 {0} 上。"
+    },
+    {
+      "Key": "MAT_Transfer_Exported",
+      "Text": "已导出到 {0}"
+    },
+    {
+      "Key": "MAT_Transfer_Imported",
+      "Text": "将 {0} 导入到 {1} 中。"
+    },
+    {
+      "Key": "MAT_Transfer_Export_Failed",
+      "Text": "无法导出到 {0}"
+    },
+    {
+      "Key": "MAT_Transfer_Import_Failed",
+      "Text": "无法读取 {0}"
+    },
+    {
+      "Key": "MAT_Transfer_Not_Material",
+      "Text": "这不是从材质编辑器复制或导出的材质。"
+    },
+    {
+      "Key": "MAT_Transfer_Wrong_Kind",
+      "Text": "那是一个{0}，但这是一个{1}类型的活页夹。"
+    },
+    {
+      "Key": "MAT_Transfer_Bad_Param",
+      "Text": "参数 {0} 的类型或值不符合要求，因此没有进行任何更改。"
+    },
+    {
+      "Key": "MAT_Entry_Copy",
+      "Text": "复制条目"
+    },
+    {
+      "Key": "MAT_Entry_Copy_TT",
+      "Text": "将此参数、采样器或贴图作为 JSON 复制到剪贴板，以粘贴到另一材质的同类列表中。"
+    },
+    {
+      "Key": "MAT_Entry_Paste_After",
+      "Text": "粘贴后条目"
+    },
+    {
+      "Key": "MAT_Entry_Paste_Over",
+      "Text": "粘贴条目覆盖"
+    },
+    {
+      "Key": "MAT_Entry_Paste_Over_TT",
+      "Text": "用剪贴板中的条目替换此条目。撤销操作会恢复它。"
+    },
+    {
+      "Key": "MAT_Entry_Paste_End",
+      "Text": "粘贴条目"
+    },
+    {
+      "Key": "MAT_Entry_Paste_TT",
+      "Text": "将剪贴板中的条目（通过复制条目获得）添加到此列表中。MATBIN的键是根据其文本计算得出的。"
+    },
+    {
+      "Key": "MAT_Entry_Paste_Not_Entry",
+      "Text": "剪贴板中未保存通过“复制条目”复制的条目。"
+    },
+    {
+      "Key": "MAT_Entry_Paste_Wrong_List",
+      "Text": "该条目来自{0}的{1}，但这是{2}的{3}。"
+    },
+    {
+      "Key": "MAT_Entry_Paste_Bad",
+      "Text": "剪贴板上的条目类型或值不符合要求，因此未更改任何内容。"
+    }
+  ]
+}

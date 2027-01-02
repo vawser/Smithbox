@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "MAP_GI_RESOLUTION_OVERRIDE_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "地图GI分辨率覆盖类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Type -1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型-1"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Type 0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型0"
         }
       ]
     }

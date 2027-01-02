@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "Save Category"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "保存类别"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Not saved. The effect is removed at death unless Don't Delete On Dead is set or its duration is infinite."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未保存。除非设置了“死亡时不删除”或其持续时间是无限的，否则效果在死亡时会被移除。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Poison"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "毒药"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Kept at death and saved in the player's effect snapshot (all-categories mode). Vanilla poison build-up."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在死亡时保留，并在玩家的效果快照中保存（全类别模式）。普通毒药积累。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Blood Loss"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "失血量"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Kept at death and saved in the player's effect snapshot (all-categories mode). Vanilla blood loss build-up."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在死亡时保留，并在玩家的效果快照中保存（全类别模式）。普通血量累积构建。"
         }
       ]
     },
@@ -58,12 +86,20 @@
         {
           "Language": "English",
           "Text": "Scarlet Rot"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "猩红腐败"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Kept at death and saved in the player's effect snapshot (all-categories mode). Vanilla scarlet rot build-up."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在死亡时保留，并在玩家的效果快照中保存（全类别模式）。原始猩红腐烂构建。"
         }
       ]
     },
@@ -73,12 +109,20 @@
         {
           "Language": "English",
           "Text": "Slot 3"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "槽位3"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Kept at death and saved in the player's effect snapshot (all-categories mode). Also kept by the reduced snapshot mode. Unused in vanilla."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在死亡时保留，并在玩家的效果快照中保存（全类别模式）。在减少的快照模式下也保留。在普通版中未使用。"
         }
       ]
     },
@@ -88,12 +132,20 @@
         {
           "Language": "English",
           "Text": "Slot 4"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "槽位4"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Kept at death and saved in the player's effect snapshot (all-categories mode). Unused in vanilla."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在死亡时保留，并在玩家的效果快照中保存（全类别模式）。在普通版中未使用。"
         }
       ]
     },
@@ -103,12 +155,20 @@
         {
           "Language": "English",
           "Text": "Transformation"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "变身"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Kept at death and saved in the player's effect snapshot (all-categories mode). Vanilla full-body transformation (state info 167)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在死亡时保留，并在玩家的效果快照中保存（全类别模式）。完整的全身变形（状态信息167）。"
         }
       ]
     },
@@ -118,12 +178,20 @@
         {
           "Language": "English",
           "Text": "Death Blight"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "死亡瘟疫"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Kept at death and saved in the player's effect snapshot (all-categories mode). Also kept by the reduced snapshot mode. Vanilla death blight build-up."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在死亡时保留，并在玩家的效果快照中保存（全类别模式）。同时，在减少快照模式下也保留。原版死亡枯萎的累积。"
         }
       ]
     },
@@ -133,12 +201,20 @@
         {
           "Language": "English",
           "Text": "System"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "系统"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Kept at death and saved in the player's effect snapshot (all-categories mode). Vanilla: blue sign visibility (row 14)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在死亡时保留并在玩家的效果快照中保存（全类别模式）。原版：蓝色标志可见性（第14行）。"
         }
       ]
     },
@@ -148,12 +224,20 @@
         {
           "Language": "English",
           "Text": "Ritual"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仪式"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Kept at death and saved in the player's effect snapshot (all-categories mode). Vanilla: environment ritual test effects."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在死亡时保留并在玩家的效果快照中保存（全类别模式）。原版：环境仪式测试效果。"
         }
       ]
     },
@@ -163,12 +247,20 @@
         {
           "Language": "English",
           "Text": "Frostbite"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "冻伤"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Kept at death and saved in the player's effect snapshot (all-categories mode). Vanilla frostbite build-up."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在死亡时保留，并在玩家的效果快照中保存（全类别模式）。普通霜冻的积累。"
         }
       ]
     },
@@ -178,12 +270,20 @@
         {
           "Language": "English",
           "Text": "Slot 10 (Death Only)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "第10个槽位（仅死亡时可用）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Kept at death, but never written to the effect snapshot. Unused in vanilla."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在死亡时保留，但从未写入效果快照。在原始版本中未使用。"
         }
       ]
     },
@@ -193,12 +293,20 @@
         {
           "Language": "English",
           "Text": "Sleep"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "睡眠"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Kept at death and saved in the player's effect snapshot (all-categories mode). Vanilla sleep build-up."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在死亡时保留，并在玩家的效果快照中保存（全类别模式）。普通睡眠累积。"
         }
       ]
     },
@@ -208,12 +316,20 @@
         {
           "Language": "English",
           "Text": "Madness"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "发狂"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Kept at death and saved in the player's effect snapshot (all-categories mode). Vanilla madness build-up."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在死亡时保留，并在玩家的效果快照中保存（全类别模式）。常规疯狂的构建过程。"
         }
       ]
     }

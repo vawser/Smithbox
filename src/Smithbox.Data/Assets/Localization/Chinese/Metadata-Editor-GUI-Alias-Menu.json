@@ -1,0 +1,216 @@
+{
+  "Entries": [
+    {
+      "Key": "META_AliasMenu_Menu_File",
+      "Text": "文件"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Save_Local_Aliases",
+      "Text": "保存本地别名"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Save_Base_Aliases",
+      "Text": "保存基础别名"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Data_Source",
+      "Text": "数据来源"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Base_Source",
+      "Text": "基础源"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Project_Source",
+      "Text": "项目源"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Base_Source_TT",
+      "Text": "启用时，别名列表包括Smithbox的源文件。"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Project_Source_TT",
+      "Text": "启用时，别名列表包含该项目独有的源文件。"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Options",
+      "Text": "选项"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Save",
+      "Text": "保存"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Save_Shortcut_Saves_To_Base_Source",
+      "Text": "保存快捷键将保存到基础源"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Save_Shortcut_Saves_To_Base_Source_TT",
+      "Text": "启用时，保存快捷键将保存到基础别名而非本地别名。"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Add",
+      "Text": "添加"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Insert_New_At_Top",
+      "Text": "在顶部插入新项"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Insert_New_At_Top_TT",
+      "Text": "启用后，使用图标按钮添加别名会将其放置在列表的顶部，而不是底部。"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_List_Copy",
+      "Text": "列表复制"
+    },
+    {
+      "Key": "META_AliasMenu_Header_Export_Delimiter",
+      "Text": "导出分隔符"
+    },
+    {
+      "Key": "META_AliasMenu_Header_Export_Delimiter_TT",
+      "Text": "在将别名列表以文本形式导出时使用的分隔符。"
+    },
+    {
+      "Key": "META_AliasMenu_Checkbox_Ignore_Empty_On_Export",
+      "Text": "导出时忽略空项"
+    },
+    {
+      "Key": "META_AliasMenu_Checkbox_Ignore_Empty_On_Export_TT",
+      "Text": "启用后，“将条目复制为文本”会跳过空条目。"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Regenerate_Project_Source",
+      "Text": "重新生成项目源"
+    },
+    {
+      "Key": "META_AliasMenu_Dialog_Delete_Current_Alias",
+      "Text": "删除此项目的当前别名源？"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Regenerate_Project_Source_TT",
+      "Text": "从最新的基础源代码中重新生成该项目的别名源。注意：这将删除该项目独有的所有自定义条目。"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Edit",
+      "Text": "编辑"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Undo",
+      "Text": "撤销"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Undo_All",
+      "Text": "全部撤销"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Redo",
+      "Text": "重做"
+    },
+    {
+      "Key": "META_AliasMenu_Header_Aliases",
+      "Text": "别名"
+    },
+    {
+      "Key": "META_AliasMenu_Header_Aliases_TT",
+      "Text": ""
+    },
+    {
+      "Key": "META_AliasMenu_Action_Copy_Entries_As_Text",
+      "Text": "将条目复制为文本"
+    },
+    {
+      "Key": "META_AliasMenu_Action_Copy_Entries_As_Table",
+      "Text": "将条目复制为表格"
+    },
+    {
+      "Key": "META_AliasMenu_Select_Alias_Type",
+      "Text": "选择一个别名类型。"
+    },
+    {
+      "Key": "META_AliasMenu_Select_Alias_Type_Body",
+      "Text": "别名是ID的可读名称，例如角色、地图片段和事件标志ID。编辑器会在ID旁边显示它们。在左侧选择一种类型以查看和编辑其别名。"
+    },
+    {
+      "Key": "META_AliasMenu_Source_Base",
+      "Text": "基础"
+    },
+    {
+      "Key": "META_AliasMenu_Source_Project",
+      "Text": "项目"
+    },
+    {
+      "Key": "META_AliasMenu_Source_None",
+      "Text": "无"
+    },
+    {
+      "Key": "META_AliasMenu_Sources",
+      "Text": "源：{0}"
+    },
+    {
+      "Key": "META_AliasMenu_Sources_TT",
+      "Text": "显示的别名来自何处：Base是随Smithbox一起提供的集合，而Project是本项目自己的。请在数据源菜单中更改它们。"
+    },
+    {
+      "Key": "META_AliasMenu_Menu_Save_Local_Aliases_TT",
+      "Text": "将别名保存到此项目：\n{0}"
+    },
+    {
+      "Key": "META_AliasMenu_Action_Add_Alias",
+      "Text": "添加别名"
+    },
+    {
+      "Key": "META_AliasMenu_Action_Add_Alias_TT",
+      "Text": ""
+    },
+    {
+      "Key": "META_AliasMenu_Alias_Filter_Hint",
+      "Text": "按 ID、名称或标签筛选..."
+    },
+    {
+      "Key": "META_AliasMenu_Button_Add_Alias_TT",
+      "Text": "添加别名条目。"
+    },
+    {
+      "Key": "META_AliasMenu_Button_Sort_Aliases_TT",
+      "Text": "按字母顺序对别名列表进行排序。"
+    },
+    {
+      "Key": "META_AliasMenu_Button_Read_Only_Toggle_TT",
+      "Text": "切换是否可以编辑别名。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "META_AliasMenu_Alias_Read_Only_Active",
+      "Text": "只读"
+    },
+    {
+      "Key": "META_AliasMenu_Alias_Read_Only_Inactive",
+      "Text": "编辑"
+    },
+    {
+      "Key": "META_AliasMenu_Alias_Count",
+      "Text": "条目（{0}）"
+    },
+    {
+      "Key": "META_AliasMenu_Drag_Action_TT",
+      "Text": "移动 {0}"
+    },
+    {
+      "Key": "META_AliasMenu_Context_Duplicate",
+      "Text": "复制"
+    },
+    {
+      "Key": "META_AliasMenu_Context_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "META_AliasMenu_Saved_Project_Aliases",
+      "Text": "已保存项目别名。"
+    },
+    {
+      "Key": "META_AliasMenu_Saved_Base_Aliases",
+      "Text": "已保存基础别名。"
+    }
+  ]
+}

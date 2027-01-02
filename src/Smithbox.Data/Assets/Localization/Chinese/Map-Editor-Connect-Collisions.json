@@ -1,0 +1,392 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Connections_Header",
+      "Text": "连接"
+    },
+    {
+      "Key": "MAP_Connections_Description",
+      "Text": "按目标地图列出活动地图的连接碰撞，以及链接到它的其他地图的连接碰撞。"
+    },
+    {
+      "Key": "MAP_Connections_No_Map",
+      "Text": "加载一张地图，或选择一个对象。"
+    },
+    {
+      "Key": "MAP_Connections_Map_Header",
+      "Text": "地图：{0}"
+    },
+    {
+      "Key": "MAP_Connections_Map_Header_TT",
+      "Text": "活跃的地图，以及游戏连接限制其使用程度。"
+    },
+    {
+      "Key": "MAP_Connections_Outgoing_Header",
+      "Text": "来自此地图的连接"
+    },
+    {
+      "Key": "MAP_Connections_Outgoing_Header_TT",
+      "Text": "将此地图的碰撞连接按目标地图，与目标链接的碰撞连接数量进行关联。"
+    },
+    {
+      "Key": "MAP_Connections_Outgoing_None",
+      "Text": "此地图没有连接碰撞。"
+    },
+    {
+      "Key": "MAP_Connections_Target_Row",
+      "Text": "发送至 {0}：{1} 已连接，{2}"
+    },
+    {
+      "Key": "MAP_Connections_Target_Row_Alias",
+      "Text": "到 {0}（{1}）：{2} 个连接，{3}"
+    },
+    {
+      "Key": "MAP_Connections_Back_Unknown",
+      "Text": "返回：扫描或加载以查看"
+    },
+    {
+      "Key": "MAP_Connections_Back_None",
+      "Text": "单向"
+    },
+    {
+      "Key": "MAP_Connections_Back_Count",
+      "Text": "{0} 返回"
+    },
+    {
+      "Key": "MAP_Connections_Select_All",
+      "Text": "全选"
+    },
+    {
+      "Key": "MAP_Connections_Select_All_TT",
+      "Text": "选择并框显此地图到 {0} 的连接碰撞。"
+    },
+    {
+      "Key": "MAP_Connections_Load",
+      "Text": "加载地图"
+    },
+    {
+      "Key": "MAP_Connections_Load_TT",
+      "Text": "在地图编辑器中加载 {0}。"
+    },
+    {
+      "Key": "MAP_Connections_Load_Source",
+      "Text": "加载 {0}"
+    },
+    {
+      "Key": "MAP_Connections_Connect_Row",
+      "Text": "{1} {2} 上的 {0}"
+    },
+    {
+      "Key": "MAP_Connections_Select_Connect_TT",
+      "Text": "选择并框定这个碰撞连接。"
+    },
+    {
+      "Key": "MAP_Connections_Gate_On",
+      "Text": "[仅在世界状态 {0} 下]"
+    },
+    {
+      "Key": "MAP_Connections_Gate_Off",
+      "Text": "[仅无世界状态 {0}]"
+    },
+    {
+      "Key": "MAP_Connections_Gate_Never",
+      "Text": "[永不生效]"
+    },
+    {
+      "Key": "MAP_Connections_Incoming_Header",
+      "Text": "与该地图的连接"
+    },
+    {
+      "Key": "MAP_Connections_Incoming_Header_TT",
+      "Text": "连接其他地图的碰撞，这些地图的目标是这个地图。需要对每个地图进行一次扫描；已加载的地图始终显示其当前对象，包括未保存的更改。"
+    },
+    {
+      "Key": "MAP_Connections_Incoming_None",
+      "Text": "没有其他地图与{0}有连接碰撞。"
+    },
+    {
+      "Key": "MAP_Connections_Incoming_One_Way",
+      "Text": "，此地图没有返回连接"
+    },
+    {
+      "Key": "MAP_Connections_Source_Row",
+      "Text": "来自 {0}：{1} 连接{2}"
+    },
+    {
+      "Key": "MAP_Connections_Source_Row_Alias",
+      "Text": "来自 {0} ({1}): {2} 连接{3}"
+    },
+    {
+      "Key": "MAP_Connections_Scan",
+      "Text": "扫描所有地图"
+    },
+    {
+      "Key": "MAP_Connections_Rescan",
+      "Text": "重新扫描"
+    },
+    {
+      "Key": "MAP_Connections_Scan_TT",
+      "Text": "读取每个地图的MSB（来自项目，否则来自游戏），以找到与这个地图相关的连接碰撞点。在后台运行；艾尔登法环大约有1,350个地图。"
+    },
+    {
+      "Key": "MAP_Connections_Scanning",
+      "Text": "扫描：{0}张{1}地图..."
+    },
+    {
+      "Key": "MAP_Connections_Scan_Done",
+      "Text": "在{2}秒内扫描了{0}张地图：{1}个连接碰撞点（{3}张地图无法读取）。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Header",
+      "Text": "连接"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Header_TT",
+      "Text": "此连接碰撞在游戏中的作用。目标地图会与此地图保持加载。玩家站在链接的碰撞上时，目标地图会显示 DisplayGroupStruct 中的组。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Target_Header",
+      "Text": "目标地图ID"
+    },
+    {
+      "Key": "MAP_ConnectCollision_No_Target",
+      "Text": "目标地图不存在：目标地图ID的第一个数字为128或更大，因此游戏会跳过此连接。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Target",
+      "Text": "目标地图：{0}"
+    },
+    {
+      "Key": "MAP_ConnectCollision_View_From_Here",
+      "Text": "从此处查看"
+    },
+    {
+      "Key": "MAP_ConnectCollision_View_From_Here_TT",
+      "Text": "在玩家站在链接的碰撞点上时，显示视口中的景象：碰撞的显示组，以及对于{0}来说，该连接自身的组。在显示组工具中编辑这些组（编辑“连接目标组”设置）。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Load_Target",
+      "Text": "加载 {0}"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Load_Target_TT",
+      "Text": "在地图编辑器中加载目标地图，以查看或编辑此连接显示的组。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Target_Missing",
+      "Text": "游戏或项目中没有 {0}。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_No_Collision",
+      "Text": "碰撞名称为空，因此此连接不起作用。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Collision_Missing",
+      "Text": "此地图中没有名为{0}的碰撞点。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Select_Collision",
+      "Text": "选择 {0}"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Select_Collision_TT",
+      "Text": "选择并框显链接的碰撞。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Mismatch",
+      "Text": "该模型或变换与链接的碰撞不同。常规连接始终与其碰撞相匹配。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Mismatch_Count",
+      "Text": "这些连接中有{0}个不再符合此碰撞的模型或变换。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Match_All",
+      "Text": "全部匹配连接"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Match_All_TT",
+      "Text": "以一个可撤消步骤，将此碰撞的模型、位置、旋转和缩放赋予它的每个连接。移动碰撞后使用此功能。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Copy_Groups",
+      "Text": "复制{0}的显示组"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Copy_Groups_TT",
+      "Text": "将此连接的目标组（DispGroups）设置为{0}的显示组：即玩家看到的站在那个碰撞点上的{1}的显示内容。这是开始在显示组工具中进行调整的开始。你可以撤销此操作。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Copy_Groups_None",
+      "Text": "{0} 没有显示组，因此没有可复制的内容。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Match",
+      "Text": "匹配碰撞"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Match_TT",
+      "Text": "为此连接赋予链接的碰撞模型、位置、旋转和缩放。你可以撤销此操作。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Its_Collision",
+      "Text": "它的碰撞"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Groups_None",
+      "Text": "当玩家站在{1}时，不显示任何{0}组。将它们设置在DisplayGroupStruct中的Condition和DispGroups中。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Groups",
+      "Text": "玩家站在 {2} 上时，显示 {1} 的 {0} 个组（DisplayGroupStruct：Condition 和 DispGroups）。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Load_Level",
+      "Text": "站在此处时的开放世界加载层级：{0} / 30。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Load_Level_Bad",
+      "Text": "开放世界加载等级{0}不是游戏支持的值（0、5、10、20、30）。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Gate_On",
+      "Text": "仅在世界状态{0}激活时有效。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Gate_Off",
+      "Text": "仅在世界状态 {0} 未激活时生效。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Gate_Always",
+      "Text": "始终有效（无世界状态条件）。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Gate_Never",
+      "Text": "从未生效：世界状态条件11或12需要开启反转世界状态。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Usage",
+      "Text": "这张地图是{1}张目标地图中的{0}张，也是{3}个其他区域中的{2}个。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Usage_TT",
+      "Text": "对于地图的连接碰撞，游戏最多保留 16 个不同的目标地图和 4 个不同的其他区域（地图名称的第一个数字）。更多目标地图会覆盖游戏内存。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Back",
+      "Text": "从 {0} 返回的连接 ({1}):"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Back_TT",
+      "Text": "在目标地图中连接与这个地图相连的碰撞点。点击一个进行选择。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Back_None",
+      "Text": "{0} 与这张地图没有关联。单向连接是正常的。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Collision_Header",
+      "Text": "连接（{0}）"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Collision_Header_TT",
+      "Text": "与此次碰撞相关的连接碰撞。当玩家站在其上时，每个碰撞点都会显示其目标地图的组。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Select_Connect_TT",
+      "Text": "选择并框定这个碰撞连接。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Create_Target",
+      "Text": "创建连接到地图："
+    },
+    {
+      "Key": "MAP_ConnectCollision_Create_Target_TT",
+      "Text": "新连接链接到的地图，例如 m60_41_38_00。可输入或从建议中选择。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Create_Suggestions",
+      "Text": "建议"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Create_Suggestions_TT",
+      "Text": "已加载的地图，然后是与此地图相关的开放世界瓦片。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Create_Need_Target",
+      "Text": "先输入或选择目标地图。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Create",
+      "Text": "创建连接"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Create_TT",
+      "Text": "为这个碰撞添加连接碰撞，与{0}关联：相同的模型和变换，没有世界状态条件，默认加载级别，且目前没有目标组。你可以撤销此操作。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Create_Bad_Map",
+      "Text": "“{0}”不是像m60_41_38_00这样的地图名称。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Create_Own_Map",
+      "Text": "一个连接不能将地图链接到自己身上。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Create_Too_Many_Targets",
+      "Text": "此地图已有 {0} 个不同的目标地图，已达到游戏支持的上限。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Create_Too_Many_Areas",
+      "Text": "此地图已链接到{0}其他区域，这是游戏所能支持的最大数量。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Reciprocal_Header",
+      "Text": "从 {0} 创建回连："
+    },
+    {
+      "Key": "MAP_ConnectCollision_Reciprocal_Header_TT",
+      "Text": "在距离链接碰撞点{0}米的目标地图发生碰撞，因为加载的地图被放置在视口中。重叠的地图会优先处理。请选择其中一个进行连接碰撞，以将其链接回此地图。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Reciprocal_No_Mesh",
+      "Text": "{0} 的网格未加载，因此无法找到附近的碰撞。请启用碰撞模型加载并重新加载地图。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Reciprocal_None",
+      "Text": "在距离链接的碰撞点{1}米范围内，没有{0}与已加载网格的碰撞。请检查两个地图是否按照游戏中的方式放置。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Reciprocal_Overlaps",
+      "Text": "（重叠 {0}%）"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Reciprocal_Gap",
+      "Text": "({0} 米远)"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Reciprocal_Linked",
+      "Text": "[已有返回链接]"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Reciprocal_Pick_TT",
+      "Text": "选择这个碰撞点进行连接。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Reciprocal_Need_Pick",
+      "Text": "先选择碰撞。"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Reciprocal_Create_None",
+      "Text": "创建连接回退"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Reciprocal_Create",
+      "Text": "在 {0} 上创建返回连接"
+    },
+    {
+      "Key": "MAP_ConnectCollision_Reciprocal_Create_TT",
+      "Text": "在 {0} 中为选中的碰撞添加连接碰撞，链接到 {1}，使用与创建连接相同的默认设置，然后选择它。你可以撤销此操作。"
+    }
+  ]
+}

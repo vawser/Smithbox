@@ -1,0 +1,464 @@
+{
+  "Entries": [
+    {
+      "Key": "CHRSCALE_Not_Scaled_Parts",
+      "Text": "玩家的装备（parts 文件夹中的防具、武器及其布料）保持原大小。"
+    },
+    {
+      "Key": "CHRSCALE_Not_Scaled_Params",
+      "Text": "投射物（子弹大小、速度和范围）、击退距离、AI的视野、听觉和追踪范围、其Lua脚本中记录的距离以及效果保持其大小不变。"
+    },
+    {
+      "Key": "CHRSCALE_Mode_Header",
+      "Text": "缩放"
+    },
+    {
+      "Key": "CHRSCALE_Mode_Header_TT",
+      "Text": "在新的角色ID下创建缩放副本（原始角色保持不变），或者缩放角色本身。"
+    },
+    {
+      "Key": "CHRSCALE_Mode_New_Id",
+      "Text": "新角色ID"
+    },
+    {
+      "Key": "CHRSCALE_Mode_New_Id_TT",
+      "Text": "将 {0} 复制到新 ID 下并缩放副本。{0} 以及所有共享其文件或参数的角色保持原有大小。副本使用 {0} 的纹理，或者获取它们的副本，这些副本无法共享。"
+    },
+    {
+      "Key": "CHRSCALE_Mode_In_Place",
+      "Text": "就位"
+    },
+    {
+      "Key": "CHRSCALE_Mode_In_Place_TT",
+      "Text": "缩放 {0} 本身：游戏中所有使用 {0} 的敌人都会改变大小。"
+    },
+    {
+      "Key": "CHRSCALE_New_Id_TT",
+      "Text": "新角色的ID（cNNNN）。必须空闲：没有角色文件，其下也没有NpcParam行。当你按下缩放按钮时会使用它。"
+    },
+    {
+      "Key": "CHRSCALE_Suggest",
+      "Text": "建议"
+    },
+    {
+      "Key": "CHRSCALE_Suggest_TT",
+      "Text": "此角色之后的第一个空闲ID。"
+    },
+    {
+      "Key": "CHRSCALE_Prompt_New_Id",
+      "Text": "将 {0} 复制为 {1}，然后缩放 {1}。以下文件和参数行已写入项目中。"
+    },
+    {
+      "Key": "CHRSCALE_Files_Copy",
+      "Text": "{0} → {1}"
+    },
+    {
+      "Key": "CHRSCALE_Files_Copy_Params",
+      "Text": "参数：已为新角色（{1}）复制 {0} 行"
+    },
+    {
+      "Key": "CHRSCALE_Copy_Bad_Id",
+      "Text": "“{0}”不是字符ID：请使用字母‘c’后跟四个数字（例如c2011）。"
+    },
+    {
+      "Key": "CHRSCALE_Copy_Same_Id",
+      "Text": "新的ID是角色自己的。"
+    },
+    {
+      "Key": "CHRSCALE_Copy_Taken",
+      "Text": "{0}已经是项目或游戏中的角色。"
+    },
+    {
+      "Key": "CHRSCALE_Copy_Rows_Taken",
+      "Text": "NpcParam 在 {0} 的范围内已有行：请选择另一个 ID。"
+    },
+    {
+      "Key": "CHRSCALE_Copy_No_Borrowed",
+      "Text": "这个角色使用{0}的片段，但{0}没有可复制的动画绑定。"
+    },
+    {
+      "Key": "CHRSCALE_Copy_Rig_Differs",
+      "Text": "{0} 播放 {1} 的片段，但其骨架有其他骨骼，因此 {1} 的片段无法简单地成为其自身的片段。将其缩放放置在其位置，或者单独缩放 {1}。"
+    },
+    {
+      "Key": "CHRSCALE_Copy_Borrowed_Note",
+      "Text": "这个角色使用{0}的片段：副本将{0}的anibnds作为自己的副本，进行缩放，并且{1}的行不再借用它们。"
+    },
+    {
+      "Key": "CHRSCALE_Copy_Textures_Note",
+      "Text": "贴图仍属于 {0}：副本的 NpcParam 行指向这些贴图（Override Texture Chr ID）。"
+    },
+    {
+      "Key": "CHRSCALE_Done_Copy",
+      "Text": "{0} 被复制为 {1}（{2} 个文件），并且 {1} 被缩放了 {3}。"
+    },
+    {
+      "Key": "CHRSCALE_Copy_Place_Note",
+      "Text": "要在游戏中使用{0}，请将模型为{0}的敌人及其新的NpcParam行放置在一个地图中。检查其声音和效果：它们的银行已被重新命名，这在游戏中尚未确认。"
+    },
+    {
+      "Key": "CHRSCALE_Open_Copy",
+      "Text": "打开 {0}"
+    },
+    {
+      "Key": "CHRSCALE_Open_Copy_TT",
+      "Text": "在模型编辑器中打开 {0}。"
+    },
+    {
+      "Key": "CHRSCALE_Part_Time_Acts",
+      "Text": "时间动作距离（{0} 个文件）"
+    },
+    {
+      "Key": "CHRSCALE_Part_Time_Acts_TT",
+      "Text": "角色在时间动作事件中的距离：其攻击延伸多远才能到达目标（BoostRootMotionToReachTarget），以及在《艾尔登法环》和《夜之权杖》中，其地面偏移量。这些在游戏的时间动作模板中通过名称标识。"
+    },
+    {
+      "Key": "CHRSCALE_Part_Attacks",
+      "Text": "攻击命中半径（{0}次攻击，{1}次用于复制）"
+    },
+    {
+      "Key": "CHRSCALE_Part_Attacks_TT",
+      "Text": "角色攻击的命中球半径（AtkParam_Npc，通过其 BehaviorParam 行）。其他角色也使用的攻击会复制到新行，并将此角色指向副本，使其他角色保持原样（{0} 个行为变体会整体复制，因为其他模型也使用它们）。"
+    },
+    {
+      "Key": "CHRSCALE_Part_Lock_Camera",
+      "Text": "锁定相机 ({0} 行，可复制 {1} 行)"
+    },
+    {
+      "Key": "CHRSCALE_Part_Lock_Camera_TT",
+      "Text": "当玩家锁定该角色时，摄像机的位置和瞄准高度。其他角色共享的一行数据会被复制用于此角色。"
+    },
+    {
+      "Key": "CHRSCALE_Part_Ai_Spacing",
+      "Text": "AI间距（{0}行）"
+    },
+    {
+      "Key": "CHRSCALE_Part_Ai_Spacing_TT",
+      "Text": "AI 战斗时的近、中、远距离，以及其到达距离（NpcThinkParam）。只有《恶魔之魂》、《黑暗之魂》和《血源诅咒》在参数中保留这些。"
+    },
+    {
+      "Key": "CHRSCALE_Files_Copies",
+      "Text": "参数：复制了{0}行（参数编辑器）"
+    },
+    {
+      "Key": "CHRSCALE_Done_Time_Acts",
+      "Text": "时间作用：{0} 个文件（{1} 个距离）。"
+    },
+    {
+      "Key": "CHRSCALE_Done_Copies",
+      "Text": "为这个角色复制了 {0} 行 ({1})。"
+    },
+    {
+      "Key": "CHRSCALE_Row_Name",
+      "Text": "{0}（缩放为 {1}）"
+    },
+    {
+      "Key": "CHRSCALE_Refuse_Game",
+      "Text": "{0} 无法缩放角色：Smithbox 无法缩放其动画片段。"
+    },
+    {
+      "Key": "CHRSCALE_Refuse_Scale_Invalid",
+      "Text": "比例必须是一个大于0的数字。"
+    },
+    {
+      "Key": "CHRSCALE_Refuse_Scale_One",
+      "Text": "1的缩放比例不会改变任何东西。"
+    },
+    {
+      "Key": "CHRSCALE_Refuse_Read",
+      "Text": "无法读取 {0}：{1}"
+    },
+    {
+      "Key": "CHRSCALE_Refuse_No_Chrbnd",
+      "Text": "{0} 既不在项目中，也不在游戏中。"
+    },
+    {
+      "Key": "CHRSCALE_Refuse_Borrows_Clips",
+      "Text": "这个角色没有自己的动画片段，它会播放其他角色的动画。如果进行缩放，也会改变那个角色的大小，因此无法原地缩放。取消勾选“动画片段”选项，只缩放模型和骨骼。"
+    },
+    {
+      "Key": "CHRSCALE_Refuse_Shared",
+      "Text": "这些角色播放该角色的动画片段，因此直接缩放它们会同时改变这些角色的大小：{0}。取消选中动画片段选项，以便仅缩放模型和骨骼。"
+    },
+    {
+      "Key": "CHRSCALE_Refuse_Nothing",
+      "Text": "请至少勾选一项要缩放的部分。"
+    },
+    {
+      "Key": "CHRSCALE_Fail_No_Skeleton",
+      "Text": "{0}：如果没有角色的骨架，无法读取此片段，因此保持其原始大小。"
+    },
+    {
+      "Key": "CHRSCALE_Fail_Clip_Decode",
+      "Text": "{0}：此片段无法解码，因此保持其原始大小。"
+    },
+    {
+      "Key": "CHRSCALE_Context",
+      "Text": "缩放角色..."
+    },
+    {
+      "Key": "CHRSCALE_Context_TT",
+      "Text": "放大或缩小 {0}：其模型、骨架、动画片段、布娃娃、布料、足部 IK 和碰撞胶囊体会按新尺寸重写并保存到项目中。"
+    },
+    {
+      "Key": "CHRSCALE_Busy",
+      "Text": "角色仍在缩放中。完成后再尝试。"
+    },
+    {
+      "Key": "CHRSCALE_Unsaved",
+      "Text": "{0} 有未保存的更改。请先保存或重新加载：缩放功能会从磁盘读取文件，然后重新加载模型。"
+    },
+    {
+      "Key": "CHRSCALE_Prompt_Title",
+      "Text": "缩放角色"
+    },
+    {
+      "Key": "CHRSCALE_Prompt",
+      "Text": "就地缩放 {0}。以下文件将按新尺寸重写并保存到项目中。"
+    },
+    {
+      "Key": "CHRSCALE_Scale_Header",
+      "Text": "缩放"
+    },
+    {
+      "Key": "CHRSCALE_Scale_Header_TT",
+      "Text": "角色的大小变化：2是两倍的大小，0.5是一半的大小。"
+    },
+    {
+      "Key": "CHRSCALE_Scale_TT",
+      "Text": "每个长度乘以的因子。当你按下缩放时使用。"
+    },
+    {
+      "Key": "CHRSCALE_Scale_Extreme",
+      "Text": "使用0.05到20之间的比例。"
+    },
+    {
+      "Key": "CHRSCALE_Parts_Header",
+      "Text": "部件"
+    },
+    {
+      "Key": "CHRSCALE_Parts_Header_TT",
+      "Text": "要缩放角色的哪些部分。除非明确只需缩放部分内容，否则请保持三项全部勾选。"
+    },
+    {
+      "Key": "CHRSCALE_Part_Models",
+      "Text": "模型 ({0})"
+    },
+    {
+      "Key": "CHRSCALE_Part_Models_TT",
+      "Text": "chrbnd中的每个模型：顶点、骨骼、虚拟多边形和边界框。"
+    },
+    {
+      "Key": "CHRSCALE_Part_Skeleton",
+      "Text": "骨架"
+    },
+    {
+      "Key": "CHRSCALE_Part_Skeleton_TT",
+      "Text": "anibnd 中动画骨架的静止姿势。"
+    },
+    {
+      "Key": "CHRSCALE_Part_Clips",
+      "Text": "动画片段 ({0})"
+    },
+    {
+      "Key": "CHRSCALE_Part_Clips_TT",
+      "Text": "每个片段的骨骼运动和根运动，因此角色根据其大小正确行走距离。转弯角度保持精确。"
+    },
+    {
+      "Key": "CHRSCALE_Part_Ragdoll",
+      "Text": "Ragdoll ({0} 物理文件)"
+    },
+    {
+      "Key": "CHRSCALE_Part_Ragdoll_TT",
+      "Text": "chrbnd 的物理文件：布娃娃的刚体、形状、关节和质量（在《装甲核心 VI》中还包括第二个物理文件），使角色死亡时按新尺寸倒下和碰撞。"
+    },
+    {
+      "Key": "CHRSCALE_Scale_Mass",
+      "Text": "按大小缩放质量"
+    },
+    {
+      "Key": "CHRSCALE_Scale_Mass_TT",
+      "Text": "开启时：布娃娃的质量随其体积的立方增长，因此更大的角色会更重，更难推动。关闭时：其质量分布在整个更大的身体上。"
+    },
+    {
+      "Key": "CHRSCALE_Part_Cloth",
+      "Text": "布料（{0} 个文件）"
+    },
+    {
+      "Key": "CHRSCALE_Part_Cloth_TT",
+      "Text": "chrbnd的布料：其静止形状、连接长度、碰撞形状以及布料跟随身体的方式。布料保持其质量和刚度，因此在新尺寸下仍像原来一样垂落和摆动。在《黑暗之魂》中，它是一条刚性体的链，按照布娃娃的方式缩放，其质量也保持不变。"
+    },
+    {
+      "Key": "CHRSCALE_Part_Behavior",
+      "Text": "行为 ({0} 文件)"
+    },
+    {
+      "Key": "CHRSCALE_Part_Behavior_TT",
+      "Text": "行为角色文件：脚和手的IK（脚触地面的距离），以及在《黑暗之魂3》和《血源诅咒》中，角色控制器胶囊。"
+    },
+    {
+      "Key": "CHRSCALE_Part_Body_Params",
+      "Text": "身体尺寸参数（{0} NPC参数行）"
+    },
+    {
+      "Key": "CHRSCALE_Part_Body_Params_TT",
+      "Text": "角色与地图及其他角色碰撞所用的胶囊体（高度、半径、偏移）和其他身体尺寸字段，位于使用此模型的每个 NpcParam 行中。在参数编辑器中编辑时计为一个撤销步骤；保存参数以保留更改。"
+    },
+    {
+      "Key": "CHRSCALE_Part_Body_Params_Off_TT",
+      "Text": "该项目的参数未加载（或没有NpcParam），因此无法编辑身体尺寸字段。"
+    },
+    {
+      "Key": "CHRSCALE_Files_Header",
+      "Text": "已写入文件"
+    },
+    {
+      "Key": "CHRSCALE_Files_Params",
+      "Text": "NpcParam: {0} 行（在参数编辑器中）"
+    },
+    {
+      "Key": "CHRSCALE_Files_Header_TT",
+      "Text": "这些文件将被读取（优先从项目读取，否则从游戏读取）并写入项目。"
+    },
+    {
+      "Key": "CHRSCALE_Not_Scaled_Header",
+      "Text": "尚未缩放"
+    },
+    {
+      "Key": "CHRSCALE_Not_Scaled_Header_TT",
+      "Text": "角色的部分目前保持其大小不变。它们将在该工具的后续版本中采用。"
+    },
+    {
+      "Key": "CHRSCALE_Undo_Note",
+      "Text": "没有撤销功能：可以回退，通过倒数法（1 / 缩放）再次缩放，或者从项目中删除已写入的文件。"
+    },
+    {
+      "Key": "CHRSCALE_No_Project_FS",
+      "Text": "项目没有可写入的文件夹。"
+    },
+    {
+      "Key": "CHRSCALE_Confirm",
+      "Text": "缩放"
+    },
+    {
+      "Key": "CHRSCALE_Confirm_TT",
+      "Text": "将上述文件重新编写为新的尺寸并保存到项目中。"
+    },
+    {
+      "Key": "CHRSCALE_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "CHRSCALE_Cancel_TT",
+      "Text": "关闭而不做任何更改。"
+    },
+    {
+      "Key": "CHRSCALE_Progress_Title",
+      "Text": "缩放"
+    },
+    {
+      "Key": "CHRSCALE_Progress",
+      "Text": "调整角色大小：{0} 的 {1}"
+    },
+    {
+      "Key": "CHRSCALE_Progress_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "CHRSCALE_Progress_Cancel_TT",
+      "Text": "停止。已完成的文件会保持已写入状态；正在处理的文件不会写入。"
+    },
+    {
+      "Key": "CHRSCALE_Cancelled",
+      "Text": "缩放功能被取消了。"
+    },
+    {
+      "Key": "CHRSCALE_Failed",
+      "Text": "缩放失败：{0}"
+    },
+    {
+      "Key": "CHRSCALE_Result_Title",
+      "Text": "缩放角色"
+    },
+    {
+      "Key": "CHRSCALE_Done",
+      "Text": "{0} 已按 {1} 缩放：{2} 个文件已写入项目。"
+    },
+    {
+      "Key": "CHRSCALE_Done_Models",
+      "Text": "模型：{0}（{1}个顶点）。"
+    },
+    {
+      "Key": "CHRSCALE_Done_Skeleton",
+      "Text": "骨架：{0} 根骨。"
+    },
+    {
+      "Key": "CHRSCALE_Done_Clips",
+      "Text": "动画片段：{0}（{1}精确缩放）。"
+    },
+    {
+      "Key": "CHRSCALE_Done_Clips_Encoded",
+      "Text": "{0} 个片段已在编码器容差内重新编码（最大误差为容差的 {1}，{2}）。"
+    },
+    {
+      "Key": "CHRSCALE_Done_Ragdoll_Mass",
+      "Text": "Ragdoll：{0}物理文件（{1}值），质量随体积缩放。"
+    },
+    {
+      "Key": "CHRSCALE_Done_Ragdoll_Kept",
+      "Text": "Ragdoll：{0} 物理文件（{1} 数值），质量保持不变。"
+    },
+    {
+      "Key": "CHRSCALE_Done_Cloth",
+      "Text": "布料：{0} 个文件（{1} 个值）。"
+    },
+    {
+      "Key": "CHRSCALE_Done_Behavior",
+      "Text": "行为：{0} 个文件（{1} 个值）。"
+    },
+    {
+      "Key": "CHRSCALE_Behavior_Skipped",
+      "Text": "未读取，保持原样：{0}"
+    },
+    {
+      "Key": "CHRSCALE_Params_Action",
+      "Text": "角色 {0} 的比例：身体大小"
+    },
+    {
+      "Key": "CHRSCALE_Done_Params",
+      "Text": "NpcParam：身体大小根据{0}行({1})进行了缩放。它们已在参数编辑器中进行了编辑（一次撤销操作），但尚未保存。"
+    },
+    {
+      "Key": "CHRSCALE_Done_Params_None",
+      "Text": "NpcParam：使用此模型的行没有可缩放的身体尺寸字段。"
+    },
+    {
+      "Key": "CHRSCALE_Save_Params",
+      "Text": "现在保存参数"
+    },
+    {
+      "Key": "CHRSCALE_Save_Params_TT",
+      "Text": "保存参数，参数编辑器中的每次未保存的编辑内容，而不仅仅是这些。"
+    },
+    {
+      "Key": "CHRSCALE_Failures",
+      "Text": "{0} 个问题："
+    },
+    {
+      "Key": "CHRSCALE_Failures_More",
+      "Text": "...以及另外 {0} 项（见日志）。"
+    },
+    {
+      "Key": "CHRSCALE_Other_Editors",
+      "Text": "如果角色在动画或时间动作编辑器中是打开的，请在那里再次打开以查看新的大小。"
+    },
+    {
+      "Key": "CHRSCALE_Close",
+      "Text": "关闭"
+    },
+    {
+      "Key": "CHRSCALE_Copy_Own_Textures_Note",
+      "Text": "{0} 的纹理被复制了。"
+    }
+  ]
+}

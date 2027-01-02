@@ -1,0 +1,1923 @@
+{
+  "Param": "SP_EFFECT_PARAM_ST",
+  "Type": "SP_EFFECT_PARAM_ST",
+  "Name": "SP_EFFECT_PARAM_ST",
+  "Description": "定义了可以应用于玩家和敌人的各种效果。\n可以定义被动、激活、单次使用以及持续或连续应用效果，且持续时间不确定。\n成功的应用可能取决于spCategory或 invocationConditions。",
+  "Fields": [
+    {
+      "Field": "iconId",
+      "Name": "图标ID",
+      "Description": "图标ID（为-1时不需要图标）"
+    },
+    {
+      "Field": "conditionHp",
+      "Name": "血量低于%时触发",
+      "Description": "设置为最大HP的百分之多少时激活效果"
+    },
+    {
+      "Field": "effectEndurance",
+      "Name": "持续时间",
+      "Description": "持续时间变更 / -1为永久 / 0为仅一瞬间"
+    },
+    {
+      "Field": "motionInterval",
+      "Name": "触发间隔",
+      "Description": "设置触发频率（秒）"
+    },
+    {
+      "Field": "maxHpRate",
+      "Name": "最大血量%",
+      "Description": "最大HP倍率"
+    },
+    {
+      "Field": "maxMpRate",
+      "Name": "最大专注值%",
+      "Description": "最大FP倍率"
+    },
+    {
+      "Field": "maxStaminaRate",
+      "Name": "最大精力%",
+      "Description": "最大精力倍率"
+    },
+    {
+      "Field": "slashDamageCutRate",
+      "Name": "减伤率%：斩击",
+      "Description": "斩击伤害率：将受到的斩击计算伤害乘以该值。1为x1（无变化），1.2为x1.2（+20%）。"
+    },
+    {
+      "Field": "blowDamageCutRate",
+      "Name": "减伤率%：打击",
+      "Description": "打击伤害率：将受到的打击计算伤害乘以该值。1为x1（无变化），1.2为x1.2（+20%）。"
+    },
+    {
+      "Field": "thrustDamageCutRate",
+      "Name": "减伤率%：突刺",
+      "Description": "突刺伤害减伤率：将受到的计算伤害乘以该值。1为x1（无变化），1.2为x1.2（+20%）。"
+    },
+    {
+      "Field": "neutralDamageCutRate",
+      "Name": "减伤率%：标准",
+      "Description": "无属性伤害率：将非物理计算伤害乘以该值。1为x1（无变化），1.2为x1.2（+20%）。"
+    },
+    {
+      "Field": "magicDamageCutRate",
+      "Name": "减伤率%：魔力",
+      "Description": "魔力伤害倍率：将受到的魔力计算伤害乘以该值。1为x1（无变化），1.2为x1.2（+20%）。"
+    },
+    {
+      "Field": "fireDamageCutRate",
+      "Name": "减伤率%：火",
+      "Description": "火伤害率：将受到的计算伤害乘以该值。1为x1（无变化），1.2为x1.2（+20%）。"
+    },
+    {
+      "Field": "thunderDamageCutRate",
+      "Name": "减伤率%：雷",
+      "Description": "雷伤害率：将受到的计算伤害乘以该值。1为x1（无变化），1.2为x1.2（+20%）。"
+    },
+    {
+      "Field": "physicsAttackRate",
+      "Name": "攻击力%：物理",
+      "Description": "物理伤害率：将物理计算伤害乘以设定值。1为x1（无变化），1.2为x1.2（+20%）。"
+    },
+    {
+      "Field": "magicAttackRate",
+      "Name": "攻击力%：魔力",
+      "Description": "魔力伤害倍率：将受到的魔力计算伤害乘以设定值。1为x1（无变化），1.2为x1.2（+20%）。"
+    },
+    {
+      "Field": "fireAttackRate",
+      "Name": "攻击力%：火",
+      "Description": "火伤害率：将计算的火伤害乘以设定值。1为x1（无变化），1.2为x1.2（+20%）。"
+    },
+    {
+      "Field": "thunderAttackRate",
+      "Name": "攻击力%：雷",
+      "Description": "雷伤害率：将计算的雷伤害乘以设定值。1为x1（无变化），1.2为x1.2（+20%）。"
+    },
+    {
+      "Field": "physicsAttackPowerRate",
+      "Name": "威力%：物理",
+      "Description": "将你的武器物理攻击力乘以设定值"
+    },
+    {
+      "Field": "magicAttackPowerRate",
+      "Name": "威力%：魔力",
+      "Description": "将你的武器魔力攻击力乘以设定值"
+    },
+    {
+      "Field": "fireAttackPowerRate",
+      "Name": "威力%：火",
+      "Description": "将你的武器火攻击力乘以设定值"
+    },
+    {
+      "Field": "thunderAttackPowerRate",
+      "Name": "威力%：雷",
+      "Description": "将你的武器雷攻击力乘以设定值"
+    },
+    {
+      "Field": "physicsAttackPower",
+      "Name": "伤害+：物理",
+      "Description": "将你的物理攻击力增加或减少设定值"
+    },
+    {
+      "Field": "magicAttackPower",
+      "Name": "伤害+：魔力",
+      "Description": "将你的魔力攻击力增加或减少设定值"
+    },
+    {
+      "Field": "fireAttackPower",
+      "Name": "伤害+：火",
+      "Description": "将你的火攻击力增加或减少设定值"
+    },
+    {
+      "Field": "thunderAttackPower",
+      "Name": "伤害+：雷",
+      "Description": "将你的雷攻击力增加或减少设定值"
+    },
+    {
+      "Field": "physicsDiffenceRate",
+      "Name": "防御力%：物理",
+      "Description": "将物理防御力乘以设定值"
+    },
+    {
+      "Field": "magicDiffenceRate",
+      "Name": "防御力%：魔力",
+      "Description": "将魔力防御力乘以设定值"
+    },
+    {
+      "Field": "fireDiffenceRate",
+      "Name": "防御力%：火",
+      "Description": "将火防御力乘以设定值"
+    },
+    {
+      "Field": "thunderDiffenceRate",
+      "Name": "防御力%：雷",
+      "Description": "将雷防御力乘以设定值"
+    },
+    {
+      "Field": "physicsDiffence",
+      "Name": "防御力+：物理",
+      "Description": "将物理防御力增加或减少设定值"
+    },
+    {
+      "Field": "magicDiffence",
+      "Name": "防御力+：魔力",
+      "Description": "将魔力防御力增加或减少设定值"
+    },
+    {
+      "Field": "fireDiffence",
+      "Name": "防御力+：火",
+      "Description": "将火防御力增加或减少设定值"
+    },
+    {
+      "Field": "thunderDiffence",
+      "Name": "防御力+：雷",
+      "Description": "将雷防御力增加或减少设定值"
+    },
+    {
+      "Field": "NoGuardDamageRate",
+      "Name": "无防御伤害%",
+      "Description": "将间隙时的伤害率替换为设定值（在伤害侧设置）"
+    },
+    {
+      "Field": "vitalSpotChangeRate",
+      "Name": "要害变化%",
+      "Description": "将弱点伤害计算替换为指定值（要害伤害修正）-1.0时无效"
+    },
+    {
+      "Field": "normalSpotChangeRate",
+      "Name": "普通命中变化%",
+      "Description": "将普通命中伤害计算替换为指定数值 -1.0时无效"
+    },
+    {
+      "Field": "lookAtTargetPosOffset",
+      "Name": "注视目标位置偏移",
+      "Description": "敌人注视时偏移目标位置。设置为下蹲或骑乘在要被看到的一侧"
+    },
+    {
+      "Field": "behaviorId",
+      "Name": "行为ID",
+      "Description": "使用特殊效果的动作ID造成伤害时指定-1；NPC行为 - 需要状态信息142；玩家行为 - 需要状态信息275；子弹行为 - 需要状态信息33"
+    },
+    {
+      "Field": "changeHpRate",
+      "Name": "当前血量%",
+      "Description": "设置一次激活减少（或增加）最大HP的百分之多少"
+    },
+    {
+      "Field": "changeHpPoint",
+      "Name": "当前血量+",
+      "Description": "设置一次激活减少（或增加）多少点"
+    },
+    {
+      "Field": "changeMpRate",
+      "Name": "当前专注值%",
+      "Description": "设置一次激活减少（或增加）最大MP的百分之多少"
+    },
+    {
+      "Field": "changeMpPoint",
+      "Name": "当前专注值+",
+      "Description": "设置一次激活减少（或增加）多少点"
+    },
+    {
+      "Field": "mpRecoverChangeSpeed",
+      "Name": "专注值恢复速度",
+      "Description": "变更恢复速度。在恢复公式的标准恢复速度和初始恢复速度上增加或减少。"
+    },
+    {
+      "Field": "changeStaminaRate",
+      "Name": "当前精力%",
+      "Description": "设置一次激活减少（或增加）最大精力的百分之多少"
+    },
+    {
+      "Field": "changeStaminaPoint",
+      "Name": "当前精力+",
+      "Description": "设置一次激活减少（或增加）多少点"
+    },
+    {
+      "Field": "staminaRecoverChangeSpeed",
+      "Name": "精力恢复速度",
+      "Description": "变更恢复速度。在恢复公式的标准恢复速度和初始恢复速度上增加或减少。"
+    },
+    {
+      "Field": "magicEffectTimeChange",
+      "Name": "魔法效果时间变化",
+      "Description": "仅对效果持续时间设置为0.1秒以上的魔法，增加/减少效果持续时间设定时间。"
+    },
+    {
+      "Field": "insideDurability",
+      "Name": "当前耐久度+",
+      "Description": "对内部磨损度增加或减少数值"
+    },
+    {
+      "Field": "maxDurability",
+      "Name": "最大耐久度",
+      "Description": "将设定值加到耐久度的内部磨损度最大值。"
+    },
+    {
+      "Field": "staminaAttackRate",
+      "Name": "攻击力%：精力",
+      "Description": "将精力攻击力乘以倍率（1.0为1倍，0.5为一半）"
+    },
+    {
+      "Field": "poizonAttackPower",
+      "Name": "异常状态积累+：中毒",
+      "Description": "命中时加到目标[中毒抗性值]的数值；需要状态信息2"
+    },
+    {
+      "Field": "diseaseAttackPower",
+      "Name": "异常状态积累+：猩红腐败",
+      "Description": "命中时加到目标[猩红腐败抗性值]的数值；需要状态信息5"
+    },
+    {
+      "Field": "bloodAttackPower",
+      "Name": "异常状态积累+：出血",
+      "Description": "命中时加到目标[出血抗性值]的数值；需要状态信息6"
+    },
+    {
+      "Field": "curseAttackPower",
+      "Name": "异常状态积累+：死亡咒死",
+      "Description": "命中时加到目标[咒死抗性值]的数值；需要状态信息116"
+    },
+    {
+      "Field": "fallDamageRate",
+      "Name": "坠落伤害%",
+      "Description": "坠落时伤害计算倍率"
+    },
+    {
+      "Field": "soulRate",
+      "Name": "卢恩获取量%",
+      "Description": "击败敌人时获得的卢恩量乘以指定值；需要状态信息76"
+    },
+    {
+      "Field": "equipWeightChangeRate",
+      "Name": "最大装备重量%",
+      "Description": "将最大装备重量乘以设定值"
+    },
+    {
+      "Field": "allItemWeightChangeRate",
+      "Name": "道具重量%",
+      "Description": "将你的最大持有重量乘以设定值"
+    },
+    {
+      "Field": "soul",
+      "Name": "卢恩获取量+",
+      "Description": "获得的卢恩增加设定值"
+    },
+    {
+      "Field": "animIdOffset",
+      "Name": "动画ID偏移",
+      "Description": "动画ID偏移（-1无效）"
+    },
+    {
+      "Field": "haveSoulRate",
+      "Name": "持有卢恩量%",
+      "Description": "用于敌人周目效果。当灵魂从设定角色离开时应用。"
+    },
+    {
+      "Field": "targetPriority",
+      "Name": "目标优先级",
+      "Description": "敌人将仇恨目标切换为效果持有者/远离效果持有者的概率。值范围-1到1。+1=100%概率以持有者为目标而非当前目标，-1=100%概率以其他人为目标而非当前目标（效果持有者）。"
+    },
+    {
+      "Field": "sightSearchEnemyRate",
+      "Name": "敌人视觉调整",
+      "Description": "按倍率修正发现难易度"
+    },
+    {
+      "Field": "hearingSearchEnemyRate",
+      "Name": "敌人听觉调整",
+      "Description": "按倍率修正发出的AI音效响度"
+    },
+    {
+      "Field": "grabityRate",
+      "Name": "重力%",
+      "Description": "重力率"
+    },
+    {
+      "Field": "registPoizonChangeRate",
+      "Name": "异常状态抗性%：中毒",
+      "Description": "将中毒抗性值乘以设定倍率"
+    },
+    {
+      "Field": "registDiseaseChangeRate",
+      "Name": "异常状态抗性%：猩红腐败",
+      "Description": "将猩红腐败抗性值乘以设定倍率"
+    },
+    {
+      "Field": "registBloodChangeRate",
+      "Name": "异常状态抗性%：出血",
+      "Description": "将出血抗性值乘以设定倍率"
+    },
+    {
+      "Field": "registCurseChangeRate",
+      "Name": "异常状态抗性%：死亡咒死",
+      "Description": "将咒死抗性值乘以设定倍率"
+    },
+    {
+      "Field": "soulStealRate",
+      "Name": "灵魂窃取%",
+      "Description": "在灵魂窃取中防御NPC夺取HP"
+    },
+    {
+      "Field": "lifeReductionRate",
+      "Name": "效果持续时间%",
+      "Description": ""
+    },
+    {
+      "Field": "hpRecoverRate",
+      "Name": "HP恢复效果%",
+      "Description": "HP减少时不生效。"
+    },
+    {
+      "Field": "replaceSpEffectId",
+      "Name": "连锁特殊效果ID",
+      "Description": "寿命结束时添加的特殊效果ID（-1表示忽略）"
+    },
+    {
+      "Field": "cycleOccurrenceSpEffectId",
+      "Name": "循环特殊效果ID",
+      "Description": "每个激活周期发生时产生的特殊效果ID（-1表示忽略）"
+    },
+    {
+      "Field": "atkOccurrenceSpEffectId",
+      "Name": "攻击特殊效果ID",
+      "Description": "攻击命中时产生的特殊效果ID（-1表示忽略）"
+    },
+    {
+      "Field": "guardDefFlickPowerRate",
+      "Name": "防御时防御力 - 武器弹开力%",
+      "Description": "防御时武器弹开防御修正值"
+    },
+    {
+      "Field": "guardStaminaCutRate",
+      "Name": "防御稳定性%",
+      "Description": "防御时精力削减率修正值"
+    },
+    {
+      "Field": "rayCastPassedTime",
+      "Name": "射线检测通过时间",
+      "Description": "视线通过：激活时间[ms]（用于邪眼）"
+    },
+    {
+      "Field": "magicSubCategoryChange1",
+      "Name": "条件类别[1]",
+      "Description": "对子类别参数变化1"
+    },
+    {
+      "Field": "magicSubCategoryChange2",
+      "Name": "条件类别[2]",
+      "Description": "对子类别参数变化2"
+    },
+    {
+      "Field": "bowDistRate",
+      "Name": "弓距离%",
+      "Description": "加到武器飞行距离修正的修正值"
+    },
+    {
+      "Field": "spCategory",
+      "Name": "效果类别",
+      "Description": "决定行为（如覆盖特殊效果）的类别"
+    },
+    {
+      "Field": "categoryPriority",
+      "Name": "类别优先级",
+      "Description": "同一类别内的优先级（数值越低优先级越高）"
+    },
+    {
+      "Field": "saveCategory",
+      "Name": "保存类别",
+      "Description": "保存特殊效果的类别"
+    },
+    {
+      "Field": "changeMagicSlot",
+      "Name": "魔法记忆槽",
+      "Description": "效果激活期间增加多少记忆槽"
+    },
+    {
+      "Field": "changeMiracleSlot",
+      "Name": "奇迹记忆槽",
+      "Description": "可增加指定数量的轨迹登记帧"
+    },
+    {
+      "Field": "heroPointDamage",
+      "Name": "人性伤害",
+      "Description": "给予人性值的伤害值"
+    },
+    {
+      "Field": "defFlickPower",
+      "Name": "武器弹开防御+",
+      "Description": "增加你拥有多少武器弹开力（例如，255会让敌人在击中你时总是硬直，就像击中盾牌一样）"
+    },
+    {
+      "Field": "flickDamageCutRate",
+      "Name": "武器弹开减伤率%",
+      "Description": "设置弹开时覆盖伤害衰减率的值"
+    },
+    {
+      "Field": "bloodDamageRate",
+      "Name": "伤害修正%：出血",
+      "Description": "状态变化类型[出血]的点伤害，仅%伤害时使用的修正值"
+    },
+    {
+      "Field": "dmgLv_None",
+      "Name": "伤害等级：无冲击",
+      "Description": "指定替换伤害Lv0的类型"
+    },
+    {
+      "Field": "dmgLv_S",
+      "Name": "伤害等级：小冲击",
+      "Description": "指定替换伤害Lv1的类型"
+    },
+    {
+      "Field": "dmgLv_M",
+      "Name": "伤害等级：中冲击",
+      "Description": "指定替换伤害Lv2的类型"
+    },
+    {
+      "Field": "dmgLv_L",
+      "Name": "伤害等级：大冲击",
+      "Description": "指定替换伤害Lv3的类型"
+    },
+    {
+      "Field": "dmgLv_BlowM",
+      "Name": "伤害等级：中击飞",
+      "Description": "指定替换伤害Lv4的类型"
+    },
+    {
+      "Field": "dmgLv_Push",
+      "Name": "伤害等级：推",
+      "Description": "指定替换伤害Lv5的类型"
+    },
+    {
+      "Field": "dmgLv_Strike",
+      "Name": "伤害等级：打击",
+      "Description": "指定替换伤害Lv6的类型"
+    },
+    {
+      "Field": "dmgLv_BlowS",
+      "Name": "伤害等级：小击飞",
+      "Description": "指定替换伤害Lv7的类型"
+    },
+    {
+      "Field": "dmgLv_Min",
+      "Name": "伤害等级：极小",
+      "Description": "指定替换伤害Lv8的类型"
+    },
+    {
+      "Field": "dmgLv_Uppercut",
+      "Name": "伤害等级：上挑",
+      "Description": "指定替换伤害Lv9的类型"
+    },
+    {
+      "Field": "dmgLv_BlowLL",
+      "Name": "伤害等级：向后击飞",
+      "Description": "指定替换伤害Lv10的类型"
+    },
+    {
+      "Field": "dmgLv_Breath",
+      "Name": "伤害等级：吐息",
+      "Description": "指定替换伤害Lv11的类型"
+    },
+    {
+      "Field": "atkAttribute",
+      "Name": "攻击属性",
+      "Description": "为特殊效果设置的物理属性"
+    },
+    {
+      "Field": "spAttribute",
+      "Name": "特殊效果属性",
+      "Description": "为特殊效果设置的特殊属性"
+    },
+    {
+      "Field": "stateInfo",
+      "Name": "状态信息",
+      "Description": "状态变化判定标志"
+    },
+    {
+      "Field": "wepParamChange",
+      "Name": "武器参数变化",
+      "Description": "指定哪种武器有效。若无限制，则包括敌人在内的所有攻击和防御都为目标"
+    },
+    {
+      "Field": "moveType",
+      "Name": "移动类型",
+      "Description": "移动类型。变更移动速度。"
+    },
+    {
+      "Field": "lifeReductionType",
+      "Name": "效果持续时间倍率 - 状态信息",
+      "Description": "未知"
+    },
+    {
+      "Field": "throwCondition",
+      "Name": "投掷触发",
+      "Description": "投掷条件。影响投掷遮罩。"
+    },
+    {
+      "Field": "addBehaviorJudgeId_condition",
+      "Name": "添加行为判定ID - 触发",
+      "Description": "给动作判定ID增加值的条件值（默认：-1）"
+    },
+    {
+      "Field": "freezeDamageRate",
+      "Name": "伤害修正%：冻伤",
+      "Description": "仅用于状态变化类型[冷气]的点伤害和%伤害的修正值"
+    },
+    {
+      "Field": "effectTargetSelf",
+      "Name": "目标自身",
+      "Description": "若勾选，效果以使用者为目标"
+    },
+    {
+      "Field": "effectTargetFriend",
+      "Name": "目标友方",
+      "Description": "若勾选，以友方为目标"
+    },
+    {
+      "Field": "effectTargetEnemy",
+      "Name": "目标敌方",
+      "Description": "若勾选，以敌方为目标"
+    },
+    {
+      "Field": "effectTargetPlayer",
+      "Name": "目标玩家",
+      "Description": "若勾选，以玩家为目标"
+    },
+    {
+      "Field": "effectTargetAI",
+      "Name": "目标AI",
+      "Description": "若勾选，以AI为目标"
+    },
+    {
+      "Field": "effectTargetLive",
+      "Name": "目标活物",
+      "Description": "若勾选，以活体为目标？"
+    },
+    {
+      "Field": "effectTargetGhost",
+      "Name": "目标幽灵",
+      "Description": "若勾选，以幽灵为目标（???）"
+    },
+    {
+      "Field": "disableSleep",
+      "Name": "禁用睡眠",
+      "Description": "若应用此效果，你将免疫睡眠"
+    },
+    {
+      "Field": "disableMadness",
+      "Name": "禁用发狂",
+      "Description": "若应用此效果，你将免疫发狂"
+    },
+    {
+      "Field": "effectTargetAttacker",
+      "Name": "目标攻击者",
+      "Description": "伤害后对攻击者应用特殊效果（不能进入防御者）"
+    },
+    {
+      "Field": "dispIconNonactive",
+      "Name": "未激活时显示图标",
+      "Description": "即使处于等待激活状态也显示图标。"
+    },
+    {
+      "Field": "regainGaugeDamage",
+      "Name": "生成HP回复量表",
+      "Description": "是否生成回复量表"
+    },
+    {
+      "Field": "bAdjustMagicAblity",
+      "Name": "使用智力补正",
+      "Description": "是否修正魔力？"
+    },
+    {
+      "Field": "bAdjustFaithAblity",
+      "Name": "使用信仰补正",
+      "Description": "是否修正信仰？"
+    },
+    {
+      "Field": "bGameClearBonus",
+      "Name": "通关时启用",
+      "Description": "是否用于通关周目奖励。"
+    },
+    {
+      "Field": "magParamChange",
+      "Name": "影响魔法",
+      "Description": "设置是否对魔法有效"
+    },
+    {
+      "Field": "miracleParamChange",
+      "Name": "影响祷告",
+      "Description": "设置是否对祷告有效"
+    },
+    {
+      "Field": "clearSoul",
+      "Name": "清除持有卢恩",
+      "Description": "若勾选，持有卢恩数变为0。"
+    },
+    {
+      "Field": "requestSOS",
+      "Name": "请求：友好幻影召唤",
+      "Description": "若勾选，激活时发出SOS标记请求"
+    },
+    {
+      "Field": "requestBlackSOS",
+      "Name": "请求：敌对幻影召唤",
+      "Description": "若勾选，激活时发出黑色SOS标记请求"
+    },
+    {
+      "Field": "requestForceJoinBlackSOS",
+      "Name": "请求：入侵",
+      "Description": "若勾选，激活时发出入侵_A请求"
+    },
+    {
+      "Field": "requestKickSession",
+      "Name": "请求：踢出",
+      "Description": "若勾选，激活时发出踢出请求。"
+    },
+    {
+      "Field": "requestLeaveSession",
+      "Name": "请求：返回自己世界",
+      "Description": "若勾选，激活时发出退出请求。"
+    },
+    {
+      "Field": "requestNpcInveda",
+      "Name": "请求：NPC入侵",
+      "Description": "若勾选，激活时发出对NPC的入侵请求。"
+    },
+    {
+      "Field": "noDead",
+      "Name": "是否不死",
+      "Description": "是否可被杀死？（无效）"
+    },
+    {
+      "Field": "bCurrHPIndependeMaxHP",
+      "Name": "当前HP独立于最大HP",
+      "Description": "即使最大HP增加或减少，当前HP是否仍受影响？"
+    },
+    {
+      "Field": "corrosionIgnore",
+      "Name": "忽略耐久度损失",
+      "Description": "[状态变化类型]忽略[腐蚀]导致的[耐久度]减少"
+    },
+    {
+      "Field": "sightSearchCutIgnore",
+      "Name": "忽略视觉降低",
+      "Description": "忽略视觉搜索无效"
+    },
+    {
+      "Field": "hearingSearchCutIgnore",
+      "Name": "忽略听觉降低",
+      "Description": "忽略听觉搜索无效"
+    },
+    {
+      "Field": "antiMagicIgnore",
+      "Name": "忽略反魔法效果",
+      "Description": "即使在反魔法范围内也能使用魔法"
+    },
+    {
+      "Field": "fakeTargetIgnore",
+      "Name": "忽略假目标",
+      "Description": "不会被产生的假目标捕捉"
+    },
+    {
+      "Field": "fakeTargetIgnoreUndead",
+      "Name": "忽略假人类目标",
+      "Description": "不会被产生的人类系假目标捕捉"
+    },
+    {
+      "Field": "fakeTargetIgnoreAnimal",
+      "Name": "忽略假动物目标",
+      "Description": "不会被产生的兽系假目标捕捉"
+    },
+    {
+      "Field": "grabityIgnore",
+      "Name": "忽略重力变化",
+      "Description": "重力效果无效"
+    },
+    {
+      "Field": "disablePoison",
+      "Name": "禁用中毒",
+      "Description": "若应用此效果，你将免疫中毒"
+    },
+    {
+      "Field": "disableDisease",
+      "Name": "禁用猩红腐败",
+      "Description": "若应用此效果，你将免疫猩红腐败"
+    },
+    {
+      "Field": "disableBlood",
+      "Name": "禁用出血",
+      "Description": "若应用此效果，你将免疫出血"
+    },
+    {
+      "Field": "disableCurse",
+      "Name": "禁用死亡咒死",
+      "Description": "若应用此效果，你将免疫死亡咒死"
+    },
+    {
+      "Field": "enableCharm",
+      "Name": "启用魅惑",
+      "Description": "若应用此效果，你将被魅惑。"
+    },
+    {
+      "Field": "enableLifeTime",
+      "Name": "启用生命周期",
+      "Description": "当TAE设置标志时，寿命是否延长？"
+    },
+    {
+      "Field": "bAdjustStrengthAblity",
+      "Name": "使用力气补正",
+      "Description": "是否修正力气？"
+    },
+    {
+      "Field": "bAdjustAgilityAblity",
+      "Name": "使用灵巧补正",
+      "Description": "是否修正灵巧？"
+    },
+    {
+      "Field": "eraseOnBonfireRecover",
+      "Name": "在赐福休息时消除",
+      "Description": "是否会被赐福恢复消除？"
+    },
+    {
+      "Field": "throwAttackParamChange",
+      "Name": "投掷攻击参数变化",
+      "Description": "设置是否对投掷攻击有效"
+    },
+    {
+      "Field": "requestLeaveColiseumSession",
+      "Name": "请求：离开竞技场",
+      "Description": "若勾选，激活时发出离开竞技场请求。"
+    },
+    {
+      "Field": "isExtendSpEffectLife",
+      "Name": "已应用效果持续时间调整",
+      "Description": "当应用寿命延长效果时是否有资格被延长"
+    },
+    {
+      "Field": "hasTarget",
+      "Name": "有目标",
+      "Description": "是否知道敌人？：[激活条件]（用于邪眼使用者）"
+    },
+    {
+      "Field": "replanningOnFire",
+      "Name": "受到火焰伤害时取消",
+      "Description": "激活时是否重新规划"
+    },
+    {
+      "Field": "vowType0",
+      "Name": "誓约类型[0]触发",
+      "Description": "誓约0"
+    },
+    {
+      "Field": "vowType1",
+      "Name": "誓约类型[1]触发",
+      "Description": "誓约1"
+    },
+    {
+      "Field": "vowType2",
+      "Name": "誓约类型[2]触发",
+      "Description": "誓约2"
+    },
+    {
+      "Field": "vowType3",
+      "Name": "誓约类型[3]触发",
+      "Description": "誓约3"
+    },
+    {
+      "Field": "vowType4",
+      "Name": "誓约类型[4]触发",
+      "Description": "誓约4"
+    },
+    {
+      "Field": "vowType5",
+      "Name": "誓约类型[5]触发",
+      "Description": "誓约5"
+    },
+    {
+      "Field": "vowType6",
+      "Name": "誓约类型[6]触发",
+      "Description": "誓约6"
+    },
+    {
+      "Field": "vowType7",
+      "Name": "誓约类型[7]触发",
+      "Description": "誓约7"
+    },
+    {
+      "Field": "vowType8",
+      "Name": "誓约类型[8]触发",
+      "Description": "誓约8"
+    },
+    {
+      "Field": "vowType9",
+      "Name": "誓约类型[9]触发",
+      "Description": "誓约9"
+    },
+    {
+      "Field": "vowType10",
+      "Name": "誓约类型[10]触发",
+      "Description": "誓约10"
+    },
+    {
+      "Field": "vowType11",
+      "Name": "誓约类型[11]触发",
+      "Description": "誓约11"
+    },
+    {
+      "Field": "vowType12",
+      "Name": "誓约类型[12]触发",
+      "Description": "誓约12"
+    },
+    {
+      "Field": "vowType13",
+      "Name": "誓约类型[13]触发",
+      "Description": "誓约13"
+    },
+    {
+      "Field": "vowType14",
+      "Name": "誓约类型[14]触发",
+      "Description": "誓约14"
+    },
+    {
+      "Field": "vowType15",
+      "Name": "誓约类型[15]触发",
+      "Description": "誓约15"
+    },
+    {
+      "Field": "repAtkDmgLv",
+      "Name": "改变攻击者伤害等级",
+      "Description": "攻击方的伤害等级变为此值"
+    },
+    {
+      "Field": "sightSearchRate",
+      "Name": "AI视觉修正",
+      "Description": "按倍率修正发现难易度"
+    },
+    {
+      "Field": "effectTargetOpposeTarget",
+      "Name": "对手触发",
+      "Description": "仅勾选此判定的目标有效，默认值为"
+    },
+    {
+      "Field": "effectTargetFriendlyTarget",
+      "Name": "友方触发",
+      "Description": "仅勾选此判定的目标有效，默认值为"
+    },
+    {
+      "Field": "effectTargetSelfTarget",
+      "Name": "自身触发",
+      "Description": "仅勾选此判定的目标有效，默认值为"
+    },
+    {
+      "Field": "effectTargetPcHorse",
+      "Name": "仅限灵马",
+      "Description": "仅当目标为玩家的灵马（托伦特）时生效。"
+    },
+    {
+      "Field": "effectTargetPcDeceased",
+      "Name": "死亡玩家触发",
+      "Description": "仅勾选此判定的目标有效，默认值为"
+    },
+    {
+      "Field": "isContractSpEffectLife",
+      "Name": "持续时间可否减少",
+      "Description": "当应用寿命缩短效果时是否会被缩短"
+    },
+    {
+      "Field": "isWaitModeDelete",
+      "Name": "等待模式中删除",
+      "Description": "是否在进入等待状态的瞬间删除？"
+    },
+    {
+      "Field": "isIgnoreNoDamage",
+      "Name": "无伤害时应用",
+      "Description": "当状态变化类型“即使无敌也应用激活功能”被应用时，是否在无敌状态下也应用此特殊效果的伤害。"
+    },
+    {
+      "Field": "changeTeamType",
+      "Name": "队伍类型",
+      "Description": "覆盖指定队伍类型。需要状态信息132"
+    },
+    {
+      "Field": "dmypolyId",
+      "Name": "子弹行为ID - DmyPoly ID",
+      "Description": "DmyPoly ID。DmyPoly ID范围为0到999。1000、10000为类别编号。"
+    },
+    {
+      "Field": "vfxId",
+      "Name": "效果特效[0]",
+      "Description": "特殊效果VFX ID（-1禁用）"
+    },
+    {
+      "Field": "accumuOverFireId",
+      "Name": "累积器 - 超过值 - 特殊效果ID",
+      "Description": "在灵球上限时激活的特殊效果ID"
+    },
+    {
+      "Field": "accumuOverVal",
+      "Name": "累积器 - 超过值",
+      "Description": "灵球上限"
+    },
+    {
+      "Field": "accumuUnderFireId",
+      "Name": "累积器 - 低于值 - 特殊效果ID",
+      "Description": "在灵球下限时激活的特殊效果ID"
+    },
+    {
+      "Field": "accumuUnderVal",
+      "Name": "累积器 - 低于值",
+      "Description": "灵球下限"
+    },
+    {
+      "Field": "accumuVal",
+      "Name": "累积器 - 增量值",
+      "Description": "灵球累积值"
+    },
+    {
+      "Field": "eye_angX",
+      "Name": "视觉 - 覆盖高度角",
+      "Description": "覆盖发现角度X。需要状态信息267"
+    },
+    {
+      "Field": "eye_angY",
+      "Name": "视觉 - 覆盖宽度角",
+      "Description": "覆盖发现角度Y。需要状态信息267"
+    },
+    {
+      "Field": "addDeceasedLv",
+      "Name": "添加游魂化等级",
+      "Description": "将数值加到死亡度"
+    },
+    {
+      "Field": "vfxId1",
+      "Name": "效果特效[1]",
+      "Description": "特殊效果VFX ID1（-1无效）"
+    },
+    {
+      "Field": "vfxId2",
+      "Name": "效果特效[2]",
+      "Description": "特殊效果VFX ID2（-1无效）"
+    },
+    {
+      "Field": "vfxId3",
+      "Name": "效果特效[3]",
+      "Description": "特殊效果VFX ID3（-1无效）"
+    },
+    {
+      "Field": "vfxId4",
+      "Name": "效果特效[4]",
+      "Description": "特殊效果VFX ID4（-1无效）"
+    },
+    {
+      "Field": "vfxId5",
+      "Name": "效果特效[5]",
+      "Description": "特殊效果VFX ID5（-1无效）"
+    },
+    {
+      "Field": "vfxId6",
+      "Name": "效果特效[6]",
+      "Description": "特殊效果VFX ID6（-1无效）"
+    },
+    {
+      "Field": "vfxId7",
+      "Name": "效果特效[7]",
+      "Description": "特殊效果VFX ID7（-1无效）"
+    },
+    {
+      "Field": "freezeAttackPower",
+      "Name": "异常状态积累+：冻伤",
+      "Description": "命中时加到目标[冷气抗性值]的数值。需要状态信息260"
+    },
+    {
+      "Field": "AppearAiSoundId",
+      "Name": "生成的AI音效ID",
+      "Description": "使用设定值生成AI音效参数"
+    },
+    {
+      "Field": "addFootEffectSfxId",
+      "Name": "自动脚部效果 - 音效ID偏移",
+      "Description": "特殊效果期间额外生成的脚部效果标识符。XYYZZZ ZZZ"
+    },
+    {
+      "Field": "dexterityCancelSystemOnlyAddDexterity",
+      "Name": "施法速度+",
+      "Description": "计算战技取消的TAE标志结束时机时加上此值。"
+    },
+    {
+      "Field": "teamOffenseEffectivity",
+      "Name": "队伍攻击效果",
+      "Description": "覆盖并改变目标[队伍攻击影响]值。不要改变默认值（-1）。"
+    },
+    {
+      "Field": "toughnessDamageCutRate",
+      "Name": "减伤率%：强韧",
+      "Description": "强韧版本削减率"
+    },
+    {
+      "Field": "weakDmgRateA",
+      "Name": "伤害倍率%：类型A",
+      "Description": "特殊攻击A伤害倍率修正。1为正常。"
+    },
+    {
+      "Field": "weakDmgRateB",
+      "Name": "伤害倍率%：类型B",
+      "Description": "特殊攻击B伤害倍率修正。1为正常。"
+    },
+    {
+      "Field": "weakDmgRateC",
+      "Name": "伤害倍率%：类型C",
+      "Description": "特殊攻击C伤害倍率修正。1为正常。"
+    },
+    {
+      "Field": "weakDmgRateD",
+      "Name": "伤害倍率%：类型D",
+      "Description": "特殊攻击D伤害倍率修正。1为正常。"
+    },
+    {
+      "Field": "weakDmgRateE",
+      "Name": "伤害倍率%：类型E",
+      "Description": "特殊攻击E伤害倍率修正。1为正常。"
+    },
+    {
+      "Field": "weakDmgRateF",
+      "Name": "伤害倍率%：类型F",
+      "Description": "特殊攻击F伤害倍率修正。1为正常。"
+    },
+    {
+      "Field": "darkDamageCutRate",
+      "Name": "减伤率%：圣",
+      "Description": "暗（圣）伤害倍率：将受到的计算伤害乘以设定值。1为x1，1.2为x1.2（+20%）。"
+    },
+    {
+      "Field": "darkDiffenceRate",
+      "Name": "防御力%：圣",
+      "Description": "将暗（圣）防御力乘以设定值"
+    },
+    {
+      "Field": "darkDiffence",
+      "Name": "防御力+：圣",
+      "Description": "暗（圣）防御力增加或减少设定值"
+    },
+    {
+      "Field": "darkAttackRate",
+      "Name": "攻击力%：圣",
+      "Description": "暗（圣）伤害倍率：将物理计算伤害乘以设定值。1为x1（无变化），1.2为x1.2（+20%）。"
+    },
+    {
+      "Field": "darkAttackPowerRate",
+      "Name": "威力%：圣",
+      "Description": "将暗（圣）攻击力乘以设定值"
+    },
+    {
+      "Field": "darkAttackPower",
+      "Name": "伤害+：圣",
+      "Description": "暗（圣）攻击力增加或减少设定值"
+    },
+    {
+      "Field": "antiDarkSightRadius",
+      "Name": "黑暗中全视野 - 半径",
+      "Description": "黑暗中全视野半径[m]。若在此距离内，即使在黑暗中也能以正常距离看见。"
+    },
+    {
+      "Field": "antiDarkSightDmypolyId",
+      "Name": "黑暗中全视野 - Dummy Poly ID",
+      "Description": "黑暗中全视野的DmyPoly ID（-1：主）。以此DmyPoly创建全视野区域"
+    },
+    {
+      "Field": "conditionHpRate",
+      "Name": "血量高于%时触发",
+      "Description": "仅当HP高于指定值时激活"
+    },
+    {
+      "Field": "consumeStaminaRate",
+      "Name": "武器精力消耗%",
+      "Description": "乘以行为参数的消耗精力值"
+    },
+    {
+      "Field": "itemDropRate",
+      "Name": "物品发现力%",
+      "Description": "设定值加到[道具掉落修正]。需要状态信息66"
+    },
+    {
+      "Field": "changePoisonResistPoint",
+      "Name": "异常状态抗性+：中毒",
+      "Description": "增加或减少状态抗性值"
+    },
+    {
+      "Field": "changeDiseaseResistPoint",
+      "Name": "异常状态抗性+：猩红腐败",
+      "Description": "增加或减少状态抗性值"
+    },
+    {
+      "Field": "changeBloodResistPoint",
+      "Name": "异常状态抗性+：出血",
+      "Description": "增加或减少状态抗性值"
+    },
+    {
+      "Field": "changeCurseResistPoint",
+      "Name": "异常状态抗性+：死亡咒死",
+      "Description": "增加或减少状态抗性值"
+    },
+    {
+      "Field": "changeFreezeResistPoint",
+      "Name": "异常状态抗性+：冻伤",
+      "Description": "增加或减少状态抗性值"
+    },
+    {
+      "Field": "slashAttackRate",
+      "Name": "攻击力%：斩击",
+      "Description": "斩击伤害率：将斩击计算伤害乘以设定值。1为x1（无变化），1.2为x1.2（+20%）。"
+    },
+    {
+      "Field": "blowAttackRate",
+      "Name": "攻击力%：打击",
+      "Description": "打击伤害率：将物理计算伤害乘以设定值。1为x1（无变化），1.2为x1.2（+20%）。"
+    },
+    {
+      "Field": "thrustAttackRate",
+      "Name": "攻击力%：突刺",
+      "Description": "突刺伤害率：将突刺计算伤害乘以设定值。1为x1（无变化），1.2为x1.2（+20%）。"
+    },
+    {
+      "Field": "neutralAttackRate",
+      "Name": "攻击力%：标准",
+      "Description": "无属性伤害率：将非物理计算伤害乘以设定值。1为x1（无变化），1.2为x1.2（+20%）。"
+    },
+    {
+      "Field": "slashAttackPowerRate",
+      "Name": "威力%：斩击",
+      "Description": "将斩击攻击力乘以设定值"
+    },
+    {
+      "Field": "blowAttackPowerRate",
+      "Name": "威力%：打击",
+      "Description": "将打击攻击力乘以设定值"
+    },
+    {
+      "Field": "thrustAttackPowerRate",
+      "Name": "威力%：突刺",
+      "Description": "将突刺攻击力乘以设定值"
+    },
+    {
+      "Field": "neutralPowerRate",
+      "Name": "威力%：标准",
+      "Description": "将无属性攻击力乘以设定值"
+    },
+    {
+      "Field": "slashAttackPower",
+      "Name": "伤害+：斩击",
+      "Description": "斩击攻击力增加或减少设定值"
+    },
+    {
+      "Field": "blowAttackPower",
+      "Name": "伤害+：打击",
+      "Description": "打击攻击力增加或减少设定值"
+    },
+    {
+      "Field": "thrustAttackPower",
+      "Name": "伤害+：突刺",
+      "Description": "突刺攻击力增加或减少设定值"
+    },
+    {
+      "Field": "neutralAttackPower",
+      "Name": "伤害+：标准",
+      "Description": "无属性攻击力增加或减少设定值"
+    },
+    {
+      "Field": "changeStrengthPoint",
+      "Name": "补正+：力气",
+      "Description": "增加或减少武器的力气补正值"
+    },
+    {
+      "Field": "changeAgilityPoint",
+      "Name": "补正+：灵巧",
+      "Description": "增加或减少武器的灵巧补正值"
+    },
+    {
+      "Field": "changeMagicPoint",
+      "Name": "补正+：智力",
+      "Description": "增加或减少武器的智力补正值"
+    },
+    {
+      "Field": "changeFaithPoint",
+      "Name": "补正+：信仰",
+      "Description": "增加或减少武器的信仰补正值"
+    },
+    {
+      "Field": "changeLuckPoint",
+      "Name": "补正+：感应",
+      "Description": "增加或减少武器的感应补正值"
+    },
+    {
+      "Field": "recoverArtsPoint_Str",
+      "Name": "战技恢复：力气",
+      "Description": "战技点数恢复：力气"
+    },
+    {
+      "Field": "recoverArtsPoint_Dex",
+      "Name": "战技恢复：灵巧",
+      "Description": "战技点数恢复：灵巧"
+    },
+    {
+      "Field": "recoverArtsPoint_Magic",
+      "Name": "战技恢复：智力",
+      "Description": "战技点数恢复：智力"
+    },
+    {
+      "Field": "recoverArtsPoint_Miracle",
+      "Name": "战技恢复：信仰",
+      "Description": "战技点数恢复：信仰"
+    },
+    {
+      "Field": "madnessDamageRate",
+      "Name": "伤害修正%：发狂",
+      "Description": "仅用于状态变化类型[发狂]的点伤害和%伤害的修正值"
+    },
+    {
+      "Field": "isUseStatusAilmentAtkPowerCorrect",
+      "Name": "使用状态异常攻击力补正",
+      "Description": "若勾选，则应用攻击参数的异常状态攻击力倍率修正。"
+    },
+    {
+      "Field": "isUseAtkParamAtkPowerCorrect",
+      "Name": "使用攻击参数攻击力补正",
+      "Description": "若勾选，则应用攻击参数的攻击力倍率修正。"
+    },
+    {
+      "Field": "dontDeleteOnDead",
+      "Name": "死亡时不删除",
+      "Description": "若勾选，角色死亡时也不会删除。主要用于死亡效果。"
+    },
+    {
+      "Field": "disableFreeze",
+      "Name": "禁用冻伤",
+      "Description": "当应用此效果时，你将免疫冻伤。"
+    },
+    {
+      "Field": "isDisableNetSync",
+      "Name": "多人游戏中不同步",
+      "Description": "不与网络同步。并不意味着可以在本地调用，只是不发送到线上。例如，远程角色不会在本地激活，因此这种情况下不会发生任何事。"
+    },
+    {
+      "Field": "shamanParamChange",
+      "Name": "影响咒术",
+      "Description": "设置是否对魔法有效"
+    },
+    {
+      "Field": "isStopSearchedNotify",
+      "Name": "停止小队通知",
+      "Description": "是否停止以你方为目标的通知（用于EventMaker判定和同伴小队）"
+    },
+    {
+      "Field": "isCheckAboveShadowTest",
+      "Name": "在雨盾外应用",
+      "Description": "若勾选，则在判定为被防护时不应用（始终应用）。"
+    },
+    {
+      "Field": "addBehaviorJudgeId_add",
+      "Name": "添加行为判定ID - 附加值",
+      "Description": "若动作判定ID的附加值为0，则不切换动作并停止动作。"
+    },
+    {
+      "Field": "saReceiveDamageRate",
+      "Name": "减伤率%：削韧伤害",
+      "Description": "受到强韧伤害的倍率"
+    },
+    {
+      "Field": "defPlayerDmgCorrectRate_Physics",
+      "Name": "PVP减伤率%：物理",
+      "Description": "从其他玩家受到的伤害值倍率。"
+    },
+    {
+      "Field": "defPlayerDmgCorrectRate_Magic",
+      "Name": "PVP减伤率%：魔力",
+      "Description": "从其他玩家受到的伤害值倍率。"
+    },
+    {
+      "Field": "defPlayerDmgCorrectRate_Fire",
+      "Name": "PVP减伤率%：火",
+      "Description": "从其他玩家受到的伤害值倍率。"
+    },
+    {
+      "Field": "defPlayerDmgCorrectRate_Thunder",
+      "Name": "PVP减伤率%：雷",
+      "Description": "从其他玩家受到的伤害值倍率。"
+    },
+    {
+      "Field": "defPlayerDmgCorrectRate_Dark",
+      "Name": "PVP减伤率%：圣",
+      "Description": "从其他玩家受到的伤害值倍率。"
+    },
+    {
+      "Field": "defEnemyDmgCorrectRate_Physics",
+      "Name": "PVE减伤率%：物理",
+      "Description": "从敌人受到的伤害值倍率。"
+    },
+    {
+      "Field": "defEnemyDmgCorrectRate_Magic",
+      "Name": "PVE减伤率%：魔力",
+      "Description": "从敌人受到的伤害值倍率。"
+    },
+    {
+      "Field": "defEnemyDmgCorrectRate_Fire",
+      "Name": "PVE减伤率%：火",
+      "Description": "从敌人受到的伤害值倍率。"
+    },
+    {
+      "Field": "defEnemyDmgCorrectRate_Thunder",
+      "Name": "PVE减伤率%：雷",
+      "Description": "从敌人受到的伤害值倍率。"
+    },
+    {
+      "Field": "defEnemyDmgCorrectRate_Dark",
+      "Name": "PVE减伤率%：圣",
+      "Description": "从敌人受到的伤害值倍率。"
+    },
+    {
+      "Field": "defObjDmgCorrectRate",
+      "Name": "减伤率%：物体",
+      "Description": "从OBJ受到的伤害值倍率。"
+    },
+    {
+      "Field": "atkPlayerDmgCorrectRate_Physics",
+      "Name": "PVP伤害%：物理",
+      "Description": "对其他玩家造成的伤害值倍率。"
+    },
+    {
+      "Field": "atkPlayerDmgCorrectRate_Magic",
+      "Name": "PVP伤害%：魔力",
+      "Description": "对其他玩家造成的伤害值倍率。"
+    },
+    {
+      "Field": "atkPlayerDmgCorrectRate_Fire",
+      "Name": "PVP伤害%：火",
+      "Description": "对其他玩家造成的伤害值倍率。"
+    },
+    {
+      "Field": "atkPlayerDmgCorrectRate_Thunder",
+      "Name": "PVP伤害%：雷",
+      "Description": "对其他玩家造成的伤害值倍率。"
+    },
+    {
+      "Field": "atkPlayerDmgCorrectRate_Dark",
+      "Name": "PVP伤害%：圣",
+      "Description": "对其他玩家造成的伤害值倍率。"
+    },
+    {
+      "Field": "atkEnemyDmgCorrectRate_Physics",
+      "Name": "PVE伤害%：物理",
+      "Description": "对敌人造成的物理伤害倍率。"
+    },
+    {
+      "Field": "atkEnemyDmgCorrectRate_Magic",
+      "Name": "PVE伤害%：魔力",
+      "Description": "对敌人造成的魔力伤害倍率。"
+    },
+    {
+      "Field": "atkEnemyDmgCorrectRate_Fire",
+      "Name": "PVE伤害%：火",
+      "Description": "对敌人造成的火伤害倍率。"
+    },
+    {
+      "Field": "atkEnemyDmgCorrectRate_Thunder",
+      "Name": "PVE伤害%：雷",
+      "Description": "对敌人造成的雷伤害倍率。"
+    },
+    {
+      "Field": "atkEnemyDmgCorrectRate_Dark",
+      "Name": "PVE伤害%：圣",
+      "Description": "对敌人造成的圣伤害倍率。"
+    },
+    {
+      "Field": "registFreezeChangeRate",
+      "Name": "异常状态抗性%：冻伤",
+      "Description": "将冻伤抗性值乘以设定倍率"
+    },
+    {
+      "Field": "invocationConditionsStateChange1",
+      "Name": "状态信息[1]触发",
+      "Description": "触发条件状态变化类型1"
+    },
+    {
+      "Field": "invocationConditionsStateChange2",
+      "Name": "状态信息[2]触发",
+      "Description": "触发条件状态变化类型2"
+    },
+    {
+      "Field": "invocationConditionsStateChange3",
+      "Name": "状态信息[3]触发",
+      "Description": "触发条件状态变化类型3"
+    },
+    {
+      "Field": "hearingAiSoundLevel",
+      "Name": "听觉 - AI音效等级",
+      "Description": "覆盖你的听觉能力"
+    },
+    {
+      "Field": "chrProxyHeightRate",
+      "Name": "代理高度胶囊%",
+      "Description": "角色胶囊高度的倍率"
+    },
+    {
+      "Field": "addAwarePointCorrectValue_forMe",
+      "Name": "搜索感知 - 附加修正 - 自身",
+      "Description": "搜索方附加修正_观察者"
+    },
+    {
+      "Field": "addAwarePointCorrectValue_forTarget",
+      "Name": "搜索感知 - 附加修正 - 目标",
+      "Description": "搜索度附加修正_被观察方"
+    },
+    {
+      "Field": "sightSearchEnemyAdd",
+      "Name": "视觉搜索 - 敌人附加",
+      "Description": "用实数修正发现难易度"
+    },
+    {
+      "Field": "sightSearchAdd",
+      "Name": "视觉搜索附加",
+      "Description": "用实数修正发现难易度"
+    },
+    {
+      "Field": "hearingSearchAdd",
+      "Name": "听觉搜索附加",
+      "Description": "用实数修正AI音效的听觉"
+    },
+    {
+      "Field": "hearingSearchRate",
+      "Name": "听觉搜索修正",
+      "Description": "按倍率修正AI音效的可听度"
+    },
+    {
+      "Field": "hearingSearchEnemyAdd",
+      "Name": "听觉搜索 - 敌人附加",
+      "Description": "用实数修正发出的AI音效响度"
+    },
+    {
+      "Field": "value_Magnification",
+      "Name": "售价修正%",
+      "Description": "售价修正：倍率"
+    },
+    {
+      "Field": "artsConsumptionRate",
+      "Name": "战技FP消耗%",
+      "Description": "战技FP消耗倍率[%]"
+    },
+    {
+      "Field": "magicConsumptionRate",
+      "Name": "魔法FP消耗%",
+      "Description": "魔法FP消耗倍率[%]"
+    },
+    {
+      "Field": "shamanConsumptionRate",
+      "Name": "咒术FP消耗%",
+      "Description": "咒术FP消耗倍率[%]"
+    },
+    {
+      "Field": "miracleConsumptionRate",
+      "Name": "祷告FP消耗%",
+      "Description": "祷告FP消耗倍率[%]"
+    },
+    {
+      "Field": "changeHpEstusFlaskRate",
+      "Name": "HP圣杯瓶 - HP恢复%",
+      "Description": "设置一次激活增加（或减少）最大HP的百分之多少"
+    },
+    {
+      "Field": "changeHpEstusFlaskPoint",
+      "Name": "HP圣杯瓶 - HP恢复+",
+      "Description": "设置一次激活增加（或减少）多少点"
+    },
+    {
+      "Field": "changeMpEstusFlaskRate",
+      "Name": "FP圣杯瓶 - FP恢复%",
+      "Description": "设置一次激活增加（或减少）最大MP的百分之多少"
+    },
+    {
+      "Field": "changeMpEstusFlaskPoint",
+      "Name": "FP圣杯瓶 - FP恢复+",
+      "Description": "设置一次激活增加（或减少）多少点"
+    },
+    {
+      "Field": "changeHpEstusFlaskCorrectRate",
+      "Name": "HP圣杯瓶 - HP恢复修正",
+      "Description": "修正HP圣杯瓶的恢复量"
+    },
+    {
+      "Field": "changeMpEstusFlaskCorrectRate",
+      "Name": "FP圣杯瓶 - HP恢复修正",
+      "Description": "修正FP圣杯瓶的恢复量"
+    },
+    {
+      "Field": "applyIdOnGetSoul",
+      "Name": "击杀特殊效果ID",
+      "Description": "当状态变化类型“HP吸取”的特殊效果启用时，击败敌人后，调用同一特殊效果的HP吸取激活特殊效果中设置的特殊效果ID（0：忽略）。"
+    },
+    {
+      "Field": "extendLifeRate",
+      "Name": "延长特殊效果持续时间%",
+      "Description": "状态变化类型“寿命延长”的延长系数"
+    },
+    {
+      "Field": "contractLifeRate",
+      "Name": "契约特殊效果持续时间%",
+      "Description": "状态变化类型“寿命缩短”的缩短系数"
+    },
+    {
+      "Field": "defObjectAttackPowerRate",
+      "Name": "减伤率%：物体伤害",
+      "Description": "修正对从OBJ受到的伤害的攻击力。（不是伤害补偿）"
+    },
+    {
+      "Field": "effectEndDeleteDecalGroupId",
+      "Name": "贴花删除组ID",
+      "Description": "当特殊效果消失（寿命结束/被覆盖/被消除……等）时，若未应用相同组ID的特殊效果，则删除涂装贴花。"
+    },
+    {
+      "Field": "addLifeForceStatus",
+      "Name": "生命力",
+      "Description": "给生命力属性增加值"
+    },
+    {
+      "Field": "addWillpowerStatus",
+      "Name": "集中力",
+      "Description": "给集中力属性增加值"
+    },
+    {
+      "Field": "addEndureStatus",
+      "Name": "耐力",
+      "Description": "给耐力属性增加值"
+    },
+    {
+      "Field": "addVitalityStatus",
+      "Name": "体力",
+      "Description": "给体力属性增加值"
+    },
+    {
+      "Field": "addStrengthStatus",
+      "Name": "力气",
+      "Description": "给力气属性增加值"
+    },
+    {
+      "Field": "addDexterityStatus",
+      "Name": "灵巧",
+      "Description": "给灵巧属性增加值"
+    },
+    {
+      "Field": "addMagicStatus",
+      "Name": "智力",
+      "Description": "给智力属性增加值"
+    },
+    {
+      "Field": "addFaithStatus",
+      "Name": "信仰",
+      "Description": "给信仰属性增加值"
+    },
+    {
+      "Field": "addLuckStatus",
+      "Name": "感应",
+      "Description": "给感应属性增加值"
+    },
+    {
+      "Field": "deleteCriteriaDamage",
+      "Name": "删除条件伤害",
+      "Description": "在条件伤害下移除特殊效果的原因"
+    },
+    {
+      "Field": "magicSubCategoryChange3",
+      "Name": "条件类别[3]",
+      "Description": "对子类别参数变化3"
+    },
+    {
+      "Field": "spAttributeVariationValue",
+      "Name": "特殊效果属性变化值",
+      "Description": "此值用于与为特殊效果设置的特殊属性组合，为异常状态SFX、SE等提供变化。SEQ16473"
+    },
+    {
+      "Field": "atkFlickPower",
+      "Name": "武器弹开力+",
+      "Description": "增加抗武器弹开力。该值越高，敌人防御时你越不容易被弹开。"
+    },
+    {
+      "Field": "wetConditionDepth",
+      "Name": "潮湿状态深度",
+      "Description": "TimeAct 结合你被弄湿的水位来决定是否应用特殊效果"
+    },
+    {
+      "Field": "changeSaRecoveryVelocity",
+      "Name": "强韧恢复时间%",
+      "Description": "变更强韧恢复速度"
+    },
+    {
+      "Field": "regainRate",
+      "Name": "HP回复修正%",
+      "Description": "回复倍率"
+    },
+    {
+      "Field": "saAttackPowerRate",
+      "Name": "削韧伤害%",
+      "Description": "强韧伤害倍率"
+    },
+    {
+      "Field": "sleepAttackPower",
+      "Name": "异常状态积累+：睡眠",
+      "Description": "命中时加到目标[睡眠抗性值]的数值"
+    },
+    {
+      "Field": "madnessAttackPower",
+      "Name": "异常状态积累+：发狂",
+      "Description": "命中时加到目标[发狂抗性值]的数值"
+    },
+    {
+      "Field": "registSleepChangeRate",
+      "Name": "异常状态抗性%：睡眠",
+      "Description": "将睡眠抗性值乘以设定倍率"
+    },
+    {
+      "Field": "registMadnessChangeRate",
+      "Name": "异常状态抗性%：发狂",
+      "Description": "将发狂抗性值乘以设定倍率"
+    },
+    {
+      "Field": "changeSleepResistPoint",
+      "Name": "异常状态抗性+：睡眠",
+      "Description": "增加或减少状态抗性值"
+    },
+    {
+      "Field": "changeMadnessResistPoint",
+      "Name": "异常状态抗性+：发狂",
+      "Description": "增加或减少状态抗性值"
+    },
+    {
+      "Field": "sleepDamageRate",
+      "Name": "伤害修正%：睡眠",
+      "Description": "状态变化类型[睡眠]的点伤害，仅%伤害时使用的修正值"
+    },
+    {
+      "Field": "applyPartsGroup",
+      "Name": "应用部位组",
+      "Description": "效果受攻击命中的部位限制。仅伤害计算中的防御项目受限制"
+    },
+    {
+      "Field": "clearTarget",
+      "Name": "清除目标",
+      "Description": "应用特殊效果期间不识别目标（不包括骑乘目标）"
+    },
+    {
+      "Field": "fakeTargetIgnoreAjin",
+      "Name": "忽略假目标 - 人类",
+      "Description": "不会被产生的亚人系假目标捕捉"
+    },
+    {
+      "Field": "fakeTargetIgnoreMirageArts",
+      "Name": "忽略假目标 - 幻影",
+      "Description": "不会被产生的幻影术系假目标捕捉"
+    },
+    {
+      "Field": "requestForceJoinBlackSOS_B",
+      "Name": "强制入侵",
+      "Description": "若勾选，激活时发出入侵_B请求"
+    },
+    {
+      "Field": "isDestinedDeathHpMult",
+      "Name": "是否为命定之死HP倍率",
+      "Description": "与最大HP倍率一起使用时，使UI中HP条的一部分变黑。"
+    },
+    {
+      "Field": "padbit_old",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "isHpBurnEffect",
+      "Name": "是否为HP燃烧效果",
+      "Description": "决定此效果是否应用命定之死/黑焰HP燃烧。"
+    },
+    {
+      "Field": "unknown_0x352_6",
+      "Name": "未知 0x352:6",
+      "Description": "未知"
+    },
+    {
+      "Field": "unknown_0x352_7",
+      "Name": "未知 0x352:7",
+      "Description": "未知"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "未知"
+    },
+    {
+      "Field": "unknown_0x353_0",
+      "Name": "未知 0x353:0",
+      "Description": "未知"
+    },
+    {
+      "Field": "unknown_0x353_1",
+      "Name": "未知 0x353:1",
+      "Description": "未知"
+    },
+    {
+      "Field": "unknown_0x353_2",
+      "Name": "未知 0x353:2",
+      "Description": "未知"
+    },
+    {
+      "Field": "unknown_0x353_3",
+      "Name": "未知 0x353:3",
+      "Description": "未知"
+    },
+    {
+      "Field": "unknown_0x353_4",
+      "Name": "未知 0x353:4",
+      "Description": "未知"
+    },
+    {
+      "Field": "unknown_0x353_5",
+      "Name": "未知 0x353:5",
+      "Description": "未知"
+    },
+    {
+      "Field": "changeSuperArmorPoint",
+      "Name": "强韧+",
+      "Description": "给超级护甲值增加的值"
+    },
+    {
+      "Field": "changeSaPoint",
+      "Name": "应用削韧伤害+",
+      "Description": "设置一次激活减少（或增加）多少点"
+    },
+    {
+      "Field": "hugeEnemyPickupHeightOverwrite",
+      "Name": "巨型敌人高度覆盖",
+      "Description": "巨型敌人抬起高度覆盖[m]"
+    },
+    {
+      "Field": "poisonDefDamageRate",
+      "Name": "异常伤害修正%：中毒",
+      "Description": "中毒抗性伤害率：将计算伤害修正为XX倍。1为正常。"
+    },
+    {
+      "Field": "diseaseDefDamageRate",
+      "Name": "异常伤害修正%：猩红腐败",
+      "Description": "猩红腐败抗性伤害率：将计算伤害修正为XX倍。1为正常。"
+    },
+    {
+      "Field": "bloodDefDamageRate",
+      "Name": "异常伤害修正%：出血",
+      "Description": "出血抗性伤害率：将计算伤害修正为XX倍。1为正常。"
+    },
+    {
+      "Field": "curseDefDamageRate",
+      "Name": "异常伤害修正%：死亡咒死",
+      "Description": "咒死抗性伤害倍率：将计算伤害修正为XX倍。1为正常。"
+    },
+    {
+      "Field": "freezeDefDamageRate",
+      "Name": "异常伤害修正%：冻伤",
+      "Description": "冻伤抗性伤害率：将计算伤害修正为XX倍。1为正常。"
+    },
+    {
+      "Field": "sleepDefDamageRate",
+      "Name": "异常伤害修正%：睡眠",
+      "Description": "睡眠抗性伤害率：将计算伤害修正为XX倍。1为正常。"
+    },
+    {
+      "Field": "madnessDefDamageRate",
+      "Name": "异常伤害修正%：发狂",
+      "Description": "发狂抗性伤害倍率：将计算伤害修正为XX倍。1为正常。"
+    },
+    {
+      "Field": "overwrite_maxBackhomeDist",
+      "Name": "覆盖 - 最大返回家园距离",
+      "Description": "无论如何都要返回家园的距离[m] _ 覆盖"
+    },
+    {
+      "Field": "overwrite_backhomeDist",
+      "Name": "覆盖 - 返回家园距离",
+      "Description": "战斗中返回家园的距离[m] _ 覆盖"
+    },
+    {
+      "Field": "overwrite_backhomeBattleDist",
+      "Name": "覆盖 - 返回家园战斗距离",
+      "Description": "放弃战斗并返回巢穴的距离[m] _ 覆盖"
+    },
+    {
+      "Field": "overwrite_BackHome_LookTargetDist",
+      "Name": "覆盖 - 注视目标距离",
+      "Description": "返回家园时：注视目标的距离[m] _ 覆盖"
+    },
+    {
+      "Field": "goodsConsumptionRate",
+      "Name": "道具FP消耗%",
+      "Description": "道具消耗FP倍率"
+    },
+    {
+      "Field": "guardStaminaMult",
+      "Name": "防御精力倍率",
+      "Description": "防御攻击时损失的精力倍率"
+    },
+    {
+      "Field": "spiritDeathSpEffectId",
+      "Name": "灵魂召唤死亡特殊效果ID",
+      "Description": "灵魂召唤寿命结束时添加的特殊效果ID（-1忽略）"
+    },
+    {
+      "Field": "unk3",
+      "Name": "",
+      "Description": ""
+    },
+    {
+      "Field": "neutralAttackPowerRate",
+      "Name": "威力%：标准",
+      "Description": "标准攻击中角色物理攻击力的倍数。乘以当前激活的效果。1：无变化。"
+    },
+    {
+      "Field": "isMaxHpExpression",
+      "Name": "显示最大 HP 降低",
+      "Description": "显示此效果的最大生命值减少量，以生命值条上的黑色部分表示，而不是缩小条状图。"
+    },
+    {
+      "Field": "isUseNpcParamDamageCorrect",
+      "Name": "应用NPC参数伤害修正",
+      "Description": "如果设置，此效果的生命值变化将按照受影响的角色的NpcParam SpEffect伤害修正百分比进行缩放。"
+    },
+    {
+      "Field": "excludeSpecifiedNpcOnAttackApply",
+      "Name": "攻击施加时排除指定 NPC",
+      "Description": "如果设置，该效果不会通过攻击施加到具有SpEffect排除标志的NpcParam的角色上。原版：反不死生物效果。"
+    },
+    {
+      "Field": "isWeakA",
+      "Name": "应用弱点类型：A",
+      "Description": "需要状态信息508。赋予角色弱点类型A，因此以类型A伤害倍率进行攻击会对它造成更多伤害。"
+    },
+    {
+      "Field": "isWeakB",
+      "Name": "应用弱点类型：B",
+      "Description": "需要状态信息508。赋予角色弱点类型B，因此以类型B伤害倍率进行攻击会对它造成更多伤害。"
+    },
+    {
+      "Field": "isWeakC",
+      "Name": "应用弱点类型：C",
+      "Description": "需要状态信息508。赋予角色弱点类型C，因此使用类型C伤害倍率进行攻击会对它造成更多伤害。"
+    },
+    {
+      "Field": "isWeakD",
+      "Name": "应用弱点类型：D",
+      "Description": "需要状态信息508。赋予角色弱点类型D，因此以类型D伤害倍率进行攻击会对它造成更多伤害。"
+    },
+    {
+      "Field": "isWeakE",
+      "Name": "应用弱点类型：E",
+      "Description": "需要状态信息508。赋予角色弱点类型E，因此以类型E伤害倍率进行攻击会对它造成更多伤害。"
+    },
+    {
+      "Field": "isWeakF",
+      "Name": "应用弱点类型：F",
+      "Description": "需要状态信息508。赋予角色弱点类型F，因此使用类型F伤害倍率进行攻击会对它造成更多伤害。"
+    }
+  ]
+}

@@ -1,0 +1,1098 @@
+{
+  "Param": "ATK_PARAM_ST",
+  "Type": "ATK_PARAM_ST",
+  "Name": "ATK_PARAM_ST",
+  "Description": "攻击碰撞框、伤害和攻击效果。AtkParam_Pc 保存玩家攻击信息，AtkParam_Npc 保存敌人和NPC攻击信息；攻击者选择对应的表格。",
+  "Fields": [
+    {
+      "Field": "hit0_Radius",
+      "Name": "命中0：半径",
+      "Description": "命中 0 的球体或胶囊体半径，单位为米。0 会禁用命中 0。"
+    },
+    {
+      "Field": "hit1_Radius",
+      "Name": "命中1：半径",
+      "Description": "1号技能的攻击范围或胶囊半径，单位为米。0则禁用1号技能。"
+    },
+    {
+      "Field": "hit2_Radius",
+      "Name": "命中2：半径",
+      "Description": "命中2号球体或胶囊的半径，单位为米。0表示禁用命中2。"
+    },
+    {
+      "Field": "hit3_Radius",
+      "Name": "命中3：半径",
+      "Description": "击中3号球体或胶囊的半径，单位为米。0表示禁用击中3。"
+    },
+    {
+      "Field": "knockbackDist",
+      "Name": "击退距离",
+      "Description": "目标被击退的距离，单位为米。负值会将其拉向攻击者。原版：大多数行的数值为 0.3–1.8。"
+    },
+    {
+      "Field": "hitStopTime",
+      "Name": "命中停顿时间",
+      "Description": "此攻击触发时的命中停止长度（以秒为单位）；0 = 无。原版：玩家行0.02–0.08，NPC行0。"
+    },
+    {
+      "Field": "spEffectId0",
+      "Name": "目标特殊效果[0]",
+      "Description": "此攻击的命中效果应用的SpEffect为(-1 = 无)。武器自身的命中效果会为武器攻击添加。禁用命中SpEffect会清除所有效果。"
+    },
+    {
+      "Field": "spEffectId1",
+      "Name": "目标特殊效果[1]",
+      "Description": "此攻击命中时施加的 SpEffect（-1 = 无）。参见“目标 SpEffect [0]”。"
+    },
+    {
+      "Field": "spEffectId2",
+      "Name": "目标特殊效果[2]",
+      "Description": "此攻击命中时施加的 SpEffect（-1 = 无）。参见“目标 SpEffect [0]”。"
+    },
+    {
+      "Field": "spEffectId3",
+      "Name": "目标特殊效果[3]",
+      "Description": "此攻击的命中效果应用的SpEffect为-1，表示没有效果。参见目标SpEffect [0]。原版：在大约4,400行玩家角色上，SpEffect为1665。"
+    },
+    {
+      "Field": "spEffectId4",
+      "Name": "目标特殊效果[4]",
+      "Description": "此攻击命中时施加的 SpEffect（-1 = 无）。参见目标 SpEffect [0]。原版：约 3,400 行玩家角色上为 1667。"
+    },
+    {
+      "Field": "hit0_DmyPoly1",
+      "Name": "击中0：虚拟多边形1",
+      "Description": "位于命中 0 球体中心或胶囊体一端的 Dummy Poly。负值通常会禁用命中 0。"
+    },
+    {
+      "Field": "hit1_DmyPoly1",
+      "Name": "击中1：虚拟多边形1",
+      "Description": "击中1的球体中心或其胶囊的一端有虚拟多边形。通常，负值会使击中1失效。"
+    },
+    {
+      "Field": "hit2_DmyPoly1",
+      "Name": "第2步：虚拟多边形1",
+      "Description": "位于命中 2 球体中心或胶囊体一端的 Dummy Poly。负值通常会禁用命中 2。"
+    },
+    {
+      "Field": "hit3_DmyPoly1",
+      "Name": "达到3：虚拟多边形1",
+      "Description": "击中3球体的中心或其胶囊的一端有虚拟多边形。通常，负值会使击中3无效。"
+    },
+    {
+      "Field": "hit0_DmyPoly2",
+      "Name": "击中0：虚拟多边形2",
+      "Description": "位于命中 0 胶囊体另一端的 Dummy Poly。-1 会使命中 0 变为球体。"
+    },
+    {
+      "Field": "hit1_DmyPoly2",
+      "Name": "击中1：虚拟多边形2",
+      "Description": "在命中1的胶囊的另一端有虚拟多边形。-1会使命中1变成球形。"
+    },
+    {
+      "Field": "hit2_DmyPoly2",
+      "Name": "击中2：虚拟多边形2",
+      "Description": "位于命中 2 胶囊体另一端的 Dummy Poly。-1 会使命中 2 变为球体。"
+    },
+    {
+      "Field": "hit3_DmyPoly2",
+      "Name": "达到3：虚拟多边形2",
+      "Description": "在命中3的胶囊的另一端有虚拟多边形。-1会使命中3变成球形。"
+    },
+    {
+      "Field": "blowingCorrection",
+      "Name": "攻击修正：打击",
+      "Description": "命中时存储在目标上的修正百分比；其后续使用情况尚未确认。每行均为0。"
+    },
+    {
+      "Field": "atkPhysCorrection",
+      "Name": "攻击修正：物理",
+      "Description": "仅武器攻击：此攻击造成的武器物理攻击力（强化和补正后）百分比。100 = 完整武器伤害。NPC 攻击和命中来源为 Body 的攻击改用“伤害：物理”。"
+    },
+    {
+      "Field": "atkMagCorrection",
+      "Name": "攻击修正：魔力",
+      "Description": "仅武器攻击：此攻击造成的武器魔法攻击力的百分比。参见攻击修正：物理。"
+    },
+    {
+      "Field": "atkFireCorrection",
+      "Name": "攻击修正：火",
+      "Description": "仅武器攻击：此攻击造成的武器火攻击量的百分比。参见攻击修正：物理。"
+    },
+    {
+      "Field": "atkThunCorrection",
+      "Name": "攻击修正：雷",
+      "Description": "仅武器攻击：此攻击造成的武器闪电攻击量的百分比。参见攻击修正：物理。"
+    },
+    {
+      "Field": "atkStamCorrection",
+      "Name": "攻击修正：精力",
+      "Description": "仅武器攻击：此攻击造成的武器精力攻击力百分比。结果随后会按攻击者的 SpEffect 缩放。NPC 攻击改用“伤害：精力”。"
+    },
+    {
+      "Field": "guardAtkRateCorrection",
+      "Name": "攻击修正：防御攻击率",
+      "Description": "仅武器攻击：此次攻击对守卫使用的武器攻击排斥力的百分比。还会加上力量加成。NPC攻击则使用“伤害：守卫攻击率”来代替。"
+    },
+    {
+      "Field": "guardBreakCorrection",
+      "Name": "攻击修正：防御破坏",
+      "Description": "设置在玩家的护盾行上：当此护盾阻挡时，使用的护盾武器的护盾排斥力的百分比。还会加上力量加成。"
+    },
+    {
+      "Field": "atkThrowEscapeCorrection",
+      "Name": "攻击修正：投掷逃脱",
+      "Description": "仅武器攻击：此攻击使用的武器投掷逃脱值的百分比。NPC攻击使用“伤害：投掷逃脱”值。原版：大多数玩家行中为100。"
+    },
+    {
+      "Field": "subCategory1",
+      "Name": "条件类别[1]",
+      "Description": "攻击类别标签（0 = 无）。一次攻击最多可携带 10 个标签；增强某类别的 SpEffect（魔法学派、战技、蓄力攻击等）会检查这些标签。"
+    },
+    {
+      "Field": "subCategory2",
+      "Name": "条件类别[2]",
+      "Description": "攻击类别标签（0 = 无）。参见条件类别[1]。"
+    },
+    {
+      "Field": "atkPhys",
+      "Name": "伤害：物理",
+      "Description": "平面物理攻击。被NPC攻击和攻击源类型非武器的玩家攻击使用。如果添加了基础攻击，也会添加到武器攻击中，乘以升级级别的基础攻击率。"
+    },
+    {
+      "Field": "atkMag",
+      "Name": "伤害：魔力",
+      "Description": "平面魔法攻击。参见伤害：物理。"
+    },
+    {
+      "Field": "atkFire",
+      "Name": "伤害：火",
+      "Description": "固定火焰攻击力。参见“伤害：物理”。"
+    },
+    {
+      "Field": "atkThun",
+      "Name": "伤害：雷",
+      "Description": "平击闪电攻击。参见伤害：物理。"
+    },
+    {
+      "Field": "atkStam",
+      "Name": "伤害：精力",
+      "Description": "平铺精力攻击。由NPC攻击使用；如果基础攻击有所增加，也会添加到武器的精力攻击中。按攻击者的SpEffects进行缩放。"
+    },
+    {
+      "Field": "guardAtkRate",
+      "Name": "伤害：防御攻击率",
+      "Description": "对守卫有平击斥力。由NPC攻击使用；如果基础攻击被增加，也会添加到武器攻击的斥力中。"
+    },
+    {
+      "Field": "guardBreakRate",
+      "Name": "伤害：防御破坏率",
+      "Description": "游戏中似乎未使用，但原版在 55 个 NPC 防御行上设置了此值。"
+    },
+    {
+      "Field": "pad6",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "isEnableCalcDamageForBushesObj",
+      "Name": "损坏布什-断裂资产",
+      "Description": "让这次攻击伤害来自仅从掩体伤害中获得的伤害。原版：304个NPC行。"
+    },
+    {
+      "Field": "atkThrowEscape",
+      "Name": "伤害：投掷逃脱",
+      "Description": "NPC 攻击的固定投技挣脱值。原版：所有行均为 0。"
+    },
+    {
+      "Field": "atkObj",
+      "Name": "伤害：物体",
+      "Description": "对可破坏资产造成的伤害。原版：10–200。"
+    },
+    {
+      "Field": "guardStaminaCutRate",
+      "Name": "防御削减精力率",
+      "Description": "设置在警戒行上：将警戒者的精力伤害削减乘以（100 + 数值）/ 100；结果保持在0到100%之间。0 = 不变。"
+    },
+    {
+      "Field": "guardRate",
+      "Name": "防御率",
+      "Description": "设置在警戒行上：将警戒者的伤害削减率乘以(100 + 数值)/100。0 = 不变，-100 = 无警戒削减，100 = 翻倍。"
+    },
+    {
+      "Field": "throwTypeId",
+      "Name": "投掷类型ID",
+      "Description": "此攻击启动的投技（配合投掷标志 1 或 3）：对于攻击者和防御者的角色 ID，使用 Throw Type ID 等于此值的 ThrowParam 行。"
+    },
+    {
+      "Field": "hit0_hitType",
+      "Name": "命中0：命中类型",
+      "Description": "武器的哪一部分击中0表示。0代表尖端，1代表中部，2代表根部，分别对应匹配的Hit Rumble ID；3用于地图碰撞。2和3在连接时也可以触发攻击者的反应。"
+    },
+    {
+      "Field": "hit1_hitType",
+      "Name": "命中1：命中类型",
+      "Description": "武器的哪一部分命中了1表示。参见命中0：命中类型。原版：许多玩家行中为2（根）。"
+    },
+    {
+      "Field": "hit2_hitType",
+      "Name": "命中2：命中类型",
+      "Description": "武器的哪一部分命中了2。参见命中0：命中类型。"
+    },
+    {
+      "Field": "hit3_hitType",
+      "Name": "命中3：命中类型",
+      "Description": "命中 3 所代表的武器部位。参见“命中 0：命中类型”。"
+    },
+    {
+      "Field": "hti0_Priority",
+      "Name": "命中0：优先级",
+      "Description": "游戏中似乎未使用。原版：0。"
+    },
+    {
+      "Field": "hti1_Priority",
+      "Name": "命中1：优先级",
+      "Description": "游戏中似乎未使用。原版：0。"
+    },
+    {
+      "Field": "hti2_Priority",
+      "Name": "命中2：优先级",
+      "Description": "游戏中似乎未使用。原版：0。"
+    },
+    {
+      "Field": "hti3_Priority",
+      "Name": "命中3：优先级",
+      "Description": "游戏中似乎未使用。原版：0。"
+    },
+    {
+      "Field": "dmgLevel",
+      "Name": "伤害等级",
+      "Description": "目标执行的伤害反应（延迟）。针对玩家时，伤害等级 - 对玩家会替换它。"
+    },
+    {
+      "Field": "mapHitType",
+      "Name": "地图命中类型",
+      "Description": "碰撞盒使用哪种碰撞过滤器来与地图和资源进行交互。3的行为类似于0。"
+    },
+    {
+      "Field": "guardCutCancelRate",
+      "Name": "防御吸收绕过率",
+      "Description": "将防御者的护甲削减量乘以（100 + 数值）/100，数值范围从-100到100。0表示正常状态，-100表示护甲削减被忽略，100表示加倍。-50时，100%的护甲削减变为50%。"
+    },
+    {
+      "Field": "atkAttribute",
+      "Name": "攻击属性",
+      "Description": "物理伤害类型（斩击、打击、突刺、普通）。253 和 252 分别采用武器的第一或第二种类型。"
+    },
+    {
+      "Field": "spAttribute",
+      "Name": "特殊属性",
+      "Description": "攻击元素。255取武器的元素及其变化值。"
+    },
+    {
+      "Field": "atkType",
+      "Name": "攻击类型",
+      "Description": "打击效果类型：选择切割、打击、刺击或中性打击的音效组以及打击声音。数值在0–3之外时，除非有子弹覆盖，否则不会播放打击音效。"
+    },
+    {
+      "Field": "atkMaterial",
+      "Name": "攻击材质",
+      "Description": "攻击者材质：选择撞击音效概念列。255表示武器材质；254表示不播放音效。"
+    },
+    {
+      "Field": "guardRangeType",
+      "Name": "防御范围类型",
+      "Description": "防御检查的起点：0 为攻击所有者，1 为命中的接触点。对于落点远离所有者的攻击，使用 1。"
+    },
+    {
+      "Field": "defSeMaterial1",
+      "Name": "防御SE材质 [1]",
+      "Description": "设置在警戒行上：被阻挡击中的声音材质，槽位1。255使用警戒武器的材质（玩家）。"
+    },
+    {
+      "Field": "hitSourceType",
+      "Name": "命中源类型",
+      "Description": "命中虚拟多边形来自何处：0表示武器，1表示角色的身体。对于玩家攻击，任何不等于0的值也会将伤害切换到固定的伤害值。"
+    },
+    {
+      "Field": "throwFlag",
+      "Name": "投掷标志",
+      "Description": "0 普通攻击；1 在未被防御的命中时启动 Throw Type ID 对应的投技；2 为投技伤害（应用仅针对投技的 SpEffect 变化）；3 启动投技并保留自身的伤害等级。"
+    },
+    {
+      "Field": "disableGuard",
+      "Name": "禁用防御",
+      "Description": "该攻击无法防御。原版：43 个玩家行与 423 个 NPC 行。"
+    },
+    {
+      "Field": "disableStaminaAttack",
+      "Name": "禁用精力攻击",
+      "Description": "护甲破坏检查仍然使用精力攻击，但并未消耗精力。"
+    },
+    {
+      "Field": "disableHitSpEffect",
+      "Name": "禁用命中特殊效果",
+      "Description": "这些攻击完全没有应用任何SpEffects：既不是这一行的，也不是武器的。"
+    },
+    {
+      "Field": "IgnoreNotifyMissSwingForAI",
+      "Name": "禁用对AI的未命中攻击通知",
+      "Description": "游戏中似乎未使用，但原版在 57 个玩家行和 226 个 NPC 行上设置了此值。"
+    },
+    {
+      "Field": "repeatHitSfx",
+      "Name": "重复命中音效",
+      "Description": "是否对墙壁进行连续打击时再次播放打击音效。原版：每行均为0。"
+    },
+    {
+      "Field": "isArrowAtk",
+      "Name": "是否为物理投射物",
+      "Description": "标记了投射物（箭、弹丸）攻击；身体部位受到投射物的伤害率可能不同。原版：箭、弹丸及类似物。"
+    },
+    {
+      "Field": "isGhostAtk",
+      "Name": "是否为幽灵攻击",
+      "Description": "将攻击标记为灵体攻击，这也会使它在大多数情况下无法防御。原版：每行均为0。"
+    },
+    {
+      "Field": "isDisableNoDamage",
+      "Name": "禁用无伤害",
+      "Description": "可穿透目标的无伤害状态，例如闪避无敌。完全无敌仍会阻止命中。"
+    },
+    {
+      "Field": "atkPow_forSfx",
+      "Name": "击中音效强度",
+      "Description": "在“Hit Effect Type”组中选择“HitEffectSfxParam”列：0表示正常，1表示S，2表示L，3表示Special 1，4表示Special 2。其他值则不播放任何音效。"
+    },
+    {
+      "Field": "atkDir_forSfx",
+      "Name": "Hit 音效方向",
+      "Description": "与 HitEffectSfxConceptParam 单元格的值相加，用于选择 HitEffectSfxParam 行（0-4）。如果该行不存在，则使用单元格自身的行。"
+    },
+    {
+      "Field": "opposeTarget",
+      "Name": "对立目标",
+      "Description": "该攻击可以击中敌对角色。"
+    },
+    {
+      "Field": "friendlyTarget",
+      "Name": "友好目标",
+      "Description": "该攻击可以击中盟友角色。"
+    },
+    {
+      "Field": "selfTarget",
+      "Name": "自身目标",
+      "Description": "攻击可以击中其自身所有者。"
+    },
+    {
+      "Field": "isCheckDoorPenetration",
+      "Name": "是否穿门命中目标",
+      "Description": "命中前检查目标是否位于门后。原版：所有行均为 0。"
+    },
+    {
+      "Field": "isVsRideAtk",
+      "Name": "是否使用骑乘攻击",
+      "Description": "骑兵攻击：其韧性伤害乘以GameSystemCommonParam的骑兵攻击韧性伤害率（对玩家目标为1，对敌人为1）。原版：216个玩家行。"
+    },
+    {
+      "Field": "isAddBaseAtk",
+      "Name": "是否添加基础攻击",
+      "Description": "将固定伤害值（攻击、精力、韧性、排斥）添加到武器攻击中。固定攻击是升级等级基础攻击率的×倍。"
+    },
+    {
+      "Field": "excludeThreatLvNotify",
+      "Name": "是否从威胁等级通知中排除",
+      "Description": "针对敌对目标的攻击通常会将其所有者标记为威胁；设置此项可将此攻击排除。原版：所有行均为 0。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "atkBehaviorId",
+      "Name": "攻击行为ID",
+      "Description": "用于测试伤害反应的脚本标签。本身没有效果。大多数玩家攻击使用9（连击攻击使用连锁恢复）。"
+    },
+    {
+      "Field": "atkPow_forSe",
+      "Name": "击中SE力量",
+      "Description": "命中音效的强度。"
+    },
+    {
+      "Field": "atkSuperArmor",
+      "Name": "伤害：韧性",
+      "Description": "韧性伤害。由NPC攻击使用；如果基础攻击被添加，也会添加到武器攻击的韧性伤害中。按攻击者的SpEffects进行缩放。"
+    },
+    {
+      "Field": "decalId1",
+      "Name": "贴花ID [1]",
+      "Description": "直接贴放在被击中的位置上的贴花（贴花参数行，-1 = 无）。"
+    },
+    {
+      "Field": "decalId2",
+      "Name": "贴花ID [2]",
+      "Description": "第二个贴花直接放置在命中位置（贴花参数行，-1 = 无）。"
+    },
+    {
+      "Field": "AppearAiSoundId",
+      "Name": "出现AI音效ID",
+      "Description": "攻击开始时发出的 AI 声音（0 = 无）。"
+    },
+    {
+      "Field": "HitAiSoundId",
+      "Name": "命中AI音效ID",
+      "Description": "攻击命中时发出的AI声音（0 = 无）。"
+    },
+    {
+      "Field": "HitRumbleId",
+      "Name": "命中震动ID - 默认",
+      "Description": "控制器震动在击中时（-1 = 无）。当击中类型的自身震动ID为-1时，以及对于击中类型3时，使用此选项。"
+    },
+    {
+      "Field": "HitRumbleIdByNormal",
+      "Name": "命中震动ID - 普通",
+      "Description": "当 Tip (0) 击中时，控制器会震动（-1 = 使用 Hit Rumble ID - 默认）。"
+    },
+    {
+      "Field": "HitRumbleIdByMiddle",
+      "Name": "命中震动ID - 中等",
+      "Description": "中段（1）命中时的控制器震动（-1 = 使用“命中震动 ID - 默认”）。"
+    },
+    {
+      "Field": "HitRumbleIdByRoot",
+      "Name": "命中震动ID - 根",
+      "Description": "当根节点（2）击中时，控制器会发出震动（-1表示使用Hit Rumble ID - 默认）。"
+    },
+    {
+      "Field": "traceSfxId0",
+      "Name": "轨迹特效ID [0]",
+      "Description": "游戏中似乎未使用，但原版在许多 NPC 行上设置了此值。"
+    },
+    {
+      "Field": "traceDmyIdHead0",
+      "Name": "轨迹特效ID [0] - 头部Dummy Poly",
+      "Description": "游戏中似乎未使用，但原版在许多 NPC 行上设置了此值。"
+    },
+    {
+      "Field": "traceDmyIdTail0",
+      "Name": "轨迹特效ID [0] - 尾部Dummy Poly",
+      "Description": "游戏中似乎未使用，但原版在许多 NPC 行上设置了此值。"
+    },
+    {
+      "Field": "traceSfxId1",
+      "Name": "轨迹特效ID [1]",
+      "Description": "虽然游戏显示未使用，但原版设置在某些NPC行上。"
+    },
+    {
+      "Field": "traceDmyIdHead1",
+      "Name": "轨迹特效ID [1] - 头部Dummy Poly",
+      "Description": "虽然游戏显示未使用，但原版设置在某些NPC行上。"
+    },
+    {
+      "Field": "traceDmyIdTail1",
+      "Name": "轨迹特效ID [1] - 尾部Dummy Poly",
+      "Description": "虽然游戏显示未使用，但原版设置在某些NPC行上。"
+    },
+    {
+      "Field": "traceSfxId2",
+      "Name": "轨迹特效ID [2]",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "traceDmyIdHead2",
+      "Name": "轨迹特效ID [2] - 头部Dummy Poly",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "traceDmyIdTail2",
+      "Name": "轨迹特效ID [2] - 尾部Dummy Poly",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "traceSfxId3",
+      "Name": "轨迹特效ID [3]",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "traceDmyIdHead3",
+      "Name": "轨迹特效ID [3] - 头部Dummy Poly",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "traceDmyIdTail3",
+      "Name": "轨迹特效ID [3] - 尾部Dummy Poly",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "traceSfxId4",
+      "Name": "轨迹特效ID [4]",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "traceDmyIdHead4",
+      "Name": "轨迹特效ID [4] - 头部Dummy Poly",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "traceDmyIdTail4",
+      "Name": "轨迹特效ID [4] - 尾部Dummy Poly",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "traceSfxId5",
+      "Name": "轨迹特效ID [5]",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "traceDmyIdHead5",
+      "Name": "轨迹特效ID [5] - 头部Dummy Poly",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "traceDmyIdTail5",
+      "Name": "轨迹特效ID [5] - 尾部Dummy Poly",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "traceSfxId6",
+      "Name": "轨迹特效ID [6]",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "traceDmyIdHead6",
+      "Name": "轨迹特效ID [6] - 头部Dummy Poly",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "traceDmyIdTail6",
+      "Name": "轨迹特效ID [6] - 尾部Dummy Poly",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "traceSfxId7",
+      "Name": "轨迹特效ID [7]",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "traceDmyIdHead7",
+      "Name": "轨迹特效ID [7] - 头部Dummy Poly",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "traceDmyIdTail7",
+      "Name": "轨迹特效ID [7] - 尾部Dummy Poly",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "hit4_Radius",
+      "Name": "命中4：半径",
+      "Description": "命中4号球体或胶囊的半径，单位为米。0表示禁用命中4。"
+    },
+    {
+      "Field": "hit5_Radius",
+      "Name": "命中5：半径",
+      "Description": "命中5号球体的半径，单位为米。0表示禁用命中5。"
+    },
+    {
+      "Field": "hit6_Radius",
+      "Name": "命中6：半径",
+      "Description": "命中 6 的球体或胶囊体半径，单位为米。0 会禁用命中 6。"
+    },
+    {
+      "Field": "hit7_Radius",
+      "Name": "命中7：半径",
+      "Description": "击中7号球体或胶囊的半径，单位为米。0表示禁用击中7。"
+    },
+    {
+      "Field": "hit8_Radius",
+      "Name": "命中8：半径",
+      "Description": "击中8号球体或胶囊的半径，单位为米。0表示禁用击中8。"
+    },
+    {
+      "Field": "hit9_Radius",
+      "Name": "命中9：半径",
+      "Description": "击中9号球体或胶囊的半径，单位为米。0表示禁用击中9。"
+    },
+    {
+      "Field": "hit10_Radius",
+      "Name": "命中10：半径",
+      "Description": "命中 10 的球体或胶囊体半径，单位为米。0 会禁用命中 10。"
+    },
+    {
+      "Field": "hit11_Radius",
+      "Name": "命中11：半径",
+      "Description": "11号武器的攻击范围半径，以米为单位。0表示禁用11号武器。"
+    },
+    {
+      "Field": "hit12_Radius",
+      "Name": "命中12：半径",
+      "Description": "12号武器的命中半径以米为单位。0表示禁用12号武器。"
+    },
+    {
+      "Field": "hit13_Radius",
+      "Name": "命中13：半径",
+      "Description": "13号武器的攻击范围或胶囊半径，单位为米。0表示禁用13号武器。"
+    },
+    {
+      "Field": "hit14_Radius",
+      "Name": "命中14：半径",
+      "Description": "命中 14 的球体或胶囊体半径，单位为米。0 会禁用命中 14。"
+    },
+    {
+      "Field": "hit15_Radius",
+      "Name": "命中15：半径",
+      "Description": "命中15级球体的半径，单位为米。0表示禁用15级命中效果。"
+    },
+    {
+      "Field": "hit4_DmyPoly1",
+      "Name": "命中4：Dummy Poly 1",
+      "Description": "击中4号球体的中心处有一个虚拟多边形，或者其胶囊的一端。通常，负值会使击中4无效。"
+    },
+    {
+      "Field": "hit5_DmyPoly1",
+      "Name": "命中5：Dummy Poly 1",
+      "Description": "击中5号球体的中心或其胶囊的一端有虚拟多边形。通常，负值会使击中5无效。"
+    },
+    {
+      "Field": "hit6_DmyPoly1",
+      "Name": "命中6：Dummy Poly 1",
+      "Description": "位于命中 6 球体中心或胶囊体一端的 Dummy Poly。负值通常会禁用命中 6。"
+    },
+    {
+      "Field": "hit7_DmyPoly1",
+      "Name": "命中7：Dummy Poly 1",
+      "Description": "击中7号球体的中心或其胶囊的一端有虚拟多边形。通常，负值会使击中7无效。"
+    },
+    {
+      "Field": "hit8_DmyPoly1",
+      "Name": "命中8：Dummy Poly 1",
+      "Description": "击中8号球体的中心或其胶囊的一端有虚拟多边形。通常，负值会使击中8无效。"
+    },
+    {
+      "Field": "hit9_DmyPoly1",
+      "Name": "命中9：Dummy Poly 1",
+      "Description": "在击中9的球体的中心，或其胶囊的一端有一个虚拟多边形。通常，负值会使击中9失效。"
+    },
+    {
+      "Field": "hit10_DmyPoly1",
+      "Name": "命中10：Dummy Poly 1",
+      "Description": "位于命中 10 球体中心或胶囊体一端的 Dummy Poly。负值通常会禁用命中 10。"
+    },
+    {
+      "Field": "hit11_DmyPoly1",
+      "Name": "命中11：Dummy Poly 1",
+      "Description": "击中11号球体的中心处有一个虚拟多边形，或者是其胶囊的一端。通常，负值会使击中11号球体失效。"
+    },
+    {
+      "Field": "hit12_DmyPoly1",
+      "Name": "命中12：Dummy Poly 1",
+      "Description": "击中12号球体的中心或其胶囊的一端有虚拟多边形。通常，负值会使击中12号球体失效。"
+    },
+    {
+      "Field": "hit13_DmyPoly1",
+      "Name": "命中13：Dummy Poly 1",
+      "Description": "击中13号球体的中心处有一个虚拟多边形，或者是其胶囊的一端。通常，负值会使击中13号球体失效。"
+    },
+    {
+      "Field": "hit14_DmyPoly1",
+      "Name": "命中14：Dummy Poly 1",
+      "Description": "位于命中 14 球体中心或胶囊体一端的 Dummy Poly。负值通常会禁用命中 14。"
+    },
+    {
+      "Field": "hit15_DmyPoly1",
+      "Name": "命中15：Dummy Poly 1",
+      "Description": "在击中15的球体的中心，或其胶囊的一端放置了一个虚拟多边形。通常，负值会使击中15功能失效。"
+    },
+    {
+      "Field": "hit4_DmyPoly2",
+      "Name": "命中4：Dummy Poly 2",
+      "Description": "在命中4的胶囊的另一端有虚拟多边形。-1会使命中4变成球形。"
+    },
+    {
+      "Field": "hit5_DmyPoly2",
+      "Name": "命中5：Dummy Poly 2",
+      "Description": "在命中5的胶囊的另一端有虚拟多边形。-1会使命中5变成球形。"
+    },
+    {
+      "Field": "hit6_DmyPoly2",
+      "Name": "命中6：Dummy Poly 2",
+      "Description": "位于命中 6 胶囊体另一端的 Dummy Poly。-1 会使命中 6 变为球体。"
+    },
+    {
+      "Field": "hit7_DmyPoly2",
+      "Name": "命中7：Dummy Poly 2",
+      "Description": "在命中7的胶囊的另一端有虚拟多边形。-1会使命中7变成球形。"
+    },
+    {
+      "Field": "hit8_DmyPoly2",
+      "Name": "命中8：Dummy Poly 2",
+      "Description": "在命中8的胶囊的另一端有虚拟多边形。-1会使命中8变成球形。"
+    },
+    {
+      "Field": "hit9_DmyPoly2",
+      "Name": "命中9：Dummy Poly 2",
+      "Description": "在命中9的胶囊的另一端有虚拟多边形。-1会使命中9变成球形。"
+    },
+    {
+      "Field": "hit10_DmyPoly2",
+      "Name": "命中10：Dummy Poly 2",
+      "Description": "位于命中 10 胶囊体另一端的 Dummy Poly。-1 会使命中 10 变为球体。"
+    },
+    {
+      "Field": "hit11_DmyPoly2",
+      "Name": "命中11：Dummy Poly 2",
+      "Description": "在命中11的胶囊的另一端有虚拟多边形。-1使命中11变成球形。"
+    },
+    {
+      "Field": "hit12_DmyPoly2",
+      "Name": "命中12：Dummy Poly 2",
+      "Description": "在命中12的胶囊的另一端有虚拟多边形。-1会使命中12变成球形。"
+    },
+    {
+      "Field": "hit13_DmyPoly2",
+      "Name": "命中13：Dummy Poly 2",
+      "Description": "在命中13的胶囊的另一端有虚拟多边形。-1使命中13变成球形。"
+    },
+    {
+      "Field": "hit14_DmyPoly2",
+      "Name": "命中14：Dummy Poly 2",
+      "Description": "位于命中 14 胶囊体另一端的 Dummy Poly。-1 会使命中 14 变为球体。"
+    },
+    {
+      "Field": "hit15_DmyPoly2",
+      "Name": "命中15：Dummy Poly 2",
+      "Description": "在命中15的胶囊的另一端有虚拟多边形。-1使命中15变为球形。"
+    },
+    {
+      "Field": "hit4_hitType",
+      "Name": "命中4：命中类型",
+      "Description": "武器的哪一部分命中了4。参见命中0：命中类型。"
+    },
+    {
+      "Field": "hit5_hitType",
+      "Name": "命中5：命中类型",
+      "Description": "武器的哪一部分命中了5。参见命中0：命中类型。"
+    },
+    {
+      "Field": "hit6_hitType",
+      "Name": "命中6：命中类型",
+      "Description": "命中 6 所代表的武器部位。参见“命中 0：命中类型”。"
+    },
+    {
+      "Field": "hit7_hitType",
+      "Name": "命中7：命中类型",
+      "Description": "武器的哪一部分达到了7分。参见命中0：命中类型。"
+    },
+    {
+      "Field": "hit8_hitType",
+      "Name": "命中8：命中类型",
+      "Description": "武器的哪一部分达到了8。参见命中0：命中类型。"
+    },
+    {
+      "Field": "hit9_hitType",
+      "Name": "命中9：命中类型",
+      "Description": "武器的哪一部分达到了9分。参见命中0：命中类型。"
+    },
+    {
+      "Field": "hit10_hitType",
+      "Name": "命中10：命中类型",
+      "Description": "命中 10 所代表的武器部位。参见“命中 0：命中类型”。"
+    },
+    {
+      "Field": "hit11_hitType",
+      "Name": "命中11：命中类型",
+      "Description": "武器的哪个部分达到11表示。参见命中0：命中类型。"
+    },
+    {
+      "Field": "hit12_hitType",
+      "Name": "命中12：命中类型",
+      "Description": "武器的哪个部分达到12代表什么？请参阅命中0：命中类型。"
+    },
+    {
+      "Field": "hit13_hitType",
+      "Name": "命中13：命中类型",
+      "Description": "武器的哪一部分命中了13。参见命中0：命中类型。"
+    },
+    {
+      "Field": "hit14_hitType",
+      "Name": "命中14：命中类型",
+      "Description": "命中 14 所代表的武器部位。参见“命中 0：命中类型”。"
+    },
+    {
+      "Field": "hit15_hitType",
+      "Name": "命中15：命中类型",
+      "Description": "武器的哪一部分达到了15表示。参见命中0：命中类型。"
+    },
+    {
+      "Field": "hti4_Priority",
+      "Name": "命中4：优先级",
+      "Description": "游戏中似乎未使用。原版：0。"
+    },
+    {
+      "Field": "hti5_Priority",
+      "Name": "命中5：优先级",
+      "Description": "游戏中似乎未使用。原版：0。"
+    },
+    {
+      "Field": "hti6_Priority",
+      "Name": "命中6：优先级",
+      "Description": "游戏中似乎未使用。原版：0。"
+    },
+    {
+      "Field": "hti7_Priority",
+      "Name": "命中7：优先级",
+      "Description": "游戏中似乎未使用。原版：0。"
+    },
+    {
+      "Field": "hti8_Priority",
+      "Name": "命中8：优先级",
+      "Description": "游戏中似乎未使用。原版：0。"
+    },
+    {
+      "Field": "hti9_Priority",
+      "Name": "命中9：优先级",
+      "Description": "游戏中似乎未使用。原版：0。"
+    },
+    {
+      "Field": "hti10_Priority",
+      "Name": "命中10：优先级",
+      "Description": "游戏中似乎未使用。原版：0。"
+    },
+    {
+      "Field": "hti11_Priority",
+      "Name": "命中11：优先级",
+      "Description": "游戏中似乎未使用。原版：0。"
+    },
+    {
+      "Field": "hti12_Priority",
+      "Name": "命中12：优先级",
+      "Description": "游戏中似乎未使用。原版：0。"
+    },
+    {
+      "Field": "hti13_Priority",
+      "Name": "命中13：优先级",
+      "Description": "游戏中似乎未使用。原版：0。"
+    },
+    {
+      "Field": "hti14_Priority",
+      "Name": "命中14：优先级",
+      "Description": "游戏中似乎未使用。原版：0。"
+    },
+    {
+      "Field": "hti15_Priority",
+      "Name": "命中15：优先级",
+      "Description": "游戏中似乎未使用。原版：0。"
+    },
+    {
+      "Field": "defSfxMaterial1",
+      "Name": "防御特效材质 [1]",
+      "Description": "设置为警戒行：被阻挡的攻击的Hit FX材质（HitEffectSfxConceptParam行），位置1。255使用警戒武器的材质（玩家）。"
+    },
+    {
+      "Field": "defSeMaterial2",
+      "Name": "防御音效材质 [2]",
+      "Description": "设置在警戒行上：被阻挡击中的声音材质，插槽2。255使用警戒武器的第二种材质。原版：139（无）几乎到处都是。"
+    },
+    {
+      "Field": "defSfxMaterial2",
+      "Name": "防御特效材质 [2]",
+      "Description": "在防御行上设置：被防御命中的命中 SFX 材质，栏位 2；两个栏位都会播放。255 使用防御武器的第二种材质。原版：几乎所有位置均为 139（无）。"
+    },
+    {
+      "Field": "atkDarkCorrection",
+      "Name": "攻击修正：圣",
+      "Description": "仅武器攻击：此攻击造成的武器神圣攻击力的百分比。参见攻击修正：物理。"
+    },
+    {
+      "Field": "atkDark",
+      "Name": "伤害：圣",
+      "Description": "平击神圣攻击。参见伤害：物理。"
+    },
+    {
+      "Field": "pad5",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "isDisableParry",
+      "Name": "禁用招架",
+      "Description": "攻击无法被格挡。0允许处于格挡状态的防御者进行格挡。原版：大约一半的玩家行和3,701个NPC行为0。"
+    },
+    {
+      "Field": "isDisableBothHandsAtkBonus",
+      "Name": "是否禁用双手攻击加成",
+      "Description": "双手攻击不会提高此攻击的力量（×1.5）加成。原版：大约4,000行玩家数据。"
+    },
+    {
+      "Field": "isInvalidatedByNoDamageInAir",
+      "Name": "是否在空中无伤害时无效",
+      "Description": "目标处于空中无伤害状态，此攻击被阻挡。当设置“禁用无伤害”时，此攻击将被忽略。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "dmgLevel_vsPlayer",
+      "Name": "伤害等级 - 对玩家",
+      "Description": "当目标为玩家时，使用伤害反应而非伤害等级。0 = 使用伤害等级。使用SpEffect伤害等级编号：1 无，2 最低，3 短，4 中，5 长，依此类推。"
+    },
+    {
+      "Field": "statusAilmentAtkPowerCorrectRate",
+      "Name": "状态异常修正",
+      "Description": "此次攻击应用于SpEffects状态累积的百分比（允许状态修正的），包括武器的。100 = 未改变。"
+    },
+    {
+      "Field": "spEffectAtkPowerCorrectRate_byPoint",
+      "Name": "SpEffect修正：平击攻击",
+      "Description": "攻击者 SpEffect 提供的固定攻击力加成（允许攻击修正的那些）对此攻击的百分比缩放。100 = 完整效果。"
+    },
+    {
+      "Field": "spEffectAtkPowerCorrectRate_byRate",
+      "Name": "SpEffect修正：攻击率",
+      "Description": "攻击者SpEffects（允许攻击修正的）对此次攻击的攻击率乘数影响的比例。100表示完全生效。"
+    },
+    {
+      "Field": "spEffectAtkPowerCorrectRate_byDmg",
+      "Name": "SpEffect修正：伤害率",
+      "Description": "攻击者 SpEffect 提供的伤害倍率（允许攻击修正的那些）对此攻击的百分比缩放。100 = 完整效果。"
+    },
+    {
+      "Field": "atkBehaviorId_2",
+      "Name": "攻击行为ID [2]",
+      "Description": "第二个行为脚本标签；功能类似于攻击行为ID，因此一次攻击可以携带两个。"
+    },
+    {
+      "Field": "throwDamageAttribute",
+      "Name": "投掷伤害属性",
+      "Description": "使用投掷旗帜2（投掷伤害）：1会将目标의 SpEffect投掷伤害修饰符应用到此击中。原版：97名玩家行。"
+    },
+    {
+      "Field": "statusAilmentAtkPowerCorrectRate_byPoint",
+      "Name": "状态异常修正 - 按点数",
+      "Description": "该行自身目标SpEffects的状态累积额外百分比，加上状态异常状态修正。100表示不变。"
+    },
+    {
+      "Field": "overwriteAttackElementCorrectId",
+      "Name": "攻击属性修正覆盖",
+      "Description": "用于此攻击的缩放参数行，而不是武器的缩放参数行（-1表示武器的缩放参数行）。"
+    },
+    {
+      "Field": "decalBaseId1",
+      "Name": "贴花基础ID [1]",
+      "Description": "根据被击中的表面的材质选择的贴花基础（-1 = 无）。大多数行中原版为0。"
+    },
+    {
+      "Field": "decalBaseId2",
+      "Name": "贴花基础ID [2]",
+      "Description": "根据被击中的表面的材质选择第二个贴花的基础值（-1表示无）。原版：大多数行上为100。"
+    },
+    {
+      "Field": "wepRegainHpScale",
+      "Name": "武器HP回复量比例",
+      "Description": "此攻击给予的武器 HP 回复（rally）值百分比。总量 × 攻击者的 SpEffect 回复倍率，并在被防御时降低。"
+    },
+    {
+      "Field": "atkRegainHp",
+      "Name": "攻击HP回复量",
+      "Description": "武器增加了平铺生命值恢复功能。"
+    },
+    {
+      "Field": "regainableTimeScale",
+      "Name": "HP回复时间比例",
+      "Description": "该伤害使目标恢复HP的时间倍数。原版：1。"
+    },
+    {
+      "Field": "regainableHpRateScale",
+      "Name": "HP回复率比例",
+      "Description": "该伤害使目标可以恢复多少生命值。原版：1（在少数NPC行中为0）。"
+    },
+    {
+      "Field": "regainableSlotId",
+      "Name": "HP 回复同攻击 ID",
+      "Description": "共享同一ID（0或更多）的攻击计为一次攻击，用于目标可恢复的HP记录（-1表示没有）。原版：除4行外，均为-1。"
+    },
+    {
+      "Field": "spAttributeVariationValue",
+      "Name": "特殊属性特效变化偏移",
+      "Description": "击中音效和元素声音的变化偏移量。当特殊属性为255时，由武器音效替代。"
+    },
+    {
+      "Field": "parryForwardOffset",
+      "Name": "招架前向偏移",
+      "Description": "在格挡检查中，以度数偏移量表示攻击者的前角。原版：设置在某些NPC行上（5–90）。"
+    },
+    {
+      "Field": "atkSuperArmorCorrection",
+      "Name": "攻击修正：韧性",
+      "Description": "仅武器攻击：此攻击造成的武器韧性伤害（强化后）百分比。NPC 攻击改用“伤害：韧性”。"
+    },
+    {
+      "Field": "defSfxMaterialVariationValue",
+      "Name": "防御特效材质变化偏移",
+      "Description": "设置在警戒行上：用于阻塞击打音效和声音的偏移量。原版：每行均为0。"
+    },
+    {
+      "Field": "pad4",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "finalDamageRateParamId",
+      "Name": "最终伤害率ID",
+      "Description": "FinalDamageRateParam 行，其倍率会与此攻击的属性伤害、精力伤害和韧性伤害相乘（-1 = 无）。"
+    },
+    {
+      "Field": "pad7_old",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "subCategory3",
+      "Name": "条件类别[3]",
+      "Description": "攻击类别标签（0 = 无）。参见条件类别[1]。"
+    },
+    {
+      "Field": "subCategory4",
+      "Name": "条件类别[4]",
+      "Description": "攻击类别标签（0 = 无）。参见条件类别[1]。"
+    },
+    {
+      "Field": "subCategory5",
+      "Name": "条件类别 [5]",
+      "Description": "攻击类别标签（0 = 无）。参见条件类别[1]。"
+    },
+    {
+      "Field": "subCategory6",
+      "Name": "条件类别 [6]",
+      "Description": "攻击类别标签（0 = 无）。参见条件类别[1]。"
+    },
+    {
+      "Field": "subCategory7",
+      "Name": "条件类别 [7]",
+      "Description": "攻击类别标签（0 = 无）。参见条件类别[1]。"
+    },
+    {
+      "Field": "subCategory8",
+      "Name": "条件类别 [8]",
+      "Description": "攻击类别标签（0 = 无）。参见条件类别[1]。"
+    },
+    {
+      "Field": "subCategory9",
+      "Name": "条件类别 [9]",
+      "Description": "攻击类别标签（0 = 无）。参见条件类别[1]。"
+    },
+    {
+      "Field": "subCategory10",
+      "Name": "条件类别 [10]",
+      "Description": "攻击类别标签（0 = 无）。参见条件类别[1]。"
+    },
+    {
+      "Field": "pad7",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

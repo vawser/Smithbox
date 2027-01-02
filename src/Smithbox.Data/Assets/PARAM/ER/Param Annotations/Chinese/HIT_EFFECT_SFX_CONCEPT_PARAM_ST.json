@@ -1,0 +1,78 @@
+{
+  "Param": "HIT_EFFECT_SFX_CONCEPT_PARAM_ST",
+  "Type": "HIT_EFFECT_SFX_CONCEPT_PARAM_ST",
+  "Name": "HIT_EFFECT_SFX_CONCEPT_PARAM_ST",
+  "Description": "每个防御材质都有击打火花音效。行ID是音效材质：当击中角色时，目标的两个音效材质（NpcParam、身体护甲或防护武器/AtkParam防护行）都会播放；当击中地图时，表面材质ID取模100。攻击者的攻击材质选择列对；每个单元格是一个HitEffectSfxParam行ID。缺失的行不会播放击打火花音效。",
+  "Fields": [
+    {
+      "Field": "atkIron_1",
+      "Name": "铁制攻击音效 [1]",
+      "Description": "当使用攻击材料铁进行攻击时，如果击中此材料，则播放HitEffectSfxParam行。[1]和[2]都会播放。如果存在该行，则攻击的Hit音效方向（0–4）会被添加到行ID中；否则将使用此行。0：无。"
+    },
+    {
+      "Field": "atkIron_2",
+      "Name": "铁制攻击音效 [2]",
+      "Description": "在铁属性攻击中播放的第二次HitEffectSfxParam行，与[1]一起播放。当该行存在时，该攻击的Hit SFX方向（0–4）会被添加到行ID中。0：无。"
+    },
+    {
+      "Field": "atkLeather_1",
+      "Name": "皮革攻击音效 [1]",
+      "Description": "当使用攻击材料皮革进行的攻击击中此材料时，播放HitEffectSfxParam行。[1]和[2]都会播放。如果该行存在，则攻击的Hit音效方向（0–4）会被添加到行ID中；否则将使用此行。0：无。"
+    },
+    {
+      "Field": "atkLeather_2",
+      "Name": "皮革攻击音效 [2]",
+      "Description": "针对皮革攻击播放的第二个HitEffectSfxParam行，与[1]一起播放。当该行存在时，该攻击的Hit SFX方向（0–4）会被添加到行ID中。0：无。"
+    },
+    {
+      "Field": "atkWood_1",
+      "Name": "木制攻击音效 [1]",
+      "Description": "当使用攻击材料木材的攻击击中此材料时，播放HitEffectSfxParam行。[1]和[2]都会播放。如果存在该行，则攻击的Hit音效方向（0–4）会被添加到行ID中；否则使用此行。0：无。"
+    },
+    {
+      "Field": "atkWood_2",
+      "Name": "木制攻击音效 [2]",
+      "Description": "在木属性攻击中使用了第二击效果音效参数行，编号为[1]。当该行存在时，该攻击的击打音效方向（0–4）会被添加到行ID中。0：无。"
+    },
+    {
+      "Field": "atkBody_1",
+      "Name": "Body Attack 音效 [1]",
+      "Description": "当使用攻击材料身体（拳头、爪子、身体）攻击此材料时，播放HitEffectSfxParam行。[1]和[2]都会播放。如果该行存在，则攻击的Hit SFX方向（0–4）会被添加到行ID中；否则将使用此行。0：无。"
+    },
+    {
+      "Field": "atkBody_2",
+      "Name": "Body Attack 音效 [2]",
+      "Description": "在身体攻击中使用了第二击效果音效参数行，同时使用了[1]。当该行存在时，该攻击的击打音效方向（0–4）会被添加到行ID中。0：无。"
+    },
+    {
+      "Field": "atkStone_1",
+      "Name": "石质攻击音效 [1]",
+      "Description": "当使用攻击材料石进行的攻击击中此材料时，播放HitEffectSfxParam行。[1]和[2]都会播放。如果存在该行，则攻击的Hit音效方向（0–4）会被添加到行ID中；否则将使用此行。0：无。"
+    },
+    {
+      "Field": "atkStone_2",
+      "Name": "石质攻击音效 [2]",
+      "Description": "在石质攻击中播放的第二次HitEffectSfxParam行，与[1]一起播放。当该行存在时，攻击的Hit SFX方向（0–4）会被添加到行ID中。0：无。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。Attack Material 5会落在这里，因此不会播放命中火花。"
+    },
+    {
+      "Field": "atkNone_1",
+      "Name": "无材质攻击音效 [1]",
+      "Description": "当使用无攻击材料的攻击（大多数法术和子弹）击中此材料时，播放HitEffectSfxParam行。[1]和[2]都会播放。该攻击的Hit SFX方向（0–4）会在该行存在时添加到行ID中。0：无（所有原版行）。"
+    },
+    {
+      "Field": "atkNone_2",
+      "Name": "无材质攻击音效 [2]",
+      "Description": "对于使用“无攻击材料”的攻击，播放第二行HitEffectSfxParam，与[1]一起。0：无（每个原版行）。"
+    },
+    {
+      "Field": "reserve",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

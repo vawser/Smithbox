@@ -111,6 +111,18 @@
     {
       "Key": "TEXT_LanguageSync_Sync_Operation_PASS",
       "Text": "已将 {0} {1} 与 {2} 版本同步。"
+    },
+    {
+      "Key": "TEXT_LanguageSync_Sync_Operation_Counts",
+      "Text": "将 {0} {1} 与 {2} 版本同步：添加了 {3} 条记录，修改了 {4} 条记录。"
+    },
+    {
+      "Key": "TEXT_LanguageSync_No_Vanilla_Source",
+      "Text": "跳过了文本文件{0}：未找到可对比的普通{1}版本，因此无法确定其更改内容。"
+    },
+    {
+      "Key": "TEXT_LanguageSync_No_Source_Language",
+      "Text": "尚未选择源语言。"
     }
   ]
 }

@@ -1,6 +1,10 @@
 {
   "Entries": [
     {
+      "Key": "PROJECT_Setup_Progress_Title",
+      "Text": "正在加载项目"
+    },
+    {
       "Key": "PROJECT_Setup_Failed_Init_Undefined_Type",
       "Text": "项目初始化失败。项目类型未定义。"
     },
@@ -119,6 +123,34 @@
     {
       "Key": "PROJECT_Setup_Read_Legacy_Project_FAIL",
       "Text": "读取旧版项目 JSON 失败：{0}"
+    },
+    {
+      "Key": "PROJECT_Setup_Create_Not_Loaded_Loading",
+      "Text": "[项目] 创建了项目。未能加载，因为另一个项目正在加载。"
+    },
+    {
+      "Key": "PROJECT_Setup_Update_Deferred_Loading",
+      "Text": "[项目] 保存了项目更改。当前加载完成后重新加载项目以应用这些更改。"
+    },
+    {
+      "Key": "PROJECT_Load_Failed_Header",
+      "Text": "项目加载失败"
+    },
+    {
+      "Key": "PROJECT_Load_Failed_Message",
+      "Text": "无法加载项目“{0}”。\n\n{1}"
+    },
+    {
+      "Key": "PROJECT_Load_Failed_Init",
+      "Text": "项目未能初始化。详情请参阅日志。"
+    },
+    {
+      "Key": "PROJECT_Load_Failed_Dismiss",
+      "Text": "确定"
+    },
+    {
+      "Key": "PROJECT_Setup_Archive_Skipped",
+      "Text": "无法打开游戏存档 {0}，因此该项目的文件缺失。检查游戏文件（例如，在 Steam 中验证它们）。"
     }
   ]
 }

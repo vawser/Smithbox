@@ -1,0 +1,212 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_RowNameManip_Header",
+      "Text": "行名称操作"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Adjust_Tab",
+      "Text": "调整"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Adjust_Tab_Hint",
+      "Text": "将添加到或从所选行的名称中移除。"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Inherit_Tab",
+      "Text": "继承"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Inherit_Tab_Hint",
+      "Text": "从它们链接的参数引用中填写所选行的名称。"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Replace_Tab",
+      "Text": "替换"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Replace_Tab_Hint",
+      "Text": "在所选行的名称中搜索并替换文本，使其保持一致。"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Text_to_Add",
+      "Text": "要添加的文本"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Text_to_Add_TT",
+      "Text": "要添加到现有名称的文本。"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Insert_Index",
+      "Text": "插入索引"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Insert_Index_TT",
+      "Text": "插入文本的角色位置。"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Actions_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_RowNameManip_Action_Clear_Row_Name",
+      "Text": "清除行名称"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Action_Clear_Row_Name_TT",
+      "Text": "清除所选行的名称。"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Action_Prepend_Row_Name",
+      "Text": "在行名称开头添加文本"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Action_Prepend_Row_Name_TT",
+      "Text": "将给定文本添加到所选行名称的开头。"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Action_Postpend_Row_Name",
+      "Text": "在行名末尾添加文本"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Action_Postpend_Row_Name_TT",
+      "Text": "将给定文本添加到所选行名称的末尾。"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Action_Remove_Row_Name",
+      "Text": "从行名称中移除文本"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Action_Remove_Row_Name_TT",
+      "Text": "从所选行的名称中移除给定文本。"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Action_Insert_Row_Name",
+      "Text": "将文本插入到行名称中"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Action_Insert_Row_Name_TT",
+      "Text": "将给定文本插入到选定行的名称在给定字符位置。"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Parameters",
+      "Text": "参数"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Parameters_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_RowNameManip_TargetField",
+      "Text": "目标字段"
+    },
+    {
+      "Key": "PARAM_RowNameManip_TargetField_TT",
+      "Text": "名称操作所针对字段的内部名称。"
+    },
+    {
+      "Key": "PARAM_RowNameManip_AppendPrefix",
+      "Text": "追加前缀"
+    },
+    {
+      "Key": "PARAM_RowNameManip_AppendPrefix_TT",
+      "Text": "要放在附加名称前面的文本。"
+    },
+    {
+      "Key": "PARAM_RowNameManip_AppendName",
+      "Text": "追加名称"
+    },
+    {
+      "Key": "PARAM_RowNameManip_AppendName_TT",
+      "Text": "将名称追加到当前行名称中，而不是替换它。"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Action_Proliferate_Name",
+      "Text": "将名称传播到参数引用"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Action_Proliferate_Name_TT",
+      "Text": "将这一行的名称复制到该行中指定字段所引用的行中。"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Action_Inherit_Name_From_Ref",
+      "Text": "从参数引用继承名称"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Action_Inherit_Name_From_Ref_TT",
+      "Text": "使用目标字段所引用行的名称。"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Action_Inherit_Name_From_FMG",
+      "Text": "从 FMG 引用继承名称"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Action_Inherit_Name_From_FMG_TT",
+      "Text": "使用目标字段所引用的 FMG 条目的名称。"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Action_Inherit_Name_From_Row_FMG",
+      "Text": "从 FMG 引用继承名称"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Action_Inherit_Name_From_Row_FMG_TT",
+      "Text": "使用行链接的FMG条目名称。"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Action_Inherit_Name_From_Alias",
+      "Text": "从别名继承名称"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Action_Inherit_Name_From_Alias_TT",
+      "Text": "使用目标字段引用的别名名称。"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Target_Strings_Header",
+      "Text": "目标字符串"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Target_Strings_Header_TT",
+      "Text": "行名称中要匹配的文本。"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Replacement_String_Header",
+      "Text": "替换字符串"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Replacement_String_Header_TT",
+      "Text": "替换行名中目标文本的文本。"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Target_String_Add_TT",
+      "Text": "添加目标文本条目。"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Target_String_Remove_TT",
+      "Text": "移除最后添加的目标文本条目。"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Target_String_Reset",
+      "Text": "重置"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Target_String_Reset_TT",
+      "Text": "重置目标文本条目列表。"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Target_String_Entry_TT",
+      "Text": "要替换的行中的文本。"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Action_Replace",
+      "Text": "替换"
+    },
+    {
+      "Key": "PARAM_RowNameManip_Action_Replace_TT",
+      "Text": "将所选行名称中的目标文本替换为替换文本。"
+    }
+  ]
+}

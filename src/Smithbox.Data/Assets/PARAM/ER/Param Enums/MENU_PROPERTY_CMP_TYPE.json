@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "MENU_PROPERTY_CMP_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "菜单属性比较类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Not Compared"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未对比"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Higher Is Better"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "越高越好"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Lower Is Better"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "越低越好"
         }
       ]
     }

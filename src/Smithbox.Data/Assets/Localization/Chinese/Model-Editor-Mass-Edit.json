@@ -1,0 +1,500 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_MassEditTool_Header",
+      "Text": "批量编辑"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Hint",
+      "Text": "使用过滤器查找虚拟模型、材质、骨骼、网格和模型头文件，然后一次性编辑或删除所有匹配项。在第一个标签页中查找，然后在第二个标签页中预览并应用。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Tab_Find",
+      "Text": "查找"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Tab_Find_TT",
+      "Text": "选择要编辑的对象。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Tab_Edit",
+      "Text": "编辑"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Tab_Edit_TT",
+      "Text": "编辑或删除找到的对象，并预览每项更改。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Scope_Header",
+      "Text": "范围"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Scope_Header_TT",
+      "Text": "在哪里寻找这些物品。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Scope_Selected",
+      "Text": "选定的对象"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Scope_Selected_TT",
+      "Text": "已加载模型中所选的对象。选择模型根节点会选中其标头。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Scope_Current_Model",
+      "Text": "当前型号"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Scope_Current_Model_TT",
+      "Text": "加载模型中的每个对象。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Scope_Current_File",
+      "Text": "当前文件"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Scope_Current_File_TT",
+      "Text": "已加载模型文件中的每个模型，例如包含多个模型的部件或 DS2 地图 binder。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Scope_All_Models",
+      "Text": "所有模型"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Scope_All_Models_TT",
+      "Text": "项目中的每个模型，或者在一个源列表中的模型。每个文件都会被读取，因此这可能需要一些时间。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_No_Model",
+      "Text": "加载模型以使用此范围。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Scope_No_Selection",
+      "Text": "请先选择一个虚拟点、材质、骨骼、网格或模型根节点。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Model",
+      "Text": "模型"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Model_TT",
+      "Text": "匹配模型名称、其文件名或别名。对于范围内的每个模型，保持为空。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Object",
+      "Text": "对象"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Object_TT",
+      "Text": "对象的类型及其名称：骨骼或材质的名称，伪对象的参考ID，或网格的位置。使用“Any”选项时，文本也匹配该类型。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Object_Name_Hint",
+      "Text": "名称"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Kind_Any",
+      "Text": "任意"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Conditions_Header",
+      "Text": "条件"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Conditions_Header_TT",
+      "Text": "每个条件必须由对象的某个字段满足。空条件将被忽略。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Condition_Field_Hint",
+      "Text": "字段（任意）"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Condition_Field_TT",
+      "Text": "必须包含该值的字段，可指定完整路径（Textures[0].Path、BoundingBox.Min）或路径的一部分。留空表示任意字段。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Condition_Value_Hint",
+      "Text": "值"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Condition_Remove_TT",
+      "Text": "移除此条件。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Condition_Add",
+      "Text": "添加条件"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Condition_Add_TT",
+      "Text": "添加条件。必须满足所有条件。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Options_Header_TT",
+      "Text": "文本输入的匹配方式。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Actions_Header_TT",
+      "Text": "找到这些对象，或者重新开始。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Find",
+      "Text": "查找"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Find_TT",
+      "Text": "查找所有符合过滤条件的对象。在点击“编辑”选项卡上的“应用”之前，没有任何变化。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Matches_Header",
+      "Text": "匹配项"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Matches_Header_TT",
+      "Text": "编辑所适用的对象。点击一个即可跳转到它。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Matches",
+      "Text": "{0}个对象在{1}模型中"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Matches_Stale",
+      "Text": "过滤器或范围选择自“查找”后已发生变化。再次进行“查找”以编辑当前的匹配项。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Edit_No_Matches",
+      "Text": "请先在“查找”选项卡中查找要编辑的对象。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Edit_Finding",
+      "Text": "目前仍发现...{0}个对象。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Unloaded_Warning",
+      "Text": "未加载的模型直接进行编辑。这些编辑无法撤销，并且会保存为“全部保存”。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Action_Header",
+      "Text": "动作"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Action_Header_TT",
+      "Text": "要对匹配项执行的操作。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Action_Edit",
+      "Text": "编辑"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Action_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Steps_Header",
+      "Text": "步骤"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Steps_Header_TT",
+      "Text": "每一步都会设置一个字段。步骤按顺序执行，每一步都基于前一步的结果。如果某个步骤无法应用于某个对象，则该对象将完全保持不变。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Step_Pick_Field",
+      "Text": "选择字段..."
+    },
+    {
+      "Key": "MODEL_MassEditTool_Step_Field_TT",
+      "Text": "要设置的字段。仅列出所找到对象中可设置的字段。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Field_Filter_Hint",
+      "Text": "筛选字段"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Field_Count",
+      "Text": "({0} 个拥有它)"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Step_Remove_TT",
+      "Text": "移除此步骤。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Step_Add",
+      "Text": "添加步骤"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Step_Add_TT",
+      "Text": "添加一步，在其它步骤之后运行。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Step_Value_TT",
+      "Text": "操作符使用的数值。使用点表示小数。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Step_Pick_Value",
+      "Text": "选择一个数值..."
+    },
+    {
+      "Key": "MODEL_MassEditTool_Step_Enum_TT",
+      "Text": "要设置的值。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Value_Hint",
+      "Text": "值"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Value_Vector_Hint",
+      "Text": "x、y、z（或一个数字）"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Value_Colour_Hint",
+      "Text": "R、G、B、A"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Value_Bool_Hint",
+      "Text": "真 / 假"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Replace_Find_Hint",
+      "Text": "查找"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Replace_With_Hint",
+      "Text": "替换为"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Operator_Set",
+      "Text": "设置为"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Operator_Set_TT",
+      "Text": "设置数值。向量每个分量接受一个数字。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Operator_Add_TT",
+      "Text": "与值相加。向量可输入一个数字应用于所有分量，或逐分量各输入一个数字。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Operator_Subtract_TT",
+      "Text": "从数值中减去。一个向量每个分量取一个数值，即每个分量一个数值。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Operator_Multiply_TT",
+      "Text": "将数值相乘。一个向量每个分量接受一个数值，或者每个分量一个数值。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Operator_Divide_TT",
+      "Text": "将数值进行除法操作。除以零会跳过该对象。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Operator_At_Least",
+      "Text": "至少"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Operator_At_Least_TT",
+      "Text": "如果较低，则将其值提高到给定数值。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Operator_At_Most",
+      "Text": "最多"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Operator_At_Most_TT",
+      "Text": "如果数值更高，则将其降低至给定数值。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Operator_Toggle",
+      "Text": "切换"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Operator_Toggle_TT",
+      "Text": "将值翻转：true变为false，false变为true。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Operator_Replace",
+      "Text": "替换"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Operator_Replace_TT",
+      "Text": "替换所有该文本的出现（不区分大小写），例如纹理路径的一部分。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Changes_Header",
+      "Text": "更改"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Changes_Header_TT",
+      "Text": "每次应用更改都会根据步骤进行计算。点击一个即可跳转到相应的对象。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Changes_No_Steps",
+      "Text": "选择步骤中的字段以查看更改。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Changes_Summary",
+      "Text": "{0} 在 {2} 模型中变为 {1} 个对象。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Changes_Unchanged",
+      "Text": "{0} 个对象已具有这些值。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Changes_Skipped",
+      "Text": "{0} 个对象被跳过："
+    },
+    {
+      "Key": "MODEL_MassEditTool_Changes_Skipped_More",
+      "Text": "...以及另外 {0} 项"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Changes_Stale",
+      "Text": "这些匹配项已过时。在应用之前请重新查找。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Apply_TT",
+      "Text": "执行列出的所有更改。已加载模型的更改计为一个撤销步骤；未加载模型的更改将保持未保存状态。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Skip_No_Field",
+      "Text": "没有字段 {0}"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Skip_Read_Only",
+      "Text": "该字段无法设置"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Skip_Invalid_Value",
+      "Text": "“{0}”不是有效值（期望为{1}）"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Skip_Replace_Empty",
+      "Text": "“替换”需要填写要查找的文本"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Skip_Divide_By_Zero",
+      "Text": "除以零"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Skip_Invalid_Operator",
+      "Text": "该操作符不适用于此字段"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Skip_Out_Of_Range",
+      "Text": "{0} 超出 {1} 的范围"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Skip_Parked",
+      "Text": "{0} 已随其历史记录保留在视图中。请加载后再编辑。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Skip_Node_Links",
+      "Text": "骨骼链接只能在已加载的模型中更改，这样才能保持层次结构的同步。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Skip_Delete_Header",
+      "Text": "模型头信息无法删除。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Skip_Delete_Not_Loaded",
+      "Text": "对象只能从已加载的模型中删除。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Applied",
+      "Text": "已应用于 {0} 个对象。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Applied_Stale",
+      "Text": "自“查找”以来，有{0}个对象被更改或移除，并被跳过。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Applied_Skipped",
+      "Text": "{0} 个对象被跳过："
+    },
+    {
+      "Key": "MODEL_MassEditTool_Applied_Save_All",
+      "Text": "{0} 个未加载的模型已被修改且未保存。使用 {1} 来保存它们。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Applied_Find_Again",
+      "Text": "再次查找以进行另一项编辑。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Applied_Log",
+      "Text": "批量编辑：应用于{0}个对象，{1}个过时，{2}个跳过。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Deletions_Header",
+      "Text": "删除"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Deletions_Header_TT",
+      "Text": "删除的对象将被移除。点击一个即可跳转到它。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Delete_Nothing",
+      "Text": "没有可删除的内容。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Delete_Summary",
+      "Text": "{0}个对象在{1}模型中。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Delete_Loaded_Only",
+      "Text": "只有已加载模型中的对象会被删除，就像在每个视图中撤销一次一样。指向已删除骨骼和材质的索引会被更新，就像在内容中删除一样。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Delete_TT",
+      "Text": "删除已加载模型中的所有匹配项。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Delete_Confirm_Title",
+      "Text": "删除对象"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Delete_Confirm_Text",
+      "Text": "删除 {0} 个对象？骨骼及其子骨骼会被删除。撤销操作会恢复它们。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Delete_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Delete_Cancel_TT",
+      "Text": "保留这些对象。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Deleted",
+      "Text": "已删除 {0} 个对象。"
+    },
+    {
+      "Key": "MODEL_MassEditTool_Deleted_Log",
+      "Text": "批量编辑：已删除 {0} 个对象，{1} 个已失效，{2} 个已跳过。"
+    },
+    {
+      "Key": "MODEL_History_Mass_Edit",
+      "Text": "批量编辑({0} 次更改)"
+    },
+    {
+      "Key": "MODEL_SearchTool_Send_To_Mass_Edit",
+      "Text": "发送进行大规模编辑"
+    },
+    {
+      "Key": "MODEL_SearchTool_Send_To_Mass_Edit_TT",
+      "Text": "从这次搜索中填写“大规模编辑”过滤器，找到那里的对象，这样你就可以一次性编辑或删除它们。"
+    }
+  ]
+}

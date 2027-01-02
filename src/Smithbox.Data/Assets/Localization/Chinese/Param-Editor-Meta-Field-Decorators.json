@@ -1,0 +1,200 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_FieldDecorator_Label_Map_FMGs",
+      "Text": "地图 FMG"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Label_Particles",
+      "Text": "粒子"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Label_Sounds",
+      "Text": "声音"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Label_Flags",
+      "Text": "标志"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Label_Cutscenes",
+      "Text": "过场动画"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Label_Movies",
+      "Text": "影片"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Label_Characters",
+      "Text": "角色"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_FieldTooltip_Description",
+      "Text": "{0}_x000D_\n最小值：{1}_x000D_\n最大值：{2}_x000D_\n增量：{3}"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_EnumHelper_Not_Enumerated",
+      "Text": "未枚举"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_EnumHelper_None",
+      "Text": "无"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_ParamRef_Go_To_Action",
+      "Text": "转到 {0}"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_ParamRef_Go_To_New_View_Action",
+      "Text": "在新视图中转到 {0}"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_ParamRef_Inherit_Ref_Row_Name_Action",
+      "Text": "继承被引用行的名称（{0}）"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_ParamRef_Proliferate_Name_to_Ref_Action",
+      "Text": "将名称复制到引用的行({0})"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_ParamRef_EntrySearch_Hint",
+      "Text": "搜索以查找行..."
+    },
+    {
+      "Key": "PARAM_FieldDecorator_ParamRef_EntrySearch_TT",
+      "Text": "通过在其名称或ID中搜索术语来查找参考参数中的行。点击结果以将字段的值设置为该行的ID。"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_ParamRef_EntrySearch_Invalid_Convert",
+      "Text": "无法将值转换为参数字段的类型。"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_ParamRef_EntrySearch_Selectable_TT",
+      "Text": "来自 {0}"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_VirtParamRef_Search_Action",
+      "Text": "在 {0} 中搜索（{1}）"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_ExtRef_Go_To_File_Action",
+      "Text": "转到 {0} 文件..."
+    },
+    {
+      "Key": "PARAM_FieldDecorator_ExtRef_Go_To_File_Error",
+      "Text": "找不到“{0}”。它可能特定于某个地图或角色。"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_FmgRef_Null",
+      "Text": "%null%"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_FmgRef_Go_to_Entry_Action",
+      "Text": "转到文本条目"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_FmgRef_Go_to_Entry_Action_TT",
+      "Text": "切换到文本编辑器并选择引用的文本条目。"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_FmgRef_Replace_Row_Name_Fmg_Entry_Text",
+      "Text": "用文本条目内容替换行名称"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_FmgRef_Replace_Row_Name_Fmg_Entry_Text_TT",
+      "Text": "将此字段行的名称替换为文本输入的内容。"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_FmgRef_Replace_Fmg_Entry_Text_Row_Name",
+      "Text": "用行名称替换文本条目内容"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_FmgRef_Replace_Fmg_Entry_Text_Row_Name_TT",
+      "Text": "将所引用文本条目的内容替换为此字段所在行的名称。"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_TexRef_Label",
+      "Text": "   [图标]"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_TexRef_Source_TT",
+      "Text": "表格：{0}\nTPF：{1}\n布局：{2}\n单元格：{3}位于{4}，{5}（{6} x {7}）"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_TexRef_Shadowed_TT",
+      "Text": "其他具有此ID的单元格（未使用，因为第一个有效）：\n{0}"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_TexRef_Reload",
+      "Text": "重新装弹图标表"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_TexRef_Reload_TT",
+      "Text": "重新读取菜单贴图和图标布局：游戏的布局 binder 和项目的 Icon Layouts 文件夹。在 Smithbox 之外更改这些文件后使用此功能。新增的文件仍需重新加载项目。"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_AC6_FieldOffset_Label_1",
+      "Text": "<参数>"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_AC6_FieldOffset_Label_2",
+      "Text": "<领域>"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_AC6_FieldOffset_Label_3",
+      "Text": "   <NAME>"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Graph_Title",
+      "Text": "图表"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Graph_Error_Invalid_Axis_Limits",
+      "Text": "轴限制无效。"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Graph_Error_Mismatched_Data",
+      "Text": "图表数据不匹配。"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Graph_Error_Invalid_Values",
+      "Text": "该图表包含无效值。"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Graph_Action_Export_To_CSV",
+      "Text": "导出到 CSV"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Graph_Action_Export_To_CSV_TT",
+      "Text": "导出此行生成的图表上每个点的数据。"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Graph_Export_Data_PASS",
+      "Text": "已导出行 {0} 的图表数据。"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Graph_Export_Data_FAIL",
+      "Text": "无法导出行 {0} 的图表数据。"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Graph_Export_Select_Folder",
+      "Text": "选择文件夹"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Graph_Error_Unable_to_Draw",
+      "Text": "无法绘制图表"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_TileRef_Label",
+      "Text": "<瓷砖>"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Label_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "PARAM_FieldDecorator_Label_Description",
+      "Text": "描述"
+    }
+  ]
+}

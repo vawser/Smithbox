@@ -1,0 +1,48 @@
+{
+  "Param": "CHR_EQUIP_MODEL_PARAM_ST",
+  "Type": "CHR_EQUIP_MODEL_PARAM_ST",
+  "Name": "CHR_EQUIP_MODEL_PARAM_ST",
+  "Description": "角色穿戴的设备模型的光线追踪设置。行匹配依据是其设备模型类型、身体类型和设备模型ID字段，而非行ID；当多行匹配同一模型时，行ID最高的获胜。没有匹配的行：已注册光线追踪，使用默认剔除和BLAS设置。",
+  "Fields": [
+    {
+      "Field": "equipModelType",
+      "Name": "设备型号类型",
+      "Description": "该行适用的模型类型。0：武器。1：手臂。2：身体。3：头部。4：腿部。5：任意防具部件（当该部件自身类型没有对应行时使用）。原版：所有行均为 0。"
+    },
+    {
+      "Field": "equipModelGenderType",
+      "Name": "设备型号 身体类型",
+      "Description": "0：两种体型都使用。1或2：仅一种体型使用；仅用于模型随体型不同而变化的装备（装备模型性别1-3）。原版：所有行均为0。"
+    },
+    {
+      "Field": "isNoRayTracing",
+      "Name": "从光线追踪中排除",
+      "Description": "1：模型不会注册到光线追踪场景中。"
+    },
+    {
+      "Field": "rayTracingCullingMode",
+      "Name": "光线追踪剔除模式",
+      "Description": "用于光线追踪中模型的裁剪模式。0：默认。"
+    },
+    {
+      "Field": "rayTracingBLASRebuildType",
+      "Name": "光线追踪 BLAS 重建类型",
+      "Description": "模型的光线追踪几何体（BLAS）的重建方式。0：默认。原版：所有行均为 4（鞭子及其他柔性武器）。"
+    },
+    {
+      "Field": "reserve0",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "equipModelId",
+      "Name": "设备型号ID",
+      "Description": "武器或护甲件的设备模型ID（在EquipParamWeapon或EquipParamProtector中的equipModelId）。"
+    },
+    {
+      "Field": "reserve1",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

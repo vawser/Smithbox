@@ -1,0 +1,13 @@
+{
+  "Param": "SE_ACTIVATION_RANGE_PARAM_ST",
+  "Type": "SE_ACTIVATION_RANGE_PARAM_ST",
+  "Name": "SE_ACTIVATION_RANGE_PARAM_ST",
+  "Description": "使用MSB声音区域放置的地图声音的激活距离。行ID是该区域的声音ID（不包括声音类型）；没有行的声音ID使用行0（原版-1：始终激活）。",
+  "Fields": [
+    {
+      "Field": "activateRange",
+      "Name": "激活范围",
+      "Description": "声音仅在玩家位于距离声音区域此距离（米）内时播放；持续检查。0或以下：始终激活。原版25–3,510。"
+    }
+  ]
+}

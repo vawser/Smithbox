@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "MethodType"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "方法类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "0: Rotate Closest"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "0:旋转最近点"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "1: Rotate Counterclockwise"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "1:逆时针旋转"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "2: Rotate Clockwise"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "2:顺时针旋转"
         }
       ]
     }

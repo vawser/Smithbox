@@ -1,0 +1,864 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Policy_Header",
+      "Text": "冲突策略"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Policy_Header_TT",
+      "Text": "两个 mod 以不同方式修改同一字段时要应用的冲突策略。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Delta_Merge_Header",
+      "Text": "增量补丁合并"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Delta_Merge_Header_TT",
+      "Text": "将具有相同字段级冲突引擎的现有Smithbox delta JSON文件合并。"
+    },
+    {
+      "Key": "PARAM_DeltaMerge_Hint",
+      "Text": "将具有相同字段级冲突引擎的现有Smithbox delta JSON文件合并。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Delta_Merge_Source_List_Header",
+      "Text": "增量源"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Delta_Merge_Source_List_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_AutoMerge_Delta_Merge_Select_All_TT",
+      "Text": "选择增量列表中的所有条目。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Delta_Merge_Clear_Selection_TT",
+      "Text": "清除增量列表中的选择。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Delta_Merge_Refresh_List_TT",
+      "Text": "刷新增量列表。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Delta_Merge_Diff_Game",
+      "Text": " （不同游戏）"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Delta_Merge_Diff_Param_Ver",
+      "Text": " （不同参数版本）"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Delta_Merge_Output_Filename_Header",
+      "Text": "输出文件名"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Delta_Merge_Output_Filename_Hint",
+      "Text": "输入文件名..."
+    },
+    {
+      "Key": "PARAM_AutoMerge_Delta_Merge_Output_Filename_Header_TT",
+      "Text": "如果合并后的结果保存为增量补丁，则使用此名称。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Actions_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_AutoMerge_Merge_Summary_Header",
+      "Text": "合并摘要"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Merge_Summary_Header_TT",
+      "Text": "在保存、导入或构建规则文件之前，审查并解决字段级别的冲突。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Analyze_Delta_Merge_Action",
+      "Text": "分析增量合并"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Analyze_Delta_Merge_Action_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_AutoMerge_Save_Merged_Delta",
+      "Text": "保存合并的增量"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Save_Merged_Delta_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_AutoMerge_Import_Merged_Delta",
+      "Text": "导入合并的增量"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Import_Merged_Delta_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_AutoMerge_Summary_Sources",
+      "Text": "源：{0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Summary_Rows_Merged",
+      "Text": "已合并行：{0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Summary_Safe_Field_Changes",
+      "Text": "安全的字段更改：{0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Summary_Identical_Fields",
+      "Text": "完全相同的重叠字段：{0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Summary_Conflicts_Resolved_Unresolved",
+      "Text": "冲突：{0} | 已解决：{1} | 未解决：{2}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Merge_Errors_Header",
+      "Text": "错误"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Merge_Errors_Header_TT",
+      "Text": "在这些问题解决之前，无法应用合并。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Header",
+      "Text": "冲突解决编辑器（{0}）"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Filter",
+      "Text": "筛选器"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Visible_Earlier",
+      "Text": "可见 -> 较早"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Visible_Later",
+      "Text": "可见 -> 较晚"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Visible_Reset",
+      "Text": "重置可见项"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Page",
+      "Text": "第 {0}/{1} 页（筛选器显示 {2} 项）"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Page_Back",
+      "Text": "<"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Page_Next",
+      "Text": ">"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictTable_ParamRowField",
+      "Text": "参数 / 行 / 字段"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictTable_Earlier",
+      "Text": "较早"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictTable_Later",
+      "Text": "较晚"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictTable_Path",
+      "Text": "路径"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictTable_Resolution",
+      "Text": "解决方案"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictTable_Manual_Value",
+      "Text": "手动值"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictTable_Type",
+      "Text": "类型"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Field",
+      "Text": "字段"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_RowState",
+      "Text": "行状态"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Reason",
+      "Text": "原因"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Cannot_Apply_Hint",
+      "Text": "在构建或导入前，解决表格中的所有冲突。字段冲突支持“较早”“较晚”或手动编辑的值。行状态和行组冲突支持“较早”或“较晚”。将鼠标悬停在行组冲突上可查看其行；标有 * 的行与另一侧不同。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictResolution_UseEarlier",
+      "Text": "使用较早"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictResolution_UseLater",
+      "Text": "使用较晚"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictResolution_Manual",
+      "Text": "手动"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictResolution_Unresolved",
+      "Text": "未解决"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictStrategy_StopOnConflict",
+      "Text": "遇冲突停止（推荐）"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictStrategy_PreferEarlierSource",
+      "Text": "优先使用列表中较早的源"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictStrategy_PreferLaterSource",
+      "Text": "优先使用列表中较晚的源"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Patch_Tag",
+      "Text": "自动合并（{0}）"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Missing_Two_Delta_Patches",
+      "Text": "请至少选择两个增量补丁进行自动合并。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Invalid_Project_Type",
+      "Text": "{0}：项目类型{1}与加载的项目{2}不匹配。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Invalid_Param_Version",
+      "Text": "{0}：参数版本{1}与加载的项目{2}不匹配。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Supported_Project_Type",
+      "Text": "仅能合并{0}的规范文件。请为该游戏使用项目源。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Apply_ParamVer_AutoUpgrade",
+      "Text": "升级较旧来源"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Add_Regulation_Source_TT",
+      "Text": "添加一个来源（一个规则文件或另一个项目）。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Remove_Regulation_Source_TT",
+      "Text": "移除此规则来源。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Reset_Source_List",
+      "Text": "重置"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Reset_Source_List_TT",
+      "Text": "重置 regulation 源列表。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Select_Path",
+      "Text": "选择"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Select_Regulation",
+      "Text": "选择 Regulation"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Source",
+      "Text": "源 {0}"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Options_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_DirectMerge_Sources_Header",
+      "Text": "源"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Sources_Header_TT",
+      "Text": "将需要合并的规范和项目按最早优先的顺序处理。当来源以不同的方式修改相同的内容时，就会产生冲突；冲突策略可以选择最早或最晚的修改。使用箭头来改变顺序。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Analyze_Regulation_Files",
+      "Text": "分析来源"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Analyze_Regulation_Files_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_DirectMerge_Loaded_Sources_Header",
+      "Text": "已加载源"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Loaded_Sources_Header_TT",
+      "Text": "每个源数据在内存中转换为与原始版本相对的增量。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Loaded_Autoupgraded",
+      "Text": "（已自动升级）"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Loaded_Params",
+      "Text": "参数"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Loaded_Changed_Rows",
+      "Text": "已更改行"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Warnings_Header",
+      "Text": "警告"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Warnings_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_DirectMerge_Errors_Header",
+      "Text": "Regulation 错误"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Errors_Header_TT",
+      "Text": "直接合并在这些问题解决之前无法继续。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Output_Header",
+      "Text": "输出"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Output_Header_TT",
+      "Text": "输出被创建为新的文件。输入文件永远不会被覆盖。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_OutputPath",
+      "Text": "输出路径"
+    },
+    {
+      "Key": "PARAM_DirectMerge_OutputPath_Hint",
+      "Text": "在此处输入输出路径..."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Select_Output_Regulation",
+      "Text": "将合并后的 regulation 另存为"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Include_Project",
+      "Text": "包含此项目"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Include_Project_TT",
+      "Text": "将本项目自身的更改作为第一个（最早的）来源。当其他来源对某些内容进行更改时，本项目也进行了更改，此时需要解决冲突，而不是在导入时覆盖这些更改。本项目的更改是每个输出的一部分：构建后的规则、导入文件以及保存的增量。\n开启此功能后，另一个来源就足以将其合并到该项目中了。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Project_Source",
+      "Text": "这个项目"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Source_Project_Row",
+      "Text": "来源 {0}：此项目（最早）"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Move_Source_Earlier_TT",
+      "Text": "将此资源提前移动。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Move_Source_Later_TT",
+      "Text": "稍后处理此来源。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Progress_Modal_Name",
+      "Text": "分析来源"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Progress_Header",
+      "Text": "正在读取并比较来源..."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Progress_Project",
+      "Text": "此项目的变更"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Progress_Merge",
+      "Text": "合并更改"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Status_Analyzing",
+      "Text": "分析来源..."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Status_Not_Analyzed",
+      "Text": "下一步：选择来源，然后按“分析”。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Status_Errors",
+      "Text": "{0} 个错误：修复以下列出的源文件，然后再次分析。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Status_Stale",
+      "Text": "此项目在分析后进行了编辑。在使用合并之前，请再次进行分析。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Status_Conflicts",
+      "Text": "在合并可以使用之前，需要解决以下{0}冲突。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Status_Ready",
+      "Text": "就绪：构建 regulation、导入此项目或保存增量。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Import_Name",
+      "Text": "直接合并"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Delta_Name",
+      "Text": "增量名称"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Delta_Name_Hint",
+      "Text": "直接合并"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Delta_Name_TT",
+      "Text": "“保存合并增量”写入的增量补丁名称。替换现有补丁前会询问你。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Build_Regulation_Action",
+      "Text": "构建 Regulation"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Build_Regulation_Action_TT",
+      "Text": "根据合并的更改构建新的 regulation。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Import_Merged_Changes",
+      "Text": "导入合并的更改"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Import_Merged_Changes_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_DirectMerge_Save_Merged_Delta",
+      "Text": "保存合并的增量"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Save_Merged_Delta_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_DirectMerge_Imported_Merged_Changes",
+      "Text": "已将合并的更改导入到该项目。撤销操作会撤销整个导入。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Saved_Merged_Changes",
+      "Text": "将合并的增量文件保存为 {0}。"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Hint",
+      "Text": "合并两个或更多完整的模组文件夹。唯一文件会自动复制，相同文件会被去重，regulation.bin使用字段级合并，并且支持绑定文件通过内部条目进行合并。\n\n不支持的二进制冲突永远不会被逐字节合并。它们会保持为冲突，并且可以用上述更早/更晚的源策略来停止构建或解决。构建到新的或空的输出文件夹中。"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Options_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Merge_By_Internal_Entry",
+      "Text": "按内部条目合并 Binder 容器"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Merge_By_Internal_Entry_TT",
+      "Text": "合并时考虑 BND3/BND4 binder 容器的内部条目。"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_AutoUpgrade_Regulation",
+      "Text": "自动升级 Regulation 版本"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_AutoUpgrade_Regulation_TT",
+      "Text": "当某个输入规则比加载的项目更旧时，Smithbox会将其与对应的历史原版规则进行比较，并将其修改内容应用到加载的版本中。\n\n自动从更新后的规则降级不支持。"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Merge_Metadata",
+      "Text": "忽略元数据文件"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Merge_Metadata_TT",
+      "Text": "启用时，合并过程中将忽略.smithbox文件夹、project.json和regulation.bin.prev。"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Write_Merge_Report",
+      "Text": "写入合并报告"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Write_Merge_Report_TT",
+      "Text": "撰写一份合并报告到SMITHBOX_MERGE_REPORT.txt。"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Sources_Header",
+      "Text": "源"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Sources_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Add_Project_Source_TT",
+      "Text": "添加项目来源。"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Remove_Project_Source_TT",
+      "Text": "移除最后添加的项目源。"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Reset_Source_List",
+      "Text": "重置"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Reset_Source_List_TT",
+      "Text": "清除项目源列表。"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Source",
+      "Text": "Mod 文件夹 {0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Select_Path",
+      "Text": "选择路径"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Select_Project_Folder",
+      "Text": "选择项目文件夹"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Actions_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Output_Header",
+      "Text": "输出"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Output_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Analyze_Mod_Folders",
+      "Text": "分析 Mod 文件夹"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Analyze_Mod_Folders_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Output_Folder",
+      "Text": "输出文件夹"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Summary_Header",
+      "Text": "合并摘要"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Summary_Header_TT",
+      "Text": "审查哪些内容将被复制、结构合并、忽略或视为冲突处理。"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Source_Folders",
+      "Text": "源文件夹：{0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Files_Scanned",
+      "Text": "已扫描文件：{0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Unique_Files_to_Copy",
+      "Text": "要复制的唯一文件：{0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Identical_Duplicate_Files",
+      "Text": "完全相同的重复文件：{0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Binder_Files_to_Merge",
+      "Text": "要合并的 Binder 文件：{0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Gparam_Files_to_Merge",
+      "Text": "要逐条目合并的 GPARAM 文件：{0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Emevd_Files_to_Merge",
+      "Text": "事件文件，按事件合并：{0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Esd_Files_to_Merge",
+      "Text": "将松散的ESD文件按状态合并：{0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Binder_Esd_Merges",
+      "Text": "  {0}：ESDs按状态合并的状态：{1}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Binder_Gparam_Merges",
+      "Text": "  {0}：已逐条目合并的 GPARAM 条目：{1}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Binder_TimeAct_Merges",
+      "Text": "  {0}：按事件合并的时间顺序：{1}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Binder_Fx_Merges",
+      "Text": "  {0}：效果绑定项已与游戏的副本合并：{1}；添加了给定自由文件ID的条目：{2}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Regulation_Merges",
+      "Text": "Regulation 合并：{0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Ignored_Metadata_Files",
+      "Text": "已忽略的元数据文件：{0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Conflicts",
+      "Text": "冲突：{0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Binder_Merge_Summary_Header",
+      "Text": "Binder 合并摘要"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Binder_Merge_Summary_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Warnings_Header",
+      "Text": "警告"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Warnings_Header_TT",
+      "Text": "警告数量：{0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Errors_Header",
+      "Text": "错误"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Errors_Header_TT",
+      "Text": "错误数量：{0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Binder_Merge_Log",
+      "Text": "• {0} | 添加的条目：{1} | 相同条目：{2} | 嵌套 binder：{3} | MATBIN 语义合并：{4} | 冲突：{5}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_RegulationConflicts_Header",
+      "Text": "Regulation 字段冲突"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_RegulationConflicts_Header_TT",
+      "Text": "解决行和字段级别的法规冲突。字段冲突也支持手动值。"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Invalid_Build",
+      "Text": "冲突未解决时不会写入任何输出。请在上方表格中解决。\n\nMATBIN 值可按属性或索引选择“较早”“较晚”或“手动”；不支持的二进制文件可选择“较早”或“较晚”。"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Build_Merge",
+      "Text": "构建合并的 Mod"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Build_Merge_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_ProjectMerge_FileConflictResolve_Header",
+      "Text": "冲突解决器（{0}）"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_FileConflictResolve_Header_TT",
+      "Text": "分别解决每个文件或绑定器碰撞问题。二进制条目可以使用“Earlier”或“Later”方式；直接字节编辑被故意不提供。"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Resolved_Unresolved_Hint",
+      "Text": "已解决：{0} | 未解决：{1}"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Merged_Regulation",
+      "Text": "将合并的规范写入：{0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Merged_Mod",
+      "Text": "将合并的模组写入到：{0}"
+    },
+    {
+      "Key": "PARAM_ProjectMerge_Merged_Mod_Failed",
+      "Text": "构建失败：{0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Summary_Groups_Merged",
+      "Text": "已合并行表组：{0}（多个来源中的相同更改：{1}）"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Group_Path",
+      "Text": "{0} / 组 {1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_RowGroup",
+      "Text": "行组"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Group_Description",
+      "Text": "{0}, {1} 行"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Group_Description_Deleted",
+      "Text": "组已删除"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Group_More_Rows",
+      "Text": "... 还有 {0} 行"
+    },
+    {
+      "Key": "PARAM_AutoMerge_More_Warnings",
+      "Text": "... 以及 {0} 更多警告"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Apply_ParamVer_AutoUpgrade_TT",
+      "Text": "在合并之前，将旧版本的规则或项目升级到当前项目的版本，就像Param Upgrader所做的那样。如果没有这样做，旧源文件就会出错。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Source_Type_File",
+      "Text": "规则文件"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Source_Type_Project",
+      "Text": "项目"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Source_Type_TT",
+      "Text": "Regulation：regulation 文件。项目：此游戏的另一个 Smithbox 项目。对于没有加密 regulation 文件的游戏，只能合并项目。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Select_Project_Hint",
+      "Text": "选择项目..."
+    },
+    {
+      "Key": "PARAM_DirectMerge_Project_Missing",
+      "Text": "{0}（未找到）"
+    },
+    {
+      "Key": "PARAM_DirectMerge_No_Other_Projects",
+      "Text": "该游戏没有其他项目。请先为这个模组创建一个项目。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Project_Source_TT",
+      "Text": "合并的是项目已保存的参数。该项目中已打开但未保存的编辑不会包含在内。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Error_Project_Missing",
+      "Text": "项目 {0} 不再在项目列表中。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Error_Project_Not_Loaded",
+      "Text": "项目的文件无法加载。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Error_Project_Params_Failed",
+      "Text": "项目的参数无法加载。"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Status_Ready_No_Regulation",
+      "Text": "就绪：导入此项目或保存增量。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Filter_Hint",
+      "Text": "参数、行ID或名称、字段、来源……"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Filter_TT",
+      "Text": "仅显示参数、行ID、行名称、字段（内部或显示名称）或来源包含此文本的冲突。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Type_All",
+      "Text": "全部"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Unresolved_Only",
+      "Text": "仅未解决"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Visible_Earlier_TT",
+      "Text": "对每个列出的冲突，采用最早做出更改的来源中的更改。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Visible_Later_TT",
+      "Text": "解决每个列出的冲突，并基于最新来源所做的更改进行调整。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictTable_Changes",
+      "Text": "更改"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictTable_Vanilla",
+      "Text": "原版"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Not_In_Vanilla",
+      "Text": "非原版"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Superseded",
+      "Text": "行已删除"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictEditor_Invalid_Value",
+      "Text": "无效的 {0} 值"
+    },
+    {
+      "Key": "PARAM_AutoMerge_ConflictResolution_UseSource",
+      "Text": "使用 {0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Row_Description_Deleted",
+      "Text": "行已删除"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Row_Description_Kept",
+      "Text": "保留行（{0}，{1} 个已更改字段）"
+    },
+    {
+      "Key": "PARAM_DirectMerge_Loaded_Changed_Groups",
+      "Text": "更改了行表组"
+    }
+  ]
+}

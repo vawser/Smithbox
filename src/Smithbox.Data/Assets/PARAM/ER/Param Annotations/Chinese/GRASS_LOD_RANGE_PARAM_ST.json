@@ -1,0 +1,38 @@
+{
+  "Param": "GRASS_LOD_RANGE_PARAM_ST",
+  "Type": "GRASS_LOD_RANGE_PARAM_ST",
+  "Name": "GRASS_LOD_RANGE_PARAM_ST",
+  "Description": "三个草地LOD等级的距离，由GrassTypeParam的LOD Range ID选择。每个等级延伸至其Distance，随后在其Play距离内淡出，因此结束于Distance + Play。距离单位为米。缺少行时距离均为零。",
+  "Fields": [
+    {
+      "Field": "LOD0_range",
+      "Name": "LOD 0 距离",
+      "Description": "最靠近的草丛层级结束的距离（米）；然后它在第0层级逐渐消失。原版为3-100米。"
+    },
+    {
+      "Field": "LOD0_play",
+      "Name": "LOD 0 播放",
+      "Description": "LOD 0之后的褪色长度（米）：LOD 0在距离+播放时结束。原版：0–5米。"
+    },
+    {
+      "Field": "LOD1_range",
+      "Name": "LOD 1 距离",
+      "Description": "中间草植被层级结束的距离（米）；然后它在植被层级1上逐渐消失。原版：12–180米；第3行中为0，这仅设置植被层级0。"
+    },
+    {
+      "Field": "LOD1_play",
+      "Name": "LOD 1 播放",
+      "Description": "LOD 1 Distance之后的淡出长度（米）：LOD 1结束于Distance + Play。游戏原版大多为6米。"
+    },
+    {
+      "Field": "LOD2_range",
+      "Name": "LOD 2 距离",
+      "Description": "最远的草景层结束的距离（米）；然后它在第二景层逐渐消失。在草区域的所有草类型中，第二景层的最大距离加上消失的距离决定了该区域的草在相机周围聚集到多远的距离（乘以该区域的缩放比例和负载均衡器的草缩放比例）。原版：50–999米。"
+    },
+    {
+      "Field": "LOD2_play",
+      "Name": "LOD 2 游戏模式",
+      "Description": "LOD 2之后的淡出长度（米）：草地在距离+播放处结束。原版大多为12米。"
+    }
+  ]
+}

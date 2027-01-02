@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "PHANTOM_BLEN_TYPE_ENUM"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "幻影混合类型枚举"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Type 0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型0"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Type 1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型1"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Type 2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型2"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Type 3"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型3"
         }
       ]
     },
@@ -49,12 +69,20 @@
         {
           "Language": "English",
           "Text": "Unsupported"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "不支持"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Not handled by the game; gives an undefined blend mode."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "游戏未处理；提供未定义的混合模式。"
         }
       ]
     }

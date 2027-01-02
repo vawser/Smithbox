@@ -1,0 +1,1618 @@
+{
+  "Param": "NPC_PARAM_ST",
+  "Type": "NPC_PARAM_ST",
+  "Name": "NPC_PARAM_ST",
+  "Description": "角色的核心数据：生命值、法力值、精力、卢恩和掉落物、防御力、伤害率、抗性、平衡性、存在的SpEffects、碰撞、锁定、声音和模型设置。敌人和NPC（以及NPC玩家）在生成时会读取其行数据；行编号来自地图或召唤数据。区域缩放主要通过存在的SpEffects来实现。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "behaviorVariationId",
+      "Name": "行为变体ID",
+      "Description": "选择角色的BehaviorParam行：行ID = (200000 + 此值) × 1000 + 行为判定ID。大于99999的值会禁用查找。"
+    },
+    {
+      "Field": "resistCorrectId_poison",
+      "Name": "抗性修正 - 中毒",
+      "Description": "在每次中毒触发后使用的ResistCorrectParam行，用于更改抗性，依据迄今为止触发的数量。0或-1：无。"
+    },
+    {
+      "Field": "nameId",
+      "Name": "名称ID",
+      "Description": "NPC名称文本ID。当角色名称显示或发送给其他玩家时读取；-1：无名称。"
+    },
+    {
+      "Field": "turnVellocity",
+      "Name": "转向速度",
+      "Description": "旋转速度以每秒度数为单位，在角色的旋转控制器出现时设置。"
+    },
+    {
+      "Field": "hitHeight",
+      "Name": "胶囊高度",
+      "Description": "角色碰撞胶囊体的高度（米），角色生成时由物理系统设置。"
+    },
+    {
+      "Field": "hitRadius",
+      "Name": "胶囊半径",
+      "Description": "角色碰撞舱的半径（米），由物理系统在角色生成时设置。"
+    },
+    {
+      "Field": "weight",
+      "Name": "重量",
+      "Description": "角色生成时传递给其物理属性的重量（质量）。"
+    },
+    {
+      "Field": "hitYOffset",
+      "Name": "显示位置 - 高度偏移",
+      "Description": "提高或降低模型显示位置（米）相对于碰撞的位置。0：无偏移。"
+    },
+    {
+      "Field": "hp",
+      "Name": "基础HP",
+      "Description": "角色生成时的最大HP。SpEffect（游戏原版区域缩放）会将其相乘。"
+    },
+    {
+      "Field": "mp",
+      "Name": "基础FP",
+      "Description": "角色生成时的最大FP值；当前FP值被限制为该值。原版仅对少数NPC设置该值。"
+    },
+    {
+      "Field": "getSoul",
+      "Name": "基础卢恩",
+      "Description": "角色被杀时获得的卢恩，以及来自SpEffects的卢恩倍率和其他奖励。拥有Boss Rune Award的角色会将此数值加到击败Boss的奖励中。"
+    },
+    {
+      "Field": "itemLotId_enemy",
+      "Name": "敌人掉落ID",
+      "Description": "当角色死亡时，ItemLotParam_enemy行被滚动。优先于地图lot。-1：无。"
+    },
+    {
+      "Field": "itemLotId_map",
+      "Name": "地图掉落ID",
+      "Description": "角色死亡时抽选的ItemLotParam_map行。仅在Enemy Itemlot ID为-1时使用。-1：无。"
+    },
+    {
+      "Field": "maxAnkleRollAngle",
+      "Name": "脚部IK脚踝滚动角度限制",
+      "Description": "脚部的IK：最大踝关节旋转角度（度）。-1：无限制。"
+    },
+    {
+      "Field": "chrHitGroupAndNavimesh",
+      "Name": "角色命中组",
+      "Description": "与其他角色发生碰撞组。第5组（原版：大型头目和推车）在角色创建时，其中一个物理值也从0.3改为1.5。"
+    },
+    {
+      "Field": "faceIconId",
+      "Name": "面部图标ID",
+      "Description": "多人游戏菜单中显示的这个NPC的面部图片。0：无，改为显示模型。游戏原版对少数可召唤NPC使用1–3。"
+    },
+    {
+      "Field": "deactivateDist",
+      "Name": "停用距离",
+      "Description": "角色被停用的距离（米）。-1：默认。原版中鹰类使用110。"
+    },
+    {
+      "Field": "chrActivateConditionParamId",
+      "Name": "角色激活条件参数ID",
+      "Description": "决定角色何时出现的ChrActivateConditionParam行。0：始终。地图放置中的值会覆盖它。原版从不设置它。"
+    },
+    {
+      "Field": "footIkErrorHeightLimit",
+      "Name": "脚部IK出现高度限制",
+      "Description": "脚部IK：模型显示高度的最大上下调整范围（米）。"
+    },
+    {
+      "Field": "humanityLotId",
+      "Name": "人性掉落ID",
+      "Description": "似乎未被游戏使用。游戏原版保持为-1。"
+    },
+    {
+      "Field": "spEffectID0",
+      "Name": "特殊效果ID [0]",
+      "Description": "居住者SpEffect槽位0，在角色存活期间应用。原版将区域缩放的SpEffect放在这里。0或-1：无。"
+    },
+    {
+      "Field": "spEffectID1",
+      "Name": "特殊效果ID [1]",
+      "Description": "居民SpEffect槽1，在角色存活期间应用。0或-1：无。"
+    },
+    {
+      "Field": "spEffectID2",
+      "Name": "特殊效果ID [2]",
+      "Description": "居民SpEffect槽2，在角色存活期间应用。0或-1：无。"
+    },
+    {
+      "Field": "spEffectID3",
+      "Name": "特殊效果ID [3]",
+      "Description": "常驻SpEffect槽位3，角色存活期间应用。0或-1：无。"
+    },
+    {
+      "Field": "spEffectID4",
+      "Name": "特殊效果ID [4]",
+      "Description": "居民SpEffect槽4，在角色存活期间应用。0或-1：无。"
+    },
+    {
+      "Field": "spEffectID5",
+      "Name": "特殊效果ID [5]",
+      "Description": "居民SpEffect槽5，在角色存活期间应用。0或-1：无。"
+    },
+    {
+      "Field": "spEffectID6",
+      "Name": "特殊效果ID [6]",
+      "Description": "居民SpEffect第6个槽位，在角色存活时应用。0或-1：无。"
+    },
+    {
+      "Field": "spEffectID7",
+      "Name": "特殊效果ID [7]",
+      "Description": "常驻SpEffect槽位7，角色存活期间应用。0或-1：无。"
+    },
+    {
+      "Field": "GameClearSpEffectID",
+      "Name": "新游戏+ SpEffect ID",
+      "Description": "由游戏保留的单独一槽集中的居民SpEffect，该集集由游戏添加到除玩家之外的角色上。原版使用新游戏+缩放的SpEffects。0或-1：无。"
+    },
+    {
+      "Field": "physGuardCutRate",
+      "Name": "防御减伤率% - 物理",
+      "Description": "当此角色防守时，物理伤害被阻挡的比例。以下切割/打击/刺击防守修饰符对其进行缩放：被阻挡 = 数值 × (1 + 修饰符/100)，然后乘以SpEffect防守加成。"
+    },
+    {
+      "Field": "magGuardCutRate",
+      "Name": "防御减伤率% - 魔力",
+      "Description": "此角色防御时抵挡的魔力伤害（百分比）。"
+    },
+    {
+      "Field": "fireGuardCutRate",
+      "Name": "防御减伤率% - 火",
+      "Description": "当该角色守卫时，火伤害被阻挡的比例。"
+    },
+    {
+      "Field": "thunGuardCutRate",
+      "Name": "防御减伤率% - 雷",
+      "Description": "当该角色守卫时，闪电伤害被阻挡的比例。"
+    },
+    {
+      "Field": "animIdOffset",
+      "Name": "动画ID偏移 [1]",
+      "Description": "动画层1的动画ID偏移量，在创建角色控制器时设置。原版始终使用0。"
+    },
+    {
+      "Field": "lockGazePoint0",
+      "Name": "锁定注视点 - Dummy Poly ID [0]",
+      "Description": "锁定点0（锁定Dummy Poly 220）对应的摄像机注视Dummy Poly。-1：无。"
+    },
+    {
+      "Field": "lockGazePoint1",
+      "Name": "锁定注视点 - Dummy Poly ID [1]",
+      "Description": "摄像机用于锁定点的虚拟多边形1（锁定虚拟多边形221）。-1：无。"
+    },
+    {
+      "Field": "lockGazePoint2",
+      "Name": "锁定注视点 - Dummy Poly ID [2]",
+      "Description": "用于锁定目标的虚拟多边形，位于摄像机视野中，锁定点2（锁定虚拟多边形222）。-1：无。"
+    },
+    {
+      "Field": "lockGazePoint3",
+      "Name": "锁定注视点 - Dummy Poly ID [3]",
+      "Description": "用于锁定点的虚拟多边形，相机注视的位置3（锁定虚拟多边形223）。-1：无。"
+    },
+    {
+      "Field": "lockGazePoint4",
+      "Name": "锁定注视点 - Dummy Poly ID [4]",
+      "Description": "锁定点4（锁定Dummy Poly 224）对应的摄像机注视Dummy Poly。-1：无。"
+    },
+    {
+      "Field": "lockGazePoint5",
+      "Name": "锁定注视点 - Dummy Poly ID [5]",
+      "Description": "用于锁定目标的虚拟多边形，位于摄像机视角5处（锁定目标虚拟多边形225）。-1：无。"
+    },
+    {
+      "Field": "networkWarpDist",
+      "Name": "网络传送显示",
+      "Description": "在在线游戏中，角色会变形到同步的位置，而不是在距离如此远时移动过去（米）。像龙这样的快速角色需要更大的数值。"
+    },
+    {
+      "Field": "dbgBehaviorR1",
+      "Name": "调试动作 - R1",
+      "Description": "游戏中似乎未使用（调试控制）。原版将其填充为3000。"
+    },
+    {
+      "Field": "dbgBehaviorL1",
+      "Name": "调试动作 - L1",
+      "Description": "似乎未被游戏使用（调试控制）。游戏原版填入3001。"
+    },
+    {
+      "Field": "dbgBehaviorR2",
+      "Name": "调试动作 - R2",
+      "Description": "游戏中未使用（调试控制）。原版将其填充为3002。"
+    },
+    {
+      "Field": "dbgBehaviorL2",
+      "Name": "调试动作 - L2",
+      "Description": "游戏中似乎未使用（调试控制）。原版将其填充为3003。"
+    },
+    {
+      "Field": "dbgBehaviorRL",
+      "Name": "调试动作 - 方块",
+      "Description": "游戏中似乎未使用（调试控制）。原版将其填充为3004。"
+    },
+    {
+      "Field": "dbgBehaviorRR",
+      "Name": "调试动作 - 圆圈",
+      "Description": "似乎未被游戏使用（调试控制）。游戏原版填入3005。"
+    },
+    {
+      "Field": "dbgBehaviorRD",
+      "Name": "调试动作 - 叉",
+      "Description": "游戏中似乎未使用（调试控制）。原版将其填充为3006。"
+    },
+    {
+      "Field": "dbgBehaviorRU",
+      "Name": "调试动作 - 三角",
+      "Description": "游戏中似乎未使用（调试控制）。原版将其填充为3007。"
+    },
+    {
+      "Field": "dbgBehaviorLL",
+      "Name": "调试动作 - 左方向键",
+      "Description": "似乎未被游戏使用（调试控制）。游戏原版填写了大多数行。"
+    },
+    {
+      "Field": "dbgBehaviorLR",
+      "Name": "调试动作 - 右方向键",
+      "Description": "似乎未被游戏使用（调试控制）。游戏原版填写了大多数行。"
+    },
+    {
+      "Field": "dbgBehaviorLD",
+      "Name": "调试动作 - 下方向键",
+      "Description": "似乎未被游戏使用（调试控制）。游戏原版填写了大多数行。"
+    },
+    {
+      "Field": "dbgBehaviorLU",
+      "Name": "调试动作 - 上方向键",
+      "Description": "似乎未被游戏使用（调试控制）。游戏原版填写了大多数行。"
+    },
+    {
+      "Field": "animIdOffset2",
+      "Name": "动画ID偏移 [2]",
+      "Description": "动画层2的动画ID偏移量，在创建角色控制器时设置。原版始终使用0。"
+    },
+    {
+      "Field": "partsDamageRate1",
+      "Name": "伤害%部位 [1]",
+      "Description": "命中身体部位1（部位1的受击胶囊体）时的伤害倍率。仅在Part Damage Type允许该攻击造成部位伤害时使用。"
+    },
+    {
+      "Field": "partsDamageRate2",
+      "Name": "伤害%部位 [2]",
+      "Description": "对身体部位2的攻击伤害倍率。仅在身体伤害类型允许该攻击造成身体部位伤害时使用。"
+    },
+    {
+      "Field": "partsDamageRate3",
+      "Name": "伤害%部位 [3]",
+      "Description": "身体部位3受到攻击时的伤害倍率。仅在身体伤害类型允许该攻击造成身体部位伤害时使用。"
+    },
+    {
+      "Field": "partsDamageRate4",
+      "Name": "伤害%部位 [4]",
+      "Description": "身体部位4受到攻击时的伤害倍率。仅在身体伤害类型允许该攻击造成身体部位伤害时使用。"
+    },
+    {
+      "Field": "partsDamageRate5",
+      "Name": "伤害%部位 [5]",
+      "Description": "命中身体部位5时的伤害倍率。仅在Part Damage Type允许该攻击造成部位伤害时使用。"
+    },
+    {
+      "Field": "partsDamageRate6",
+      "Name": "伤害%部位 [6]",
+      "Description": "身体部位6受到攻击时的伤害倍率。仅在身体伤害类型允许该攻击造成身体部位伤害时使用。"
+    },
+    {
+      "Field": "partsDamageRate7",
+      "Name": "伤害%部位 [7]",
+      "Description": "对身体第7部位攻击的伤害倍率。仅在攻击允许对部位造成伤害时使用。"
+    },
+    {
+      "Field": "partsDamageRate8",
+      "Name": "伤害%部位 [8]",
+      "Description": "身体部位8受到攻击时的伤害倍率。仅在身体伤害类型允许该攻击造成身体部位伤害时使用。"
+    },
+    {
+      "Field": "weakPartsDamageRate",
+      "Name": "伤害%弱点部位",
+      "Description": "命中弱点部位（部位9，例如头部）时的伤害倍率。游戏原版默认1.5。"
+    },
+    {
+      "Field": "superArmorRecoverCorrection",
+      "Name": "韧性恢复延迟修正",
+      "Description": "设置命中后poise等待恢复的时间长度：(1 + 数值) × 5秒。-1：立即恢复；原版通常值为-0.5385（约2.3秒）或0.5385（约7.7秒）。"
+    },
+    {
+      "Field": "superArmorBrakeKnockbackDist",
+      "Name": "韧性击破击退距离",
+      "Description": "此角色韧性破防时使用的击退距离。小于或等于0：默认距离。游戏原版始终使用0。"
+    },
+    {
+      "Field": "stamina",
+      "Name": "精力",
+      "Description": "角色生成时的最大精力。"
+    },
+    {
+      "Field": "staminaRecoverBaseVel",
+      "Name": "精力恢复",
+      "Description": "每秒恢复精力，加上SpEffect加成。"
+    },
+    {
+      "Field": "def_phys",
+      "Name": "防御力 - 物理",
+      "Description": "物理防御。每种物理类型使用量为 × (100 + 该类型的修正值)/100，然后应用SpEffect防御率和加成。原版始终使用100。"
+    },
+    {
+      "Field": "def_slash",
+      "Name": "防御补正% - 斩击",
+      "Description": "对劈砍攻击的物理防御增加的百分比（负数会降低该值）。原版始终使用0。"
+    },
+    {
+      "Field": "def_blow",
+      "Name": "防御修饰符 % - 打击",
+      "Description": "对打击攻击的物理防御增加的百分比（负数会降低该值）。原版始终使用0。"
+    },
+    {
+      "Field": "def_thrust",
+      "Name": "防御补正% - 突刺",
+      "Description": "对推力攻击的物理防御增加的百分比（负面效果会降低它）。原版始终使用0。"
+    },
+    {
+      "Field": "def_mag",
+      "Name": "防御力 - 魔力",
+      "Description": "魔法防御，SpEffect防御率的×倍数加上额外奖励。原版始终使用100。"
+    },
+    {
+      "Field": "def_fire",
+      "Name": "防御力 - 火",
+      "Description": "火防御，SpEffect防御率的×倍数加上额外奖励。原版始终使用100。"
+    },
+    {
+      "Field": "def_thunder",
+      "Name": "防御力 - 雷",
+      "Description": "雷属性防御力，乘以SpEffect防御倍率再加上加成。游戏原版始终使用100。"
+    },
+    {
+      "Field": "defFlickPower",
+      "Name": "武器弹开力",
+      "Description": "排斥力：通过与攻击者的排斥力值进行比较来决定攻击是否反弹到这个角色身上。原版设置它为石头或装甲敌人。"
+    },
+    {
+      "Field": "resist_poison",
+      "Name": "抗性 - 中毒",
+      "Description": "中毒抗性：触发所需的能力积累，乘以SpEffect抗性率。原版中的999意味着实际上具有免疫能力。"
+    },
+    {
+      "Field": "resist_desease",
+      "Name": "抗性 - 猩红腐败",
+      "Description": "猩红腐败抗性：触发所需积累值，乘以SpEffect抗性率。原版中的999意味着实际上免疫。"
+    },
+    {
+      "Field": "resist_blood",
+      "Name": "抗性 - 出血",
+      "Description": "失血抗性：触发一次所需的累积量，乘以SpEffect抗性倍率。游戏原版中999表示实际上免疫。"
+    },
+    {
+      "Field": "resist_curse",
+      "Name": "抗性 - 死亡咒死",
+      "Description": "死亡枯萎抗性：触发所需的效果强度，乘以SpEffect抗性率。原版几乎每一行都使用999。"
+    },
+    {
+      "Field": "ghostModelId",
+      "Name": "幽灵模型ID",
+      "Description": "当“ Wandering Ghost”将角色变成流浪幽灵时使用的替换模型ID。-1：无。"
+    },
+    {
+      "Field": "normalChangeResouceId",
+      "Name": "覆盖资源角色ID",
+      "Description": "替换资源角色ID，在角色生成时设置。-1：无。原版从不设置。"
+    },
+    {
+      "Field": "guardAngle",
+      "Name": "防御角度",
+      "Description": "角色的防御角度（度），通过角色的防御getter读取。游戏原版为持盾者设置30–60。"
+    },
+    {
+      "Field": "slashGuardCutRate",
+      "Name": "护甲吸收修正因子百分比 - 切割",
+      "Description": "在阻挡斩击攻击时，添加到物理护盾吸收中的百分比。"
+    },
+    {
+      "Field": "blowGuardCutRate",
+      "Name": "护甲吸收修正值百分比 - 打击",
+      "Description": "防御打击攻击时，加到物理防御减伤率上的百分比。"
+    },
+    {
+      "Field": "thrustGuardCutRate",
+      "Name": "护甲吸收修正因子百分比 - 推力",
+      "Description": "在阻挡推力攻击时，添加到物理护盾吸收中的百分比。"
+    },
+    {
+      "Field": "lockGazePoint6",
+      "Name": "锁定注视点 - Dummy Poly ID [6]",
+      "Description": "用于锁定目标的虚拟多边形，位于摄像机视角6处（锁定目标虚拟多边形226）。-1：无。"
+    },
+    {
+      "Field": "normalChangeTexChrId",
+      "Name": "覆盖纹理角色ID",
+      "Description": "替换纹理角色ID，在角色生成时设置。-1：无。游戏原版用于共享纹理的模型变体。"
+    },
+    {
+      "Field": "dropType",
+      "Name": "掉落类型",
+      "Description": "死亡掉落显示方式：从尸体中掉落0个，作为可见物品掉落1个。在掉落创建时，通过物品搜索半径进行读取。"
+    },
+    {
+      "Field": "knockbackRate",
+      "Name": "受到击退%",
+      "Description": "角色碰撞处理中读取的反弹率（百分比），以数值/100表示。原版在少数行中使用50或100；其他情况使用0。"
+    },
+    {
+      "Field": "knockbackParamId",
+      "Name": "击退参数ID",
+      "Description": "用于此角色的反弹参数的行。原版始终使用0。"
+    },
+    {
+      "Field": "fallDamageDump",
+      "Name": "坠落伤害减免%",
+      "Description": "坠落伤害减免：坠落伤害 × (100 − 数值)/100。100：无坠落伤害。"
+    },
+    {
+      "Field": "staminaGuardDef",
+      "Name": "护甲增强",
+      "Description": "该角色的保护增益：减少其阻挡攻击时损失的精力。"
+    },
+    {
+      "Field": "resist_sleep",
+      "Name": "抗性 - 睡眠",
+      "Description": "睡眠抗性：进行效果所需的积累值，乘以SpEffect抗性率。原版中的999意味着实际上具有免疫能力。"
+    },
+    {
+      "Field": "resist_madness",
+      "Name": "抗性 - 发狂",
+      "Description": "发狂抗性：触发一次所需的累积量，乘以SpEffect抗性倍率。游戏原版中999表示实际上免疫。"
+    },
+    {
+      "Field": "sleepGuardResist",
+      "Name": "防御抗性 - 睡眠",
+      "Description": "当该角色守卫攻击时，其进入的睡眠积累百分比会被阻挡。"
+    },
+    {
+      "Field": "madnessGuardResist",
+      "Name": "防御抗性 - 发狂",
+      "Description": "该角色在防御攻击时，进入的发狂状态积累百分比。"
+    },
+    {
+      "Field": "lockGazePoint7",
+      "Name": "锁定注视点 - Dummy Poly ID [7]",
+      "Description": "用于锁定点的虚拟多边形，摄像机注视的位置为锁定点7（锁定虚拟多边形227）。-1：无。"
+    },
+    {
+      "Field": "mpRecoverBaseVel",
+      "Name": "FP恢复",
+      "Description": "似乎未被游戏使用。游戏原版在大多数行设置为10。"
+    },
+    {
+      "Field": "flickDamageCutRate",
+      "Name": "武器弹开减伤率",
+      "Description": "当此角色击退攻击时，伤害减少百分比：伤害 × (1 − 数值/100)。"
+    },
+    {
+      "Field": "defaultLodParamId",
+      "Name": "默认LOD参数ID",
+      "Description": "角色的默认LOD设置。0或更低：使用游戏的默认设置。"
+    },
+    {
+      "Field": "drawType",
+      "Name": "绘制类型",
+      "Description": "绘制类型，在角色模型设置完成后读取。原版始终使用0。"
+    },
+    {
+      "Field": "npcType",
+      "Name": "NPC类型",
+      "Description": "地图放置保留默认敌人类型时使用的角色类型：0保留敌人类型；1和2选择另外两种角色类型（游戏原版对部分头目和NPC使用1，例如蕾娜菈和布莱泽）。"
+    },
+    {
+      "Field": "teamType",
+      "Name": "队伍类型",
+      "Description": "角色的团队：决定它可以攻击和瞄准谁。如果没有行，默认为6。"
+    },
+    {
+      "Field": "moveType",
+      "Name": "移动类型",
+      "Description": "移动方式；改变角色的控制和移动方式。"
+    },
+    {
+      "Field": "lockDist",
+      "Name": "锁定距离",
+      "Description": "锁定该角色时使用的锁定距离（米）。"
+    },
+    {
+      "Field": "materialSe_Weak1",
+      "Name": "弱点 - 音效材质",
+      "Description": "弱点（槽位1）的受击音效材质。没有对应行时默认为139。"
+    },
+    {
+      "Field": "materialSfx_Weak1",
+      "Name": "弱点 - 特效材质",
+      "Description": "弱点（插槽1）的打击效果材质。如果没有行，默认为139。"
+    },
+    {
+      "Field": "partsDamageType",
+      "Name": "部位伤害 - 攻击类型",
+      "Description": "哪些攻击使用部分伤害率：0表示仅允许造成部分伤害的攻击（例如用于头部攻击的箭矢），1表示所有攻击。如果没有这两种情况，部分伤害率将被忽略。"
+    },
+    {
+      "Field": "vowType",
+      "Name": "誓约类型",
+      "Description": "角色的契约类型，映射到游戏中使用的契约。原版仅对商人设置为1。"
+    },
+    {
+      "Field": "guardLevel",
+      "Name": "防御等级",
+      "Description": "防御等级：决定此角色格挡时播放哪种防御反应。"
+    },
+    {
+      "Field": "burnSfxType",
+      "Name": "燃烧特效类型",
+      "Description": "燃烧效果类型：0 普通，1 尸体。"
+    },
+    {
+      "Field": "poisonGuardResist",
+      "Name": "防御抗性 - 中毒",
+      "Description": "当这个角色防御攻击时，进入的中毒积累百分比会有所减少。"
+    },
+    {
+      "Field": "diseaseGuardResist",
+      "Name": "防御抗性 - 猩红腐败",
+      "Description": "该角色在防御攻击时，进入的猩红腐败量百分比。"
+    },
+    {
+      "Field": "bloodGuardResist",
+      "Name": "防御抗性 - 出血",
+      "Description": "此角色防御攻击时抵挡的所受失血累积量百分比。"
+    },
+    {
+      "Field": "curseGuardResist",
+      "Name": "防御抗性 - 死亡咒死",
+      "Description": "当这个角色防御攻击时，进入的死亡枯萎物堆积量所占的百分比。"
+    },
+    {
+      "Field": "parryAttack",
+      "Name": "招架攻击力",
+      "Description": "当此角色进行格挡时使用的格挡力。原版始终使用0。"
+    },
+    {
+      "Field": "parryDefence",
+      "Name": "招架防御力",
+      "Description": "当此角色被格挡时，使用格挡抵抗。原版始终使用0。"
+    },
+    {
+      "Field": "sfxSize",
+      "Name": "特效大小",
+      "Description": "用于选择受击和异常状态特效的尺寸类别：0普通，1大型，2中型。"
+    },
+    {
+      "Field": "pushOutCamRegionRadius",
+      "Name": "推出相机区域半径",
+      "Description": "将相机从该角色推开的距离（米）。"
+    },
+    {
+      "Field": "hitStopType",
+      "Name": "命中停顿类型",
+      "Description": "当此角色被击中时，停止攻击的处理方式：0、1或2，选择不同的停止攻击设置。原版对大型BOSS使用2。"
+    },
+    {
+      "Field": "ladderEndChkOffsetTop",
+      "Name": "梯子末端检查偏移 顶部",
+      "Description": "角色攀爬梯子时，顶部梯子端检查的偏移量。"
+    },
+    {
+      "Field": "ladderEndChkOffsetLow",
+      "Name": "梯子末端检查偏移 底部",
+      "Description": "角色攀爬梯子时，梯子底端检查的偏移。"
+    },
+    {
+      "Field": "useRagdollCamHit",
+      "Name": "使用布娃娃相机命中",
+      "Description": "相机与这个角色的布娃娃发生碰撞。"
+    },
+    {
+      "Field": "disableClothRigidHit",
+      "Name": "禁用布料刚性命中",
+      "Description": "游戏中似乎未使用。原版设置为大约300行。"
+    },
+    {
+      "Field": "useUndulationAddAnimFB",
+      "Name": "使用波动附加动画",
+      "Description": "当角色跟随地面的坡度时，播放添加的前进/后退斜坡动画。"
+    },
+    {
+      "Field": "isWeakA",
+      "Name": "弱点类型A",
+      "Description": "将角色标记为弱点类型A：武器对类型A的伤害率会使其造成的伤害增加。"
+    },
+    {
+      "Field": "isGhost",
+      "Name": "是否为幽灵",
+      "Description": "将角色标记为幽灵。原版从不设置此标记。"
+    },
+    {
+      "Field": "isNoDamageMotion",
+      "Name": "是否为无伤害动作",
+      "Description": "当受到伤害值为0时，该角色不会播放任何伤害动画。"
+    },
+    {
+      "Field": "isUnduration",
+      "Name": "是否为波动",
+      "Description": "使角色前后倾斜以贴合地面坡度（受起伏限制和增益控制）。"
+    },
+    {
+      "Field": "isChangeWanderGhost",
+      "Name": "是否为流浪鬼魂",
+      "Description": "使角色成为游荡的幽灵（幻影类型），并使用幽灵模型ID作为其模型。游荡的幽灵幻影ID≥0具有相同的效果。"
+    },
+    {
+      "Field": "modelDispMask0",
+      "Name": "模型显示遮罩 [0]",
+      "Description": "显示使用显示掩码0的模型部件。"
+    },
+    {
+      "Field": "modelDispMask1",
+      "Name": "模型显示遮罩 [1]",
+      "Description": "显示使用显示掩码1的模型部件。"
+    },
+    {
+      "Field": "modelDispMask2",
+      "Name": "模型显示遮罩 [2]",
+      "Description": "显示使用显示遮罩2的模型部件。"
+    },
+    {
+      "Field": "modelDispMask3",
+      "Name": "模型显示遮罩 [3]",
+      "Description": "显示使用显示遮罩3的模型部件。"
+    },
+    {
+      "Field": "modelDispMask4",
+      "Name": "模型显示遮罩 [4]",
+      "Description": "显示使用显示掩码4的模型部件。"
+    },
+    {
+      "Field": "modelDispMask5",
+      "Name": "模型显示遮罩 [5]",
+      "Description": "显示使用显示掩码5的模型部件。"
+    },
+    {
+      "Field": "modelDispMask6",
+      "Name": "模型显示遮罩 [6]",
+      "Description": "显示使用显示遮罩6的模型部件。"
+    },
+    {
+      "Field": "modelDispMask7",
+      "Name": "模型显示遮罩 [7]",
+      "Description": "显示使用显示掩码7的模型部件。"
+    },
+    {
+      "Field": "modelDispMask8",
+      "Name": "模型显示遮罩 [8]",
+      "Description": "显示使用显示掩码8的模型部件。"
+    },
+    {
+      "Field": "modelDispMask9",
+      "Name": "模型显示遮罩 [9]",
+      "Description": "显示使用显示掩码9的模型部件。"
+    },
+    {
+      "Field": "modelDispMask10",
+      "Name": "模型显示遮罩 [10]",
+      "Description": "显示使用显示遮罩10的模型部件。"
+    },
+    {
+      "Field": "modelDispMask11",
+      "Name": "模型显示遮罩 [11]",
+      "Description": "显示使用显示掩码11的模型部件。"
+    },
+    {
+      "Field": "modelDispMask12",
+      "Name": "模型显示遮罩 [12]",
+      "Description": "显示使用显示掩码12的模型部件。"
+    },
+    {
+      "Field": "modelDispMask13",
+      "Name": "模型显示遮罩 [13]",
+      "Description": "显示使用显示掩码13的模型部件。"
+    },
+    {
+      "Field": "modelDispMask14",
+      "Name": "模型显示遮罩 [14]",
+      "Description": "显示使用显示遮罩14的模型部件。"
+    },
+    {
+      "Field": "modelDispMask15",
+      "Name": "模型显示遮罩 [15]",
+      "Description": "显示使用显示掩码15的模型部件。"
+    },
+    {
+      "Field": "isEnableNeckTurn",
+      "Name": "是否启用颈部转动",
+      "Description": "启用模型的颈部旋转（头部跟踪）设置。"
+    },
+    {
+      "Field": "disableRespawn",
+      "Name": "休息时禁用重生",
+      "Description": "当玩家休息时，该角色不会重生。"
+    },
+    {
+      "Field": "isMoveAnimWait",
+      "Name": "播放移动动画直到结束",
+      "Description": "似乎未被游戏使用。游戏原版从未设置。"
+    },
+    {
+      "Field": "isCrowd",
+      "Name": "人群中减少处理负载",
+      "Description": "作为人群角色传递给物理系统（处理成本更低）。原版从未设置它。"
+    },
+    {
+      "Field": "isWeakB",
+      "Name": "弱点类型B",
+      "Description": "将角色标记为弱点类型B：武器对类型B的伤害率会使其造成的伤害增加。"
+    },
+    {
+      "Field": "isWeakC",
+      "Name": "弱点类型C",
+      "Description": "将角色标记为弱点类型C：武器对类型C的伤害率会使其造成的伤害增加。"
+    },
+    {
+      "Field": "isWeakD",
+      "Name": "弱点类型D",
+      "Description": "将角色标记为弱点类型D：武器对类型D的伤害率会使其造成的伤害增加。"
+    },
+    {
+      "Field": "doesAlwaysUseSpecialTurn",
+      "Name": "始终使用特殊转向",
+      "Description": "似乎未被游戏使用。游戏原版在约1000行上设置。"
+    },
+    {
+      "Field": "isRideAtkTarget",
+      "Name": "是否为骑乘攻击目标",
+      "Description": "该角色可以被骑乘的特殊攻击击中。"
+    },
+    {
+      "Field": "isEnableStepDispInterpolate",
+      "Name": "启用台阶显示插值",
+      "Description": "当角色上下步时，平滑处理模型的显示（参见插值时间和触发值）。"
+    },
+    {
+      "Field": "isStealthTarget",
+      "Name": "是否为潜行攻击目标",
+      "Description": "该角色可以成为隐秘攻击的目标。默认开启。"
+    },
+    {
+      "Field": "disableInitializeDead",
+      "Name": "禁用初始死亡",
+      "Description": "地图加载时若角色已经死亡，则不会将其作为尸体放置。"
+    },
+    {
+      "Field": "isHitRumble",
+      "Name": "是否为命中震动",
+      "Description": "当这个角色被击中时，控制器会发出嗡嗡声。"
+    },
+    {
+      "Field": "isSmoothTurn",
+      "Name": "使用平滑转向",
+      "Description": "游戏中似乎未使用。默认状态。"
+    },
+    {
+      "Field": "isWeakE",
+      "Name": "弱点类型E",
+      "Description": "将角色标记为弱点类型 E：武器的对类型 E 伤害倍率会乘算到该角色受到的伤害中。游戏原版从未设置此项。"
+    },
+    {
+      "Field": "isWeakF",
+      "Name": "弱点类型F",
+      "Description": "将角色标记为弱点类型F：针对类型F的武器伤害率会使其造成的伤害增加。原版中从未设置此选项。"
+    },
+    {
+      "Field": "modelDispMask16",
+      "Name": "模型显示遮罩 [16]",
+      "Description": "显示使用显示掩码16的模型部件。"
+    },
+    {
+      "Field": "modelDispMask17",
+      "Name": "模型显示遮罩 [17]",
+      "Description": "显示使用显示遮罩 17 的模型部件。"
+    },
+    {
+      "Field": "modelDispMask18",
+      "Name": "模型显示遮罩 [18]",
+      "Description": "显示使用显示遮罩18的模型部件。"
+    },
+    {
+      "Field": "modelDispMask19",
+      "Name": "模型显示遮罩 [19]",
+      "Description": "显示使用显示遮罩19的模型部件。"
+    },
+    {
+      "Field": "modelDispMask20",
+      "Name": "模型显示遮罩 [20]",
+      "Description": "显示使用显示掩码20的模型部件。"
+    },
+    {
+      "Field": "modelDispMask21",
+      "Name": "模型显示遮罩 [21]",
+      "Description": "显示使用显示遮罩 21 的模型部件。"
+    },
+    {
+      "Field": "modelDispMask22",
+      "Name": "模型显示遮罩 [22]",
+      "Description": "显示使用显示掩码22的模型部件。"
+    },
+    {
+      "Field": "modelDispMask23",
+      "Name": "模型显示遮罩 [23]",
+      "Description": "显示使用显示掩码23的模型部件。"
+    },
+    {
+      "Field": "modelDispMask24",
+      "Name": "模型显示遮罩 [24]",
+      "Description": "显示使用显示遮罩24的模型部件。"
+    },
+    {
+      "Field": "modelDispMask25",
+      "Name": "模型显示遮罩 [25]",
+      "Description": "显示使用显示遮罩 25 的模型部件。"
+    },
+    {
+      "Field": "modelDispMask26",
+      "Name": "模型显示遮罩 [26]",
+      "Description": "显示使用显示掩码26的模型部件。"
+    },
+    {
+      "Field": "modelDispMask27",
+      "Name": "模型显示遮罩 [27]",
+      "Description": "显示使用显示掩码27的模型部件。"
+    },
+    {
+      "Field": "modelDispMask28",
+      "Name": "模型显示遮罩 [28]",
+      "Description": "显示使用显示掩码28的模型部件。"
+    },
+    {
+      "Field": "modelDispMask29",
+      "Name": "模型显示遮罩 [29]",
+      "Description": "显示使用显示遮罩 29 的模型部件。"
+    },
+    {
+      "Field": "modelDispMask30",
+      "Name": "模型显示遮罩 [30]",
+      "Description": "显示使用显示掩码30的模型部件。"
+    },
+    {
+      "Field": "modelDispMask31",
+      "Name": "模型显示遮罩 [31]",
+      "Description": "显示使用显示掩码31的模型部件。"
+    },
+    {
+      "Field": "itemSearchRadius",
+      "Name": "道具拾取半径",
+      "Description": "创建死亡掉落时传递的半径，以及掉落类型。原版始终使用0。"
+    },
+    {
+      "Field": "chrHitHeight",
+      "Name": "角色胶囊高度",
+      "Description": "用于与其他角色碰撞的胶囊体高度（米）。"
+    },
+    {
+      "Field": "chrHitRadius",
+      "Name": "角色胶囊半径",
+      "Description": "用于与其他角色碰撞的胶囊半径（米）。"
+    },
+    {
+      "Field": "specialTurnType",
+      "Name": "特殊转向类型",
+      "Description": "特殊回合类型。其效果无法追踪。原版对狼型敌人使用1和2。"
+    },
+    {
+      "Field": "isSoulGetByBoss",
+      "Name": "头目卢恩奖",
+      "Description": "将该角色的卢恩计入击败 Boss 的卢恩奖励。"
+    },
+    {
+      "Field": "isBulletOwner_byObject",
+      "Name": "是否为子弹所有者 - 按物体",
+      "Description": "该角色发射的子弹被视为由物体（资源）发射造成的伤害。"
+    },
+    {
+      "Field": "isUseLowHitFootIk",
+      "Name": "对低命中使用脚部IK过滤器",
+      "Description": "使用脚部IK过滤器来处理低命中率。"
+    },
+    {
+      "Field": "isCalculatePvPDamage",
+      "Name": "使用PvP伤害修正",
+      "Description": "涉及此角色的伤害遵循玩家对玩家伤害规则。原版将其设置为适用于类似玩家的非玩家角色和骨灰召唤。"
+    },
+    {
+      "Field": "isHostSyncChr",
+      "Name": "是否与主机世界同步",
+      "Description": "该角色与主机世界同步，且只能在主机世界中激活。"
+    },
+    {
+      "Field": "isSkipWeakDamageAnim",
+      "Name": "跳过弱点伤害动画",
+      "Description": "跳过弱点伤害动画。"
+    },
+    {
+      "Field": "isKeepHitOnRide",
+      "Name": "骑乘时保持胶囊",
+      "Description": "在骑乘这个角色时，会保留骑手的碰撞效果。"
+    },
+    {
+      "Field": "isSpCollide",
+      "Name": "是否为特殊碰撞体",
+      "Description": "作为特殊碰撞器传递给了物理系统。原版从未设置它。"
+    },
+    {
+      "Field": "def_dark",
+      "Name": "防御力 - 圣",
+      "Description": "圣属性防御力，计算时乘以 SpEffect 防御倍率并加上加成。游戏原版始终使用 100。"
+    },
+    {
+      "Field": "threatLv",
+      "Name": "威胁等级",
+      "Description": "角色的威胁等级，通过其获取器读取（默认值为1）。召唤和盟友的原版值为0。"
+    },
+    {
+      "Field": "specialTurnDistanceThreshold",
+      "Name": "特殊转向距离阈值",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "autoFootEffectSfxId",
+      "Name": "自动脚部效果 - 特效ID",
+      "Description": "自动脚步效果使用的脚步痕迹效果参数：很可能是读取地板材质的FootSfxParam列（Foot Effect [NN]）。原版使用0-4，这些列填充了原版的FootSfxParam值。-1：无。"
+    },
+    {
+      "Field": "materialSe1",
+      "Name": "受损 - 音效材质 [1]",
+      "Description": "角色受到伤害时的命中音效材质（槽位 1）。没有对应行时默认为 139。"
+    },
+    {
+      "Field": "materialSfx1",
+      "Name": "受损 - 特效材质 [1]",
+      "Description": "角色受到伤害时，影响效果材质（位置1）。如果没有行，默认为139。"
+    },
+    {
+      "Field": "materialSe_Weak2",
+      "Name": "弱点 - 音效材质 [2]",
+      "Description": "击中弱点（插槽2）的声音素材。如果没有行，默认为139。"
+    },
+    {
+      "Field": "materialSfx_Weak2",
+      "Name": "弱点 - 特效材质 [2]",
+      "Description": "弱点（插槽2）的打击效果材质。如果没有行，默认为139。"
+    },
+    {
+      "Field": "materialSe2",
+      "Name": "受损 - 音效材质 [2]",
+      "Description": "角色受到伤害时的命中音效材质（槽位 2）。没有对应行时默认为 139。"
+    },
+    {
+      "Field": "materialSfx2",
+      "Name": "受损 - 特效材质 [2]",
+      "Description": "角色受到伤害时，影响效果材质（插槽2）。如果没有行，默认为139。"
+    },
+    {
+      "Field": "spEffectID8",
+      "Name": "特殊效果ID [8]",
+      "Description": "居民SpEffect槽位8，在角色存活期间应用。0或-1：无。"
+    },
+    {
+      "Field": "spEffectID9",
+      "Name": "特殊效果ID [9]",
+      "Description": "居民SpEffect槽9，在角色存活时应用。0或-1：无。"
+    },
+    {
+      "Field": "spEffectID10",
+      "Name": "特殊效果ID [10]",
+      "Description": "常驻 SpEffect 槽位 10，在角色存活期间生效。0 或 -1：无。"
+    },
+    {
+      "Field": "spEffectID11",
+      "Name": "特殊效果ID [11]",
+      "Description": "居民SpEffect槽位11，在角色存活时应用。0或-1：无。"
+    },
+    {
+      "Field": "spEffectID12",
+      "Name": "特殊效果ID [12]",
+      "Description": "居民SpEffect槽位12，在角色存活期间应用。0或-1：无。"
+    },
+    {
+      "Field": "spEffectID13",
+      "Name": "特殊效果ID [13]",
+      "Description": "居民SpEffect槽13，在角色存活期间应用。0或-1：无。"
+    },
+    {
+      "Field": "spEffectID14",
+      "Name": "特殊效果ID [14]",
+      "Description": "常驻 SpEffect 槽位 14，在角色存活期间生效。0 或 -1：无。"
+    },
+    {
+      "Field": "spEffectID15",
+      "Name": "特殊效果ID [15]",
+      "Description": "居民SpEffect槽15，在角色存活期间应用。0或-1：无。"
+    },
+    {
+      "Field": "autoFootEffectDecalBaseId1",
+      "Name": "自动脚部效果 - 贴花基础ID [1]",
+      "Description": "自动脚步效果使用的足迹贴图基础ID 1；添加了地板材质。-1：无。"
+    },
+    {
+      "Field": "toughness",
+      "Name": "韧性",
+      "Description": "角色的韧性，通过其韧性处理方式来解读。原版中，装甲士兵使用35，其余行使用0。"
+    },
+    {
+      "Field": "toughnessRecoverCorrection",
+      "Name": "韧性修正",
+      "Description": "韧性恢复修正值，韧性处理按（1 + 数值）应用。"
+    },
+    {
+      "Field": "neutralDamageCutRate",
+      "Name": "伤害率 - 标准",
+      "Description": "标准物理伤害加成倍数。1：正常；超过1时角色对该伤害较弱。"
+    },
+    {
+      "Field": "slashDamageCutRate",
+      "Name": "伤害率 - 切割",
+      "Description": "角色受到斩击伤害的倍率。1：正常；大于 1 时角色弱斩击。"
+    },
+    {
+      "Field": "blowDamageCutRate",
+      "Name": "伤害率 - 打击",
+      "Description": "受到的攻击伤害加成。1：正常；超过1时角色对该伤害有弱化效果。"
+    },
+    {
+      "Field": "thrustDamageCutRate",
+      "Name": "伤害率 - 突刺",
+      "Description": "角色受到突刺伤害的倍率。1：正常；大于 1 时角色弱突刺。"
+    },
+    {
+      "Field": "magicDamageCutRate",
+      "Name": "伤害率 - 魔法",
+      "Description": "魔法伤害减免的乘数。1：正常。"
+    },
+    {
+      "Field": "fireDamageCutRate",
+      "Name": "伤害率 - 火焰",
+      "Description": "角色受到火属性伤害的倍率。1：正常。"
+    },
+    {
+      "Field": "thunderDamageCutRate",
+      "Name": "伤害率 - 闪电",
+      "Description": "闪电伤害加成倍数。1：正常。"
+    },
+    {
+      "Field": "darkDamageCutRate",
+      "Name": "伤害率 - 神圣",
+      "Description": "角色受到圣属性伤害的倍率。1：正常。"
+    },
+    {
+      "Field": "darkGuardCutRate",
+      "Name": "防御减伤率% - 圣",
+      "Description": "当这个角色守卫时，神圣伤害被阻挡的比例。"
+    },
+    {
+      "Field": "clothUpdateOffset",
+      "Name": "布料更新偏移",
+      "Description": "布料更新优先级偏移（米）。"
+    },
+    {
+      "Field": "npcPlayerWeightType",
+      "Name": "NPC玩家重量类型",
+      "Description": "用于此NPC玩家移动和滚动的装备负载类。"
+    },
+    {
+      "Field": "normalChangeModelId",
+      "Name": "替换变化 - 模型ID",
+      "Description": "角色生成时设置的替换模型 ID。-1：无。游戏原版从未设置此项。"
+    },
+    {
+      "Field": "normalChangeAnimChrId",
+      "Name": "替换变化 - 动画角色ID",
+      "Description": "使用此角色ID在角色出现时设置的动画效果。-1：无。"
+    },
+    {
+      "Field": "paintRenderTargetSize",
+      "Name": "涂装渲染目标大小",
+      "Description": "用于绘制角色上血迹、污渍等效果的渲染目标的大小（像素）。"
+    },
+    {
+      "Field": "resistCorrectId_disease",
+      "Name": "抗性修正 - 猩红腐败",
+      "Description": "在每次Scarlet Rot触发后使用的ResistCorrectParam行，用于改变抗性，依据迄今为止的触发次数。0或-1：无。"
+    },
+    {
+      "Field": "phantomShaderId",
+      "Name": "幻影着色器ID",
+      "Description": "似乎未被游戏使用。游戏原版在两个梅琳娜对应的行中将其设为 80。"
+    },
+    {
+      "Field": "multiPlayCorrectionParamId",
+      "Name": "多人修正参数ID",
+      "Description": "用于调整多人游戏中的角色缩放的多人修正参数行。"
+    },
+    {
+      "Field": "maxAnklePitchAngle",
+      "Name": "脚部IK脚踝俯仰限制角度",
+      "Description": "脚部的IK：最大踝关节倾斜角度（度）。-1：无限制。"
+    },
+    {
+      "Field": "resist_freeze",
+      "Name": "抗性 - 冻伤",
+      "Description": "冻伤抗性：所需积累值用于触发效果，为SpEffect抗率的倍数。原版中的999意味着实际上具有免疫能力。"
+    },
+    {
+      "Field": "freezeGuardResist",
+      "Name": "防御抗性 - 冻伤",
+      "Description": "角色防御攻击时，可阻挡的冻伤累积量占攻击附带冻伤累积量的百分比。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "spEffectDamageCorrectRate",
+      "Name": "SpEffect伤害百分比",
+      "Description": "应用于被标记为使用的SpEffects造成的伤害的百分比。原版在某些头目角色上会降低该百分比（例如50或35）。"
+    },
+    {
+      "Field": "lockCameraParamId",
+      "Name": "锁定相机参数ID",
+      "Description": "玩家锁定此角色时使用的 LockCamParam 行。角色运行时设置的锁定相机优先于此项。以此角色为目标时，其锁定保持时间也会替换默认值。-1：无。"
+    },
+    {
+      "Field": "spEffectID16",
+      "Name": "特殊效果ID [16]",
+      "Description": "居民SpEffect槽16，在角色存活期间应用。0或-1：无。"
+    },
+    {
+      "Field": "spEffectID17",
+      "Name": "特殊效果ID [17]",
+      "Description": "居民SpEffect槽17，在角色存活期间应用。0或-1：无。"
+    },
+    {
+      "Field": "spEffectID18",
+      "Name": "特殊效果ID [18]",
+      "Description": "居民SpEffect槽位18，在角色存活期间应用。0或-1：无。"
+    },
+    {
+      "Field": "spEffectID19",
+      "Name": "特殊效果ID [19]",
+      "Description": "常驻 SpEffect 槽位 19，在角色存活期间生效。0 或 -1：无。"
+    },
+    {
+      "Field": "spEffectID20",
+      "Name": "特殊效果ID [20]",
+      "Description": "居民SpEffect槽位20，在角色存活期间应用。0或-1：无。"
+    },
+    {
+      "Field": "spEffectID21",
+      "Name": "特殊效果ID [21]",
+      "Description": "居民SpEffect槽位21，在角色存活期间应用。0或-1：无。"
+    },
+    {
+      "Field": "spEffectID22",
+      "Name": "特殊效果ID [22]",
+      "Description": "居民SpEffect槽位22，在角色存活时应用。0或-1：无。"
+    },
+    {
+      "Field": "spEffectID23",
+      "Name": "特殊效果ID [23]",
+      "Description": "常驻 SpEffect 槽位 23，在角色存活期间生效。0 或 -1：无。"
+    },
+    {
+      "Field": "spEffectID24",
+      "Name": "特殊效果ID [24]",
+      "Description": "居民SpEffect槽位24，在角色存活期间应用。0或-1：无。"
+    },
+    {
+      "Field": "spEffectID25",
+      "Name": "特殊效果ID [25]",
+      "Description": "居民SpEffect槽位25，在角色存活期间应用。0或-1：无。"
+    },
+    {
+      "Field": "spEffectID26",
+      "Name": "特殊效果ID [26]",
+      "Description": "居民SpEffect槽26，在角色存活期间应用。0或-1：无。"
+    },
+    {
+      "Field": "spEffectID27",
+      "Name": "特殊效果ID [27]",
+      "Description": "常驻 SpEffect 槽位 27，在角色存活期间生效。0 或 -1：无。"
+    },
+    {
+      "Field": "spEffectID28",
+      "Name": "特殊效果ID [28]",
+      "Description": "居民SpEffect槽位28，在角色存活期间应用。0或-1：无。"
+    },
+    {
+      "Field": "spEffectID29",
+      "Name": "特殊效果ID [29]",
+      "Description": "居民SpEffect槽29，在角色存活期间应用。0或-1：无。"
+    },
+    {
+      "Field": "spEffectID30",
+      "Name": "特殊效果ID [30]",
+      "Description": "居民SpEffect槽位为30，在角色存活期间应用。0或-1：无。"
+    },
+    {
+      "Field": "spEffectID31",
+      "Name": "特殊效果ID [31]",
+      "Description": "常驻 SpEffect 槽位 31，在角色存活期间生效。0 或 -1：无。"
+    },
+    {
+      "Field": "disableLockOnAng",
+      "Name": "禁用锁定角度",
+      "Description": "圆锥体在角色下方的角度（度），在该角度下无法锁定。0：无。"
+    },
+    {
+      "Field": "clothOffLodLevel",
+      "Name": "禁用布料处理的LOD等级",
+      "Description": "关闭布料模拟的LOD等级。-1：从不。"
+    },
+    {
+      "Field": "isUseFootIKNormalByUnduration",
+      "Name": "对波动角色使用脚部IK",
+      "Description": "使用脚部的IK结果来跟随地面的坡度。"
+    },
+    {
+      "Field": "attachHitInitializeDead",
+      "Name": "死亡时附着地面",
+      "Description": "角色以尸体形式放置时，将碰撞胶囊体贴到地面。"
+    },
+    {
+      "Field": "excludeGroupRewardCheck",
+      "Name": "排除组奖励检查",
+      "Description": "当游戏检查整个团队是否被消灭以获得团队奖励时，该角色被忽略。"
+    },
+    {
+      "Field": "enableAILockDmyPoly_212",
+      "Name": "启用AI锁定Dummy Poly [212]",
+      "Description": "敌人可能会瞄准这个角色上的锁 dummy poly 212。默认开启。"
+    },
+    {
+      "Field": "enableAILockDmyPoly_213",
+      "Name": "启用AI锁定Dummy Poly [213]",
+      "Description": "敌人可能会瞄准这个角色上的锁 dummy poly 213。默认开启。"
+    },
+    {
+      "Field": "enableAILockDmyPoly_214",
+      "Name": "启用AI锁定Dummy Poly [214]",
+      "Description": "允许敌人瞄准此角色上的锁定 Dummy Poly 214。默认开启。"
+    },
+    {
+      "Field": "disableActivateOpen_xb1",
+      "Name": "禁用开放激活 - XB1",
+      "Description": "在开放区域地图中清除角色的激活状态（地图区域50–88）。原版从不设置此状态。"
+    },
+    {
+      "Field": "disableActivateLegacy_xb1",
+      "Name": "禁用旧版激活 - XB1",
+      "Description": "清除角色在开放区域范围外的地图中的激活状态。原版从不设置此状态。"
+    },
+    {
+      "Field": "estusFlaskRecoveryParamId",
+      "Name": "圣杯瓶恢复参数ID",
+      "Description": "当角色死亡时，检查了圣杯瓶 refill设置（HPEstusFlaskRecoveryParam行）；以下 refill 几率仅在此值为0或更高时才会被计算。-1：无。"
+    },
+    {
+      "Field": "roleNameId",
+      "Name": "角色名称ID",
+      "Description": "召唤此角色时显示的角色名称文本。-1：使用灵体的默认角色名称；0：不显示角色名称。"
+    },
+    {
+      "Field": "estusFlaskLotPoint",
+      "Name": "HP/FP圣杯瓶恢复几率",
+      "Description": "在10000次尝试中，只有一次可以在死亡时重新填充红色和蓝色药剂瓶。未命中次数会累积（参见未命中奖励）。原版从未设置此功能。"
+    },
+    {
+      "Field": "hpEstusFlaskLotPoint",
+      "Name": "HP圣杯瓶恢复几率",
+      "Description": "在10000次机会中，有1次可以在死亡时重新填充 Crimson 圣杯瓶，此外还有累积的未命中奖励。10000次：始终。"
+    },
+    {
+      "Field": "mpEstusFlaskLotPoint",
+      "Name": "FP圣杯瓶恢复几率",
+      "Description": "在10000次机会中，有1次可以在死亡时重新填充蔚蓝 圣杯瓶，此外还有累积的未命中奖励。10000次：始终。"
+    },
+    {
+      "Field": "estusFlaskRecovery_failedLotPointAdd",
+      "Name": "未命中HP/FP圣杯瓶恢复 - 奖励几率",
+      "Description": "每次未抽中后，都会提高共享的圣杯瓶补充概率（以 10000 为分母），直到成功补充。"
+    },
+    {
+      "Field": "hpEstusFlaskRecovery_failedLotPointAdd",
+      "Name": "未命中HP圣杯瓶恢复 - 奖励几率",
+      "Description": "每次失败（共10000次）后，都会增加一次加入深红 圣杯瓶的补充机会，直到成功补充为止。"
+    },
+    {
+      "Field": "mpEstusFlaskRecovery_failedLotPointAdd",
+      "Name": "未命中FP圣杯瓶恢复 - 奖励几率",
+      "Description": "每次失败（共10000次）后，会增加一次加入天蓝 圣杯瓶的补充机会，直到成功补充为止。"
+    },
+    {
+      "Field": "WanderGhostPhantomId",
+      "Name": "流浪鬼魂幻影ID",
+      "Description": "用于流浪幽灵外观的PhantomParam行。值为0或更高时，角色在生成时将成为流浪幽灵（幽灵类型）。-1：无。"
+    },
+    {
+      "Field": "hearingHeadSize",
+      "Name": "听觉头部大小",
+      "Description": "听觉检查使用此头部大小代替胶囊体。小于 0：使用胶囊体。游戏原版始终使用 -1。"
+    },
+    {
+      "Field": "SoundBankId",
+      "Name": "音效库ID",
+      "Description": "要加载的角色的声音库。-1：其自身角色ID的声音库。"
+    },
+    {
+      "Field": "forwardUndulationLimit",
+      "Name": "前后波动限制",
+      "Description": "沿地面坡度前进/后退的最大倾斜角度（度）。"
+    },
+    {
+      "Field": "sideUndulationLimit",
+      "Name": "左右波动限制",
+      "Description": "跟随地面坡度时的最大横向倾斜角度（度）。"
+    },
+    {
+      "Field": "deactiveMoveSpeed",
+      "Name": "小队 - 停用移动速度",
+      "Description": "角色已停用但仍作为队伍一员移动时的移动速度（米/秒）。"
+    },
+    {
+      "Field": "deactiveMoveDist",
+      "Name": "小队 - 停用距离",
+      "Description": "角色切换到停用移动时的距离（米）。"
+    },
+    {
+      "Field": "enableSoundObjDist",
+      "Name": "声源有效性 - 玩家距离",
+      "Description": "该角色的声音仅在玩家此距离范围内播放（米）。-1：任何距离。"
+    },
+    {
+      "Field": "undulationCorrectGain",
+      "Name": "波动角度修正",
+      "Description": "角色倾斜跟随地面坡度的速度。"
+    },
+    {
+      "Field": "autoFootEffectDecalBaseId2",
+      "Name": "自动脚部效果 - 贴花基础ID [2]",
+      "Description": "自动脚部效果使用的脚步贴花基础 ID 2。-1：无。"
+    },
+    {
+      "Field": "autoFootEffectDecalBaseId3",
+      "Name": "自动脚部效果 - 贴花基础ID [3]",
+      "Description": "自动脚步效果使用的足迹贴图基础ID 3。-1：无。"
+    },
+    {
+      "Field": "RetargetReferenceChrId",
+      "Name": "动作重定向参考角色ID",
+      "Description": "角色ID的动画被重新定位到该角色上，在角色生成时设置。-1：无。"
+    },
+    {
+      "Field": "SfxResBankId",
+      "Name": "特效资源库ID",
+      "Description": "将资源库加载到角色上。-1：其自身角色ID的资源库。"
+    },
+    {
+      "Field": "updateActivatePriolity",
+      "Name": "激活更新优先级",
+      "Description": "激活与更新优先级：数值越大，角色的更新等级越早降低。没有对应行时默认为 1.8。"
+    },
+    {
+      "Field": "chrNavimeshFlag_Alive",
+      "Name": "角色导航网格标志 - 存活",
+      "Description": "在角色存活期间，标记其所在导航网格上的角色集。"
+    },
+    {
+      "Field": "chrNavimeshFlag_Dead",
+      "Name": "角色导航网格标志 - 死亡",
+      "Description": "当角色死亡时，标记其所在导航网格上的角色集。"
+    },
+    {
+      "Field": "pad7",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "onAttackSpecialEffectSpecifiedExclude",
+      "Name": "攻击时施加特殊效果：排除目标敌人",
+      "Description": "不包括针对特定类型敌人的攻击SpEffects中的角色（原版：反不死生物效果）。"
+    },
+    {
+      "Field": "wheelRotType",
+      "Name": "车轮旋转类型",
+      "Description": "带有轮子的角色使用轮转类型（0 无）。"
+    },
+    {
+      "Field": "wheelRotRadius",
+      "Name": "车轮旋转半径",
+      "Description": "用于转动轮子的轮子半径（米）。"
+    },
+    {
+      "Field": "retargetMoveRate",
+      "Name": "重定向移动速率",
+      "Description": "将动画从另一个角色重定向时，根运动的倍率。"
+    },
+    {
+      "Field": "ladderWarpOffset",
+      "Name": "梯子 - 传送Z偏移",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "loadAssetId",
+      "Name": "加载资产ID",
+      "Description": "资产与角色一起加载，在角色生成时设置。-1：无。"
+    },
+    {
+      "Field": "overlapCameraDmypolyId",
+      "Name": "重叠相机 - Dummy Poly ID",
+      "Description": "游戏中似乎未使用。原版在一些大型怪物上设置为220或222。"
+    },
+    {
+      "Field": "residentMaterialExParamId00",
+      "Name": "材质额外参数ID [0]",
+      "Description": "角色存活期间应用于其材质的 MaterialExParam 行（槽位 0）。-1：无。"
+    },
+    {
+      "Field": "residentMaterialExParamId01",
+      "Name": "材质额外参数ID [1]",
+      "Description": "在角色存活期间应用于其材质的MaterialExParam行（插槽1）。-1：无。"
+    },
+    {
+      "Field": "residentMaterialExParamId02",
+      "Name": "材质额外参数ID [2]",
+      "Description": "在角色存活期间应用于其材质的MaterialExParam行（插槽2）。-1：无。"
+    },
+    {
+      "Field": "residentMaterialExParamId03",
+      "Name": "材质额外参数ID [3]",
+      "Description": "在角色存活期间应用于其材质的MaterialExParam行（插槽3）。-1：无。"
+    },
+    {
+      "Field": "residentMaterialExParamId04",
+      "Name": "材质额外参数ID [4]",
+      "Description": "角色存活期间应用于其材质的 MaterialExParam 行（槽位 4）。-1：无。"
+    },
+    {
+      "Field": "sleepCollectorItemLotId_enemy",
+      "Name": "睡眠收集 - 敌人掉落",
+      "Description": "当角色在睡眠状态下被收集时，敌人行数被滚动。优先于地图行数。-1：无。"
+    },
+    {
+      "Field": "sleepCollectorItemLotId_map",
+      "Name": "睡眠收集 - 地图掉落",
+      "Description": "当角色在睡眠状态下被拾取时抽取 ItemLotParam_map 行。仅在敌人批号为 -1 时使用。-1：无。"
+    },
+    {
+      "Field": "footIkErrorOnGain",
+      "Name": "脚部IK - 增益时误差",
+      "Description": "脚部IK：在应用过程中显示高度的修正增益。"
+    },
+    {
+      "Field": "footIkErrorOffGain",
+      "Name": "脚部IK - 关闭增益时误差",
+      "Description": "脚部 IK：显示高度修正解除时的增益。"
+    },
+    {
+      "Field": "SoundAddBankId",
+      "Name": "音效附加库ID",
+      "Description": "为角色加载了额外的声音库。-1或0：无。"
+    },
+    {
+      "Field": "materialVariationValue",
+      "Name": "材质变化值",
+      "Description": "将变化值与命中材质结合，以选择状态、伤害效果和声音变体。"
+    },
+    {
+      "Field": "materialVariationValue_Weak",
+      "Name": "弱点 - 材质变化值",
+      "Description": "将变化值与弱点命中材质结合，以选择状态、伤害效果和声音变体。"
+    },
+    {
+      "Field": "superArmorDurability",
+      "Name": "韧性",
+      "Description": "最大韧性值（额外加上 SpEffect 加成）。游戏原版约有 700 行使用 -1。"
+    },
+    {
+      "Field": "saRecoveryRate",
+      "Name": "恢复姿势速率",
+      "Description": "在恢复延迟后恢复韧性：约为价值×每秒45点，乘以SpEffect修正因子。原版默认0.29（约每秒13点）。"
+    },
+    {
+      "Field": "saGuardCutRate",
+      "Name": "防御减伤率% - 韧性伤害",
+      "Description": "当该角色守卫攻击时，阻挡的伤害（百分比）。原版：100：被守卫的攻击不造成任何阻挡伤害。"
+    },
+    {
+      "Field": "resistCorrectId_blood",
+      "Name": "抗性修正 - 出血",
+      "Description": "每次触发出血后，根据已累计的触发次数，使用此 ResistCorrectParam 行改变抗性。0 或 -1：无。"
+    },
+    {
+      "Field": "resistCorrectId_curse",
+      "Name": "抗性修正 - 死亡咒死",
+      "Description": "在每次死亡枯萎效果触发后使用的ResistCorrectParam行，用于更改抗性，依据迄今为止触发的数量。0或-1：无。"
+    },
+    {
+      "Field": "resistCorrectId_freeze",
+      "Name": "抗性修正 - 冻伤",
+      "Description": "在每次冻伤效果触发后使用的ResistCorrectParam行，用于更改抗性，依据迄今为止触发次数。0或-1：无。"
+    },
+    {
+      "Field": "resistCorrectId_sleep",
+      "Name": "抗性修正 - 睡眠",
+      "Description": "在每次Sleep proc之后使用的ResistCorrectParam行，用于根据迄今为止的proc次数改变抗性。0或-1：无。"
+    },
+    {
+      "Field": "resistCorrectId_madness",
+      "Name": "抗性修正 - 发狂",
+      "Description": "每次触发发狂后，根据已累计的触发次数，使用此 ResistCorrectParam 行改变抗性。0 或 -1：无。"
+    },
+    {
+      "Field": "chrDeadTutorialFlagId",
+      "Name": "角色死亡教程标志ID",
+      "Description": "当角色死亡时设置的事件标志，用于教程。0：无。"
+    },
+    {
+      "Field": "stepDispInterpolateTime",
+      "Name": "台阶显示插值时间",
+      "Description": "步骤显示平滑的持续时间（秒）。默认值为0.5。"
+    },
+    {
+      "Field": "stepDispInterpolateTriggerValue",
+      "Name": "台阶显示插值触发值",
+      "Description": "触发步骤显示平滑化的高度变化。默认值为0.6。"
+    },
+    {
+      "Field": "lockScoreOffset",
+      "Name": "锁定分数偏移",
+      "Description": "游戏选择锁定目标时，加到此角色的锁定分数上。正值会使其优先被选中。"
+    },
+    {
+      "Field": "pad12_old",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "dlcGameClearSpEffectID",
+      "Name": "DLC通关特殊效果ID",
+      "Description": "单独的单个槽位中持有居民效果，仅在游戏进度标志设置时生效。原版使用DLC缩放效果。-1：无。"
+    },
+    {
+      "Field": "pad12",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

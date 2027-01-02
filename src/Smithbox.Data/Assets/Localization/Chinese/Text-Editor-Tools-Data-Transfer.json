@@ -13,12 +13,36 @@
       "Text": "使用此部分导入JSON数据，将数据应用到当前项目。"
     },
     {
+      "Key": "TEXT_DataTransfer_Header_Import_Scope",
+      "Text": "范围"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Header_Import_Scope_TT",
+      "Text": "进口可以写入的位置。\n\n容器：所选容器内的所有匹配文本文件。\n文本文件：仅选择文本文件。\n选定条目：选定的文本文件及其所属条目组的其他文本文件。"
+    },
+    {
       "Key": "TEXT_DataTransfer_Header_Import_Type",
       "Text": "导入类型"
     },
     {
       "Key": "TEXT_DataTransfer_Header_Import_Type_TT",
-      "Text": ""
+      "Text": "导入条目如何应用。两种模式都不会移除条目。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Import_Mode_Append_Desc",
+      "Text": "添加 ID 不存在的条目。绝不会更改现有条目。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Import_Mode_Replace_Desc",
+      "Text": "添加缺失的条目并更新现有条目的文本。没有任何内容被移除。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Header_Import_Sources",
+      "Text": "导出的文本"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Header_Import_Sources_TT",
+      "Text": "将文件导出到项目的“Exported Text”文件夹以及你的导出文件夹中（在“Export”选项卡中设置），最新的文件优先导出。颜色为警告色的文件来自与所选语言不同的容器或语言。右键点击导出文件以执行更多操作。"
     },
     {
       "Key": "TEXT_DataTransfer_Header_Actions",
@@ -26,7 +50,15 @@
     },
     {
       "Key": "TEXT_DataTransfer_Header_Actions_TT",
-      "Text": ""
+      "Text": "按钮在存在所需的范围选择之前将被禁用。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Action_Import_Selected",
+      "Text": "导入选中项"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Action_Import_Selected_TT",
+      "Text": "导入上述列表中选定的导出内容。"
     },
     {
       "Key": "TEXT_DataTransfer_Action_Import_From_File",
@@ -37,16 +69,344 @@
       "Text": "从JSON文件导入文本。"
     },
     {
-      "Key": "TEXT_DataTransfer_Select_Text_JSON",
-      "Text": "选择文本JSON"
+      "Key": "TEXT_DataTransfer_Action_Import_From_Clipboard",
+      "Text": "从剪贴板导入"
     },
     {
-      "Key": "TEXT_DataTransfer_Invalid_Text_JSON",
-      "Text": "选择的文件无效。"
+      "Key": "TEXT_DataTransfer_Action_Import_From_Clipboard_TT",
+      "Text": "导入复制到剪贴板中的文本，例如通过“导出”选项卡中的“复制到剪贴板”功能，或作为文本共享。"
     },
     {
-      "Key": "TEXT_DataTransfer_",
-      "Text": ""
+      "Key": "TEXT_DataTransfer_Action_Refresh_Sources",
+      "Text": "刷新列表"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Action_Refresh_Sources_TT",
+      "Text": "重新读取导出文件夹，例如在向其中复制文件后。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Log_No_Source_Selected",
+      "Text": "未选择出口。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Header_Import",
+      "Text": "导入"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Header_Import_Container",
+      "Text": "容器"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Import_Container_TT",
+      "Text": "导入到所选容器内的所有匹配文本文件中。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Header_Import_Text_File",
+      "Text": "文本文件"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Import_Text_File_TT",
+      "Text": "仅导入到选定的文本文件中。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Header_Import_Text_Entry",
+      "Text": "文本输入"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Import_Text_Entry_TT",
+      "Text": "导入到选定的文本文件及其所属组的其他文本文件中。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Tab_Export",
+      "Text": "导出"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Export_Hint",
+      "Text": "将当前所选内容的文本导出到 JSON 文件，以便稍后导入此项目或其他项目。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Header_Export_Scope",
+      "Text": "范围"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Header_Export_Scope_TT",
+      "Text": "要导出什么。\n\n容器：所选容器中的每个文本文件。\n文本文件：选定的文本文件。\n选中的条目：选中的条目（以及它们的条目组，如果设置中启用了包含分组条目）。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Header_Export_Type",
+      "Text": "筛选器"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Header_Export_Type_TT",
+      "Text": "全部：范围内的每个条目。\n仅修改过：条目从原始版本更改或由项目添加。\n仅唯一：在普通版本中不存在的条目。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Header_Export_Directory",
+      "Text": "导出文件夹"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Header_Export_Directory_TT",
+      "Text": "从此面板和菜单导出的写入位置。留空则使用项目的 Exported Text 文件夹。此文件夹中的导出也会列出以供导入。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Export_Directory_Hint",
+      "Text": "项目的导出文本文件夹"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Export_Directory_Resolved",
+      "Text": "导出目的地为：{0}"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Action_Set_Export_Directory",
+      "Text": "浏览"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Action_Set_Export_Directory_TT",
+      "Text": "选择导出文件夹。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Action_Open_Export_Directory",
+      "Text": "打开文件夹"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Action_Open_Export_Directory_TT",
+      "Text": "在文件资源管理器中打开文件夹“exports”。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Action_Clear_Export_Directory",
+      "Text": "使用项目文件夹"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Action_Clear_Export_Directory_TT",
+      "Text": "清除导出文件夹，以便导出文件被放入项目的“导出文本”文件夹中。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Header_Export_Filename",
+      "Text": "导出文件名"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Header_Export_Filename_TT",
+      "Text": "导出文件的名称，不含 .json。留空则使用字段中显示的名称（容器、语言、ID 和筛选条件）。文件名中不能使用的字符会变为 _。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Action_Export",
+      "Text": "导出"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Action_Export_TT",
+      "Text": "将所选范围和过滤器导出到导出文件夹中的JSON文件。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Header_Output",
+      "Text": "导出输出"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Header_Output_TT",
+      "Text": "上次导出的内容。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Output_Truncated",
+      "Text": "\n... 还有 {0} 行。复制到剪贴板会复制全部内容，或者打开文件到导出文件夹中。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Action_Copy_To_Clipboard",
+      "Text": "复制到剪贴板"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Action_Copy_To_Clipboard_TT",
+      "Text": "将整个输出复制到剪贴板。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Dialog_Select_Export_Dest",
+      "Text": "选择导出目标"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Log_No_Container_Selected",
+      "Text": "未选择容器。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Log_Filename_Empty",
+      "Text": "文件名为空。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Log_No_Text_File_Selected",
+      "Text": "未选择文本文件。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Log_No_Text_Entry_Selected",
+      "Text": "未选择文本输入。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Log_Open_Directory_Failed",
+      "Text": "无法打开导出文件夹 {0}。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Menu_Header_Export",
+      "Text": "导出"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Menu_Header_Container",
+      "Text": "容器"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Menu_Header_Container_TT",
+      "Text": "导出所选容器，包括其所有文本文件及其条目。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Menu_Header_Text_File",
+      "Text": "文本文件"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Menu_Header_Text_File_TT",
+      "Text": "导出所选文本文件及其所有条目。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Menu_Header_Text_Entry",
+      "Text": "文本输入"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Menu_Header_Text_Entry_TT",
+      "Text": "导出所选条目。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Export_Selected_Container",
+      "Text": "导出容器"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Export_Selected_Text_File",
+      "Text": "导出文本文件"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Export_Selected_Text_Entry",
+      "Text": "导出文本输入"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Export_Modified_Text",
+      "Text": "导出修改过的文本"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Export_Modified_Text_TT",
+      "Text": "仅包括从原版更改或由项目添加的条目（及其文本文件）。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Export_Entry_Modified_Text_TT",
+      "Text": "仅包含与原版不同或由项目新增的所选条目。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Export_Unique_Text",
+      "Text": "导出唯一文本"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Export_Unique_Text_TT",
+      "Text": "仅包含在原始版本中不存在的条目（及其文本文件）。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Export_Entry_Unique_Text_TT",
+      "Text": "仅包含那些在原版中不存在的选定条目。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Column_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Column_Source",
+      "Text": "来源"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Column_Size",
+      "Text": "大小"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Column_Date",
+      "Text": "日期"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Column_Folder",
+      "Text": "文件夹"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Source_Unknown",
+      "Text": "未知"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Source_Mismatch_TT",
+      "Text": "从 {0} ({1}) 导出，但选定的容器是 {2} ({3})。\n\n它仍然可以导入：只有具有匹配ID和名称的文本文件才会被收录。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Size_Value",
+      "Text": "{0} 个文件，{1} 个条目"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Folder_Project",
+      "Text": "项目"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Folder_Custom",
+      "Text": "导出文件夹"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Action_Show_In_Folder",
+      "Text": "在文件夹中显示"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Action_Show_In_Folder_TT",
+      "Text": "在文件资源管理器中打开所选导出文件夹，并选择该文件。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Action_Rename_Export",
+      "Text": "重命名"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Action_Rename_Export_TT",
+      "Text": "重命名所选导出文件的名称（以及导入列表中显示的名称）。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Action_Archive_Export",
+      "Text": "移至归档"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Action_Archive_Export_TT",
+      "Text": "将选中的导出文件移动到其文件夹的“Archive”子文件夹中。它不会删除导入列表，但也不会删除任何内容：将其移回原处以便再次导入。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Rename_Popup",
+      "Text": "重新命名导出"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Rename_Empty",
+      "Text": "名称为空。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Rename_Invalid",
+      "Text": "名称包含不能用于文件名的字符。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Rename_Exists",
+      "Text": "名为{0}的导出文件已存在于此文件夹中。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Rename_Apply",
+      "Text": "重命名"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Rename_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Log_Renamed",
+      "Text": "将{0}重命名为{1}。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Log_Rename_Failed",
+      "Text": "无法重命名 {0}。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Log_Archived",
+      "Text": "已将 {0} 移至 {1}。"
+    },
+    {
+      "Key": "TEXT_DataTransfer_Log_Archive_Failed",
+      "Text": "无法将 {0} 移动到存档文件夹。"
     }
   ]
 }

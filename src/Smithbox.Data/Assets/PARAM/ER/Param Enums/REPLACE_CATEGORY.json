@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "REPLACE_CATEGORY"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "替换类别"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Replace by Level (2 Steps)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "按等级替换 (2 个阶段)"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Replace by Level (4 Steps)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "通过等级进行替换（4个步骤）"
         }
       ]
     }

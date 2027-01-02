@@ -1,0 +1,38 @@
+{
+  "Param": "KNOWLEDGE_LOADSCREEN_ITEM_PARAM_ST",
+  "Type": "KNOWLEDGE_LOADSCREEN_ITEM_PARAM_ST",
+  "Name": "KNOWLEDGE_LOADSCREEN_ITEM_PARAM_ST",
+  "Description": "加载画面提示。所有行（最多256行）会洗牌一次；每个加载画面按该顺序显示下一条符合条件的行，并循环使用。当行的解锁标志开启（或为0）且禁用标志关闭时，该行符合条件。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "在网络测试构建中遗漏了行。游戏中似乎未使用（设置为原版的行仍然显示）。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "unlockFlagId",
+      "Name": "解锁事件标志ID",
+      "Description": "此功能仅在此事件标志开启时显示。0：始终可用。原版中未使用（全部为0）。"
+    },
+    {
+      "Field": "invalidFlagId",
+      "Name": "禁用事件标志ID",
+      "Description": "当此事件标志开启时，提示不会显示；其优先级高于解锁标志。0：从未禁用。原版中未使用（全部为0）。"
+    },
+    {
+      "Field": "msgId",
+      "Name": "文本ID",
+      "Description": "加载标题中的提示标题ID及其加载文本中的ID（两者使用相同的ID）。"
+    }
+  ]
+}

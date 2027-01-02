@@ -905,7 +905,7 @@ public class MapListView : IActionEventHandler
             if (unloaded.Count > 0)
             {
                 // Load Map
-                if (ImGui.Selectable(unloaded.Count == 1 ? "Load Map" : LOC.Get("MAP_List_Load_Maps", unloaded.Count)))
+                if (ImGui.Selectable(unloaded.Count == 1 ? LOC.Get("MAP_List_Load_Map") : LOC.Get("MAP_List_Load_Maps", unloaded.Count)))
                 {
                     LoadMaps(unloaded, mapWrapper.Name);
                 }
@@ -1004,7 +1004,7 @@ public class MapListView : IActionEventHandler
 
                 if (overworld.Count > 0)
                 {
-                    if (ImGui.Selectable("Load Related Maps"))
+                    if (ImGui.Selectable(LOC.Get("MAP_List_Load_Related_Maps")))
                     {
                         LoadMaps(overworld, mapWrapper.Name);
 
@@ -1054,16 +1054,16 @@ public class MapListView : IActionEventHandler
             ImGui.Separator();
 
             // Utils: with several maps, one per line
-            if (ImGui.Selectable(targets.Count == 1 ? "Copy Map ID" : LOC.Get("MAP_List_Copy_Map_IDs", targets.Count)))
+            if (ImGui.Selectable(targets.Count == 1 ? LOC.Get("MAP_List_Copy_Map_ID") : LOC.Get("MAP_List_Copy_Map_IDs", targets.Count)))
             {
                 PlatformUtils.Instance.SetClipboardText(string.Join("\n", targets.Select(e => e.Name)));
             }
-            if (ImGui.Selectable(targets.Count == 1 ? "Copy Map Name" : LOC.Get("MAP_List_Copy_Map_Names", targets.Count)))
+            if (ImGui.Selectable(targets.Count == 1 ? LOC.Get("MAP_List_Copy_Map_Name") : LOC.Get("MAP_List_Copy_Map_Names", targets.Count)))
             {
                 var mapNames = targets.Select(e => AliasHelper.GetMapNameAlias(View.Project, e.Name));
                 PlatformUtils.Instance.SetClipboardText(string.Join("\n", mapNames));
             }
-            if (ImGui.Selectable("Add to Map Filter"))
+            if (ImGui.Selectable(LOC.Get("MAP_List_Add_To_Map_Filter")))
             {
                 foreach (var map in targets)
                 {

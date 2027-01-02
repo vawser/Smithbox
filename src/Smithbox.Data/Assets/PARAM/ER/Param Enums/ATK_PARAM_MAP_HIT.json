@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ATK_PARAM_MAP_HIT"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "攻击参数地图命中"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Normal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "普通"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Precision"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "精确"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Not on the map"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "不在地图上"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Normal (Same as 0)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "正常（与0相同）"
         }
       ]
     }

@@ -1,0 +1,1020 @@
+{
+  "Entries": [
+    {
+      "Key": "SOUND_Editor_Stub",
+      "Text": "声音编辑器"
+    },
+    {
+      "Key": "SOUND_Window_Banks",
+      "Text": "银行"
+    },
+    {
+      "Key": "SOUND_Window_Sounds",
+      "Text": "听起来"
+    },
+    {
+      "Key": "SOUND_Window_Properties",
+      "Text": "属性"
+    },
+    {
+      "Key": "SOUND_Window_Player",
+      "Text": "玩家"
+    },
+    {
+      "Key": "SOUND_Window_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "SOUND_View_Toggle_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "SOUND_View_Toggle_Tools_TT",
+      "Text": "显示工具窗口。无需打开各声音库，搜索即可在所有库中查找声音 ID、事件或别名。"
+    },
+    {
+      "Key": "SOUND_ToolWindow_View_Header",
+      "Text": "查看"
+    },
+    {
+      "Key": "SOUND_ToolWindow_View_Toggle_Search",
+      "Text": "搜索"
+    },
+    {
+      "Key": "SOUND_Search_Header",
+      "Text": "搜索"
+    },
+    {
+      "Key": "SOUND_Search_Hint",
+      "Text": "通过声音ID（806100，s000806100）、事件名称的一部分或Sounds别名的一部分，在每一个银行中查找声音。点击结果可以打开它，或双击播放它。"
+    },
+    {
+      "Key": "SOUND_Search_Query_Header",
+      "Text": "查找"
+    },
+    {
+      "Key": "SOUND_Search_Query_Header_TT",
+      "Text": "一个数字被视为声音ID，并在每种类型的字母下被查找（参数和TAE事件仅存储数字）。"
+    },
+    {
+      "Key": "SOUND_Search_Query_TT",
+      "Text": "输入时结果会实时更新。"
+    },
+    {
+      "Key": "SOUND_Search_Indexing",
+      "Text": "对声音库进行索引..."
+    },
+    {
+      "Key": "SOUND_Search_Results_Header",
+      "Text": "结果 ({0})"
+    },
+    {
+      "Key": "SOUND_Search_Results_Header_TT",
+      "Text": "每个事件以及存储它的银行。最多列出了500个。"
+    },
+    {
+      "Key": "SOUND_Search_Empty",
+      "Text": "输入声音 ID、事件名称或别名。"
+    },
+    {
+      "Key": "SOUND_Search_None",
+      "Text": "没有匹配的声音事件。"
+    },
+    {
+      "Key": "SOUND_Search_Result_TT",
+      "Text": "{0}\n点击：打开。双击：播放。"
+    },
+    {
+      "Key": "SOUND_Column_Bank",
+      "Text": "库"
+    },
+    {
+      "Key": "SOUND_Index_Log_Built",
+      "Text": "声音编辑器：已为 {0} 个声音事件建立索引。"
+    },
+    {
+      "Key": "SOUND_Index_Log_Failed",
+      "Text": "声音编辑器：无法索引声音库：{0}"
+    },
+    {
+      "Key": "SOUND_Log_Event_Not_Found",
+      "Text": "声音编辑器：事件 {0} 在 {1} 中未找到。"
+    },
+    {
+      "Key": "SOUND_Reference_Indexing",
+      "Text": "声音编辑器：正在索引声音库..."
+    },
+    {
+      "Key": "SOUND_Reference_Index_Failed",
+      "Text": "声音编辑器：无法为声音库建立索引。"
+    },
+    {
+      "Key": "SOUND_Reference_Missing",
+      "Text": "{0} 没有声音事件"
+    },
+    {
+      "Key": "SOUND_Reference_Type_Enum_Failed",
+      "Text": "无法读取SoundType枚举，因此声音类型并未被限制为对应的字母。"
+    },
+    {
+      "Key": "SOUND_Reference_Play",
+      "Text": "播放 {0}"
+    },
+    {
+      "Key": "SOUND_Reference_Play_TT",
+      "Text": "在声音编辑器中播放此声音。"
+    },
+    {
+      "Key": "SOUND_Reference_Go_To",
+      "Text": "在声音编辑器中打开 {0}"
+    },
+    {
+      "Key": "SOUND_Reference_Go_To_TT",
+      "Text": "在声音编辑器中显示此声音的事件。点击该字段时按Ctrl键同样操作。"
+    },
+    {
+      "Key": "SOUND_Reference_More",
+      "Text": "{0} 更多：在搜索中显示全部"
+    },
+    {
+      "Key": "SOUND_Reference_Inline_Play_TT",
+      "Text": "在此处播放此声音，无需离开编辑器。\n播放其事件可到达的第一个声音。音量和循环遵循声音编辑器的播放器设置。"
+    },
+    {
+      "Key": "SOUND_Reference_Inline_Stop_TT",
+      "Text": "停止声音。"
+    },
+    {
+      "Key": "SOUND_Reference_Inline_Loading_TT",
+      "Text": "正在加载声音库..."
+    },
+    {
+      "Key": "SOUND_Reference_Inline_No_Audio",
+      "Text": "声音编辑器：事件 {0} 没有可播放的声音。"
+    },
+    {
+      "Key": "SOUND_View_Toggle_Play_On_Select",
+      "Text": "选中时播放"
+    },
+    {
+      "Key": "SOUND_View_Toggle_Play_On_Select_TT",
+      "Text": "选择后立即播放声音，包括使用箭头键浏览列表时。"
+    },
+    {
+      "Key": "SOUND_Data_Setup_PASS",
+      "Text": "声音编辑器：列出了{0}个声音库（{1}个流媒体文件）。"
+    },
+    {
+      "Key": "SOUND_Data_Setup_Recovered",
+      "Text": "声音编辑器：在游戏数据中找到并列出了{0}个声音文件，文件字典将其标记为未验证。"
+    },
+    {
+      "Key": "SOUND_Data_Log_Failed_to_Read",
+      "Text": "声音编辑器：读取 {0} 失败：{1}"
+    },
+    {
+      "Key": "SOUND_Data_Log_Not_Found",
+      "Text": "{0} 不在项目或游戏数据中。"
+    },
+    {
+      "Key": "SOUND_Log_No_Vgmstream",
+      "Text": "声音编辑器：在 {0} 未找到 vgmstream，因此无法播放声音。它存储在 Smithbox 旁边的 vgmstream 文件夹中。"
+    },
+    {
+      "Key": "SOUND_Banks_Header",
+      "Text": "声音库"
+    },
+    {
+      "Key": "SOUND_Banks_Header_Fmod_TT",
+      "Text": "游戏的 FMOD 采样库（.fsb，以及 DS2 的声音 binder），按名称分组：c = 角色，m = 地图，o = 物体，p/rm = 音乐，v = 语音，等等。\nDS3 和只狼的音乐库已加密，读取时会解密。"
+    },
+    {
+      "Key": "SOUND_Banks_Header_Wwise_TT",
+      "Text": "游戏的Wwise音效库（.bnk），按名称分组：cs = 角色和地图，aeg = 资产，s = 系统，vc = 语音等。\n语言文件夹中的银行（enus, ja）已被标记；它们的流式声音来自该语言的wems。"
+    },
+    {
+      "Key": "SOUND_Banks_None",
+      "Text": "文件字典中未找到声音库。"
+    },
+    {
+      "Key": "SOUND_Banks_Failed",
+      "Text": "（失败）"
+    },
+    {
+      "Key": "SOUND_Sounds_Header",
+      "Text": "听起来"
+    },
+    {
+      "Key": "SOUND_Sounds_Header_TT",
+      "Text": "所选库中的声音。双击或按 Enter 播放，按 Space 暂停，按 Up/Down 逐项浏览。\nWwise 声音在添加名称前按媒体 ID 列出。"
+    },
+    {
+      "Key": "SOUND_Sounds_Select_Bank",
+      "Text": "选择银行。"
+    },
+    {
+      "Key": "SOUND_Sounds_Loading",
+      "Text": "正在读取 {0}..."
+    },
+    {
+      "Key": "SOUND_Sounds_Failed",
+      "Text": "无法读取 {0}：{1}"
+    },
+    {
+      "Key": "SOUND_Sounds_None",
+      "Text": "此库没有声音。"
+    },
+    {
+      "Key": "SOUND_Tab_Sounds",
+      "Text": "听起来"
+    },
+    {
+      "Key": "SOUND_Tab_Events",
+      "Text": "事件"
+    },
+    {
+      "Key": "SOUND_Events_Play_Only",
+      "Text": "仅播放事件"
+    },
+    {
+      "Key": "SOUND_Events_Play_Only_TT",
+      "Text": "隐藏没有Play动作的事件（大多数是Play_事件的Stop_伙伴）。"
+    },
+    {
+      "Key": "SOUND_Events_None",
+      "Text": "此库没有事件。"
+    },
+    {
+      "Key": "SOUND_Events_External",
+      "Text": "其他银行"
+    },
+    {
+      "Key": "SOUND_Events_External_TT",
+      "Text": "此事件播放由另一个库持有的声音对象，因此其声音未在此列出。"
+    },
+    {
+      "Key": "SOUND_Event_Name_Guess_TT",
+      "Text": "猜测的名称，通过尝试这个银行的ID范围找到的。其哈希值与事件匹配，但另一个名称也可能具有相同的哈希值。"
+    },
+    {
+      "Key": "SOUND_Event_Name_Source_None",
+      "Text": "未知（按 ID 显示）"
+    },
+    {
+      "Key": "SOUND_Event_Name_Source_Table",
+      "Text": "Wwise 名称表"
+    },
+    {
+      "Key": "SOUND_Event_Name_Source_Rule",
+      "Text": "基于此数据库中的声音ID构建（哈希确认）"
+    },
+    {
+      "Key": "SOUND_Event_Name_Source_Fev",
+      "Text": "FMOD 事件项目（.fev）"
+    },
+    {
+      "Key": "SOUND_Events_Layers_Unread_TT",
+      "Text": "此事件的层使用编辑器尚无法读取的布局，因此不会列出其声音。"
+    },
+    {
+      "Key": "SOUND_Events_External_Fev_TT",
+      "Text": "此事件的波形中有{0}个位于另一个FMOD库中，因此这里没有列出。"
+    },
+    {
+      "Key": "SOUND_Fev_Info",
+      "Text": "{0} 个事件，{1} 个声音定义"
+    },
+    {
+      "Key": "SOUND_Fev_Empty",
+      "Text": "未读取任何事件或声音定义"
+    },
+    {
+      "Key": "SOUND_Fev_Info_Legacy",
+      "Text": "{0} 个事件，{1} 个声音定义（FEV1）"
+    },
+    {
+      "Key": "SOUND_Fev_Info_Shared",
+      "Text": "共享项目中的事件：{0}"
+    },
+    {
+      "Key": "SOUND_Fev_Info_Language",
+      "Text": "语言变体：{0} 中的 {1} 个事件"
+    },
+    {
+      "Key": "SOUND_Fev_Catalog_Failed",
+      "Text": "声音编辑器：无法读取游戏的共享FMOD事件项目：{0}"
+    },
+    {
+      "Key": "SOUND_Fev_None",
+      "Text": "此库没有 .fev 项目"
+    },
+    {
+      "Key": "SOUND_Prop_Fev",
+      "Text": "事件项目"
+    },
+    {
+      "Key": "SOUND_Prop_Layers",
+      "Text": "层"
+    },
+    {
+      "Key": "SOUND_Prop_Sound_Defs",
+      "Text": "声音定义"
+    },
+    {
+      "Key": "SOUND_Event_Name_Source_Guess",
+      "Text": "根据库的 ID 范围推测（哈希匹配，但可能有误）"
+    },
+    {
+      "Key": "SOUND_Column_Event",
+      "Text": "事件"
+    },
+    {
+      "Key": "SOUND_Column_Actions",
+      "Text": "操作"
+    },
+    {
+      "Key": "SOUND_Column_Sounds",
+      "Text": "听起来"
+    },
+    {
+      "Key": "SOUND_Action_Copy_Event_Name",
+      "Text": "事件名称复制"
+    },
+    {
+      "Key": "SOUND_Action_Copy_Event_Id",
+      "Text": "复制事件ID"
+    },
+    {
+      "Key": "SOUND_Properties_Event_Header",
+      "Text": "事件"
+    },
+    {
+      "Key": "SOUND_Properties_Event_Header_TT",
+      "Text": "选定的 Wwise 事件：其名称、名称来源以及其操作。"
+    },
+    {
+      "Key": "SOUND_Properties_Event_Sounds_Header",
+      "Text": "可播放"
+    },
+    {
+      "Key": "SOUND_Properties_Event_Sounds_Header_TT",
+      "Text": "该事件的可播放动作可以通过银行的随机、序列、切换和层容器到达其声音。点击其中一个以在“声音”选项卡中显示，或双击来播放。"
+    },
+    {
+      "Key": "SOUND_Properties_Event_No_Sounds",
+      "Text": "此银行中没有声音（是停止事件，或者声音在另一个银行中）。"
+    },
+    {
+      "Key": "SOUND_Properties_Played_By_Header",
+      "Text": "由游戏播放"
+    },
+    {
+      "Key": "SOUND_Properties_Played_By_Header_TT",
+      "Text": "此库中可播放此声音的事件。点击一个即可在“事件”选项卡中显示它。"
+    },
+    {
+      "Key": "SOUND_Properties_More",
+      "Text": "...以及另外 {0} 项"
+    },
+    {
+      "Key": "SOUND_Prop_Event_Id",
+      "Text": "事件 ID"
+    },
+    {
+      "Key": "SOUND_Prop_Name_Source",
+      "Text": "名称来自"
+    },
+    {
+      "Key": "SOUND_Prop_Actions",
+      "Text": "操作"
+    },
+    {
+      "Key": "SOUND_Column_Index",
+      "Text": "#"
+    },
+    {
+      "Key": "SOUND_Column_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "SOUND_Column_Alias",
+      "Text": "别名"
+    },
+    {
+      "Key": "SOUND_Column_Length",
+      "Text": "长度"
+    },
+    {
+      "Key": "SOUND_Column_Format",
+      "Text": "格式"
+    },
+    {
+      "Key": "SOUND_Column_Source",
+      "Text": "来源"
+    },
+    {
+      "Key": "SOUND_Source_Streamed",
+      "Text": "流式传输"
+    },
+    {
+      "Key": "SOUND_Source_InBank",
+      "Text": "库内"
+    },
+    {
+      "Key": "SOUND_Label_Empty",
+      "Text": "（空）"
+    },
+    {
+      "Key": "SOUND_Label_Encrypted",
+      "Text": "加密的"
+    },
+    {
+      "Key": "SOUND_Label_Not_Audio",
+      "Text": "（非音频）"
+    },
+    {
+      "Key": "SOUND_Codec_Plugin_Data",
+      "Text": "插件数据"
+    },
+    {
+      "Key": "SOUND_Action_Play",
+      "Text": "播放"
+    },
+    {
+      "Key": "SOUND_Action_Copy_Name",
+      "Text": "复制名称"
+    },
+    {
+      "Key": "SOUND_Action_Copy_Sound_Id",
+      "Text": "复制声音ID"
+    },
+    {
+      "Key": "SOUND_Action_Copy_Id",
+      "Text": "复制媒体ID"
+    },
+    {
+      "Key": "SOUND_Action_Copy_Path",
+      "Text": "复制流式文件路径"
+    },
+    {
+      "Key": "SOUND_Action_Copy_Path_Bank",
+      "Text": "复制银行路径"
+    },
+    {
+      "Key": "SOUND_Replace",
+      "Text": "替换为WAV/.wem..."
+    },
+    {
+      "Key": "SOUND_Replace_TT",
+      "Text": "将此声音替换为音频文件。使用.wem格式即可；WAV（或OGG/FLAC）格式则转换为未压缩的PCM wem，其大小会比游戏自带的音频文件更大。\n在保存时，所有存储或引用声音的银行以及其流式文件都会被重写。在此之前，该更改不会保存，但撤销功能仍然有效。"
+    },
+    {
+      "Key": "SOUND_Replace_Dialog",
+      "Text": "选择用于替换声音的音频"
+    },
+    {
+      "Key": "SOUND_Replace_Discard",
+      "Text": "丢弃替换"
+    },
+    {
+      "Key": "SOUND_Revert_Vanilla",
+      "Text": "恢复至原版状态"
+    },
+    {
+      "Key": "SOUND_Revert_Vanilla_TT",
+      "Text": "恢复游戏自身的音频以播放此声音。在保存时生效。"
+    },
+    {
+      "Key": "SOUND_Replace_Log",
+      "Text": "声音编辑器：{0} 已由 {1} 替换（未保存）。"
+    },
+    {
+      "Key": "SOUND_Edit_Mark_TT",
+      "Text": "被 {0} 替换，尚未保存。"
+    },
+    {
+      "Key": "SOUND_Edit_Mark_Vanilla_TT",
+      "Text": "已恢复使用游戏的音频，尚未保存。"
+    },
+    {
+      "Key": "SOUND_Edit_Vanilla_Label",
+      "Text": "普通音频"
+    },
+    {
+      "Key": "SOUND_Banks_Modified_TT",
+      "Text": "此库包含已替换的声音，因此保存时会重写它。"
+    },
+    {
+      "Key": "SOUND_Banks_Project",
+      "Text": "（项目）"
+    },
+    {
+      "Key": "SOUND_Banks_Project_TT",
+      "Text": "该项目拥有自己版本的这个数据库：{0}"
+    },
+    {
+      "Key": "SOUND_Menubar_Save_TT",
+      "Text": "保存所有被替换的声音：存储或引用它的文件，以及其流式传输的.wem文件，都写入到项目中（在sd/目录下为ER/NR/AC6声音文件）。"
+    },
+    {
+      "Key": "SOUND_Edits_Pending",
+      "Text": "{0} 个已替换声音，{1} 个待写入文件"
+    },
+    {
+      "Key": "SOUND_Edits_Pending_Sound",
+      "Text": "声音 {0} ({1})"
+    },
+    {
+      "Key": "SOUND_Edits_Saving",
+      "Text": "保存后声音已替换..."
+    },
+    {
+      "Key": "SOUND_Edits_Saved",
+      "Text": "声音编辑器：已保存{0}，替换了声音（{1}个库，{2}个流媒体文件）。"
+    },
+    {
+      "Key": "SOUND_Edits_Save_Failed",
+      "Text": "声音编辑器：无法保存已替换的声音：{0}"
+    },
+    {
+      "Key": "SOUND_Edits_Save_Bank_Failed",
+      "Text": "声音编辑器：无法重写 {0}：{1}。替换内容未保存。"
+    },
+    {
+      "Key": "SOUND_MediaMap_Progress",
+      "Text": "查找被替换声音的边界：{0} / {1}"
+    },
+    {
+      "Key": "SOUND_MediaMap_Failed",
+      "Text": "声音编辑器：无法找到哪些缓冲区存储了每个声音：{0}"
+    },
+    {
+      "Key": "SOUND_Import_Unknown_Wem_Codec",
+      "Text": "声音编辑器：{0} 是 .wem 文件，但其编解码器未用于游戏库，因此未使用它。"
+    },
+    {
+      "Key": "SOUND_Import_Channels",
+      "Text": "声音编辑器：{0}有{1}个通道。仅支持1、2、4、6或8个通道。"
+    },
+    {
+      "Key": "SOUND_Import_Failed",
+      "Text": "声音编辑器：无法读取{0}：{1}"
+    },
+    {
+      "Key": "SOUND_Import_No_Vanilla",
+      "Text": "音效编辑器：游戏没有可用于恢复{0}的音频。"
+    },
+    {
+      "Key": "SOUND_Export_Dialog_Folder",
+      "Text": "选择声音导出到的文件夹"
+    },
+    {
+      "Key": "SOUND_Export_Wav",
+      "Text": "导出为WAV..."
+    },
+    {
+      "Key": "SOUND_Export_Wav_TT",
+      "Text": "将此声音解码为16位PCM WAV文件，放在您选择的文件夹中。它只播放一次，因为循环点未被写入。"
+    },
+    {
+      "Key": "SOUND_Export_Wem",
+      "Text": "导出为.wem格式..."
+    },
+    {
+      "Key": "SOUND_Export_Wem_TT",
+      "Text": "按游戏中存储的形式写入声音的 .wem 文件（流式文件或库内副本），不进行解码。"
+    },
+    {
+      "Key": "SOUND_Export_Visible_Wav",
+      "Text": "将列出的声音导出为WAV格式({0})..."
+    },
+    {
+      "Key": "SOUND_Export_Bank_Wav",
+      "Text": "将所有声音导出为WAV格式({0})..."
+    },
+    {
+      "Key": "SOUND_Export_Visible_Wav_TT",
+      "Text": "将列表中的每个声音（所有银行的声音，或符合搜索条件的声音）导出到以银行名称命名的文件夹中。"
+    },
+    {
+      "Key": "SOUND_Export_Event_Wav",
+      "Text": "将事件声音导出为 WAV（{0}）..."
+    },
+    {
+      "Key": "SOUND_Export_Event_Wav_TT",
+      "Text": "将此事件可以播放的所有声音导出到以事件名称命名的文件夹中。"
+    },
+    {
+      "Key": "SOUND_Export_Bank_All_Wav",
+      "Text": "将银行导出为WAV格式..."
+    },
+    {
+      "Key": "SOUND_Export_Bank_All_Wav_TT",
+      "Text": "将此库中的每个声音导出到以该名称命名的文件夹中。如果需要，先打开该库。"
+    },
+    {
+      "Key": "SOUND_Export_Bank_All_Wem",
+      "Text": "将库导出为 .wem..."
+    },
+    {
+      "Key": "SOUND_Export_No_Bytes",
+      "Text": "声音数据无法读取"
+    },
+    {
+      "Key": "SOUND_Export_Preparing",
+      "Text": "正在导出 {0}..."
+    },
+    {
+      "Key": "SOUND_Export_Progress",
+      "Text": "导出 {0}：{1} / {2}"
+    },
+    {
+      "Key": "SOUND_Export_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "SOUND_Export_Open_Folder",
+      "Text": "打开文件夹"
+    },
+    {
+      "Key": "SOUND_Export_Dismiss",
+      "Text": "关闭"
+    },
+    {
+      "Key": "SOUND_Export_Result_Done",
+      "Text": "导出 {0}：{1} 个声音。"
+    },
+    {
+      "Key": "SOUND_Export_Result_Failed",
+      "Text": "导出 {0}：{1} 的 {2}，{3} 失败。"
+    },
+    {
+      "Key": "SOUND_Export_Result_Cancelled",
+      "Text": "在{2}的{1}之后，{0}的导出被取消。"
+    },
+    {
+      "Key": "SOUND_Export_Log_Done",
+      "Text": "声音编辑器：已将 {0}（{1} 个声音）导出到 {2}。"
+    },
+    {
+      "Key": "SOUND_Export_Log_Failed",
+      "Text": "声音编辑器：导出了 {0}：{1} 个 {2} 声音，{3} 个失败，到 {4}。第一个错误：{5}"
+    },
+    {
+      "Key": "SOUND_Export_Log_Cancelled",
+      "Text": "声音编辑器：{0} 的导出已取消，已完成 {2} 个声音中的 {1} 个（{3}）。"
+    },
+    {
+      "Key": "SOUND_Properties_Header",
+      "Text": "属性"
+    },
+    {
+      "Key": "SOUND_Properties_Header_TT",
+      "Text": "所选银行和声音的详细信息。右键点击某个值以复制它。"
+    },
+    {
+      "Key": "SOUND_Properties_Bank_Header",
+      "Text": "库"
+    },
+    {
+      "Key": "SOUND_Properties_Bank_Header_TT",
+      "Text": "所选银行的文件和内容。"
+    },
+    {
+      "Key": "SOUND_Properties_Sound_Header",
+      "Text": "声音"
+    },
+    {
+      "Key": "SOUND_Properties_Sound_Header_TT",
+      "Text": "银行自己的头文件中关于所选声音的说明是什么。"
+    },
+    {
+      "Key": "SOUND_Properties_Alias_Header",
+      "Text": "别名"
+    },
+    {
+      "Key": "SOUND_Properties_Alias_Header_TT",
+      "Text": "项目为此声音 ID 设置的 Sounds 别名。它保存到项目的别名文件中，也显示在参数编辑器的声音字段和时间动作编辑器的声音事件中。"
+    },
+    {
+      "Key": "SOUND_Alias_No_Sound_Id",
+      "Text": "这个声音的名称没有声音ID（一种由字母和数字组成的类型，如c107001001），因此无法拥有Sounds别名。"
+    },
+    {
+      "Key": "SOUND_Alias_Input_TT",
+      "Text": "声音ID的别名 {0}。按Enter或点击“设置”以保存它。"
+    },
+    {
+      "Key": "SOUND_Alias_Set",
+      "Text": "设置别名"
+    },
+    {
+      "Key": "SOUND_Alias_Set_TT",
+      "Text": "将此名称保存为 ID {0} 的 Sounds 别名。"
+    },
+    {
+      "Key": "SOUND_Alias_Clear",
+      "Text": "清除别名"
+    },
+    {
+      "Key": "SOUND_Alias_Clear_TT",
+      "Text": "从项目中移除ID {0}的Sounds别名。"
+    },
+    {
+      "Key": "SOUND_Alias_Log_Set",
+      "Text": "声音编辑器：将{0}的Sounds别名设置为“{1}”。"
+    },
+    {
+      "Key": "SOUND_Alias_Log_Cleared",
+      "Text": "声音编辑器：已移除 {0} 的 Sounds 别名。"
+    },
+    {
+      "Key": "SOUND_Names_Log_Load_Failed",
+      "Text": "声音编辑器：无法读取 {0} 中的 Wwise 名称表。"
+    },
+    {
+      "Key": "SOUND_Properties_Decoder_Header",
+      "Text": "解码器"
+    },
+    {
+      "Key": "SOUND_Properties_Decoder_Header_TT",
+      "Text": "当 vgmstream 打开声音时报告的内容：确切的长度、编码方式和循环点。"
+    },
+    {
+      "Key": "SOUND_Properties_Decoder_Reading",
+      "Text": "正在读取..."
+    },
+    {
+      "Key": "SOUND_Prop_Path",
+      "Text": "路径"
+    },
+    {
+      "Key": "SOUND_Prop_File_Alias",
+      "Text": "持续时间"
+    },
+    {
+      "Key": "SOUND_Prop_Sound_Id",
+      "Text": "声音ID"
+    },
+    {
+      "Key": "SOUND_Prop_Sound_Type",
+      "Text": "类型"
+    },
+    {
+      "Key": "SOUND_Prop_Source_File",
+      "Text": "源文件"
+    },
+    {
+      "Key": "SOUND_Prop_Language",
+      "Text": "语言"
+    },
+    {
+      "Key": "SOUND_Prop_Format",
+      "Text": "格式"
+    },
+    {
+      "Key": "SOUND_Prop_Sounds",
+      "Text": "听起来"
+    },
+    {
+      "Key": "SOUND_Prop_Bank_Id",
+      "Text": "银行ID"
+    },
+    {
+      "Key": "SOUND_Prop_Events",
+      "Text": "事件"
+    },
+    {
+      "Key": "SOUND_Prop_Streamed",
+      "Text": "流式传输"
+    },
+    {
+      "Key": "SOUND_Prop_Generated",
+      "Text": "生成的声音"
+    },
+    {
+      "Key": "SOUND_Prop_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "SOUND_Prop_Media_Id",
+      "Text": "媒体ID"
+    },
+    {
+      "Key": "SOUND_Prop_Inner_File",
+      "Text": "文件在活页夹中"
+    },
+    {
+      "Key": "SOUND_Prop_Codec",
+      "Text": "编解码器"
+    },
+    {
+      "Key": "SOUND_Prop_Rate",
+      "Text": "采样率"
+    },
+    {
+      "Key": "SOUND_Prop_Channels",
+      "Text": "频道"
+    },
+    {
+      "Key": "SOUND_Prop_Length",
+      "Text": "长度"
+    },
+    {
+      "Key": "SOUND_Prop_Loop",
+      "Text": "循环（样本）"
+    },
+    {
+      "Key": "SOUND_Prop_Source",
+      "Text": "来源"
+    },
+    {
+      "Key": "SOUND_Prop_Stream_Path",
+      "Text": "流式文件"
+    },
+    {
+      "Key": "SOUND_Prop_Sound_Objects",
+      "Text": "声音对象"
+    },
+    {
+      "Key": "SOUND_Prop_Note",
+      "Text": "注意"
+    },
+    {
+      "Key": "SOUND_Prop_Encoding",
+      "Text": "编码"
+    },
+    {
+      "Key": "SOUND_Prop_Stream_Name",
+      "Text": "流名称"
+    },
+    {
+      "Key": "SOUND_Prop_Subsong",
+      "Text": "子曲目"
+    },
+    {
+      "Key": "SOUND_Prop_Metadata",
+      "Text": "阅读为"
+    },
+    {
+      "Key": "SOUND_Note_Empty",
+      "Text": "此声音没有音频数据（占位符）。"
+    },
+    {
+      "Key": "SOUND_Note_Not_Audio",
+      "Text": "这是与库的媒体一起存储的 Wwise 插件数据（效果或脉冲响应数据），不是声音。"
+    },
+    {
+      "Key": "SOUND_Note_Missing_Stream",
+      "Text": "此声音已进行流传输，但游戏数据没有与其媒体ID对应的.wem文件。"
+    },
+    {
+      "Key": "SOUND_Player_Nothing",
+      "Text": "未选择任何内容"
+    },
+    {
+      "Key": "SOUND_Player_Play",
+      "Text": "播放"
+    },
+    {
+      "Key": "SOUND_Player_Play_TT",
+      "Text": "播放所选声音，或暂停和恢复正在播放的声音（Space）。"
+    },
+    {
+      "Key": "SOUND_Player_Pause",
+      "Text": "暂停"
+    },
+    {
+      "Key": "SOUND_Player_Stop",
+      "Text": "停止"
+    },
+    {
+      "Key": "SOUND_Player_Stop_TT",
+      "Text": "停止播放。"
+    },
+    {
+      "Key": "SOUND_Player_Loop",
+      "Text": "循环"
+    },
+    {
+      "Key": "SOUND_Player_Loop_TT",
+      "Text": "声音结束时重新启动。整个声音会循环播放；文件自身的循环点未被使用。"
+    },
+    {
+      "Key": "SOUND_Player_Volume",
+      "Text": "音量"
+    },
+    {
+      "Key": "SOUND_Player_Volume_TT",
+      "Text": "播放音量。"
+    },
+    {
+      "Key": "SOUND_Player_Position_TT",
+      "Text": "拖动以调整播放位置。只能在已解码的范围内调整。"
+    },
+    {
+      "Key": "SOUND_Player_State_Stopped",
+      "Text": "停止："
+    },
+    {
+      "Key": "SOUND_Player_State_Loading",
+      "Text": "加载中："
+    },
+    {
+      "Key": "SOUND_Player_State_Playing",
+      "Text": "正在播放："
+    },
+    {
+      "Key": "SOUND_Player_State_Paused",
+      "Text": "已暂停："
+    },
+    {
+      "Key": "SOUND_Player_State_Failed",
+      "Text": "失败："
+    },
+    {
+      "Key": "SOUND_Cog_Export_Bank_Wav",
+      "Text": "导出选中的库为 WAV 格式。"
+    },
+    {
+      "Key": "SOUND_Cog_Export_Bank_Wem",
+      "Text": "导出选中的库为 .wem..."
+    },
+    {
+      "Key": "SOUND_Cog_Export_Bank_Wem_TT",
+      "Text": "将所选库中的每个音效按照游戏存储方式（.wem）放入以库名命名的文件夹中。如果需要，先打开该库。"
+    },
+    {
+      "Key": "SOUND_Cog_Copy_Bank_Path",
+      "Text": "复制选中的库路径"
+    },
+    {
+      "Key": "SOUND_Cog_Copy_Bank_Path_TT",
+      "Text": "复制所选银行的文件路径。"
+    },
+    {
+      "Key": "SOUND_Cog_Expand_All",
+      "Text": "展开所有组"
+    },
+    {
+      "Key": "SOUND_Cog_Expand_All_TT",
+      "Text": "打开库列表中的所有组。"
+    },
+    {
+      "Key": "SOUND_Cog_Collapse_All",
+      "Text": "全部折叠组"
+    },
+    {
+      "Key": "SOUND_Cog_Collapse_All_TT",
+      "Text": "关闭库列表中的所有组。"
+    },
+    {
+      "Key": "SOUND_Cog_Play_Sound",
+      "Text": "播放已选音效"
+    },
+    {
+      "Key": "SOUND_Cog_Play_Sound_TT",
+      "Text": "播放选中的音效。"
+    },
+    {
+      "Key": "SOUND_Cog_Export_Sound_Wav",
+      "Text": "将选中的音效导出为 WAV 格式。"
+    },
+    {
+      "Key": "SOUND_Cog_Export_Sound_Wem",
+      "Text": "将选中的音效导出为 .wem..."
+    },
+    {
+      "Key": "SOUND_Cog_Play_Event",
+      "Text": "播放选定的事件"
+    },
+    {
+      "Key": "SOUND_Cog_Play_Event_TT",
+      "Text": "播放选定事件可播放的首个音效。"
+    },
+    {
+      "Key": "SOUND_Cog_Export_Event_Wav",
+      "Text": "导出选定事件的音效为 WAV 格式。"
+    },
+    {
+      "Key": "SOUND_Cog_Copy_Event_Name",
+      "Text": "复制选定的事件名称"
+    },
+    {
+      "Key": "SOUND_Cog_Copy_Event_Name_TT",
+      "Text": "复制选定的事件名称。"
+    },
+    {
+      "Key": "SOUND_Index_Fev_Unreadable",
+      "Text": "声音编辑器：无法读取 {0} 中的事件，因此它们从列表中缺失：{1}"
+    },
+    {
+      "Key": "SOUND_MediaMap_Bank_Unreadable",
+      "Text": "声音编辑器：无法读取库 {0}，因此替换的声音无法写入其中：{1}"
+    },
+    {
+      "Key": "SOUND_Edits_Save_Unreadable_Banks",
+      "Text": "声音编辑器：{0} 个库无法读取且未更改。如果它们使用了替换的声音，仍然会播放旧的声音：{1}"
+    }
+  ]
+}

@@ -1,0 +1,864 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Filters_Map_Pieces_Title",
+      "Text": "地图部件"
+    },
+    {
+      "Key": "MAP_Filters_Map_Pieces_TT",
+      "Text": "显示或隐藏地图片段。"
+    },
+    {
+      "Key": "MAP_Filters_Objects_Title",
+      "Text": "对象"
+    },
+    {
+      "Key": "MAP_Filters_Objects_TT",
+      "Text": "显示或隐藏对象。"
+    },
+    {
+      "Key": "MAP_Filters_Assets_Title",
+      "Text": "资源"
+    },
+    {
+      "Key": "MAP_Filters_Assets_TT",
+      "Text": "显示或隐藏资源。"
+    },
+    {
+      "Key": "MAP_Filters_Characters_Title",
+      "Text": "角色"
+    },
+    {
+      "Key": "MAP_Filters_Characters_TT",
+      "Text": "显示或隐藏角色。"
+    },
+    {
+      "Key": "MAP_Filters_Dummy_Enemies_Title",
+      "Text": "假人角色"
+    },
+    {
+      "Key": "MAP_Filters_Dummy_Enemies_TT",
+      "Text": "显示或隐藏假人角色。"
+    },
+    {
+      "Key": "MAP_Filters_Dummy_Assets_Title",
+      "Text": "虚拟资源"
+    },
+    {
+      "Key": "MAP_Filters_Dummy_Assets_TT",
+      "Text": "显示或隐藏虚拟资源。"
+    },
+    {
+      "Key": "MAP_Filters_Dummy_Objects_Title",
+      "Text": "虚拟对象"
+    },
+    {
+      "Key": "MAP_Filters_Dummy_Objects_TT",
+      "Text": "显示或隐藏虚拟对象。"
+    },
+    {
+      "Key": "MAP_Filters_Regions_Title",
+      "Text": "区域"
+    },
+    {
+      "Key": "MAP_Filters_Regions_TT",
+      "Text": "显示或隐藏区域。"
+    },
+    {
+      "Key": "MAP_Filters_Lights_Title",
+      "Text": "灯光"
+    },
+    {
+      "Key": "MAP_Filters_Lights_TT",
+      "Text": "显示或隐藏灯光。"
+    },
+    {
+      "Key": "MAP_Filters_Collisions_Title",
+      "Text": "地图碰撞"
+    },
+    {
+      "Key": "MAP_Filters_Collisions_TT",
+      "Text": "显示或隐藏碰撞。"
+    },
+    {
+      "Key": "MAP_Filters_Connect_Collisions_Title",
+      "Text": "连接碰撞"
+    },
+    {
+      "Key": "MAP_Filters_Connect_Collisions_TT",
+      "Text": "显示或隐藏连接碰撞。"
+    },
+    {
+      "Key": "MAP_Filters_Object_Collisions_Title",
+      "Text": "物体碰撞"
+    },
+    {
+      "Key": "MAP_Filters_Object_Collisions_TT",
+      "Text": "显示或隐藏对象的碰撞网格。它们首次显示时会读取，因此开启此功能可能需要片刻时间。"
+    },
+    {
+      "Key": "MAP_Filters_Asset_Collisions_Title",
+      "Text": "资源碰撞"
+    },
+    {
+      "Key": "MAP_Filters_Asset_Collisions_TT",
+      "Text": "显示或隐藏资源的碰撞网格。它们在首次显示时会读取，因此开启此功能可能需要片刻时间。"
+    },
+    {
+      "Key": "MAP_Filters_Grass_Title",
+      "Text": "草地"
+    },
+    {
+      "Key": "MAP_Filters_Grass_TT",
+      "Text": "显示或隐藏地图碎片和资产上的草地。它首次显示时构建，其布局仅近似于游戏中的。"
+    },
+    {
+      "Key": "MAP_Filters_Edge_Points_Title",
+      "Text": "边缘点数"
+    },
+    {
+      "Key": "MAP_Filters_Edge_Points_TT",
+      "Text": "显示或隐藏碰撞点和物体的EDGE点：抓握点、可悬挂的岩架和可拥抱的墙壁。这些点在首次显示时会被读取，无法在此处选择或编辑。"
+    },
+    {
+      "Key": "MAP_Filters_Walls_Title",
+      "Text": "墙体"
+    },
+    {
+      "Key": "MAP_Filters_Walls_TT",
+      "Text": "显示或隐藏碰撞的WALL和NOJUMPWALL文件：哪些低碰撞部分属于墙壁，哪些不是，哪些无法从上面跳下。这些文件在首次显示时会读取，你可以使用墙壁绘画工具来标记它们。"
+    },
+    {
+      "Key": "MAP_Filters_Navmeshes_Title",
+      "Text": "导航网格"
+    },
+    {
+      "Key": "MAP_Filters_Navmeshes_TT",
+      "Text": "显示或隐藏导航网格覆盖层，与导航工具中的“显示覆盖层”相同。它绘制在导航工具中选择的地图或所选地图上。其层和颜色在工具中设置。"
+    },
+    {
+      "Key": "MAP_Filters_Nav_Volumes_Title",
+      "Text": "导航卷册"
+    },
+    {
+      "Key": "MAP_Filters_Nav_Volumes_TT",
+      "Text": "显示或隐藏用于飞行移动的导航体（NVVA）。它们包含数十万个单元，因此默认隐藏。"
+    },
+    {
+      "Key": "MAP_Filters_Speed_Trees_Title",
+      "Text": "速度树"
+    },
+    {
+      "Key": "MAP_Filters_Speed_Trees_TT",
+      "Text": "显示或隐藏速度树模型。"
+    },
+    {
+      "Key": "MAP_Filters_Invasion_Points_Title",
+      "Text": "入侵点"
+    },
+    {
+      "Key": "MAP_Filters_Invasion_Points_TT",
+      "Text": "显示或隐藏入侵点。"
+    },
+    {
+      "Key": "MAP_Filters_Multiplayer_Walls_Title",
+      "Text": "多人游戏墙"
+    },
+    {
+      "Key": "MAP_Filters_Multiplayer_Walls_TT",
+      "Text": "显示或隐藏开放世界图块的 MPW 文件：多人游玩期间将玩家限制在图块内的墙板。"
+    },
+    {
+      "Key": "MAP_Filters_Map_Limits_Title",
+      "Text": "任务区域限制"
+    },
+    {
+      "Key": "MAP_Filters_Map_Limits_TT",
+      "Text": "显示或隐藏地图的MSLD文件：任务区域周围的边界。"
+    },
+    {
+      "Key": "MAP_Filters_Fog_Volumes_Title",
+      "Text": "雾量"
+    },
+    {
+      "Key": "MAP_Filters_Fog_Volumes_TT",
+      "Text": "显示或隐藏地图的 FVB 文件：体积雾盒体，使用地图图形参数的设置绘制。"
+    },
+    {
+      "Key": "MAP_Filters_Light_Probes_Title",
+      "Text": "光照探针"
+    },
+    {
+      "Key": "MAP_Filters_Light_Probes_TT",
+      "Text": "显示或隐藏光线探针。"
+    },
+    {
+      "Key": "MAP_Filters_DS2_Region0",
+      "Text": "区域0"
+    },
+    {
+      "Key": "MAP_Filters_DS2_Light",
+      "Text": "灯光"
+    },
+    {
+      "Key": "MAP_Filters_DS2_Start_Point",
+      "Text": "起点"
+    },
+    {
+      "Key": "MAP_Filters_DS2_Sound",
+      "Text": "声音"
+    },
+    {
+      "Key": "MAP_Filters_DS2_SFX",
+      "Text": "音效"
+    },
+    {
+      "Key": "MAP_Filters_DS2_Wind",
+      "Text": "风"
+    },
+    {
+      "Key": "MAP_Filters_DS2_Env_Light",
+      "Text": "环境光"
+    },
+    {
+      "Key": "MAP_Filters_DS2_Fog",
+      "Text": "雾"
+    },
+    {
+      "Key": "MAP_Filters_DS3_Invasion_Point",
+      "Text": "入侵点"
+    },
+    {
+      "Key": "MAP_Filters_DS3_Environment_Map_Point",
+      "Text": "环境地图点"
+    },
+    {
+      "Key": "MAP_Filters_DS3_Sound",
+      "Text": "声音"
+    },
+    {
+      "Key": "MAP_Filters_DS3_SFX",
+      "Text": "音效"
+    },
+    {
+      "Key": "MAP_Filters_DS3_Wind_SFX",
+      "Text": "风声"
+    },
+    {
+      "Key": "MAP_Filters_DS3_Spawn_Point",
+      "Text": "生成点"
+    },
+    {
+      "Key": "MAP_Filters_DS3_Message",
+      "Text": "消息"
+    },
+    {
+      "Key": "MAP_Filters_DS3_Patrol_Route",
+      "Text": "巡逻路线"
+    },
+    {
+      "Key": "MAP_Filters_DS3_Movement_Point",
+      "Text": "移动点"
+    },
+    {
+      "Key": "MAP_Filters_DS3_Warp_Point",
+      "Text": "传送点"
+    },
+    {
+      "Key": "MAP_Filters_DS3_Activation_Area",
+      "Text": "激活区域"
+    },
+    {
+      "Key": "MAP_Filters_DS3_Event",
+      "Text": "事件"
+    },
+    {
+      "Key": "MAP_Filters_DS3_Logic",
+      "Text": "逻辑"
+    },
+    {
+      "Key": "MAP_Filters_DS3_Environment_Map_Effect_Box",
+      "Text": "环境地图效果盒"
+    },
+    {
+      "Key": "MAP_Filters_DS3_Wind_Area",
+      "Text": "风区域"
+    },
+    {
+      "Key": "MAP_Filters_DS3_Muffling_Box",
+      "Text": "隔音盒"
+    },
+    {
+      "Key": "MAP_Filters_DS3_Muffling_Portal",
+      "Text": "隔音传送门"
+    },
+    {
+      "Key": "MAP_Filters_DS3_Other",
+      "Text": "其他"
+    },
+    {
+      "Key": "MAP_Filters_SDT_Invasion_Point",
+      "Text": "入侵点"
+    },
+    {
+      "Key": "MAP_Filters_SDT_Environment_Map_Point",
+      "Text": "环境地图点"
+    },
+    {
+      "Key": "MAP_Filters_SDT_Sound",
+      "Text": "声音"
+    },
+    {
+      "Key": "MAP_Filters_SDT_Wind_SFX",
+      "Text": "风声"
+    },
+    {
+      "Key": "MAP_Filters_SDT_Spawn_Point",
+      "Text": "生成点"
+    },
+    {
+      "Key": "MAP_Filters_SDT_Patrol_Route",
+      "Text": "巡逻路线"
+    },
+    {
+      "Key": "MAP_Filters_SDT_Warp_Point",
+      "Text": "传送点"
+    },
+    {
+      "Key": "MAP_Filters_SDT_Activation_Area",
+      "Text": "激活区域"
+    },
+    {
+      "Key": "MAP_Filters_SDT_Event",
+      "Text": "事件"
+    },
+    {
+      "Key": "MAP_Filters_SDT_Logic",
+      "Text": "逻辑"
+    },
+    {
+      "Key": "MAP_Filters_SDT_Environment_Map_Effect",
+      "Text": "环境地图效果"
+    },
+    {
+      "Key": "MAP_Filters_SDT_Wind_Area",
+      "Text": "风区域"
+    },
+    {
+      "Key": "MAP_Filters_SDT_Muffling_Box",
+      "Text": "隔音盒"
+    },
+    {
+      "Key": "MAP_Filters_SDT_Muffling_Portal",
+      "Text": "隔音传送门"
+    },
+    {
+      "Key": "MAP_Filters_SDT_Sound_Space_Override",
+      "Text": "声音空间覆盖"
+    },
+    {
+      "Key": "MAP_Filters_SDT_Muffling_Plane",
+      "Text": "隔音平面"
+    },
+    {
+      "Key": "MAP_Filters_SDT_Parts_Group_Area",
+      "Text": "部件组区域"
+    },
+    {
+      "Key": "MAP_Filters_SDT_Auto_Draw_Group_Point",
+      "Text": "自动绘制组点"
+    },
+    {
+      "Key": "MAP_Filters_SDT_Other",
+      "Text": "其他"
+    },
+    {
+      "Key": "MAP_Filters_ER_Invasion_Point",
+      "Text": "入侵点"
+    },
+    {
+      "Key": "MAP_Filters_ER_Environment_Map_Point",
+      "Text": "环境地图点"
+    },
+    {
+      "Key": "MAP_Filters_ER_Sound",
+      "Text": "声音"
+    },
+    {
+      "Key": "MAP_Filters_ER_SFX",
+      "Text": "音效"
+    },
+    {
+      "Key": "MAP_Filters_ER_Wind_SFX",
+      "Text": "风声"
+    },
+    {
+      "Key": "MAP_Filters_ER_Spawn_Point",
+      "Text": "生成点"
+    },
+    {
+      "Key": "MAP_Filters_ER_Message",
+      "Text": "消息"
+    },
+    {
+      "Key": "MAP_Filters_ER_Environment_Map_Effect_Box",
+      "Text": "环境地图效果盒"
+    },
+    {
+      "Key": "MAP_Filters_ER_Wind_Area",
+      "Text": "风区域"
+    },
+    {
+      "Key": "MAP_Filters_ER_Connection",
+      "Text": "连接"
+    },
+    {
+      "Key": "MAP_Filters_ER_Patrol_Route_22",
+      "Text": "巡逻路线 22"
+    },
+    {
+      "Key": "MAP_Filters_ER_Buddy_Summon_Point",
+      "Text": "好友召唤点"
+    },
+    {
+      "Key": "MAP_Filters_ER_Rolling_Object_Override",
+      "Text": "滚动对象覆盖"
+    },
+    {
+      "Key": "MAP_Filters_ER_Occlusion_Box",
+      "Text": "遮挡框"
+    },
+    {
+      "Key": "MAP_Filters_ER_Occlusion_Portal",
+      "Text": "遮挡门户"
+    },
+    {
+      "Key": "MAP_Filters_ER_Sound_Region",
+      "Text": "声音区域"
+    },
+    {
+      "Key": "MAP_Filters_ER_Muffling_Plane",
+      "Text": "隔音平面"
+    },
+    {
+      "Key": "MAP_Filters_ER_Patrol_Route",
+      "Text": "巡逻路线"
+    },
+    {
+      "Key": "MAP_Filters_ER_World_Map_Point",
+      "Text": "世界地图点"
+    },
+    {
+      "Key": "MAP_Filters_ER_Weather_Lot_Region",
+      "Text": "天气区域"
+    },
+    {
+      "Key": "MAP_Filters_ER_Auto_Draw_Group_Point",
+      "Text": "自动绘制组点"
+    },
+    {
+      "Key": "MAP_Filters_ER_Group_Placement_Point",
+      "Text": "组放置点"
+    },
+    {
+      "Key": "MAP_Filters_ER_World_Map_Discovery_Point",
+      "Text": "世界地图发现点"
+    },
+    {
+      "Key": "MAP_Filters_ER_World_Map_Reentry_Point",
+      "Text": "世界地图重返点"
+    },
+    {
+      "Key": "MAP_Filters_ER_Hitset",
+      "Text": "命中集"
+    },
+    {
+      "Key": "MAP_Filters_ER_Fast_Travel_Override",
+      "Text": "快速旅行覆盖"
+    },
+    {
+      "Key": "MAP_Filters_ER_Weather_Create_Asset_Point",
+      "Text": "天气创建资源点"
+    },
+    {
+      "Key": "MAP_Filters_ER_Play_Region",
+      "Text": "游戏区域"
+    },
+    {
+      "Key": "MAP_Filters_ER_Environment_Map_Output",
+      "Text": "环境地图输出"
+    },
+    {
+      "Key": "MAP_Filters_ER_Ride_Jump",
+      "Text": "骑跳"
+    },
+    {
+      "Key": "MAP_Filters_ER_Sound_Dummy",
+      "Text": "声音虚拟对象"
+    },
+    {
+      "Key": "MAP_Filters_ER_Fall_Prevention_Removal",
+      "Text": "坠落防护移除"
+    },
+    {
+      "Key": "MAP_Filters_ER_Navmesh_Cutting",
+      "Text": "导航网格切割"
+    },
+    {
+      "Key": "MAP_Filters_ER_Map_Place_Name_Override",
+      "Text": "地图地点名称覆盖"
+    },
+    {
+      "Key": "MAP_Filters_ER_Ride_Jumpoff",
+      "Text": "骑乘跃下点"
+    },
+    {
+      "Key": "MAP_Filters_ER_Dlc_Ride_Jump",
+      "Text": "DLC 骑乘跳跃"
+    },
+    {
+      "Key": "MAP_Filters_ER_Dlc_Ride_Jumpoff",
+      "Text": "DLC 游乐设施跳跃点"
+    },
+    {
+      "Key": "MAP_Filters_ER_Other",
+      "Text": "其他"
+    },
+    {
+      "Key": "MAP_Filters_AC6_Entry_Point",
+      "Text": "入口点"
+    },
+    {
+      "Key": "MAP_Filters_AC6_Environment_Map_Point",
+      "Text": "环境地图点"
+    },
+    {
+      "Key": "MAP_Filters_AC6_Sound",
+      "Text": "声音"
+    },
+    {
+      "Key": "MAP_Filters_AC6_SFX",
+      "Text": "音效"
+    },
+    {
+      "Key": "MAP_Filters_AC6_Wind_SFX",
+      "Text": "风声"
+    },
+    {
+      "Key": "MAP_Filters_AC6_Environment_Map_Effect_Box",
+      "Text": "环境地图效果盒"
+    },
+    {
+      "Key": "MAP_Filters_AC6_Wind_Placement",
+      "Text": "风放置"
+    },
+    {
+      "Key": "MAP_Filters_AC6_Muffling_Box",
+      "Text": "隔音盒"
+    },
+    {
+      "Key": "MAP_Filters_AC6_Muffling_Portal",
+      "Text": "隔音传送门"
+    },
+    {
+      "Key": "MAP_Filters_AC6_Sound_Override",
+      "Text": "声音覆盖"
+    },
+    {
+      "Key": "MAP_Filters_AC6_Patrol",
+      "Text": "巡逻"
+    },
+    {
+      "Key": "MAP_Filters_AC6_FE_Map_Display",
+      "Text": "FE 地图显示"
+    },
+    {
+      "Key": "MAP_Filters_AC6_Operational_Area",
+      "Text": "作战区域"
+    },
+    {
+      "Key": "MAP_Filters_AC6_AI_Information_Sharing",
+      "Text": "AI 信息共享"
+    },
+    {
+      "Key": "MAP_Filters_AC6_AI_Target",
+      "Text": "AI 目标"
+    },
+    {
+      "Key": "MAP_Filters_AC6_Wwise_Environment_Sound",
+      "Text": "Wwise 环境声音"
+    },
+    {
+      "Key": "MAP_Filters_AC6_Navi_Generation",
+      "Text": "导航生成"
+    },
+    {
+      "Key": "MAP_Filters_AC6_Topdown_View",
+      "Text": "俯视图"
+    },
+    {
+      "Key": "MAP_Filters_AC6_Character_Following",
+      "Text": "角色跟随"
+    },
+    {
+      "Key": "MAP_Filters_AC6_Navmesh_Cost_Control",
+      "Text": "导航网格开销控制"
+    },
+    {
+      "Key": "MAP_Filters_AC6_Arena_Appearance",
+      "Text": "竞技场外观"
+    },
+    {
+      "Key": "MAP_Filters_AC6_Garage_Camera",
+      "Text": "车库摄像机"
+    },
+    {
+      "Key": "MAP_Filters_AC6_Jump_Edge_Restriction",
+      "Text": "跳跃边缘限制"
+    },
+    {
+      "Key": "MAP_Filters_AC6_Cutscene_Playback",
+      "Text": "过场动画播放"
+    },
+    {
+      "Key": "MAP_Filters_AC6_Fall_Prevention_Wall_Removal",
+      "Text": "坠落防护墙移除"
+    },
+    {
+      "Key": "MAP_Filters_AC6_Big_Jump",
+      "Text": "大跳跃"
+    },
+    {
+      "Key": "MAP_Filters_AC6_Other",
+      "Text": "其他"
+    },
+    {
+      "Key": "MAP_Filters_NR_Entry_Point",
+      "Text": "入口点"
+    },
+    {
+      "Key": "MAP_Filters_NR_Env_Map_Point",
+      "Text": "环境地图点"
+    },
+    {
+      "Key": "MAP_Filters_NR_Respawn_Point",
+      "Text": "重生点"
+    },
+    {
+      "Key": "MAP_Filters_NR_Sound",
+      "Text": "声音"
+    },
+    {
+      "Key": "MAP_Filters_NR_SFX",
+      "Text": "音效"
+    },
+    {
+      "Key": "MAP_Filters_NR_Wind_SFX",
+      "Text": "风声"
+    },
+    {
+      "Key": "MAP_Filters_NR_Return_Point",
+      "Text": "返回点"
+    },
+    {
+      "Key": "MAP_Filters_NR_Message",
+      "Text": "消息"
+    },
+    {
+      "Key": "MAP_Filters_NR_Env_Map_Effect_Box",
+      "Text": "环境地图效果盒"
+    },
+    {
+      "Key": "MAP_Filters_NR_Wind_Placement",
+      "Text": "风放置"
+    },
+    {
+      "Key": "MAP_Filters_NR_Map_Connection",
+      "Text": "地图连接"
+    },
+    {
+      "Key": "MAP_Filters_NR_Source_Waypoint",
+      "Text": "源路点"
+    },
+    {
+      "Key": "MAP_Filters_NR_Static_Waypoint",
+      "Text": "静态路点"
+    },
+    {
+      "Key": "MAP_Filters_NR_Map_Grid_Layer_Connection",
+      "Text": "地图网格层连接"
+    },
+    {
+      "Key": "MAP_Filters_NR_Enemy_Spawn_Point",
+      "Text": "敌人生成点"
+    },
+    {
+      "Key": "MAP_Filters_NR_Buddy_Summon_Point",
+      "Text": "好友召唤点"
+    },
+    {
+      "Key": "MAP_Filters_NR_Rolling_Object_Override",
+      "Text": "滚动对象覆盖"
+    },
+    {
+      "Key": "MAP_Filters_NR_Occlusion_Box",
+      "Text": "遮挡框"
+    },
+    {
+      "Key": "MAP_Filters_NR_Occlusion_Portal",
+      "Text": "遮挡门户"
+    },
+    {
+      "Key": "MAP_Filters_NR_Sound_Region",
+      "Text": "声音区域"
+    },
+    {
+      "Key": "MAP_Filters_NR_Muffling_Plane",
+      "Text": "隔音平面"
+    },
+    {
+      "Key": "MAP_Filters_NR_Patrol_Point",
+      "Text": "巡逻点"
+    },
+    {
+      "Key": "MAP_Filters_NR_World_Map_Point",
+      "Text": "世界地图点"
+    },
+    {
+      "Key": "MAP_Filters_NR_Sound_State",
+      "Text": "声音状态"
+    },
+    {
+      "Key": "MAP_Filters_NR_Weather_Lot_Region",
+      "Text": "天气区域"
+    },
+    {
+      "Key": "MAP_Filters_NR_Auto_Draw_Group_Sample",
+      "Text": "自动绘制组采样"
+    },
+    {
+      "Key": "MAP_Filters_NR_Group_Placement_Point",
+      "Text": "组放置点"
+    },
+    {
+      "Key": "MAP_Filters_NR_World_Map_Discovery_Point",
+      "Text": "世界地图发现点"
+    },
+    {
+      "Key": "MAP_Filters_NR_World_Map_Reentry_Point",
+      "Text": "世界地图重返点"
+    },
+    {
+      "Key": "MAP_Filters_NR_Hit_Setting",
+      "Text": "命中设置"
+    },
+    {
+      "Key": "MAP_Filters_NR_Fast_Travel_Override",
+      "Text": "快速旅行覆盖"
+    },
+    {
+      "Key": "MAP_Filters_NR_Weather_Asset_Generation",
+      "Text": "天气资源生成"
+    },
+    {
+      "Key": "MAP_Filters_NR_Play_Region",
+      "Text": "游戏区域"
+    },
+    {
+      "Key": "MAP_Filters_NR_Mid_Range_Env_Map_Output",
+      "Text": "中距离环境地图输出"
+    },
+    {
+      "Key": "MAP_Filters_NR_Map_Visibility_Override",
+      "Text": "地图可见性覆盖"
+    },
+    {
+      "Key": "MAP_Filters_NR_Ride_Jump",
+      "Text": "骑跳"
+    },
+    {
+      "Key": "MAP_Filters_NR_Open_Character_Activate_Limit",
+      "Text": "开放角色激活限制"
+    },
+    {
+      "Key": "MAP_Filters_NR_Sound_Dummy",
+      "Text": "声音虚拟对象"
+    },
+    {
+      "Key": "MAP_Filters_NR_Fall_Prevention_Override",
+      "Text": "坠落防护覆盖"
+    },
+    {
+      "Key": "MAP_Filters_NR_Navmesh_Cutting",
+      "Text": "导航网格切割"
+    },
+    {
+      "Key": "MAP_Filters_NR_Map_Place_Name_Override",
+      "Text": "地图地点名称覆盖"
+    },
+    {
+      "Key": "MAP_Filters_NR_Big_Jump_Exit",
+      "Text": "大跳跃出口"
+    },
+    {
+      "Key": "MAP_Filters_NR_Mount_Override",
+      "Text": "坐骑覆盖"
+    },
+    {
+      "Key": "MAP_Filters_NR_Small_Base_Attach",
+      "Text": "小型基地附着"
+    },
+    {
+      "Key": "MAP_Filters_NR_Bird_Route",
+      "Text": "鸟类路线"
+    },
+    {
+      "Key": "MAP_Filters_NR_Clear_Info",
+      "Text": "清除信息"
+    },
+    {
+      "Key": "MAP_Filters_NR_Respawn_Override",
+      "Text": "重生覆盖"
+    },
+    {
+      "Key": "MAP_Filters_NR_User_Edge_Removal_Inner",
+      "Text": "用户边缘移除内侧"
+    },
+    {
+      "Key": "MAP_Filters_NR_User_Edge_Removal_Outer",
+      "Text": "用户边缘移除外侧"
+    },
+    {
+      "Key": "MAP_Filters_NR_Dlc_Ride_Jump",
+      "Text": "DLC 骑乘跳跃（可锁定）"
+    },
+    {
+      "Key": "MAP_Filters_NR_Other",
+      "Text": "其他"
+    },
+    {
+      "Key": "MAP_Filters_Common_Toggle_Region_Visibility_OFF",
+      "Text": "使所有区域不可见"
+    },
+    {
+      "Key": "MAP_Filters_Common_Toggle_Region_Visibility_OFF_TT",
+      "Text": "隐藏所有类型的区域。"
+    },
+    {
+      "Key": "MAP_Filters_Common_Toggle_Region_Visibility_ON",
+      "Text": "使所有区域可见"
+    },
+    {
+      "Key": "MAP_Filters_Common_Toggle_Region_Visibility_ON_TT",
+      "Text": "显示所有类型的区域。"
+    },
+    {
+      "Key": "MAP_Filters_Specific_Toggle_TT",
+      "Text": "显示或隐藏 {0} 类型的区域。"
+    },
+    {
+      "Key": "MAP_Filters_Toggle_Action",
+      "Text": "切换：{0}"
+    }
+  ]
+}

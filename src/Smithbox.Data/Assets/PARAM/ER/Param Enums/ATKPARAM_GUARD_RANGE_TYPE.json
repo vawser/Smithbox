@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "Guard Check Origin"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "守卫检查来源"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Attacker Position"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "攻击者位置"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The guard direction check uses the position of the attack's owner (the character, or the bullet for bullet hits). The defender must face the attacker to block."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "守卫方向检查使用攻击者的位置（角色，或子弹对子弹攻击的情况）。防御者必须面向攻击者才能阻挡。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Hit Position"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "命中位置"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The guard direction check uses the point where the hit landed. The defender must face the impact to block. For attacks that land far from their owner."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "守卫的方向检查使用击中的位置。防守者必须面对撞击来阻挡。对于远离其持有者击中的攻击。"
         }
       ]
     }

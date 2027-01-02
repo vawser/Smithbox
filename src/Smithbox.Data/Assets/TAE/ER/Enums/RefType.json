@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "RefType"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "类型参考"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "0 : RefId1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "0 : 参考ID1"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "1 : RefId2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "1 : 参考ID2"
         }
       ]
     },
@@ -30,6 +42,10 @@
       "Names": [
         {
           "Language": "English",
+          "Text": "2 : RefId3"
+        },
+        {
+          "Language": "Chinese",
           "Text": "2 : RefId3"
         }
       ]
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "3 : RefId4"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "3 : RefId4"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "4 : RefId5"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "4 : 参考ID5"
         }
       ]
     },
@@ -57,6 +81,10 @@
       "Names": [
         {
           "Language": "English",
+          "Text": "5 : RefId6"
+        },
+        {
+          "Language": "Chinese",
           "Text": "5 : RefId6"
         }
       ]
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "6 : RefId7"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "6 : 参考ID7"
         }
       ]
     },
@@ -75,6 +107,10 @@
       "Names": [
         {
           "Language": "English",
+          "Text": "7 : RefId8"
+        },
+        {
+          "Language": "Chinese",
           "Text": "7 : RefId8"
         }
       ]
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "8 : RefId9"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "8 : RefId9"
         }
       ]
     },
@@ -93,6 +133,10 @@
       "Names": [
         {
           "Language": "English",
+          "Text": "9 : RefId10"
+        },
+        {
+          "Language": "Chinese",
           "Text": "9 : RefId10"
         }
       ]

@@ -1,0 +1,43 @@
+{
+  "Param": "FINAL_DAMAGE_RATE_PARAM_ST",
+  "Type": "FINAL_DAMAGE_RATE_PARAM_ST",
+  "Name": "FINAL_DAMAGE_RATE_PARAM_ST",
+  "Description": "PvP伤害倍率。由攻击的AtkParam最终伤害率ID决定（-1或缺少行：无变化），仅当攻击者和目标都是玩家角色时生效。",
+  "Fields": [
+    {
+      "Field": "physRate",
+      "Name": "伤害倍率：物理",
+      "Description": "乘以PvP中造成的物理伤害。1：不变。"
+    },
+    {
+      "Field": "magRate",
+      "Name": "伤害倍率：魔法",
+      "Description": "在PvP中增加的魔法伤害。1：不变。"
+    },
+    {
+      "Field": "fireRate",
+      "Name": "伤害倍率：火属性",
+      "Description": "在PvP中增加的火焰伤害。1：不变。"
+    },
+    {
+      "Field": "thunRate",
+      "Name": "伤害倍率：闪电",
+      "Description": "在PvP中增加的闪电伤害。1：不变。"
+    },
+    {
+      "Field": "darkRate",
+      "Name": "伤害倍率：神圣",
+      "Description": "乘以PvP中造成的圣属性伤害。1：不变。"
+    },
+    {
+      "Field": "staminaRate",
+      "Name": "护盾精力伤害倍率",
+      "Description": "在PvP中，防御中的玩家被该攻击消耗的精力会乘以该值；当该值达到玩家当前精力时，防御会被打破。1：不变。原版：几乎每一行都是1.25。"
+    },
+    {
+      "Field": "saRate",
+      "Name": "力量伤害倍率",
+      "Description": "在PvP中，将造成的力量伤害乘以此数值。1：不变。"
+    }
+  ]
+}

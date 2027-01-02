@@ -1,0 +1,296 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_SaveCheck_Window_Title",
+      "Text": "保存检查"
+    },
+    {
+      "Key": "MAP_SaveCheck_Hint",
+      "Text": "在即将写入的存档中的地图中发现了问题。点击一个对象进行选择，修复列出的问题，然后再次检查。错误会导致存档失败或写入游戏无法使用的数据；警告会被保存，但可能是错误。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Summary_Header",
+      "Text": "摘要"
+    },
+    {
+      "Key": "MAP_SaveCheck_Summary_Header_TT",
+      "Text": "最后检查发现了什么。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Summary",
+      "Text": "在{2}地图中有{0}个错误和{1}个警告。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Summary_None",
+      "Text": "在检查的 {0} 张地图中未发现问题。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Summary_Can_Save",
+      "Text": "这里没有任何东西会阻止保存。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_SaveCheck_Actions_Header_TT",
+      "Text": "再次检查相同的地图，保存，或关闭此窗口。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Check_Again",
+      "Text": "再次检查"
+    },
+    {
+      "Key": "MAP_SaveCheck_Check_Again_TT",
+      "Text": "修复部分问题后，对相同地图再次运行检查。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Save",
+      "Text": "保存"
+    },
+    {
+      "Key": "MAP_SaveCheck_Save_TT",
+      "Text": "保存所有修改过的地图，比如选择文件>保存。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Save_Anyway",
+      "Text": "无论如何保存"
+    },
+    {
+      "Key": "MAP_SaveCheck_Save_Anyway_TT",
+      "Text": "保存时未检查。一个参考信息损坏的地图仍然无法保存，日志会说明原因。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Close",
+      "Text": "关闭"
+    },
+    {
+      "Key": "MAP_SaveCheck_Close_TT",
+      "Text": "关闭此窗口而不保存。"
+    },
+    {
+      "Key": "MAP_SaveCheck_List_Header",
+      "Text": "问题"
+    },
+    {
+      "Key": "MAP_SaveCheck_List_Header_TT",
+      "Text": "首先显示错误，然后按地图显示警告。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Show_Warnings",
+      "Text": "显示警告"
+    },
+    {
+      "Key": "MAP_SaveCheck_Show_Warnings_TT",
+      "Text": "同时列出警告和错误。原版地图自身有一些重复实体 ID，因此隐藏警告可更容易找到错误。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Column_Severity",
+      "Text": "严重程度"
+    },
+    {
+      "Key": "MAP_SaveCheck_Column_Map",
+      "Text": "地图"
+    },
+    {
+      "Key": "MAP_SaveCheck_Column_Object",
+      "Text": "对象"
+    },
+    {
+      "Key": "MAP_SaveCheck_Column_Problem",
+      "Text": "问题"
+    },
+    {
+      "Key": "MAP_SaveCheck_Severity_Error",
+      "Text": "错误"
+    },
+    {
+      "Key": "MAP_SaveCheck_Severity_Warning",
+      "Text": "警告"
+    },
+    {
+      "Key": "MAP_SaveCheck_Select_TT",
+      "Text": "选中并聚焦该对象。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Stale_TT",
+      "Text": "对象或其地图已不存在。请重新检查。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "MAP_SaveCheck_Clear_TT",
+      "Text": "清除 {0} 使其不再指代任何内容。您可以撤销此操作。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Issue_Broken_Reference",
+      "Text": "{0} 指的是 \"{1}\", 但是地图中没有正确类型的对象具有该名称"
+    },
+    {
+      "Key": "MAP_SaveCheck_Issue_DS2_Duplicate_ID",
+      "Text": "另一行{0}已经具有ID{1}"
+    },
+    {
+      "Key": "MAP_SaveCheck_Issue_Duplicate_Name",
+      "Text": "“{0}”也是 {1} 的名称，因此对其引用存在歧义"
+    },
+    {
+      "Key": "MAP_SaveCheck_Issue_Duplicate_Entity_ID",
+      "Text": "实体ID {0} 也被 {1} 使用"
+    },
+    {
+      "Key": "MAP_SaveCheck_Issue_Missing_Param_Row",
+      "Text": "{0} 是 {1}，但该参数没有对应的行"
+    },
+    {
+      "Key": "MAP_SaveCheck_Issue_Connect_Too_Many_Targets",
+      "Text": "地图的碰撞连接点指向{0}个不同的地图，但游戏中仅包含{1}个。超过这个数量会覆盖游戏内存。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Issue_Connect_Too_Many_Areas",
+      "Text": "地图的连接碰撞指向 {0} 个其他区域（{2}），但游戏仅支持 {1} 个。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Issue_Connect_Missing_Target",
+      "Text": "目标地图{0}不在游戏中或项目中。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Issue_Connect_No_Collision_File",
+      "Text": "模型 {0} 在地图的 {1} 绑定器中没有碰撞文件，因此连接无法使用任何内容。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Issue_Connect_No_Collision",
+      "Text": "碰撞名称为空，因此此连接不起作用。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Issue_Connect_Model_Mismatch",
+      "Text": "模型 {0} 不是其碰撞 {1} 的模型（{2}）。原版连接始终使用其碰撞的模型。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Issue_Connect_Load_Level",
+      "Text": "开放世界加载等级{0}不是游戏支持的值之一（0、5、10、20、30）。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Issue_Connect_World_State",
+      "Text": "世界状态条件 {0} 不是游戏测试的值（none 时值为 0、10、30、11、12 或 255），因此它没有任何效果。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Issue_Connect_Never_Active",
+      "Text": "关闭“反转世界状态”功能的世界状态条件{0}意味着此连接永远无法工作。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Issue_Placement_Variation_Fixed",
+      "Text": "变体为 {0}，但此地图的变体始终为 0（只有小型据点和黑夜君临竞技场会选择一个），因此它永远不会放置。使用 -1 可每次会话都放置。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Issue_Placement_Plus10_Ignored",
+      "Text": "同样位于变化值+10的位置上，但游戏仅将其视为m16_00_00_00和m19_00_00_00中的资源，因此在这里没有效果。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Issue_Placement_Random_No_Slots",
+      "Text": "RandomAppearParam 行 {0} 没有设置插槽，因此此内容永远不会放置。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Issue_Placement_Random_Missing",
+      "Text": "RandomAppearParam 没有行 {0}。游戏将缺失的行视为每个插槽都被占用，因此这会在每次会话中放置。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Issue_Placement_Scenario_Partial",
+      "Text": "Scenario Placement 键为 {0}、{1}、{2}：游戏仅在它们都不为 -1 时使用，因此它们不会生效。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Log_Stopped",
+      "Text": "没有保存任何内容：保存检查发现了{0}个错误和{1}个警告。请查看保存检查窗口。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Menu_Enabled",
+      "Text": "保存前检查地图"
+    },
+    {
+      "Key": "MAP_SaveCheck_Menu_Enabled_TT",
+      "Text": "在文件>保存之前，先检查地图中是否存在断裂的引用、重复的名称和实体ID、缺失的参数行、DS2中的重复ID、ER连接碰撞以及NR会话放置字段。错误会阻止保存并打开保存检查窗口。自动保存未选中。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Menu_Stop_On_Warnings",
+      "Text": "遇到警告时停止"
+    },
+    {
+      "Key": "MAP_SaveCheck_Menu_Stop_On_Warnings_TT",
+      "Text": "在警告时也停止保存，而不仅仅是错误时。原版地图有一些重复的实体ID，所以默认情况下这是关闭的。"
+    },
+    {
+      "Key": "MAP_SaveCheck_Menu_Check_Now",
+      "Text": "立即检查地图"
+    },
+    {
+      "Key": "MAP_SaveCheck_Menu_Check_Now_TT",
+      "Text": "检查每一个已加载的地图，并在不保存的情况下在保存检查窗口中显示结果。"
+    },
+    {
+      "Key": "MAP_Validator_Hint",
+      "Text": "检查活动地图中的损坏引用、重复名称和实体 ID、缺失参数行、DS2 重复 ID 和 ER 连接碰撞。这与“文件”>“保存”运行的检查相同。"
+    },
+    {
+      "Key": "MAP_Validator_No_Map",
+      "Text": "加载一张地图，或选择地图中的一个对象来调查它。"
+    },
+    {
+      "Key": "MAP_Validator_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_Validator_Actions_Header_TT",
+      "Text": "检查当前地图。"
+    },
+    {
+      "Key": "MAP_Validator_Validate",
+      "Text": "验证"
+    },
+    {
+      "Key": "MAP_Validator_Validate_TT",
+      "Text": "检查 {0}。"
+    },
+    {
+      "Key": "MAP_Validator_Results_Header",
+      "Text": "结果：{0}"
+    },
+    {
+      "Key": "MAP_Validator_Results_Header_TT",
+      "Text": "找到的问题，请查看。点击一个以选择并框选其对象。"
+    },
+    {
+      "Key": "MAP_Validator_No_Issues",
+      "Text": "未发现问题。"
+    },
+    {
+      "Key": "MAP_Validator_Tab_Broken_References",
+      "Text": "损坏的引用（{0}）"
+    },
+    {
+      "Key": "MAP_Validator_Tab_DS2_Duplicate_IDs",
+      "Text": "重复的ID ({0})"
+    },
+    {
+      "Key": "MAP_Validator_Tab_Duplicate_Names",
+      "Text": "重复名称({0})"
+    },
+    {
+      "Key": "MAP_Validator_Tab_Duplicate_Entity_IDs",
+      "Text": "实体ID ({0})"
+    },
+    {
+      "Key": "MAP_Validator_Tab_Missing_Param_Rows",
+      "Text": "参数行（{0}）"
+    },
+    {
+      "Key": "MAP_Validator_Tab_Connect_Collisions",
+      "Text": "连接碰撞({0})"
+    },
+    {
+      "Key": "MAP_Validator_Tab_Session_Placement",
+      "Text": "会话放置 ({0})"
+    }
+  ]
+}

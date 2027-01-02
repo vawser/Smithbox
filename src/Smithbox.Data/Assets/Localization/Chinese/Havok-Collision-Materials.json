@@ -1,0 +1,92 @@
+{
+  "Entries": [
+    {
+      "Key": "HAVOK_CollisionGeneratorFacing_Up",
+      "Text": "面朝上"
+    },
+    {
+      "Key": "HAVOK_CollisionGeneratorFacing_Down",
+      "Text": "面朝下"
+    },
+    {
+      "Key": "HAVOK_CollisionGen_Material_Input_TT",
+      "Text": "写入的材质 ID：表面行加上百位数中的属性。例如，429 表示表面 29 和 Slide1。可在此输入 ID，以使用上方列表未提供的值。"
+    },
+    {
+      "Key": "HAVOK_CollisionGen_Material_Applying",
+      "Text": "应用：{0}"
+    },
+    {
+      "Key": "HAVOK_CollisionGen_Material_Description",
+      "Text": "{0}：{1}"
+    },
+    {
+      "Key": "HAVOK_CollisionGen_Material_Description_Property",
+      "Text": "{0}：{1}，{2}"
+    },
+    {
+      "Key": "HAVOK_CollisionGen_Material_Unnamed",
+      "Text": "未命名"
+    },
+    {
+      "Key": "HAVOK_CollisionGen_Material_Surface",
+      "Text": "表面"
+    },
+    {
+      "Key": "HAVOK_CollisionGen_Material_Surface_TT",
+      "Text": "该参数来自项目的HitMtrlParam行。它设置脚步声、撞击效果以及沼泽或水的行为。在参数编辑器中重命名行以更改此处显示的名称。"
+    },
+    {
+      "Key": "HAVOK_CollisionGen_Material_No_Param",
+      "Text": "HitMtrlParam 未加载，因此无法按名称列出表面。请直接设置材质 ID，或打开参数编辑器以加载参数。"
+    },
+    {
+      "Key": "HAVOK_CollisionGen_Material_Property",
+      "Text": "属性"
+    },
+    {
+      "Key": "HAVOK_CollisionGen_Material_Property_TT",
+      "Text": "在材质ID的几百个中，添加了一个额外的属性。"
+    },
+    {
+      "Key": "HAVOK_CollisionGen_Material_Property_None",
+      "Text": "无"
+    },
+    {
+      "Key": "HAVOK_CollisionGen_Material_Property_Safe1",
+      "Text": "安全1"
+    },
+    {
+      "Key": "HAVOK_CollisionGen_Material_Property_Safe2",
+      "Text": "安全2"
+    },
+    {
+      "Key": "HAVOK_CollisionGen_Material_Property_Safe3",
+      "Text": "Safe3"
+    },
+    {
+      "Key": "HAVOK_CollisionGen_Material_Property_Slide1",
+      "Text": "幻灯片1"
+    },
+    {
+      "Key": "HAVOK_CollisionGen_Material_Property_Slide2",
+      "Text": "幻灯片2"
+    },
+    {
+      "Key": "HAVOK_CollisionGen_Material_Property_Unknown",
+      "Text": "未知({0})"
+    },
+    {
+      "Key": "HAVOK_CollisionGen_Material_Raw_ID",
+      "Text": "材质 ID"
+    },
+    {
+      "Key": "HAVOK_CollisionGen_Material_Current",
+      "Text": "碰撞被替换使用的资源：{0}"
+    },
+    {
+      "Key": "HAVOK_CollisionGen_Material_Current_None",
+      "Text": "被替换的碰撞没有碰撞材质。"
+    }
+  ]
+}

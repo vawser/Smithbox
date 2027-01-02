@@ -1,0 +1,35 @@
+{
+  "Name": "Gconfig_RaytracingQuality",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "禁用"
+      ]
+    },
+    {
+      "ID": 1,
+      "Entries": [
+        "低"
+      ]
+    },
+    {
+      "ID": 2,
+      "Entries": [
+        "中间"
+      ]
+    },
+    {
+      "ID": 3,
+      "Entries": [
+        "高"
+      ]
+    },
+    {
+      "ID": 4,
+      "Entries": [
+        "超級"
+      ]
+    }
+  ]
+}

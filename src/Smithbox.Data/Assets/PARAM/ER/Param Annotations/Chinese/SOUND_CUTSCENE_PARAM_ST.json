@@ -1,0 +1,73 @@
+{
+  "Param": "SOUND_CUTSCENE_PARAM_ST",
+  "Type": "SOUND_CUTSCENE_PARAM_ST",
+  "Name": "SOUND_CUTSCENE_PARAM_ST",
+  "Description": "过场动画的声音设置。行ID是过场动画的ID（由事件播放的ID，例如10000020）。没有行的过场动画使用回声类型0且没有结束音效。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "在网络测试构建中遗漏了行。游戏中似乎未使用（原版在大多数行上设置为未使用，这些行正常工作）。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "ReverbType",
+      "Name": "混响类型",
+      "Description": "过场动画播放时使用的混响类型。覆盖地图默认的混响和自动混响（类型编号与MapDefaultInfoParam和SoundAutoReverbSelectParam相同）。原版：大多数过场动画为1，地下区域为5，部分m21过场动画为6。"
+    },
+    {
+      "Field": "pad0",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "BgmBehaviorTypeOnStart",
+      "Name": "游戏开始时的背景音乐行为。",
+      "Description": "在过场动画开始时读取，并交给背景音乐处理程序；每个值的具体作用并未追踪。原版：几乎每个过场动画为2，第0行为10（10000050，20010010，35000010/20，60500000，90000010，90009999，99999901/2）。"
+    },
+    {
+      "Field": "OneShotBgmBehaviorOnStart",
+      "Name": "启动时一次性播放背景音乐行为。",
+      "Description": "在过场动画开始时读取：1和2分别切换一次性背景音乐状态的开闭（状态在过场动画结束时重置）；其他值则保持不变。可听效果未被追踪。原版：每行均为0。"
+    },
+    {
+      "Field": "PostPlaySeId",
+      "Name": "结束声音ID",
+      "Description": "正常结束过场动画时播放的声音（类别p）。-1：无。"
+    },
+    {
+      "Field": "PostPlaySeIdForSkip",
+      "Name": "结束声音ID（跳过）",
+      "Description": "当玩家跳过过场动画时，声音（类别p）代替结束声音ID播放。-1：无。"
+    },
+    {
+      "Field": "EnterMapMuteStopTimeOnDrawCutscene",
+      "Name": "地图条目静音 - 几秒后提升",
+      "Description": "当过场动画播放时，如果声音因未进入地图而处于静音状态，那么过场动画播放了这么多秒后，静音将被解除。低于0时：过场动画不会解除静音。原版：1，或者对于27行来说为-1。"
+    },
+    {
+      "Field": "reserved_old",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "IgnoreStopBgmEventOnPostCutsceneEnd",
+      "Name": "忽略背景音乐，结束后停止",
+      "Description": "在过场动画结束时读取的秒数：大于 0 的值会保留给 BGM 处理器，旨在使 BGM 在过场动画后持续此时长不被停止（未追踪该处理器）。0 或更小：关闭。游戏原版：所有行均为 -1。"
+    },
+    {
+      "Field": "reserved2",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

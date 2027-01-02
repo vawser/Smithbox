@@ -1,0 +1,18 @@
+{
+  "Param": "CS_DECAL_QUALITY_DETAIL",
+  "Type": "CS_DECAL_QUALITY_DETAIL",
+  "Name": "CS_DECAL_QUALITY_DETAIL",
+  "Description": "每个质量级别的贴花设置。从系统参数加载，而非regulation.bin。文件中的前5行分别是关闭、低、中等、高和最高级别；行编号被忽略，后续行不会被读取。如果参数版本不是1，则整个参数将被忽略。",
+  "Fields": [
+    {
+      "Field": "enabled",
+      "Name": "贴花已启用。",
+      "Description": "将此关卡上的贴图绘制关闭。仅在外置行上关闭原版。"
+    },
+    {
+      "Field": "dmy",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

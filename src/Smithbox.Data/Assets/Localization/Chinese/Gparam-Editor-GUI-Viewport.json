@@ -1,0 +1,172 @@
+{
+  "Entries": [
+    {
+      "Key": "GPARAM_FieldList_Shown_In_Viewport",
+      "Text": "视口渲染器会读取此字段，因此你可以在那里预览编辑内容。"
+    },
+    {
+      "Key": "GPARAM_GroupList_Shown_In_Viewport",
+      "Text": "视口渲染器读取此组中的字段，因此你可以在那里预览对这些字段的编辑。"
+    },
+    {
+      "Key": "GPARAM_Viewport_Map_Not_Found",
+      "Text": "项目中没有地图 {0}。"
+    },
+    {
+      "Key": "GPARAM_Viewport_Map_Read_Failed",
+      "Text": "无法读取GPARAM视口下{0}的MSB。"
+    },
+    {
+      "Key": "GPARAM_Viewport_Map_Load_Failed",
+      "Text": "无法加载 {0} 的所有模型用于 GPARAM 视口。"
+    },
+    {
+      "Key": "GPARAM_ToolWindow_View_Toggle_ViewportPreview",
+      "Text": "视口预览"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Header",
+      "Text": "预览"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Hint",
+      "Text": "视口显示了地图的地图碎片和资源，由选定的GPARAM参数进行照明，包括其未保存的编辑内容。将视口切换到游戏渲染模式即可查看照明效果。时间、天气和其他照明设置位于视口渲染部分。"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_No_Maps",
+      "Text": "地图无法显示。该项目需要启用地图编辑器，且必须能够显示可阅读的地图以及Vulkan渲染器。"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Status_Header",
+      "Text": "状态"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Status_Header_TT",
+      "Text": "视口显示的地图，以及所选 GPARAM 的地图。"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Status_Loading",
+      "Text": "正在读取 {0}..."
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Status_Loaded",
+      "Text": "显示 {0}：{1} 部分。"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Status_Environment",
+      "Text": "光照来自 {0} 个辐照体积、相机附近 {2} 个 BTL 灯光中的 {1} 个，以及 {3} 个已烘焙光照的地图部件。"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Status_None",
+      "Text": "未显示地图。"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_File_Map",
+      "Text": "{0} 是 {1} 的GPARAM。"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_File_No_Map",
+      "Text": "{0} 不是地图的GPARAM。请选择一张地图来显示它。"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Lighting_Unsupported",
+      "Text": "GPARAM光照模式不适用于此游戏，因此视口使用默认光照。"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Map_Header",
+      "Text": "地图"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Map_Header_TT",
+      "Text": "选择要在其上显示所选 GPARAM 的地图。双击地图可加载它。"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Actions_Header_TT",
+      "Text": "加载、帧显示或卸载视口中显示的地图。"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Load_File_Map",
+      "Text": "加载 GPARAM 的地图"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Load_File_Map_TT",
+      "Text": "加载所选GPARAM所属的地图。"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Load_Chosen_Map",
+      "Text": "加载所选地图"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Load_Chosen_Map_TT",
+      "Text": "加载列表中选中的地图。"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Frame_Map",
+      "Text": "帧地图"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Frame_Map_TT",
+      "Text": "移动摄像机，使整个地图都能看到。"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Unload_Map",
+      "Text": "卸载地图"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Unload_Map_TT",
+      "Text": "将地图从视口中移除。"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Options_Header_TT",
+      "Text": "地图如何选择与加载方式。"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Auto_Load",
+      "Text": "当选择GPARAM的地图时加载该地图"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Auto_Load_TT",
+      "Text": "选中地图的 GPARAM 时，将其地图加载到视口中。"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Load_Assets",
+      "Text": "加载资源"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Load_Assets_TT",
+      "Text": "显示地图的资产（对象）以及其地图部件。下次加载地图时应用此设置。"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Time_Header",
+      "Text": "时间段"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Time_Header_TT",
+      "Text": "视口使用地图编辑器中的日期和天气信息，这些信息设置在视口渲染部分的地图照明选项卡中，因此两种编辑器以相同的方式照亮地图。"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Follow_Value_Time",
+      "Text": "跟随所选值的时刻"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Follow_Value_Time_TT",
+      "Text": "当您选择一个随时间变化的字段值时，请在该值对应的时间点亮视口，而不是使用地图编辑器的设置。"
+    },
+    {
+      "Key": "GPARAM_ViewportPreview_Lit_At",
+      "Text": "在 {0} 处点燃。"
+    },
+    {
+      "Key": "GPARAM_Viewport_Cog_Header",
+      "Text": "图形参数"
+    }
+  ]
+}

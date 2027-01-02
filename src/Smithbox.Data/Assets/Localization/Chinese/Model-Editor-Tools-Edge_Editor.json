@@ -1,0 +1,160 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_EdgeEditor_Header",
+      "Text": "边缘"
+    },
+    {
+      "Key": "MODEL_ToolWindow_View_Toggle_Edge_Editor",
+      "Text": "EDGE编辑器"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Hint",
+      "Text": "编辑已加载对象的抓握点、可悬挂边缘和可贴附的墙面。对象的 EDGE 文件位于其 objbnd 中，其点位于对象自身空间中。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Show_Points_TT",
+      "Text": "打开EDGE点过滤器，该过滤器会在视口中绘制已加载模型的EDGE文件。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_File_Header",
+      "Text": "文件"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_File_Header_TT",
+      "Text": "在此视图中加载的模型的EDGE文件。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_No_Model",
+      "Text": "加载一个模型以编辑其EDGE文件。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Not_Object",
+      "Text": "{0} 没有 EDGE 文件。此处仅编辑《只狼》对象（objbnd）的 EDGE 文件。地图 EDGE 文件在地图编辑器的 EDGE 编辑器中，通过其碰撞部件进行编辑。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_No_File",
+      "Text": "{0} 没有 EDGE 文件。在这里创建一个空的文件，或者打开视口编辑，在模型上添加一个抓钩点或绘制一个岩壁来创建它。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Create_File_TT",
+      "Text": "为此对象创建一个空 EDGE 文件，以对象编号作为其 ID（例如游戏 182 个对象文件中的 151）。保存时会以 {0} 的形式加入 objbnd，与 FLVER 相邻，binder ID 为 1300，和每个游戏对象的文件一样。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_File_Info",
+      "Text": "文件 {0}，ID {1}。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_New_File",
+      "Text": "新文件：保存模型时添加到 objbnd。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Map_File",
+      "Text": "这是碰撞的EDGE文件{0}，与这张地图片段一起展示。其点位于碰撞空间内，由MSB放置于此。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Read_Only",
+      "Text": "此处只读：地图边缘文件在地图编辑器的边缘编辑器部分进行编辑，因此只有一种编辑器可以修改地图的边缘bhd。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Save_Note",
+      "Text": "当模型保存时，编辑内容会被写入objbnd。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Viewport_Header_TT",
+      "Text": "在视口中选择、移动和放置已加载对象的 EDGE 点。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Editing_TT",
+      "Text": "开启时，视口中的点击会选取并放置EDGE点，而不是选择模型的对象。关闭后可再次选择对象。当此工具隐藏时，它也会停止工作。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Mode_Select_TT",
+      "Text": "点击一个点来选中它，然后小工具会自由移动它。拖动一个点来在模型表面上的光标下方滑动它。链条的共享点会移动所有在那一点相交的段，而抓钩的方向点也会随之移动。点击一个壁架或墙壁来选择其入口。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Mode_AddGrapple_TT",
+      "Text": "单击模型，在该处添加抓钩点，类似游戏中的物体抓钩：变体 1、其上方 0.5 米处的拉点（Has Pull Point 1），以及侧面 4 厘米处的方向点，方向点保持水平并朝向摄像机。如果模型没有 EDGE 文件，则会为其生成。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Mode_DrawHang_TT",
+      "Text": "单击模型上的点以绘制边缘，每次单击绘制一段。从边缘的端点开始可延续该边缘；在另一条边缘的相对端点结束可将两条连接。新边缘使用下一个可用的链 ID 和 Variation 0。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Mode_DrawHug_TT",
+      "Text": "点击模型上的点来绘制可拥抱的墙壁，每次点击一个段位。从墙壁的一端开始继续绘制；在另一墙壁的对端结束以连接两者。新生成的墙壁将获得下一个空闲的链ID和变体0，就像大多数物体墙壁一样。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Drawing_Start",
+      "Text": "点击模型以开始链条，或点击链条的末端以继续它。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_No_Target",
+      "Text": "光标下方没有可放置的内容。点数会放置在模型的网格上或显示的EDGE点上。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Target",
+      "Text": "光标下：模型"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_No_Surface",
+      "Text": "该模型没有三角形可以放置，因此拖动的点会保持在被选取时的距离。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Hovered",
+      "Text": "在光标下方：{0}"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Hovered_Segment",
+      "Text": "在光标下方：条目段 {0}"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Field_Start_TT",
+      "Text": "线段的起点，位于对象空间中。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Field_End_TT",
+      "Text": "该片段的末端位于对象的空间内。链条的下一个片段通常从这里开始。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Field_Grapple_Start_TT",
+      "Text": "抓钩点，位于物体的空间内。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Field_Grapple_End_TT",
+      "Text": "在距离位置几厘米处的第二个点（在游戏的物体文件中通常为3.5厘米），这决定了抓钩点的方向。在物体上，它通常与抓钩点处于同一水平面。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Field_Pull_TT",
+      "Text": "玩家被拉向的点，位于对象空间中。抓握点没有此点时为零。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Field_HasPull_TT",
+      "Text": "当抓钩点有拉力点时为1，没有拉力点时为0。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Add_Pull_TT",
+      "Text": "将选定的抓钩的拉力点设定在其上方0.5米，并设置Has Pull Point；使用工具移动它。游戏中的物体拉力点侧边平均为0.43米，上方为0.13米。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Checks_Header_TT",
+      "Text": "此文件中可能存在错误。这些是警告：游戏自身的文件有一些问题。点击一个以选中其条目，或双击以将其框选。"
+    },
+    {
+      "Key": "MODEL_EdgeEditor_Fix_GrappleNoDirection_TT",
+      "Text": "将方向点置于抓握点侧方 4 厘米处，并与其同高，类似对象抓握点。"
+    },
+    {
+      "Key": "MODEL_Properties_Edge_Select_Entry_TT",
+      "Text": "在EDGE编辑器中选择此条目，并在视口中将其框定。"
+    },
+    {
+      "Key": "MODEL_Framework_Filter_EdgePoints",
+      "Text": "EDGE 点"
+    },
+    {
+      "Key": "MODEL_Framework_Filter_EdgePoints_TT",
+      "Text": "绘制已加载模型的EDGE文件：抓钩点、岩架和墙壁。"
+    }
+  ]
+}

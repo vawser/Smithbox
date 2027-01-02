@@ -1,0 +1,58 @@
+{
+  "Param": "MENU_PARAM_COLOR_TABLE_ST",
+  "Type": "MENU_PARAM_COLOR_TABLE_ST",
+  "Name": "MENU_PARAM_COLOR_TABLE_ST",
+  "Description": "角色创建选择器（皮肤、头发、眼睛、化妆、刺青等）的颜色调色板。选择器表格ID（CharMakeMenuTopParam）指定了其第一行；该行及下一行提供最多13列，每列由该行的HSV点生成的11种色调组成。缺失的列显示默认颜色。原版调色板从1001、1101、1201、1301、1401、1421、1441、1461和1481开始。",
+  "Fields": [
+    {
+      "Field": "lerpMode",
+      "Name": "渐变模式",
+      "Description": "该列11种色调（从上到下）是如何制作的。1：第1种色调是点1，第6种色调是点2，第11种色调是点3，中间有均匀的过渡。2：色调从点1逐渐向点2过渡，过渡比例为1/11（点3未使用）。0或其他：每种色调都是默认颜色。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "h",
+      "Name": "色调",
+      "Description": "色调以度数为单位（在360度时结束），由该列的每个色调共享。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "s1",
+      "Name": "饱和度 [1]",
+      "Description": "点1的饱和度（0到1）。"
+    },
+    {
+      "Field": "v1",
+      "Name": "亮度 [1]",
+      "Description": "点1的亮度（HSV值）为0到1。"
+    },
+    {
+      "Field": "s2",
+      "Name": "饱和度 [2]",
+      "Description": "点2的饱和度（0到1）。"
+    },
+    {
+      "Field": "v2",
+      "Name": "亮度 [2]",
+      "Description": "点2的亮度（HSV值）为0到1。"
+    },
+    {
+      "Field": "s3",
+      "Name": "饱和度 [3]",
+      "Description": "点3的饱和度（0到1）。仅由渐变模式1使用。"
+    },
+    {
+      "Field": "v3",
+      "Name": "亮度 [3]",
+      "Description": "点3的亮度（HSV值）为0到1。仅由渐变模式1使用。"
+    }
+  ]
+}

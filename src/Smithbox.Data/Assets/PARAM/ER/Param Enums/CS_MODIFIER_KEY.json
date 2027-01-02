@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "CS_MODIFIER_KEY"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "CS修饰键"
     }
   ],
   "Options": []

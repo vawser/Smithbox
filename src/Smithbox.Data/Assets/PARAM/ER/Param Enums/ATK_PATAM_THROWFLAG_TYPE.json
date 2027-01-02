@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "Throw Flag"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "投掷标志"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Ordinary attack: no throw handling."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "普通攻击：无投掷处理。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Start Throw"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "开始投掷"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "If the hit is not guarded, the attacker starts the throw given by Throw Type ID (ThrowParam) on the target."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "如果攻击未被防守者阻挡，攻击者将开始根据投掷类型ID（投掷参数）对目标进行投掷。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Throw Damage"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "投掷伤害"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The hit is part of a throw (its damage). It counts as a throw attack for SpEffects with Throw Attack Param Change. It does not start a throw."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "这一打击是投掷行为的一部分（其具有伤害）。对于具有投掷攻击参数修改的SpEffects来说，它被视为一次投掷攻击。它不会启动投掷行为。"
         }
       ]
     },
@@ -58,12 +86,20 @@
         {
           "Language": "English",
           "Text": "Start Throw (Keep Damage Level)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "开始投掷（保持伤害等级）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Starts the throw like Start Throw. The hit also keeps its own damage level: SpEffect damage-level overrides (dmgLv fields) are not applied."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "开始投掷时如同开始投掷。这次攻击也保持自身的伤害等级：不会应用SpEffect伤害等级覆盖（dmgLv字段）。"
         }
       ]
     }

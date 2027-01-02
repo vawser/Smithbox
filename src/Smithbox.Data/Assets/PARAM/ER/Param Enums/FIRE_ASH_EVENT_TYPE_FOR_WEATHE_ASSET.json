@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "FIRE_ASH_EVENT_TYPE_FOR_WEATHE_ASSET"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "FIRE_ASH_EVENT_TYPE_FOR_WEATHE_ASSET"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Not Ashen Only"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅限未灰化状态"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Only while the ashen world state is off (the Leyndell rows in retail)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅在灰烬世界状态关闭时（原版中的罗德尔行军）。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Ashen Only"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅灰烬状态"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Only while the ashen world state is on (the Leyndell rows in retail)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅在灰烬世界状态开启时（原版中的罗德尔行军）。"
         }
       ]
     },
@@ -43,6 +63,10 @@
         {
           "Language": "English",
           "Text": "Always"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "始终"
         }
       ]
     }

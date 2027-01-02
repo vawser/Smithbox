@@ -1,0 +1,18 @@
+{
+  "Param": "SE_MATERIAL_CONVERT_PARAM_ST",
+  "Type": "SE_MATERIAL_CONVERT_PARAM_ST",
+  "Name": "SE_MATERIAL_CONVERT_PARAM_ST",
+  "Description": "将材质ID转换为由依赖材质的声音使用的两位数字声音材质。行ID是材质：地图地板材质（1–62）和角色防御材质（100–148）。当角色播放类型为地板材质确定（x）或装甲材质确定（b）的声音时，声音ID的最后两位数字会被该行的SE材质ID替代，使用其所在的地板材质或自身的防御材质（SE）材质。没有对应行材质的材质使用29。",
+  "Fields": [
+    {
+      "Field": "seMaterialId",
+      "Name": "SE材料ID",
+      "Description": "两位数的声音材料，用于替换地板或盔甲材料的声音ID的最后两位数字（声音ID ÷ 100 × 100 + 该值）。原版地图将地板材料直接对应给自己，并将防御材料100–148对应为50–98，有些是合并的（例如130–133 → 80）。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

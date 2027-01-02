@@ -1,0 +1,528 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_MassEditTool_Header",
+      "Text": "批量编辑"
+    },
+    {
+      "Key": "MAP_MassEditTool_Hint",
+      "Text": "找到地图对象，然后一次性编辑或删除它们。在应用编辑前会进行预览。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Tab_Find",
+      "Text": "查找"
+    },
+    {
+      "Key": "MAP_MassEditTool_Tab_Find_TT",
+      "Text": "选择要编辑的地图对象。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Tab_Edit",
+      "Text": "编辑"
+    },
+    {
+      "Key": "MAP_MassEditTool_Tab_Edit_TT",
+      "Text": "选择要对找到的地图对象执行的操作，预览结果并应用。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Scope_Header",
+      "Text": "范围"
+    },
+    {
+      "Key": "MAP_MassEditTool_Scope_Header_TT",
+      "Text": "要查看的地图对象。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Scope_Selected_Objects",
+      "Text": "选定的对象"
+    },
+    {
+      "Key": "MAP_MassEditTool_Scope_Selected_Objects_TT",
+      "Text": "选中的部件、区域和事件。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Scope_All_Maps",
+      "Text": "所有地图"
+    },
+    {
+      "Key": "MAP_MassEditTool_Scope_All_Maps_TT",
+      "Text": "项目中的每张地图。未加载的地图会被读取用于搜索，对其进行的编辑会直接写入项目中，无法撤销。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Scope_No_Objects",
+      "Text": "选择一些部分、区域或事件进行搜索。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Conditions_Header",
+      "Text": "条件"
+    },
+    {
+      "Key": "MAP_MassEditTool_Conditions_Header_TT",
+      "Text": "在地图对象的字段上设置条件。每个条件都必须满足。仅包含字段的条件会找到具有该字段的对象。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Condition_Field_Hint",
+      "Text": "字段"
+    },
+    {
+      "Key": "MAP_MassEditTool_Condition_Value_Hint",
+      "Text": "值"
+    },
+    {
+      "Key": "MAP_MassEditTool_Condition_Add",
+      "Text": "添加条件"
+    },
+    {
+      "Key": "MAP_MassEditTool_Condition_Add_TT",
+      "Text": "在字段上添加条件。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Condition_Remove_TT",
+      "Text": "移除此条件。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_MassEditTool_Actions_Header_TT",
+      "Text": "找到地图对象。如果没有填充任何内容，Find会找到范围内所有的对象。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Find",
+      "Text": "查找"
+    },
+    {
+      "Key": "MAP_MassEditTool_Find_TT",
+      "Text": "找到与上述输入匹配的地图对象。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "MAP_MassEditTool_Clear_TT",
+      "Text": "清除输入和匹配项。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Matches_Header",
+      "Text": "匹配项"
+    },
+    {
+      "Key": "MAP_MassEditTool_Matches_Header_TT",
+      "Text": "已找到地图对象。点击一个进行选择，如果需要的话，先加载其地图。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Matches",
+      "Text": "{0} 个地图对象。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Matches_Maps",
+      "Text": "位于 {0} 个地图中。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Matches_Stale",
+      "Text": "自“查找”以来输入或选择内容已发生变化。在应用任何操作之前，请再次点击“查找”。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Edit_No_Matches",
+      "Text": "首先在“查找”标签页中找到一些地图对象。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Edit_Finding",
+      "Text": "目前已找到...{0}个地图对象。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Action_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_MassEditTool_Action_Header_TT",
+      "Text": "对发现的地图对象该怎么办。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Action_Edit",
+      "Text": "编辑"
+    },
+    {
+      "Key": "MAP_MassEditTool_Action_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "MAP_MassEditTool_Steps_Header",
+      "Text": "步骤"
+    },
+    {
+      "Key": "MAP_MassEditTool_Steps_Header_TT",
+      "Text": "需要进行的更改，按每个地图对象的顺序应用。一个对象通过每一步进行更改，或者如果没有任何步骤适用于它，则不进行更改。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Step_Pick_Field",
+      "Text": "选择字段"
+    },
+    {
+      "Key": "MAP_MassEditTool_Step_Field_TT",
+      "Text": "要修改的字段。列表包含找到的地图对象的字段。名称不能修改，因为其他对象通过名称引用其他对象。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Step_Field_Filter_Hint",
+      "Text": "筛选器"
+    },
+    {
+      "Key": "MAP_MassEditTool_Step_Field_Count",
+      "Text": "（共 {0} 个）"
+    },
+    {
+      "Key": "MAP_MassEditTool_Step_Field_Type_TT",
+      "Text": "类型：{0}"
+    },
+    {
+      "Key": "MAP_MassEditTool_Step_Remove_TT",
+      "Text": "移除此步骤。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Step_Add",
+      "Text": "添加步骤"
+    },
+    {
+      "Key": "MAP_MassEditTool_Step_Add_TT",
+      "Text": "增加一步。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Step_Value_Hint",
+      "Text": "值"
+    },
+    {
+      "Key": "MAP_MassEditTool_Step_Factor_Hint",
+      "Text": "因素"
+    },
+    {
+      "Key": "MAP_MassEditTool_Step_Pick_Value",
+      "Text": "选择一个值"
+    },
+    {
+      "Key": "MAP_MassEditTool_Step_Value_TT",
+      "Text": "要使用的值。整数会四舍五入，结果超出字段范围时对象保持不变。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Step_Vector_TT",
+      "Text": "每个组件对应一个数字。每个组件用逗号分隔，依次应用相应的数字（0, 3, 0表示将3加到Y上）。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Step_Random_TT",
+      "Text": "包含两端的范围，用于生成随机数。对于向量，为每个组件生成一个数。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Step_Find_Hint",
+      "Text": "查找"
+    },
+    {
+      "Key": "MAP_MassEditTool_Step_Replace_Hint",
+      "Text": "替换为"
+    },
+    {
+      "Key": "MAP_MassEditTool_Step_Replace_TT",
+      "Text": "第一个文本中的每次出现都被第二个文本替换（区分大小写）。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_Set",
+      "Text": "设置为"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_Set_TT",
+      "Text": "将该字段设置为该值。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_Add",
+      "Text": "添加"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_Add_TT",
+      "Text": "将该值添加到字段。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_Subtract",
+      "Text": "减去"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_Subtract_TT",
+      "Text": "从字段中减去该值。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_Multiply",
+      "Text": "乘以"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_Multiply_TT",
+      "Text": "将字段乘以该系数。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_Divide",
+      "Text": "除以"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_Divide_TT",
+      "Text": "将田地按该因子划分。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_At_Least",
+      "Text": "至少"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_At_Least_TT",
+      "Text": "如果字段低于该值，则将其提升到该值。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_At_Most",
+      "Text": "最多"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_At_Most_TT",
+      "Text": "如果该字段的值高于其上限，则将其降低为该值。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_Set_Random",
+      "Text": "设置为随机"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_Set_Random_TT",
+      "Text": "将字段设为范围内的随机数。随机数在计算更改时生成，因此预览会显示实际应用的结果。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_Add_Random",
+      "Text": "添加随机"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_Add_Random_TT",
+      "Text": "在字段中添加范围内的随机数字，例如-1到1来分散位置。这些数字在计算更改时生成，因此预览显示的是所应用的数值。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_Toggle",
+      "Text": "切换"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_Toggle_TT",
+      "Text": "如果字段关闭则开启，如果开启则关闭。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_Prefix",
+      "Text": "前缀"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_Prefix_TT",
+      "Text": "将文本添加到字段的开头。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_Suffix",
+      "Text": "后缀"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_Suffix_TT",
+      "Text": "将文本添加到字段末尾。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_Replace",
+      "Text": "替换"
+    },
+    {
+      "Key": "MAP_MassEditTool_Operator_Replace_TT",
+      "Text": "将字段中的文本替换为其他文本。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Skip_No_Field",
+      "Text": "没有字段 {0}"
+    },
+    {
+      "Key": "MAP_MassEditTool_Skip_Operator",
+      "Text": "该操作符无法用于 {0}"
+    },
+    {
+      "Key": "MAP_MassEditTool_Skip_Unsupported",
+      "Text": "无法在此处编辑 {0}"
+    },
+    {
+      "Key": "MAP_MassEditTool_Skip_Not_Number",
+      "Text": "“{0}”不是一个数字"
+    },
+    {
+      "Key": "MAP_MassEditTool_Skip_Not_Vector",
+      "Text": "“{0}”不是单个数字，也不是由逗号分隔的{1}个数字"
+    },
+    {
+      "Key": "MAP_MassEditTool_Skip_Not_Range",
+      "Text": "“{0}”到“{1}”不是数字范围"
+    },
+    {
+      "Key": "MAP_MassEditTool_Skip_Not_Bool",
+      "Text": "'{0}' 不是 true 或 false"
+    },
+    {
+      "Key": "MAP_MassEditTool_Skip_Not_Enum",
+      "Text": "“{0}”不是{1}的选项"
+    },
+    {
+      "Key": "MAP_MassEditTool_Skip_Divide_By_Zero",
+      "Text": "不能除以零"
+    },
+    {
+      "Key": "MAP_MassEditTool_Skip_Out_Of_Range",
+      "Text": "结果超出了{0}的范围"
+    },
+    {
+      "Key": "MAP_MassEditTool_Skip_Replace_Empty",
+      "Text": "“替换”需要要查找的文本"
+    },
+    {
+      "Key": "MAP_MassEditTool_Changes_Header",
+      "Text": "更改"
+    },
+    {
+      "Key": "MAP_MassEditTool_Changes_Header_TT",
+      "Text": "这些步骤的作用：每个字段从当前值变为新值。点击一个以选择其地图对象。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Changes_No_Steps",
+      "Text": "选择一个字段作为步骤，以查看它会如何变化。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Changes_Summary",
+      "Text": "对 {2} 个地图中的 {1} 个地图对象进行 {0} 项更改。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Changes_Unchanged",
+      "Text": "{0} 个地图对象已经具有这些值。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Changes_Skipped",
+      "Text": "{0} 个地图对象保持不变："
+    },
+    {
+      "Key": "MAP_MassEditTool_Changes_Skipped_More",
+      "Text": "...以及另外 {0} 项"
+    },
+    {
+      "Key": "MAP_MassEditTool_Changes_Stale",
+      "Text": "自“查找”以来，输入或所选内容已更改。请再次单击“查找”以应用。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Unloaded_Warning",
+      "Text": "{0} 张地图未加载。它们直接写入了项目中，无法撤销。对已加载地图的修改可以撤销，并保留到地图保存为止。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "MAP_MassEditTool_Apply_TT",
+      "Text": "进行列出的更改。对已加载地图的更改属于同一操作，因此一次撤销可以撤销它们。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Deletions_Header",
+      "Text": "删除"
+    },
+    {
+      "Key": "MAP_MassEditTool_Deletions_Header_TT",
+      "Text": "删除找到的地图对象。其他对象中引用它们的字段将保留为空引用。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Delete_Nothing",
+      "Text": "未找到需要删除的内容。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Delete_Summary",
+      "Text": "删除{1}张地图中的{0}个地图对象。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "MAP_MassEditTool_Delete_TT",
+      "Text": "删除找到的地图对象。加载的地图中的删除是一个动作，因此一次撤销可以恢复它们。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Edit_Confirm_Title",
+      "Text": "应用批量编辑"
+    },
+    {
+      "Key": "MAP_MassEditTool_Edit_Confirm",
+      "Text": "更改 {0} 个地图对象？"
+    },
+    {
+      "Key": "MAP_MassEditTool_Delete_Confirm_Title",
+      "Text": "删除地图对象"
+    },
+    {
+      "Key": "MAP_MassEditTool_Delete_Confirm",
+      "Text": "删除 {0} 个地图对象？"
+    },
+    {
+      "Key": "MAP_MassEditTool_Confirm_Unloaded",
+      "Text": "{0} 张地图未加载，将直接写入项目中。此操作无法撤销："
+    },
+    {
+      "Key": "MAP_MassEditTool_Confirm_Unloaded_More",
+      "Text": "以及另外 {0} 个。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "MAP_MassEditTool_Cancel_TT",
+      "Text": "保持所有内容不变。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Applied",
+      "Text": "已更改 {0} 个地图对象。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Deleted",
+      "Text": "已删除 {0} 个地图对象。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Applied_Stale",
+      "Text": "{0} 个地图对象因自“查找”后已更改或已不存在而被跳过。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Applied_Other_View",
+      "Text": "{0} 个地图对象被跳过，因为它们的地图是在另一个视口中加载的。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Applied_Written",
+      "Text": "将 {0} 个未加载的地图写入了项目。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Applied_Failed",
+      "Text": "地图 {0} 保持未更改状态：{1}"
+    },
+    {
+      "Key": "MAP_MassEditTool_Applied_Save",
+      "Text": "保存已加载的地图以保留其更改。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Applied_Find_Again",
+      "Text": "再次单击“查找”以进行另一项编辑。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Applied_Log",
+      "Text": "MSB 批量编辑：已应用 {0} 个地图对象，{1} 个过时，{2} 个已卸载地图写入，{3} 个失败。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Map_Not_Found",
+      "Text": "地图 {0} 不在项目中。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Map_Not_Read",
+      "Text": "无法读取地图 {0}。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Write_Failed",
+      "Text": "无法写入地图 {0}。"
+    },
+    {
+      "Key": "MAP_MassEditTool_Written",
+      "Text": "绘制了地图 {0}。"
+    }
+  ]
+}

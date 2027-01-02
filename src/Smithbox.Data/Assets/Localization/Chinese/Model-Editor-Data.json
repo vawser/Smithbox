@@ -1,0 +1,108 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_Data_Failed_To_Find_Binder",
+      "Text": "无法找到 binder 文件：{0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Read_Binder_File",
+      "Text": "无法读取 binder 文件：{0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Read_FLVER",
+      "Text": "无法读取 FLVER 文件：{0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Read_CLM2",
+      "Text": "无法读取 CLM2 文件：{0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Read_HKXPWV",
+      "Text": "无法读取 HKXPWV 文件：{0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Read_GRASS",
+      "Text": "无法读取 GRASS 文件：{0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Read_EDGE",
+      "Text": "无法读取 EDGE 文件：{0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Write_FLVER",
+      "Text": "无法写入 FLVER 文件：{0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Write_CLM2",
+      "Text": "无法写入 CLM2 文件：{0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Write_HKXPWV",
+      "Text": "无法写入 HKXPWV 文件：{0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Write_GRASS",
+      "Text": "无法写入 GRASS 文件：{0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Write_EDGE",
+      "Text": "无法写入 EDGE 文件：{0}"
+    },
+    {
+      "Key": "MODEL_Data_Write_FLVER_Log",
+      "Text": "写入FLVER文件：{0}"
+    },
+    {
+      "Key": "MODEL_Data_Write_CLM2_Log",
+      "Text": "编写了CLM2文件：{0}"
+    },
+    {
+      "Key": "MODEL_Data_Write_HKXPWV_Log",
+      "Text": "写入了HKXPWV文件：{0}"
+    },
+    {
+      "Key": "MODEL_Data_Write_GRASS_Log",
+      "Text": "已写入 GRASS 文件：{0}"
+    },
+    {
+      "Key": "MODEL_Data_Write_EDGE_Log",
+      "Text": "编写了EDGE文件：{0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Read_Edge_Placement",
+      "Text": "无法读取{0}的MSB以放置边缘碰撞。"
+    },
+    {
+      "Key": "MODEL_Data_Setup_Primary_Bank_PASS",
+      "Text": "设置主库。"
+    },
+    {
+      "Key": "MODEL_Data_Setup_Primary_Bank_FAIL",
+      "Text": "设置主库失败。"
+    },
+    {
+      "Key": "MODEL_Data_Setup_Model_Meta_PASS",
+      "Text": "设置模型元数据。"
+    },
+    {
+      "Key": "MODEL_Data_Setup_Model_Meta_FAIL",
+      "Text": "未能设置模型元数据。"
+    },
+    {
+      "Key": "MODEL_Data_Log_Failed_Model_Meta",
+      "Text": "无法读取模型元数据文件：{0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Read_ACB",
+      "Text": "无法读取 ACB 文件：{0}"
+    },
+    {
+      "Key": "MODEL_Data_Failed_To_Write_ACB",
+      "Text": "无法写入 ACB 文件：{0}"
+    },
+    {
+      "Key": "MODEL_Data_Write_ACB_Log",
+      "Text": "编写了 ACB 文件：{0}"
+    }
+  ]
+}

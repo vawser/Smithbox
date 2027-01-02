@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "DefaultKeyAssignApplyTarget"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "默认按键分配应用目标"
     }
   ],
   "Options": []

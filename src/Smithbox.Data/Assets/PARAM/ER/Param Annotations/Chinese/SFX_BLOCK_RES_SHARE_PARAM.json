@@ -1,0 +1,13 @@
+{
+  "Param": "SFX_BLOCK_RES_SHARE_PARAM",
+  "Type": "SFX_BLOCK_RES_SHARE_PARAM",
+  "Name": "SFX_BLOCK_RES_SHARE_PARAM",
+  "Description": "允许一个地图块使用另一个地图的SFX包。当地图块（或其LOD块）加载其效果（sfx/SfxBnd_mAA_BB_CC_DD.ffxbnd）时，行ID是块的地图编号，以数字形式表示（m12_34_56_78 → 12345678）。如果该行存在且共享地图编号大于0，则加载该地图的SFX包。原版仅包含第0行（不共享）。",
+  "Fields": [
+    {
+      "Field": "shareBlockRsMapUidVal",
+      "Name": "共享地图编号",
+      "Description": "该块加载的SFX包来自地图，而不是它自己的，以数字形式表示（m12_34_56_78 → 12345678）。0：该块使用它自己的包。"
+    }
+  ]
+}

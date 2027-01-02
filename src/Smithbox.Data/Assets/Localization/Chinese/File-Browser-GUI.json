@@ -1,0 +1,52 @@
+{
+  "Entries": [
+    {
+      "Key": "FILE_FileBrowser_Stub",
+      "Text": "文件浏览器"
+    },
+    {
+      "Key": "FILE_FileBrowser_View_Game_Directory",
+      "Text": "打开游戏目录"
+    },
+    {
+      "Key": "FILE_FileBrowser_View_Game_Directory_TT",
+      "Text": "在文件资源管理器中打开项目的游戏文件夹。"
+    },
+    {
+      "Key": "FILE_FileBrowser_View_Project_Directory",
+      "Text": "打开项目目录"
+    },
+    {
+      "Key": "FILE_FileBrowser_View_Project_Directory_TT",
+      "Text": "在文件资源管理器中打开项目文件夹。"
+    },
+    {
+      "Key": "FILE_FileBrowser_Folder_Missing",
+      "Text": "文件夹不存在：{0}"
+    },
+    {
+      "Key": "FILE_FileBrowser_Refresh_File_List",
+      "Text": "刷新文件列表"
+    },
+    {
+      "Key": "FILE_FileBrowser_Refresh_File_List_TT",
+      "Text": "重建文件列表，包括自加载以来保存到项目文件夹中的文件（当项目目录扫描启用时）。"
+    },
+    {
+      "Key": "FILE_FileBrowser_ViewToggle_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "FILE_FileBrowser_File_List",
+      "Text": "文件列表"
+    },
+    {
+      "Key": "FILE_FileBrowser_Item_Viewer",
+      "Text": "项目查看器"
+    },
+    {
+      "Key": "FILE_FileBrowser_Tools",
+      "Text": "工具"
+    }
+  ]
+}

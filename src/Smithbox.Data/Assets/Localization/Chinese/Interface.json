@@ -47,6 +47,54 @@
     {
       "Key": "INTERFACE_ImGui_Binding_Error",
       "Text": "未找到 ID 为 {0} 的已注册 ImGui 绑定"
+    },
+    {
+      "Key": "INTERFACE_Rail_Unsaved_Files",
+      "Text": "{0} 个未保存的文件"
+    },
+    {
+      "Key": "INTERFACE_Rail_Back",
+      "Text": "后退"
+    },
+    {
+      "Key": "INTERFACE_Rail_Forward",
+      "Text": "前进"
+    },
+    {
+      "Key": "INTERFACE_Layout_Load_Failed",
+      "Text": "无法从 {0} 读取窗口布局：各编辑器将从默认布局启动。"
+    },
+    {
+      "Key": "INTERFACE_Layout_Save_Failed",
+      "Text": "无法将窗口布局保存到 {0}。"
+    },
+    {
+      "Key": "INTERFACE_Rail_Save_All",
+      "Text": "全部保存"
+    },
+    {
+      "Key": "INTERFACE_Rail_Save_All_Nothing",
+      "Text": "没有等待保存的内容。"
+    },
+    {
+      "Key": "SAVEALL_Saving",
+      "Text": "正在全部保存：{0}"
+    },
+    {
+      "Key": "SAVEALL_Nothing",
+      "Text": "全部保存：没有等待保存的内容。"
+    },
+    {
+      "Key": "SAVEALL_Busy",
+      "Text": "全部保存：保存仍在进行中，请完成后重试。"
+    },
+    {
+      "Key": "INTERFACE_Rail_Nowhere",
+      "Text": "暂无可跳转目标：请先点击一个链接。"
+    },
+    {
+      "Key": "NAV_Location_Failed",
+      "Text": "无法读取 {0} 的位置，以用于后退和前进。"
     }
   ]
 }

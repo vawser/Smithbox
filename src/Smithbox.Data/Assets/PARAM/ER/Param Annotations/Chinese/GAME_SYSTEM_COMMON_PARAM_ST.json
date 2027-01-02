@@ -1,0 +1,1828 @@
+{
+  "Param": "GAME_SYSTEM_COMMON_PARAM_ST",
+  "Type": "GAME_SYSTEM_COMMON_PARAM_ST",
+  "Name": "GAME_SYSTEM_COMMON_PARAM_ST",
+  "Description": "全局游戏机制、多人游戏、AI、时段和菜单设置。仅使用第一行。",
+  "Fields": [
+    {
+      "Field": "baseToughnessRecoverTime",
+      "Name": "基础韧性恢复时间",
+      "Description": "在承受平衡伤害后，平衡开始恢复前还有几秒。护甲和SpEffects会对其进行影响。"
+    },
+    {
+      "Field": "chrEventTrun_byLeft90",
+      "Name": "逆时针事件回合 - 向左90度",
+      "Description": "当事件使角色转向时，进行90度左转的动画。"
+    },
+    {
+      "Field": "chrEventTrun_byRight90",
+      "Name": "Chr事件回合 - 由右侧90度触发",
+      "Description": "当事件使角色转向时，进行90度右转的动画。"
+    },
+    {
+      "Field": "chrEventTrun_byLeft180",
+      "Name": "逆时针旋转180度。",
+      "Description": "当事件使角色转向时，进行180度左转的动画。"
+    },
+    {
+      "Field": "chrEventTrun_byRight180",
+      "Name": "逆时针180度转动事件回合。",
+      "Description": "当事件使角色转向时，进行180度向右转的动画。"
+    },
+    {
+      "Field": "chrEventTrun_90TurnStartAngle",
+      "Name": "Chr 事件回合 - 第90个回合起始角度",
+      "Description": "90度旋转动画开始的角度，以度为单位。较小的旋转角度时，角色不会产生动画效果。"
+    },
+    {
+      "Field": "chrEventTrun_180TurnStartAngle",
+      "Name": "Chr 事件回合 - 180 起始角度",
+      "Description": "180度旋转动画开始的角度，以度为单位。"
+    },
+    {
+      "Field": "stealthAtkDamageRate",
+      "Name": "潜行攻击倍率",
+      "Description": "对未察觉攻击者的敌人进行攻击时，伤害乘数。原版：1.2。"
+    },
+    {
+      "Field": "flickDamageCutRateSuccessGurad",
+      "Name": "成功击退时的伤害倍率",
+      "Description": "当守卫击退攻击时，最终伤害的倍数增加。原版：0.5。"
+    },
+    {
+      "Field": "npcTalkAnimBeginDiffAngle",
+      "Name": "NPC 对话动画 - 开始差异角度",
+      "Description": "NPC的朝向与玩家所在位置之间的角度，该角度决定了NPC进行对话动画的起始位置。"
+    },
+    {
+      "Field": "npcTalkAnimEndDiffAngle",
+      "Name": "NPC 对话动画 - 结束差异角度",
+      "Description": "NPC停止对话轮动画的角度，以度为单位。"
+    },
+    {
+      "Field": "sleepCollectorItemActionButtonParamId",
+      "Name": "睡眠收集者物品动作按钮参数ID",
+      "Description": "当事件未设置时，用于从休眠的敌人处拾取物品的默认ActionButtonParam。"
+    },
+    {
+      "Field": "allowUseBuddyItem_sfxInterval",
+      "Name": "灵位召唤物品 - 音效间隔",
+      "Description": "允许使用“Spirit Calling Bell”时，音效显示之间的秒数。"
+    },
+    {
+      "Field": "allowUseBuddyItem_sfxDmyPolyId",
+      "Name": "骨灰召唤物品 - 音效假体多边形ID",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "allowUseBuddyItem_sfxDmyPolyId_horse",
+      "Name": "灵位召唤物品 - 音效假体多边形ID（马）",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "allowUseBuddyItem_sfxId",
+      "Name": "灵位召唤物品 - 音效ID",
+      "Description": "在允许使用“Spirit Calling Bell”时，游戏中显示了音效。"
+    },
+    {
+      "Field": "onBuddySummon_inActivateRange_sfxInterval",
+      "Name": "灵体召唤 - 激活范围 - 音效间隔",
+      "Description": "玩家在灵体召唤的激活范围内时，音效显示之间的秒数。"
+    },
+    {
+      "Field": "onBuddySummon_inActivateRange_sfxDmyPolyId",
+      "Name": "骨灰召唤 - 激活音效假体多边形",
+      "Description": "用于激活范围的音效的玩家假人多边形。"
+    },
+    {
+      "Field": "onBuddySummon_inActivateRange_sfxDmyPolyId_horse",
+      "Name": "骨灰召唤 - 激活音效假体（马）",
+      "Description": "安装后用于激活范围音效的虚拟多面体。"
+    },
+    {
+      "Field": "onBuddySummon_inActivateRange_sfxId",
+      "Name": "灵体召唤 - 激活范围 - 音效ID",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "onBuddySummon_inActivateRange_spEffectId_pc",
+      "Name": "灵位召唤 - 激活玩家效果",
+      "Description": "在召唤物激活范围内时，对玩家施加的SpEffect。"
+    },
+    {
+      "Field": "onBuddySummon_inWarnRange_spEffectId_pc",
+      "Name": "骨灰召唤 - 警告玩家SpEffect",
+      "Description": "当灵魂处于警告范围时（即将因距离问题被解散），对玩家施加SpEffect。"
+    },
+    {
+      "Field": "onBuddySummon_atBuddyUnsummon_spEffectId_pc",
+      "Name": "灵位召唤 - 未召唤 - 玩家SpEffect ID",
+      "Description": "当灵魂被解散时，对玩家施加了SpEffect效果。"
+    },
+    {
+      "Field": "onBuddySummon_inWarnRange_spEffectId_buddy",
+      "Name": "灵体召唤 - 警告灵体效果",
+      "Description": "当灵魂处于警告范围内时，施加SpEffect。"
+    },
+    {
+      "Field": "morningIngameHour",
+      "Name": "早晨 - 游戏内时间",
+      "Description": "当对话或事件将时间推进到早晨时，时钟应设置为该时间。"
+    },
+    {
+      "Field": "morningIngameMinute",
+      "Name": "早晨 - 游戏内分钟",
+      "Description": "时间提前至早晨。"
+    },
+    {
+      "Field": "morningIngameSecond",
+      "Name": "早晨 - 游戏内第二时间",
+      "Description": "将时间推进到早晨。"
+    },
+    {
+      "Field": "noonIngameHour",
+      "Name": "中午 - 游戏中的时间单位。",
+      "Description": "当对话或事件将时间推进到正午时，时钟的设定为此时。"
+    },
+    {
+      "Field": "noonIngameMinute",
+      "Name": "中午 - 游戏中的分钟",
+      "Description": "时间前进到正午的分钟。"
+    },
+    {
+      "Field": "noonIngameSecond",
+      "Name": "中午 - 游戏内的第二时间",
+      "Description": "将时间推进到正午。"
+    },
+    {
+      "Field": "nightIngameHour",
+      "Name": "夜晚 - 游戏内时间",
+      "Description": "当对话或事件将时间推进到夜晚时，时钟会设置为夜晚。"
+    },
+    {
+      "Field": "nightIngameMinute",
+      "Name": "夜晚 - 游戏内分钟",
+      "Description": "将时间推进到夜晚的分钟。"
+    },
+    {
+      "Field": "nightIngameSecond",
+      "Name": "夜 - 游戏内第二",
+      "Description": "将时间推进到夜晚的第二阶段。"
+    },
+    {
+      "Field": "aiSightRateStart_Morning_Hour",
+      "Name": "AI 视野率开始 - 上午时段",
+      "Description": "早晨AI视野倍率开始生效。"
+    },
+    {
+      "Field": "aiSightRateStart_Morning_Minute",
+      "Name": "AI 视野率开始 - 早晨分钟",
+      "Description": "起始时间的分钟数，以及对应的小时字段。"
+    },
+    {
+      "Field": "aiSightRateStart_Noon_Hour",
+      "Name": "AI 视野率开始 - 正午时段",
+      "Description": "“正午”AI视觉倍率开始生效。"
+    },
+    {
+      "Field": "aiSightRateStart_Noon_Minute",
+      "Name": "AI 视野率开始 - 正午时分",
+      "Description": "起始时间的分钟数，以及对应的小时字段。"
+    },
+    {
+      "Field": "aiSightRateStart_Evening_Hour",
+      "Name": "AI 视野率开始 - 傍晚时段",
+      "Description": "夜晚小时AI视野倍数开始生效。"
+    },
+    {
+      "Field": "aiSightRateStart_Evening_Minute",
+      "Name": "AI 视野率开始 - 傍晚分钟",
+      "Description": "起始时间的分钟数，以及对应的小时字段。"
+    },
+    {
+      "Field": "aiSightRateStart_Night_Hour",
+      "Name": "AI 视野率开始 - 夜间时段",
+      "Description": "夜间小时AI视野乘数开始生效。"
+    },
+    {
+      "Field": "aiSightRateStart_Night_Minute",
+      "Name": "AI 视野率开始 - 夜间分钟",
+      "Description": "起始时间的分钟数，以及对应的小时字段。"
+    },
+    {
+      "Field": "aiSightRateStart_Midnight_Hour",
+      "Name": "AI 视野率起始 - 午夜时分",
+      "Description": "午夜AI视野乘数开始生效。"
+    },
+    {
+      "Field": "aiSightRateStart_Midnight_Minute",
+      "Name": "AI 视野率开始 - 午夜分钟",
+      "Description": "起始时间的分钟数，以及对应的小时字段。"
+    },
+    {
+      "Field": "saLargeDamageHitSfx_Threshold",
+      "Name": "韧性 - 大伤害打击的SFX阈值",
+      "Description": "伤害量，以当前力量值的百分比表示，由重击产生的声音效果决定。"
+    },
+    {
+      "Field": "saLargeDamageHitSfx_SfxId",
+      "Name": "韧性 - 大型伤害打击音效ID",
+      "Description": "音效在厚重矛上播放时产生效果。"
+    },
+    {
+      "Field": "signCreatableDistFromSafePos",
+      "Name": "可创建标志距离安全位置",
+      "Description": "玩家距离上次安全位置有多远，以米为单位，才能放置召唤记号。"
+    },
+    {
+      "Field": "guestResummonDist",
+      "Name": "宾客恢复召唤距离",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "guestLeavingMessageDistMax",
+      "Name": "访客留言 - 最大距离",
+      "Description": "距离主机的距离，以米为单位，超过这个距离后，幽灵会收到离开的警告。原版：实际上被禁用（999999）。"
+    },
+    {
+      "Field": "guestLeavingMessageDistMin",
+      "Name": "访客留言 - 最小距离",
+      "Description": "幽灵必须回到一定距离内才能再次被警告。"
+    },
+    {
+      "Field": "guestLeaveSessionDist",
+      "Name": "访客离开会话距离",
+      "Description": "超出距离后，幻影在警告时间结束后将被送回家。原版：实际上已禁用（999999）。"
+    },
+    {
+      "Field": "retryPointAreaRadius",
+      "Name": "玛莉卡楔石区域半径",
+      "Description": "当马里卡赌注的地图区域未设置时，其默认半径以米为单位。"
+    },
+    {
+      "Field": "sleepCollectorSpEffectId",
+      "Name": "睡眠收集者 SpEffect ID",
+      "Description": "在事件未设置SpEffect的情况下，当可以从睡眠中的敌人身上取走物品时应用SpEffect。"
+    },
+    {
+      "Field": "recoverBelowMaxHpCompletionNoticeSpEffectId",
+      "Name": "生命值低于最大值以下恢复 - 通知 SpEffect ID",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "estusFlaskRecovery_AbsorptionProductionSfxId_byHp",
+      "Name": "HP Flask Refill - 吸收音效ID",
+      "Description": "当恢复深红泪之力量时（例如通过击败入侵者），会播放音效。"
+    },
+    {
+      "Field": "estusFlaskRecovery_AbsorptionProductionSfxId_byMp",
+      "Name": "FP Flask Refill - 吸收音效ID",
+      "Description": "当蔚蓝泪恢复时播放音效。"
+    },
+    {
+      "Field": "respawnSpecialEffectActiveCheckerSpEffectId",
+      "Name": "复活 - 通知 SpEffect ID",
+      "Description": "标记为触发了复活效果的SpEffect，用于在多人在线游戏中同步该效果。"
+    },
+    {
+      "Field": "onBuddySummon_inActivateRange_spEffectId_buddy",
+      "Name": "灵体召唤 - 激活灵体 SpEffect",
+      "Description": "当玩家在激活范围内时，对灵魂施加SpEffect。"
+    },
+    {
+      "Field": "estusFlaskRecovery_AddEstusTime",
+      "Name": "Flask - 吸收音效播放时间",
+      "Description": "从重新填充音效开始到电荷添加结束的秒数。"
+    },
+    {
+      "Field": "defeatMultiModeEnemyOfSoulCorrectRate_byHost",
+      "Name": "卢恩吸收倍率 - 普通敌人 - 宿主",
+      "Description": "在多人游戏中，当敌人死亡时，宿主的卢恩乘数。原版：1。"
+    },
+    {
+      "Field": "defeatMultiModeEnemyOfSoulCorrectRate_byTeamGhost",
+      "Name": "卢恩吸收倍率 - 普通敌人 - 友方幻影",
+      "Description": "在多人游戏中，当敌人死亡时，合作者获得的卢恩乘数。原版：1。"
+    },
+    {
+      "Field": "defeatMultiModeBossOfSoulCorrectRate_byHost",
+      "Name": "卢恩吸收乘数 - 首领 - 宿主",
+      "Description": "在多人游戏中，当首领死亡时，宿主的卢恩乘数。原版：0.75。"
+    },
+    {
+      "Field": "defeatMultiModeBossOfSoulCorrectRate_byTeamGhost",
+      "Name": "卢恩吸收倍率 - 首领 - 友善幻影",
+      "Description": "在多人游戏中，当首领死亡时，合作者的卢恩乘数。原版：0.25。"
+    },
+    {
+      "Field": "enemyHpGaugeScreenOffset_byUp",
+      "Name": "敌人生命值计数值 - 截断像素偏移",
+      "Description": "在1080p分辨率下，当敌人的生命值条即将超出屏幕顶部时，它会被向下推。"
+    },
+    {
+      "Field": "playRegionCollectDist",
+      "Name": "游戏区域收集距离",
+      "Description": "玩家周围的半径，以米为单位，在该半径内收集游戏区域。"
+    },
+    {
+      "Field": "enemyDetectionSpEffect_ShootBulletDummypolyId",
+      "Name": "敌人检测 - 发射子弹假人多边形ID",
+      "Description": "玩家假人被敌方检测子弹击中。"
+    },
+    {
+      "Field": "bigRuneGreaterDemonBreakInGoodsNum",
+      "Name": "莫格的伟大卢恩 - 入侵物品数量",
+      "Description": "拥有莫格的伟大卢恩激活的入侵者会获得多少件入侵物品。"
+    },
+    {
+      "Field": "bigRuneGreaterDemonBreakInGoodsId",
+      "Name": "莫格的伟大卢恩 - 入侵物品ID",
+      "Description": "在莫格的大卢恩激活状态下赠予入侵者的物品。原版：幻影大卢恩。"
+    },
+    {
+      "Field": "rideJumpRegionDefaultSfxId",
+      "Name": "Spiritspring Jump 音效 ID",
+      "Description": "在Spiritsprings显示的音效。"
+    },
+    {
+      "Field": "saAttackRate_forVsRideAtk",
+      "Name": "Poise Damage - 对战攻击",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "enemySpEffectIdAfterSleepCollectorItemLot",
+      "Name": "睡眠收集者物品批次 - 敌人SpEffect ID",
+      "Description": "在敌人获取物品后，对处于睡眠状态的敌人施加了SpEffect效果。"
+    },
+    {
+      "Field": "afterEndingMapUid",
+      "Name": "结束后的地图UID",
+      "Description": "在结局后，玩家会返回到该地图（新游戏+），具体为8位数字：m60_42_36_00是60423600。"
+    },
+    {
+      "Field": "afterEndingReturnPointEntityId",
+      "Name": "结束返回点实体ID",
+      "Description": "玩家在结局后被放置在那张地图上的实体。"
+    },
+    {
+      "Field": "enemyDetectionSpEffect_BulletId_byCoopRing_RedHunter",
+      "Name": "敌人检测 - 子弹ID（合作/反入侵）",
+      "Description": "合作者和猎手通过敌人检测效果向敌人发射子弹。"
+    },
+    {
+      "Field": "enemyDetectionSpEffect_BulletId_byInvadeOrb_None",
+      "Name": "敌人检测 - 子弹ID（入侵者）",
+      "Description": "入侵者及单人游戏中，敌方检测效果向敌人发射子弹。"
+    },
+    {
+      "Field": "tutorialFlagOnAccessDistView",
+      "Name": "教程标志：访问鸟瞰望远镜",
+      "Description": "当玩家首次使用望远镜时，设置事件标志（用于教程）。"
+    },
+    {
+      "Field": "tutorialFlagOnAccessRetryPoint",
+      "Name": "教程标志：访问玛莉卡楔石。",
+      "Description": "当玩家首次触碰玛莉卡楔石时，设置事件标志。"
+    },
+    {
+      "Field": "tutorialFlagOnGetGroupReward",
+      "Name": "教程标志 敌方群体 恢复药剂",
+      "Description": "当玩家首次获得团体击败奖励时，事件标志被设置。"
+    },
+    {
+      "Field": "tutorialFlagOnEnterRideJumpRegion",
+      "Name": "教程标志进入灵跃。",
+      "Description": "当玩家首次进入Spiritspring时，设置事件标志。"
+    },
+    {
+      "Field": "tutorialCheckRideJumpRegionExpandRange",
+      "Name": "教程检查 Spiritspring 跳跃区域范围",
+      "Description": "在检查那个教程标志时，Spiritsprings周围增加了米数。"
+    },
+    {
+      "Field": "retryPointActivatedPcAnimId",
+      "Name": "激活的玛莉卡楔石玩家动画ID",
+      "Description": "当玛莉卡的支持点激活时玩家的动画。-1：无。"
+    },
+    {
+      "Field": "retryPointActivatedDialogDelayTime",
+      "Name": "激活了Marika Stake对话显示延迟。",
+      "Description": "在“玛莉卡之桩”对话出现前的几秒。"
+    },
+    {
+      "Field": "retryPointActivatedDialogTextId",
+      "Name": "激活的玛莉卡楔石对话框文本ID",
+      "Description": "马里卡赌注对话的事件文本。-1：无对话。"
+    },
+    {
+      "Field": "signPuddleOpenPcAnimId",
+      "Name": "开启召唤池玩家动画ID",
+      "Description": "打开召唤池时玩家的动画。-1：无。"
+    },
+    {
+      "Field": "signPuddleOpenDialogDelayTime",
+      "Name": "开启召唤池对话显示延迟",
+      "Description": "召唤池对话框出现前的秒数。"
+    },
+    {
+      "Field": "activityOfDeadSpEffect_BulletId",
+      "Name": "尸体爆炸 - 子弹ID",
+      "Description": "当尸体爆炸触发SpEffect时，从尸体中发射子弹。"
+    },
+    {
+      "Field": "activityOfDeadSpEffect_ShootBulletDummypolyId",
+      "Name": "尸体爆炸 - 子弹假人多边形ID",
+      "Description": "尸体假人位于尸体爆炸子弹发射的位置。"
+    },
+    {
+      "Field": "activityOfDeadSpEffect_DeadFadeOutTime",
+      "Name": "尸体爆炸 - 死亡淡出时间",
+      "Description": "爆炸后尸体消失所需的时间。"
+    },
+    {
+      "Field": "ignorNetStateSyncTime_ForThrow",
+      "Name": "忽略网络状态同步时间以进行投掷。",
+      "Description": "投掷开始时忽略网络状态更新的时间秒数。"
+    },
+    {
+      "Field": "netPenaltyPointLanDisconnect",
+      "Name": "断开连接处罚 - 连接丢失",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "netPenaltyPointProfileSignout",
+      "Name": "断开连接处罚 - 个人资料注销",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "netPenaltyPointReboot",
+      "Name": "断开连接处罚 - 电源关闭",
+      "Description": "在多人游戏中退出时会增加罚分。原版：0。"
+    },
+    {
+      "Field": "netPnaltyPointSuspend",
+      "Name": "断开连接处罚 - 暂停",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "netPenaltyForgiveItemLimitTime",
+      "Name": "断开连接处罚 - 宽恕物品延迟",
+      "Description": "获得惩罚清除物品前的等待时间。原版：0。"
+    },
+    {
+      "Field": "netPenaltyPointThreshold",
+      "Name": "断开连接处罚 - 积分阈值",
+      "Description": "适用断开连接的处罚的罚分。原版：100。"
+    },
+    {
+      "Field": "uncontrolledMoveThresholdTime",
+      "Name": "多人游戏空闲超时",
+      "Description": "在玩家处于空闲状态前没有输入几秒后，该玩家将从多人游戏中移除。原版：180。"
+    },
+    {
+      "Field": "enemyDetectionSpEffect_BulletId_byNpcEnemy",
+      "Name": "敌人检测 - 子弹ID（NPC敌人）",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "activityOfDeadTargetSearchSpEffect_OnHitSpEffect",
+      "Name": "尸体爆炸 - 击中时生效",
+      "Description": "在尸体爆炸搜索中发现的目标上应用了SpEffect。"
+    },
+    {
+      "Field": "activityOfDeadTargetSearchSpEffect_MaxLength",
+      "Name": "尸体爆炸 - 最大长度",
+      "Description": "尸体爆炸目标搜索的最大距离，以米为单位。"
+    },
+    {
+      "Field": "sightRangeLowerPromiseRate",
+      "Name": "视野范围 - 最小保证距离",
+      "Description": "黑暗、时间早晚和隐身能力所能降低AI视野范围的最低比例。"
+    },
+    {
+      "Field": "saLargeDamageHitSfx_MinDamage",
+      "Name": "大伤害攻击的赐福音效 - 最小伤害",
+      "Description": "重型伤害效果的最低平衡度损伤。"
+    },
+    {
+      "Field": "saLargeDamageHitSfx_ForceDamage",
+      "Name": "大伤害打击的赐福音效 - 强制伤害",
+      "Description": "伤害达到或超过特定值的重型伤害音效始终播放。"
+    },
+    {
+      "Field": "soloBreakInMaxPoint",
+      "Name": "最大单独入侵点",
+      "Description": "独自入侵点数，超过该点数时，宿主在独自状态下可以被入侵。原版：10000。"
+    },
+    {
+      "Field": "npcTalkTimeOutThreshold",
+      "Name": "NPC 对话超时阈值",
+      "Description": "如果NPC的语音尚未结束，在它移动之前有几秒钟的时间。"
+    },
+    {
+      "Field": "sendPlayLogIntervalTime",
+      "Name": "发送游戏日志间隔",
+      "Description": "上传游戏日志到服务器的时间间隔。"
+    },
+    {
+      "Field": "item370_MaxSfxNum",
+      "Name": "彩虹石 - 最大音效计数",
+      "Description": "一次最多显示32个彩虹石标记。原版：32。"
+    },
+    {
+      "Field": "chrActivateDist_forLeavePC",
+      "Name": "激活距离 - 用于离开玩家",
+      "Description": "玩家离开时，不活跃角色可以激活的距离。"
+    },
+    {
+      "Field": "summonDataCoopMatchingLevelUpperAbs",
+      "Name": "合作 - 主机等级添加修正",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "summonDataCoopMatchingLevelUpperRel",
+      "Name": "合作同步 - 级别百分比",
+      "Description": "合作者会同步到宿主的级别再加上这个百分比。原版：20。"
+    },
+    {
+      "Field": "summonDataCoopMatchingWepLevelMul",
+      "Name": "合作同步 - 武器等级百分比",
+      "Description": "合作者武器升级上限，以主机最高等级为基准的百分比表示。原版：10%。"
+    },
+    {
+      "Field": "pickUpBerserkerSignSpEffectBulletId",
+      "Name": "拾取狂战士标志 - 子弹ID",
+      "Description": "当拿起“血指”（狂战士）标志时，子弹会射向该标志。"
+    },
+    {
+      "Field": "succeedBerserkerSelfKillingEffectId",
+      "Name": "狂战士成功玩家击杀 - SpEffect ID",
+      "Description": "当狂战士幻影杀死其宿主时，产生SpEffect效果。"
+    },
+    {
+      "Field": "machingLevelWhiteSignUpperRel",
+      "Name": "合作者同步 - 等级百分比",
+      "Description": "当合作者的等级高于宿主等级 x (1 + 这个/100) + 固定金额时，该合作者即与宿主同步等级。"
+    },
+    {
+      "Field": "machingLevelWhiteSignUpperAbs",
+      "Name": "合作同步 - 水平不变",
+      "Description": "将平坦等级添加到合作者等级同步阈值中。"
+    },
+    {
+      "Field": "machingLevelRedSignUpperRel",
+      "Name": "敌对同步 - 等级百分比",
+      "Description": "当敌对幽灵的等级高于宿主等级 x (1 + 此数值/100) + 固定数值时，它们会同步等级。"
+    },
+    {
+      "Field": "machingLevelRedSignUpperAbs",
+      "Name": "敌对同步 - 等级不变",
+      "Description": "敌对等级同步阈值增加了平坦等级。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_0",
+      "Name": "合作同步 - 主机上的武器上限为0",
+      "Description": "合作者在不同步的情况下可能拥有的最高武器升级，当宿主的最高武器为+0时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_1",
+      "Name": "合作同步 - 主机上的武器上限增加1",
+      "Description": "合作者在没有同步的情况下可能达到的最高武器升级水平，当宿主的最高武器为+1时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_2",
+      "Name": "合作同步 - 主机武器上限+2",
+      "Description": "合作者在没有同步的情况下可能达到的最高武器升级水平，当宿主的最高武器为+2时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_3",
+      "Name": "合作同步 - 主机武器上限+3",
+      "Description": "合作者在没有同步的情况下可能达到的最高武器升级等级，当宿主的最高武器为+3时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_4",
+      "Name": "合作同步 - 主机武器上限+4",
+      "Description": "合作者在没有同步的情况下可能达到的最高武器升级等级，当宿主的最高武器为+4时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_5",
+      "Name": "合作同步 - 主机武器上限+5",
+      "Description": "合作者在没有同步的情况下可能达到的最高武器升级水平，当宿主的最高武器为+5时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_6",
+      "Name": "合作同步 - 主机武器上限+6",
+      "Description": "合作者在不同步的情况下可能达到的最高武器升级等级，当宿主的最高武器为+6时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_7",
+      "Name": "合作同步 - 主机武器上限+7",
+      "Description": "合作者在没有同步的情况下可能达到的最高武器升级等级，当宿主的最高武器为+7时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_8",
+      "Name": "合作同步 - 主机武器上限+8",
+      "Description": "合作者在没有同步的情况下可能达到的最高武器升级水平，当宿主的最高武器为+8时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_9",
+      "Name": "合作同步 - 主机上的武器上限+9",
+      "Description": "合作者在没有同步的情况下可能达到的最高武器升级等级，当宿主的最高武器为+9时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_10",
+      "Name": "合作同步 - 主机武器上限+10",
+      "Description": "合作者在没有同步的情况下可能达到的最高武器升级水平，当宿主的最高武器为+10时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_0",
+      "Name": "敌对同步 - 武器上限在主机处为0。",
+      "Description": "敌对幻影在不与宿主的最高武器同步的情况下所能达到的最高武器升级等级。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_1",
+      "Name": "敌对同步 - 武器等级在敌对状态下增加1",
+      "Description": "敌对幻影在主机最高武器升级为+1时可能拥有的最高武器升级等级，且无需同步。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_2",
+      "Name": "敌对同步 - 武器等级在敌对状态下加2",
+      "Description": "敌对幽影能够拥有的最高武器升级等级，当宿主的最高武器等级为+2时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_3",
+      "Name": "敌对同步 - 武器等级在敌对状态下增加3级",
+      "Description": "敌对幻影在不与宿主的最高武器等级同步的情况下，可能拥有的最高武器升级等级，当宿主的最高武器等级为+3时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_4",
+      "Name": "敌对同步 - 武器等级在敌对状态下为4。",
+      "Description": "敌对幻影在不与宿主的最高武器等级同步的情况下，可能拥有的最高武器升级等级，当宿主的最高武器等级为+4时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_5",
+      "Name": "敌对同步 - 武器等级在敌对状态下为5。",
+      "Description": "敌对幻影在主机武器升级达到最高等级5的情况下，可能拥有的最高武器升级等级。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_6",
+      "Name": "敌对同步 - 武器等级在敌对状态下为6。",
+      "Description": "敌对幻影在不与宿主的最高武器等级同步的情况下，可能拥有的最高武器升级等级，当宿主的最高武器等级为+6时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_7",
+      "Name": "敌对同步 - 武器等级在敌对状态下增加7级",
+      "Description": "敌对幻影在不与宿主的最高武器等级同步的情况下，可能拥有的最高武器升级等级，当宿主的最高武器等级为+7时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_8",
+      "Name": "敌对同步 - 武器等级在敌对状态下提升8级",
+      "Description": "敌对幻影在不与宿主的最高武器等级同步的情况下，可能拥有的最高武器升级等级，当宿主的最高武器等级为+8时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_9",
+      "Name": "敌对同步 - 武器等级在敌对状态下为9级",
+      "Description": "敌对幻影在不与宿主的最高武器等级同步的情况下所能达到的最高武器升级等级，当宿主的最高武器等级为+9时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_10",
+      "Name": "敌对同步 - 武器等级在敌对状态下提升10",
+      "Description": "敌对幻影在不与宿主的最高武器等级同步的情况下，可能拥有的最高武器升级等级，当宿主的最高武器等级为+10时。"
+    },
+    {
+      "Field": "autoInvadePoint_generateDist",
+      "Name": "自动入侵点 - 生成距离",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "autoInvadePoint_cancelDist",
+      "Name": "自动入侵点 - 取消距离",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "sendGlobalEventLogIntervalTime",
+      "Name": "发送全局事件日志间隔。",
+      "Description": "全局事件日志上传到服务器之间的秒数。"
+    },
+    {
+      "Field": "addSoloBreakInPoint_White",
+      "Name": "单独入侵点 - 白色幽灵",
+      "Description": "当主机召唤合作者时，增加了单独入侵点。原版：0。"
+    },
+    {
+      "Field": "addSoloBreakInPoint_Black",
+      "Name": "单人入侵点 - 黑影",
+      "Description": "当主机召唤敌对幻影时，增加单人入侵点数。原版：0。"
+    },
+    {
+      "Field": "addSoloBreakInPoint_ForceJoin",
+      "Name": "单独入侵点 - 强制加入",
+      "Description": "当主机被入侵时，会增加单独入侵点数。原版：0。"
+    },
+    {
+      "Field": "addSoloBreakInPoint_VisitorGuardian",
+      "Name": "单独入侵点 - 访客守护者",
+      "Description": "当守护者访问时，增加了单独入侵点。原版：0。"
+    },
+    {
+      "Field": "addSoloBreakInPoint_VisitorRedHunter",
+      "Name": "单点侵入点 - 红猎人",
+      "Description": "猎人访问时增加了单独入侵点数。原版：0。"
+    },
+    {
+      "Field": "invincibleTimer_forNetPC_initSync",
+      "Name": "加入无敌状态 - 首次同步",
+      "Description": "首次同步时，加入的玩家拥有数秒无敌时间。原版：0。"
+    },
+    {
+      "Field": "invincibleTimer_forNetPC",
+      "Name": "加入无敌状态 - 稍后同步",
+      "Description": "后续同步后，网络玩家拥有数秒无敌时间。原版：10。"
+    },
+    {
+      "Field": "redHunter_HostBossAreaGetSoulRate",
+      "Name": "红猎人 - 宿主首领区域灵魂吸收",
+      "Description": "当宿主击败首领时，猎人奖励：猎人最后一个等级提升所需的卢恩数量乘以此数值。"
+    },
+    {
+      "Field": "ghostFootprintDecalParamId",
+      "Name": "幽影足迹贴花参数ID",
+      "Description": "游荡的鬼魂行走时留下的贴花。"
+    },
+    {
+      "Field": "leaveAroundHostWarningTime",
+      "Name": "离开主机 - 警告时间",
+      "Description": "幽影可以在离开距离之外停留数秒后被送回。"
+    },
+    {
+      "Field": "hostModeCostItemId",
+      "Name": "主机模式成本物品ID",
+      "Description": "开始托管时消耗的物品。原版：召唤手指疗法。"
+    },
+    {
+      "Field": "aIJump_DecelerateParam",
+      "Name": "AI跳跃 - 减速",
+      "Description": "AI跳跃速度减缓：0保持恒定速度，1在着陆点减速至停止。"
+    },
+    {
+      "Field": "buddyDisappearDelaySec",
+      "Name": "灵体召唤 - 消失延迟",
+      "Description": "灵魂死亡与移除之间的秒数。"
+    },
+    {
+      "Field": "aIJump_AnimYMoveCorrectRate_onJumpOff",
+      "Name": "AI跳跃 - Y轴移动量修正",
+      "Description": "AI从岩架上跳下时，动画的垂直移动倍率增加。"
+    },
+    {
+      "Field": "stealthSystemSightRate_NotInStealthRigid_NotSightHide_StealthMode",
+      "Name": "隐身可见性 - 蹲伏",
+      "Description": "针对蹲伏玩家的AI视野倍率。原版：0.8。"
+    },
+    {
+      "Field": "stealthSystemSightRate_NotInStealthRigid_SightHide_NotStealthMode",
+      "Name": "隐秘可见性 - 站立，隐藏",
+      "Description": "针对位于视线阻挡掩护后的站立玩家的AI视野倍增效果。"
+    },
+    {
+      "Field": "stealthSystemSightRate_NotInStealthRigid_SightHide_StealthMode",
+      "Name": "隐秘可见性 - 蹲伏，隐藏",
+      "Description": "在遮挡掩体后蹲伏的玩家面前，AI视野倍率。"
+    },
+    {
+      "Field": "stealthSystemSightRate_InStealthRigid_NotSightHide_NotStealthMode",
+      "Name": "隐秘可见性 - 站立，隐秘区域",
+      "Description": "在隐秘区域（如高草丛中）对站立的玩家进行AI视野倍加。"
+    },
+    {
+      "Field": "stealthSystemSightRate_InStealthRigid_NotSightHide_StealthMode",
+      "Name": "隐秘可见性 - 蹲伏，隐秘区域",
+      "Description": "在隐秘区域对蹲伏的玩家进行AI视野倍加。"
+    },
+    {
+      "Field": "stealthSystemSightRate_InStealthRigid_SightHide_NotStealthMode",
+      "Name": "隐秘可见性 - 站立、隐藏、隐秘区域",
+      "Description": "在隐秘区域和掩护下对站立的玩家进行AI视野倍增。"
+    },
+    {
+      "Field": "stealthSystemSightRate_InStealthRigid_SightHide_StealthMode",
+      "Name": "隐秘可见性 - 蹲伏、隐藏、隐秘区域",
+      "Description": "在隐秘区域和掩护下，针对蹲伏玩家的AI视野倍率。"
+    },
+    {
+      "Field": "msbEventGeomTreasureInfo_actionButtonParamId_corpse",
+      "Name": "宝藏尸体 - 默认动作按钮ID",
+      "Description": "地图宝藏的默认ActionButtonParam类型为尸体。"
+    },
+    {
+      "Field": "msbEventGeomTreasureInfo_itemGetAnimId_corpse",
+      "Name": "宝尸 - 物品获取动画ID",
+      "Description": "对于类型为“尸体”的地图宝藏，默认的拾取动画。"
+    },
+    {
+      "Field": "msbEventGeomTreasureInfo_actionButtonParamId_box",
+      "Name": "宝藏箱 - 默认动作按钮ID",
+      "Description": "地图宝物类型为箱子的默认ActionButtonParam。"
+    },
+    {
+      "Field": "msbEventGeomTreasureInfo_itemGetAnimId_box",
+      "Name": "宝藏箱 - 物品获取动画ID",
+      "Description": "地图宝藏的默认拾取动画为Chest类型。"
+    },
+    {
+      "Field": "msbEventGeomTreasureInfo_actionButtonParamId_shine",
+      "Name": "FFX Treasure - 默认动作按钮ID",
+      "Description": "地图宝藏的默认ActionButtonParam类型为发光物品。"
+    },
+    {
+      "Field": "msbEventGeomTreasureInfo_itemGetAnimId_shine",
+      "Name": "FFX Treasure - 物品获取动画ID",
+      "Description": "地图宝藏的默认拾取动画为发光物品类型。"
+    },
+    {
+      "Field": "signPuddleAssetId",
+      "Name": "召唤池 - 资产ID",
+      "Description": "用于召唤池的资产。"
+    },
+    {
+      "Field": "signPuddleAppearDmypolyId0",
+      "Name": "召唤池 - 虚拟多边形ID [0]",
+      "Description": "召唤池假人多边形，其中可以出现标志。"
+    },
+    {
+      "Field": "signPuddleAppearDmypolyId1",
+      "Name": "召唤池 - 虚拟多边形ID [1]",
+      "Description": "召唤池假人多边形，其中可以出现标志。"
+    },
+    {
+      "Field": "signPuddleAppearDmypolyId2",
+      "Name": "召唤池 - 虚拟多边形ID [2]",
+      "Description": "召唤池假人多边形，其中可以出现标志。"
+    },
+    {
+      "Field": "signPuddleAppearDmypolyId3",
+      "Name": "召唤池 - 虚拟多边形ID [3]",
+      "Description": "召唤池假人多边形，其中可以出现标志。"
+    },
+    {
+      "Field": "fallDamageRate_forRidePC",
+      "Name": "坠落伤害倍增器 - 搭载玩家",
+      "Description": "骑乘玩家的坠落伤害倍率。原版：0.7。"
+    },
+    {
+      "Field": "fallDamageRate_forRideNPC",
+      "Name": "坠落伤害倍增器 - 安装式NPC",
+      "Description": "骑乘NPC的坠落伤害乘数。原版：0.7。"
+    },
+    {
+      "Field": "OldMonkOfYellow_CreateSignSpEffectId",
+      "Name": "黄色老僧 - 创建标志效果ID",
+      "Description": "创建黄色老僧召唤记号时应用了SpEffect。"
+    },
+    {
+      "Field": "StragglerActivateDist",
+      "Name": "落伍者 - 激活距离",
+      "Description": "散兵激活的距离，以米为单位。"
+    },
+    {
+      "Field": "SpEffectId_EnableUseItem_StragglerActivate",
+      "Name": "落后者 - 启用物品使用SpEffect ID",
+      "Description": "对玩家施加的SpEffect，允许使用唤醒残存者的物品。"
+    },
+    {
+      "Field": "SpEffectId_StragglerWakeUp",
+      "Name": "落后者 - 唤醒效果ID",
+      "Description": "当被唤醒时，对残存者产生SpEffect效果。"
+    },
+    {
+      "Field": "SpEffectId_StragglerTarget",
+      "Name": "落后者 - 目标 SpEffect ID",
+      "Description": "目标为残党角色施加的SpEffect效果。"
+    },
+    {
+      "Field": "SpEffectId_StragglerOppose",
+      "Name": "落后者 - 反对 SpEffect ID",
+      "Description": "当残存敌人变得敌对时，SpEffect生效。"
+    },
+    {
+      "Field": "buddyWarp_TriggerTimeRayBlocked",
+      "Name": "骨灰召唤 - 被阻挡时的超时空时间",
+      "Description": "在灵魂变形到玩家面前之前，没有视线接触玩家的秒数。"
+    },
+    {
+      "Field": "buddyWarp_TriggerDistToPlayer",
+      "Name": "骨灰召唤 - 触发到玩家的扭曲距离",
+      "Description": "从玩家所在位置到灵魂会变形到达的直线距离，以米为单位。"
+    },
+    {
+      "Field": "buddyWarp_ThresholdTimePathStacked",
+      "Name": "骨灰召唤 - 卡住的灵魂的时间阈值",
+      "Description": "灵魂在无法前进的情况下才算陷入停滞。"
+    },
+    {
+      "Field": "buddyWarp_ThresholdRangePathStacked",
+      "Name": "骨灰召唤 - 卡住的灵魂的距离阈值",
+      "Description": "距离，以米为单位，一个灵魂必须移动才能被视为取得进展。"
+    },
+    {
+      "Field": "aiSightRate_morning",
+      "Name": "AI视野倍数 - 早晨",
+      "Description": "在早晨开阔的天空下，AI视野乘数会根据天气的AI视野率进行放大。"
+    },
+    {
+      "Field": "aiSightRate_noonA",
+      "Name": "AI视野倍数 - 正午",
+      "Description": "中午在开阔天空下的AI视野乘数。乘以天气的AI视野率。"
+    },
+    {
+      "Field": "buddyPassThroughTriggerTime",
+      "Name": "灵体召唤 - 跳过玩家触发时间",
+      "Description": "精神力量推动玩家几秒钟后便穿过他们。"
+    },
+    {
+      "Field": "aiSightRate_evening",
+      "Name": "AI视野倍数 - 傍晚",
+      "Description": "在傍晚开放的天空下，AI视野倍数会根据天气的AI视野率进行放大。"
+    },
+    {
+      "Field": "aiSightRate_night",
+      "Name": "AI视野倍数 - 夜间",
+      "Description": "夜间开阔天空下的AI视野倍率。乘以天气的AI视野率。原版：0.5。"
+    },
+    {
+      "Field": "aiSightRate_midnightA",
+      "Name": "AI视野倍数 - 午夜",
+      "Description": "午夜在开阔天空下的AI视野乘数。乘以天气的AI视野率。原版：0.5。"
+    },
+    {
+      "Field": "reserve4_2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "dlcRideJumpRegionDefaultSfxId",
+      "Name": "DLC 大跳跃区域音效ID",
+      "Description": "在DLC《Spiritsprings》中展示了音效。"
+    },
+    {
+      "Field": "aiSightRate_sunloss_light",
+      "Name": "AI视野倍数 - 太阳损失 - 光线",
+      "Description": "在开阔天空 없는明亮环境中（如洞穴、室内）的AI视野乘数。"
+    },
+    {
+      "Field": "aiSightRate_sunloss_dark",
+      "Name": "AI视野倍数 - 太阳损失 - 黑暗",
+      "Description": "在黑暗且无开阔天空的地方，AI视野乘数。原版：0.9。"
+    },
+    {
+      "Field": "aiSightRate_sunloss_veryDark",
+      "Name": "AI视野倍数 - 太阳损失 - 总黑暗",
+      "Description": "在黑暗且无开阔天空的环境中，AI视野乘数。原版：0.8。"
+    },
+    {
+      "Field": "stealthSystemSightAngleReduceRate_NotInStealthRigid_NotSightHide_StealthMode",
+      "Name": "隐身视野角度裁剪 - 蹲姿",
+      "Description": "AI的视角角度相对于蹲伏玩家被缩小的百分比。原版：20。"
+    },
+    {
+      "Field": "stealthSystemSightAngleReduceRate_NotInStealthRigid_SightHide_NotStealthMode",
+      "Name": "隐形视野角度裁剪 - 站立，隐藏",
+      "Description": "AI的视角角度相对于躲在掩体后的站立玩家被缩小的百分比。原版：80。"
+    },
+    {
+      "Field": "stealthSystemSightAngleReduceRate_NotInStealthRigid_SightHide_StealthMode",
+      "Name": "隐身视野角度切割 - 蹲伏，隐藏",
+      "Description": "AI的视角角度在躲在掩体后的蹲伏玩家面前变窄的百分比。原版：80。"
+    },
+    {
+      "Field": "stealthSystemSightAngleReduceRate_InStealthRigid_NotSightHide_NotStealthMode",
+      "Name": "隐形视野角度裁剪 - 站立，隐形区域",
+      "Description": "将AI的视角角度缩小百分比，针对处于隐身区域的站立玩家。原版：0。"
+    },
+    {
+      "Field": "stealthSystemSightAngleReduceRate_InStealthRigid_NotSightHide_StealthMode",
+      "Name": "隐身视野角度切割 - 蹲伏，隐身区域",
+      "Description": "在隐秘区域，当玩家蹲伏时，AI的视野角度缩小了80%。原版：80。"
+    },
+    {
+      "Field": "stealthSystemSightAngleReduceRate_InStealthRigid_SightHide_NotStealthMode",
+      "Name": "隐形视野角度裁剪 - 站立，隐藏，区域",
+      "Description": "将AI的视角角度缩小百分比，针对处于隐身区域且处于掩护下的站立玩家。原版：80%。"
+    },
+    {
+      "Field": "stealthSystemSightAngleReduceRate_InStealthRigid_SightHide_StealthMode",
+      "Name": "隐身视角角度裁剪 - 蹲伏、隐藏、区域",
+      "Description": "将AI的视角角度缩小百分比，适用于在隐秘区域且处于掩护下的蹲伏玩家。原版：80%。"
+    },
+    {
+      "Field": "weatherLotConditionStart_Morning_Hour",
+      "Name": "天气彩票状态 - 上午时段",
+      "Description": "WeatherLotParam 时间条件中，早晨时段开始的小时。"
+    },
+    {
+      "Field": "weatherLotConditionStart_Morning_Minute",
+      "Name": "天气彩票状态 - 早晨分钟",
+      "Description": "起始时间的分钟数，以及对应的小时字段。"
+    },
+    {
+      "Field": "weatherLotConditionStart_Day_Hour",
+      "Name": "天气彩票状态 - 日期时间",
+      "Description": "WeatherLotParam时间条件开始适用时区为Hour the Day。"
+    },
+    {
+      "Field": "weatherLotConditionStart_Day_Minute",
+      "Name": "天气彩票状态 - 日期分钟",
+      "Description": "起始时间的分钟数，以及对应的小时字段。"
+    },
+    {
+      "Field": "weatherLotConditionStart_Evening_Hour",
+      "Name": "天气彩票状态 - 傍晚时段",
+      "Description": "WeatherLotParam 时间条件中，傍晚时段开始的小时。"
+    },
+    {
+      "Field": "weatherLotConditionStart_Evening_Minute",
+      "Name": "天气彩票状态 - 傍晚时分",
+      "Description": "起始时间的分钟数，以及对应的小时字段。"
+    },
+    {
+      "Field": "weatherLotConditionStart_Night_Hour",
+      "Name": "天气彩票状态 - 夜间时段",
+      "Description": "WeatherLotParam 时间条件中，夜间时段开始的小时。"
+    },
+    {
+      "Field": "weatherLotConditionStart_Night_Minute",
+      "Name": "天气彩票状态 - 夜间分钟",
+      "Description": "起始时间的分钟数，以及对应的小时字段。"
+    },
+    {
+      "Field": "weatherLotConditionStart_DayBreak_Hour",
+      "Name": "天气抽奖条件 - 黎明时分",
+      "Description": "WeatherLotParam时间条件开始适用于黎明时区。"
+    },
+    {
+      "Field": "weatherLotConditionStart_DayBreak_Minute",
+      "Name": "天气彩票状态 - 黎明时刻",
+      "Description": "起始时间的分钟数，以及对应的小时字段。"
+    },
+    {
+      "Field": "weatherLotCondition_reserved",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "pclightScaleChangeStart_Hour",
+      "Name": "玩家光线强度比例 - 开始小时",
+      "Description": "玩家光照强度比例适用的时间。"
+    },
+    {
+      "Field": "pclightScaleChangeStart_Minute",
+      "Name": "玩家光线强度比例 - 开始分钟数",
+      "Description": "起始时间的分钟数，以及对应的小时字段。"
+    },
+    {
+      "Field": "pclightScaleChangeEnd_Hour",
+      "Name": "玩家光线强度比例 - 结束时间",
+      "Description": "玩家光线强度比例不再适用的时间。"
+    },
+    {
+      "Field": "pclightScaleChangeEnd_Minute",
+      "Name": "玩家光线强度比例 - 结束分钟",
+      "Description": "起始时间的分钟数，以及对应的小时字段。"
+    },
+    {
+      "Field": "pclightScaleByTimezone",
+      "Name": "玩家光线强度比例 - 时区",
+      "Description": "该时间段内玩家的灯光强度乘数。"
+    },
+    {
+      "Field": "bigRuneGreaterDemon_SummonBuddySpecialEffectId_Buddy",
+      "Name": "莫格的伟大卢恩 - 灵力SpEffect ID",
+      "Description": "在莫格的伟大卢恩激活期间，对召唤出的灵体施加SpEffect效果。"
+    },
+    {
+      "Field": "bigRuneGreaterDemon_SummonBuddySpecialEffectId_Pc",
+      "Name": "莫格的伟大卢恩 - 玩家SpEffect ID",
+      "Description": "当激活莫格的大卢恩时，召唤灵魂对玩家产生的SpEffect。"
+    },
+    {
+      "Field": "homeBonfireParamId",
+      "Name": "基础篝火扭曲参数ID",
+      "Description": "BonfireWarpParam 是赐福家园的一行参数。原版：圆形会议，失落赐福的表格。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_11",
+      "Name": "合作同步 - 主机上的武器上限+11",
+      "Description": "合作者在不同步的情况下可能达到的最高武器升级水平，当宿主的最高武器为+11时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_12",
+      "Name": "合作同步 - 主机武器加成 +12",
+      "Description": "合作者在没有同步的情况下可能达到的最高武器升级等级，当宿主的最高武器等级为+12时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_13",
+      "Name": "合作同步 - 主机武器加成 +13",
+      "Description": "合作者在不同步的情况下可能达到的最高武器升级水平，当宿主的最高武器为+13时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_14",
+      "Name": "合作同步 - 主机武器上限+14",
+      "Description": "合作者在没有同步的情况下可能达到的最高武器升级等级，当宿主的最高武器等级为+14时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_15",
+      "Name": "合作同步 - 主机武器上限+15",
+      "Description": "合作者在没有同步的情况下可能达到的最高武器升级水平，当宿主的最高武器为+15时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_16",
+      "Name": "合作同步 - 主机武器等级+16",
+      "Description": "合作者在没有同步的情况下可能达到的最高武器升级水平，当宿主的最高武器为+16时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_17",
+      "Name": "合作同步 - 主机武器上限+17",
+      "Description": "合作者在没有同步的情况下可能达到的最高武器升级水平，当宿主的最高武器为+17时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_18",
+      "Name": "合作同步 - 主机上的武器上限增加18",
+      "Description": "合作者在没有同步的情况下可能达到的最高武器升级等级，当宿主的最高武器等级为+18时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_19",
+      "Name": "合作同步 - 主机武器等级+19",
+      "Description": "合作者在没有同步的情况下可能达到的最高武器升级水平，当宿主的最高武器为+19时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_20",
+      "Name": "合作同步 - 主机武器上限+20",
+      "Description": "合作者在没有同步的情况下可能达到的最高武器升级水平，当宿主的最高武器为+20时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_21",
+      "Name": "合作同步 - 主机武器加成 +21",
+      "Description": "合作者在没有同步的情况下可能达到的最高武器升级水平，当宿主的最高武器为+21时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_22",
+      "Name": "合作同步 - 主机武器加成 +22",
+      "Description": "合作者在不同步的情况下可能拥有的最高武器升级，当主机的最高武器为+22时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_23",
+      "Name": "合作同步 - 主机武器加成 +23",
+      "Description": "合作者在不同步的情况下可能拥有的最高武器升级，当主机的最高武器为+23时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_24",
+      "Name": "合作同步 - 主机上的武器上限增加24",
+      "Description": "合作者在没有同步的情况下可能达到的最高武器升级水平，当宿主的最高武器为+24时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperWhiteSign_25",
+      "Name": "合作同步 - 主机武器加成 +25",
+      "Description": "合作者在没有同步的情况下可能达到的最高武器升级水平，当宿主的最高武器等级为+25时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_11",
+      "Name": "敌对同步 - 武器等级在敌对状态下提升11点",
+      "Description": "敌对幻影在不与宿主的最高武器等级同步的情况下，可能拥有的最高武器升级等级，当宿主的最高武器等级为+11时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_12",
+      "Name": "敌对同步 - 武器等级在敌对状态下提升12点",
+      "Description": "敌对幻影在不与宿主的最高武器等级同步的情况下，可能拥有的最高武器升级等级，当宿主的最高武器等级为+12时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_13",
+      "Name": "敌对同步 - 武器等级在敌对状态下增加13点",
+      "Description": "敌对幻影在不与宿主的最高武器等级同步的情况下，可能拥有的最高武器升级等级，当宿主的最高武器等级为+13时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_14",
+      "Name": "敌对同步 - 武器等级在敌对状态下提高14点",
+      "Description": "敌对幻影在不与宿主的最高武器等级同步的情况下，可能拥有的最高武器升级等级，当宿主的最高武器等级为+14时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_15",
+      "Name": "敌对同步 - 武器等级在敌对状态下提升15级",
+      "Description": "敌对幻影在不与宿主的最高武器等级同步的情况下，可能拥有的最高武器升级等级，当宿主的最高武器等级为+15时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_16",
+      "Name": "敌对同步 - 武器等级在主机上达到16级时",
+      "Description": "敌对幻影在不与宿主的最高武器等级同步的情况下，可能拥有的最高武器升级等级，当宿主的最高武器等级为+16时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_17",
+      "Name": "敌对同步 - 武器等级在敌对状态下提升17点",
+      "Description": "敌对幻影在不与宿主的最高武器等级同步的情况下，可能拥有的最高武器升级等级，当宿主的最高武器等级为+17时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_18",
+      "Name": "敌对同步 - 武器等级在敌对状态下提升18点",
+      "Description": "敌对幻影在不与宿主的最高武器等级同步的情况下，可能拥有的最高武器升级等级，当宿主的最高武器等级为+18时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_19",
+      "Name": "敌对同步 - 武器等级在敌对状态下提升19点",
+      "Description": "敌对幻影在不与宿主的最高武器等级同步的情况下，可能拥有的最高武器升级等级，当宿主的最高武器等级为+19时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_20",
+      "Name": "敌对同步 - 武器等级在敌对状态下提升20",
+      "Description": "敌对幻影在不与宿主的最高武器等级同步的情况下，可能拥有的最高武器升级等级，当宿主的最高武器等级为+20时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_21",
+      "Name": "敌对同步 - 武器等级在敌对状态下提升21点",
+      "Description": "敌对幽影能够拥有的最高武器升级等级，当宿主的最高武器等级为+21时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_22",
+      "Name": "敌对同步 - 武器等级在敌对状态下提高22点",
+      "Description": "敌对幻影在不与宿主的最高武器等级同步的情况下，可能拥有的最高武器升级等级，当宿主的最高武器等级为+22时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_23",
+      "Name": "敌对同步 - 武器等级在敌对状态下提升23点",
+      "Description": "敌对幻影在不与宿主的最高武器等级同步的情况下，可能拥有的最高武器升级等级，当宿主的最高武器等级为+23时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_24",
+      "Name": "敌对同步 - 武器等级在敌对状态下提升24",
+      "Description": "敌对幻影在不与宿主的最高武器等级同步的情况下，可能拥有的最高武器升级等级，当宿主的最高武器等级为+24时。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperRedSign_25",
+      "Name": "敌对同步 - 武器等级在主机上提升25级",
+      "Description": "敌对幻影在主机武器等级最高为+25时，可能拥有的最高武器升级等级。"
+    },
+    {
+      "Field": "menuTimezoneStart_Morning_Hour",
+      "Name": "菜单时区 - 上午时段",
+      "Description": "菜单开始显示时间为早晨。"
+    },
+    {
+      "Field": "menuTimezoneStart_Morning_Minute",
+      "Name": "菜单时区 - 早晨分钟",
+      "Description": "起始时间的分钟数，以及对应的小时字段。"
+    },
+    {
+      "Field": "menuTimezoneStart_Day1_Hour",
+      "Name": "菜单时区 - 第1天 小时",
+      "Description": "菜单开始显示时间为“Day”（第一部分）。"
+    },
+    {
+      "Field": "menuTimezoneStart_Day1_Minute",
+      "Name": "菜单时区 - 第一天一分钟",
+      "Description": "起始时间的分钟数，以及对应的小时字段。"
+    },
+    {
+      "Field": "menuTimezoneStart_Day2_Hour",
+      "Name": "菜单时区 - 第二天小时",
+      "Description": "菜单开始显示时间为“日”（第二部分）。"
+    },
+    {
+      "Field": "menuTimezoneStart_Day2_Minute",
+      "Name": "菜单时区 - 第二天一分钟",
+      "Description": "起始时间的分钟数，以及对应的小时字段。"
+    },
+    {
+      "Field": "menuTimezoneStart_Evening_Hour",
+      "Name": "菜单时区 - 傍晚时段",
+      "Description": "菜单开始显示时间为傍晚。"
+    },
+    {
+      "Field": "menuTimezoneStart_Evening_Minute",
+      "Name": "菜单时区 - 傍晚分钟",
+      "Description": "起始时间的分钟数，以及对应的小时字段。"
+    },
+    {
+      "Field": "menuTimezoneStart_Night_Hour",
+      "Name": "菜单时区 - 夜间时段",
+      "Description": "菜单开始显示时间为夜晚。"
+    },
+    {
+      "Field": "menuTimezoneStart_Night_Minute",
+      "Name": "菜单时区 - 夜间分钟",
+      "Description": "起始时间的分钟数，以及对应的小时字段。"
+    },
+    {
+      "Field": "menuTimezoneStart_Midnight_Hour",
+      "Name": "菜单时区 - 午夜时区",
+      "Description": "菜单开始显示时间为午夜。"
+    },
+    {
+      "Field": "menuTimezoneStart_Midnight_Minute",
+      "Name": "菜单时区 - 午夜时分",
+      "Description": "起始时间的分钟数，以及对应的小时字段。"
+    },
+    {
+      "Field": "remotePlayerThreatLvNotify_ThreatLv",
+      "Name": "网络玩家威胁通知 - 威胁等级",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "remotePlayerThreatLvNotify_NotifyDist",
+      "Name": "网络玩家威胁通知 - 通知距离",
+      "Description": "其他玩家的威胁被通知的距离，以米为单位。"
+    },
+    {
+      "Field": "remotePlayerThreatLvNotify_EndNotifyDist",
+      "Name": "网络玩家威胁通知 - 最大通知距离",
+      "Description": "威胁通知结束的距离。"
+    },
+    {
+      "Field": "worldMapPointDiscoveryExpandRange",
+      "Name": "世界地图点 - 探索扩展范围",
+      "Description": "每个地图点的自身区域会增长一定的数值，以扩大其可发现区域，当该点未设置发现区域时。"
+    },
+    {
+      "Field": "worldMapPointReentryExpandRange",
+      "Name": "世界地图点 - 重新进入，扩大范围",
+      "Description": "每个地图点的自身区域会增长一定的数值，以形成该点重新进入的区域，当该点未设置此值时。"
+    },
+    {
+      "Field": "remotePlayerThreatLvNotify_NotifyTime",
+      "Name": "网络玩家威胁通知 - 通知时间",
+      "Description": "威胁通知持续显示几秒。"
+    },
+    {
+      "Field": "breakIn_A_rebreakInGoodsNum",
+      "Name": "血指 - 入侵物品计数",
+      "Description": "使用血腥手指的入侵者获得多少次重新入侵物品。"
+    },
+    {
+      "Field": "breakIn_A_rebreakInGoodsId",
+      "Name": "血指 - 入侵物品ID",
+      "Description": "使用血腥手指重新入侵时给予入侵者的物品。"
+    },
+    {
+      "Field": "rideJumpoff_SfxId",
+      "Name": "Spiritspring Jump - 音效ID",
+      "Description": "在Spiritspring跳跃过程中显示的声音效果。"
+    },
+    {
+      "Field": "rideJumpoff_SfxHeightOffset",
+      "Name": "Spiritspring Jump - 音效高度偏移",
+      "Description": "Spiritspring跳跃音效的高度偏移。"
+    },
+    {
+      "Field": "rideJumpoff_SpEffectId",
+      "Name": "Spiritspring 的 SpEffect ID（马）",
+      "Description": "在Spiritspring跳跃期间，Torrent上的SpEffect。"
+    },
+    {
+      "Field": "rideJumpoff_SpEffectIdPc",
+      "Name": "Spiritspring 效果ID（玩家）",
+      "Description": "在Spiritspring跳跃过程中对玩家产生的SpEffect。"
+    },
+    {
+      "Field": "unlockExchangeMenuEventFlagId",
+      "Name": "解锁交换菜单 - 事件标志ID",
+      "Description": "解锁制作菜单的事件标志。"
+    },
+    {
+      "Field": "unlockMessageMenuEventFlagId",
+      "Name": "解锁消息菜单 - 事件标志ID",
+      "Description": "解锁消息菜单的事件标志。"
+    },
+    {
+      "Field": "breakInOnce_A_rebreakInGoodsNum",
+      "Name": "腐烂的血指 - 入侵物品数量",
+      "Description": "使用一次性使用的腐肉之指的入侵者能获得多少重新入侵物品。"
+    },
+    {
+      "Field": "breakIn_B_rebreakInGoodsNum",
+      "Name": "拒绝之指 - 入侵物品数量",
+      "Description": "使用Recusant Finger的入侵者获得多少次重新入侵物品。"
+    },
+    {
+      "Field": "breakInOnce_A_rebreakInGoodsId",
+      "Name": "腐烂的血指 - 入侵物品ID",
+      "Description": "使用腐肉血指重新入侵时给予入侵者的物品。"
+    },
+    {
+      "Field": "breakIn_B_rebreakInGoodsId",
+      "Name": "拒绝之指 - 入侵物品ID",
+      "Description": "使用“叛律指头”给予入侵者重新入侵物品。"
+    },
+    {
+      "Field": "actionButtonInputCancelTime",
+      "Name": "动作按钮输入取消时间",
+      "Description": "按住动作按钮时，该按钮会被禁用。"
+    },
+    {
+      "Field": "blockClearBonusDelayTime",
+      "Name": "首领击杀 - 卢恩获取延迟时间",
+      "Description": "在首领死亡后几秒才授予其卢恩。"
+    },
+    {
+      "Field": "bonfireCheckEnemyRange",
+      "Name": "检查敌人的距离范围。",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "reserved_124",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "reserved_124",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "mimicryParamChange_SpEffectId",
+      "Name": "变色龙 SpEffect ID",
+      "Description": "拟态变身概率变化时应用的SpEffect。"
+    },
+    {
+      "Field": "machingLevelBattleRoyalSignUpperRel",
+      "Name": "竞技场同步 - 等级百分比",
+      "Description": "当竞技场玩家的等级高于参考等级 x (1 + this / 100) + 固定数值时，其等级会同步。"
+    },
+    {
+      "Field": "machingLevelBattleRoyalSignUpperAbs",
+      "Name": "竞技场同步 - 水平不变",
+      "Description": "直接加到竞技场等级同步阈值上的等级数。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_0",
+      "Name": "竞技场同步 - 武器上限为+0",
+      "Description": "当参考武器为+0时，竞技场玩家可拥有的最高武器升级等级。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_1",
+      "Name": "竞技场同步 - 武器上限增加1",
+      "Description": "参照武器为+1时，竞技场玩家无需同步即可拥有的最高武器强化等级。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_2",
+      "Name": "竞技场同步 - 武器上限增加2",
+      "Description": "当参考武器为+2时，竞技场玩家可拥有的最高武器升级等级，且无需同步。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_3",
+      "Name": "竞技场同步 - 武器加成为+3",
+      "Description": "参照武器为+3时，竞技场玩家无需同步即可拥有的最高武器强化等级。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_4",
+      "Name": "竞技场同步 - 武器加成为+4",
+      "Description": "当参考武器为+4时，竞技场玩家可能拥有的最高武器升级等级。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_5",
+      "Name": "竞技场同步 - 武器上限增加5",
+      "Description": "参照武器为+5时，竞技场玩家无需同步即可拥有的最高武器强化等级。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_6",
+      "Name": "竞技场同步 - 武器上限为+6",
+      "Description": "当参考武器为+6时，竞技场玩家可拥有的最高武器升级等级。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_7",
+      "Name": "竞技场同步 - 武器上限增加7",
+      "Description": "参照武器为+7时，竞技场玩家无需同步即可拥有的最高武器强化等级。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_8",
+      "Name": "竞技场同步 - 武器上限为+8",
+      "Description": "当参考武器为+8时，竞技场玩家可拥有的最高武器升级等级。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_9",
+      "Name": "竞技场同步 - 武器上限为+9",
+      "Description": "参照武器为+9时，竞技场玩家无需同步即可拥有的最高武器强化等级。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_10",
+      "Name": "竞技场同步 - 武器上限为+10",
+      "Description": "在参考武器为+10的情况下，竞技场玩家可能拥有的最高武器升级等级。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_11",
+      "Name": "竞技场同步 - 武器加成为+11",
+      "Description": "参照武器为+11时，竞技场玩家无需同步即可拥有的最高武器强化等级。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_12",
+      "Name": "竞技场同步 - 武器上限为+12",
+      "Description": "当参考武器提升12时，竞技场玩家可能达到的最高武器升级水平。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_13",
+      "Name": "竞技场同步 - 武器等级增加13点",
+      "Description": "参照武器为+13时，竞技场玩家无需同步即可拥有的最高武器强化等级。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_14",
+      "Name": "竞技场同步 - 武器等级为+14",
+      "Description": "当参考武器为+14时，竞技场玩家可能拥有的最高武器升级等级。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_15",
+      "Name": "竞技场同步 - 武器上限为+15",
+      "Description": "参照武器为+15时，竞技场玩家无需同步即可拥有的最高武器强化等级。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_16",
+      "Name": "竞技场同步 - 武器上限为+16",
+      "Description": "在参考武器为+16时，竞技场玩家可能拥有的最高武器升级等级。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_17",
+      "Name": "竞技场同步 - 武器上限为+17",
+      "Description": "参照武器为+17时，竞技场玩家无需同步即可拥有的最高武器强化等级。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_18",
+      "Name": "竞技场同步 - 武器上限为+18",
+      "Description": "在参考武器为+18时，竞技场玩家可能拥有的最高武器升级等级。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_19",
+      "Name": "竞技场同步 - 武器等级为+19",
+      "Description": "参照武器为+19时，竞技场玩家无需同步即可拥有的最高武器强化等级。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_20",
+      "Name": "竞技场同步 - 武器上限增加20",
+      "Description": "当参考武器提升20时，竞技场玩家可能拥有的最高武器升级水平。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_21",
+      "Name": "竞技场同步 - 武器上限为+21",
+      "Description": "参照武器为+21时，竞技场玩家无需同步即可拥有的最高武器强化等级。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_22",
+      "Name": "竞技场同步 - 武器上限增加22",
+      "Description": "当参考武器为+22时，竞技场玩家可能拥有的最高武器升级等级，且无需同步。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_23",
+      "Name": "竞技场同步 - 武器上限增加23",
+      "Description": "参照武器为+23时，竞技场玩家无需同步即可拥有的最高武器强化等级。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_24",
+      "Name": "竞技场同步 - 武器上限增加24",
+      "Description": "当参考武器为+24时，竞技场玩家可拥有的最高武器升级等级，且无需同步。"
+    },
+    {
+      "Field": "machingWeaponLevelUpperBattleRoyal_25",
+      "Name": "竞技场同步 - 武器上限为+25",
+      "Description": "参照武器为+25时，竞技场玩家无需同步即可拥有的最高武器强化等级。"
+    },
+    {
+      "Field": "quickMatchDuelTime_FirstHalf",
+      "Name": "竞技对决 - 主要时间",
+      "Description": "决斗主要阶段的秒数。原版：150。"
+    },
+    {
+      "Field": "quickMatchDuelTime_SecondHalf",
+      "Name": "竞技对决 - 最终时间",
+      "Description": "决斗最后阶段的秒数。游戏原版：30。"
+    },
+    {
+      "Field": "quickMatchDeathMatch2Time_FirstHalf",
+      "Name": "竞技战斗考验（2人模式） - 主要时间",
+      "Description": "该竞技模式主阶段的秒数。原版：270。"
+    },
+    {
+      "Field": "quickMatchDeathMatch2Time_SecondHalf",
+      "Name": "竞技场战斗考验（2人） - 最终时刻",
+      "Description": "此竞技场模式最后阶段的秒数。游戏原版：30。"
+    },
+    {
+      "Field": "quickMatchDeathMatch4Time_FirstHalf",
+      "Name": "竞技战斗考验（4名玩家） - 主要时间",
+      "Description": "该竞技模式主阶段的秒数。原版：270。"
+    },
+    {
+      "Field": "quickMatchDeathMatch4Time_SecondHalf",
+      "Name": "竞技场战斗考验（4名玩家）—最终时刻",
+      "Description": "此竞技场模式最后阶段的秒数。游戏原版：30。"
+    },
+    {
+      "Field": "quickMatchDeathMatch6Time_FirstHalf",
+      "Name": "竞技场战斗考验（6名玩家） - 主要时间",
+      "Description": "该竞技模式主阶段的秒数。原版：270。"
+    },
+    {
+      "Field": "quickMatchDeathMatch6Time_SecondHalf",
+      "Name": "竞技场战斗考验（6名玩家） - 最终时刻",
+      "Description": "此竞技场模式最后阶段的秒数。游戏原版：30。"
+    },
+    {
+      "Field": "quickMatchTeamMatch2vs2Time_FirstHalf",
+      "Name": "竞技场联合战斗（2对2） - 主要时间",
+      "Description": "该竞技模式主阶段的秒数。原版：270。"
+    },
+    {
+      "Field": "quickMatchTeamMatch2vs2Time_SecondHalf",
+      "Name": "竞技场联合战斗（2对2） - 最终时间",
+      "Description": "此竞技场模式最后阶段的秒数。游戏原版：30。"
+    },
+    {
+      "Field": "quickMatchTeamMatch3vs3Time_FirstHalf",
+      "Name": "竞技场联合战斗（3对3） - 主要时间",
+      "Description": "该竞技模式主阶段的秒数。原版：270。"
+    },
+    {
+      "Field": "quickMatchTeamMatch3vs3Time_SecondHalf",
+      "Name": "竞技场联合战斗（3对3） - 最终时间",
+      "Description": "此竞技场模式最后阶段的秒数。游戏原版：30。"
+    },
+    {
+      "Field": "quickMatchTeamMatch1vs1Time_FirstHalf",
+      "Name": "竞技场联合战斗（1对1） - 主要时间",
+      "Description": "该竞技模式主阶段的秒数。原版：270。"
+    },
+    {
+      "Field": "quickMatchTeamMatch1vs1Time_SecondHalf",
+      "Name": "竞技场联合战斗（1对1） - 最终时间",
+      "Description": "此竞技场模式最后阶段的秒数。游戏原版：30。"
+    },
+    {
+      "Field": "pad_0x348",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "summonDataCoopMatchingBuddyLevelMul",
+      "Name": "合作同步 - 骨灰等级百分比",
+      "Description": "合作者精神灰升级上限，以主机为基准的百分比。原版：25%。"
+    },
+    {
+      "Field": "machingBuddyLevelUpperBattleRoyal_0",
+      "Name": "骨灰同步 - 上限为Host +0",
+      "Description": "最高骨灰升级幻影时可能未被同步，当宿主的最高等级为+0时。"
+    },
+    {
+      "Field": "machingBuddyLevelUpperBattleRoyal_1",
+      "Name": "Spirit Ash Sync - 主机上的上限为1",
+      "Description": "最高骨灰升级幻影时可能未被同步，当宿主的最高等级为+1时。"
+    },
+    {
+      "Field": "machingBuddyLevelUpperBattleRoyal_2",
+      "Name": "骨灰同步 - 上限为Host +2",
+      "Description": "最高骨灰升级幻影时可能未被同步，当宿主的最高等级为+2时。"
+    },
+    {
+      "Field": "machingBuddyLevelUpperBattleRoyal_3",
+      "Name": "Spirit Ash Sync - 主机上的上限为3",
+      "Description": "当宿主的最高等级为+3时，最高骨灰升级幽灵可能不会被同步。"
+    },
+    {
+      "Field": "machingBuddyLevelUpperBattleRoyal_4",
+      "Name": "骨灰同步 - 上限为Host +4",
+      "Description": "最高骨灰升级幻影时可能未被同步，当宿主的最高等级为+4时。"
+    },
+    {
+      "Field": "machingBuddyLevelUpperBattleRoyal_5",
+      "Name": "Spirit Ash Sync - 主机上的上限为5",
+      "Description": "当宿主的最高等级为+5时，最高骨灰升级幽灵可能不会被同步。"
+    },
+    {
+      "Field": "machingBuddyLevelUpperBattleRoyal_6",
+      "Name": "骨灰同步 - 上限为Host +6",
+      "Description": "当宿主的最高等级为+6时，最高骨灰升级幽灵可能不会被同步。"
+    },
+    {
+      "Field": "machingBuddyLevelUpperBattleRoyal_7",
+      "Name": "Spirit Ash Sync - 主机上的上限为7",
+      "Description": "最高骨灰升级幻影时可能未被同步，当宿主的最高等级为+7时。"
+    },
+    {
+      "Field": "machingBuddyLevelUpperBattleRoyal_8",
+      "Name": "骨灰同步 - 上限为Host +8",
+      "Description": "当宿主的最高等级为+8时，最高骨灰升级幽灵可能不会被同步。"
+    },
+    {
+      "Field": "machingBuddyLevelUpperBattleRoyal_9",
+      "Name": "Spirit Ash Sync - 主机上的上限为9级",
+      "Description": "当宿主的最高等级为+9时，最高骨灰升级幽灵可能不会被同步。"
+    },
+    {
+      "Field": "machingBuddyLevelUpperBattleRoyal_10",
+      "Name": "骨灰同步 - 上限为Host +10",
+      "Description": "当宿主的最高等级为+10时，最高骨灰升级幽灵可能不会被同步。"
+    },
+    {
+      "Field": "quickMatchDeathMatch2Time_Invincible",
+      "Name": "竞技场战斗考验（2名玩家）- 重生无敌状态",
+      "Description": "在这个竞技模式中的重生后无敌秒数。原版：6。"
+    },
+    {
+      "Field": "quickMatchDeathMatch4Time_Invincible",
+      "Name": "竞技场乱战（4人）- 重生无敌",
+      "Description": "在这个竞技模式中的重生后无敌秒数。原版：6。"
+    },
+    {
+      "Field": "quickMatchDeathMatch6Time_Invincible",
+      "Name": "竞技场战斗考验（6名玩家）- 重生无敌状态",
+      "Description": "在这个竞技模式中的重生后无敌秒数。原版：6。"
+    },
+    {
+      "Field": "quickMatchTeamMatch1vs1Time_Invincible",
+      "Name": "竞技场组队战（1v1）- 重生无敌",
+      "Description": "在这个竞技模式中的重生后无敌秒数。原版：6。"
+    },
+    {
+      "Field": "quickMatchTeamMatch2vs2Time_Invincible",
+      "Name": "竞技场联合战斗（2对2）- 重生无敌状态",
+      "Description": "在这个竞技模式中的重生后无敌秒数。原版：6。"
+    },
+    {
+      "Field": "quickMatchTeamMatch3vs3Time_Invincible",
+      "Name": "竞技场组队战（3v3）- 重生无敌",
+      "Description": "在这个竞技模式中的重生后无敌秒数。原版：6。"
+    },
+    {
+      "Field": "reserved",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "dlcPlayerDoping_BaseSpecialEffectId",
+      "Name": "幽影树庇佑 - 基础SpEffect ID",
+      "Description": "幽影树庇佑等级0的SpEffect。玩家获得此ID加上其庇佑等级后的SpEffect。"
+    },
+    {
+      "Field": "dlcBuddyDoping_BaseSpecialEffectId",
+      "Name": "受尊崇的骨灰庇佑 - 基础SpEffect ID",
+      "Description": "“尊贵之骨灰庇佑”的SpEffect等级为0。灵体会获得此ID以及庇佑等级。"
+    },
+    {
+      "Field": "dlcRideJumpRegionDefaultDisableSfxId",
+      "Name": "DLC  Spiritspring - 密封音效 ID",
+      "Description": "在已封印的DLC灵魂气流处显示的SFX。"
+    },
+    {
+      "Field": "dlcRideJumpoff_SfxId",
+      "Name": "DLC Spiritspring Jump - 音效ID",
+      "Description": "在DLC《Spiritspring》跳跃过程中显示的音效。"
+    },
+    {
+      "Field": "dlcRideJumpoff_SfxHeightOffset",
+      "Name": "DLC《Spiritspring Jump》- 音效高度偏移",
+      "Description": "DLC灵魂气流跳跃SFX的高度偏移。"
+    },
+    {
+      "Field": "saAttackRate_forVsRideAtkPlayer",
+      "Name": "骑乘攻击力恢复值伤害 - 玩家",
+      "Description": "在攻击参数中标记为“骑乘攻击”的攻击，对玩家造成的伤害乘数。原版：1.25。"
+    },
+    {
+      "Field": "saAttackRate_forVsRideAtkEnemy",
+      "Name": "骑乘攻击力与伤害 - 敌人",
+      "Description": "对敌人发动且在AtkParam中标记为Is Mounted Attack的攻击，其韧性伤害倍率。游戏原版：2。"
+    },
+    {
+      "Field": "elixirBuddyEnforceSpEffectId",
+      "Name": "Glovewort Crystal Spirit 增益效果 SpEffect ID",
+      "Description": "Glovewort Crystal Tear对召唤出的灵体施加了SpEffect效果。"
+    },
+    {
+      "Field": "sleepDeadFadeOutDelayTime",
+      "Name": "睡眠死亡淡出延迟",
+      "Description": "被催眠杀死的角色开始淡出前的秒数。"
+    },
+    {
+      "Field": "sleepDeadFadeOutSpeedRate",
+      "Name": "睡眠死亡淡出速率",
+      "Description": "被睡眠杀死的角色的淡出时间增加倍率（翻倍2次）。"
+    },
+    {
+      "Field": "MimicryLotVariationLimitedSpEffectId_0",
+      "Name": "块变色龙变形：类型0 - SpEffect ID",
+      "Description": "阻止第一个拟态变身候选被选中的SpEffect。-1或0：无。"
+    },
+    {
+      "Field": "MimicryLotVariationLimitedSpEffectId_1",
+      "Name": "块变色龙变形：类型1 - SpEffect ID",
+      "Description": "阻止第二个模仿转换候选者被选中的SpEffect。-1或0：无。"
+    },
+    {
+      "Field": "MimicryLotVariationLimitedSpEffectId_2",
+      "Name": "块变色龙变形：类型2 - SpEffect ID",
+      "Description": "阻止第三个拟态变身候选被选中的SpEffect。-1或0：无。"
+    },
+    {
+      "Field": "dlcPcHorseDoping_BaseSpecialEffectId",
+      "Name": "灵马 Blessing - 基础SpEffect ID",
+      "Description": "灵马的庇佑等级为0的SpEffect。灵马获得了这个ID以及庇佑等级。"
+    },
+    {
+      "Field": "endPad",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "Attack Material"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "攻击材质"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Iron"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "铁"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Visual and sound only. Hit SFX use the atkIron columns of the HitEffectSfxConceptParam row chosen by the material of the part that was hit."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅视觉和声音效果。攻击音效使用由被击部件材质选择的HitEffectSfxConceptParam行中的atkIron列来设置。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Leather"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "皮革"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Visual and sound only. Hit SFX use the atkLeather columns of HitEffectSfxConceptParam."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅视觉和声音效果。打击音效使用HitEffectSfxConceptParam中的atkLeather列。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Wood"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "木头"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Visual and sound only. Hit SFX use the atkWood columns of HitEffectSfxConceptParam."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅视觉和声音效果。打击音效使用HitEffectSfxConceptParam中的atkWood列。"
         }
       ]
     },
@@ -58,12 +86,20 @@
         {
           "Language": "English",
           "Text": "Body"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "身体"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Visual and sound only. Hit SFX use the atkBody columns of HitEffectSfxConceptParam (fists, claws, bodies)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅视觉和声音效果。打击音效使用HitEffectSfxConceptParam中的atkBody列（拳头、爪子、身体）。"
         }
       ]
     },
@@ -73,12 +109,20 @@
         {
           "Language": "English",
           "Text": "Stone"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "石头"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Visual and sound only. Hit SFX use the atkStone columns of HitEffectSfxConceptParam."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅视觉和声音效果。打击音效使用HitEffectSfxConceptParam中的atkStone列。"
         }
       ]
     },
@@ -88,12 +132,20 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Visual and sound only. Hit SFX use the atkNone columns of HitEffectSfxConceptParam (most spells and bullets use this)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅视觉和声音效果。攻击音效使用HitEffectSfxConceptParam中的atkNone列（大多数法术和子弹都使用此列）。"
         }
       ]
     },
@@ -103,12 +155,20 @@
         {
           "Language": "English",
           "Text": "No Hit SFX (No Override)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "没有打击音效（无覆盖）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "On a bullet: keep the attack's own material (the default). On an attack: no HitEffectSfxConceptParam column matches, so the hit plays no hit-spark SFX."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在子弹上：保留攻击的固有材质（默认）。在攻击上：没有匹配的HitEffectSfxConceptParam列，因此击中不会播放任何击中特效音效。"
         }
       ]
     },
@@ -118,12 +178,20 @@
         {
           "Language": "English",
           "Text": "Use Weapon Material"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "使用武器材质"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "AtkParam and Bullet: use the weapon's Attack Material (EquipParamWeapon atkMaterial)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "AtkParam和子弹：使用武器的攻击材料（EquipParamWeapon atkMaterial）。"
         }
       ]
     }

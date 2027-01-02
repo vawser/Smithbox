@@ -1,0 +1,23 @@
+{
+  "Param": "CS_AA_QUALITY_DETAIL",
+  "Type": "CS_AA_QUALITY_DETAIL",
+  "Name": "CS_AA_QUALITY_DETAIL",
+  "Description": "“抗锯齿质量”选项各等级的抗锯齿设置。从系统参数加载，而非 regulation.bin。文件顺序中的前 5 行依次为关闭、低、中、高和最高等级；行 ID 会被忽略，后续行不会被读取。如果数据版本不是 1，则整个参数都会被忽略。",
+  "Fields": [
+    {
+      "Field": "enabled",
+      "Name": "启用了抗锯齿。",
+      "Description": "为此关卡开启反锯齿效果。原版：仅在“关闭”行开启。"
+    },
+    {
+      "Field": "forceFXAA2",
+      "Name": "强制 FXAA",
+      "Description": "开启：配置的抗锯齿模式被替换为纯FXAA（无时间抗锯齿）。原版：适用于低和中等设置时开启。"
+    },
+    {
+      "Field": "dmy",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

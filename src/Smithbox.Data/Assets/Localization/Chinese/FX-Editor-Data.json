@@ -1,0 +1,60 @@
+{
+  "Entries": [
+    {
+      "Key": "FX_Data_Failed_Load_Schema",
+      "Text": "加载 FXR 架构失败：{0}"
+    },
+    {
+      "Key": "FX_Data_Failed_Index_Binder",
+      "Text": "无法读取效果绑定文件：{0}"
+    },
+    {
+      "Key": "FX_Data_Indexed",
+      "Text": "[FX Editor] 在 {1} 个绑定文件中找到了 {0} 个效果。"
+    },
+    {
+      "Key": "FX_Data_Failed_Find_Effect",
+      "Text": "绑定器{1}中缺少效果{0}。"
+    },
+    {
+      "Key": "FX_Data_Failed_Read_Effect",
+      "Text": "无法从 {1} 读取特效 {0}。"
+    },
+    {
+      "Key": "FX_Data_Failed_Write_Effect",
+      "Text": "无法写入效果 {0}。"
+    },
+    {
+      "Key": "FX_Data_Failed_Write_Binder",
+      "Text": "保存效果绑定文件失败：{0}"
+    },
+    {
+      "Key": "FX_Data_Saved_Binder",
+      "Text": "[FX Editor] 已向项目文件夹保存 {0}（{1} 个效果，{2} KB）。"
+    },
+    {
+      "Key": "FX_Data_Save_Nothing",
+      "Text": "[FX 编辑器] 没有可保存的内容：没有特效具有未保存的更改。"
+    },
+    {
+      "Key": "FX_Data_Save_Busy",
+      "Text": "[FX Editor] 保存操作仍在进行中。请等待它完成。"
+    },
+    {
+      "Key": "FX_Data_Save_Failed",
+      "Text": "[FX Editor] 保存操作因错误停止。未保存的更改仍存在于编辑器中。"
+    },
+    {
+      "Key": "FX_Data_Save_Start",
+      "Text": "[FX Editor] 将 {0} 个效果保存到 {1} 个绑定中，共 {2} 个。"
+    },
+    {
+      "Key": "FX_Data_Saved_Resources",
+      "Text": "[FX 编辑器] 已将导入的文件写入 {0}：{1}"
+    },
+    {
+      "Key": "FX_Data_Failed_Read_Sample",
+      "Text": "[FX Editor] 无法从 {0} 读取样本纹理、模型或动画；导入是使用默认设置构建的。"
+    }
+  ]
+}

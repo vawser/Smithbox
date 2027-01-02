@@ -73,6 +73,14 @@
       "Text": "切换视口内放置球的显示。"
     },
     {
+      "Key": "VIEWPORT_Menubar_Toggle_Compass",
+      "Text": "罗盘"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Toggle_Compass_TT",
+      "Text": "在视口中显示或隐藏指南针。"
+    },
+    {
       "Key": "VIEWPORT_Menubar_Header_Camera",
       "Text": "摄像机"
     },
@@ -83,6 +91,146 @@
     {
       "Key": "VIEWPORT_Menubar_View_Mode_TT",
       "Text": ""
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Open_Camera_Tool",
+      "Text": "打开相机工具"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Open_Camera_Tool_TT",
+      "Text": "打开“工具”窗口中的“渲染工具”部分的“相机”选项，其中包含视图模式、预设视图、投影和移动设置。"
+    },
+    {
+      "Key": "VIEWPORT_Camera_Tool_Hint",
+      "Text": "当前视口的视图模式、预设视图、投影方式和移动方式。"
+    },
+    {
+      "Key": "VIEWPORT_Camera_Tool_Shortcut",
+      "Text": "{0}\n\n快捷方式：{1}"
+    },
+    {
+      "Key": "VIEWPORT_Camera_Tool_Oblique_Header_TT",
+      "Text": "如何通过斜视图在屏幕上呈现深度感，以及标准斜投影的预设设置。"
+    },
+    {
+      "Key": "VIEWPORT_Camera_Tool_Reset_Header",
+      "Text": "重置"
+    },
+    {
+      "Key": "VIEWPORT_Camera_Tool_Reset_Header_TT",
+      "Text": "将相机设置重置为默认状态。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Ortho_Scale_Bar",
+      "Text": "比例尺"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Ortho_Scale_Bar_TT",
+      "Text": "在左下角显示一个圆形条。在正交视图中，一米在任何地方大小相同，因此该条代表整个视图。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Slice",
+      "Text": "切片"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Slice_TT",
+      "Text": "仅在焦点周围绘制一层深度，而不是使用近景和远景片段。向下看，它显示了一层建筑物的平面图。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Slice_Enabled",
+      "Text": "切片视图"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Slice_Enabled_TT",
+      "Text": "仅绘制切片内的内容。Alt+鼠标滚轮可以改变其厚度；Shift+Alt+鼠标滚轮可以将其移近或移远。框选仅选择切片内的内容。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Slice_Thickness",
+      "Text": "厚度"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Slice_Thickness_TT",
+      "Text": "该切片以米为单位表示深度，以其中心距离为准。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Slice_Distance",
+      "Text": "距离"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Slice_Distance_TT",
+      "Text": "切片中间距离相机有多远。对选择区域进行构图会将切片放置在那里。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Oblique_Cabinet",
+      "Text": "内阁"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Oblique_Cabinet_TT",
+      "Text": "45度角，以半比例绘制深度。保持通常的斜角效果，无轻微失真。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Oblique_Cavalier",
+      "Text": "斜等测投影"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Oblique_Cavalier_TT",
+      "Text": "45度角，深度以全比例绘制，以便您可以测量每个轴上的长度。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Oblique_Plan",
+      "Text": "计划"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Oblique_Plan_TT",
+      "Text": "以全尺寸深度向下查看：地面平面图与真实比例一致，高度以45度角向上延伸至屏幕。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Oblique_Snap_To_Axis",
+      "Text": "进入时吸附到轴"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Oblique_Snap_To_Axis_TT",
+      "Text": "切换到Oblique时，将相机转向最近的世界轴，因为从自由旋转角度的倾斜视角很难阅读。"
+    },
+    {
+      "Key": "VIEWPORT_Overlay_Slice",
+      "Text": "切片：{0} 米厚，{1} 米前进"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Camera_Clip_Perspective_Only",
+      "Text": "仅视角：一个正交相机位于其绘制的中心位置。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Preset_Views",
+      "Text": "视图"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Preset_Views_TT",
+      "Text": "沿着世界轴方向查看。相机围绕最后一个被框定的点旋转，因此保持可见。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Snap_View_To_Axis",
+      "Text": "精确对齐到最近轴"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Snap_View_To_Axis_TT",
+      "Text": "将相机转向与其视野方向最近的 Welt 轴，以最近的轴为上下方向。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Preset_View_Switch_To_Orthographic",
+      "Text": "视图切换为正交投影"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Preset_View_Switch_To_Orthographic_TT",
+      "Text": "在透视模式中选择视图时会切换到正交模式，之后旋转相机会切换回透视模式。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Ortho_Zoom_To_Cursor",
+      "Text": "放大到光标"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Ortho_Zoom_To_Cursor_TT",
+      "Text": "将鼠标滚轮围绕光标下方的点进行缩放，而不是围绕视图中心。"
     },
     {
       "Key": "VIEWPORT_Menubar_View_Parameters",
@@ -107,6 +255,30 @@
     {
       "Key": "VIEWPORT_Menubar_View_Far_Clip_TT",
       "Text": "设置在视口中渲染实体的最大距离。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Camera_Clip",
+      "Text": "相机裁剪"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Camera_Clip_TT",
+      "Text": "将几何图形隐藏在相机周围的一个半径内，以便能够看到附近的墙壁和天花板。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Camera_Clip_Enabled",
+      "Text": "围绕相机剪辑"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Camera_Clip_Enabled_TT",
+      "Text": "不要在摄像机的裁剪半径内绘制模型、碰撞体和导航网格，也不要让点击操作选择它们。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Camera_Clip_Radius",
+      "Text": "裁剪半径"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Camera_Clip_Radius_TT",
+      "Text": "相机距离的距离，以米为单位，在此距离内几何图形会被裁剪。"
     },
     {
       "Key": "VIEWPORT_Menubar_Camera_FOV",
@@ -149,12 +321,16 @@
       "Text": "设置移动时按下左或右 Ctrl 键时摄像机的移动速度。"
     },
     {
+      "Key": "VIEWPORT_Menubar_Camera_Speed_Factor",
+      "Text": "这个视口以这些速度的x{0}移动，以适应它所显示内容的比例。"
+    },
+    {
       "Key": "VIEWPORT_Menubar_Ortho_Near_Clip",
       "Text": "近裁剪面"
     },
     {
       "Key": "VIEWPORT_Menubar_Ortho_Near_Clip_TT",
-      "Text": "设置在视口中渲染实体的最小距离。"
+      "Text": "沿相机视线从其位置测量，绘制时最近的深度。负值位于相机后方，正交视图仍会绘制。"
     },
     {
       "Key": "VIEWPORT_Menubar_Ortho_Far_Clip",
@@ -162,7 +338,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Ortho_Far_Clip_TT",
-      "Text": "设置在视口中渲染实体的最大距离。"
+      "Text": "沿相机视线从其位置测量，绘制时最远的深度。必须大于近裁剪面。"
     },
     {
       "Key": "VIEWPORT_Menubar_Ortho_Pan_Sensitivity",
@@ -170,7 +346,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Ortho_Pan_Sensitivity_TT",
-      "Text": "鼠标平移的灵敏度。"
+      "Text": "鼠标中键平移的速度。为 25 时场景精确跟随光标；更低更慢，更高更快。"
     },
     {
       "Key": "VIEWPORT_Menubar_Ortho_Size",
@@ -178,7 +354,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Ortho_Size_TT",
-      "Text": "设置视图在世界单位中的高度。"
+      "Text": "视图在世界单位中的高度（米）。鼠标滚轮可改变，框选也会设置该值。"
     },
     {
       "Key": "VIEWPORT_Menubar_Oblique_Angle",
@@ -186,7 +362,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Oblique_Angle_TT",
-      "Text": "设置视图的角度。"
+      "Text": "近处物体绘制所朝向的屏幕方向，单位为度：0 为右，90 为上。改变时会保持已框选对象的位置。"
     },
     {
       "Key": "VIEWPORT_Menubar_Oblique_Scaling",
@@ -194,7 +370,7 @@
     },
     {
       "Key": "VIEWPORT_Menubar_Oblique_Scaling_TT",
-      "Text": "设置视图的缩放比例。"
+      "Text": "每单位深度在屏幕上绘制的距离：0.5 为斜二测，1.0 为斜等测，0 为正交视图。"
     },
     {
       "Key": "VIEWPORT_Menubar_Action_Reset_Camera_Settings",
@@ -203,6 +379,130 @@
     {
       "Key": "VIEWPORT_Menubar_Header_Render",
       "Text": "渲染"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Header_Materials",
+      "Text": "材质"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Animation",
+      "Text": "启用材质动画"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Animation_TT",
+      "Text": "在视口中播放随时间变化的材质动画。关闭时，材质将停留在当前帧。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wind_Strength",
+      "Text": "风力"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wind_Strength_TT",
+      "Text": "植被在视口中的移动强度。游戏中的风因地点而异，所以这是一个近似值。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wind_Direction",
+      "Text": "风向"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wind_Direction_TT",
+      "Text": "植被受风吹动的方向，单位为度。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Wind",
+      "Text": "风"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Wind_TT",
+      "Text": "植被随风移动。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Vertex_Animation",
+      "Text": "顶点动画"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Vertex_Animation_TT",
+      "Text": "旗帜、布料以及具有烘焙顶点动画的生物可以播放它们。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Sway",
+      "Text": "摇摆"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Sway_TT",
+      "Text": "悬挂的物体和树叶来回摇摆。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Birds",
+      "Text": "鸟类"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Birds_TT",
+      "Text": "一群群鸟在它们的路径上盘旋飞舞。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Layer_Blending",
+      "Text": "层混合"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Layer_Blending_TT",
+      "Text": "材质混合它们的纹理层。当关闭时，只显示第一层。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Overlays",
+      "Text": "叠加纹理"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Overlays_TT",
+      "Text": "材质应用了它们的细节反照率，并叠加了正常纹理。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Magma",
+      "Text": "岩浆"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Magma_TT",
+      "Text": "岩浆物质散发出流动的光芒。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Emissive",
+      "Text": "发射纹理"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Emissive_TT",
+      "Text": "材质通过其发射纹理发出光线。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_UV_Scroll",
+      "Text": "UV 滚动"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_UV_Scroll_TT",
+      "Text": "滚动的文本素材持续移动。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Unlit",
+      "Text": "天空、云朵和火焰"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Unlit_TT",
+      "Text": "天空、云朵和火焰被绘制为未点燃的状态。这代表了游戏的着色器，它们依赖于其场景。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Water",
+      "Text": "水"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Water_TT",
+      "Text": "水产生移动的涟漪和光滑的表面。这代表了游戏的着色器，它们依赖于其场景。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Fur",
+      "Text": "毛皮"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Material_Fur_TT",
+      "Text": "毛皮被切割成条状，而不是作为实体卡片绘制。"
     },
     {
       "Key": "VIEWPORT_Menubar_Header_Scene_Lighting",
@@ -219,6 +519,422 @@
     {
       "Key": "VIEWPORT_Menubar_Action_Default",
       "Text": "默认"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Header_Global_Illumination",
+      "Text": "全局光照"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Enable",
+      "Text": "以辐射体光照照亮"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Enable_TT",
+      "Text": "在环境盒内使用地图烘焙的辐照度体积来替代环境地图的灯光模型。在每个盒体外部，模型仍保留环境地图的灯光。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Auto_Exposure",
+      "Text": "自动曝光"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Auto_Exposure_TT",
+      "Text": "体积光照使用游戏自身的单位。自动曝光会对其进行缩放，使体积的平均光照与视口的默认环境光一致。当前曝光：{0:F1}"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Intensity",
+      "Text": "强度"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Intensity_TT",
+      "Text": "将体积的光量相乘。关闭自动曝光时，这就是曝光量本身；大约25匹配典型地图。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Bake",
+      "Text": "烘焙"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Bake_TT",
+      "Text": "用于地图光照的辐照度体积烘焙：即地图 envmap_NN 文件中的 NN。烘焙可能对应一天中的不同时刻；大多数《黑夜君临》地图只有烘焙 0。更改将在下次加载地图时生效。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Bake_Blend",
+      "Text": "混合烘焙"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Bake_Blend_TT",
+      "Text": "将音量光线混合到第二次烘焙中，就像游戏在一天中的不同时间所做的那样。第二次烘焙的纹理会随着地图的加载而加载，因此开启此功能或更改烘焙设置会在下次地图加载时生效。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Blend_Bake",
+      "Text": "混合至烘烤状态"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Blend_Bake_TT",
+      "Text": "要混合到的烘焙。没有该烘焙的体积将保留第一个烘焙的光照。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Blend_Ratio",
+      "Text": "混合比例"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Blend_Ratio_TT",
+      "Text": "第二次烘烤时的混合程度：0表示第一次烘烤，1表示第二次烘烤。立即应用。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Normalize_Reflections",
+      "Text": "规范化反射效果"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Normalize_Reflections_TT",
+      "Text": "与游戏一样，根据各点体积光照相对于体积平均光照的亮度来缩放环境贴图的反射，使反射在阴影中变暗、在受光区域变亮。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Header_Map_Lighting",
+      "Text": "地图照明"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Enable",
+      "Text": "利用地图的GPARAMs照亮"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Enable_TT",
+      "Text": "采用游戏相同的方式，根据太阳的方向、颜色和强度、半球环境光以及地图的GPARAM参数设置的光照度。然后，辐照度体使用相同的光照度，而不是自动光照度，而半球环境光则取代了灰色环境地图用于环境光和反射。当加载了多个地图后，第一个按名称顺序的地图以其自身的GPARAM参数照亮了所有地图。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Exposure_Scale",
+      "Text": "曝光缩放"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Exposure_Scale_TT",
+      "Text": "将GPARAM的曝光度进行放大。大多数地图都会开启游戏的自动曝光功能，该功能会将曝光度调整为屏幕上的实际亮度。Smithbox保持GPARAM的值不变，因此某些地图可能会显得过于明亮或过于暗淡。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Hemi_Inside_Volumes",
+      "Text": "添加半球内部体积"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Hemi_Inside_Volumes_TT",
+      "Text": "GPARAM的半球光（上方天空颜色，下方地面颜色）照亮了辐射体体积未覆盖的区域以及反射光。开启此功能后，它还会增加体积的光照，以匹配游戏效果。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Lightmaps",
+      "Text": "光照贴图"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Lightmaps_TT",
+      "Text": "使用光照贴图（gi_env的DOL纹理）来替代游戏使用的光照探针来显示Light DS3的地图元素。适用于变更后加载的地图。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Lightmaps_DES_TT",
+      "Text": "将光恶魔之魂地图的部件与它们的烘焙光照图（g_Lightmap纹理）一起使用，而不是环境光。分层材质没有空间放置光照图的UV设置，因此它们不会被使用。此设置适用于变更后加载的地图。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Lightmap_Intensity",
+      "Text": "强度"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Lightmap_Intensity_TT",
+      "Text": "视口对光照贴图光照的缩放比例。游戏如何缩放尚不明确，因此请将地图部件与游戏（或旁边由光照探针照亮的物体）进行对比，并反馈该数值。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Debug_View",
+      "Text": "照明调试视图"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Debug_View_TT",
+      "Text": "绘制地图的一部分光照效果，而不是已照亮的图像。来源：每个表面的环境光来自何处：绿色表示光照贴图，蓝色表示光照探针或辐照度体，红色表示半球面，黄色表示未找到光照贴图的材质。环境光：仅指这种光，不包括表面的颜色。太阳遮罩：每个表面允许多少阳光透过，从白色（完全透过）到黑色（完全不透过）。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Debug_Off",
+      "Text": "关闭"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Debug_Source",
+      "Text": "来源"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Debug_Ambient",
+      "Text": "环境光"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Debug_Sun_Mask",
+      "Text": "太阳面具"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_From_Collision",
+      "Text": "使用选定的碰撞的GPARAM"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_From_Collision_TT",
+      "Text": "以 {0} 照亮，由所选碰撞场景的 GPARAM 选择（其子 ID N 选择 mAA_BB_0N00），就像游戏在玩家在其上时所做的那样。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_From_Collision_None_TT",
+      "Text": "请选择一个碰撞体，其场景 GPARAM 子 ID 在该区域内有对应文件，以使用该 GPARAM 进行光照。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Weather",
+      "Text": "天气"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Weather_TT",
+      "Text": "在天气参数中的GparamId下，带有天气效果的光：该区域自己的GPARAM版本（mAA_BB_CCWW），其中存在共享的室外叠加层m00_00_WWWW_weatheroutdoor和_weatherbase，这些叠加层会随雨和雪的变化而变化。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Weather_Outdoor",
+      "Text": "户外天气"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Weather_Outdoor_TT",
+      "Text": "与游戏在室外的做法一样，先读取天气的共享叠加层（m00_00_WWWW_weatheroutdoor，然后是 _weatherbase），再读取地图自身的 GPARAM。其中的光照、色调映射、雾和 Wet 值会替换地图的对应值。室内场景请关闭此选项。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Weather_None",
+      "Text": "无"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Timezone_TT",
+      "Text": "时间 {0}：此时区的GPARAMs键。在《艾尔登法环》中，这也是时间辐照度体积烘焙 {1} 进行的地点。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Follow_Bakes",
+      "Text": "辐照体积随一天的时间变化"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Follow_Bakes_TT",
+      "Text": "根据游戏中的时间，光照强度会根据时间进行烘焙，在两侧时区之间混合，就像游戏所做的那样（烘焙N是时区N）。当时间到达时，需要加载相应的烘焙，除非每次烘焙都随地图一起加载（见下文）。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Load_All_Bakes",
+      "Text": "随地图加载所有烘焙"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Load_All_Bakes_TT",
+      "Text": "在地图加载时，为一天中的每个时间加载辐照度体积，这样你就可以在不等待的情况下更改时间。对于大型地图，每次烘焙会占用数百MB的GPU内存。当此功能关闭时，地图仅加载当前时间的烘焙数据，其他数据会在时间到达时加载。此设置适用于更改后加载的地图。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Bakes_Follow_Time",
+      "Text": "烘焙会跟随一天中的时间（地图光照）：将烘焙 {0} 朝 {1} 推进 {2:0.##}。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Model_Lights",
+      "Text": "使用模型集来照亮角色"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Model_Lights_TT",
+      "Text": "使用 GPARAM LightSet 的模型光照组（ID {0}）而非场景光照组来照亮角色（c####）：模型光照组有自己的太阳、补光（可随相机转动的 Light 1 及局部光源）以及半球光。尚未与游戏对比验证，因此默认关闭。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Background",
+      "Text": "使用 GPARAM 的背景颜色"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Background_TT",
+      "Text": "用地图的GPARAM设置信息中的背景颜色填充视口背景，而不是设置中的背景颜色。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Active",
+      "Text": "由 {0} 点燃，暴露程度 {1:0.###}"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_None",
+      "Text": "已加载的地图均没有自己的 GPARAM，因此使用视口自身的太阳。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Scene_Sun_From_Map",
+      "Text": "阳光来自地图的GPARAMs（地图照明选项卡）。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tool_Header",
+      "Text": "视口渲染"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tool_No_Viewport",
+      "Text": "没有打开视口。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tab_BTL_Lights",
+      "Text": "已放置光源"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Near_Camera",
+      "Text": "靠近摄像机的灯光"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Near_Camera_TT",
+      "Text": "使用加载的地图的BTL灯光在摄像机附近照亮视口，从最近开始。关闭时，只有选定的灯光会发光。无论选定灯光位于何处，它们始终会发光。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Radius",
+      "Text": "光半径"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Radius_TT",
+      "Text": "光源仍可产生光照的最大相机距离。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Enable_Distance",
+      "Text": "使用每个灯光的启用距离"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Enable_Distance_TT",
+      "Text": "只有那些在相机自身的 EnableDist 范围内有光线的光源，当游戏开启它们时才会被显示。EnableDist 为 0 表示没有限制。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Max_Count",
+      "Text": "大多数灯光"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Max_Count_TT",
+      "Text": "一次最多遮挡的灯光数量，保留最近的。如果关闭灯光簇，每个像素都会检查每一个灯光，因此如果视口速度变慢，应降低此数值。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Intensity_Map_TT",
+      "Text": "在地图的GPARAMs照亮视口时未使用：这些灯光的强度以游戏单位为单位，因此它使用GPARAM的曝光度（{0:0.###}），就像太阳一样。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Status",
+      "Text": "范围内有 {0} 盏 {1} 灯光照明。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Auto_Exposure_Map_TT",
+      "Text": "在地图的GPARAMs照亮视口时未使用：体积使用GPARAM的曝光度，就像太阳一样。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_File",
+      "Text": "GPARAM"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_File_TT",
+      "Text": "首先查找每个值的GPARAM。如果它的值来自mapbase，则使用默认值。\n你可以选择项目中的任何GPARAM；每个加载的地图都会从另一个区域灯光中选择一个。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_File_Filter",
+      "Text": "筛选..."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_File_Other_Areas",
+      "Text": "其他区域"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_File_Own",
+      "Text": "每张地图自身的 GPARAM（mAA_BB_0000）"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Hours",
+      "Text": "时间段"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Hours_TT",
+      "Text": "GPARAMs的TimeOfDay刻度上的时间。艾尔登法环将其照明设定在0、4、8、12、15、21和22.5，其中0代表早晨，12代表傍晚，15代表夜晚。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Map",
+      "Text": "{0}：来自{1}"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Column_Value",
+      "Text": "值"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Column_Scene",
+      "Text": "场景（灯光集 {0}）"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Column_Models",
+      "Text": "模型（LightSet {0}）"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Column_Source",
+      "Text": "场景值来自"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Default",
+      "Text": "默认值"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Off",
+      "Text": "关闭"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Row_Sun",
+      "Text": "太阳"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Row_Sun_Specular",
+      "Text": "太阳突出显示"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Row_Sun_Angle",
+      "Text": "太阳角度"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Row_Light1",
+      "Text": "光1"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Row_LocalLight1",
+      "Text": "局部光源 1"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Row_LocalLight2",
+      "Text": "本地光线2"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Row_Hemi_Up",
+      "Text": "半球向上"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Row_Hemi_Down",
+      "Text": "半球下降"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Row_Exposure",
+      "Text": "曝光"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Row_Auto_Exposure",
+      "Text": "自动曝光（中间灰色）"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Row_EnvMap",
+      "Text": "Envmap饱和，扩展"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Map_Lighting_Row_Background",
+      "Text": "背景"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_GPU_Textures",
+      "Text": "GPU 上的体积纹理：{0}"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Shaded_Volumes",
+      "Text": "着色表中的卷数：{0} 个 {1}"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Shaded_Volumes_TT",
+      "Text": "链接的环境框，其四个烘焙纹理位于GPU上。游戏跳过的框则被排除在外。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Map_Status",
+      "Text": "{0}：烘焙中有{1}个卷，{2}个环境盒中链接了{3}个{4}环境盒"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_No_Maps",
+      "Text": "未加载任何地图。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Unlinked",
+      "Text": "没有体积的环境盒子：{0}。游戏跳过：{1}"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Open_Tool",
+      "Text": "音量链接..."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_GI_Open_Tool_TT",
+      "Text": "打开验证工具的“辐照体积”选项卡，该选项卡列出了每个环境盒体的体积，并可以根据它们的名称填写体积ID属性。"
     },
     {
       "Key": "VIEWPORT_Menubar_Header_Gizmos",
@@ -241,6 +957,10 @@
       "Text": "放置球"
     },
     {
+      "Key": "VIEWPORT_Menubar_Header_Compass",
+      "Text": "罗盘"
+    },
+    {
       "Key": "VIEWPORT_Gizmo_Menu_Action_Display",
       "Text": "显示"
     },
@@ -251,6 +971,14 @@
     {
       "Key": "VIEWPORT_Gizmo_Menu_Input_Size",
       "Text": "大小"
+    },
+    {
+      "Key": "VIEWPORT_Gizmo_Menu_Input_Snap_Rotation_Step",
+      "Text": "旋转步长"
+    },
+    {
+      "Key": "VIEWPORT_Gizmo_Menu_Input_Snap_Rotation_Step_TT",
+      "Text": "拖动小工具以进行对齐时按住Ctrl键。\n\n旋转会精确到这个度数步长（0表示禁用）。平移会精确到网格配置工具中显示的网格方格，前提是该网格可见。"
     },
     {
       "Key": "VIEWPORT_Gizmo_Menu_Header_Mode",
@@ -337,12 +1065,112 @@
       "Text": "是否在视口中渲染纹理。"
     },
     {
+      "Key": "VIEWPORT_Menubar_Setting_Render_Mode_Editor",
+      "Text": "渲染模式：编辑器"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Render_Mode_Editor_TT",
+      "Text": "以全亮方式绘制表面，其纹理不参与光照计算。无论“渲染”工具如何设置，地图光照、全局光照、阴影、雾和后期效果均会关闭。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Render_Mode_Game",
+      "Text": "渲染模式：游戏"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Render_Mode_Game_TT",
+      "Text": "按照游戏的方式照亮场景。地图照明、全局照明、阴影、雾和后期效果遵循渲染工具的设置。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Texturing_Diffuse",
+      "Text": "纹理处理（漫反射）"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Texturing_Diffuse_TT",
+      "Text": "显示带纹理的图像。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Texturing_Normal",
+      "Text": "纹理处理（正常）"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Texturing_Normal_TT",
+      "Text": "显示表面的法线而不是图像（法线表面视图）。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wireframe",
+      "Text": "线框图"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wireframe_TT",
+      "Text": "沿 FLVER 模型的三角形绘制线条，可叠加在表面上或单独显示。选中模型的线条将使用选择颜色，而不是显示轮廓。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wireframe_Settings",
+      "Text": "线框设置"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wireframe_Only",
+      "Text": "仅线条"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wireframe_Only_TT",
+      "Text": "排除表面，只显示线条，这样你可以看到线条之间的内部结构。朝向相机方向之外的面仍然被排除在外。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wireframe_Color",
+      "Text": "线条颜色"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wireframe_Color_TT",
+      "Text": "线条的颜色。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wireframe_Opacity",
+      "Text": "线条透明度"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wireframe_Opacity_TT",
+      "Text": "线条覆盖其下方表面的程度。仅线条会使其完全不透明。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wireframe_Width",
+      "Text": "线条宽度"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Wireframe_Width_TT",
+      "Text": "线条的宽度以像素为单位，在任何距离下都是相同的。"
+    },
+    {
       "Key": "VIEWPORT_Menubar_Setting_Enable_Culling",
       "Text": "启用裁剪"
     },
     {
       "Key": "VIEWPORT_Menubar_Setting_Enable_Culling_TT",
       "Text": "是否剔除视口中摄像机视锥体外的对象。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Enable_Global_Illumination",
+      "Text": "启用全局光照"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Enable_Global_Illumination_TT",
+      "Text": "带有烘焙辐照度体的光照模型。当关闭时，它们使用体块外部的环境光。这与渲染工具的全局光照选项卡设置相同。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Enable_Lighting",
+      "Text": "启用光照"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Enable_Lighting_TT",
+      "Text": "使用地图的GPARAM光照来照亮视口：包括太阳、半球、曝光度、色调贴图以及背景。如果关闭此选项，则使用场景光照选项卡中的太阳和设置。这与渲染工具中的地图光照选项卡设置相同。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Enable_Shadows",
+      "Text": "启用阴影"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Enable_Shadows_TT",
+      "Text": "让太阳投下阴影。当关闭时，阴影图不会绘制。这与渲染工具的“阴影”选项卡设置相同。"
     },
     {
       "Key": "VIEWPORT_Menubar_Setting_Enable_Model_Masks",
@@ -361,6 +1189,22 @@
       "Text": "确定放置球在摄像机前方的距离。"
     },
     {
+      "Key": "VIEWPORT_Menubar_Setting_Compass_Size",
+      "Text": "罗盘大小"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Compass_Size_TT",
+      "Text": "指南针的大小。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Compass_North_Offset",
+      "Text": "罗盘北向偏移"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Compass_North_Offset_TT",
+      "Text": "用于确定哪个方向是北方的角度偏移。"
+    },
+    {
       "Key": "VIEWPORT_Menubar_Setting_Dummy_Size",
       "Text": "虚拟体大小"
     },
@@ -375,6 +1219,14 @@
     {
       "Key": "VIEWPORT_Menubar_Setting_Node_Size_TT",
       "Text": "确定节点网格的半径。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Label_Scale",
+      "Text": "标签缩放"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Label_Scale_TT",
+      "Text": "视口中虚拟多边形ID和骨骼名称文本的大小。"
     },
     {
       "Key": "VIEWPORT_Menubar_Model_Load_Header",
@@ -395,6 +1247,10 @@
     {
       "Key": "VIEWPORT_Menubar_ML_Assets",
       "Text": "资源"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_ML_Parts",
+      "Text": "部件"
     },
     {
       "Key": "VIEWPORT_Menubar_ML_Characters",
@@ -437,16 +1293,16 @@
       "Text": "杂项"
     },
     {
-      "Key": "VIEWPORT_Menubar_ML_Parts",
+      "Key": "VIEWPORT_Menubar_TL_Parts",
       "Text": "部件"
     },
     {
       "Key": "VIEWPORT_Overlay_Perspective_Controls",
-      "Text": "在视口中按住鼠标将启用摄像机控制。\n使用 WASD 进行导航。\n使用鼠标右键旋转摄像机。\n按住 Shift 可临时加速，按住 Ctrl 可临时减速。\n滚动鼠标滚轮调整整体速度。\n按住 Ctrl、Alt 并左键单击进行框选。"
+      "Text": "在视口中按住鼠标键以控制摄像机。\n使用 WASD 移动。\n按住鼠标右键并拖动以旋转摄像机。\n按住 Shift 可暂时加速，按住 Ctrl 可减速。\n滚动鼠标滚轮调整整体速度。\n小键盘 7、1 和 3 分别切换至顶视图、前视图和右视图；同时按 Alt 可切换至相反视图。\n按住 Ctrl+Alt 并左键单击可进行框选。"
     },
     {
       "Key": "VIEWPORT_Overlay_OrthoOblique_Controls",
-      "Text": "在视口中按住鼠标将启用摄像机控制。\n使用鼠标中键平移屏幕。\n使用鼠标右键旋转摄像机。\n按住鼠标右键并滚动鼠标滚轮调整缩放。\n按住 Ctrl、Alt 并左键单击进行框选。"
+      "Text": "在视口中按住鼠标键以控制摄像机。\n使用鼠标中键平移。\n按住鼠标右键并拖动以旋转摄像机。\n滚动鼠标滚轮，或使用 W 和 S 缩放。\n使用 A、D、Q 和 E 在视图中移动。\n框显所选内容会缩放视图以容纳它。\n小键盘 7、1 和 3 分别切换至顶视图、前视图和右视图；同时按 Alt 可切换至相反视图。\n小键盘 9 对齐最近的坐标轴，小键盘 5 循环切换视图模式。\n小键盘 0 开关切片；Alt+鼠标滚轮设置其厚度，Shift+Alt+鼠标滚轮移动切片。\n按住 Ctrl+Alt 并左键单击可进行框选。"
     },
     {
       "Key": "VIEWPORT_Overlay_Cull_Time",
@@ -471,6 +1327,1062 @@
     {
       "Key": "VIEWPORT_Overlay_Index_Buffers_Size",
       "Text": "索引缓冲区大小: {0} MB"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tab_Tone_Map",
+      "Text": "色调映射"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tab_Shadows",
+      "Text": "阴影"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tone_Map",
+      "Text": "曲线"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tone_Map_TT",
+      "Text": "视口的高动态范围场景如何映射到屏幕上。从GPARAM来看，使用地图照明下的色调图组：ToneMapMode 8，这是《艾尔登法环》所有GPARAM都使用的，它是一种Reinhard曲线，其白色点是Reinhard对比度乘以Reinhard白色平衡，而7则是电影曲线。这近似于游戏的曲线，没有地图照明的部分会被裁剪。裁剪在白色点处进行裁剪，就像视口在拥有高动态范围目标之前所做的那样。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tone_Map_Gparam",
+      "Text": "来自GPARAM"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tone_Map_Clamp",
+      "Text": "夹具"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tone_Map_Reinhard",
+      "Text": "莱因哈德"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tone_Map_Filmic",
+      "Text": "电影般的"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tone_Map_Exposure",
+      "Text": "曝光"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tone_Map_Exposure_TT",
+      "Text": "在曲线之前乘以场景。GPARAM的曝光效果已经应用于地图的照明，因此这里只是进一步叠加。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tone_Map_White_Point",
+      "Text": "白点"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tone_Map_White_Point_TT",
+      "Text": "当曲线设置为Reinhard时，Reinhard曲线映射到的白色亮度。从GPARAM中采用地图自身的值。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tone_Map_Active",
+      "Text": "使用 {0} 进行绘制，白色点 {1:0.##}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Shadows",
+      "Text": "阳光阴影"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Shadows_TT",
+      "Text": "太阳投射的阴影，最多使用四个级联。启用地图光照时，级联分割、远处淡出和偏移取自地图 GPARAM 的 Shadows 组；否则取自《艾尔登法环》的 mapbase。只有使用完整材质着色器绘制的模型才会投射和接收阴影。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Shadow_Resolution",
+      "Text": "级联分辨率"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Shadow_Resolution_TT",
+      "Text": "每个级联阴影映射的大小。每个视口中，这四个级联在每一侧共享两倍于此大小的地图。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Shadow_Strength",
+      "Text": "强度"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Shadow_Strength_TT",
+      "Text": "阴影遮挡阳光的程度：1 表示完全遮挡。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Shadow_Bias_Scale",
+      "Text": "偏差比例"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Shadow_Bias_Scale_TT",
+      "Text": "将GPARAM的深度偏差和斜率缩放深度偏差相乘。如果表面以条纹形式呈现阴影，则提高它；如果阴影与投射阴影分离，则降低它。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Shadows_Msb_Flags",
+      "Text": "使用MSB阴影标志"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Shadows_Msb_Flags_TT",
+      "Text": "根据部件的 IsShadowSrc 或 IsShadowOnly 设置使其投射阴影，并根据 IsShadowDest 设置使其接收阴影（DS3 和《血源诅咒》中为 ShadowSource 与 ShadowDest；《艾尔登法环》中为 Is Sun Shadow Source、Is Shadow Only 和 Is Shadow Destination 标志，每个标志仅在各自的覆盖选项开启时生效）。否则，所有部件都会投射并接收阴影。此设置会在部件加载或编辑时应用，因此请重新加载地图以应用到所有部件。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Shadow_Active",
+      "Text": "{0} 级联，最终到达 {1} m"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Shadow_Inactive",
+      "Text": "没有绘制阴影。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_Map",
+      "Text": "照明地图"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_Map_TT",
+      "Text": "此编辑器没有自己的地图，因此使用指定地图的 GPARAM 光照和辐照度烘焙来照亮其视口。光照来源：{0}。由模型编辑器和 Time Act 编辑器共享。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_Map_Default",
+      "Text": "默认（{0}）"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_No_Map",
+      "Text": "该项目没有地图可以借用光照。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_Volume",
+      "Text": "音量"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_Volume_TT",
+      "Text": "用于光照的地图烘焙辐照度体积。自动模式会从烘焙数量最多的体积中，选择平均光照等于地图中位数的体积。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_Volume_Auto",
+      "Text": "自动 ({0})"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_Volume_Entry",
+      "Text": "{0:D4}: {1} 烘焙，亮度 {2:0.###}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_Volume_Size",
+      "Text": "音量大小"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_Volume_Size_TT",
+      "Text": "体积拉伸所覆盖的盒体尺寸，盒体以原点为中心。不会读取体积自身的盒体，因此这不是游戏中的缩放比例。较小的盒体可在模型上呈现更多体积变化。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_No_Volume",
+      "Text": "地图没有辐射度体积。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_Volume_Status",
+      "Text": "由 {0} 体积 {1} 点燃，烘烤 {2}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Environment_Volume_Loading",
+      "Text": "正在加载 {0} 卷 {1}，烘焙 {2}..."
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Tab_Post_Effects",
+      "Text": "后期效果"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Effects_Enable",
+      "Text": "绘制屏幕效果"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Effects_Enable_TT",
+      "Text": "绘制地图的GPARAMs在场景和色调映射之间的屏幕效果：绽放、雾气、光线射流等，每种效果都有各自的开关。当这些效果关闭时，场景直接进入色调映射。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Effects_Active",
+      "Text": "绘制：{0}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Effects_None_Active",
+      "Text": "未绘制任何屏幕效果。这些效果需要地图光照（“地图光照”选项卡），FXAA 还需要开启其开关。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Auto_Exposure_Enable",
+      "Text": "自动曝光"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Auto_Exposure_Enable_TT",
+      "Text": "在GPARAM的音调映射开启自动曝光时，将曝光调整至屏幕上的数值：通过中间灰色减去场景的平均对数2光强度，在适应最小值到最大值之间，以相应的适应速度进行调节。当关闭时，GPARAM的曝光值将保持不变使用。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Auto_Exposure_Status",
+      "Text": "自动曝光：场景平均值 {0}（以2的对数表示），调整了 {1} EV向 {2} 方向"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Auto_Exposure_Status_TT",
+      "Text": "场景平均值采用游戏的光照单位，且尚未应用曝光。如果图像与游戏相比过暗或过亮，请将这些数值连同地图和时间一起反馈。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Bloom_Enable",
+      "Text": "泛光"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Bloom_Enable_TT",
+      "Text": "在GPARAM的Bloom组中，将比Glare阈值亮的部分模糊掉，模糊程度由Glare Num Levels控制，然后将其添加到Bloom Alpha中。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Fxaa_Enable",
+      "Text": "FXAA"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Fxaa_Enable_TT",
+      "Text": "在色调映射后，使用 GPARAM 的 Anti-Alias 组中的 FXAA 值平滑锯齿边缘（无地图光照时使用《艾尔登法环》的 mapbase）。除 TAA (5) 外的所有 Anti-Alias Type 都会使用它；TAA 关闭时，TAA 模式也会使用它。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Taa_Enable",
+      "Text": "TAA"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Taa_Enable_TT",
+      "Text": "在GPARAM Anti-Alias组的类型为TAA（5，艾尔登法环的地图数据库）的情况下，将场景在JitterCount帧数后每帧减少一个子像素绘制，通过反馈权重（深度越深权重越小）将其融合到历史数据中，并通过锐化强度进行锐化。在相机静止时，平滑边缘、草地以及SSAO/SSR噪声。替代FXAA。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Volumetric_Fog_Enable",
+      "Text": "体积雾"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Volumetric_Fog_Enable_TT",
+      "Text": "当 GPARAM 的 VolumetricFog 组启用时，使用其中的高度雾为场景添加雾气，范围延伸至 Far Depth（启用 Enable Analytical Fog 时延伸至 Fog End Depth），并由 Sky Light 和 Dir Light 的颜色照亮。需要地图光照。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Fog_Transparents_Enable",
+      "Text": "水与玻璃上的雾气"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Fog_Transparents_Enable_TT",
+      "Text": "让透明的FLVERs（水、玻璃、植被卡片）在它们自己的深度处自行产生雾气，因为它们被绘制在雾化的场景上。Alpha混合的卡片也会获得雾气的光线；而添加式的卡片则只会变暗。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Fog_Shadows_Enable",
+      "Text": "雾中的阳光阴影"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Fog_Shadows_Enable_TT",
+      "Text": "使用太阳的阴影贴图对雾中的阳光进行着色，从而透过间隙形成阴影束。需要启用阴影。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Wet_Enable",
+      "Text": "潮湿的表面"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Wet_Enable_TT",
+      "Text": "在天气条件下，其WeatherParam使物体变得湿润（湿润时间超过0），朝向天空的表面会根据GPARAM湿润组的Override Albedo变暗，并且根据Override Shininess变得更光滑，通过Albedo Rate和Shininess Rate来实现；墙壁的变化幅度减半。需要有一个天气和户外天气条件。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Wet_Rain_Mask_Enable",
+      "Text": "在掩护下干燥"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Wet_Rain_Mask_Enable_TT",
+      "Text": "使用覆盖相机周围 256 米见方区域的场景顶视深度图，使屋顶、拱门和树冠下的表面保持干燥。相机移动 32 米或地图模型发生变化时会重新绘制该深度图。在此方形范围之外，所有朝向天空的表面都会变湿。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Wet_Rain_Mask_Status",
+      "Text": "雨罩：在 x {0}、z {1} 处，被绘制了 {2} 次"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Wet_Rain_Mask_Status_TT",
+      "Text": "雨水的覆盖范围上次居中位置在哪里。计数应该只在相机移动32米或模型加载时增加，而不是每一帧都增加。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Light_Shafts_Enable",
+      "Text": "光束"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Light_Shafts_Enable_TT",
+      "Text": "当 GPARAM 的 LightShaft 组启用时，在太阳周围露出天空的位置，使光线从太阳向外呈扇形散射；颜色由 Sky Multiply Color 和 Sky Add Color 决定，其强度 (w) 在一天中的许多时刻为 0。需要地图光照。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Surface_View",
+      "Text": "显示"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Surface_View_TT",
+      "Text": "显示屏幕空间效果所读取的内容，而不是图像：不透明物体的法线、粗糙度和镜面反射的真实状态，或者是色调映射的间接漫反射光。没有FLVER绘制的像素为深灰色。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Surface_View_None",
+      "Text": "图像"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Surface_View_Normals",
+      "Text": "法线"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Surface_View_Roughness",
+      "Text": "粗糙度"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Surface_View_Specular",
+      "Text": "镜面反射"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Surface_View_Indirect",
+      "Text": "间接光照"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Surface_View_Occlusion",
+      "Text": "环境光遮蔽"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Surface_View_Reflection",
+      "Text": "环境反射"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Surface_View_Screen_Reflections",
+      "Text": "屏幕反射"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Surface_View_Glow",
+      "Text": "辉光"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Glow_Enable",
+      "Text": "辉光"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Glow_Enable_TT",
+      "Text": "在GPARAM的Glow Filter功能开启的情况下（在《艾尔登法环》的地图数据库中，所以每个地图都适用），模糊那些表面发光的物体（发射纹理、岩浆），并在这些物体周围添加光线，无论场景有多亮。只有不透明的模型才会发光。需要地图照明。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Glow_Strength",
+      "Text": "强度"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Glow_Strength_TT",
+      "Text": "在GPARAM的Blur RgbScale基础上，视口自身的发光比例。1为读取到的GPARAM值。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Bloom_Strength",
+      "Text": "强度"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Bloom_Strength_TT",
+      "Text": "视口自身的bloom比例，除了GPARAM的GlareBloom Alpha和游戏自身的比例（塞尔达传说为0.5，与游戏匹配）。1表示与游戏匹配后的状态。游戏在其代码中设定了部分bloom强度，这部分是未知的，因此如果游戏的bloom看起来太强或太弱，请调整此值以匹配游戏并报告该值。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Fog_Density_Scale",
+      "Text": "密度比例"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Fog_Density_Scale_TT",
+      "Text": "雾密度使用的视口自身比例，加上GPARAM的比例（已经除以Sekiro设置为1-12的游戏比例）以及游戏自身的比例（Sekiro为0.1，与游戏匹配）。1是游戏默认的比例。如果游戏的雾看起来太浓或太稀，请调整此比例以匹配游戏比例，并在后期效果表中显示日期和游戏比例。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Ssr_Enable",
+      "Text": "SSR"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Ssr_Enable_TT",
+      "Text": "当GPARAM的SSR组开启时，使光泽表面反射屏幕上的内容，而不是环境，包括其拒绝阈值、光线步长和淡入淡出效果（所有Elden Ring地图都使用mapbase的算法）。当光线找不到任何内容时，环境反射保持不变。水和玻璃是透明的，目前不具备反射功能。无论是否有地图照明都能正常工作。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Ssr_Strength",
+      "Text": "强度"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Ssr_Strength_TT",
+      "Text": "环境反射SSR的射线击中位置有多少会被替换：1表示全部替换（根据GPARAM中的设置），0则表示不替换。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Ssao_Enable",
+      "Text": "SSAO"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Ssao_Enable_TT",
+      "Text": "在褶皱处和表面交界处使环境光变暗，使用GPARAM SSAO组的数值（所有《艾尔登法环》地图都使用mapbase的算法）。仅减少间接光，因此阳光照射的表面保持阳光效果。无论是否有地图照明都能生效。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Ssao_Strength",
+      "Text": "强度"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Ssao_Strength_TT",
+      "Text": "视口自身的缩放比例用于确定SSAO的暗化程度，该比例基于GPARAM的AO缩放和AO偏移。1是读取到的GPARAM的值。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Fog_Local_Lights_Enable",
+      "Text": "雾中的地图光源"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Fog_Local_Lights_Enable_TT",
+      "Text": "将地图的灯光靠近摄像机，通过本地灯光比例，在它们的作用范围内乘以本地灯光分布比例来实现。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Effects_Column_Effect",
+      "Text": "效果"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Auto_Exposure",
+      "Text": "自动曝光"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Auto_Exposure_Value",
+      "Text": "中间灰色 {0}，将 {1} 适应到 {2} 在 {3} / {4} 时的期望值"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Bloom",
+      "Text": "泛光"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Bloom_Value",
+      "Text": "{0} 个关卡，阈值 {1}，亮度 {2}，透明度 {3}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Glow",
+      "Text": "辉光"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Glow_Value",
+      "Text": "{0} 个关卡，最终缩放比例 {1}，RGB 缩放比例 {2}，alpha 缩放比例 {3}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Light_Shaft",
+      "Text": "光束"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Light_Shaft_Value",
+      "Text": "来自 {0}，天空面具 {1} 辐射，模糊 {2} x {3}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Light_Shaft_From_Light",
+      "Text": "光 {0} #{1}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Volumetric_Fog",
+      "Text": "体积雾"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Volumetric_Fog_Value",
+      "Text": "横向 {0} 个单元，{1} 个切片，{2} 至 {3} 米"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Height_Fog",
+      "Text": "高度雾效"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Height_Fog_Value",
+      "Text": "密度 {0} + {1} x exp(-{2} x (y - {3}))，在 {3} 以下 2 x {1} 处趋于平稳；在游戏整体范围内 {5}；散射系数 g {4}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Fog_Sky",
+      "Text": "雾天之光"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Fog_Sun",
+      "Text": "雾中的太阳光"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Fog_Sun_Value",
+      "Text": "{0} 朝向，{1} 远离"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Ssao",
+      "Text": "SSAO"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Ssao_Value",
+      "Text": "缩放 {0}，偏移量 {1}，内核 {2} 到 {3} 像素，从 {4} 米开始逐渐减弱"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Ssao_Weights",
+      "Text": "SSAO 光照权重"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Ssr",
+      "Text": "SSR"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Ssr_Value",
+      "Text": "{0} 上的光泽度，{1} 上的菲涅尔效果，渐变为观察者 {2}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Anti_Alias",
+      "Text": "反别名"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Anti_Alias_Value",
+      "Text": "类型 {0}，FXAA 跨度 {1}，{2} 次抖动，反馈 {3}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Color_Grading",
+      "Text": "颜色调色"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Color_Grading_Value",
+      "Text": "LUT {0}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Color_Grading_Blend",
+      "Text": "LUT 从 {0} 到 {1}，进度 {2}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Color_Grading_Missing",
+      "Text": "{0}（未找到）"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Color_Grading_Enable",
+      "Text": "颜色调色"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Color_Grading_Enable_TT",
+      "Text": "当GPARAM的ColorGrading组开启时，将图像通过由其LutSourceId指定的LUT进行转换，该LUT来自地图的mAA_cgrading纹理，在一天中的不同时间之间对两侧LUT进行混合。需要地图照明。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Row_Wet",
+      "Text": "湿了"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Post_Wet_Value",
+      "Text": "反照率 {0} 趋近 {1}，光泽度 {2} 趋近 {3}，湿润度 {4}"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Action_Reset_Camera_Settings_TT",
+      "Text": "将裁剪距离、视野、灵敏度、移动速度、平移灵敏度、正交尺寸和斜角设置重置为默认值。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Camera_Movement",
+      "Text": "移动"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Camera_Movement_TT",
+      "Text": "相机转动和移动的速度有多快。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Game_Mode_Only",
+      "Text": "切换到“游戏”渲染模式以更改以下设置："
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Map_Lights_Only",
+      "Text": "在游戏模式下，这款游戏的地图仅显示其BTL灯光："
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Base_Light",
+      "Text": "基础光"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Base_Light_TT",
+      "Text": "视口中的太阳和环境地图在BTL灯光下被多少光照亮，因为这款游戏的地图仅显示带有BTL灯光的版本。0表示仅保留BTL灯光；1是编辑器模式的全部基础灯光。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Open_Rendering_Tool",
+      "Text": "渲染设置..."
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Open_Rendering_Tool_TT",
+      "Text": "打开工具窗口的“视口渲染”部分，其中包含了所有的光照、阴影、后期效果和材质设置。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Scene_Light_Direction_TT",
+      "Text": "太阳照射的方向。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Scene_Direct_Light_Mult_TT",
+      "Text": "将直射光相乘：太阳和其他光线。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Scene_Indirect_Light_Mult_TT",
+      "Text": "将间接光照（环境光和环境光照）乘以此值。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Scene_Light_Brightness_TT",
+      "Text": "将整个场景的亮度相乘。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Sun_Color",
+      "Text": "太阳颜色"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Sun_Color_TT",
+      "Text": "太阳的颜色。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Sun_Intensity",
+      "Text": "太阳光强度"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Sun_Intensity_TT",
+      "Text": "太阳有多亮。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Camera_Light",
+      "Text": "相机光线"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Camera_Light_TT",
+      "Text": "一个跟随摄像头的点光源，用于照亮黑暗的内部空间。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Camera_Light_Color",
+      "Text": "颜色"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Camera_Light_Intensity",
+      "Text": "强度"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Camera_Light_Range",
+      "Text": "范围"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Grass_Density",
+      "Text": "草密度"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Grass_Density_TT",
+      "Text": "绘制草叶的数量。更改此值会重建草地，因此将在松开滑块时生效。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_BTL_Intensity_From_Map",
+      "Text": "地图照明设置强度。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Map_Lighting_Disabled",
+      "Text": "地图照明已关闭。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Materials_Game_Mode_Only",
+      "Text": "编辑器渲染模式关闭除层混合、着色器类型、草丛和碰撞不透明度之外的所有内容。切换到游戏模式以更改其余内容。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Settings",
+      "Text": "设置"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Source",
+      "Text": "来源"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Status",
+      "Text": "状态"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Status_TT",
+      "Text": "当前视口正在绘制的内容。点击眼睛按钮可以在每个标签页中显示或隐藏此部分。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Resolved_Values",
+      "Text": "已解决的值"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Resolved_Values_TT",
+      "Text": "对于每个加载的地图，其GPARAMs的值以及每个地图的来源文件。点击眼睛按钮可以在每个标签页中显示或隐藏此部分。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Debug",
+      "Text": "调试"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Debug_TT",
+      "Text": "调试视图。点击眼睛图标可在所有选项卡中显示或隐藏此部分。启用调试视图时，此部分始终显示。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Map_Lighting_Settings_TT",
+      "Text": "地图的GPARAM光照如何使用。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Lighting_Source_TT",
+      "Text": "光照读取自哪个 GPARAM 文件和天气。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Source_TT",
+      "Text": "地图区域中哪些DrawParam行（param/drawparam/aAA_drawparam）的灯光信息会被读取。恶魔之魂没有GPARAM：其地图部分通过LightID和ToneMapID来指定读取的行。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_No_Map",
+      "Text": "已加载的地图均没有 DrawParam 光照。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_No_Bank",
+      "Text": "该项目没有{0}。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_LightBank_Row",
+      "Text": "光库行"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_LightBank_Row_TT",
+      "Text": "照亮视口的LightBank行：太阳（光0）、填充光（1和2）、镜面颜色以及半球。默认情况下，大多数地图元素使用这一行。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_ToneMapBank_Row",
+      "Text": "色调映射组行"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_ToneMapBank_Row_TT",
+      "Text": "曝光度对应的ToneMapBank行、其适配以及模糊效果。默认情况下，地图大部分元素都使用该行。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Most_Used",
+      "Text": "地图部件({0})使用最多"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_From_Part",
+      "Text": "使用所选部分的行"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_From_Part_TT",
+      "Text": "使用 {0} 选择的行进行光照：LightBank {1}、ToneMapBank {2}、ShadowBank {3}、ToneCorrectBank {4}、FogBank {5}。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_FogBank_Row",
+      "Text": "雾银行行"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_FogBank_Row_TT",
+      "Text": "距离雾的FogBank行信息：它的起始和结束位置、雾的浓密度以及颜色。默认情况下，这是地图上大多数单位使用的行。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Distance_Fog",
+      "Text": "距离雾"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Distance_Fog_TT",
+      "Text": "在不透明绘制结果上叠加 FogBank 行的距离雾。《恶魔之魂》的雾通常很近（数十米），因此远处的大部分地图可能会被雾遮住。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Fog_Values",
+      "Text": "雾气：从{0}米到{1}米，密度{2}，颜色{3}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Per_Part",
+      "Text": "根据各自的灯光ID发光"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Per_Part_TT",
+      "Text": "每个地图元素、物体和角色都会由LightBank根据各自的LightID进行照明，因为游戏会分别照明每个部分，而不是用一行来照明所有部分。曝光度、阴影、雾气和色调校正保持地图的特性。选择低于该行号的LightBank行，则不会用该行来照明所有内容。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Per_Part_Counts",
+      "Text": "{0} 个部件由各自的 {1} 行照亮；其余部件由地图的行照亮。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Per_Part_Overridden",
+      "Text": "选择光库行时关闭：该行会照亮所有内容。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Fog_Off",
+      "Text": "雾：此行关闭"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Env_Lighting",
+      "Text": "环境立方体贴图材质"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Env_Lighting_TT",
+      "Text": "与游戏中的 HemEnv 着色器（MTD g_LightingType 3）一样照亮地图材质：使用半球光，以及 LightBank 行指定的、来自该区域 mAA_9999.tpf 的环境立方体贴图，不使用太阳光。角色和装备（g_LightingType 1）仍使用该行的三个光源。关闭时，所有材质均由太阳光照亮。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Env_Values",
+      "Text": "环境：漫反射 {0} x {1}；高光反射 {2} x {3}；加载了5个立方地图中的{4}个"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Point_Lights",
+      "Text": "将灯光事件视为点光源"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Point_Lights_TT",
+      "Text": "使用地图的灯光事件照亮视口，就像游戏所做的那样：每个灯光都位于其PointLightID对应的区域，灯光的颜色、强度和范围由Point Light Bank ID所命名的行决定（-1表示无灯光）。它们共享BTL灯光的相机半径和限制；选定的事件或区域会照亮其所在位置。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Env_Off",
+      "Text": "环境光照：关闭"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_From_Part_None_TT",
+      "Text": "选择要照亮的地图部分及其选择的行。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_ShadowBank_Row",
+      "Text": "阴影银行行"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_ShadowBank_Row_TT",
+      "Text": "阴影银行的行用于描述阴影：它们自己的光线方向（不是太阳的）、它们的黑暗程度，以及它们距离相机有多远。恶魔之魂中的阴影很短，通常在10到60米的距离内结束。默认情况下，地图上的大多数单位都使用这一行。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_ToneCorrectBank_Row",
+      "Text": "色调校正组行"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_ToneCorrectBank_Row_TT",
+      "Text": "颜色校正用的ToneCorrectBank行：每个通道的亮度和对比度、饱和度和色调。默认情况下，是地图大部分元素使用的行。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Most_Used_All",
+      "Text": "使用最常用行"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Most_Used_All_TT",
+      "Text": "将每个银行返回到地图大部分区域使用的行中。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Tone_Correction",
+      "Text": "色调校正"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Tone_Correction_TT",
+      "Text": "将ToneCorrectBank行中的颜色校正应用于最终图像。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Shadow_Values",
+      "Text": "阴影：亮度 {0}，密度 {1}，来自 {2} 米，从 {3} 米逐渐减弱到 {4} 米"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_Shadow_Off",
+      "Text": "阴影：此行关闭"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_DrawParam_ToneCorrect_Values",
+      "Text": "色调校正：亮度（{0}）、对比度（{1}）、饱和度 {2}、色相 {3}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Volume_Source_TT",
+      "Text": "光照是从哪张地图和哪个体积中借用的。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Time_Of_Day",
+      "Text": "时间段"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Time_Of_Day_TT",
+      "Text": "读取GPARAMs的时间。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Sun",
+      "Text": "太阳"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Sun_TT",
+      "Text": "视口自身的太阳，在地图光照未提供太阳时使用。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Multipliers",
+      "Text": "光照乘数"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Multipliers_TT",
+      "Text": "在场景的光线上叠加了缩放效果。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Camera_Light",
+      "Text": "相机光线"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Camera_Light_TT",
+      "Text": "跟随相机的光源。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_GI_Settings_TT",
+      "Text": "辐照度体积如何照亮场景。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Bakes",
+      "Text": "烘焙"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Bakes_TT",
+      "Text": "哪个卷的烘焙功能被使用了，以及是否两个功能被混合了。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Linking",
+      "Text": "联动"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Linking_TT",
+      "Text": "加载的地图的EnvMapEffectBoxes是否链接到一个体积。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Gathering",
+      "Text": "收集"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Gathering_TT",
+      "Text": "哪些已加载的地图的BTL灯光被使用了。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Intensity",
+      "Text": "强度"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Intensity_TT",
+      "Text": "BTL灯光有多亮。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Shadow_Map",
+      "Text": "阴影地图"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Shadow_Map_TT",
+      "Text": "太阳的阴影映射。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Tone_Map_TT",
+      "Text": "HDR 场景如何映射到屏幕。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Post_Effects_TT",
+      "Text": "屏幕影响地图的GPARAMs请求。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Image",
+      "Text": "图像"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Image_TT",
+      "Text": "曝光、光晕、发光和色彩分级。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Anti_Aliasing",
+      "Text": "抗锯齿"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Anti_Aliasing_TT",
+      "Text": "边缘如何被平滑处理。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Atmosphere",
+      "Text": "氛围"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Atmosphere_TT",
+      "Text": "体积雾和光线束。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Surfaces",
+      "Text": "表面"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Surfaces_TT",
+      "Text": "湿度、环境光遮蔽和屏幕空间反射。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Animation",
+      "Text": "动画"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Animation_TT",
+      "Text": "着色器播放的材质和顶点动画。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Surface_Features",
+      "Text": "表面特征"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Surface_Features_TT",
+      "Text": "在表面上绘制的材质特性。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Shader_Types",
+      "Text": "着色器类型"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Shader_Types_TT",
+      "Text": "某些材质使用的特殊着色器。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Wind",
+      "Text": "风"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Wind_TT",
+      "Text": "风是那些摇摆材质所跟随的。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Display",
+      "Text": "显示"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Section_Display_TT",
+      "Text": "草地和碰撞体的绘制方式。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Gparam_Source_TT",
+      "Text": "图形参数编辑器在文件列表中选中 GPARAM 时，会照亮其地图，包括未保存的编辑内容。在 GPARAM 编辑器的预览工具中选择地图。天气和时间段由地图编辑器控制，因此两种编辑器以相同的方式照亮地图。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Gparam_File",
+      "Text": "GPARAM：{0}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Gparam_Map",
+      "Text": "地图：{0}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Gparam_None",
+      "Text": "无"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Gparam_Following_Value",
+      "Text": "按照所选值的时间点：{0}。"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Gparam_GI_Map",
+      "Text": "{0}：烘焙 {2} 中有 {1} 个体积"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Toggle_Active_Map",
+      "Text": "活跃地图"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Toggle_Active_Map_TT",
+      "Text": "在视口叠加层中显示活动地图（即内容树中显示的地图，新对象会添加到该地图）。"
+    },
+    {
+      "Key": "VIEWPORT_Overlay_Active_Map",
+      "Text": "活动地图：{0}"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Light_Clusters",
+      "Text": "光簇"
+    },
+    {
+      "Key": "VIEWPORT_Rendering_Light_Clusters_TT",
+      "Text": "每个像素仅检查其附近的灯光和照明体积，而不是全部。在游戏模式下速度更快，且图像保持不变。\n\n关闭它以比较速度，或者如果光照看起来不正确。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Header_Rendering",
+      "Text": "渲染"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Header_Rendering_General",
+      "Text": "常规"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Header_Rendering_RenderMode",
+      "Text": "渲染模式"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Header_Rendering_TextureMode",
+      "Text": "纹理模式"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Header_Rendering_WireframeMode",
+      "Text": "线框模式"
+    },
+    {
+      "Key": "VIEWPORT_Gizmo_Menu_Header_Appearance",
+      "Text": "外观"
+    },
+    {
+      "Key": "VIEWPORT_Gizmo_Menu_Header_Snapping",
+      "Text": "拼接"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Depth_Prepass",
+      "Text": "深度预通过"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Setting_Depth_Prepass_TT",
+      "Text": "在游戏模式下，它会预先确定前面有哪些表面，然后再进行照明，这样隐藏的表面就不会被无谓地照亮。在繁忙的地图上使用相同的图像时，效果更快。\n\n关闭它以比较速度，或者如果表面闪烁或消失。"
+    },
+    {
+      "Key": "VIEWPORT_Menubar_Header_Viewport_Refresh",
+      "Text": "视口刷新"
     }
   ]
 }

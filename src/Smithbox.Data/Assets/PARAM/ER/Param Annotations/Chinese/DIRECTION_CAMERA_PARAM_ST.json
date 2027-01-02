@@ -1,0 +1,23 @@
+{
+  "Param": "DIRECTION_CAMERA_PARAM_ST",
+  "Type": "DIRECTION_CAMERA_PARAM_ST",
+  "Name": "DIRECTION_CAMERA_PARAM_ST",
+  "Description": "脚本化方向相机设置（在设定时刻引导视角的相机效果），通过相机效果的唯一标识进行查找。",
+  "Fields": [
+    {
+      "Field": "isUseOption",
+      "Name": "遵循相机选项。",
+      "Description": "如果启用，当玩家在游戏设置中关闭匹配相机选项时，此相机效果将被抑制（该选项默认是开启的）。如果禁用，效果将始终播放。所有原版版本的行都启用此效果。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

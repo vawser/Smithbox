@@ -1,0 +1,192 @@
+{
+  "Entries": [
+    {
+      "Key": "MAT_Shader_Header",
+      "Text": "着色器：{0}"
+    },
+    {
+      "Key": "MAT_Shader_Known",
+      "Text": "从着色器表中提取，由游戏的编译后的着色器构建：此着色器如何使用其纹理槽和参数。它涵盖了视口使用的内容，因此游戏仍可能读取未列出用途的参数。"
+    },
+    {
+      "Key": "MAT_Shader_Known_Deformer",
+      "Text": "从着色器表中，由游戏的编译着色器构建而来：这个着色器如何使用其纹理槽和参数。它移动其顶点({0})。它涵盖了视口使用的内容，因此游戏仍可能读取没有列出用途的参数。"
+    },
+    {
+      "Key": "MAT_Shader_Unknown",
+      "Text": "此游戏的着色器表中没有此着色器的条目，因此无法说明其参数和槽位。只会标注所有着色器共有的参数。"
+    },
+    {
+      "Key": "MAT_Shader_Slot",
+      "Text": "插槽"
+    },
+    {
+      "Key": "MAT_Shader_Sampler",
+      "Text": "采样器"
+    },
+    {
+      "Key": "MAT_Shader_Group",
+      "Text": "UV组（平铺）"
+    },
+    {
+      "Key": "MAT_Shader_UvSet",
+      "Text": "UV 集"
+    },
+    {
+      "Key": "MAT_Shader_Uses",
+      "Text": "用于"
+    },
+    {
+      "Key": "MAT_Shader_No_Sampler",
+      "Text": "无"
+    },
+    {
+      "Key": "MAT_Shader_No_Sampler_TT",
+      "Text": "着色器采样了这个插槽，但材质没有对应的采样器。一些原始材质就是这样（FLVER可以命名纹理），所以这本身不是问题。"
+    },
+    {
+      "Key": "MAT_Shader_Group_TT",
+      "Text": "同一 UV 组中的贴图共享平铺设置，即 {0} 参数。"
+    },
+    {
+      "Key": "MAT_Shader_Templates_Building",
+      "Text": "收集每个着色器材质的 contents..."
+    },
+    {
+      "Key": "MAT_Shader_Missing",
+      "Text": "使用此着色器的所有其他材质都有{0}个参数和{1}个采样器，而这个材质没有。"
+    },
+    {
+      "Key": "MAT_Shader_Add_Missing",
+      "Text": "添加缺失项"
+    },
+    {
+      "Key": "MAT_Shader_Add_Missing_TT",
+      "Text": "添加它们，并采用这些材质中多数使用的类型和值（采样器不带贴图路径）。一次撤销即可全部移除。"
+    },
+    {
+      "Key": "MAT_Shader_Section_Deformer",
+      "Text": "变形器({0})"
+    },
+    {
+      "Key": "MAT_Shader_Section_TextureInput",
+      "Text": "纹理"
+    },
+    {
+      "Key": "MAT_Shader_Section_TextureInput_Slot",
+      "Text": "纹理槽位 {0}"
+    },
+    {
+      "Key": "MAT_Shader_Section_Tiling",
+      "Text": "槽位 {0} 的平铺"
+    },
+    {
+      "Key": "MAT_Shader_Section_Blend",
+      "Text": "层混合"
+    },
+    {
+      "Key": "MAT_Shader_Section_Detail",
+      "Text": "详情"
+    },
+    {
+      "Key": "MAT_Shader_Section_Magma",
+      "Text": "岩浆"
+    },
+    {
+      "Key": "MAT_Shader_Section_Water",
+      "Text": "水"
+    },
+    {
+      "Key": "MAT_Shader_Section_Fur",
+      "Text": "毛皮"
+    },
+    {
+      "Key": "MAT_Shader_Section_Metallic",
+      "Text": "金属光泽"
+    },
+    {
+      "Key": "MAT_Shader_Section_EmissiveMask",
+      "Text": "发射器面具"
+    },
+    {
+      "Key": "MAT_Shader_Engine_BlendMode",
+      "Text": "混合模式"
+    },
+    {
+      "Key": "MAT_Shader_Engine_AlphaRef",
+      "Text": "Alpha截止点"
+    },
+    {
+      "Key": "MAT_Shader_Engine_CullNone",
+      "Text": "双面"
+    },
+    {
+      "Key": "MAT_Shader_Engine_DisableDepthWrite",
+      "Text": "无深度写入"
+    },
+    {
+      "Key": "MAT_Shader_Engine_MeshDecal",
+      "Text": "网格贴花"
+    },
+    {
+      "Key": "MAT_Shader_Engine_DiffuseColor",
+      "Text": "阿尔bedo颜色"
+    },
+    {
+      "Key": "MAT_Shader_Engine_StaticSwitch",
+      "Text": "着色器排列"
+    },
+    {
+      "Key": "MAT_Shader_Engine_TexScroll",
+      "Text": "UV滚动"
+    },
+    {
+      "Key": "MAT_Shader_Engine_LightingType",
+      "Text": "光照类型"
+    },
+    {
+      "Key": "MAT_Properties_Color_Intensity_TT",
+      "Text": "强度：着色器发光的位置，颜色会乘以这个值。"
+    },
+    {
+      "Key": "MAT_ToolWindow_View_Toggle_Shader_Info",
+      "Text": "着色器信息"
+    },
+    {
+      "Key": "MAT_ShaderTool_Header",
+      "Text": "着色器信息"
+    },
+    {
+      "Key": "MAT_ShaderTool_No_Shader",
+      "Text": "所选材质的着色器不在着色器表中。"
+    },
+    {
+      "Key": "MAT_ShaderTool_Shader_Header_TT",
+      "Text": "所选材质的着色器，以及着色器表对其的了解。"
+    },
+    {
+      "Key": "MAT_ShaderTool_Slots_Header",
+      "Text": "纹理槽位"
+    },
+    {
+      "Key": "MAT_ShaderTool_Slots_Header_TT",
+      "Text": "每个纹理槽由着色器采样或材质填充：其采样器、UV组、UV集以及着色器使用它的目的。"
+    },
+    {
+      "Key": "MAT_ShaderTool_No_Slots",
+      "Text": "着色器表未列出此着色器的任何贴图槽位，且材质没有带槽位的采样器。"
+    },
+    {
+      "Key": "MAT_ShaderTool_Missing_Header",
+      "Text": "缺失条目"
+    },
+    {
+      "Key": "MAT_ShaderTool_Missing_Header_TT",
+      "Text": "其他具有此着色器的材质拥有的参数和采样器，而这一材质没有。"
+    },
+    {
+      "Key": "MAT_ShaderTool_None_Missing",
+      "Text": "该材质拥有所有着色器其他材质所拥有的所有参数和采样器。"
+    }
+  ]
+}

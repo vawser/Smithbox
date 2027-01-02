@@ -1,0 +1,48 @@
+{
+  "Param": "CS_SHADOW_QUALITY_DETAIL",
+  "Type": "CS_SHADOW_QUALITY_DETAIL",
+  "Name": "CS_SHADOW_QUALITY_DETAIL",
+  "Description": "Shadow map设置适用于Shadow Quality选项的每个等级。从系统参数加载，而非regulation.bin。文件顺序的前5行分别是Off、Low、Medium、High和Maximum等级；行ID被忽略，后续行不再读取。如果参数版本不是2，则整个参数将被忽略。",
+  "Fields": [
+    {
+      "Field": "enabled",
+      "Name": "阴影已启用。",
+      "Description": "此关卡开启阴影效果。原版：仅在“关闭”行开启。"
+    },
+    {
+      "Field": "maxFilterLevel",
+      "Name": "最大过滤级别",
+      "Description": "将阴影过滤器的柔和质量等级调高；场景设定的较高等级会被降为这一等级。原版：0 关闭和较低，1 中等，2 较高和最高。"
+    },
+    {
+      "Field": "dmy",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "textureSizeScaler",
+      "Name": "分辨率乘数",
+      "Description": "每个阴影瀑布的分辨率 = 配置大小 × 乘数 ÷ 除数，然后限制在最小分辨率和最大分辨率之间。原版：最大分辨率下为1、2。"
+    },
+    {
+      "Field": "textureSizeDivider",
+      "Name": "分辨率 divider",
+      "Description": "配置的分影图分辨率被划分（参见分辨率乘数）。原版：4低、2中、1高和最高。"
+    },
+    {
+      "Field": "textureMinSize",
+      "Name": "最低分辨率",
+      "Description": "每个级联的最低阴影映射分辨率，以像素为单位。原版：128。"
+    },
+    {
+      "Field": "textureMaxSize",
+      "Name": "最高分辨率",
+      "Description": "每个级联的最高阴影图分辨率，以像素为单位。原版：512低、1024中、2048高、4096最高。"
+    },
+    {
+      "Field": "blurCountBias",
+      "Name": "模糊计数偏移量",
+      "Description": "已添加到配置的阴影模糊计数中；0则保持不变。原版：低-4、中-1、高0和最高值。"
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_Upgrader_Header",
+      "Text": "升级bin版本"
+    },
+    {
+      "Key": "PARAM_Upgrader_Version_Mismatch_Hint",
+      "Text": "该项目的主要库版本比当前游戏版本更旧：{0} < {1}。在工具窗口中打开升级bin版本。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Hint",
+      "Text": "将此项目的参数升级为游戏当前版本。两个版本之间的每次更新都会依次应用：你更改的字段保留原有值，未更改的字段采用更新后的值，而更新新增或移动的字段则会被填充。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Not_Supported",
+      "Text": "该参数编辑器支持《艾尔登法环》、《装甲核心VI》和《黑夜君临》项目。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Header_Version",
+      "Text": "版本"
+    },
+    {
+      "Key": "PARAM_Upgrader_Header_Version_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_Upgrader_Primary_Version",
+      "Text": "项目参数版本：{0}"
+    },
+    {
+      "Key": "PARAM_Upgrader_Source_Version",
+      "Text": "游戏参数版本：{0}"
+    },
+    {
+      "Key": "PARAM_Upgrader_Header_Actions",
+      "Text": "操作"
+    },
+    {
+      "Key": "PARAM_Upgrader_Header_Actions_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_Upgrader_No_Upgrade_Needed",
+      "Text": "这些参数不需要升级。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Action_Check_for_Conflicts",
+      "Text": "检查冲突"
+    },
+    {
+      "Key": "PARAM_Upgrader_Action_Check_for_Conflicts_TT",
+      "Text": "确定升级方案，并列出您的更改与游戏更新之间存在分歧的地方。项目中的内容尚未发生变化。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Action_Apply_Upgrade",
+      "Text": "应用升级"
+    },
+    {
+      "Key": "PARAM_Upgrader_Action_Apply_Upgrade_TT",
+      "Text": "将项目的参数替换为升级后的参数并保存。开启备份保存功能时，旧的regulation.bin将保留为regulation.bin.prev。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Header_Conflicts",
+      "Text": "冲突"
+    },
+    {
+      "Key": "PARAM_Upgrader_Header_Conflicts_TT",
+      "Text": "您的更改与游戏更新之间存在不一致。您的数值在每种情况下都保持不变；升级后请检查这些行。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Steps",
+      "Text": "升级步骤：{0}"
+    },
+    {
+      "Key": "PARAM_Upgrader_No_Conflicts",
+      "Text": "没有冲突。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Conflict_Row",
+      "Text": "第 {0} 行：由您的项目和 {1} 更新共同添加。您的行将被保留。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Conflict_Field",
+      "Text": "第 {0} 行，{1}（{2}）：你的值为 {3}，原值为 {4}，更新为 {5}。保留你的值。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Missing_Step",
+      "Text": "Smithbox 没有可升级到版本 {0} 的升级数据。请使用下方的“生成升级数据”，根据前一版本的 regulation.bin 和 {0} 版本的 regulation.bin 来生成。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Status_Preparing",
+      "Text": "计算升级方案..."
+    },
+    {
+      "Key": "PARAM_Upgrader_Status_No_Chain",
+      "Text": "升级无法完成：缺少一个版本步骤。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Status_Game_Version_Mismatch",
+      "Text": "游戏的regulation.bin版本不是{0}，即不是原版银行加载的版本。重新加载项目然后尝试一次。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Status_Prepared",
+      "Text": "就绪：{0} 个版本步骤，{1} 个冲突。选择“应用升级”以更改项目。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Status_Failed",
+      "Text": "升级失败：{0}"
+    },
+    {
+      "Key": "PARAM_Upgrader_Backup_Failed",
+      "Text": "升级未应用，因为无法写入备份的regulation.bin.prev。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Save_Failed",
+      "Text": "参数已升级，但保存失败。请在日志中修复问题，然后保存参数编辑器。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Conflict_Check_Failed",
+      "Text": "无法计算参数升级。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Upgraded_Primary_Bank_Params",
+      "Text": "升级了主要银行参数。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Error_No_Game_Regulation",
+      "Text": "游戏中的regulation.bin未被找到。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Log_Snapshot_Taken",
+      "Text": "为参数升级器保留了游戏的规则bin ({0})的副本。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Log_Snapshot_Failed",
+      "Text": "无法为参数升级器保留游戏 regulation.bin 的副本。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Generator_Header",
+      "Text": "生成升级数据"
+    },
+    {
+      "Key": "PARAM_Upgrader_Generator_Hint",
+      "Text": "从旧版本的regulation.bin和新版本的regulation.bin中，为Smithbox尚未拥有的游戏版本制作升级数据。这些数据保存在这台电脑上，并将从此由参数升级器使用。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Generator_Older",
+      "Text": "较旧版本："
+    },
+    {
+      "Key": "PARAM_Upgrader_Generator_Newer",
+      "Text": "较新版本："
+    },
+    {
+      "Key": "PARAM_Upgrader_Generator_Source_Game",
+      "Text": "游戏监管文件({0})"
+    },
+    {
+      "Key": "PARAM_Upgrader_Generator_Source_Snapshot",
+      "Text": "保留的副本({0})"
+    },
+    {
+      "Key": "PARAM_Upgrader_Generator_Source_File",
+      "Text": "文件..."
+    },
+    {
+      "Key": "PARAM_Upgrader_Generator_Select_Regulation",
+      "Text": "选择一个 regulation.bin"
+    },
+    {
+      "Key": "PARAM_Upgrader_Generator_No_File",
+      "Text": "未选择文件。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Generator_Generate",
+      "Text": "生成"
+    },
+    {
+      "Key": "PARAM_Upgrader_Generator_Generate_TT",
+      "Text": "比较这两种规则并保存升级数据。数据通过从旧规则中重建来进行检查。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Generator_Open_Folder",
+      "Text": "打开文件夹"
+    },
+    {
+      "Key": "PARAM_Upgrader_Generator_Open_Folder_TT",
+      "Text": "打开包含在此计算机上进行的升级数据的文件夹。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Generator_Notes",
+      "Text": "备注（{0}）"
+    },
+    {
+      "Key": "PARAM_Upgrader_Generator_Error_No_Source",
+      "Text": "选择一个regulation.bin用于两侧。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Generator_Error_Order",
+      "Text": "较旧的规范({0})必须比新的规范({1})版本更旧。"
+    },
+    {
+      "Key": "PARAM_Upgrader_Generator_Status_Working",
+      "Text": "正在生成..."
+    },
+    {
+      "Key": "PARAM_Upgrader_Generator_Status_Done",
+      "Text": "已生成从 {0} 到 {1} 的升级数据：{2}"
+    },
+    {
+      "Key": "PARAM_Upgrader_Generator_Status_Failed",
+      "Text": "无法制作升级数据：{0}"
+    }
+  ]
+}

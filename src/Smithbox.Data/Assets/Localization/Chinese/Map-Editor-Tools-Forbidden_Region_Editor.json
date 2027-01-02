@@ -1,0 +1,328 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_MfrEditor_Header",
+      "Text": "禁区"
+    },
+    {
+      "Key": "MAP_ToolWindow_View_Toggle_Forbidden_Region_Editor",
+      "Text": "禁止区域编辑器"
+    },
+    {
+      "Key": "MAP_MfrEditor_Unsupported_Game",
+      "Text": "只有《艾尔登法环》具有禁区（.mfr）文件。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Hint",
+      "Text": "创建并编辑地图的禁止区域框（其.mfr文件）。在保存限制框内，游戏不会保存玩家的位置；在多玩家限制框内，多玩家功能受到限制。这些框与地图一起保存。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Display_Header",
+      "Text": "显示"
+    },
+    {
+      "Key": "MAP_MfrEditor_Display_Header_TT",
+      "Text": "视口绘制哪些盒子及其颜色。这些设置与地图列表标题中的禁止区域切换设置相同。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Show_Boxes",
+      "Text": "显示框"
+    },
+    {
+      "Key": "MAP_MfrEditor_Show_Boxes_TT",
+      "Text": "绘制每个已加载地图的盒体（仅限下方勾选的类型）。在视口中编辑时，即使关闭此项，也会绘制所选盒体。"
+    },
+    {
+      "Key": "MAP_Forbidden_Region_Selected",
+      "Text": "选中的框"
+    },
+    {
+      "Key": "MAP_Forbidden_Region_Hovered",
+      "Text": "光标下的盒子"
+    },
+    {
+      "Key": "MAP_Forbidden_Region_Save_Failed",
+      "Text": "保存禁止区域失败：{0}"
+    },
+    {
+      "Key": "MAP_MfrEditor_Viewport_Header",
+      "Text": "视口"
+    },
+    {
+      "Key": "MAP_MfrEditor_Viewport_Header_TT",
+      "Text": "在视口中拾取、移动、旋转和缩放盒体。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Edit_In_Viewport",
+      "Text": "在视口中编辑"
+    },
+    {
+      "Key": "MAP_MfrEditor_Edit_In_Viewport_TT",
+      "Text": "当启用时，光标下的盒子会被勾勒出来，点击即可选择它，并且小工具会移动、旋转或缩放所选的盒子。点击没有盒子的位置则像往常一样选择地图对象。当此工具隐藏时，它会自动关闭。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Hovered",
+      "Text": "在光标下方：{1}的{0}框"
+    },
+    {
+      "Key": "MAP_MfrEditor_Hovered_None",
+      "Text": "光标下：无"
+    },
+    {
+      "Key": "MAP_MfrEditor_Placing",
+      "Text": "在视口中点击某个表面以放置新盒子。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Gizmo_Hint",
+      "Text": "该小工具位于选定的盒子上。在本地小工具空间中，缩放会改变其沿盒子自身轴线的尺寸。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Map_Header",
+      "Text": "地图"
+    },
+    {
+      "Key": "MAP_MfrEditor_Map_Header_TT",
+      "Text": "正在编辑的地图的框。在另一张地图中选择一个对象，或点击其某个框，即可切换到那张地图。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Map_TT",
+      "Text": "要编辑的已加载地图。"
+    },
+    {
+      "Key": "MAP_MfrEditor_No_Maps",
+      "Text": "加载一张地图以编辑其禁止区域。"
+    },
+    {
+      "Key": "MAP_MfrEditor_No_File",
+      "Text": "{0} 没有禁止区域文件。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Create_File",
+      "Text": "创建文件"
+    },
+    {
+      "Key": "MAP_MfrEditor_Create_File_TT",
+      "Text": "为此地图创建空的禁区文件，使用游戏空文件所用的网格（256 m，以地图为中心）。添加盒体也会创建该文件。"
+    },
+    {
+      "Key": "MAP_MfrEditor_File_Info",
+      "Text": "{0} 个盒子：{1} 个保存限制，{2} 个多人游戏限制"
+    },
+    {
+      "Key": "MAP_MfrEditor_Grid_Info",
+      "Text": "网格：深度 {0}，半尺寸 {1:0.##} 米，中心 X {2:0.##} Z {3:0.##}"
+    },
+    {
+      "Key": "MAP_MfrEditor_Modified",
+      "Text": "已修改：随地图保存。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Outside_Grid",
+      "Text": "{0} 个盒体超出网格。游戏仍能找到它们，但效率较低。“使网格适应盒体”可覆盖它们。"
+    },
+    {
+      "Key": "MAP_MfrEditor_List_Header",
+      "Text": "盒子"
+    },
+    {
+      "Key": "MAP_MfrEditor_List_Header_TT",
+      "Text": "地图的框，按索引、类型和中心（地图空间）分类。"
+    },
+    {
+      "Key": "MAP_MfrEditor_List_TT",
+      "Text": "点击一个框来选择它，或者双击将其框定在视口中。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Type_All",
+      "Text": "所有类型"
+    },
+    {
+      "Key": "MAP_MfrEditor_Type_Filter_TT",
+      "Text": "仅列出此类型的框。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Fields_Header",
+      "Text": "盒子 {0}"
+    },
+    {
+      "Key": "MAP_MfrEditor_Fields_Header_TT",
+      "Text": "选定的框。每次更改都是一次可撤销的编辑，在您离开输入界面时生效。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Type_TT",
+      "Text": "Save Limit（保存限制）：盒体内不会保存玩家位置。Multiplay Limit（多人限制）：盒体内多人游戏受限。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Center",
+      "Text": "中心"
+    },
+    {
+      "Key": "MAP_MfrEditor_Center_TT",
+      "Text": "地图空间中的箱子中心位置，就像MSB的位置。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Size",
+      "Text": "大小"
+    },
+    {
+      "Key": "MAP_MfrEditor_Size_TT",
+      "Text": "该盒子沿其自身的X、Y和Z轴的总尺寸，以米为单位（文件存储其一半）。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Rotation",
+      "Text": "旋转"
+    },
+    {
+      "Key": "MAP_MfrEditor_Rotation_TT",
+      "Text": "以度数为单位，使用与MSB旋转相同的约定，这样你就可以复制物体的旋转。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Mirrored",
+      "Text": "这个盒子的轴是镜像的（就像游戏中某些盒子一样）。编辑时保留了镜像效果。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Cell",
+      "Text": "四叉树单元：{0}（每次编辑和保存时重新计算）"
+    },
+    {
+      "Key": "MAP_MfrEditor_Create_Header",
+      "Text": "新建盒体"
+    },
+    {
+      "Key": "MAP_MfrEditor_Create_Header_TT",
+      "Text": "在当前地图上添加以下类型的盒子。"
+    },
+    {
+      "Key": "MAP_MfrEditor_New_Type_TT",
+      "Text": "新盒子获得的类型。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Place",
+      "Text": "放置在表面上"
+    },
+    {
+      "Key": "MAP_MfrEditor_Place_Cancel",
+      "Text": "取消放置"
+    },
+    {
+      "Key": "MAP_MfrEditor_Place_TT",
+      "Text": "在视口中点击一个表面，以放置一个站在其上的4米方块。开启“编辑视口”功能。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Place_Nothing_Hit",
+      "Text": "禁止区域编辑器：点击后没有内容。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Add_In_Front",
+      "Text": "在相机前面添加"
+    },
+    {
+      "Key": "MAP_MfrEditor_Add_In_Front_TT",
+      "Text": "在镜头前方 10 m 处添加一个 4 m 的盒体。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Fit_Selection",
+      "Text": "添加选区周围的内容"
+    },
+    {
+      "Key": "MAP_MfrEditor_Fit_Selection_TT",
+      "Text": "在当前地图中，为所选对象绘制的边界添加一个框（在地图空间中沿轴对齐）。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Edit_Header",
+      "Text": "选定的盒子"
+    },
+    {
+      "Key": "MAP_MfrEditor_Edit_Header_TT",
+      "Text": "对所选盒体的操作。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Frame",
+      "Text": "框选"
+    },
+    {
+      "Key": "MAP_MfrEditor_Frame_TT",
+      "Text": "将视口相机移动到盒子位置。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Duplicate",
+      "Text": "复制"
+    },
+    {
+      "Key": "MAP_MfrEditor_Duplicate_TT",
+      "Text": "在它的X轴旁边添加一个副本，并选择它。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "MAP_MfrEditor_Delete_TT",
+      "Text": "移除盒子。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Reset_Rotation",
+      "Text": "重置旋转"
+    },
+    {
+      "Key": "MAP_MfrEditor_Reset_Rotation_TT",
+      "Text": "将盒子与地图的轴对齐。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Grid_Header",
+      "Text": "网格"
+    },
+    {
+      "Key": "MAP_MfrEditor_Grid_Header_TT",
+      "Text": "游戏将箱子分类为四叉树，以寻找靠近玩家的箱子。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Fit_Grid",
+      "Text": "使网格适应盒体"
+    },
+    {
+      "Key": "MAP_MfrEditor_Fit_Grid_TT",
+      "Text": "将网格居中在盒子上方，并将其大小调整以覆盖所有盒子，然后重新排序每个盒子。保持网格的深度不变。"
+    },
+    {
+      "Key": "MAP_MfrEditor_Action_Create_File",
+      "Text": "创建 {0} 的禁止区域文件"
+    },
+    {
+      "Key": "MAP_MfrEditor_Action_Add",
+      "Text": "将禁止区域框添加到{0}"
+    },
+    {
+      "Key": "MAP_MfrEditor_Action_Add_Around",
+      "Text": "在 {0} 中的所选对象周围添加禁区盒体"
+    },
+    {
+      "Key": "MAP_MfrEditor_Action_Duplicate",
+      "Text": "重复禁止区域框 {0} 的 {1}"
+    },
+    {
+      "Key": "MAP_MfrEditor_Action_Delete",
+      "Text": "删除 {1} 中的禁止区域框 {0}"
+    },
+    {
+      "Key": "MAP_MfrEditor_Action_Edit",
+      "Text": "编辑区域 {0} 的 {1} 被禁止"
+    },
+    {
+      "Key": "MAP_MfrEditor_Action_Move",
+      "Text": "移动 {1} 的禁区盒体 {0}"
+    },
+    {
+      "Key": "MAP_MfrEditor_Action_Rotate",
+      "Text": "旋转禁止区域框 {0} 的 {1}"
+    },
+    {
+      "Key": "MAP_MfrEditor_Action_Scale",
+      "Text": "禁止缩放区域框 {0} 的 {1}"
+    },
+    {
+      "Key": "MAP_MfrEditor_Action_Fit_Grid",
+      "Text": "适应 {0} 的禁止区域网格"
+    }
+  ]
+}

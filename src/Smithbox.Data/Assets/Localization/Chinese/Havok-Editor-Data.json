@@ -1,0 +1,196 @@
+{
+  "Entries": [
+    {
+      "Key": "HAVOK_Data_Failed_to_Read_Animation_HKX",
+      "Text": "无法读取动画 HKX：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Read_Animation_Binder_File",
+      "Text": "无法读取动画 binder 文件：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Write_Animation_HKX",
+      "Text": "无法写入动画 HKX：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Write_Animation_Binder_File",
+      "Text": "无法写入动画 binder 文件：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Read_Behavior_HKX",
+      "Text": "无法读取行为 HKX：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Read_Behavior_Binder_File",
+      "Text": "无法读取行为 binder 文件：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Write_Behavior_HKX",
+      "Text": "无法写入行为 HKX：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Write_Behavior_Binder_File",
+      "Text": "无法写入行为 binder 文件：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Read_Character_HKX",
+      "Text": "无法读取角色 HKX：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Read_Character_Binder_File",
+      "Text": "无法读取角色 binder 文件：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Write_Character_HKX",
+      "Text": "无法写入角色 HKX：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Write_Character_Binder_File",
+      "Text": "无法写入角色 binder 文件：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Read_Cutscene_HKX",
+      "Text": "无法读取过场动画 HKX：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Read_Cutscene_Binder_File",
+      "Text": "无法读取过场动画 binder 文件：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Write_Cutscene_HKX",
+      "Text": "无法写入过场动画 HKX：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Write_Cutscene_Binder_File",
+      "Text": "无法写入过场动画 binder 文件：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Read_Navmesh_HKX",
+      "Text": "无法读取导航网格 HKX：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Read_Navmesh_Binder_File",
+      "Text": "无法读取导航网格 binder 文件：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Write_Navmesh_HKX",
+      "Text": "无法写入导航网格 HKX：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Write_Navmesh_Binder_File",
+      "Text": "无法写入导航网格 binder 文件：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Read_Part_HKX",
+      "Text": "无法读取部件 HKX：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Read_Part_Binder_File",
+      "Text": "无法读取部件 binder 文件：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Write_Part_HKX",
+      "Text": "无法写入部件 HKX：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Write_Part_Binder_File",
+      "Text": "无法写入部件 binder 文件：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Read_Rumble_HKX",
+      "Text": "无法读取震动 HKX：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Read_Rumble_Binder_File",
+      "Text": "无法读取震动 binder 文件：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Write_Rumble_HKX",
+      "Text": "无法写入震动 HKX：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Write_Rumble_Binder_File",
+      "Text": "无法写入震动 binder 文件：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Read_Collision_HKX",
+      "Text": "无法读取碰撞 HKX：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Read_Collision_Binder_File",
+      "Text": "无法读取碰撞 binder 文件：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Write_Collision_HKX",
+      "Text": "无法写入碰撞 HKX：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_Write_Collision_Binder_File",
+      "Text": "无法写入碰撞 binder 文件：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Save_File_PASS",
+      "Text": "保存的Havok文件：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Save_File_IN_PROGRESS",
+      "Text": "已取消保存：一个 Havok 文件正在保存。"
+    },
+    {
+      "Key": "HAVOK_Data_Save_File_FAIL",
+      "Text": "保存Havok文件失败：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Save_File_NO_FILE_SELECT",
+      "Text": "保存取消：未选择Havok文件。"
+    },
+    {
+      "Key": "HAVOK_Data_Save_File_NO_BINDER_SELECT",
+      "Text": "保存取消：未选择Havok绑定器。"
+    },
+    {
+      "Key": "HAVOK_Data_Invalid_Root_Container",
+      "Text": "已取消保存：hkRootContainer 为 null。"
+    },
+    {
+      "Key": "HAVOK_Data_AddFile_Binder_Write_FAIL",
+      "Text": "文件粘贴取消：未能写入绑定器。"
+    },
+    {
+      "Key": "HAVOK_Data_Havok_Object_Aliases_FAIL",
+      "Text": "未能设置Havok对象别名。"
+    },
+    {
+      "Key": "HAVOK_Data_Havok_Object_Aliases_PASS",
+      "Text": "设置Havok对象别名。"
+    },
+    {
+      "Key": "HAVOK_Data_Havok_Object_Aliases_Fail_Read",
+      "Text": "无法读取 Havok 对象别名文件条目：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Unsaved_File_Actions",
+      "Text": "未保存的文件操作（粘贴、删除、重命名、插入或压缩）"
+    },
+    {
+      "Key": "HAVOK_Menubar_Update_Name_Tables",
+      "Text": "更新名称表"
+    },
+    {
+      "Key": "HAVOK_Menubar_Update_Name_Tables_TT",
+      "Text": "保存后，如果尚未添加，请将保存的行为所使用的事件、变量和状态名称添加到游戏的名称表（action/eventnameid.txt、variablenameid.txt和statenameid.txt）中。\n游戏为每个名字分配了一个来自这些表的ID。那些在这些表中缺失的新状态在游戏中没有ID。\n新名称在末尾获得下一个空闲的ID，因此现有ID不会改变。"
+    },
+    {
+      "Key": "HAVOK_Data_Name_Table_Added",
+      "Text": "已向 {0} 添加 {1} 个名称：{2}"
+    },
+    {
+      "Key": "HAVOK_Data_Name_Table_Failed",
+      "Text": "更新名称表失败：{0}"
+    },
+    {
+      "Key": "HAVOK_Data_Failed_to_List_External_Behaviors",
+      "Text": "无法读取位于 {0} 中的行为文件：{1}"
+    }
+  ]
+}

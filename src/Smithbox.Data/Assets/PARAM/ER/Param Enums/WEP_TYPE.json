@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "WEP_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "武器类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Dagger"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "匕首"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Straight Sword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "直剑"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Greatsword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "巨剑"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Colossal Sword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "特大剑"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Curved Sword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "曲剑"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Curved Greatsword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大曲剑"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Katana"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "刀"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Twinblade"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "双头剑"
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "Thrusting Sword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "刺剑"
         }
       ]
     },
@@ -103,6 +147,10 @@
         {
           "Language": "English",
           "Text": "Heavy Thrusting Sword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "重刺剑"
         }
       ]
     },
@@ -112,6 +160,10 @@
         {
           "Language": "English",
           "Text": "Axe"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "斧"
         }
       ]
     },
@@ -121,6 +173,10 @@
         {
           "Language": "English",
           "Text": "Greataxe"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "巨斧"
         }
       ]
     },
@@ -130,6 +186,10 @@
         {
           "Language": "English",
           "Text": "Hammer"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "石槌"
         }
       ]
     },
@@ -139,6 +199,10 @@
         {
           "Language": "English",
           "Text": "Great Hammer"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大锤"
         }
       ]
     },
@@ -148,6 +212,10 @@
         {
           "Language": "English",
           "Text": "Flail"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "连枷"
         }
       ]
     },
@@ -157,6 +225,10 @@
         {
           "Language": "English",
           "Text": "Spear"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "矛"
         }
       ]
     },
@@ -166,6 +238,10 @@
         {
           "Language": "English",
           "Text": "Heavy Spear"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "厚重矛"
         }
       ]
     },
@@ -175,6 +251,10 @@
         {
           "Language": "English",
           "Text": "Halberd"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "戟"
         }
       ]
     },
@@ -184,6 +264,10 @@
         {
           "Language": "English",
           "Text": "Scythe"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大镰刀"
         }
       ]
     },
@@ -193,6 +277,10 @@
         {
           "Language": "English",
           "Text": "Fist"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "拳"
         }
       ]
     },
@@ -202,6 +290,10 @@
         {
           "Language": "English",
           "Text": "Claw"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "爪"
         }
       ]
     },
@@ -211,6 +303,10 @@
         {
           "Language": "English",
           "Text": "Whip"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "鞭"
         }
       ]
     },
@@ -220,6 +316,10 @@
         {
           "Language": "English",
           "Text": "Colossal Weapon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "特大武器"
         }
       ]
     },
@@ -229,6 +329,10 @@
         {
           "Language": "English",
           "Text": "Light Bow"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "轻弓"
         }
       ]
     },
@@ -238,6 +342,10 @@
         {
           "Language": "English",
           "Text": "Bow"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "弓"
         }
       ]
     },
@@ -247,6 +355,10 @@
         {
           "Language": "English",
           "Text": "Greatbow"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大弓"
         }
       ]
     },
@@ -256,6 +368,10 @@
         {
           "Language": "English",
           "Text": "Crossbow"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "弩"
         }
       ]
     },
@@ -265,6 +381,10 @@
         {
           "Language": "English",
           "Text": "Ballista"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "弩炮（米凯拉的圣树）"
         }
       ]
     },
@@ -274,6 +394,10 @@
         {
           "Language": "English",
           "Text": "Staff"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "法杖"
         }
       ]
     },
@@ -283,6 +407,10 @@
         {
           "Language": "English",
           "Text": "Seal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "圣印记"
         }
       ]
     },
@@ -292,6 +420,10 @@
         {
           "Language": "English",
           "Text": "Small Shield"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "小盾"
         }
       ]
     },
@@ -301,6 +433,10 @@
         {
           "Language": "English",
           "Text": "Medium Shield"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "中盾"
         }
       ]
     },
@@ -310,6 +446,10 @@
         {
           "Language": "English",
           "Text": "Greatshield"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大盾"
         }
       ]
     },
@@ -319,6 +459,10 @@
         {
           "Language": "English",
           "Text": "Arrow"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "箭"
         }
       ]
     },
@@ -328,6 +472,10 @@
         {
           "Language": "English",
           "Text": "Greatarrow"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大箭"
         }
       ]
     },
@@ -337,6 +485,10 @@
         {
           "Language": "English",
           "Text": "Bolt"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "弩箭"
         }
       ]
     },
@@ -346,6 +498,10 @@
         {
           "Language": "English",
           "Text": "Ballista Bolt"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "弩炮箭"
         }
       ]
     },
@@ -355,6 +511,10 @@
         {
           "Language": "English",
           "Text": "Torch"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "火把"
         }
       ]
     },
@@ -364,6 +524,10 @@
         {
           "Language": "English",
           "Text": "Hand-to-Hand"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "手甲"
         }
       ]
     },
@@ -373,6 +537,10 @@
         {
           "Language": "English",
           "Text": "Perfume Bottle"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "调香瓶"
         }
       ]
     },
@@ -382,6 +550,10 @@
         {
           "Language": "English",
           "Text": "Thrusting Shield"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "刺盾"
         }
       ]
     },
@@ -391,6 +563,10 @@
         {
           "Language": "English",
           "Text": "Throwing Blade"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "投掷刀"
         }
       ]
     },
@@ -400,6 +576,10 @@
         {
           "Language": "English",
           "Text": "Reverse-hand Blade"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "反手剑"
         }
       ]
     },
@@ -409,6 +589,10 @@
         {
           "Language": "English",
           "Text": "Light Greatsword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "轻大剑"
         }
       ]
     },
@@ -418,6 +602,10 @@
         {
           "Language": "English",
           "Text": "Great Katana"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大刀"
         }
       ]
     },
@@ -427,6 +615,10 @@
         {
           "Language": "English",
           "Text": "Beast Claw"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "兽爪"
         }
       ]
     }

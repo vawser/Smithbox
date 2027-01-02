@@ -1,0 +1,184 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Port_Header",
+      "Text": "地图移植"
+    },
+    {
+      "Key": "MAP_Port_Description",
+      "Text": "将整张《黑暗之魂 III》地图移植到此项目（{0}）的一张现有地图中：包括 DS3 地图放置的每个地图块及其材质和贴图、碰撞，以及位于其 DS3 位置加偏移量处的地图部件。源项目仅会被读取。"
+    },
+    {
+      "Key": "MAP_Port_Description_ER_NR",
+      "Text": "将整个《艾尔登法环》的地图移植到本项目的现有地图中（{0}）：包括ER地图中放置的每个地图元素和资产，它们的材质和纹理、碰撞效果，以及地图在ER位置上的部分加上偏移量。敌人、区域和事件不会移植。源项目仅被读取。"
+    },
+    {
+      "Key": "MAP_Port_Description_NR_ER",
+      "Text": "将整个Nightreign地图移植到本项目的现有地图中（{0}）：包括NR地图中的每个地图片段和资产，它们的材质和纹理、碰撞效果，以及地图在NR位置上的部分加上偏移量。敌人、区域和事件不会移植。源项目仅被读取。"
+    },
+    {
+      "Key": "MAP_Port_Description_DB_NT_ER",
+      "Text": "将整个Duskbloods网络测试地图移植到该项目的现有地图中({0})：每个地图片段和资产，包括它们的材质和纹理（从Switch 2格式转换而来）、碰撞效果，以及地图各部分的定位及其偏移量。预制资产将按其构成原样放置。敌人、区域和事件不会进行移植。仅读取源项目。"
+    },
+    {
+      "Key": "MAP_Port_Description_SDT_ER",
+      "Text": "将整张《只狼》地图移植到此项目（{0}）的一张现有地图中：包括地图放置的每个地图块及其材质和贴图、碰撞，以及位于其《只狼》位置加偏移量处的地图部件。《只狼》的多层材质会简化为其主层，并略去雾、云和天空表面。物体、敌人、区域和事件不会被移植。源项目仅会被读取。"
+    },
+    {
+      "Key": "MAP_Port_Description_BB_ER",
+      "Text": "将整个《血源诅咒》的地图移植到本项目的现有地图中（{0}）：地图中的每个部分，包括其材质和纹理（从PS4格式转换而来）、碰撞效果、静态和可破坏对象，以及地图在《血源诅咒》中的位置及其偏移。天空穹顶绘制为不亮色。敌人、区域和事件不会移植。源项目仅被读取。"
+    },
+    {
+      "Key": "MAP_Port_Description_DS1R_ER",
+      "Text": "将整个《黑暗之魂：重制版》的地图移植到本项目的现有地图中（{0}）：包括地图中的每个地块、其材质和纹理、碰撞机制、静态和可破坏对象及其物理效果，以及地图各部分在《黑暗之魂》中的位置及偏移。烘焙光照被排除，因为《艾尔登法环》自行处理地图的光照；天空穹顶未被绘制光照，雾、薄雾、云和光轴图纸也被排除。敌人、区域和事件不会被移植。源项目仅被读取。"
+    },
+    {
+      "Key": "MAP_Port_Source_Game",
+      "Text": "从...移植而来"
+    },
+    {
+      "Key": "MAP_Port_Source_Game_TT",
+      "Text": "地图移植的来源游戏。其项目列于下方。"
+    },
+    {
+      "Key": "MAP_Port_Source_Game_DS3_ER",
+      "Text": "黑暗之魂 III"
+    },
+    {
+      "Key": "MAP_Port_Source_Game_ER_NR",
+      "Text": "艾尔登法环"
+    },
+    {
+      "Key": "MAP_Port_Source_Game_NR_ER",
+      "Text": "《艾尔登法环》黑夜君临"
+    },
+    {
+      "Key": "MAP_Port_Source_Game_DB_NT_ER",
+      "Text": "黑暗之魂（网络测试）"
+    },
+    {
+      "Key": "MAP_Port_Source_Game_SDT_ER",
+      "Text": "只狼：影逝二度"
+    },
+    {
+      "Key": "MAP_Port_Source_Game_BB_ER",
+      "Text": "血源诅咒"
+    },
+    {
+      "Key": "MAP_Port_Source_Game_DS1R_ER",
+      "Text": "《黑暗之魂：重制版》"
+    },
+    {
+      "Key": "MAP_Port_Source_Header",
+      "Text": "源项目"
+    },
+    {
+      "Key": "MAP_Port_Source_Header_TT",
+      "Text": "地图读取的项目来自({0})。项目是在项目编辑器中创建的。"
+    },
+    {
+      "Key": "MAP_Port_Maps_Header",
+      "Text": "地图"
+    },
+    {
+      "Key": "MAP_Port_Maps_Header_TT",
+      "Text": "地图已移植，此项目的地图已写入。"
+    },
+    {
+      "Key": "MAP_Port_Map_Loaded_Suffix",
+      "Text": "{0}（已加载）"
+    },
+    {
+      "Key": "MAP_Port_Target_Loaded",
+      "Text": "{0} 已加载到地图编辑器中。在移植开始之前，它将被卸载。"
+    },
+    {
+      "Key": "MAP_Port_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "MAP_Port_Options_Header_TT",
+      "Text": "偏移量被添加到每个移植部分的位置。选项选择要移植的内容。"
+    },
+    {
+      "Key": "MAP_Port_Params_Note",
+      "Text": "移植的对象需要资产参数行。当移植完成后，它们会被添加到参数编辑器的参数中，你可以在那里进行撤销编辑，并在保存参数时写入regulation.bin文件。"
+    },
+    {
+      "Key": "MAP_Port_Params_Not_Ready",
+      "Text": "移植物体需要参数编辑器的 {0} 参数，但该参数尚未加载。请为此项目启用参数编辑器并等待参数加载，或关闭“移植物体”。"
+    },
+    {
+      "Key": "MAP_Port_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_Port_Progress_Header",
+      "Text": "进展"
+    },
+    {
+      "Key": "MAP_Port_Running_Note",
+      "Text": "移植完成前请勿加载 {0}。"
+    },
+    {
+      "Key": "MAP_Port_Unload_Prompt_Title",
+      "Text": "卸载目标地图"
+    },
+    {
+      "Key": "MAP_Port_Unload_Prompt",
+      "Text": "{0} 已在地图编辑器中加载。移植会重写其文件，因此必须先卸载。\n\n卸载 {0} 并开始移植吗？"
+    },
+    {
+      "Key": "MAP_Port_Unload_Cancelled",
+      "Text": "移植未开始：{0} 仍处于加载状态。"
+    },
+    {
+      "Key": "MAP_Port_Started",
+      "Text": "将{1}中的{0}移植到{2}中。"
+    },
+    {
+      "Key": "MAP_Port_Finished_Log",
+      "Text": "已成功导入到 {0}；项目文件列表中添加了 {1} 个新文件。"
+    },
+    {
+      "Key": "MAP_Port_Finished_Failures_Log",
+      "Text": "移植到 {0} 已完成，但存在问题：{1} 项检查失败，{2} 条警告。请参阅“移植地图”工具的日志。"
+    },
+    {
+      "Key": "MAP_Port_Materials_Reloaded",
+      "Text": "再次阅读项目的材质，以便找到已移植的内容。再次加载目标地图以查看其纹理。"
+    },
+    {
+      "Key": "MAP_Port_Materials_Dirty",
+      "Text": "材质编辑器中所有材质都有未保存的编辑，因此移植后的材质未被读取：移植后的模型显示无纹理，保存材质将会删除移植结果。请保存或丢弃材质编辑，然后再次进行移植。"
+    },
+    {
+      "Key": "MAP_Port_Materials_Reload_Failed",
+      "Text": "无法再次阅读项目的材质。重启Smithbox以查看移植后的纹理。"
+    },
+    {
+      "Key": "MAP_Port_Register_Failed",
+      "Text": "无法将移植的文件添加到项目的文件列表。请重新加载项目以查看。"
+    },
+    {
+      "Key": "MAP_Port_Params_Unavailable",
+      "Text": "参数编辑器中的{0}参数未加载，因此{1}资产参数行未添加。请重新加载参数并重新进行移植。"
+    },
+    {
+      "Key": "MAP_Port_Params_No_Template",
+      "Text": "{0} 没有模板行 {1}，因此行 {2} 未被添加。"
+    },
+    {
+      "Key": "MAP_Port_Params_Action",
+      "Text": "移植：{1} 中的 {0} 行"
+    },
+    {
+      "Key": "MAP_Port_Params_Applied",
+      "Text": "移植：已在参数编辑器的 {1} 中添加或替换 {0} 行。保存参数即可将其写入 regulation.bin。"
+    },
+    {
+      "Key": "MAP_Port_Params_Apply_Failed",
+      "Text": "无法在参数编辑器中添加移植的资产参数行。"
+    }
+  ]
+}

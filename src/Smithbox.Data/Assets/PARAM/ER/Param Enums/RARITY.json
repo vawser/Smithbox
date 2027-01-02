@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "RARITY"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "稀有度"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Default"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "默认"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Common"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "普通"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Rare"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "稀有"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Legendary"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "传说"
         }
       ]
     }

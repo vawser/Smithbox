@@ -1,0 +1,443 @@
+{
+  "Param": "PLAY_REGION_PARAM_ST",
+  "Type": "PLAY_REGION_PARAM_ST",
+  "Name": "PLAY_REGION_PARAM_ST",
+  "Description": "地图某一区域的多人游戏与在线规则。当前行由玩家所站立碰撞体的 Play Region ID，或玩家所在 MSB Play Region 的 ID 决定（优先级较高者生效）。控制多人游戏能否开始、入侵、白色与红色记号、召唤池记号、血迹、讯息与幻影、位置保存、传送道具、入侵点搜索以及世界地图标记。缺少对应行时使用第 0 行。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "网络测试构建的开发标志。未被原版游戏读取。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "matchAreaId",
+      "Name": "匹配区域ID",
+      "Description": "匹配区域会发送来自该地区的在线请求。当玩家在不同地区之间移动时，只要新地区的价值相同（或仍然允许放置该标志），放置的召唤池标志就会保留。"
+    },
+    {
+      "Field": "multiPlayStartLimitEventFlagId",
+      "Name": "多人游戏开始限制 - 事件标志ID",
+      "Description": "该事件标志会开启该地区的所有多人游戏（入侵、白色和红色标志、召唤池）。当该标志处于目标标志状态时，多人游戏将被阻止。0：从未被阻止。"
+    },
+    {
+      "Field": "otherDisableDistance",
+      "Name": "入侵点最小距离",
+      "Description": "当选择入侵者的生成点时，距离宿主小于此值的入侵点将被跳过。原版：10。"
+    },
+    {
+      "Field": "pcPositionSaveLimitEventFlagId",
+      "Name": "玩家位置保存限制 - 事件标志ID",
+      "Description": "事件标志允许保存玩家在此区域的位置：当标志开启时保存位置，关闭时不保存。0：始终保存。原版主要使用该区域击败首领标志或标志6001。"
+    },
+    {
+      "Field": "bossAreaId",
+      "Name": "首领区域ID",
+      "Description": "值相同的区域被视为一个首领区域：当玩家在它们之间移动时，会保留一个放置的召唤记号。它还选择该区域使用的MapMimicryEstablishmentParam行（Mimic的Veil伪装效果）；如果某行缺失，则使用第0行。原版使用首领的旗帜ID（例如10000800）。"
+    },
+    {
+      "Field": "cultNpcWhiteGhostEntityId_byFree",
+      "Name": "白色幻影实体ID - 免费帧",
+      "Description": "游戏中似乎未使用。原版在行号981001–981011和4500000–4502000上设置为180。"
+    },
+    {
+      "Field": "bMapGuradianRegion",
+      "Name": "是地图守护者区域吗？",
+      "Description": "当启用时，该区域中的白色标记冷却时间使用WhiteSignCoolTimeParam的守护列，而不是普通列（仅适用于多人游戏在此开始时）。原版：每行均关闭。"
+    },
+    {
+      "Field": "bYellowCostumeRegion",
+      "Name": "Yellow Monk Region",
+      "Description": "用黄色僧侣标志标记了此区域创建的标记。原版：对于第981001–981005行和4500000–4502000行（m45 Colosseum）为开启状态。"
+    },
+    {
+      "Field": "multiPlayStartLimitEventFlagId_targetFlagState",
+      "Name": "目标标志状态 - 多人游戏开始限制ID [1]",
+      "Description": "多人游戏启动限制的标志状态（开启/关闭），用于阻止多人游戏。"
+    },
+    {
+      "Field": "breakInLimitEventFlagId_1_targetFlagState",
+      "Name": "目标标志状态 - 入侵开始限制ID [1]",
+      "Description": "入侵限制标志1的开启/关闭状态，用于阻止入侵。原版：关闭，当标志6000开启时（允许一次入侵）。"
+    },
+    {
+      "Field": "whiteSignLimitEventFlagId_1_targetFlagState",
+      "Name": "目标标志状态 - 白色标志开始限制ID [1]",
+      "Description": "白色标志限制标志1的标记状态（开/关），该标志会阻止白色标志的出现。原版：关闭，标志值为6000。"
+    },
+    {
+      "Field": "redSignLimitEventFlagId_1_targetFlagState",
+      "Name": "目标标志状态 - 红色标志开始限制ID [1]",
+      "Description": "红色标志限制标志1的标记状态（开/关），该标志用于阻止红色标志显示。原版：关闭，标志值为6000。"
+    },
+    {
+      "Field": "breakInLimitEventFlagId_2_targetFlagState",
+      "Name": "目标标志状态 - 入侵开始限制ID [2]",
+      "Description": "入侵限制标志2的开启/关闭状态，用于阻止入侵。"
+    },
+    {
+      "Field": "breakInLimitEventFlagId_3_targetFlagState",
+      "Name": "目标标志状态 - 入侵开始限制ID [3]",
+      "Description": "入侵限制标志3的开启/关闭状态，用于阻止入侵。"
+    },
+    {
+      "Field": "whiteSignLimitEventFlagId_2_targetFlagState",
+      "Name": "目标标志状态 - 白色标志开始限制ID [2]",
+      "Description": "白色标志限制标志2的标记状态（开/关），该标志会阻止白色标志的出现。"
+    },
+    {
+      "Field": "warpItemUsePermitBonfireId_1",
+      "Name": "允许使用扭曲物品 - 篝火ID [1]",
+      "Description": "Grace实体ID。如果设置了其中的任何一个，那么标记为火堆扭曲物品的物品只有在列出的其中一项恩惠激活时才能在此处使用一次。全部0：无限制。原版：0。"
+    },
+    {
+      "Field": "warpItemUsePermitBonfireId_2",
+      "Name": "允许使用扭曲物品 - 篝火ID [2]",
+      "Description": "Grace实体ID 2的站点。请参阅允许使用Warp物品 - 篝火ID [1]。"
+    },
+    {
+      "Field": "warpItemUsePermitBonfireId_3",
+      "Name": "允许使用扭曲物品 - 篝火ID [3]",
+      "Description": "Grace 实体 ID 3。请参阅允许使用 Warp 物品 - 篝火 ID [1]。"
+    },
+    {
+      "Field": "warpItemUsePermitBonfireId_4",
+      "Name": "允许使用扭曲物品 - 篝火ID [4]",
+      "Description": "Grace 实体 ID 4 的站点。请参阅允许使用 Warp 物品 - 篝火 ID [1]。"
+    },
+    {
+      "Field": "warpItemUsePermitBonfireId_5",
+      "Name": "允许使用扭曲物品 - 篝火ID [5]",
+      "Description": "Grace实体ID 5的站点。请参阅允许Warp物品使用的说明 - 篝火ID [1]。"
+    },
+    {
+      "Field": "warpItemProhibitionEventFlagId_1",
+      "Name": "禁止变形物品 - 事件标志ID [1]",
+      "Description": "事件标志：当5个标志中的任何一个开启时，标记为禁止传送的物品无法在此区域使用。0：未使用的插槽。原版：0。"
+    },
+    {
+      "Field": "warpItemProhibitionEventFlagId_2",
+      "Name": "禁止变形物品 - 事件标志ID [2]",
+      "Description": "事件标志2。参见“Warp物品禁止” - 事件标志ID [1]。"
+    },
+    {
+      "Field": "warpItemProhibitionEventFlagId_3",
+      "Name": "禁止变形物品 - 事件标志ID [3]",
+      "Description": "事件标志3。参见“Warp物品禁止” - 事件标志ID [1]。"
+    },
+    {
+      "Field": "warpItemProhibitionEventFlagId_4",
+      "Name": "禁止变形物品 - 事件标志ID [4]",
+      "Description": "事件标志4。参见“Warp物品禁止” - 事件标志ID [1]。"
+    },
+    {
+      "Field": "warpItemProhibitionEventFlagId_5",
+      "Name": "禁止变形物品 - 事件标志ID [5]",
+      "Description": "事件标志5。参见“Warp物品禁止” - 事件标志ID [1]。"
+    },
+    {
+      "Field": "enableBloodstain",
+      "Name": "启用血迹效果。",
+      "Description": "当关闭时，其他玩家的血迹不会下载到此区域。原版：关闭，适用于第0行以及m45 Colosseum的行（4500000–4502000）。"
+    },
+    {
+      "Field": "enableBloodMessage",
+      "Name": "启用血液信息显示。",
+      "Description": "当关闭时，其他玩家的消息不会下载到此区域。原版：关闭，适用于第0行以及m45 Colosseum的行（4500000–4502000）。"
+    },
+    {
+      "Field": "enableGhost",
+      "Name": "启用幽灵模式。",
+      "Description": "当关闭时，其他玩家的漫游幻影不会下载到此区域。原版：关闭适用于第0行以及m45 Colosseum的行（4500000–4502000）。"
+    },
+    {
+      "Field": "dispMask00",
+      "Name": "显示掩码M00（世界地图）",
+      "Description": "在Lands Between地图上显示该地区的世界地图标记。"
+    },
+    {
+      "Field": "dispMask01",
+      "Name": "显示掩码 M01（地下地图）",
+      "Description": "在地下地图上显示该地区的世界地图标记。"
+    },
+    {
+      "Field": "whiteSignLimitEventFlagId_3_targetFlagState",
+      "Name": "目标标志状态 - 白色标志开始限制ID [3]",
+      "Description": "白色标志限制标志3的标记状态（开/关），该标志会阻止白色标志的出现。"
+    },
+    {
+      "Field": "redSignLimitEventFlagId_2_targetFlagState",
+      "Name": "目标标志状态 - 红色标志开始限制ID [2]",
+      "Description": "红色标志限制标志2的标记状态（开/关），该标志用于阻止红色标志的出现。"
+    },
+    {
+      "Field": "redSignLimitEventFlagId_3_targetFlagState",
+      "Name": "目标标志状态 - 红色标志开始限制ID [3]",
+      "Description": "红色标志限制标志3的标记状态（开/关），该标志用于阻止红色标志的出现。"
+    },
+    {
+      "Field": "isAutoIntrudePoint",
+      "Name": "自动入侵点是否启用？",
+      "Description": "当启用时，会自动在距离最近的开放首领（Boss ID 1–16）最近的地点生成入侵点（Boss Positions from GameAreaParam）。原版：在90个开放世界行中启用。"
+    },
+    {
+      "Field": "pad1_old",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "dispMask10",
+      "Name": "显示遮罩 M10（DLC 世界地图）",
+      "Description": "在暗影领域地图中显示该区域的世界地图标记。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "multiPlayHASHostLimitEventFlagId",
+      "Name": "黄色僧侣主持限制 - 事件标志ID",
+      "Description": "具有黄色僧侣主持效果（SpEffect状态330）的玩家可以在此主持多人游戏，前提是此标志关闭（且事件标志2100也关闭）。需要由多人游戏启动限制允许多人游戏。0：从不。原版：6000。"
+    },
+    {
+      "Field": "otherMaxDistance",
+      "Name": "入侵点最大距离",
+      "Description": "当选择入侵者的出生点时，距离宿主超过此距离（以米为单位）的入侵点将被跳过。原版：80。"
+    },
+    {
+      "Field": "signPuddleOpenEventFlagId",
+      "Name": "召唤池开放 - 事件标志ID",
+      "Description": "游戏中似乎未使用。原版设置为第981001至981005行的6000/6001。"
+    },
+    {
+      "Field": "areaNo",
+      "Name": "地图区域",
+      "Description": "世界地图标记位置所关联的地图区域编号（mAA_00_00_00）。"
+    },
+    {
+      "Field": "gridXNo",
+      "Name": "地图块",
+      "Description": "世界地图标记位置所相对地图的地图块编号（m00_BB_00_00）。"
+    },
+    {
+      "Field": "gridZNo",
+      "Name": "地图区域",
+      "Description": "世界地图标记位置所关联的地图区域编号（m00_00_CC_00）。"
+    },
+    {
+      "Field": "pad4",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "posX",
+      "Name": "坐标 - X",
+      "Description": "该区域世界地图标记的X坐标，以地图区域/区块/区域为单位。"
+    },
+    {
+      "Field": "posY",
+      "Name": "坐标 - Y",
+      "Description": "该区域世界地图标记在地图区域/区块/区域内的本地位置。"
+    },
+    {
+      "Field": "posZ",
+      "Name": "坐标 - Z",
+      "Description": "该区域世界地图标记的Z位置，以地图区域/区块/区域为单位。"
+    },
+    {
+      "Field": "breakInLimitEventFlagId_1",
+      "Name": "入侵限制 - 事件标志ID [1]",
+      "Description": "入侵事件标志（该玩家被入侵）。当任何入侵限制标志（1–3）与其目标状态不同时，允许入侵。如果全部三个都为0，则禁止入侵。此外，还需要通过多人游戏开始限制和首领ID检查。"
+    },
+    {
+      "Field": "whiteSignLimitEventFlagId_1",
+      "Name": "白色标志限制 - 事件标志ID [1]",
+      "Description": "白色标志的事件标志。当任何一组白色标志限制标志（1–3）与其目标标志状态不同时，允许使用白色标志。如果全部三个都为0，则永远不允许使用白色标志。此外，还需要通过多人开始限制和首领ID检查。"
+    },
+    {
+      "Field": "matchAreaSignCreateLimitEventFlagId",
+      "Name": "召唤池限制 - 事件标志ID",
+      "Description": "事件标志允许在此区域召唤池标志：当该标志开启时允许，关闭时禁止。0：始终允许。还需要允许多人模式，并且至少设置一个白色标志限制标志或红色标志限制标志。"
+    },
+    {
+      "Field": "signAimId_1",
+      "Name": "签署目标ID [1]",
+      "Description": "游戏中似乎未使用（多人游戏目的列表使用固定文本）。原版将其设置为141行。"
+    },
+    {
+      "Field": "signAimId_2",
+      "Name": "签署目标ID [2]",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "signAimId_3",
+      "Name": "签署目标ID [3]",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "signAimId_4",
+      "Name": "签署目标ID [4]",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "signAimId_5",
+      "Name": "签署目标ID [5]",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "signAimId_6",
+      "Name": "签署目标ID [6]",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "signAimId_7",
+      "Name": "签署目标ID [7]",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "signAimId_8",
+      "Name": "签署目标ID [8]",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "redSignLimitEventFlagId_1",
+      "Name": "红色标志限制 - 事件标志ID [1]",
+      "Description": "红色标志的事件标志。当任何设置的红色标志限制标志（1–3）与其目标标志状态不同时，允许使用红色标志。如果全部三个都为0，则永远不允许使用红色标志。同时需要通过多人游戏开始限制条件。"
+    },
+    {
+      "Field": "breakInLimitEventFlagId_2",
+      "Name": "入侵限制 - 事件标志ID [2]",
+      "Description": "入侵事件标志2。请参阅入侵限制 - 事件标志ID [1]。"
+    },
+    {
+      "Field": "breakInLimitEventFlagId_3",
+      "Name": "入侵限制 - 事件标志ID [3]",
+      "Description": "入侵事件标志3。请参阅入侵限制 - 事件标志ID [1]。"
+    },
+    {
+      "Field": "whiteSignLimitEventFlagId_2",
+      "Name": "白色标志限制 - 事件标志ID [2]",
+      "Description": "事件标志2用于白色标志。请参阅白色标志限制 - 事件标志ID [1]。"
+    },
+    {
+      "Field": "whiteSignLimitEventFlagId_3",
+      "Name": "白色标志限制 - 事件标志ID [3]",
+      "Description": "事件标志3用于白色标志。请参阅白色标志限制 - 事件标志ID [1]。"
+    },
+    {
+      "Field": "redSignLimitEventFlagId_2",
+      "Name": "红色标志限制 - 事件标志ID [2]",
+      "Description": "事件标志2用于红色标志。请参阅红色标志限制 - 事件标志ID [1]。"
+    },
+    {
+      "Field": "redSignLimitEventFlagId_3",
+      "Name": "红色标志限制 - 事件标志ID [3]",
+      "Description": "事件标志3用于红色标志。请参阅红色标志限制 - 事件标志ID [1]。"
+    },
+    {
+      "Field": "bossId_1",
+      "Name": "首领ID [1]",
+      "Description": "游戏区域参数，首领行。只有当某些列出的首领的挑战标志为开（或关闭）且击败标志为关时，才允许白色标记和入侵；所有16个在0位置：无首领检查。如果“自动入侵点”开启，入侵点将放置在最近的此类首领附近。0：未使用的插槽。"
+    },
+    {
+      "Field": "bossId_2",
+      "Name": "首领ID [2]",
+      "Description": "GameAreaParam 首领行 2。参见首领 ID [1]。"
+    },
+    {
+      "Field": "bossId_3",
+      "Name": "首领ID [3]",
+      "Description": "GameAreaParam 首领行第3行。参见首领ID [1]。"
+    },
+    {
+      "Field": "bossId_4",
+      "Name": "首领ID [4]",
+      "Description": "GameAreaParam 首领行第4位。参见首领ID [1]。"
+    },
+    {
+      "Field": "bossId_5",
+      "Name": "首领ID [5]",
+      "Description": "GameAreaParam 首领行第5行。查看首领ID [1]。"
+    },
+    {
+      "Field": "bossId_6",
+      "Name": "首领ID [6]",
+      "Description": "GameAreaParam 首领行第6位。参见首领ID [1]。"
+    },
+    {
+      "Field": "bossId_7",
+      "Name": "首领ID [7]",
+      "Description": "GameAreaParam 首领行第7行。参见首领ID [1]。"
+    },
+    {
+      "Field": "bossId_8",
+      "Name": "首领ID [8]",
+      "Description": "GameAreaParam 首领行第8位。参见首领ID [1]。"
+    },
+    {
+      "Field": "bossId_9",
+      "Name": "首领ID [9]",
+      "Description": "GameAreaParam 首领行第9行。查看首领ID [1]。"
+    },
+    {
+      "Field": "bossId_10",
+      "Name": "首领ID [10]",
+      "Description": "GameAreaParam 首领行第10位。参见首领ID [1]。"
+    },
+    {
+      "Field": "bossId_11",
+      "Name": "首领ID [11]",
+      "Description": "GameAreaParam 首领行 11。参见首领 ID [1]。"
+    },
+    {
+      "Field": "bossId_12",
+      "Name": "首领ID [12]",
+      "Description": "GameAreaParam 首领行 12。查看首领ID [1]。"
+    },
+    {
+      "Field": "bossId_13",
+      "Name": "首领ID [13]",
+      "Description": "GameAreaParam 首领行 13。参见首领 ID [1]。"
+    },
+    {
+      "Field": "bossId_14",
+      "Name": "首领ID [14]",
+      "Description": "GameAreaParam 首领行第14位。参见首领ID [1]。"
+    },
+    {
+      "Field": "bossId_15",
+      "Name": "首领ID [15]",
+      "Description": "GameAreaParam 首领行 15。查看首领 ID [1]。"
+    },
+    {
+      "Field": "bossId_16",
+      "Name": "首领ID [16]",
+      "Description": "GameAreaParam 首领行 16。参见首领 ID [1]。"
+    },
+    {
+      "Field": "mapMenuUnlockEventId",
+      "Name": "地图菜单解锁 - 事件标志ID",
+      "Description": "事件标志：此区域的世界地图标记仅在标志开启时显示。0：始终显示。"
+    },
+    {
+      "Field": "pad5",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

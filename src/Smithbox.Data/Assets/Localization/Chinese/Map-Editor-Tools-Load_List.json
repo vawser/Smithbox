@@ -1,0 +1,20 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Load_List_Saved",
+      "Text": "保存的加载列表 {0}。"
+    },
+    {
+      "Key": "MAP_Load_List_Failed_Find",
+      "Text": "找不到加载列表 {0}。"
+    },
+    {
+      "Key": "MAP_Load_List_Failed_Read",
+      "Text": "无法读取负载列表 {0}。"
+    },
+    {
+      "Key": "MAP_Load_List_Failed_Write",
+      "Text": "无法写入负载列表 {0}。"
+    }
+  ]
+}

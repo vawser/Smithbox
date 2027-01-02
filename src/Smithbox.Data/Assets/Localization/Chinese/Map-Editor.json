@@ -1,0 +1,1152 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Editor_Stub",
+      "Text": "地图编辑器"
+    },
+    {
+      "Key": "MAP_View_Toggle_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "MAP_Filter_Header",
+      "Text": "筛选器"
+    },
+    {
+      "Key": "MAP_Filter_Header_FilterPresets",
+      "Text": "筛选预设"
+    },
+    {
+      "Key": "MAP_Filter_Header_Region_Visibility",
+      "Text": "地区类型"
+    },
+    {
+      "Key": "MAP_Filter_Header_Collision_Visibility",
+      "Text": "碰撞"
+    },
+    {
+      "Key": "MAP_Filter_Header_Patrol_Route_Visibility",
+      "Text": "巡逻路线"
+    },
+    {
+      "Key": "MAP_Filter_Header_Patrol_Route_Visibility_Action_Display",
+      "Text": "显示"
+    },
+    {
+      "Key": "MAP_Filter_Header_Patrol_Route_Visibility_Action_Display_TT",
+      "Text": "显示巡逻路线节点之间的连接。"
+    },
+    {
+      "Key": "MAP_Filter_Header_Patrol_Route_Visibility_Action_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "MAP_Filter_Header_Patrol_Route_Visibility_Action_Clear_TT",
+      "Text": "隐藏巡逻路线节点之间的连接。"
+    },
+    {
+      "Key": "MAP_Collision_Header_Low",
+      "Text": "低精度碰撞"
+    },
+    {
+      "Key": "MAP_Collision_Header_Low_TT",
+      "Text": "使用低细节网格显示碰撞。\n用于标准碰撞。"
+    },
+    {
+      "Key": "MAP_Collision_Header_High",
+      "Text": "高精度碰撞"
+    },
+    {
+      "Key": "MAP_Collision_Header_High_TT",
+      "Text": "使用高细节网格显示碰撞。\n用于 IK。"
+    },
+    {
+      "Key": "MAP_Collision_Header_Fall_Protection",
+      "Text": "坠落保护碰撞"
+    },
+    {
+      "Key": "MAP_Collision_Header_Fall_Protection_TT",
+      "Text": "使用坠落保护网格显示碰撞。\n用于敌方坠落保护。"
+    },
+    {
+      "Key": "MAP_Options_Header_Options",
+      "Text": "选项"
+    },
+    {
+      "Key": "MAP_Options_Header_MapList",
+      "Text": "地图列表"
+    },
+    {
+      "Key": "MAP_Options_Action_Unload_Current",
+      "Text": "卸载当前"
+    },
+    {
+      "Key": "MAP_Options_Action_Unload_Current_TT",
+      "Text": "卸载选定的地图。"
+    },
+    {
+      "Key": "MAP_Options_Action_Unload_All",
+      "Text": "全部卸载"
+    },
+    {
+      "Key": "MAP_Options_Action_Unload_All_TT",
+      "Text": "卸载所有已加载的地图。"
+    },
+    {
+      "Key": "MAP_Options_Dialog_Unload_Current",
+      "Text": "卸载当前地图？"
+    },
+    {
+      "Key": "MAP_Options_Dialog_Confirm",
+      "Text": "确认"
+    },
+    {
+      "Key": "MAP_Options_Dialog_Unload_All",
+      "Text": "卸载所有地图？"
+    },
+    {
+      "Key": "MAP_Universe_Save_Map_Unsupported",
+      "Text": "不支持为 {0} 保存地图。"
+    },
+    {
+      "Key": "MAP_Universe_Dialog_Unload_Unsaved",
+      "Text": "这些地图有未保存的更改：{0}。\n\n是的：保存它们，然后卸载。\n不：卸载并丢弃更改。\n取消：保持它们加载状态。"
+    },
+    {
+      "Key": "MAP_View_Dialog_Close_Unsaved",
+      "Text": "此视图包含未保存更改的地图：{0}。\n\n是的：保存它们，然后关闭视图。\n不：关闭视图并放弃更改。\n取消：保持视图打开"
+    },
+    {
+      "Key": "MAP_Options_Header_List_Filters",
+      "Text": "列表筛选器"
+    },
+    {
+      "Key": "MAP_Options_Header_List_Filters_TT",
+      "Text": "选择列表过滤器以将地图列表缩小到预定义的地图集合中。"
+    },
+    {
+      "Key": "MAP_Options_ListFilter_Action_Select",
+      "Text": "选择"
+    },
+    {
+      "Key": "MAP_Options_ListFilter_Action_Select_TT",
+      "Text": "选择现有的列表筛选器以应用于地图列表。"
+    },
+    {
+      "Key": "MAP_Options_ListFilter_Action_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "MAP_Options_ListFilter_Action_Clear_TT",
+      "Text": "清除当前列表筛选器并重置地图列表。"
+    },
+    {
+      "Key": "MAP_Options_ListFilter_Action_Create",
+      "Text": "创建"
+    },
+    {
+      "Key": "MAP_Options_ListFilter_Action_Create_TT",
+      "Text": "创建列表过滤器。过滤术语支持正则表达式。"
+    },
+    {
+      "Key": "MAP_Options_ListFilter_Action_Edit",
+      "Text": "编辑"
+    },
+    {
+      "Key": "MAP_Options_ListFilter_Action_Edit_TT",
+      "Text": "编辑现有的列表筛选器。"
+    },
+    {
+      "Key": "MAP_Options_ListFilter_Action_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "MAP_Options_ListFilter_Action_Delete_TT",
+      "Text": "删除现有的列表筛选器。"
+    },
+    {
+      "Key": "MAP_Options_Header_Display_Modes",
+      "Text": "显示模式"
+    },
+    {
+      "Key": "MAP_Options_Header_Content_Display",
+      "Text": "地图内容显示类型"
+    },
+    {
+      "Key": "MAP_Options_ContentDisplay_Action_Tree",
+      "Text": "树形列表"
+    },
+    {
+      "Key": "MAP_Options_ContentDisplay_Action_Tree_TT",
+      "Text": "以对象类型分组的方式显示内容。"
+    },
+    {
+      "Key": "MAP_Options_ContentDisplay_Action_Flat",
+      "Text": "平面列表"
+    },
+    {
+      "Key": "MAP_Options_ContentDisplay_Action_Flat_TT",
+      "Text": "将内容显示为平面列表。"
+    },
+    {
+      "Key": "MAP_Options_Header_NameDisplay",
+      "Text": "名称显示"
+    },
+    {
+      "Key": "MAP_Options_NameDisplay_Action_Internal",
+      "Text": "内部名称"
+    },
+    {
+      "Key": "MAP_Options_NameDisplay_Action_Internal_TT",
+      "Text": "仅显示内部地图对象名称。"
+    },
+    {
+      "Key": "MAP_Options_NameDisplay_Action_Internal_Text",
+      "Text": "内部名称和文本"
+    },
+    {
+      "Key": "MAP_Options_NameDisplay_Action_Internal_Text_TT",
+      "Text": "显示地图对象的内部名称，并以关联的 FMG 名称作为别名。"
+    },
+    {
+      "Key": "MAP_SaveException_Error_Log",
+      "Text": "{0}\n选择参考地图实体？"
+    },
+    {
+      "Key": "MAP_SaveException_Error_Log_Title",
+      "Text": "保存地图失败"
+    },
+    {
+      "Key": "MAP_SaveException_Error_MapEntity",
+      "Text": "无法找到地图实体{0}。"
+    },
+    {
+      "Key": "MAP_Options_LightAtlas_Header",
+      "Text": "光照图集"
+    },
+    {
+      "Key": "MAP_Options_LightAtlas_Automatic_Adjust_Toggle",
+      "Text": "自动调整条目"
+    },
+    {
+      "Key": "MAP_Options_LightAtlas_Automatic_Adjust_Toggle_TT",
+      "Text": "启用后，重命名一个部分也会更新指向它的任何光照图集中名称的更新。"
+    },
+    {
+      "Key": "MAP_Options_LightAtlas_Automatic_Add_Toggle",
+      "Text": "自动添加条目"
+    },
+    {
+      "Key": "MAP_Options_LightAtlas_Automatic_Add_Toggle_TT",
+      "Text": "启用后，向地图添加地图部件或对象，或更改它们的模型时，会为它们创建光之图鉴条目，复制最后一个具有相同模型的部件的属性。如果地图的光之图鉴中没有该模型，则不会添加条目：要么该模型有自己的光图，新部件共享它，要么此地图中没有光图。"
+    },
+    {
+      "Key": "MAP_Options_LightAtlas_Automatic_Delete_Toggle",
+      "Text": "自动删除条目"
+    },
+    {
+      "Key": "MAP_Options_LightAtlas_Automatic_Delete_Toggle_TT",
+      "Text": "启用时，删除部分内容、将其移动到另一个地图或更改其模型，也会删除指向它们的任何光照图集条目。"
+    },
+    {
+      "Key": "MAP_Universe_Log_Map_Already_Loading",
+      "Text": "已有地图正在加载。"
+    },
+    {
+      "Key": "MAP_Universe_Log_DS2_Params_Not_Ready_for_Map",
+      "Text": "在参数加载之前无法加载《艾尔登法环》的地图。"
+    },
+    {
+      "Key": "MAP_Universe_Log_Map_Already_Loaded",
+      "Text": "地图已加载：{0}"
+    },
+    {
+      "Key": "MAP_Universe_Map_Load_Failed",
+      "Text": "地图加载失败：{0}"
+    },
+    {
+      "Key": "MAP_Universe_DuplicateCheck_Hit",
+      "Text": "重复的 EntityID：{0} 被多个区域 {1} 和 {2} 使用。"
+    },
+    {
+      "Key": "MAP_Window_Map_List",
+      "Text": "地图列表"
+    },
+    {
+      "Key": "MAP_Window_Map_Contents",
+      "Text": "地图内容"
+    },
+    {
+      "Key": "MAP_Window_Map_Content_Groups",
+      "Text": "地图内容组"
+    },
+    {
+      "Key": "MAP_Window_Properties",
+      "Text": "属性"
+    },
+    {
+      "Key": "MAP_Window_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "MAP_Window_Left_Panel",
+      "Text": "左侧面板"
+    },
+    {
+      "Key": "MAP_Window_Right_Panel",
+      "Text": "右侧面板"
+    },
+    {
+      "Key": "MAP_Window_Map_Data",
+      "Text": "地图数据"
+    },
+    {
+      "Key": "MAP_List_Save_Failed_TT",
+      "Text": "此地图的最后一次保存失败：\n{0}\n\n它会被标记保留，直到地图被保存。"
+    },
+    {
+      "Key": "MAP_List_Loading_Marker",
+      "Text": "（加载中…）"
+    },
+    {
+      "Key": "MAP_List_Queued_Marker",
+      "Text": "（排队中）"
+    },
+    {
+      "Key": "MAP_List_Loading_Status",
+      "Text": "正在加载 {0}"
+    },
+    {
+      "Key": "MAP_List_Loading_Status_Queued",
+      "Text": "正在加载 {0}（{1} 已排队）"
+    },
+    {
+      "Key": "MAP_List_Loading_Batch",
+      "Text": "正在加载地图 {0}：{1} 已完成"
+    },
+    {
+      "Key": "MAP_List_Loading_Batch_TT",
+      "Text": "正在加载：{0}\n排队中：{1}\n所有内容加载完成后，您请求的地图将成为活动地图，除非在此期间您选择其他地图。"
+    },
+    {
+      "Key": "MAP_List_Variation_Filter_TT",
+      "Text": "按地图变体筛选地图列表（m60 地图 ID 最后一段的十位数）。\n\n地下城和其他非 m60 图块地图会显示，除非启用“仅变体地图”。"
+    },
+    {
+      "Key": "MAP_List_Variation_Filter_Active_TT",
+      "Text": "按地图变化过滤地图列表：该过滤器会隐藏某些地图。\n\n除非开启了“仅显示变体地图”选项，否则不会显示非m60图块的地下城和其他地图。"
+    },
+    {
+      "Key": "MAP_List_Variation_Only",
+      "Text": "仅使用变体地图"
+    },
+    {
+      "Key": "MAP_List_Variation_Only_TT",
+      "Text": "隐藏那些不是m60变体图块的地图：地下城、圆桌会议大厅以及特殊的_99地图。\n\n加载的地图始终显示。"
+    },
+    {
+      "Key": "MAP_List_Variation_Base",
+      "Text": "基础（_0x）"
+    },
+    {
+      "Key": "MAP_List_Variation_Mountaintop",
+      "Text": "山顶 (_1x)"
+    },
+    {
+      "Key": "MAP_List_Variation_Crater",
+      "Text": "火山口 (_2x)"
+    },
+    {
+      "Key": "MAP_List_Variation_Rotted_Woods",
+      "Text": "腐烂的木材 (_3x)"
+    },
+    {
+      "Key": "MAP_List_Variation_Forsaken_Hollows",
+      "Text": "遗弃空洞（_4x）"
+    },
+    {
+      "Key": "MAP_List_Variation_Noklateo",
+      "Text": "诺克拉特奥 (_5x)"
+    },
+    {
+      "Key": "MAP_List_Variation_Show_All",
+      "Text": "全部显示"
+    },
+    {
+      "Key": "MAP_List_Filter_Exact_Match_TT",
+      "Text": "启用时，术语必须等于整个地图ID、整个地图名称，或者ID中位于下划线之间的部分（52个匹配项：m60_52_55_00，5个不符合）。"
+    },
+    {
+      "Key": "MAP_List_Search_Clear_TT",
+      "Text": "清除搜索。"
+    },
+    {
+      "Key": "MAP_List_Match_Count",
+      "Text": "显示{1}个未加载的地图中的{0}个"
+    },
+    {
+      "Key": "MAP_List_No_Matches",
+      "Text": "没有未加载的地图与搜索和筛选条件匹配。"
+    },
+    {
+      "Key": "MAP_List_Variation_Hide_All",
+      "Text": "隐藏全部"
+    },
+    {
+      "Key": "MAP_List_BTL_Variant_All_TT",
+      "Text": "视口灯光：一张地图有多个 BTL 文件（_0000、_0001、...）时，仅使用该地图的 _0000 BTL 文件，因为游戏只使用其中一个。\n\n单击可使用该地图所有 BTL 文件的灯光。"
+    },
+    {
+      "Key": "MAP_List_BTL_Variant_Default_TT",
+      "Text": "视口灯光：所有每张地图的BTL文件的灯光都被使用。\n\n点击仅使用_0000 BTL文件，其中地图有多个(_0000, _0001, ...)，因为游戏会使用其中一个。"
+    },
+    {
+      "Key": "MAP_Tile_Outline_Show_TT",
+      "Text": "在视口中显示瓦片轮廓：每个加载的世界地图瓦片区域都会在视口中被勾勒出来，顶部边缘显示其地图ID和名称。小、中、大三种类型的瓦片都有各自的颜色。\n\n右键点击更改颜色。"
+    },
+    {
+      "Key": "MAP_Tile_Outline_Hide_TT",
+      "Text": "隐藏瓷砖轮廓。\n\n右键点击更改颜色。"
+    },
+    {
+      "Key": "MAP_Tile_Outline_Colors_Header",
+      "Text": "图块轮廓颜色"
+    },
+    {
+      "Key": "MAP_Tile_Outline_Small_Color",
+      "Text": "小瓷砖（_00，256米）"
+    },
+    {
+      "Key": "MAP_Tile_Outline_Medium_Color",
+      "Text": "中等大小的瓷砖 (_01, 512 米)"
+    },
+    {
+      "Key": "MAP_Tile_Outline_Large_Color",
+      "Text": "大尺寸瓷砖（_02，1024米）"
+    },
+    {
+      "Key": "MAP_Forbidden_Region_Show_TT",
+      "Text": "显示禁区：来自每个已加载地图的 .mfr 文件的框。在 Save Limit 框内，游戏不会保存玩家位置；在 Multiplay Limit 框内，多人游戏会受到限制。\n\n这些框不是 MSB 条目，仅用于显示。\n\n右键单击可选择要显示的类型及其颜色。"
+    },
+    {
+      "Key": "MAP_Forbidden_Region_Hide_TT",
+      "Text": "隐藏禁止区域。\n\n右键点击选择要显示的类型及其颜色。"
+    },
+    {
+      "Key": "MAP_Forbidden_Region_Options_Header",
+      "Text": "禁区"
+    },
+    {
+      "Key": "MAP_Forbidden_Region_Save_Limit",
+      "Text": "保存限制"
+    },
+    {
+      "Key": "MAP_Forbidden_Region_Multiplay_Limit",
+      "Text": "多人游戏限制"
+    },
+    {
+      "Key": "MAP_Forbidden_Region_Read_Failed",
+      "Text": "无法读取禁止区域：{0}"
+    },
+    {
+      "Key": "MAP_List_Load_Adjacent",
+      "Text": "加载相邻"
+    },
+    {
+      "Key": "MAP_List_Load_Adjacent_North",
+      "Text": "北方"
+    },
+    {
+      "Key": "MAP_List_Load_Adjacent_North_East",
+      "Text": "东北"
+    },
+    {
+      "Key": "MAP_List_Load_Adjacent_East",
+      "Text": "东"
+    },
+    {
+      "Key": "MAP_List_Load_Adjacent_South_East",
+      "Text": "东南"
+    },
+    {
+      "Key": "MAP_List_Load_Adjacent_South",
+      "Text": "南方"
+    },
+    {
+      "Key": "MAP_List_Load_Adjacent_South_West",
+      "Text": "西南"
+    },
+    {
+      "Key": "MAP_List_Load_Adjacent_West",
+      "Text": "西部"
+    },
+    {
+      "Key": "MAP_List_Load_Adjacent_North_West",
+      "Text": "西北"
+    },
+    {
+      "Key": "MAP_List_Load_Adjacent_All",
+      "Text": "所有相邻"
+    },
+    {
+      "Key": "MAP_List_Load_Adjacent_TT",
+      "Text": "加载：\n{0}"
+    },
+    {
+      "Key": "MAP_List_Load_Adjacent_None_TT",
+      "Text": "没有相同大小的瓷砖可以加载：它不存在，或者已经加载了。"
+    },
+    {
+      "Key": "MAP_List_Load_Map",
+      "Text": "加载地图"
+    },
+    {
+      "Key": "MAP_List_Load_Related_Maps",
+      "Text": "加载相关地图"
+    },
+    {
+      "Key": "MAP_List_Copy_Map_ID",
+      "Text": "复制地图ID"
+    },
+    {
+      "Key": "MAP_List_Copy_Map_Name",
+      "Text": "复制地图名称"
+    },
+    {
+      "Key": "MAP_List_Add_To_Map_Filter",
+      "Text": "添加到地图筛选器"
+    },
+    {
+      "Key": "MAP_List_Load_Maps",
+      "Text": "加载地图 ({0})"
+    },
+    {
+      "Key": "MAP_List_Save_Maps",
+      "Text": "保存地图({0})"
+    },
+    {
+      "Key": "MAP_List_Unload_Maps",
+      "Text": "卸载地图（{0}）"
+    },
+    {
+      "Key": "MAP_List_Copy_Map_IDs",
+      "Text": "复制地图ID ({0})"
+    },
+    {
+      "Key": "MAP_List_Copy_Map_Names",
+      "Text": "复制地图名称({0})"
+    },
+    {
+      "Key": "MAP_Universe_Log_Map_Load_Queued",
+      "Text": "{0} 将在当前加载完成后加载一次。"
+    },
+    {
+      "Key": "MAP_Universe_Unload_Save_Incomplete",
+      "Text": "保存后，{0} 仍有未保存的更改，因此会保持加载状态。请检查日志以找出保存失败的文件。"
+    },
+    {
+      "Key": "MAP_Delete_Dialog_Broken_References",
+      "Text": "{0} 个指向待删除对象的引用将失效，修复前地图无法保存：\n\n{1}\n\n是：删除并清除这些引用\n否：删除但保留这些引用\n取消：不删除"
+    },
+    {
+      "Key": "MAP_Move_Dialog_Broken_References",
+      "Text": "{0} 个待移动对象与未移动对象之间的引用将失效，因为引用仅在同一地图内有效：\n\n{1}\n\n是：移动并清除这些引用\n否：移动但保留这些引用\n取消：不移动"
+    },
+    {
+      "Key": "MAP_Move_Dialog_Name_Clash",
+      "Text": "{0} 已经存在这些名称的对象，因此移动操作并未执行：名称引用无法再区分它们。\n\n{1}{2}\n\n重新命名这些对象（保持引用重命名开启，以便更新引用），然后再次移动它们。"
+    },
+    {
+      "Key": "MAP_Move_Dialog_Name_Clash_More",
+      "Text": "以及另外 {0} 个"
+    },
+    {
+      "Key": "MAP_Move_No_Target_BTL",
+      "Text": "选择中包含灯光，但未选择目标地图的BTL。"
+    },
+    {
+      "Key": "MAP_Rename_Name_Clash",
+      "Text": "“{0}”已经被{1}在{2}中使用，因此重命名没有进行：名称引用无法再区分它们。"
+    },
+    {
+      "Key": "MAP_Rename_References_Will_Break",
+      "Text": "{0} 引用了这个名称。在这里重新命名会使它们仍然指向旧名称，而地图只有在修复后才会保存。"
+    },
+    {
+      "Key": "MAP_Rename_Preview",
+      "Text": "将更新 {1} 个对象中的 {0} 处引用。"
+    },
+    {
+      "Key": "MAP_Rename_Preview_None",
+      "Text": "此名称没有参考点。"
+    },
+    {
+      "Key": "MAP_Rename_Preview_More",
+      "Text": "……以及{0}更多"
+    },
+    {
+      "Key": "MAP_Rename_Enable_Referenced",
+      "Text": "在重命名时更新引用"
+    },
+    {
+      "Key": "MAP_Rename_Enable_Referenced_TT",
+      "Text": "启用“引用重命名”，使重命名对象时也更新指向它的名称字段。"
+    },
+    {
+      "Key": "MAP_SaveException_Missing_Reference",
+      "Text": "{0} 指的是 {1} 中的 \"{2}\"，但地图中不存在该名称的对象，因此无法保存地图。\n\n是：清除引用\n不：选择 {0}\n取消：不执行任何操作"
+    },
+    {
+      "Key": "MAP_SaveException_Reference_Cleared",
+      "Text": "已清除 {1} 的 {0}。再次保存以写入地图。"
+    },
+    {
+      "Key": "MAP_Autosave_Failed",
+      "Text": "自动保存失败：{0}"
+    },
+    {
+      "Key": "MAP_Target_Picker_Active_Map",
+      "Text": "活动地图（{0}）"
+    },
+    {
+      "Key": "MAP_Target_Picker_Active_Map_None",
+      "Text": "活动地图（无）"
+    },
+    {
+      "Key": "MAP_Target_Picker_Active_Map_TT",
+      "Text": "遵循当前活动的地图：即上次选择对象的地图，或在地图列表中选中的地图。"
+    },
+    {
+      "Key": "MAP_Target_Picker_None",
+      "Text": "无"
+    },
+    {
+      "Key": "MAP_Viewport_Context_Copy",
+      "Text": "复制"
+    },
+    {
+      "Key": "MAP_Viewport_Context_Copy_TT",
+      "Text": "复制选定的地图对象，以粘贴到当前地图中。\n\n快捷方式：{0}"
+    },
+    {
+      "Key": "MAP_Viewport_Context_Paste",
+      "Text": "粘贴"
+    },
+    {
+      "Key": "MAP_Viewport_Context_Paste_TT",
+      "Text": "将复制的地图对象粘贴到活动地图中。\n\n快捷键：{0}"
+    },
+    {
+      "Key": "MAP_Viewport_Context_Frame_Map",
+      "Text": "帧活动地图"
+    },
+    {
+      "Key": "MAP_Viewport_Context_Frame_Map_TT",
+      "Text": "对当前地图中每个可见对象进行帧渲染。"
+    },
+    {
+      "Key": "MAP_Viewport_Context_Show_All",
+      "Text": "显示所有对象"
+    },
+    {
+      "Key": "MAP_Viewport_Context_Show_All_TT",
+      "Text": "使活动地图中的每个对象可见。"
+    },
+    {
+      "Key": "MAP_Actions_Reorder_Nothing_Reorderable",
+      "Text": "只有部分、区域和事件可以重新排序。"
+    },
+    {
+      "Key": "MAP_SessionPreview_Intro",
+      "Text": "预览每个会话放置的资源和敌人。某些地图每个会话都会选择一个变体（小基地、夜魔王竞技场），并且每个会话会随机从0到99中选择一个位置来放置具有随机出现参数的地图对象。被选择的会话忽略的地图对象将被隐藏或显示为幽灵。这仅改变视图：不会保存任何内容。"
+    },
+    {
+      "Key": "MAP_SessionPreview_Enable",
+      "Text": "预览会话"
+    },
+    {
+      "Key": "MAP_SessionPreview_Enable_TT",
+      "Text": "隐藏下方会话不会放置的地图对象。\n\n关闭它可再次显示所有地图对象。无论开关状态如何，您自己的可见性设置都会保留。"
+    },
+    {
+      "Key": "MAP_SessionPreview_Ghost",
+      "Text": "用幽灵代替隐藏"
+    },
+    {
+      "Key": "MAP_SessionPreview_Ghost_TT",
+      "Text": "将那些游戏不会放置的地图对象绘制为褪色的幽灵，而不是隐藏它们，这样你仍然可以看到它们的位置。"
+    },
+    {
+      "Key": "MAP_SessionPreview_Status",
+      "Text": "{0} 个 {1} 个资产和敌人未放置在此会话中。"
+    },
+    {
+      "Key": "MAP_SessionPreview_Random_Header",
+      "Text": "随机槽位"
+    },
+    {
+      "Key": "MAP_SessionPreview_Random_Header_TT",
+      "Text": "每次会话从0到99中抽取一个槽位。只有当该RandomAppearParam行设置了槽位时，才会放置一个具有随机出现的参数ID的地图对象。"
+    },
+    {
+      "Key": "MAP_SessionPreview_No_RandomAppear",
+      "Text": "该项目没有RandomAppearParam，因此无法预览随机插槽。"
+    },
+    {
+      "Key": "MAP_SessionPreview_Fixed_Slot",
+      "Text": "使用插槽"
+    },
+    {
+      "Key": "MAP_SessionPreview_Fixed_Slot_TT",
+      "Text": "按一个随机槽位筛选。关闭时，会显示每个具有 Random Appear Param ID 的地图对象，如同同时抽中所有槽位。"
+    },
+    {
+      "Key": "MAP_SessionPreview_Slot",
+      "Text": "插槽"
+    },
+    {
+      "Key": "MAP_SessionPreview_Slot_TT",
+      "Text": "会话的随机槽位，0到99。"
+    },
+    {
+      "Key": "MAP_SessionPreview_Roll",
+      "Text": "滚动"
+    },
+    {
+      "Key": "MAP_SessionPreview_Roll_TT",
+      "Text": "抽取一个随机槽位，如同游戏在会话开始时所做的那样。"
+    },
+    {
+      "Key": "MAP_SessionPreview_Refresh",
+      "Text": "刷新"
+    },
+    {
+      "Key": "MAP_SessionPreview_Refresh_TT",
+      "Text": "在参数编辑器中编辑完它们之后，再次读取RandomAppearParam和LotResultSmallBaseAndSpot。"
+    },
+    {
+      "Key": "MAP_SessionPreview_Maps_Header",
+      "Text": "地图变体"
+    },
+    {
+      "Key": "MAP_SessionPreview_Maps_Header_TT",
+      "Text": "已加载且包含具有 Variation 的地图对象的地图。Variation 为 -1 的地图对象会在每个会话中放置；否则仅在地图变体等于该值时放置。"
+    },
+    {
+      "Key": "MAP_SessionPreview_No_Variations",
+      "Text": "没有加载的地图包含具有变化的地图对象。"
+    },
+    {
+      "Key": "MAP_SessionPreview_Column_Map",
+      "Text": "地图"
+    },
+    {
+      "Key": "MAP_SessionPreview_Column_Variation",
+      "Text": "变体"
+    },
+    {
+      "Key": "MAP_SessionPreview_Column_Placed",
+      "Text": "放置"
+    },
+    {
+      "Key": "MAP_SessionPreview_Any",
+      "Text": "任意"
+    },
+    {
+      "Key": "MAP_SessionPreview_Value",
+      "Text": "{0}（{1}个地图对象）"
+    },
+    {
+      "Key": "MAP_SessionPreview_Value_Lots",
+      "Text": "{0}（{1}个地图对象，由{2}批结果选中）"
+    },
+    {
+      "Key": "MAP_SessionPreview_Variation_TT",
+      "Text": "预览中的地图变化。\n\n小型基地：Variation ID a LotResultSmallBaseAndSpot行给出了该基地的信息。夜王竞技场（m16、m18、m19）：探险目标，当会话标志设置时，m16_00和m19_00中增加10。在这两张地图上，一个资产在Variation上也有10的计数。"
+    },
+    {
+      "Key": "MAP_SessionPreview_Not_Placed_TT",
+      "Text": "未放置在“会话预览”的会话中。"
+    },
+    {
+      "Key": "MAP_SmallBase_Header",
+      "Text": "小型基地"
+    },
+    {
+      "Key": "MAP_SmallBase_Header_TT",
+      "Text": "地图图案在此区域附着的小基础（LotResultSmallBaseAndSpot行，其附着点具有此实体ID），以及每个基础的变化情况以及有多少种图案。"
+    },
+    {
+      "Key": "MAP_SmallBase_Entry",
+      "Text": "{0}{1}，变体{2}（{3}种模式）"
+    },
+    {
+      "Key": "MAP_SmallBase_Preview",
+      "Text": "预览"
+    },
+    {
+      "Key": "MAP_SmallBase_Preview_TT",
+      "Text": "加载小型基地并在此区域显示它，使用变体{0}的会话预览。仅更改视图：不保存任何内容。"
+    },
+    {
+      "Key": "MAP_SmallBase_Reset",
+      "Text": "重置"
+    },
+    {
+      "Key": "MAP_SmallBase_Reset_TT",
+      "Text": "将小基座放回其原始位置。"
+    },
+    {
+      "Key": "MAP_SmallBase_InPlace_Header",
+      "Text": "小型基地已就位"
+    },
+    {
+      "Key": "MAP_SmallBase_InPlace_Header_TT",
+      "Text": "已加载的小型基地及其显示位置。基地放置在 m60 图块的 SmallBaseAttach 区域，按该区域旋转，并按其 MapDefaultInfoParam 高度偏移降低。这只会在视图中移动地图。"
+    },
+    {
+      "Key": "MAP_SmallBase_At",
+      "Text": "在 {0} 中的 {1}"
+    },
+    {
+      "Key": "MAP_SmallBase_Place_At",
+      "Text": "放置在连接点处..."
+    },
+    {
+      "Key": "MAP_SmallBase_Place_At_TT",
+      "Text": "该附件点将基础放置在其位置，其变体以及有多少个模式。选择其中一个来加载其瓦片并展示基础的位置。"
+    },
+    {
+      "Key": "MAP_SmallBase_Attach_Choice",
+      "Text": "{0}：变体 {1}（{2} 种模式）"
+    },
+    {
+      "Key": "MAP_SmallBase_Not_Loaded",
+      "Text": "地图 {0} 未加载。"
+    },
+    {
+      "Key": "MAP_SmallBase_No_Region",
+      "Text": "在{1}中未找到名为{0}的区域。"
+    },
+    {
+      "Key": "MAP_SmallBase_Bad_Transform",
+      "Text": "区域 {0} 的变换无法读取。"
+    },
+    {
+      "Key": "MAP_SmallBase_Gave_Up",
+      "Text": "放弃将 {0} 放置在 {1}：地图未完成加载。"
+    },
+    {
+      "Key": "MAP_SmallBase_Placed",
+      "Text": "在{2}中的{1}处显示{0}。"
+    },
+    {
+      "Key": "MAP_Pattern_Header",
+      "Text": "地图模式"
+    },
+    {
+      "Key": "MAP_Pattern_Header_TT",
+      "Text": "选择一种地图模式来标记它所使用的加载附件区域以及放置在那里的小型基础与变化。加载m60瓷砖（大型_02瓷砖承载大多数附件区域）以查看它们。"
+    },
+    {
+      "Key": "MAP_Pattern_None",
+      "Text": "无"
+    },
+    {
+      "Key": "MAP_Pattern_Combo_TT",
+      "Text": "要标注其站点的模式。"
+    },
+    {
+      "Key": "MAP_Pattern_Refresh_TT",
+      "Text": "在参数编辑器中编辑后，再次阅读批次结果参数。"
+    },
+    {
+      "Key": "MAP_Pattern_Shifting_Earth_TT",
+      "Text": "该图案的瓷砖是那些最后部分的十位数字为{0}的m60地图。"
+    },
+    {
+      "Key": "MAP_Pattern_Labelled",
+      "Text": "该模式的{1}个站点中有{0}个在已加载的地图中。"
+    },
+    {
+      "Key": "MAP_Pattern_Labelled_TT",
+      "Text": "站点的连接区域位于已加载地图中时，该站点会被标注。"
+    },
+    {
+      "Key": "MAP_Pattern_Show_Labels",
+      "Text": "显示标签"
+    },
+    {
+      "Key": "MAP_Pattern_Show_Labels_TT",
+      "Text": "在图案的每个加载附着区域绘制小基座和变化。"
+    },
+    {
+      "Key": "MAP_Pattern_Label",
+      "Text": "{0}{1} (变量 {2})"
+    },
+    {
+      "Key": "MAP_Pattern_Place_Loaded",
+      "Text": "就地显示基地"
+    },
+    {
+      "Key": "MAP_Pattern_Place_Loaded_TT",
+      "Text": "加载标记站点中的每一个小基地，并在其区域显示每个基地，同时显示其变体的会话预览。"
+    },
+    {
+      "Key": "MAP_Pattern_Base_Twice",
+      "Text": "{0} 在这个模式中出现了多次；它只显示在其第一次出现的位置。"
+    },
+    {
+      "Key": "MAP_Variant_Header",
+      "Text": "选择的变体"
+    },
+    {
+      "Key": "MAP_Variant_Header_TT",
+      "Text": "使所选资产和敌人属于某个变体或随机对。"
+    },
+    {
+      "Key": "MAP_Variant_No_Selection",
+      "Text": "使用“变体”字段选择资产或敌人以执行这些操作。"
+    },
+    {
+      "Key": "MAP_Variant_Value",
+      "Text": "变体"
+    },
+    {
+      "Key": "MAP_Variant_Value_TT",
+      "Text": "动作设置的变化。-1 会将地图对象在每次会话中放置在不同的位置。"
+    },
+    {
+      "Key": "MAP_Variant_Also_Plus10",
+      "Text": "也在变体 + 10 中放置"
+    },
+    {
+      "Key": "MAP_Variant_Also_Plus10_TT",
+      "Text": "m16_00和m19_00中的资源：也设置为在变化+10处放置，因此一个资源同时适用于这两个版本的竞技场。"
+    },
+    {
+      "Key": "MAP_Variant_Set",
+      "Text": "设置变体"
+    },
+    {
+      "Key": "MAP_Variant_Set_TT",
+      "Text": "设置一个撤销步骤中选定的地图对象的{0}变化。"
+    },
+    {
+      "Key": "MAP_Variant_Duplicate",
+      "Text": "复制为变体"
+    },
+    {
+      "Key": "MAP_Variant_Duplicate_TT",
+      "Text": "使用复制工具的设置复制所选的{0}地图对象，并在一次撤销操作中给副本赋予此变化。"
+    },
+    {
+      "Key": "MAP_Variant_Duplicate_History",
+      "Text": "重复了 {0} 个地图对象作为变体 {1}"
+    },
+    {
+      "Key": "MAP_Variant_Random_Row",
+      "Text": "随机出现行"
+    },
+    {
+      "Key": "MAP_Variant_Random_Row_TT",
+      "Text": "第一个所选地图对象获得的 RandomAppearParam 行。第二个获得使用其他槽位的行。"
+    },
+    {
+      "Key": "MAP_Variant_Split_Pair",
+      "Text": "随机配对分割"
+    },
+    {
+      "Key": "MAP_Variant_Split_Pair_TT",
+      "Text": "将第一个选中的地图对象放在一行，第二个放在它的另一半，这样每个会话中恰好有一个会出现。"
+    },
+    {
+      "Key": "MAP_Variant_Split_Needs_Two",
+      "Text": "精确选择两个地图对象，通过随机一对进行分割。"
+    },
+    {
+      "Key": "MAP_Variant_Random_Missing",
+      "Text": "RandomAppearParam 中没有行 {0}。"
+    },
+    {
+      "Key": "MAP_Variant_Random_No_Complement",
+      "Text": "没有随机出现参数行与槽位行{0}完全匹配。请在参数编辑器中创建一个使用补充行的方法。"
+    },
+    {
+      "Key": "MAP_Options_ListFilter_MenuList_Header",
+      "Text": "地图列表筛选器"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry",
+      "Text": "添加光之图鉴条目"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_TT",
+      "Text": "为这部分添加一个光之图鉴条目，使其由模型在此图鉴中拥有的光照贴图之一进行照明。只能选择已存在的光照贴图：Smithbox无法烘焙新的光照贴图。"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_File",
+      "Text": "文件"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Reading",
+      "Text": "正在读取地图的光照贴图..."
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_None",
+      "Text": "{0} 在 {1} 中没有 atlas 光照贴图（烘焙 {2}），因此条目将没有任何光源来照亮部件。如果模型在此光照贴图中有自己的光照贴图，其部件已经共享该光照贴图，无需创建条目。"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Close",
+      "Text": "关闭"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Atlas",
+      "Text": "阿特拉斯"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Atlas_TT",
+      "Text": "此模型在此地图中的地图光照贴图。"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Region",
+      "Text": "区域"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Region_TT",
+      "Text": "新条目使用的地图部分。复制另一部分的区域会为这部分提供该区域的烘焙光和阴影。之后可以在条目的属性中更改该区域。"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Whole",
+      "Text": "完整纹理"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Region_Of",
+      "Text": "{0}（偏移量{1}，缩放比例{2}）"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Existing",
+      "Text": "此部分在{0}中已经有一个条目。游戏每个部分使用一个条目。"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Apply",
+      "Text": "添加"
+    },
+    {
+      "Key": "MAP_LightAtlas_Add_Entry_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "MAP_List_Variation_Filter",
+      "Text": "变体筛选器"
+    },
+    {
+      "Key": "MAP_List_Pin",
+      "Text": "固定"
+    },
+    {
+      "Key": "MAP_List_Pin_Maps",
+      "Text": "固定({0})"
+    },
+    {
+      "Key": "MAP_List_Pin_TT",
+      "Text": "在地图未加载时，将其保留在固定部分，位于未加载地图之上。"
+    },
+    {
+      "Key": "MAP_List_Unpin",
+      "Text": "取消固定"
+    },
+    {
+      "Key": "MAP_List_Unpin_Maps",
+      "Text": "取消固定({0})"
+    },
+    {
+      "Key": "MAP_List_Clear_Pins",
+      "Text": "全部取消固定"
+    },
+    {
+      "Key": "MAP_List_Clear_Pins_TT",
+      "Text": "取消固定每个地图。"
+    },
+    {
+      "Key": "MAP_List_Pins_Read_Failed",
+      "Text": "无法从 {0} 读取固定的地图。"
+    },
+    {
+      "Key": "MAP_List_Pins_Write_Failed",
+      "Text": "无法将固定的地图保存到 {0}。"
+    },
+    {
+      "Key": "MAP_Universe_Log_Save_While_Loading",
+      "Text": "{0} 仍在加载中，因此尚未保存。加载完成后保存。"
+    },
+    {
+      "Key": "MAP_Universe_Log_Unload_While_Loading",
+      "Text": "{0} 仍在加载中，因此保持加载状态。加载完成后卸载它。"
+    },
+    {
+      "Key": "MAP_Universe_Log_Close_View_While_Loading",
+      "Text": "此视图仍在加载地图，因此保持打开状态。加载完成后关闭它。"
+    },
+    {
+      "Key": "MAP_Universe_Log_Edit_While_Loading",
+      "Text": "地图正在加载中，因此编辑、撤销和重做操作将暂停，直到加载完成。"
+    },
+    {
+      "Key": "MAP_List_Wait_For_Load_TT",
+      "Text": "地图正在加载时不可用。"
+    },
+    {
+      "Key": "MAP_MapList_GearMenu_MapDataView_Toggle",
+      "Text": "显示地图数据"
+    },
+    {
+      "Key": "MAP_MapList_GearMenu_MapDataView_Toggle_TT_OFF",
+      "Text": "关闭地图数据窗口。"
+    },
+    {
+      "Key": "MAP_MapList_GearMenu_MapDataView_Toggle_TT_ON",
+      "Text": "打开地图数据窗口，该窗口列出所选地图的 MSB 数据。它会在视口旁边以标签页的形式打开。"
+    },
+    {
+      "Key": "MAP_MapList_GearMenu_BtlVariant_Toggle",
+      "Text": "显示 BTL 变体"
+    },
+    {
+      "Key": "MAP_MapList_GearMenu_ChaliceDungeon_Toggle",
+      "Text": "显示圣杯地牢"
+    },
+    {
+      "Key": "MAP_MapList_GearMenu_ChaliceDungeon_Toggle_TT",
+      "Text": "在地图列表中切换显示圣杯地牢地图。"
+    },
+    {
+      "Key": "MAP_MapList_GearMenu_AssetPrefabs_Toggle",
+      "Text": "显示资源预制件"
+    },
+    {
+      "Key": "MAP_MapList_GearMenu_AssetPrefabs_Toggle_TT",
+      "Text": "在地图列表中切换资源 MSB 的显示。"
+    },
+    {
+      "Key": "MAP_MapList_GearMenu_MapInformation_Toggle",
+      "Text": "显示地图信息"
+    },
+    {
+      "Key": "MAP_MapList_GearMenu_TileOutlines",
+      "Text": "瓦片轮廓"
+    },
+    {
+      "Key": "MAP_MapList_GearMenu_TileOutlines_Toggle",
+      "Text": "显示瓦片轮廓"
+    },
+    {
+      "Key": "MAP_MapList_GearMenu_ForbiddenRegions",
+      "Text": "禁区"
+    },
+    {
+      "Key": "MAP_MapList_GearMenu_ForbiddenRegions_Toggle",
+      "Text": "显示禁区"
+    }
+  ]
+}

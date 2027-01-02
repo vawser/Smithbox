@@ -48,7 +48,14 @@
       "Key": "PROJECT_Enum_ProjectType_NR",
       "Text": "艾尔登法环：黑夜君临"
     },
-
+    {
+      "Key": "PROJECT_Enum_ProjectType_DB_NT",
+      "Text": "The Duskbloods：网络测试"
+    },
+    {
+      "Key": "PROJECT_Enum_ProjectType_DB",
+      "Text": "黑暗之魂"
+    },
     {
       "Key": "PROJECT_Enum_ProjectAliasType_None",
       "Text": "无"
@@ -104,6 +111,22 @@
     {
       "Key": "PROJECT_Enum_ProjectAliasType_Time_Acts",
       "Text": "时间动作"
+    },
+    {
+      "Key": "PROJECT_Enum_ProjectAliasType_Animations",
+      "Text": "动画"
+    },
+    {
+      "Key": "PROJECT_Enum_ProjectAliasType_Events",
+      "Text": "事件"
+    },
+    {
+      "Key": "PROJECT_Enum_ProjectAliasType_Esd_Files",
+      "Text": "ESD 文件"
+    },
+    {
+      "Key": "PROJECT_Enum_ProjectAliasType_Esd_Machines",
+      "Text": "ESD 机器"
     }
   ]
 }

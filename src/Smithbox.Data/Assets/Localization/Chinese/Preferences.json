@@ -13,6 +13,10 @@
       "Text": "日志记录器"
     },
     {
+      "Key": "PREF_Category_MCP_Server",
+      "Text": "MCP 服务器（AI 助手）"
+    },
+    {
       "Key": "PREF_Category_Automatic_Save",
       "Text": "自动保存"
     },
@@ -27,6 +31,14 @@
     {
       "Key": "PREF_Category_UI_Fonts",
       "Text": "字体"
+    },
+    {
+      "Key": "PREF_Category_UI_Editor_Presentation",
+      "Text": "编辑演示文稿"
+    },
+    {
+      "Key": "PREF_Category_UI_Editor_Rail",
+      "Text": "编辑导轨"
     },
     {
       "Key": "PREF_Category_UI_Theme",
@@ -55,6 +67,10 @@
     {
       "Key": "PREF_Category_Viewport_Filter_Presets",
       "Text": "滤镜预设"
+    },
+    {
+      "Key": "PREF_Category_Viewport_Resource_Loading",
+      "Text": "资源加载"
     },
     {
       "Key": "PREF_Category_MapEditor_General",

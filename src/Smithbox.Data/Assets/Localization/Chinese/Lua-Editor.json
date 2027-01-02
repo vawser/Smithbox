@@ -1,0 +1,2036 @@
+{
+  "Entries": [
+    {
+      "Key": "LUA_Editor_Stub",
+      "Text": "Lua 编辑器"
+    },
+    {
+      "Key": "LUA_Window_Files",
+      "Text": "文件"
+    },
+    {
+      "Key": "LUA_Window_Script",
+      "Text": "脚本"
+    },
+    {
+      "Key": "LUA_Window_Battle",
+      "Text": "AI 模拟"
+    },
+    {
+      "Key": "LUA_Window_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "LUA_Battle_Header",
+      "Text": "战斗目标"
+    },
+    {
+      "Key": "LUA_Battle_Header_TT",
+      "Text": "所选战斗目标的作用。设定情境，查看每个行动被选择的机会，然后点击某个行动以观看其角色动画。"
+    },
+    {
+      "Key": "LUA_Battle_Why_Invalid",
+      "Text": "脚本存在语法错误。修复后查看其战斗目标。"
+    },
+    {
+      "Key": "LUA_Battle_Why_No_Activate",
+      "Text": "不是战斗目标：脚本没有 Goal.Activate。"
+    },
+    {
+      "Key": "LUA_Battle_Why_No_Battle_Activate",
+      "Text": "不是战斗目标：无目标。在脚本中调用Common_Battle_Activate(ai, goal, weights, funcs, after[, params])进行激活。"
+    },
+    {
+      "Key": "LUA_Battle_Why_No_Acts",
+      "Text": "不是战斗目标：没有行为被注册到REGIST_FUNC。"
+    },
+    {
+      "Key": "LUA_Battle_Why_No_Table",
+      "Text": "此战斗目标没有此类行为表。"
+    },
+    {
+      "Key": "LUA_Battle_Kind_Odds",
+      "Text": "（概率链）"
+    },
+    {
+      "Key": "LUA_Battle_Kind_Odds_TT",
+      "Text": "激活选择动作本身：它将每个动作的概率存储在一个本地变量中，进行投掷，然后执行投掷落在“如果投掷 <= w1 ... elseif 投掷 <= w1 + w2 ...”中的第一个分支。每个分支显示为一个动作，其概率占总概率的比例即为其机会。"
+    },
+    {
+      "Key": "LUA_Battle_Kind_Direct",
+      "Text": "（直接）"
+    },
+    {
+      "Key": "LUA_Battle_Kind_Direct_TT",
+      "Text": "激活功能会根据其自身条件和投掷结果自动添加子目标，而不是从行为表中选择。它显示为一项行为“激活”，其步骤就是该行为在设定情境下所执行的操作。可以在那里设置其投掷结果以尝试其其他分支。"
+    },
+    {
+      "Key": "LUA_Battle_Table_Battle",
+      "Text": "战斗"
+    },
+    {
+      "Key": "LUA_Battle_Table_Battle_TT",
+      "Text": "该行为从（Common_Battle_Activate）中选取激活项。"
+    },
+    {
+      "Key": "LUA_Battle_Table_Called_TT",
+      "Text": "行为 {0} 来自（Common_Battle_Activate）。激活在某些分支中调用它，并在其他分支中执行自己的子目标。"
+    },
+    {
+      "Key": "LUA_Battle_Table_Kengeki",
+      "Text": "肯格基"
+    },
+    {
+      "Key": "LUA_Battle_Table_Kengeki_TT",
+      "Text": "Goal.Kengeki_Activate 从中选择的弹反交换行动（Common_Kengeki_Activate）。Activate 会先运行它：当角色具有 Kengeki SpEffect（来自 ReturnKengekiSpecialEffect）时，会选择其中一个行动并跳过普通行动。在情境中设置该 SpEffect 即可查看权重。"
+    },
+    {
+      "Key": "LUA_Battle_Character_Header",
+      "Text": "角色"
+    },
+    {
+      "Key": "LUA_Battle_Character_Header_TT",
+      "Text": "该角色是战斗目标的运行基础，也是它攻击的目标，在视口窗口中显示。本次会话中按绑定器记忆。"
+    },
+    {
+      "Key": "LUA_Battle_Character_Self",
+      "Text": "角色"
+    },
+    {
+      "Key": "LUA_Battle_Character_Target",
+      "Text": "目标"
+    },
+    {
+      "Key": "LUA_Battle_Character_Target_TT",
+      "Text": "AI 战斗的角色（TARGET_ENE_0）。行动方式为走向它、转身面对它然后攻击它。如果没有这个角色，一个看不见的目标会位于下方的距离和方位上。"
+    },
+    {
+      "Key": "LUA_Battle_Character_None",
+      "Text": "（选择角色）"
+    },
+    {
+      "Key": "LUA_Battle_Target_None",
+      "Text": "（无：一个看不见的目标）"
+    },
+    {
+      "Key": "LUA_Battle_Character_Filter",
+      "Text": "筛选（字符码或名称）"
+    },
+    {
+      "Key": "LUA_Battle_Target_Distance",
+      "Text": "距离"
+    },
+    {
+      "Key": "LUA_Battle_Target_Bearing",
+      "Text": "方位"
+    },
+    {
+      "Key": "LUA_Battle_Target_Bearing_TT",
+      "Text": "目标位置以度数从角色前方计算（从正方向到左侧），以角色起始位置为基准。"
+    },
+    {
+      "Key": "LUA_Battle_Reset_Positions",
+      "Text": "重置位置"
+    },
+    {
+      "Key": "LUA_Battle_Reset_Positions_TT",
+      "Text": "将角色返回到起始位置，并将目标移动到设定的距离和方位。"
+    },
+    {
+      "Key": "LUA_Battle_Gizmo_Hint",
+      "Text": "使用视口的平移 Gizmo 移动目标。"
+    },
+    {
+      "Key": "LUA_Simulation_Play",
+      "Text": "播放"
+    },
+    {
+      "Key": "LUA_Simulation_Stop",
+      "Text": "停止"
+    },
+    {
+      "Key": "LUA_Simulation_Toggle_TT",
+      "Text": "执行：按照游戏的方式运行目标。Goal.Activate根据重量随机选择一个动作，该动作开始执行（其子目标，然后是后续函数），当执行完成后，目标会恢复到当前状态。到达目标的距离和冷却时间来自场景，因此你可以在目标运行时使用操纵器移动目标。停止：返回闲置状态。"
+    },
+    {
+      "Key": "LUA_Simulation_Now",
+      "Text": "正在播放行动 {0}（以 {1} % 的概率选中）"
+    },
+    {
+      "Key": "LUA_Simulation_Now_None",
+      "Text": "播放行为：无"
+    },
+    {
+      "Key": "LUA_Simulation_History",
+      "Text": "之前：{0}"
+    },
+    {
+      "Key": "LUA_Simulation_No_Weight",
+      "Text": "在这种情况下，没有任何行为具有影响力。等待，然后再次尝试。"
+    },
+    {
+      "Key": "LUA_Situation_Live",
+      "Text": "（实时）"
+    },
+    {
+      "Key": "LUA_Situation_Live_TT",
+      "Text": "当模拟运行时，这些数据来自场景：到目标的距离，或者动画是否在冷却期内播放。"
+    },
+    {
+      "Key": "LUA_Battle_Situation_Header",
+      "Text": "情况"
+    },
+    {
+      "Key": "LUA_Battle_Situation_Header_TT",
+      "Text": "Goal.Activate从游戏中读取的条件，每个条件都作为独立输入：数字（距离、生命值变化率、随机投掷）、复选框（在目标前面、有特殊效果、动画仍在冷却中）以及选择项（团队角色）。更改这些条件以查看AI会选择哪些行为。点击名称显示脚本在哪里读取它。"
+    },
+    {
+      "Key": "LUA_Situation_Filter",
+      "Text": "筛选输入"
+    },
+    {
+      "Key": "LUA_Situation_Reset",
+      "Text": "重置"
+    },
+    {
+      "Key": "LUA_Situation_Reset_TT",
+      "Text": "将所有输入重置为其起始值。"
+    },
+    {
+      "Key": "LUA_Situation_No_Inputs",
+      "Text": "Goal.Activate的条件从游戏中读取了什么信息，因此权重始终不变。"
+    },
+    {
+      "Key": "LUA_Situation_Input_TT",
+      "Text": "{0}\n点击第{1}行以在脚本中显示它。"
+    },
+    {
+      "Key": "LUA_Situation_Other",
+      "Text": "（其他）"
+    },
+    {
+      "Key": "LUA_Situation_Cooldown",
+      "Text": "在过去{1}秒内使用了动画{0}"
+    },
+    {
+      "Key": "LUA_Situation_Cooldown_Act",
+      "Text": "在最后 {1} 秒内执行行动 {0}"
+    },
+    {
+      "Key": "LUA_Battle_Why_No_Ezop_Table",
+      "Text": "不是战斗目标：战术功能（TacCtrlFuncArr）没有返回EZOP_MakeActLotTable(...)的权重表。"
+    },
+    {
+      "Key": "LUA_Situation_Set_By",
+      "Text": "权重最后设置于"
+    },
+    {
+      "Key": "LUA_Situation_Undecided",
+      "Text": "无法决定“{0}”（计为错误）"
+    },
+    {
+      "Key": "LUA_Situation_Loop_Skipped",
+      "Text": "跳过了“{0}”循环"
+    },
+    {
+      "Key": "LUA_Battle_Acts_Header",
+      "Text": "行为"
+    },
+    {
+      "Key": "LUA_Battle_Acts_Header_TT",
+      "Text": "每个行动在此情境下被选中的概率（其占总权重的比例），以及它在当前目标距离下执行的操作。单击行动可在角色上播放：其函数会结合情境运行，每个运行的子目标会依次播放（攻击、走向或跑向目标、转身、侧移、后退、等待）。随后角色返回待机状态。双击可显示行动的函数。"
+    },
+    {
+      "Key": "LUA_Battle_Hide_Zero",
+      "Text": "隐藏没有机会的行为"
+    },
+    {
+      "Key": "LUA_Battle_Col_Act",
+      "Text": "行动"
+    },
+    {
+      "Key": "LUA_Battle_Col_Function",
+      "Text": "函数"
+    },
+    {
+      "Key": "LUA_Battle_Col_Chance",
+      "Text": "概率"
+    },
+    {
+      "Key": "LUA_Battle_Col_Does",
+      "Text": "是否"
+    },
+    {
+      "Key": "LUA_Battle_No_Steps",
+      "Text": "此处无内容显示"
+    },
+    {
+      "Key": "LUA_Battle_Step_Line",
+      "Text": "{0}  ({1}, 行 {2})"
+    },
+    {
+      "Key": "LUA_Step_Clip",
+      "Text": "播放 {0}"
+    },
+    {
+      "Key": "LUA_Step_Walk_To",
+      "Text": "行走至 {0} 米"
+    },
+    {
+      "Key": "LUA_Step_Run_To",
+      "Text": "运行到 {0} 米"
+    },
+    {
+      "Key": "LUA_Step_Leave",
+      "Text": "退避到 {0} 米"
+    },
+    {
+      "Key": "LUA_Step_Strafe_Left",
+      "Text": "向左侧移"
+    },
+    {
+      "Key": "LUA_Step_Strafe_Right",
+      "Text": "向右侧移"
+    },
+    {
+      "Key": "LUA_Step_Turn",
+      "Text": "转向面对（角度在 {0} 度内）"
+    },
+    {
+      "Key": "LUA_Step_Wait",
+      "Text": "等待 {0} 秒"
+    },
+    {
+      "Key": "LUA_Battle_Act",
+      "Text": "行动 {0}：{1}"
+    },
+    {
+      "Key": "LUA_Battle_Weight",
+      "Text": "重量 {0}"
+    },
+    {
+      "Key": "LUA_Battle_Cooldown",
+      "Text": "冷却时间：动画 {0}，{1} 秒"
+    },
+    {
+      "Key": "LUA_Battle_Act_Click_TT",
+      "Text": "点击：在角色上执行行为。双击：显示其功能。"
+    },
+    {
+      "Key": "LUA_Viewer_No_Character",
+      "Text": "请先选择角色。"
+    },
+    {
+      "Key": "LUA_Viewer_Act_Nothing",
+      "Text": "在这种情况中，行动{0}观众无法展示其效果（其子目标位于不运行的分支上，或者观众不知道）。"
+    },
+    {
+      "Key": "LUA_Viewer_Playing_Step",
+      "Text": "现在：{0}（行 {1}）"
+    },
+    {
+      "Key": "LUA_Viewer_Playing_Step_None",
+      "Text": "现在：无"
+    },
+    {
+      "Key": "LUA_Viewer_Skipped_Step",
+      "Text": "已跳过 {0}：角色没有动画 {1}"
+    },
+    {
+      "Key": "LUA_Battle_Character_Npc",
+      "Text": "NPC"
+    },
+    {
+      "Key": "LUA_Battle_Character_Npc_TT",
+      "Text": "该NpcParam行是角色运行的路径。其ID设定了模型；其动画偏移（包括自身的和驻留的SpEffects'）决定了播放的片段，而其行为变化ID则决定了其行为参数行。\n选择战斗目标会选中NpcThinkParam行中使用该目标的NpcParam行，否则就是角色的第一行。"
+    },
+    {
+      "Key": "LUA_Battle_Character_Think",
+      "Text": "认为"
+    },
+    {
+      "Key": "LUA_Battle_Character_Think_TT",
+      "Text": "目标从中读取 ai:GetExcelParam(AI_EXCEL_THINK_PARAM_TYPE__field) 值的 NpcThinkParam 行（thinkAttr_doAdmirer、caravanRole、weaponOnAnimId 等）。\n可选择任意行：其 battleGoalID 会被忽略，因为所选脚本就是正在模拟的战斗目标。运行此目标的行会被标记。"
+    },
+    {
+      "Key": "LUA_Battle_Think_Automatic",
+      "Text": "自动"
+    },
+    {
+      "Key": "LUA_Battle_Think_Automatic_Row",
+      "Text": "自动：{0}"
+    },
+    {
+      "Key": "LUA_Battle_Think_Automatic_TT",
+      "Text": "NPC自己的行：其NpcParam ID的NpcThinkParam行，或者实现此战斗目标的第一行"
+    },
+    {
+      "Key": "LUA_Battle_Think_Filter",
+      "Text": "按 ID 或名称筛选"
+    },
+    {
+      "Key": "LUA_Battle_Think_Uses_Goal",
+      "Text": "（这个目标）"
+    },
+    {
+      "Key": "LUA_Battle_Team_Role",
+      "Text": "团队角色"
+    },
+    {
+      "Key": "LUA_Battle_Team_Role_TT",
+      "Text": "ai:GetTeamOrder(ORDER_TYPE_Role)的结果：该角色在其团队中的角色，由游戏的团队AI分配。\n大多数战斗目标（ER的570次角色检查）仅使用它们的攻击权重来攻击敌人。当设置thinkAttr_doAdmirer时，一个包围者（ROLE_TYPE_Torimaki）会围绕目标移动，而一个旁观者（ROLE_TYPE_Kankyaku）则退后。"
+    },
+    {
+      "Key": "LUA_Battle_Team_Role_Attacker",
+      "Text": "攻击者（单独作战）"
+    },
+    {
+      "Key": "LUA_Battle_Team_Role_Attacker_TT",
+      "Text": "该角色是团队的攻击型角色（ROLE_TYPE_Attack），就像单独的敌人一样，因此它使用其攻击行为"
+    },
+    {
+      "Key": "LUA_Battle_Team_Role_Rotating",
+      "Text": "旋转（一组中的一项）"
+    },
+    {
+      "Key": "LUA_Battle_Team_Role_Rotating_TT",
+      "Text": "这个角色轮流作为一组一起对抗同一个目标：先攻击者，然后是一个围绕目标移动的角色（ROLE_TYPE_Torimaki），以此类推"
+    },
+    {
+      "Key": "LUA_Battle_Team_Role_Manual",
+      "Text": "手动（情境输入）"
+    },
+    {
+      "Key": "LUA_Battle_Team_Role_Manual_TT",
+      "Text": "该角色来自情境的GetTeamOrder输入，由您设置"
+    },
+    {
+      "Key": "LUA_Battle_Team_Attack_Time",
+      "Text": "攻击 %.1f 秒"
+    },
+    {
+      "Key": "LUA_Battle_Team_Attack_Time_TT",
+      "Text": "作为攻击者时，每回合持续的时间"
+    },
+    {
+      "Key": "LUA_Battle_Team_Surround_Time",
+      "Text": "包围 %.1f 秒"
+    },
+    {
+      "Key": "LUA_Battle_Team_Surround_Time_TT",
+      "Text": "作为包围者，每回合持续的时间（0：始终为攻击者）"
+    },
+    {
+      "Key": "LUA_Battle_Team_Now_Attacking",
+      "Text": "现在：攻击"
+    },
+    {
+      "Key": "LUA_Battle_Team_Now_Surrounding",
+      "Text": "现在：周围"
+    },
+    {
+      "Key": "LUA_Battle_Team_Now",
+      "Text": "{0}，距下一轮还有 {1} 秒"
+    },
+    {
+      "Key": "LUA_Battle_Limit_To_Character",
+      "Text": "仅 {0}"
+    },
+    {
+      "Key": "LUA_Battle_Limit_To_Character_TT",
+      "Text": "仅列出战斗脚本文件名中指定的角色{0}的行及其模型变体{1}到{2}，以便在不列出其他所有敌人的情况下进行切换。\n此设置适用于NPC和Think列表。一行通过其ID来确定属于哪个角色（43000000是c4300的，43010000是c4301的）。"
+    },
+    {
+      "Key": "LUA_Battle_Npc_Filter",
+      "Text": "按ID、名称、字符ID或别名进行过滤"
+    },
+    {
+      "Key": "LUA_Battle_Npc_Model_Only",
+      "Text": "{0}（无 NpcParam 行）"
+    },
+    {
+      "Key": "LUA_Npc_Model",
+      "Text": "模型：{0} {1}"
+    },
+    {
+      "Key": "LUA_Npc_No_Offsets",
+      "Text": "动画偏移：无"
+    },
+    {
+      "Key": "LUA_Npc_Offsets",
+      "Text": "动画偏移：{0}"
+    },
+    {
+      "Key": "LUA_Npc_Offsets_TT",
+      "Text": "每个剪辑按其 ID 加上角色具有对应剪辑的首个偏移播放，否则按其自身 ID 播放。\n会先尝试常驻 SpEffect 的偏移，再尝试该行的 animIdOffset2 和 animIdOffset。"
+    },
+    {
+      "Key": "LUA_Npc_Offset_SpEffect",
+      "Text": "SpEffect {0}, {1}"
+    },
+    {
+      "Key": "LUA_Npc_Offset_Field",
+      "Text": "{0}"
+    },
+    {
+      "Key": "LUA_Npc_Variation",
+      "Text": "行为变异：{0}"
+    },
+    {
+      "Key": "LUA_Npc_Swaps",
+      "Text": "换入：{0}"
+    },
+    {
+      "Key": "LUA_Npc_Swaps_TT",
+      "Text": "NpcParam normalChangeModelId 显示另一个模型，normalChangeAnimChrId 播放另一个角色的动画（以及 TAE），normalChangeTexChrId 使用另一个角色的纹理。\n仅当纹理未加载时，交换后的纹理才会显示其名称与模型材质相匹配的位置。"
+    },
+    {
+      "Key": "LUA_Npc_Swap_Model",
+      "Text": "模型 {0} {1}"
+    },
+    {
+      "Key": "LUA_Npc_Swap_Animations",
+      "Text": "{0}的动画效果"
+    },
+    {
+      "Key": "LUA_Npc_Swap_Textures",
+      "Text": "{0} 的纹理"
+    },
+    {
+      "Key": "LUA_Npc_Masks",
+      "Text": "显示的模型面具：{0}"
+    },
+    {
+      "Key": "LUA_Npc_Masks_TT",
+      "Text": "NpcParam modelDispMask0..31：显示的掩码组（1）。其余的被隐藏，没有组的网格总是显示出来。\n播放剪辑的DrawMask事件会将其从初始状态改变，而HideMask和ShowMask事件会在其持续期间改变其状态。"
+    },
+    {
+      "Key": "LUA_Npc_Turn",
+      "Text": "旋转速度：{0} 度/秒"
+    },
+    {
+      "Key": "LUA_Npc_No_Turn",
+      "Text": "转向速度：无（立即面向目标）"
+    },
+    {
+      "Key": "LUA_Npc_Turn_TT",
+      "Text": "NpcParam turnVellocity：角色在行走、奔跑、横移、后退或瞬间转身时，转向目标的速度，无需转向缓冲。\n在攻击剪辑期间，只有在剪辑的SetTurnSpeed事件处于激活状态时，它才会转动，以该状态的速度转动（负速度会使用此值）。没有这些事件的剪辑在开始时就会面对目标。"
+    },
+    {
+      "Key": "LUA_Viewer_Turning",
+      "Text": "· 以 {0} 度/秒的速度转动 ({1})"
+    },
+    {
+      "Key": "LUA_Turn_Source_Npc",
+      "Text": "转向Vellocity"
+    },
+    {
+      "Key": "LUA_Turn_Source_Tae",
+      "Text": "设置转向速度"
+    },
+    {
+      "Key": "LUA_Npc_Hit_Radius",
+      "Text": "地图碰撞半径：{0} 米"
+    },
+    {
+      "Key": "LUA_Npc_Hit_Radius_TT",
+      "Text": "NpcParam hitRadius：是ai:GetMapHitRadius(TARGET_SELF)的结果。脚本会在Goal.Activate以及动作函数中将其从它们的动作距离中减去（5 - 半径）。"
+    },
+    {
+      "Key": "LUA_Npc_Resident",
+      "Text": "居民特效：{0}"
+    },
+    {
+      "Key": "LUA_Npc_Resident_TT",
+      "Text": "对于这些项，ai:HasSpecialEffectId(TARGET_SELF, id) 为 true（NpcParam spEffectID0..31）。其他 SpEffect 需自行设置；事件和 TAE 会应用它们。"
+    },
+    {
+      "Key": "LUA_Situation_From_Npc",
+      "Text": "(NPC)"
+    },
+    {
+      "Key": "LUA_Situation_From_Npc_TT",
+      "Text": "由角色回答：是NpcParam或NpcThinkParam行，或者是其TAE应用的SpEffect（参见时间动作）"
+    },
+    {
+      "Key": "LUA_TAE_SpEffect",
+      "Text": "应用 SpEffect {0}，{1}"
+    },
+    {
+      "Key": "LUA_TAE_SpEffect_Endurance",
+      "Text": "持续至事件结束，之后再持续 {0} 秒"
+    },
+    {
+      "Key": "LUA_TAE_SpEffect_Permanent",
+      "Text": "直到模拟被重置（精力效果低于0）"
+    },
+    {
+      "Key": "LUA_TAE_SpEffects_On",
+      "Text": "对 {0} 的特效影响："
+    },
+    {
+      "Key": "LUA_TAE_SpEffects_On_TT",
+      "Text": "在TAE的AddSpEffect事件期间应用：在事件持续期间生效，然后针对SpEffect的effectEndurance。\n战斗目标的HasSpecialEffectId(TARGET_SELF, id)为true，因此当它们处于活动状态时，下一个行动会被选择。"
+    },
+    {
+      "Key": "LUA_Interrupt_Header",
+      "Text": "中断"
+    },
+    {
+      "Key": "LUA_Interrupt_Header_TT",
+      "Text": "目标。中断：在行动中途发生某事时，目标所执行的操作。\n当角色的TAE施加了目标观察到的SpEffect时，它会自动运行（INTERUPT_ActivateSpecialEffect）。手动触发其他操作。\n如果返回true，则停止该操作，改为排队播放其他内容，并且模拟会在该内容播放后再次开始。"
+    },
+    {
+      "Key": "LUA_Interrupt_None",
+      "Text": "此目标没有中断"
+    },
+    {
+      "Key": "LUA_Interrupt_Line_TT",
+      "Text": "在脚本中显示目标。中断。"
+    },
+    {
+      "Key": "LUA_Interrupt_Fire",
+      "Text": "触发："
+    },
+    {
+      "Key": "LUA_Interrupt_Fire_TT",
+      "Text": "像INTERUPT_{0}发生一样运行中断（在第{1}行进行测试）"
+    },
+    {
+      "Key": "LUA_Interrupt_Fire_Button",
+      "Text": "火"
+    },
+    {
+      "Key": "LUA_Interrupt_Fire_SpEffect_TT",
+      "Text": "像刚刚应用了SpEffect {0}那样运行中断（INTERUPT_ActivateSpecialEffect）"
+    },
+    {
+      "Key": "LUA_Interrupt_Col_SpEffect",
+      "Text": "Sp效应"
+    },
+    {
+      "Key": "LUA_Interrupt_Col_On",
+      "Text": "在...上观察到"
+    },
+    {
+      "Key": "LUA_Interrupt_Col_Reacts",
+      "Text": "已测试"
+    },
+    {
+      "Key": "LUA_Interrupt_On_Self",
+      "Text": "自我"
+    },
+    {
+      "Key": "LUA_Interrupt_On_Target",
+      "Text": "目标"
+    },
+    {
+      "Key": "LUA_Interrupt_Not_Observed",
+      "Text": "未观察到"
+    },
+    {
+      "Key": "LUA_Interrupt_Yes",
+      "Text": "是的"
+    },
+    {
+      "Key": "LUA_Interrupt_None_Fired",
+      "Text": "尚未触发中断"
+    },
+    {
+      "Key": "LUA_Interrupt_Fired",
+      "Text": "已触发"
+    },
+    {
+      "Key": "LUA_Interrupt_Auto",
+      "Text": "由TAE提供"
+    },
+    {
+      "Key": "LUA_Interrupt_Manual",
+      "Text": "手工制作"
+    },
+    {
+      "Key": "LUA_Interrupt_Not_Taken",
+      "Text": "未被占用（行为持续）"
+    },
+    {
+      "Key": "LUA_Interrupt_Taken_Steps",
+      "Text": "已执行：{0}"
+    },
+    {
+      "Key": "LUA_Interrupt_Taken_Stop",
+      "Text": "已占用：该行为停止了"
+    },
+    {
+      "Key": "LUA_Interrupt_Calls",
+      "Text": "调用 {0}"
+    },
+    {
+      "Key": "LUA_Interrupt_Replans",
+      "Text": "（重新规划）"
+    },
+    {
+      "Key": "LUA_Interrupt_Line",
+      "Text": "{0}s  {1}（{2}）：{3}"
+    },
+    {
+      "Key": "LUA_Simulation_Interrupted",
+      "Text": "该行为被中断了（Goal.Interrupt 中断了它）"
+    },
+    {
+      "Key": "LUA_TAE_Header",
+      "Text": "时间动作"
+    },
+    {
+      "Key": "LUA_TAE_Header_TT",
+      "Text": "角色正在播放的TAE事件，随之进行了移动。\n效果事件在其虚拟物体上触发其FFX；子弹事件通过角色的BehaviorParam向目标发射其子弹行。\n时间动作编辑器（包括未保存的编辑）中的效果，以及特效编辑器库中的效果。"
+    },
+    {
+      "Key": "LUA_TAE_Show_Effects",
+      "Text": "效果"
+    },
+    {
+      "Key": "LUA_TAE_Show_Effects_TT",
+      "Text": "显示 TAE 事件和子弹生成的效果（需要为项目启用 FX 编辑器）"
+    },
+    {
+      "Key": "LUA_TAE_Show_Bullets",
+      "Text": "子弹"
+    },
+    {
+      "Key": "LUA_TAE_Show_Bullets_TT",
+      "Text": "通过项目编辑器在平坦地面上模拟飞行，向目标发射子弹事件的一排"
+    },
+    {
+      "Key": "LUA_TAE_Log_All",
+      "Text": "记录每个事件"
+    },
+    {
+      "Key": "LUA_TAE_Log_All_TT",
+      "Text": "记录每个触发的事件，而不仅是效果和子弹"
+    },
+    {
+      "Key": "LUA_TAE_Why_No_Editor",
+      "Text": "需要为该项目启用时间动作编辑器才能使用TAE事件"
+    },
+    {
+      "Key": "LUA_TAE_Why_No_Animation",
+      "Text": "在角色的名称中（或它共享的名称中）没有找到{0}的TAE条目"
+    },
+    {
+      "Key": "LUA_TAE_No_Fx_Editor",
+      "Text": "效果需要为该项目启用FX编辑器"
+    },
+    {
+      "Key": "LUA_TAE_Indexing",
+      "Text": "正在为项目效果建立索引..."
+    },
+    {
+      "Key": "LUA_TAE_Preload_Indexing",
+      "Text": "加载效果：索引FX银行（{0}个{1}个绑定器）"
+    },
+    {
+      "Key": "LUA_TAE_Preload_Collecting",
+      "Text": "加载效果：读取角色的TAE（{0}个动画，{1}个效果已找到）"
+    },
+    {
+      "Key": "LUA_TAE_Preload_Building",
+      "Text": "加载效果：{0} 个 {1} 已准备就绪"
+    },
+    {
+      "Key": "LUA_TAE_Preload_Waiting",
+      "Text": "{0}。准备就绪后行动开始。"
+    },
+    {
+      "Key": "LUA_TAE_Preload_TT",
+      "Text": "角色可以触发的每个效果都在行动播放之前准备好：其TAE效果事件的所有动画效果，以及子弹的飞行和命中效果（包括子子弹）。这可以防止效果在首次显示时停滞。\n当角色被选中时开始，当动画源或视口过滤器的效果类型发生变化时也会再次开始。"
+    },
+    {
+      "Key": "LUA_TAE_Nothing_Playing",
+      "Text": "没有片段正在播放"
+    },
+    {
+      "Key": "LUA_TAE_Playing",
+      "Text": "{0} ({1}) {2} / {3} 秒 · {4} 次 {5} 事件触发"
+    },
+    {
+      "Key": "LUA_TAE_Imported",
+      "Text": "{0} 的事件"
+    },
+    {
+      "Key": "LUA_TAE_Counts",
+      "Text": "效果运行：{0} · 子弹飞行：{1}"
+    },
+    {
+      "Key": "LUA_TAE_Counts_Missing",
+      "Text": "{0} 不在 FX 银行中"
+    },
+    {
+      "Key": "LUA_TAE_Counts_Loading",
+      "Text": "{0} 正在加载"
+    },
+    {
+      "Key": "LUA_TAE_Show_Events",
+      "Text": "显示剪辑的事件"
+    },
+    {
+      "Key": "LUA_TAE_Col_Time",
+      "Text": "时间（秒）"
+    },
+    {
+      "Key": "LUA_TAE_Col_Event",
+      "Text": "事件"
+    },
+    {
+      "Key": "LUA_TAE_Col_State",
+      "Text": "状态"
+    },
+    {
+      "Key": "LUA_TAE_State_Running",
+      "Text": "运行"
+    },
+    {
+      "Key": "LUA_TAE_State_Done",
+      "Text": "完成"
+    },
+    {
+      "Key": "LUA_TAE_State_Pending",
+      "Text": "即将到来"
+    },
+    {
+      "Key": "LUA_TAE_Event_Type",
+      "Text": "事件 {0}"
+    },
+    {
+      "Key": "LUA_TAE_Effect_Short",
+      "Text": "《艾尔登法环》{0}"
+    },
+    {
+      "Key": "LUA_TAE_Log",
+      "Text": "已触发事件"
+    },
+    {
+      "Key": "LUA_TAE_Log_TT",
+      "Text": "这些事件在触发时的表现，按最新顺序：场景时间、片段、片段中的时间、事件以及它引发的后果（或为什么没有引发）"
+    },
+    {
+      "Key": "LUA_TAE_Log_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "LUA_TAE_Log_Empty",
+      "Text": "尚未触发任何事件"
+    },
+    {
+      "Key": "LUA_TAE_Log_Line",
+      "Text": "{0} 的 {1} @ {2} 的 {3}：{4}"
+    },
+    {
+      "Key": "LUA_TAE_No_Template",
+      "Text": "此事件类型没有模板"
+    },
+    {
+      "Key": "LUA_TAE_On_Dummy",
+      "Text": "在虚拟多边形上 {0}"
+    },
+    {
+      "Key": "LUA_TAE_On_Body",
+      "Text": "在身体上"
+    },
+    {
+      "Key": "LUA_TAE_Dummy_Missing",
+      "Text": "虚拟多边形 {0} 不在模型中，因此被放置在主体上"
+    },
+    {
+      "Key": "LUA_TAE_Effect",
+      "Text": "FFX {0} {1}，{2}"
+    },
+    {
+      "Key": "LUA_TAE_Effect_Missing",
+      "Text": "（不在FX银行中）"
+    },
+    {
+      "Key": "LUA_TAE_Effect_No_Bank",
+      "Text": "（未显示：FX编辑器未启用）"
+    },
+    {
+      "Key": "LUA_TAE_Life_OneShot",
+      "Text": "一次性运行（运行到结束为止）"
+    },
+    {
+      "Key": "LUA_TAE_Life_Clip",
+      "Text": "直到剪辑结束"
+    },
+    {
+      "Key": "LUA_TAE_Life_Seconds",
+      "Text": "用于 {0}"
+    },
+    {
+      "Key": "LUA_TAE_Read_Failed",
+      "Text": "无法读取{0}的TAE"
+    },
+    {
+      "Key": "LUA_TAE_Bullet",
+      "Text": "行为参数 {0} → 子弹 {1} {2}，飞行了 {3} 颗子弹"
+    },
+    {
+      "Key": "LUA_TAE_Bullet_Failed",
+      "Text": "无法模拟子弹 {0}"
+    },
+    {
+      "Key": "LUA_TAE_Bullet_No_Params",
+      "Text": "没有参数加载：参数未加载"
+    },
+    {
+      "Key": "LUA_TAE_Bullet_No_Judge",
+      "Text": "没有行为：该事件没有BehaviorJudgeID"
+    },
+    {
+      "Key": "LUA_TAE_Bullet_No_Behavior",
+      "Text": "没有行为参数行用于{1}的NpcParam变体的 judge {0}"
+    },
+    {
+      "Key": "LUA_TAE_Bullet_Not_Bullet",
+      "Text": "无子弹：BehaviorParam {0} 不是子弹（refType）"
+    },
+    {
+      "Key": "LUA_TAE_Bullet_No_Row",
+      "Text": "没有子弹：BehaviorParam {0} 指的是 Bullet {1}，但不存在"
+    },
+    {
+      "Key": "LUA_Viewer_Load_Job",
+      "Text": "Lua 编辑器：{0}"
+    },
+    {
+      "Key": "LUA_Viewer_Load_Failed",
+      "Text": "Lua编辑器：无法加载视口中的{0}。"
+    },
+    {
+      "Key": "LUA_Menubar_Save_TT",
+      "Text": "将带有未保存更改的 {0} Lua 绑定文件写入项目。已编辑的脚本将保存为文本（游戏加载文本 Lua），如果开启了“保存时编译”则保存为编译格式。绑定文件的 .luagnl 将被重建，其他所有条目保留原有字节。存在语法错误的脚本不会被保存。"
+    },
+    {
+      "Key": "LUA_Edit_Toggle_Editing",
+      "Text": "编辑脚本"
+    },
+    {
+      "Key": "LUA_Edit_Toggle_Editing_TT",
+      "Text": "在脚本窗口的阅读模式（带语法着色；Ctrl+点击名称跳转到其定义）与编辑模式（带查找和替换的代码编辑器，Ctrl+F）之间切换。离开编辑器时会应用编辑，每次应用的编辑算作一步撤销；在编辑器内，Ctrl+Z 按词撤销。"
+    },
+    {
+      "Key": "LUA_View_Toggle_Tools",
+      "Text": "工具窗口"
+    },
+    {
+      "Key": "LUA_View_Line_Numbers",
+      "Text": "行号"
+    },
+    {
+      "Key": "LUA_View_Users",
+      "Text": "NpcThinkParam 用户"
+    },
+    {
+      "Key": "LUA_View_Users_TT",
+      "Text": "显示那些逻辑ID或战斗目标ID与每个绑定器编号相匹配的NpcThinkParam行，位于绑定器之后。"
+    },
+    {
+      "Key": "LUA_View_Readable_Names",
+      "Text": "可阅读的本地名称"
+    },
+    {
+      "Key": "LUA_View_Readable_Names_TT",
+      "Text": "根据用途命名反编译的局部变量和参数（targetDist、ai、goal、actWeights 等），而不是 f2_local3。适用于更改后反编译的脚本。名称不会改变脚本行为。"
+    },
+    {
+      "Key": "LUA_FileList_Header",
+      "Text": "绑定文件"
+    },
+    {
+      "Key": "LUA_FileList_Header_TT",
+      "Text": "项目的Lua绑定文件（.luabnd），按种类分类。绿色表示该项目拥有自己的副本。"
+    },
+    {
+      "Key": "LUA_FileList_No_Files",
+      "Text": "未找到Lua绑定器。"
+    },
+    {
+      "Key": "LUA_FileList_Kind_Battle",
+      "Text": "战斗目标"
+    },
+    {
+      "Key": "LUA_FileList_Character_TT",
+      "Text": "此战斗目标所属的角色({0})，其目标ID的前四位数字"
+    },
+    {
+      "Key": "LUA_FileList_Kind_Logic",
+      "Text": "逻辑"
+    },
+    {
+      "Key": "LUA_FileList_Kind_Common",
+      "Text": "通用"
+    },
+    {
+      "Key": "LUA_FileList_Kind_Map",
+      "Text": "地图"
+    },
+    {
+      "Key": "LUA_FileList_Kind_Other",
+      "Text": "其他"
+    },
+    {
+      "Key": "LUA_FileList_In_Project_TT",
+      "Text": "该项目拥有自己的一份该文件夹副本。"
+    },
+    {
+      "Key": "LUA_FileList_Users_TT",
+      "Text": "使用此目标 ID（logicId 或 battleGoalID）的 NpcThinkParam 行："
+    },
+    {
+      "Key": "LUA_FileList_Users_More",
+      "Text": "...以及另外 {0} 项"
+    },
+    {
+      "Key": "LUA_Tool_Act_Outline",
+      "Text": "剧情大纲"
+    },
+    {
+      "Key": "LUA_Tool_Battle_Simulation",
+      "Text": "战斗模拟"
+    },
+    {
+      "Key": "LUA_Tool_Viewport_Filters",
+      "Text": "视口筛选器"
+    },
+    {
+      "Key": "LUA_Tool_First_Person",
+      "Text": "第一人称"
+    },
+    {
+      "Key": "LUA_FirstPerson_Hint",
+      "Text": "以第一人称成为目标，并亲自与角色战斗。战斗目标会读取你的距离和朝向，就像使用道具移动的目标一样，你的动作也会按照下面设置的方式传送到目标处。"
+    },
+    {
+      "Key": "LUA_FirstPerson_Walk_Header",
+      "Text": "行走"
+    },
+    {
+      "Key": "LUA_FirstPerson_Walk_Header_TT",
+      "Text": "使用视口移动键和地图编辑器的第一人称按键，在角色站立的平坦地面上行走。目标放置在脚下，面向视线方向，并在以目标行走时隐藏。"
+    },
+    {
+      "Key": "LUA_FirstPerson_State_Walking",
+      "Text": "以目标角色的身份行走。按{0}暂停并释放鼠标。"
+    },
+    {
+      "Key": "LUA_FirstPerson_State_Paused",
+      "Text": "已暂停。在视口中点击恢复，或再次按下 {0} 以退出。"
+    },
+    {
+      "Key": "LUA_FirstPerson_Enter",
+      "Text": "成为目标"
+    },
+    {
+      "Key": "LUA_FirstPerson_Enter_TT",
+      "Text": "将自己置于目标脚下，面向角色，并捕获鼠标。按 {0} 暂停，再按一次离开。"
+    },
+    {
+      "Key": "LUA_FirstPerson_Exit",
+      "Text": "离开第一人称模式"
+    },
+    {
+      "Key": "LUA_FirstPerson_Keys",
+      "Text": "使用视口移动键进行移动。按{0}运行，{1}跳跃，{2}滚动，{3}使用能量；左键攻击，右键（长按）防御；{4}暂停。"
+    },
+    {
+      "Key": "LUA_FirstPerson_Guarding",
+      "Text": "守卫状态：IsTargetGuard 为 true"
+    },
+    {
+      "Key": "LUA_FirstPerson_Not_Guarding",
+      "Text": "未防御：IsTargetGuard 为 false"
+    },
+    {
+      "Key": "LUA_FirstPerson_Target_SpEffects",
+      "Text": "对你产生的SpEffects：{0}"
+    },
+    {
+      "Key": "LUA_FirstPerson_No_Viewport",
+      "Text": "视口未打开"
+    },
+    {
+      "Key": "LUA_FirstPerson_No_Character",
+      "Text": "先选择角色（NPC）。没有可战斗的对象。"
+    },
+    {
+      "Key": "LUA_FirstPerson_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "LUA_FirstPerson_Actions_Header_TT",
+      "Text": "每个操作如何传达给 AI：开始时触发的中断（Goal.Interrupt），以及暂时应用于你的 SpEffect（HasSpecialEffectId(TARGET_ENE_0, id) 可检测到它们，观察 TARGET_ENE_0 上其中一种效果的目标会获得 INTERUPT_ActivateSpecialEffect）。\n翻滚、饮用等操作的 SpEffect ID 来自项目数据，请在此处设置。目标的 Interrupt 所检测的中断类型会被标记。"
+    },
+    {
+      "Key": "LUA_FirstPerson_Col_Action",
+      "Text": "动作"
+    },
+    {
+      "Key": "LUA_FirstPerson_Col_Interrupt",
+      "Text": "中断"
+    },
+    {
+      "Key": "LUA_FirstPerson_Col_SpEffects",
+      "Text": "对你有影响"
+    },
+    {
+      "Key": "LUA_FirstPerson_Col_Duration",
+      "Text": "持续时间"
+    },
+    {
+      "Key": "LUA_FirstPerson_Action_Attack",
+      "Text": "攻击"
+    },
+    {
+      "Key": "LUA_FirstPerson_Action_Attack_TT",
+      "Text": "左键点击。触发其中断（FindAttack：AI会看到你攻击），并且当角色在你前方可触及范围内时也会造成伤害。"
+    },
+    {
+      "Key": "LUA_FirstPerson_Action_Guard",
+      "Text": "守卫"
+    },
+    {
+      "Key": "LUA_FirstPerson_Action_Guard_TT",
+      "Text": "按住右键。按住期间 IsTargetGuard(TARGET_ENE_0) 为 true。开始防御时触发其中断，按住期间其 SpEffect 持续生效。"
+    },
+    {
+      "Key": "LUA_FirstPerson_Action_Estus",
+      "Text": "估计"
+    },
+    {
+      "Key": "LUA_FirstPerson_Action_Estus_TT",
+      "Text": "饮用一个能量药剂瓶。触发其中断效果（使用物品）。"
+    },
+    {
+      "Key": "LUA_FirstPerson_Action_Roll",
+      "Text": "滚动"
+    },
+    {
+      "Key": "LUA_FirstPerson_Action_Roll_TT",
+      "Text": "向移动方向（或面朝方向）翻滚，在下方指定时间内移动下方指定距离。"
+    },
+    {
+      "Key": "LUA_FirstPerson_Action_Jump",
+      "Text": "跳转"
+    },
+    {
+      "Key": "LUA_FirstPerson_Action_Jump_TT",
+      "Text": "跳跃并重新落在地面上。"
+    },
+    {
+      "Key": "LUA_FirstPerson_Duration_TT",
+      "Text": "该动作的效果在您身上持续多久"
+    },
+    {
+      "Key": "LUA_FirstPerson_Duration_Guard_TT",
+      "Text": "释放后，守卫的SpEffects在你身上持续多久？"
+    },
+    {
+      "Key": "LUA_FirstPerson_Attack_Damaged",
+      "Text": "攻击命中范围"
+    },
+    {
+      "Key": "LUA_FirstPerson_Attack_Damaged_TT",
+      "Text": "当角色处于这个距离内且距离你的前方60度以内时，攻击也会造成伤害（AI会被击中）"
+    },
+    {
+      "Key": "LUA_FirstPerson_Attack_Reach_TT",
+      "Text": "攻击在地面上从你的脚到角色的距离有多远"
+    },
+    {
+      "Key": "LUA_FirstPerson_Left_Click",
+      "Text": "左键点击"
+    },
+    {
+      "Key": "LUA_FirstPerson_Right_Click",
+      "Text": "右键"
+    },
+    {
+      "Key": "LUA_FirstPerson_Interrupt_None",
+      "Text": "无"
+    },
+    {
+      "Key": "LUA_FirstPerson_Tested",
+      "Text": "（已测试）"
+    },
+    {
+      "Key": "LUA_FirstPerson_SpEffects_Hint",
+      "Text": "ID，例如51、30"
+    },
+    {
+      "Key": "LUA_FirstPerson_SpEffects_TT",
+      "Text": "当行动开始时，以逗号分隔的SpEffect ID被应用到你身上。当你离开该区域时，该效果会被应用（退出操作会撤销该效果）。"
+    },
+    {
+      "Key": "LUA_FirstPerson_Movement_Header",
+      "Text": "移动"
+    },
+    {
+      "Key": "LUA_FirstPerson_Walk_Speed",
+      "Text": "行走速度"
+    },
+    {
+      "Key": "LUA_FirstPerson_Run_Speed",
+      "Text": "奔跑速度"
+    },
+    {
+      "Key": "LUA_FirstPerson_Eye_Height",
+      "Text": "眼睛高度"
+    },
+    {
+      "Key": "LUA_FirstPerson_Jump_Speed",
+      "Text": "跳跃速度"
+    },
+    {
+      "Key": "LUA_FirstPerson_Roll_Distance",
+      "Text": "滚动距离"
+    },
+    {
+      "Key": "LUA_FirstPerson_Roll_Time",
+      "Text": "掷骰时间"
+    },
+    {
+      "Key": "LUA_FirstPerson_Crosshair",
+      "Text": "准星"
+    },
+    {
+      "Key": "LUA_FirstPerson_Overlay_Walking",
+      "Text": "{0} 暂停   LMB 攻击   RMB 防御   {1} 元素瓶   {2} 翻滚   {3} 跳跃   {4} 奔跑"
+    },
+    {
+      "Key": "LUA_FirstPerson_Overlay_Paused",
+      "Text": "暂停：点击恢复，{0} 离开"
+    },
+    {
+      "Key": "LUA_Interrupt_By_Player",
+      "Text": "通过你的{0}"
+    },
+    {
+      "Key": "LUA_Interrupt_By_Target_SpEffect",
+      "Text": "由SpEffect对你的影响"
+    },
+    {
+      "Key": "LUA_Filters_Hint",
+      "Text": "视口显示战斗模拟的哪些内容。这些设置都不会改变模拟：子弹仍会飞行和命中，距离和瞄准仍从目标测量。"
+    },
+    {
+      "Key": "LUA_Filters_Effects_Header",
+      "Text": "效果"
+    },
+    {
+      "Key": "LUA_Filters_Effects_Header_TT",
+      "Text": "从FX编辑器库中提取的效果（项目必须启用FX编辑器）。一种关闭的效果会立即消失，而在关闭时触发的效果在重新开启时不会显示。"
+    },
+    {
+      "Key": "LUA_Filters_Fx",
+      "Text": "特效"
+    },
+    {
+      "Key": "LUA_Filters_Fx_TT",
+      "Text": "播放所有效果。关闭时，以下效果均不播放。"
+    },
+    {
+      "Key": "LUA_Filters_Tae_Effects",
+      "Text": "TAE 效果"
+    },
+    {
+      "Key": "LUA_Filters_Tae_Effects_TT",
+      "Text": "播放剪辑的 TAE 事件在其虚拟多边形上生成的效果"
+    },
+    {
+      "Key": "LUA_Filters_Bullet_Effects",
+      "Text": "子弹效果"
+    },
+    {
+      "Key": "LUA_Filters_Bullet_Effects_TT",
+      "Text": "每颗子弹的飞行效果（其行的sfxId_Bullet），以及其飞行过程"
+    },
+    {
+      "Key": "LUA_Filters_Hit_Effects",
+      "Text": "命中效果"
+    },
+    {
+      "Key": "LUA_Filters_Hit_Effects_TT",
+      "Text": "每颗子弹的命中效果（其行中的sfxId_Hit），以及它落地的位置"
+    },
+    {
+      "Key": "LUA_Filters_Overlays_Header",
+      "Text": "子弹覆盖"
+    },
+    {
+      "Key": "LUA_Filters_Overlays_Header_TT",
+      "Text": "在飞行中的子弹的视口上绘制的线条，如“投射物编辑器”所示"
+    },
+    {
+      "Key": "LUA_Filters_Bullets",
+      "Text": "子弹"
+    },
+    {
+      "Key": "LUA_Filters_Bullets_TT",
+      "Text": "每颗飞行中的子弹都有一个球体，显示其命中半径"
+    },
+    {
+      "Key": "LUA_Filters_Reach",
+      "Text": "达到"
+    },
+    {
+      "Key": "LUA_Filters_Reach_TT",
+      "Text": "飞行中每颗子弹周围的一个环，其攻击范围超过子弹本身（其AtkParam攻击半径）"
+    },
+    {
+      "Key": "LUA_Filters_Trails",
+      "Text": "轨迹"
+    },
+    {
+      "Key": "LUA_Filters_Trails_TT",
+      "Text": "每颗子弹的飞行路径"
+    },
+    {
+      "Key": "LUA_Filters_Impacts",
+      "Text": "撞击"
+    },
+    {
+      "Key": "LUA_Filters_Impacts_TT",
+      "Text": "攻击范围，简要显示每颗子弹落地的位置"
+    },
+    {
+      "Key": "LUA_Filters_Characters_Header",
+      "Text": "角色"
+    },
+    {
+      "Key": "LUA_Filters_Animation_Header",
+      "Text": "动画"
+    },
+    {
+      "Key": "LUA_Filters_Blend",
+      "Text": "混合动画"
+    },
+    {
+      "Key": "LUA_Filters_Blend_TT",
+      "Text": "按照游戏中的方式，将每个片段从前一个片段中渐变过渡：最后一个片段在淡出时继续播放，覆盖在新片段的TAE Blend事件或默认设置之上。如果关闭此功能，片段将直接从一个片段过渡到下一个片段。"
+    },
+    {
+      "Key": "LUA_Filters_Blend_Default",
+      "Text": "默认混合"
+    },
+    {
+      "Key": "LUA_Filters_Blend_Default_TT",
+      "Text": "没有TAE Blend事件（以及目标的剪辑）的情况下，一个剪辑从前一个剪辑中融合所需的时间有多长？"
+    },
+    {
+      "Key": "LUA_Filters_Target",
+      "Text": "目标"
+    },
+    {
+      "Key": "LUA_Filters_Target_TT",
+      "Text": "绘制目标角色。当隐藏时，距离仍然是从它开始测量的，子弹仍然瞄准它。"
+    },
+    {
+      "Key": "LUA_Outline_Header",
+      "Text": "大纲"
+    },
+    {
+      "Key": "LUA_Outline_Header_TT",
+      "Text": "所选脚本定义的顺序。点击一个以显示它。"
+    },
+    {
+      "Key": "LUA_Outline_Show_Values",
+      "Text": "值"
+    },
+    {
+      "Key": "LUA_Outline_Show_Values_TT",
+      "Text": "同时列出脚本在顶层设置的全局值（目标 ID、枚举常量）。"
+    },
+    {
+      "Key": "LUA_Outline_Not_Valid",
+      "Text": "脚本存在语法错误。修复后查看其概要。"
+    },
+    {
+      "Key": "LUA_Outline_Line",
+      "Text": "行 {0}"
+    },
+    {
+      "Key": "LUA_Tool_Global_Search",
+      "Text": "全局搜索"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Hint",
+      "Text": "在项目中每个 Lua 脚本内查找字符串或值，以编辑器中的内容为准（包括未保存的编辑）。单击脚本可选择它，单击行可显示该行。首次搜索会反编译读取的脚本，因此需要一些时间；后续搜索很快。"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Text",
+      "Text": "搜索"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Text_TT",
+      "Text": "在一行中查找的文本：名称、数字、字符串的一部分。编辑运行后保留字段以进行搜索。"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Binder",
+      "Text": "绑定器"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Binder_TT",
+      "Text": "仅搜索名称包含此文本的 binder（例如 430000 或 _logic）。留空则搜索全部。"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Options_Header_TT",
+      "Text": "文本如何匹配"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Match_Case",
+      "Text": "匹配大小写"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Match_Case_TT",
+      "Text": "大写和小写必须完全匹配。"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Whole_Word",
+      "Text": "全字匹配"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Whole_Word_TT",
+      "Text": "该匹配无法成为更长的名称或数字的一部分：3000无法找到13000或3000_x。"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Regex",
+      "Text": "正则表达式"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Regex_TT",
+      "Text": "该文本是一个 .NET 正则表达式，每行都进行匹配。"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Kinds_Header",
+      "Text": "绑定文件"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Kinds_Header_TT",
+      "Text": "需要调查的绑定类型，按文件列表分组"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Search",
+      "Text": "搜索"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Search_TT",
+      "Text": "搜索上述选定的绑定器的每个脚本。"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Clear_TT",
+      "Text": "清除输入和结果。"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Cancel_TT",
+      "Text": "停止搜索。保留目前已找到的结果。"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Bad_Regex",
+      "Text": "正则表达式无效：{0}"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Failed",
+      "Text": "全局搜索失败。"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Progress",
+      "Text": "{0} / {1} 个文件夹"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Searching",
+      "Text": "正在搜索 {0}..."
+    },
+    {
+      "Key": "LUA_GlobalSearch_Results_Header",
+      "Text": "结果"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Results_Header_TT",
+      "Text": "在脚本下匹配的行。点击箭头可以折叠脚本的行。"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Results",
+      "Text": "{0} 行在 {1} 脚本中"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Results_Truncated",
+      "Text": "找到的前 {0} 行（搜索在此处停止）"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Collapse_All",
+      "Text": "全部折叠"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Collapse_All_TT",
+      "Text": "仅列出脚本，不包括它们的行数。"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Expand_All",
+      "Text": "展开全部"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Expand_All_TT",
+      "Text": "列出所有匹配的行及其脚本。"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Script_TT",
+      "Text": "选择此脚本"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Script_Hits",
+      "Text": "{0} 行，{1} 次匹配"
+    },
+    {
+      "Key": "LUA_GlobalSearch_Line_TT",
+      "Text": "显示行 {0}（有 {1} 个匹配项）"
+    },
+    {
+      "Key": "LUA_Script_Search_All",
+      "Text": "搜索所有脚本以查找‘{0}’"
+    },
+    {
+      "Key": "LUA_Script_Search_All_TT",
+      "Text": "在“工具”窗口的“全局搜索”中，以区分大小写的全字匹配方式在每个 Lua 脚本中查找它。"
+    },
+    {
+      "Key": "LUA_Script_None_Selected",
+      "Text": "未选择脚本。"
+    },
+    {
+      "Key": "LUA_Script_State_Bytecode",
+      "Text": "（反编译）"
+    },
+    {
+      "Key": "LUA_Script_State_Bytecode_TT",
+      "Text": "该绑定器将此脚本作为编译后的 Lua 保存，此处显示为反编译文本。保存编辑内容时将其存储为文本，除非启用了“保存时编译”。"
+    },
+    {
+      "Key": "LUA_Script_State_Text",
+      "Text": "（文本）"
+    },
+    {
+      "Key": "LUA_Script_State_Text_TT",
+      "Text": "该绑定器将此脚本作为Lua源代码保存。"
+    },
+    {
+      "Key": "LUA_Script_State_Unsaved",
+      "Text": "未保存"
+    },
+    {
+      "Key": "LUA_Script_Button_Edit",
+      "Text": "编辑"
+    },
+    {
+      "Key": "LUA_Script_Button_Read",
+      "Text": "阅读"
+    },
+    {
+      "Key": "LUA_Script_Problem_TT",
+      "Text": "单击以显示该行。有语法错误的脚本无法保存。"
+    },
+    {
+      "Key": "LUA_Definition_Indexing",
+      "Text": "正在读取 {0} 以获取定义..."
+    },
+    {
+      "Key": "LUA_Definition_Not_Found",
+      "Text": "此绑定器或aicommon中未定义{0}。它可能是内置在游戏中的。"
+    },
+    {
+      "Key": "LUA_Definition_Index_Failed",
+      "Text": "Lua 编辑器：无法读取 {0} 以进行定义。"
+    },
+    {
+      "Key": "LUA_Data_Setup_Primary_Bank_PASS",
+      "Text": "Lua 编辑器：已列出 {0} 个 Lua binder。"
+    },
+    {
+      "Key": "LUA_Data_Setup_Primary_Bank_FAIL",
+      "Text": "Lua编辑器：未能列出Lua绑定器。"
+    },
+    {
+      "Key": "LUA_Data_Failed_To_Find_File",
+      "Text": "Lua 编辑器：找不到 {0}。"
+    },
+    {
+      "Key": "LUA_Data_Failed_To_Read_File",
+      "Text": "Lua 编辑器：无法读取 {0}。"
+    },
+    {
+      "Key": "LUA_Data_Failed_To_Write_File",
+      "Text": "Lua 编辑器：写入 {0} 失败。"
+    },
+    {
+      "Key": "LUA_Data_Failed_To_Decompile",
+      "Text": "Lua编辑器：在{1}中无法反编译{0}。"
+    },
+    {
+      "Key": "LUA_Data_Decompile_Failed",
+      "Text": "反编译器没有输出。"
+    },
+    {
+      "Key": "LUA_Data_Not_Lua50",
+      "Text": "不是 Lua 5.0 字节码 ({0})。"
+    },
+    {
+      "Key": "LUA_Data_Save_Refused",
+      "Text": "Lua 编辑器：未保存 {0}。{1}：{2}"
+    },
+    {
+      "Key": "LUA_Data_Problem_At",
+      "Text": "行 {0}，列 {1}：{2}"
+    },
+    {
+      "Key": "LUA_Data_Unencodable",
+      "Text": "行 {0}，列 {1}：‘{2}’无法用游戏读取的Shift-JIS编码存储。"
+    },
+    {
+      "Key": "LUA_Data_Decompile_Incomplete",
+      "Text": "反编译器无法将所有这些脚本的字节码转换为文本（参见其“—警告”行），因此文本中缺少游戏运行的代码。保存它将会包含这些代码。"
+    },
+    {
+      "Key": "LUA_Script_State_Incomplete",
+      "Text": "不完整"
+    },
+    {
+      "Key": "LUA_Script_State_Incomplete_TT",
+      "Text": "反编译器无法将所有这些脚本的字节码转换为文本。‘--警告：block_N...在代码生成中未使用’这些行标记了缺少代码的函数。你可以阅读它，但编辑后无法保存，因为保存的文本会丢失那些代码。只要你不编辑游戏自身的字节码，它就会保留下来。"
+    },
+    {
+      "Key": "LUA_Syntax_Expected",
+      "Text": "“{0}”应该出现在{1}附近"
+    },
+    {
+      "Key": "LUA_Syntax_Expected_To_Close",
+      "Text": "此处应为“{0}”（用于闭合第 {2} 行的“{1}”），位置在 {3} 附近"
+    },
+    {
+      "Key": "LUA_Syntax_Expected_Name",
+      "Text": "{0} 附近应为名称"
+    },
+    {
+      "Key": "LUA_Syntax_Expected_For",
+      "Text": "在 {0} 附近预期有 ‘=’ 或 ‘in’ 符号"
+    },
+    {
+      "Key": "LUA_Syntax_Expected_End_Of_File",
+      "Text": "在 {0} 附近预期有文件结束"
+    },
+    {
+      "Key": "LUA_Syntax_End_Of_File",
+      "Text": "文件结束"
+    },
+    {
+      "Key": "LUA_Syntax_Must_Be_Last",
+      "Text": "“{0}”必须为其代码块的最后一条语句"
+    },
+    {
+      "Key": "LUA_Syntax_Cannot_Assign",
+      "Text": "无法分配给此（仅限名称或表字段）"
+    },
+    {
+      "Key": "LUA_Syntax_Not_A_Statement",
+      "Text": "语法错误：这是一个值，而不是语句（调用或赋值）"
+    },
+    {
+      "Key": "LUA_Syntax_Unexpected_Symbol",
+      "Text": "{0} 附近有意外符号"
+    },
+    {
+      "Key": "LUA_Syntax_Unexpected_Character",
+      "Text": "意外字符“{0}”"
+    },
+    {
+      "Key": "LUA_Syntax_Bad_Number",
+      "Text": "格式错误的数字‘{0}’（Lua 5.0中没有十六进制数字）"
+    },
+    {
+      "Key": "LUA_Syntax_Unfinished_String",
+      "Text": "未完成的字符串"
+    },
+    {
+      "Key": "LUA_Syntax_Unfinished_Long_String",
+      "Text": "未完成的长字符串（“[[']”而没有“]]”）"
+    },
+    {
+      "Key": "LUA_Syntax_Unfinished_Long_Comment",
+      "Text": "长注释未结束（“--[[”没有对应的“]]”）"
+    },
+    {
+      "Key": "LUA_Syntax_No_Length_Operator",
+      "Text": "'#' 不是 Lua 5.0：使用 table.getn(t) 获取表的长度"
+    },
+    {
+      "Key": "LUA_Syntax_No_Modulo_Operator",
+      "Text": "“%”不是 Lua 5.0：使用 math.mod(a, b)"
+    },
+    {
+      "Key": "LUA_Syntax_No_Vararg_Expression",
+      "Text": "在 Lua 5.0 中，'...'只能用于结束参数列表：参数位于表 'arg' 中"
+    },
+    {
+      "Key": "LUA_Data_Moved_To_Backup",
+      "Text": "Lua 编辑器：已将 {0} 移到项目的备份文件夹（{1}）。"
+    },
+    {
+      "Key": "LUA_Data_Move_To_Backup_Failed",
+      "Text": "Lua编辑器：未能将{0}移动到项目的备份文件夹中。"
+    },
+    {
+      "Key": "LUA_Data_Failed_To_Read_Goals",
+      "Text": "Lua编辑器：无法读取{0}的目标表（.luainfo）。"
+    },
+    {
+      "Key": "LUA_FileList_Reverting",
+      "Text": "（在保存时恢复）"
+    },
+    {
+      "Key": "LUA_FileList_Reverting_TT",
+      "Text": "已删除。游戏也自带此 binder，因此保存会将项目副本移到项目的备份文件夹，并重新使用游戏副本。"
+    },
+    {
+      "Key": "LUA_Struct_New",
+      "Text": "新脚本..."
+    },
+    {
+      "Key": "LUA_Struct_New_TT",
+      "Text": "在新的绑定文件中创建仅等待的战斗或逻辑脚本，其目标为 aicommon 中的目标列表常量；如果游戏使用目标表，还需创建目标表（.luainfo）条目。"
+    },
+    {
+      "Key": "LUA_Struct_New_Into_TT",
+      "Text": "创建一个战斗或逻辑脚本，仅在 {0} 中等待，其目标是：在 aicommon 中的一个目标列表常量，以及当绑定器有一个时，一个目标表（.luainfo）条目。"
+    },
+    {
+      "Key": "LUA_Struct_Duplicate",
+      "Text": "复制脚本..."
+    },
+    {
+      "Key": "LUA_Struct_Duplicate_TT",
+      "Text": "复制此脚本，包括其目标，使用新的目标ID。旧ID下命名的脚本功能和目标将被重新命名，以避免与原有脚本冲突（所有脚本共享一个Lua状态）。"
+    },
+    {
+      "Key": "LUA_Struct_Delete",
+      "Text": "删除脚本"
+    },
+    {
+      "Key": "LUA_Struct_Delete_TT",
+      "Text": "删除此脚本及其目标表条目。这会在保存时发生，且无法撤销。"
+    },
+    {
+      "Key": "LUA_Struct_New_Title",
+      "Text": "新建脚本"
+    },
+    {
+      "Key": "LUA_Struct_Duplicate_Title",
+      "Text": "重复脚本"
+    },
+    {
+      "Key": "LUA_Struct_Delete_Title",
+      "Text": "删除脚本"
+    },
+    {
+      "Key": "LUA_Struct_New_Hint",
+      "Text": "一个新的战斗或逻辑脚本，位于自己的文件夹中，其布局类似于该类型游戏的第一个文件夹。"
+    },
+    {
+      "Key": "LUA_Struct_New_Into_Hint",
+      "Text": "在 {0} 中新建战斗或逻辑脚本。"
+    },
+    {
+      "Key": "LUA_Struct_Duplicate_Hint",
+      "Text": "一个包含{0}的副本（位于{1}），采用新的目标ID。"
+    },
+    {
+      "Key": "LUA_Struct_Kind_Header",
+      "Text": "类型"
+    },
+    {
+      "Key": "LUA_Struct_Kind_Header_TT",
+      "Text": "战斗：一个战斗目标（NpcThinkParam battleGoalID）。逻辑：一个逻辑脚本（NpcThinkParam logicId）。"
+    },
+    {
+      "Key": "LUA_Struct_Name_Header",
+      "Text": "名称"
+    },
+    {
+      "Key": "LUA_Struct_Name_Header_TT",
+      "Text": "目标函数和常量的前缀，后接目标 ID（例如 MyKnight 会生成 MyKnight430500）。"
+    },
+    {
+      "Key": "LUA_Struct_Id_Header",
+      "Text": "目标ID"
+    },
+    {
+      "Key": "LUA_Struct_Id_Header_TT",
+      "Text": "NpcThinkParam所指的目标ID。这也是脚本和绑定名称中的数字（430500_battle）。"
+    },
+    {
+      "Key": "LUA_Struct_Create_Button",
+      "Text": "创建"
+    },
+    {
+      "Key": "LUA_Struct_Duplicate_Button",
+      "Text": "复制"
+    },
+    {
+      "Key": "LUA_Struct_Apply_TT",
+      "Text": "应用。绑定器写在存档上。这些更改不在撤销堆栈中，但每个列表脚本的常量行是该脚本的一次可撤销编辑。"
+    },
+    {
+      "Key": "LUA_Struct_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "LUA_Struct_Cancel_TT",
+      "Text": "关闭而不做任何更改。"
+    },
+    {
+      "Key": "LUA_Struct_Will_Add",
+      "Text": "这将添加："
+    },
+    {
+      "Key": "LUA_Struct_Adds_Entry",
+      "Text": "{1} 中的 {0}"
+    },
+    {
+      "Key": "LUA_Struct_Adds_Binder",
+      "Text": "{0}（一个新的活页夹）持有{1}"
+    },
+    {
+      "Key": "LUA_Struct_Adds_Constant",
+      "Text": "{1} 中的 {0}"
+    },
+    {
+      "Key": "LUA_Struct_Adds_Goal",
+      "Text": "{2} 的目标表中的目标 {0} {1}"
+    },
+    {
+      "Key": "LUA_Struct_No_Goal_Found",
+      "Text": "未找到此脚本的目标（没有目标列表常量或目标表条目），因此仅添加脚本。"
+    },
+    {
+      "Key": "LUA_Struct_This_Copy",
+      "Text": "此副本"
+    },
+    {
+      "Key": "LUA_Struct_Delete_Entry_Hint",
+      "Text": "从 {1} 中删除 {0}。其目标表条目也会一并删除："
+    },
+    {
+      "Key": "LUA_Struct_Delete_New_Hint",
+      "Text": "删除 {0}。尚未保存，因此现在已移除。"
+    },
+    {
+      "Key": "LUA_Struct_Delete_Revert_Hint",
+      "Text": "删除项目的{0}副本。游戏也会附带这个文件夹，因此保存会将项目的副本移动到项目的备份文件夹中，然后游戏副本将再次被使用。"
+    },
+    {
+      "Key": "LUA_Struct_Delete_Project_Hint",
+      "Text": "删除 {0}。保存将其文件移动到项目的备份文件夹中。"
+    },
+    {
+      "Key": "LUA_Struct_Removes_Goal",
+      "Text": "{2} 的目标表中的目标 {0} {1}"
+    },
+    {
+      "Key": "LUA_Struct_Remove_Constants",
+      "Text": "同时删除其目标列表常量"
+    },
+    {
+      "Key": "LUA_Struct_Remove_Constants_TT",
+      "Text": "从aicommon的列表脚本中移除这些行。默认情况下，仅当游戏未提供该脚本时才会执行：地图绑定器共享游戏目标的常量，因此另一个地图的副本可能仍然需要它们。"
+    },
+    {
+      "Key": "LUA_Struct_Not_Goal_Script",
+      "Text": "只能创建、复制或删除战斗和逻辑脚本。"
+    },
+    {
+      "Key": "LUA_Struct_No_Goal_Id",
+      "Text": "{0} 的名称中没有目标 ID。"
+    },
+    {
+      "Key": "LUA_Struct_Bad_Id",
+      "Text": "输入一个大于0的目标ID。"
+    },
+    {
+      "Key": "LUA_Struct_Same_Id",
+      "Text": "输入一个与原始目标ID不同的目标ID。"
+    },
+    {
+      "Key": "LUA_Struct_No_Text",
+      "Text": "脚本文本不可用。"
+    },
+    {
+      "Key": "LUA_Struct_Invalid",
+      "Text": "脚本有语法错误。请先修复再复制。"
+    },
+    {
+      "Key": "LUA_Struct_Bad_Name",
+      "Text": "输入一个由字母、数字和_组成的名称，且不能以数字开头。"
+    },
+    {
+      "Key": "LUA_Struct_Constant_Taken",
+      "Text": "{0} 已经处于 {1} 状态（在 {2} 中）。"
+    },
+    {
+      "Key": "LUA_Struct_Id_Taken",
+      "Text": "目标ID {0} 已被 {1} 使用（在 {2} 中）。"
+    },
+    {
+      "Key": "LUA_Struct_Goal_Taken",
+      "Text": "{2} 的目标表已具有目标 {0} {1}。"
+    },
+    {
+      "Key": "LUA_Struct_Entry_Taken",
+      "Text": "{1} 已经拥有 {0}。"
+    },
+    {
+      "Key": "LUA_Struct_Binder_Taken",
+      "Text": "名为{0}的活页夹已经存在。"
+    },
+    {
+      "Key": "LUA_Struct_No_Template",
+      "Text": "游戏没有这种绑定工具来复制布局。右键点击地图的绑定文件以在其中创建脚本。"
+    },
+    {
+      "Key": "LUA_Struct_Reading_Common",
+      "Text": "正在读取 aicommon，以确定游戏使用的目标形式..."
+    },
+    {
+      "Key": "LUA_Struct_No_Goal_List",
+      "Text": "在 aicommon 或绑定文件中未找到定义新目标常数的 goal_list (logic_list) 脚本。"
+    },
+    {
+      "Key": "LUA_Struct_Delete_Last",
+      "Text": "该绑定器的最后脚本无法删除。"
+    },
+    {
+      "Key": "LUA_Struct_Delete_Reverting",
+      "Text": "当你保存时，这个绑定器会恢复到游戏的副本。"
+    },
+    {
+      "Key": "LUA_Struct_Delete_Vanilla",
+      "Text": "只有游戏具有此 binder。删除不会生效，因为游戏仍会加载其自身副本。"
+    },
+    {
+      "Key": "LUA_Struct_Log_Added",
+      "Text": "Lua 编辑器：将 {0} 添加到 {1} 中（写入到存档中）。"
+    },
+    {
+      "Key": "LUA_Struct_Log_Deleted",
+      "Text": "Lua 编辑器：从 {1} 中删除了 {0}（写入到存档中）。"
+    },
+    {
+      "Key": "LUA_Edit_Compile_On_Save",
+      "Text": "保存时编译"
+    },
+    {
+      "Key": "LUA_Edit_Compile_On_Save_TT",
+      "Text": "将编辑过的脚本保存为编译后的 Lua（游戏发行时的格式），而不是文本。游戏两种格式都能加载。\n\n编译后的脚本会丢失注释和排版：下次打开项目时将显示为反编译文本。未编辑的脚本保持原样。\n\n对以文本形式提供脚本的游戏（《恶魔之魂》）无效。"
+    },
+    {
+      "Key": "LUA_Outline_Tab_Definitions",
+      "Text": "定义"
+    },
+    {
+      "Key": "LUA_Outline_Tab_SpEffects",
+      "Text": "特殊效果"
+    },
+    {
+      "Key": "LUA_Outline_Tab_SpEffects_TT",
+      "Text": "脚本在各个函数中检查或监视的 SpEffects（HasSpecialEffectId、AddObserveSpecialEffectAttribute、GetSpecialEffectActivateInterruptId）。"
+    },
+    {
+      "Key": "LUA_Outline_Tab_Animations",
+      "Text": "动画"
+    },
+    {
+      "Key": "LUA_Outline_Tab_Animations_TT",
+      "Text": "脚本在各函数中播放的动画（AddSubGoal 中时间之后的数字，以及 SetCoolTime）。\n\n某些目标在该位置使用的是其他数字，因此少数条目可能不是动画。"
+    },
+    {
+      "Key": "LUA_Outline_No_SpEffects",
+      "Text": "该脚本不使用 SpEffects。"
+    },
+    {
+      "Key": "LUA_Outline_No_Animations",
+      "Text": "脚本不播放动画。"
+    },
+    {
+      "Key": "LUA_Outline_Use",
+      "Text": "行 {0}：{1}"
+    },
+    {
+      "Key": "LUA_Outline_Ref_TT",
+      "Text": "点击显示下一次使用位置。右键点击显示全部使用位置及其他编辑器的链接。"
+    },
+    {
+      "Key": "LUA_Outline_Go_Param",
+      "Text": "在参数编辑器中打开"
+    },
+    {
+      "Key": "LUA_Outline_Go_Param_New_View",
+      "Text": "在参数编辑器中打开（新视图）"
+    },
+    {
+      "Key": "LUA_Outline_Go_Animation",
+      "Text": "在动画编辑器中打开"
+    },
+    {
+      "Key": "LUA_Outline_Go_Time_Act",
+      "Text": "在时间动作编辑器中打开"
+    },
+    {
+      "Key": "LUA_Outline_Go_Character_TT",
+      "Text": "在 {0} 上打开动画，即AI模拟中的角色。\n\n由于脚本中的设定，该ID被打开：一个带有动画偏移的NPC在另一个ID下播放。"
+    },
+    {
+      "Key": "LUA_Outline_Go_No_Character_TT",
+      "Text": "首先在 AI 模拟中选择角色：动画将在其上开启。"
+    },
+    {
+      "Key": "LUA_Data_Compile_Kept_Text",
+      "Text": "Lua 编辑器：{0}中的{1}被保存为文本，未编译：其编译形式无法再还原为完整文本，因此您无法再次编辑它。"
+    },
+    {
+      "Key": "LUA_Completion_Function",
+      "Text": "{0}({1}) 在{2}中"
+    },
+    {
+      "Key": "LUA_Completion_Constant",
+      "Text": "{0} = {1}"
+    },
+    {
+      "Key": "LUA_Completion_Method_Uses",
+      "Text": "在这些脚本中调用了{0}次"
+    },
+    {
+      "Key": "LUA_Completion_Collect_Failed",
+      "Text": "Lua 编辑器：无法从 {0} 收集名称以进行自动补全。"
+    },
+    {
+      "Key": "LUA_AI_Methods_Load_Failed",
+      "Text": "Lua 编辑器：无法读取 AI 方法的备注（{0}）。"
+    }
+  ]
+}

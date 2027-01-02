@@ -1,0 +1,892 @@
+{
+  "Entries": [
+    {
+      "Key": "TEXVIEW_Mode_Texture",
+      "Text": "纹理"
+    },
+    {
+      "Key": "TEXVIEW_Mode_GFX",
+      "Text": "GFX"
+    },
+    {
+      "Key": "TEXVIEW_Mode_TT",
+      "Text": "此视图编辑的内容：纹理（TPF容器），或菜单和HUD屏幕（Scaleform .gfx电影）。"
+    },
+    {
+      "Key": "TEXVIEW_Mode_Texture_TT",
+      "Text": "纹理容器按类别分类。文件列表、纹理列表、查看器和属性显示所选的TPF和纹理。"
+    },
+    {
+      "Key": "TEXVIEW_Mode_GFX_TT",
+      "Text": "菜单和 HUD 画面（Scaleform .gfx 影片）。选择一个以打开：文件列表显示其显示列表，纹理列表显示其图像，查看器显示其舞台，属性显示所选元素。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_None_Open",
+      "Text": "在容器列表中选择一部电影。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Window_Display_List",
+      "Text": "显示列表"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Window_Images",
+      "Text": "图像"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Window_Stage",
+      "Text": "舞台"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Display_List_Header",
+      "Text": "显示列表"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Display_List_Header_TT",
+      "Text": "在所示帧上的舞台上的实例：[深度] 实例名称（角色）。精灵有自己的时间线。被灰色标记的实例没有被绘制（隐藏、面具、透明或位于其中某个状态）。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Stage_Info",
+      "Text": "{0} x {1} 在 {2} 帧每秒，{3} 帧，SWF {4}"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Badge_Animated",
+      "Text": "动画 {0}"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Badge_Mask",
+      "Text": "面具"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Badge_Hidden",
+      "Text": "隐藏"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Badge_Filters",
+      "Text": "过滤器"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Show_All_TT",
+      "Text": "显示预览中隐藏的每个实例。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Hide_All_TT",
+      "Text": "在预览中隐藏所有内容（眼睛切换按钮会再次显示它们）。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Hidden_Count",
+      "Text": "{0} 隐藏"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Visibility_TT",
+      "Text": "显示或隐藏此实例及其在预览中的内容。仅预览：电影不会更改。\n\nShift+点击：将相同状态应用于同一角色的所有实例。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Visibility_Inherited_TT",
+      "Text": "被其上层实例隐藏。单击也可单独隐藏它。\n\nShift+单击：将相同状态应用于同一角色的每个实例。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Images_Header",
+      "Text": "图像"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Images_Header_TT",
+      "Text": "电影的外部图像。游戏将每个.tga名称视为鞋盒布局的一个单元格，在TPF中与布局名称相同，或者在菜单TPF中作为该名称的纹理。红色表示未找到。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Images_Reload",
+      "Text": "重新加载图片"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Images_Reload_TT",
+      "Text": "在编辑布局或菜单 TPF，或在 Smithbox 之外更改文件后，重新查找图像。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Image_Loading",
+      "Text": "加载中"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Image_Missing",
+      "Text": "未找到"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Image_Missing_TT",
+      "Text": "没有名为此的鞋盒单元格或菜单纹理。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Properties_Header",
+      "Text": "元素"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Properties_Header_TT",
+      "Text": "选定的实例。移动操作适用于其动画轨道的关键帧（参见移动整个动画）；缩放和旋转适用于所示的关键帧。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Allow_Rename",
+      "Text": "允许重命名名称和标签"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Allow_Rename_TT",
+      "Text": "实例名称和帧标签默认为只读。游戏通过实例名称路径（PlayerHUD/Gauge/AP_Gauge）查找元素，并通过帧标签播放状态。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Allow_Rename_Warning",
+      "Text": "重命名游戏使用的实例或标签会破坏该画面且不报错，因为游戏会直接找不到它。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_No_Selection",
+      "Text": "点击舞台上的元素，或显示列表中的实例。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Section_Instance",
+      "Text": "实例"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Section_Transform",
+      "Text": "变换"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Section_Color",
+      "Text": "颜色"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Section_Sprite",
+      "Text": "精灵图"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Section_Text",
+      "Text": "文本字段"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Section_Image",
+      "Text": "图像"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Section_Shape",
+      "Text": "形状"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Section_Labels",
+      "Text": "帧标签（{0}）"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Name_TT",
+      "Text": "实例名称。游戏通过它来查找元素。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Unnamed",
+      "Text": "（未命名）"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Path",
+      "Text": "路径"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Path_TT",
+      "Text": "从根目录开始的实例名称路径，游戏以此进行引用。未命名的关卡显示为[深度]。右键点击复制。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Depth",
+      "Text": "深度"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Character",
+      "Text": "角色"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Missing_Character",
+      "Text": "在此游戏中未定义"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Timeline",
+      "Text": "时间轴"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Timeline_TT",
+      "Text": "该实例放置的时间线。位于精灵符号内的实例是共享的，因此编辑它会改变该符号的每次使用。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Root_Timeline",
+      "Text": "根"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Sprite_Timeline",
+      "Text": "精灵 {0}"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Shared_Timeline",
+      "Text": "精灵 {0} 被使用 {1} 次。每次使用编辑都会发生变化。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Notes",
+      "Text": "未预览"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Notes_TT",
+      "Text": "舞台尚不支持绘制的效果。它们会在文件中保持不变。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Note_Mask",
+      "Text": "深度至 {0} 的掩模（未绘制）"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Note_Hidden",
+      "Text": "隐藏"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Note_Filters",
+      "Text": "过滤器：{0}"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Note_Blend",
+      "Text": "混合模式 {0}"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Note_Class",
+      "Text": "类 {0}"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Track_Info",
+      "Text": "动画化：此轨道中有 {0} 个关键帧。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Move_Whole_Track",
+      "Text": "移动整个动画"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Move_Whole_Track_TT",
+      "Text": "开启：移动会更改实例动画轨道中的每个关键帧，因此动画会在你放置的位置播放。关闭：只有显示的关键帧会移动，这会改变动画的路径。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_X",
+      "Text": "X"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Y",
+      "Text": "Y"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_XY_TT",
+      "Text": "在父级空间中的位置，以像素为单位。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Scale_X",
+      "Text": "缩放X"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Scale_Y",
+      "Text": "Y 缩放"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Rotation",
+      "Text": "旋转"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Keyframe_TT",
+      "Text": "仅适用于显示的关键帧。不保持倾斜。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_World",
+      "Text": "阶段边界"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_World_TT",
+      "Text": "实例及其内容在舞台上的位置，以像素为单位。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Color_Info",
+      "Text": "颜色 = 颜色 x 多倍 / 256 + 加法，每个通道。编辑设置颜色的关键帧（否则显示的颜色）。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Red_Mult",
+      "Text": "红色多元"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Green_Mult",
+      "Text": "绿色多色"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Blue_Mult",
+      "Text": "蓝色乘数"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Alpha_Mult",
+      "Text": "Alpha 倍率"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Red_Add",
+      "Text": "红色添加"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Green_Add",
+      "Text": "绿色添加"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Blue_Add",
+      "Text": "蓝色增量"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Alpha_Add",
+      "Text": "Alpha 添加"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Sprite_Info",
+      "Text": "精灵 {0}：{1}帧，放置了{2}次。显示的帧适用于该精灵的每次使用。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Sprite_Frame_TT",
+      "Text": "显示此精灵的帧（仅预览；游戏在运行时选择）。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Frame_Format",
+      "Text": "第 %d 帧"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Go_To_Label",
+      "Text": "转到标签..."
+    },
+    {
+      "Key": "TEXVIEW_Movie_Label_Frame",
+      "Text": "帧 {0}"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Label_TT",
+      "Text": "游戏按帧标签来播放状态。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Root_Frame_TT",
+      "Text": "根时间轴当前显示的帧。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Text_Info",
+      "Text": "文本字段定义：每次编辑都会改变其状态。游戏在运行时设置显示的文本，因此初始文本大多是一个占位符。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Left",
+      "Text": "左侧"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Top",
+      "Text": "顶部"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Width",
+      "Text": "宽度"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Height",
+      "Text": "高度"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Text_Bounds_TT",
+      "Text": "实例空间中的文本框，以像素为单位。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Font_Height",
+      "Text": "字体高度"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Font_Height_TT",
+      "Text": "以像素为单位。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Align",
+      "Text": "对齐"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Text_Color",
+      "Text": "颜色"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Text_Color_TT",
+      "Text": "十六进制表示的RRGGBBAA。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Initial_Text",
+      "Text": "初始文本"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Initial_Text_TT",
+      "Text": "文件中的文本（HTML 字段使用 HTML）。游戏通常会替换它。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Font",
+      "Text": "字体"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Image_Info",
+      "Text": "图像定义：每次编辑都会改变其状态。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_File_Name",
+      "Text": "文件名"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_File_Name_TT",
+      "Text": "游戏显示的图像：具有此名称的 Shoebox 单元格或菜单纹理（忽略 .tga 扩展名）。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Size",
+      "Text": "大小"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Field_Source",
+      "Text": "在...中发现"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Shape_Info",
+      "Text": "定义形状{0}，第一次填充：{1} {2}。该阶段通过第一次填充来绘制形状的边界。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Fit",
+      "Text": "适合"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Fit_TT",
+      "Text": "使舞台适应窗口。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Show_Bounds",
+      "Text": "边界"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Show_Text",
+      "Text": "文本"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Canvas_Help_TT",
+      "Text": "点击：选择元素（其最近的命名实例）。Ctrl+点击：选择图像、文本或形状本身。拖动：移动。拖动时按Esc键：取消。箭头键：移动1像素（Shift键：10）。退格键：选择父级。滚轮：缩放。中间拖拽或按Space键+拖拽：平移。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Log_Not_Found",
+      "Text": "未找到电影：{0}"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Log_Raw_Tags",
+      "Text": "{0}：{1} 个标签无法解码，因此将保持不变（不可编辑）。"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Log_Read_Failed",
+      "Text": "无法读取电影 {0}"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Log_Saved",
+      "Text": "保存的电影 {0}"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Log_Save_Failed",
+      "Text": "无法保存电影 {0}"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Log_Tpf_Failed",
+      "Text": "无法读取影片图像所需的菜单 TPF {0}"
+    },
+    {
+      "Key": "TEXVIEW_Movie_Log_Edit_Failed",
+      "Text": "电影剪辑失败并被撤销了。"
+    },
+    {
+      "Key": "TEXVIEW_ToolCategory_GFX",
+      "Text": "菜单"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformConfig_Header",
+      "Text": "Scaleform 配置"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformConfig_Hint",
+      "Text": "在 GFx 模式的预览中用于代替占位符的图像：游戏在运行时填充的图像（MENU_Icon_00000、EquipPanel_00001），或任何图集都没有的图像。仅用于预览，不会更改影片。随项目保存。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformConfig_Placeholder",
+      "Text": "占位符"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformConfig_Placeholder_TT",
+      "Text": "电影中的图像名称，不包括扩展名（MENU_Icon_00000）。*可以匹配任何字符（EquipPanel_）。确切的名称优先于模式，两种模式中更具体的那个获胜。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformConfig_Substitute",
+      "Text": "显示为"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformConfig_Substitute_TT",
+      "Text": "用于代替显示的 Shoebox 单元格或菜单纹理名称。输入部分名称，可从预览已知的名称中选择。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformConfig_Substitute_Found",
+      "Text": "找到：{0}"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformConfig_Substitute_Not_Found",
+      "Text": "没有名为此的鞋盒单元格或菜单纹理，因此占位符保持其轮廓。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformConfig_Substitute_Source",
+      "Text": "占位符显示为{0}：{1}"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformConfig_Set",
+      "Text": "设置"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformConfig_Set_TT",
+      "Text": "添加替代项，或者更改此占位符的替换内容。立即保存。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformConfig_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformConfig_No_Movie",
+      "Text": "打开电影（在GFX模式下为容器列表）以列出其占位符。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformConfig_Open_Movie",
+      "Text": "在 {0} 中的占位符 ({1})"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformConfig_Open_Movie_None",
+      "Text": "已找到此影片中的每张图像。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformConfig_Pick_Placeholder_TT",
+      "Text": "未找到。点击将其用作占位符。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformConfig_Entries",
+      "Text": "替代({0})"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformConfig_Entries_None",
+      "Text": "目前没有替代方案。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformConfig_Edit",
+      "Text": "编辑"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformConfig_Remove",
+      "Text": "移除"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformConfig_Log_Load_Failed",
+      "Text": "无法读取Scaleform配置{0}。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformConfig_Log_Save_Failed",
+      "Text": "无法写入Scaleform配置{0}。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Header",
+      "Text": "Scaleform 重装程序"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Hint",
+      "Text": "让正在运行的游戏无需重启即可加载已保存的菜单影片。屏幕上的菜单会立即使用新文件重新打开；其他菜单会在下次打开时使用。嵌入其他菜单的面板会在下次场景切换后显示更改。游戏必须由 me3 以本项目作为包启动，且游戏启动后新增的影片需要重启一次。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Supported",
+      "Text": "支持：{0}"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Status_Not_Attached",
+      "Text": "未附加。首次重新加载时会附加到游戏中并安装重新加载器的钩子。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Status_Attached",
+      "Text": "附加到 {0}（进程 {1}）"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Reload_On_Save",
+      "Text": "保存后重新加载"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Reload_On_Save_TT",
+      "Text": "每次保存运行游戏时，重新加载编辑过的电影。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Reload_Saved",
+      "Text": "重新加载保存的电影({0})"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Reload_Saved_TT",
+      "Text": "重新加载自上次重新加载以来保存的电影。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Reload_Open",
+      "Text": "重新加载打开的影片"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Reload_Open_TT",
+      "Text": "在正在运行的游戏中重新加载打开的电影项目文件。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Reload_Open_None_TT",
+      "Text": "打开电影（在GFX模式下为容器列表）以重新加载它。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Reload_Open_Unsaved_TT",
+      "Text": "打开的电影有未保存的更改。请先保存，因为游戏会读取文件。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Reload_Open_Not_Project_TT",
+      "Text": "当前打开的影片是游戏自身的文件。请先保存一次编辑，将其放入项目。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_List",
+      "Text": "在屏幕上显示菜单"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_List_TT",
+      "Text": "列出游戏当前显示的菜单，按重新加载电影时使用的名称进行排列。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Hooks_Enabled",
+      "Text": "钩子已启用"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Hooks_Enabled_TT",
+      "Text": "关闭时，重载器的钩子会留在游戏中但不执行任何操作，菜单文件将重新按游戏自身的方式读取。钩子绝不会从正在运行的游戏中移除。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Working",
+      "Text": "正在工作..."
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_No_Game",
+      "Text": "游戏没有运行({0})。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Unsupported_Version",
+      "Text": "{0} {1} 不是支持版本（支持版本：{2}）。没有内容被写入游戏中。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Hooks_Installed",
+      "Text": "Scaleform 重载器钩子已安装到 {0}。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Hooks_Found",
+      "Text": "发现之前在 {0} 中安装了 Scaleform Reloader 钩子。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_No_Me3",
+      "Text": "me3似乎没有在游戏中加载。重新加载器读取me3提供的文件，因此没有它，游戏仍然保留着启动副本。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Attach_Failed",
+      "Text": "无法连接到游戏：{0}"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Failed",
+      "Text": "Scaleform 重新加载失败：{0}"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Enabled",
+      "Text": "Scaleform Reloader 钩子已启用。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Disabled",
+      "Text": "Scaleform Reloader钩子已禁用（它们留在游戏中，但没有任何作用）。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Is_Disabled",
+      "Text": "钩子已禁用。勾选“启用钩子”以重新加载。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Nothing",
+      "Text": "没有可重新加载的已保存影片。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_No_System",
+      "Text": "游戏的菜单系统尚未开启。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_No_Heartbeat",
+      "Text": "游戏没有更新其菜单（是暂停、加载还是最小化？）。在游戏中再次尝试。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_On_Screen",
+      "Text": "屏幕上的菜单：{0}"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Not_A_Menu",
+      "Text": "{0}：没有游戏菜单使用该名称，因此已忽略。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_New_File",
+      "Text": "{0} 在游戏开始后被添加了。me3 仅提供游戏发布时已存在的文件，因此需要重启游戏一次才能使用它。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Timeout",
+      "Text": "游戏在2秒内没有检测到重新加载（是暂停还是正在加载？）。没有任何东西被释放。请在游戏中再次尝试。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Off_Screen",
+      "Text": "{0}：不在屏幕上。新文件在下次打开时会被使用。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Closed_Meanwhile",
+      "Text": "{0}：在重新加载前已关闭。下次打开时将使用新文件。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Not_Reopened",
+      "Text": "{0}：已关闭但未重新开放。下次打开时应该会返回。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Reloaded_Live",
+      "Text": "{0}：在屏幕上重新加载。"
+    },
+    {
+      "Key": "TEXVIEW_ScaleformReloader_Log_Offsets_Failed",
+      "Text": "无法读取Scaleform Reloader偏移量{0}。"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Header",
+      "Text": "物品图标注入器"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Hint",
+      "Text": "通过ID添加项目图标：图像将放入菜单图标表的MENU_ItemIcon单元格中（高和矮），并且每个带有该ID图标的菜单电影都将在该页面显示它。这是一个可撤销的更改；保存以写入文件。"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Id",
+      "Text": "图标ID"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Id_TT",
+      "Text": "图标ID，如参数所使用（iconId）。电影在每1000页中保存图标，因此该ID的页面必须存在于电影中。"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_No_Page",
+      "Text": "没有影片包含此 ID 对应的页面 {0}。可用 ID：{1}。"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Movies",
+      "Text": "{0}个{1}图标电影拥有此ID的页面，且{2}已经显示此图标。悬停以查看列表。"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Movie_Shown",
+      "Text": "显示出来"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Movie_Will_Add",
+      "Text": "将显示它"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Movie_No_Page",
+      "Text": "没有此 ID 对应的页面"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Cell_Found",
+      "Text": "Atlas单元位于{0}。图像将取代它（并且也取代低层图纸上的内容）。"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Cell_None",
+      "Text": "Atlas 单元格：目前没有。已添加了一个（也在低层列表中）。"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Image",
+      "Text": "图像"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Image_TT",
+      "Text": "图标图像（PNG、DDS、TGA以及其他导入工具可读取的格式）。其大小被缩放为单元格：高分辨率纸张上为252 × 252，低分辨率纸张上为126 × 126。留空则仅更新现有单元格中的影片。"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Browse",
+      "Text": "浏览"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Dialog",
+      "Text": "选择图标图像"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Image_Missing",
+      "Text": "文件不存在或不是导入工具可以读取的图像。"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Image_Size",
+      "Text": "{0} × {1}"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Image_Unknown_Size",
+      "Text": "尺寸未知"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Sheet",
+      "Text": "表格"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Sheet_TT",
+      "Text": "新单元格的高亮表格。自动使用第一个有空间的图标表格。当“生长表格”开启时，会扩展为完整表格。"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Grow_Sheet_TT",
+      "Text": "当图集没有空间容纳新单元格时，将其扩大一倍（优先高度，最大 8192），且不重新编码其中已有的图标。低分辨率图集占满时也会以同样方式扩大。此选项与纹理导入的“扩大图集”相同。"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Sheet_Automatic",
+      "Text": "自动"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Sheet_Label",
+      "Text": "{0}（{1}个图标）"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Add",
+      "Text": "添加图标"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Add_TT",
+      "Text": "将图像放入图集单元格（高分辨率和低分辨率），然后在每个具有其页面的影片中显示该图标，作为一项可撤销的更改。"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Add_Movies_Only",
+      "Text": "添加到电影列表"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Add_Movies_Only_TT",
+      "Text": "在每部电影中显示现有地图集单元格的图标及其页面。地图集保持不变。"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Status_Encoding",
+      "Text": "将图像编码到表格中..."
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Status_Cells",
+      "Text": "已写入图集单元格：{0}（+ = 新单元格）。"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Status_Movies",
+      "Text": "电影：{0}已更改，{1}已显示它。"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Status_Skipped",
+      "Text": "未更改：{0}。"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Status_Save",
+      "Text": "保存纹理编辑器以将图纸、布局和电影写入项目。"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_No_Sheets",
+      "Text": "没有高分辨率布局包含物品图标单元格，因此没有可添加图标的图集。"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_No_Texture",
+      "Text": "文件{0}无法读取或编辑。"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_Read_Only",
+      "Text": "{0} 的布局无法编辑。"
+    },
+    {
+      "Key": "TEXVIEW_IconInjector_No_Template",
+      "Text": "{0} 没有图标单元格来作为新单元格大小的基准。"
+    }
+  ]
+}

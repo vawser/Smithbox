@@ -1,0 +1,18 @@
+{
+  "Param": "SOUND_COMMON_SYSTEM_PARAM_ST",
+  "Type": "SOUND_COMMON_SYSTEM_PARAM_ST",
+  "Name": "SOUND_COMMON_SYSTEM_PARAM_ST",
+  "Description": "声音键值设置，在声音启动时读取一次。行是根据行ID来查找的（键文本不读取）；其他行将被忽略。存储在systemparam.parambnd中，而不是regulation.bin中。\n10：命中/伤害声音的Sound ID，一个Wwise动态对话事件（类型d）；默认d990000000。\n100：用于标记在玩家在室内时发出声音的发射器的混响总线；默认值为_001_室外。\n101：当玩家在户外时，标记为室内发射器的辅助总线；默认值为_004_Room_Large。\n其他发射器，当玩家和发射器都在室内或室外时，会遵循当前的混响类型（ReverbAuxSendBusParam）。",
+  "Fields": [
+    {
+      "Field": "ParamKeyStr",
+      "Name": "关键（仅标签）",
+      "Description": "仅标签：行通过行ID查找，因此此文本不会被读取。原版：DamageSeId (10), AuxSendBusId_EnemyOutdoor (100), AuxSendBusId_EnemyIndoor (101)。"
+    },
+    {
+      "Field": "ParamValueStr",
+      "Name": "参数值",
+      "Description": "该设置的值（参见参数描述）。第10行：一个声音ID（类型字母+9位数字，必须是类型d的动态对话声音，例如d990000000）。第100/101行：一个aux总线名称，如ReverbAuxSendBusParam中的定义，例如_001_Outdoor；如果没有匹配ReverbAuxSendBusParam行的名称，则这些声音将没有混响效果。"
+    }
+  ]
+}

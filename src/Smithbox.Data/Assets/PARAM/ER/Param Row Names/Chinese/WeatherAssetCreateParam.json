@@ -1,0 +1,53 @@
+{
+  "Name": "WeatherAssetCreateParam",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "彩虹"
+      ]
+    },
+    {
+      "ID": 1,
+      "Entries": [
+        "彩虹"
+      ]
+    },
+    {
+      "ID": 1000,
+      "Entries": [
+        "极光（蓝绿色）"
+      ]
+    },
+    {
+      "ID": 1001,
+      "Entries": [
+        "极光（蓝绿色）"
+      ]
+    },
+    {
+      "ID": 7000,
+      "Entries": [
+        ""
+      ]
+    },
+    {
+      "ID": 7001,
+      "Entries": [
+        ""
+      ]
+    },
+    {
+      "ID": 7002,
+      "Entries": [
+        ""
+      ]
+    },
+    {
+      "ID": 7003,
+      "Entries": [
+        ""
+      ]
+    }
+  ]
+}

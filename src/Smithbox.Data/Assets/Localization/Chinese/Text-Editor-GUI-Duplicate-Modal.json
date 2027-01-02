@@ -1,0 +1,40 @@
+{
+  "Entries": [
+    {
+      "Key": "TEXT_DuplicateModal_Offset_Input",
+      "Text": "偏移"
+    },
+    {
+      "Key": "TEXT_DuplicateModal_Offset_Input_TT",
+      "Text": "为每个重复项添加的条目ID的偏移量。"
+    },
+    {
+      "Key": "TEXT_DuplicateModal_Amount_Input",
+      "Text": "数量"
+    },
+    {
+      "Key": "TEXT_DuplicateModal_Amount_Input_TT",
+      "Text": "每个条目要创建的副本数量。"
+    },
+    {
+      "Key": "TEXT_DuplicateModal_Checkbox_Auto_Adjust",
+      "Text": "自动调整偏移"
+    },
+    {
+      "Key": "TEXT_DuplicateModal_Checkbox_Auto_Adjust_TT",
+      "Text": "如果有多个重复项，则对每个重复项乘以偏移量（例如，如果偏移量为100，则第一个重复项的ID为当前ID加100，第二个重复项的ID为当前ID加200，依此类推）。"
+    },
+    {
+      "Key": "TEXT_DuplicateModal_Action_Submit",
+      "Text": "提交"
+    },
+    {
+      "Key": "TEXT_DuplicateModal_Skipped_Collisions",
+      "Text": "跳过了{0}个新ID已存在的重复项（允许重复ID功能已关闭）。"
+    },
+    {
+      "Key": "TEXT_DuplicateModal_Invalid_Offset",
+      "Text": "偏移量必须是一个整数。"
+    }
+  ]
+}

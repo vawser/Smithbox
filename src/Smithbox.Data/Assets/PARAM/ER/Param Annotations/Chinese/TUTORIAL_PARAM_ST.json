@@ -1,0 +1,78 @@
+{
+  "Param": "TUTORIAL_PARAM_ST",
+  "Type": "TUTORIAL_PARAM_ST",
+  "Name": "TUTORIAL_PARAM_ST",
+  "Description": "教程弹出窗口。当游戏通过ID（事件、菜单）请求时，或者当具有匹配触发菜单的菜单打开时，会显示一行；它需要开启解锁标志，并且对于一次性显示的行，需要保证未被见过。这些行可以是Toast（小型，计时关闭）或模态窗口（标题、主体和图片；关闭时关闭）。模态行也会出现在菜单的帮助列表中。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "游戏中似乎未使用。原版设置为22行（DLC和在线主题）。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "menuType",
+      "Name": "显示类型",
+      "Description": "教程的显示方式。0：Toast提示，单行布局。1：Toast提示，多行布局。100：带有图片的模态窗口；它优先于Toast提示显示，Toast提示会被关闭后再重新显示。其他值：从不显示。只有模态行会列在菜单的帮助列表中。"
+    },
+    {
+      "Field": "triggerType",
+      "Name": "触发菜单",
+      "Description": "打开时显示此教程的菜单（它与具有相同值的其他行一起排队），其帮助列表中包含该教程（仅限模态行）。0：无，教程仅在通过ID请求时显示。原版：2 装备，3 物品制作，4 库存，5 状态，6 消息，7 多人游戏，8 地图，9 升级，12 药剂分配，13 记忆法术，14 宝箱，32 商店，35 记忆复制，37 残余制作，39 战灰，40 灵体调音，41 锻造，64 伟大卢恩，65 物理混合，70 重生，100 竞技场。"
+    },
+    {
+      "Field": "repeatType",
+      "Name": "重复类型",
+      "Description": "0：显示一次。显示后，该行会被记录在存档文件中，并且不再显示。1：未记录，因此每次请求时都可以再次显示。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "imageId",
+      "Name": "图像ID",
+      "Description": "模态窗口中显示的图片。0：无图片。Toast功能不显示它。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "unlockEventFlagId",
+      "Name": "解锁事件标志ID",
+      "Description": "必须开启的事件标志，以便教程显示（关闭时请求将被忽略）。0或-1：始终允许。在帮助列表中，只有当此标志开启时，才会列出该行。"
+    },
+    {
+      "Field": "textId",
+      "Name": "文本ID",
+      "Description": "教程文本：标题为TutorialTitle，正文为TutorialBody，两者都具有此ID。"
+    },
+    {
+      "Field": "displayMinTime",
+      "Name": "最小显示时间",
+      "Description": "仅显示吐司：当吐司提前关闭时，它会在屏幕上显示至少这段时间（秒）。原版：所有行上均为1。"
+    },
+    {
+      "Field": "displayTime",
+      "Name": "显示时间",
+      "Description": "仅显示吐司：吐司在这么多秒后自动关闭。原版：2.5到4.5。"
+    },
+    {
+      "Field": "pad3",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

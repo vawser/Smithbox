@@ -1,0 +1,7 @@
+{
+  "ID": "Cloud Shadow:Editor",
+  "Name": "云影",
+  "Description": "通过滚动纹理模拟大规模云影投射到世界中。通常与方向光对齐，以创建动态、移动的阴影图案，模仿飘过的云朵。",
+  "IsObsolete": true,
+  "Fields": []
+}

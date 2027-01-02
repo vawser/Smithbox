@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "VOICE_CHAT_GROUP_Type"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "语音聊天组类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Hostile"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "敌对"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Friendly"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "友好"
         }
       ]
     }

@@ -1,0 +1,252 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_MapExtraction_Header",
+      "Text": "地图提取"
+    },
+    {
+      "Key": "MAP_ToolWindow_View_Toggle_Map_Extraction",
+      "Text": "地图提取"
+    },
+    {
+      "Key": "MAP_MapExtraction_Description",
+      "Text": "将选定的地图对象导出为单个 OBJ 文件，按照它们在视口中的显示位置进行放置。在内容列表中选择地图或文件夹，即可导出其下的对象。"
+    },
+    {
+      "Key": "MAP_MapExtraction_Selection_Header",
+      "Text": "选择"
+    },
+    {
+      "Key": "MAP_MapExtraction_Selection_Header_TT",
+      "Text": "要导出的对象。未加载模型的对象将被跳过，并列出在日志中。"
+    },
+    {
+      "Key": "MAP_MapExtraction_Selection_None",
+      "Text": "在视口或内容列表中选择一个或多个对象。"
+    },
+    {
+      "Key": "MAP_MapExtraction_Selection_Count",
+      "Text": "已选择 {0} 个。"
+    },
+    {
+      "Key": "MAP_MapExtraction_Output_Header",
+      "Text": "输出目录"
+    },
+    {
+      "Key": "MAP_MapExtraction_Output_Header_TT",
+      "Text": "OBJ文件、其MTL文件以及纹理文件夹被写入到的文件夹。"
+    },
+    {
+      "Key": "MAP_MapExtraction_Output_Input_TT",
+      "Text": "要写入的文件夹。它必须已经存在。"
+    },
+    {
+      "Key": "MAP_MapExtraction_Set_Output",
+      "Text": "设置输出目录"
+    },
+    {
+      "Key": "MAP_MapExtraction_Set_Output_TT",
+      "Text": "选择要写入的文件夹。"
+    },
+    {
+      "Key": "MAP_MapExtraction_Open_Output",
+      "Text": "打开输出目录"
+    },
+    {
+      "Key": "MAP_MapExtraction_Open_Output_TT",
+      "Text": "在文件资源管理器中打开输出文件夹。"
+    },
+    {
+      "Key": "MAP_MapExtraction_File_Name_Header",
+      "Text": "文件名"
+    },
+    {
+      "Key": "MAP_MapExtraction_File_Name_Header_TT",
+      "Text": "OBJ和MTL文件的名称，不包括扩展名。"
+    },
+    {
+      "Key": "MAP_MapExtraction_File_Name_Input_TT",
+      "Text": "任何同名的现有文件都会被覆盖。"
+    },
+    {
+      "Key": "MAP_MapExtraction_Textures_Header",
+      "Text": "纹理"
+    },
+    {
+      "Key": "MAP_MapExtraction_Textures_Header_TT",
+      "Text": "视口用于绘制对象的纹理被写入到 OBJ 旁边的纹理文件夹中，并绑定到 MTL 中的材质。"
+    },
+    {
+      "Key": "MAP_MapExtraction_Include_Textures",
+      "Text": "包含纹理"
+    },
+    {
+      "Key": "MAP_MapExtraction_Include_Textures_TT",
+      "Text": "编写纹理并将它们绑定到MTL中。没有这个，材质就是纯灰色。"
+    },
+    {
+      "Key": "MAP_MapExtraction_Include_Material_Maps",
+      "Text": "包含法线、高光和自发光贴图"
+    },
+    {
+      "Key": "MAP_MapExtraction_Include_Material_Maps_TT",
+      "Text": "同时编写正常（map_Bump）、镜面（map_Ks）和发射（map_Ke）纹理。如果没有这些，只编写反照率。"
+    },
+    {
+      "Key": "MAP_MapExtraction_Format_PNG",
+      "Text": "PNG"
+    },
+    {
+      "Key": "MAP_MapExtraction_Format_DDS",
+      "Text": "DDS"
+    },
+    {
+      "Key": "MAP_MapExtraction_Format_TT",
+      "Text": "PNG 会解码纹理，因此所有程序均可读取。DDS 按游戏中的存储方式写入，速度更快且无损，但部分程序无法读取后期游戏使用的 BC7 格式。"
+    },
+    {
+      "Key": "MAP_MapExtraction_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "MAP_MapExtraction_Options_Header_TT",
+      "Text": "几何形状的书写方式。"
+    },
+    {
+      "Key": "MAP_MapExtraction_Centre",
+      "Text": "原点居中"
+    },
+    {
+      "Key": "MAP_MapExtraction_Centre_TT",
+      "Text": "将导出操作进行移动，使选择中心位于原点。对象之间保持彼此的相对位置。如果没有这个操作，它们将保持地图坐标。"
+    },
+    {
+      "Key": "MAP_MapExtraction_Flip_UVs",
+      "Text": "翻转 UV"
+    },
+    {
+      "Key": "MAP_MapExtraction_Flip_UVs_TT",
+      "Text": "翻转V坐标。大多数程序将V设置为纹理底部的0，但游戏将其设置在顶部。除非纹理看起来是倒立的，否则保持此设置不变。"
+    },
+    {
+      "Key": "MAP_MapExtraction_Mirror_X",
+      "Text": "镜像X"
+    },
+    {
+      "Key": "MAP_MapExtraction_Mirror_X_TT",
+      "Text": "将X轴反转以将游戏的左手坐标系转换为右手坐标系。如果导出结果显示镜像，则开启此功能。"
+    },
+    {
+      "Key": "MAP_MapExtraction_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_MapExtraction_Actions_Header_TT",
+      "Text": "写入导出内容。"
+    },
+    {
+      "Key": "MAP_MapExtraction_Export",
+      "Text": "导出选择内容"
+    },
+    {
+      "Key": "MAP_MapExtraction_Export_TT",
+      "Text": "将选定的对象写入输出文件夹中的OBJ文件。"
+    },
+    {
+      "Key": "MAP_MapExtraction_Progress_Header",
+      "Text": "进展"
+    },
+    {
+      "Key": "MAP_MapExtraction_Progress",
+      "Text": "{0} / {1} 个对象"
+    },
+    {
+      "Key": "MAP_MapExtraction_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "MAP_MapExtraction_Cancel_TT",
+      "Text": "停止导出。已写入的文件将被保留。"
+    },
+    {
+      "Key": "MAP_MapExtraction_Complete",
+      "Text": "已将 {0} 个对象和 {1} 个纹理导出到 {2}"
+    },
+    {
+      "Key": "MAP_MapExtraction_Cancelled",
+      "Text": "出口已被取消。"
+    },
+    {
+      "Key": "MAP_MapExtraction_Warnings",
+      "Text": "{0} 个警告。请参阅日志。"
+    },
+    {
+      "Key": "MAP_MapExtraction_Skipped_Count",
+      "Text": "{0} 个对象被跳过。请查看日志。"
+    },
+    {
+      "Key": "MAP_MapExtraction_Skipped",
+      "Text": "地图提取跳过了 {0}"
+    },
+    {
+      "Key": "MAP_MapExtraction_Error_Output",
+      "Text": "地图提取：设置一个已存在的输出文件夹。"
+    },
+    {
+      "Key": "MAP_MapExtraction_Error_No_Models",
+      "Text": "地图提取：所选对象均未加载模型。"
+    },
+    {
+      "Key": "MAP_MapExtraction_Error_None_Written",
+      "Text": "地图提取：没有任何模型可以读取，因此没有导出任何内容。"
+    },
+    {
+      "Key": "MAP_MapExtraction_Error_Failed",
+      "Text": "地图提取失败：{0}"
+    },
+    {
+      "Key": "MAP_MapExtraction_Skip_Not_Flver",
+      "Text": "它不绘制FLVER模型"
+    },
+    {
+      "Key": "MAP_MapExtraction_Skip_Not_Loaded",
+      "Text": "其模型未加载"
+    },
+    {
+      "Key": "MAP_MapExtraction_Skip_No_Source",
+      "Text": "其模型未从文件中加载"
+    },
+    {
+      "Key": "MAP_MapExtraction_Skip_Flver0",
+      "Text": "《恶魔之魂》的模型不受支持"
+    },
+    {
+      "Key": "MAP_MapExtraction_Warning_Container_Missing",
+      "Text": "地图提取：无法读取{0}"
+    },
+    {
+      "Key": "MAP_MapExtraction_Warning_Model_Missing",
+      "Text": "地图提取：在 {1} 中找不到 {0}"
+    },
+    {
+      "Key": "MAP_MapExtraction_Warning_Model_Read",
+      "Text": "地图提取：无法读取{0}：{1}"
+    },
+    {
+      "Key": "MAP_MapExtraction_Warning_Texture_Missing",
+      "Text": "地图提取：纹理 {0} 在 {1} 中未找到"
+    },
+    {
+      "Key": "MAP_MapExtraction_Warning_Texture_Container_Read",
+      "Text": "地图提取：无法读取 {0} 中的纹理：{1}"
+    },
+    {
+      "Key": "MAP_MapExtraction_Warning_Texture_Decode",
+      "Text": "地图提取：无法解码纹理 {0}：{1}"
+    },
+    {
+      "Key": "MAP_MapExtraction_Warning_Texture_Write",
+      "Text": "地图提取：无法写入纹理 {0}：{1}"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "Param": "CS_EFFECT_QUALITY_DETAIL",
+  "Type": "CS_EFFECT_QUALITY_DETAIL",
+  "Name": "CS_EFFECT_QUALITY_DETAIL",
+  "Description": "“Effects Quality”选项下每个级别的视觉效果（粒子）设置。从系统参数加载，而非regulation.bin文件。文件顺序的前5行分别是关闭、低、中等、高和最高级别；行ID被忽略，后续行不会读取。最低使用的级别是低，因此第一行永远不会应用。如果参数数据版本不是3，则整个参数将被忽略。",
+  "Fields": [
+    {
+      "Field": "softParticleEnabled",
+      "Name": "启用软粒子效果。",
+      "Description": "关闭后会使软粒子失效（粒子在接触表面时消失）。原版：仅在“关闭”行中关闭。"
+    },
+    {
+      "Field": "glowEnabled",
+      "Name": "效果 glow 已启用。",
+      "Description": "关闭会禁用效果的光泽。原版：关闭时设置为“off”，在“Low”模式下也设置为“off”。"
+    },
+    {
+      "Field": "distortionEnable",
+      "Name": "启用失真。",
+      "Description": "关闭会禁用失真（热雾）效果。原版：关闭在关闭和降低模式下。"
+    },
+    {
+      "Field": "cs_upScaleEnabledType",
+      "Name": "双边提升模式",
+      "Description": "降低分辨率绘制的效果双倍放大：根据场景设置，0表示关闭，1表示开启，2表示最大放大。原版：1关闭和低倍率，0中等和高倍率，2最大倍率。"
+    },
+    {
+      "Field": "fNumOnceEmitsScale",
+      "Name": "每次发射的粒子数量比例。",
+      "Description": "效果一次发出的粒子数量乘数，限制在0.5到1之间。原版：低为0.75，中为0.9，高及以上为1。"
+    },
+    {
+      "Field": "fEmitSpanScale",
+      "Name": "发射间隔尺度",
+      "Description": "排放间隔的乘数效应；数值越高，排放越少。低于1的值视为1。原版：1.2低，1.1中，1高及以上。"
+    },
+    {
+      "Field": "fLodDistance1Scale",
+      "Name": "第 1 级 LOD 距离缩放",
+      "Description": "效果切换至第一个低层级细节等级的距离乘数。原版：低为0.75，中为0.9，高為1，最高為1.2。"
+    },
+    {
+      "Field": "fLodDistance2Scale",
+      "Name": "第二层级距离比例",
+      "Description": "效果切换至第二层级LOD阶段的距离乘数。原版为LOD 1。"
+    },
+    {
+      "Field": "fLodDistance3Scale",
+      "Name": "第三层级距离缩放比例",
+      "Description": "效果在距离转换为第三层级时的倍增因子。原版为第一层级。"
+    },
+    {
+      "Field": "fLodDistance4Scale",
+      "Name": "第四层级距离比例。",
+      "Description": "效果切换至第四层级时的距离乘数。原版为LOD 1。"
+    },
+    {
+      "Field": "fScaleRenderDistanceScale",
+      "Name": "减少的缓冲距离比例",
+      "Description": "用于决定效果是否被提取到低分辨率缓冲区的距离乘数。原版：低为1.5，中为1.2，高及以上为1。"
+    },
+    {
+      "Field": "dmy",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

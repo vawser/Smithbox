@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "AI_SOUND_RATE_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "AI声音速率类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Direct Sound"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "直接声音"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Moving Sound"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "移动声音"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Attack Sound"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "攻击声音"
         }
       ]
     }

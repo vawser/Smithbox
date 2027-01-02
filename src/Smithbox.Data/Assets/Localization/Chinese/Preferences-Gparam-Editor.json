@@ -1,6 +1,14 @@
 {
   "Entries": [
     {
+      "Key": "PREF_GparamEditor_Annotation_Language",
+      "Text": "注释语言"
+    },
+    {
+      "Key": "PREF_GparamEditor_Annotation_Language_TT",
+      "Text": "决定元注释使用的语言（即社区组和字段名称）。"
+    },
+    {
       "Key": "PREF_GparamEditor_File_List_Display_Aliases",
       "Text": "显示别名"
     },
@@ -31,6 +39,14 @@
     {
       "Key": "PREF_GparamEditor_Field_List_Display_Descriptions_TT",
       "Text": "启用后，悬停时显示字段描述。"
+    },
+    {
+      "Key": "PREF_GparamEditor_Highlight_Viewport_Fields",
+      "Text": "标注视口中显示的字段"
+    },
+    {
+      "Key": "PREF_GparamEditor_Highlight_Viewport_Fields_TT",
+      "Text": "在组和字段的工具提示中注明，视口渲染器会读取它们，这样你就知道可以预览对它们的编辑。（颜色列表始终显示原始状态。）"
     },
     {
       "Key": "PREF_GparamEditor_Value_List_Display_Color_Edit_V4",

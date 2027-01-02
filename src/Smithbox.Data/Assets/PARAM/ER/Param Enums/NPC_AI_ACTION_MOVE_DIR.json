@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "NPC_AI_ACTION_MOVE_DIR"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "NPC_AI动作移动方向"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Top"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "上"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Top-Left"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "左上"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Top-Right"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "右上"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Left"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "左"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Right"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "右"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Bottom"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "下"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Bottom-Left"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "左下"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Bottom-Right"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "右下"
         }
       ]
     }

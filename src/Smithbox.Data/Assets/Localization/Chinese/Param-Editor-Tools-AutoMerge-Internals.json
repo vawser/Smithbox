@@ -1,0 +1,440 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_AutoMerge_Error_Select_Two_Mod_Folders",
+      "Text": "请至少选择两个 mod 文件夹。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Missing_Mod_Folder",
+      "Text": "未找到 mod 文件夹：{0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Invalid_Analysis",
+      "Text": "在构建合并 mod 之前，请先成功分析 mod 文件夹。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_No_Output_Folder",
+      "Text": "请选择一个输出文件夹。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Output_Folder_Not_Empty",
+      "Text": "输出文件夹不为空。请选择新文件夹或空文件夹，确保自动合并绝不会删除无关文件。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Unresolved_Conflict",
+      "Text": "未解决的冲突：{0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Same_File_Path_Diff_Binary_Data",
+      "Text": "相同的文件路径包含不同的二进制数据，无法进行安全的结构化合并。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Unsupported_Regulation_Merge",
+      "Text": "此项目不支持结构化监管合并。支持：{0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Diff_Field_Values",
+      "Text": "字段值不同：{0} 与 {1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Diff_Row_States",
+      "Text": "行状态不同：{0} 与 {1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Warning_Binder_Merge_Skipped",
+      "Text": "{0}：跳过 binder 合并（{1}）"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Failed_Binder_Rebuild",
+      "Text": "无法重建文件夹{0}：{1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Unsupported_Binder_Format",
+      "Text": "不支持的 binder 格式"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Binder_Merge_Unresolved_Conflicts",
+      "Text": "Binder {0} 仍有未解决的冲突。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Warning_Gparam_Merge_Skipped",
+      "Text": "{0}：已跳过 GPARAM 合并（{1}），因此该文件属于整文件冲突"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Failed_Gparam_Rebuild",
+      "Text": "无法合并GPARAM {0}：{1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Gparam_Merge_Unresolved_Conflicts",
+      "Text": "GPARAM {0} 仍然存在未解决的冲突。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Gparam_Both_Changed",
+      "Text": "这两个模组分别改变了这个GPARAM条目，方式不同。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Gparam_Both_Added",
+      "Text": "两个模组都有此 GPARAM 条目，而游戏没有，且内容不同。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Gparam_Deleted_Changed",
+      "Text": "早期的模组删除了这个GPARAM条目，而后来的模组又改回了它。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Gparam_Type_Mismatch",
+      "Text": "这个GPARAM字段在每个模组中有不同的值类型。之后会替换整个字段。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Fx_Both_Changed",
+      "Text": "这两个模组以不同的方式改变了这种效果。后来的版本则完全改变了这种效果。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Fx_Both_Added",
+      "Text": "两个模组都有此特效，而游戏没有，且内容不同。后者采用整个特效。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Fx_Resource_Changed",
+      "Text": "这两个模组以不同的方式改变了这个纹理、模型或动画。后来的版本则对整个文件进行了修改。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Fx_Resource_Added",
+      "Text": "这两个模组都有这种纹理、模型或动画，而游戏却没有，且内容不同。之后会整个文件都取用。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_TimeAct_Both_Changed",
+      "Text": "这两个模组在时间动作中改变了这一点，但方式不同。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_TimeAct_Both_Added",
+      "Text": "两个模组都有此动画，而游戏没有，且内容不同。后者采用整个动画。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_TimeAct_Deleted_Changed",
+      "Text": "早期的模组删除了这个，后来的模组又改回去了。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_TimeAct_Groups_Changed",
+      "Text": "这两个模组都改变了这个动画的事件，其中一个移除了或重新排序了游戏的事件组，因此无法逐一合并。后续版本会合并其所有事件。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Gparam_Files_Merged",
+      "Text": "GPARAM文件逐条合并：{0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Warning_Emevd_Merge_Skipped",
+      "Text": "{0}：已跳过事件文件合并（{1}），因此该文件属于整文件冲突"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Warning_Emevd",
+      "Text": "{0}：检查{1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Failed_Emevd_Rebuild",
+      "Text": "无法合并事件文件 {0}：{1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Emevd_Merge_Unresolved_Conflicts",
+      "Text": "事件文件{0}仍然存在未解决的冲突。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Emevd_Both_Changed",
+      "Text": "两个模组都以不同方式更改了事件文件中的此内容。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Emevd_Both_Added",
+      "Text": "这两个模组都有这个ID的事件，而游戏没有，且事件描述不同。后续版本会合并整个事件。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Emevd_Deleted_Changed",
+      "Text": "早期的模组删除了这个事件，而后来的模组又改回了它。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Emevd_Lines_Not_Merged",
+      "Text": "这两个模组都改变了这个事件，而且它的行无法一一合并（{0}）。后续版本会占用所有的行。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Emevd_Files_Merged",
+      "Text": "已逐个事件合并事件文件：{0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Warning_Esd_Merge_Skipped",
+      "Text": "{0}：ESD合并被跳过({1})，因此该文件是完整文件冲突"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Warning_Esd",
+      "Text": "{0}：检查{1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Failed_Esd_Rebuild",
+      "Text": "无法合并ESD文件{0}：{1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Esd_Merge_Unresolved_Conflicts",
+      "Text": "ESD 文件 {0} 仍有未解决的冲突。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Esd_Both_Changed",
+      "Text": "这两个模组在ESD中对此进行了不同的修改。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Esd_Both_Added",
+      "Text": "这两个模组在相同的ID下都有此设置，但游戏却没有，情况不同。后来游戏采用了整个设置。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Esd_Deleted_Changed",
+      "Text": "早期的模组删除了这个，后来的模组又改回去了。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Esd_Adds_Problem",
+      "Text": "两个模组都更改了此状态，而逐部分合并会产生两者都不存在的问题（例如转换到已删除的状态）。后者采用整个状态。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Esd_Files_Merged",
+      "Text": "松散的ESD文件按状态合并：{0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Conflict_Binder_Merge_Diff_Data",
+      "Text": "两个绑定器都包含此条目，但数据不同。此条目类型无法进行安全合并。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Matbin_Merge_Param_Type_Diff",
+      "Text": "MATBIN参数类型不同。选择要保留的参数定义。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Matbin_Merge_Param_Type_Diff_Scalar",
+      "Text": "MATBIN 参数值不同，无法作为标量安全编辑。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Matbin_Merge_Param_Type_Diff_String",
+      "Text": "MATBIN字符串值不同。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Matbin_Merge_Param_Type_Diff_Bool",
+      "Text": "MATBIN布尔值不同。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Matbin_Merge_Invalid_Bool_Input",
+      "Text": "手动设置的{0}布尔值无效：{1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Matbin_Merge_Param_Type_Diff_Int",
+      "Text": "MATBIN 整数值不同。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Matbin_Merge_Invalid_Int_Input",
+      "Text": "手动设置的整数值 {0} 无效：{1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Matbin_Merge_Param_Type_Diff_Uint",
+      "Text": "MATBIN无符号整数值不同。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Matbin_Merge_Invalid_UInt_Input",
+      "Text": "手动输入的未签名整数值 {0} 无效：{1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Matbin_Merge_Param_Type_Diff_Float",
+      "Text": "MATBIN 浮点值不同。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Matbin_Merge_Invalid_Float_Input",
+      "Text": "{0} 的手动浮点值无效：{1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Output_Folder_Must_Be_Unique",
+      "Text": "输出文件夹必须与每个源 mod 文件夹不同。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Output_Folder_Not_Source_Folder",
+      "Text": "输出文件夹不能位于源模组文件夹内。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Source_Folder_Not_Output_Folder",
+      "Text": "一个源模组文件夹不能位于输出文件夹内。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Merge_Source_Missing",
+      "Text": "找不到合并源文件。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Title",
+      "Text": "项目合并报告"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Generation_Date",
+      "Text": "生成时间：{0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Conflict_Strat",
+      "Text": "冲突策略：{0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Sources",
+      "Text": "源："
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Scanned_Files",
+      "Text": "已扫描文件：{0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Unique_Files_Copied",
+      "Text": "已复制的唯一文件：{0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Identical_Duplicate_Files",
+      "Text": "完全相同的重复文件：{0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Binder_Files_Merged",
+      "Text": "已合并的 Binder 文件：{0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Regulation_Files_Merged",
+      "Text": "已合并的 Regulation 文件：{0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Ignored_Metadata_Files",
+      "Text": "已忽略的元数据文件：{0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Conflicts",
+      "Text": "冲突：{0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Resolved_Conflicts",
+      "Text": "已解决的冲突：{0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Unresolved_Conflicts",
+      "Text": "未解决的冲突：{0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Warnings_Title",
+      "Text": "警告："
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Conflicts_Title",
+      "Text": "冲突："
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Values",
+      "Text": "值："
+    },
+    {
+      "Key": "PARAM_AutoMerge_Report_Resolution",
+      "Text": "解决方案："
+    },
+    {
+      "Key": "PARAM_AutoMerge_RegulationMerge_Supported_Hint",
+      "Text": "Elden Ring、Armored Core VI、Nightreign 和 Dark Souls III"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Select_Two_Regulations",
+      "Text": "至少选择两个来源。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Select_One_Regulation",
+      "Text": "至少选择一个源项目与本项目合并。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_File_Not_Found",
+      "Text": "未找到文件：{0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Invalid_Regulation_Merge",
+      "Text": "在构建输出文件之前，请先成功分析 regulation 文件。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Missing_Regulation_Source",
+      "Text": "没有可用的 regulation 源。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Missing_Regulation_Output_Path",
+      "Text": "请选择合并后 regulation 文件的输出路径。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Regulation_Output_Collision",
+      "Text": "输出路径无法覆盖其中一个输入规则文件。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Invalid_Vanilla_Param_Version",
+      "Text": "当前原版 regulation 不包含有效的参数版本。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Mismatched_Vanilla_Param_Version",
+      "Text": "原版版本 {0} 与加载的项目版本 {1} 不匹配。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Invalid_Param_Version",
+      "Text": "该规则不包含有效的参数版本。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Mismatched_Param_Version",
+      "Text": "规范版本 {0} 与加载的项目版本 {1} 不匹配。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Auto_Reg_Upgrade_Not_Available",
+      "Text": "自动 regulation 升级仅适用于《艾尔登法环》、《装甲核心 VI》和《黑夜君临》。\n源版本为 {0}，已加载项目版本为 {1}。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Auto_Reg_Upgrade_Not_Supported",
+      "Text": "自动降级功能不支持。源版本{0}比加载的项目版本{1}更新。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Warning_Auto_Upgrade_Complete",
+      "Text": "{0}：通过参数升级器自动从{1}升级到{2}，每次只升级一个游戏版本。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Direct_Merge_Not_Supported",
+      "Text": "{0} 不支持直接调节合并。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Current_Vanilla_Reg_Not_Found",
+      "Text": "找不到当前原版 regulation：{0}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_ParamParse_No_Compatible_ParamDefType",
+      "Text": "{0}：未找到兼容的ParamDef/ParamType映射，因此被跳过。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_ParamParse_Failed",
+      "Text": "无法读取 {0}：{1}"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Warning_ParamParse_Failed",
+      "Text": "{0}：无法读取，因此被跳过（{1}）。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_ParamUpgrader_Not_Loaded",
+      "Text": "参数升级器不支持此游戏，因此无法自动升级旧版 regulation。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_ParamUpgrader_No_Data",
+      "Text": "Smithbox 没有来自 {0} 到游戏版本的参数升级器数据：没有升级数据到达 {1}。请在参数编辑器的升级工具中使用“生成升级数据”功能，或者先手动升级该规则文件。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Warning_Auto_Upgrade_Conflicts",
+      "Text": "{0}：自动升级发现{1}冲突，其中法规和游戏更新都改变了某个值。法规的值被保留了下来。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Build_Delta_Skipped_Param",
+      "Text": "{0}：不在原始规则的比较范围内，因此被跳过。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Base_Reg_Missing_Param",
+      "Text": "基础 regulation 缺少参数 {0}。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Row_Delta_Failed_Reconstruction",
+      "Text": "无法从原版中重建第 {0} 行第 {1}:{2}。"
+    },
+    {
+      "Key": "PARAM_AutoMerge_Error_Row_Delta_Failed_Add",
+      "Text": "无法向空参数 {0} 添加行：不存在模板行。"
+    },
+    {
+      "Key": "PARAM_RowGroups_Error_No_Template",
+      "Text": "无法创建组{0}的行：该参数没有可用于作为模板的行。"
+    }
+  ]
+}

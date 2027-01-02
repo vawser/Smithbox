@@ -1,0 +1,247 @@
+{
+  "ID": "ShadowParam ParamEditor",
+  "Name": "阴影",
+  "Description": "控制阴影渲染参数，包括级联阴影图、过滤、深度偏移、模糊以及针对方向和局部光照的级联分布。",
+  "Fields": [
+    {
+      "ID": "hadowParam - Shadow: Angle0",
+      "Name": "角度",
+      "Description": "投射阴影的光源方向，通常用于方向性阴影的对齐与朝向。",
+      "Type": "Vector2Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "shadowParam -   Shadow:  Shadow Light Id",
+      "Name": "阴影光源 ID",
+      "Description": "此配置中参与阴影渲染的光源标识符。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "ShadowParam - Shadow: Near",
+      "Name": "近裁剪距离",
+      "Description": "阴影渲染的近裁剪距离，定义计算阴影的最近范围。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "ShadowParam - Shadow: Cascade Dist 0->1",
+      "Name": "级联距离：0 -> 1",
+      "Description": "定义从第一级阴影级联过渡到第二级阴影级联的距离阈值。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "ShadowParam - Shadow: Cascade Dist 1->2",
+      "Name": "级联距离：1 -> 2",
+      "Description": "定义从第二级阴影级联过渡到第三级阴影级联的距离阈值。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "ShadowParam - Shadow: Cascade Dist 2->3",
+      "Name": "级联距离：2 -> 3",
+      "Description": "定义过渡到第四级阴影级联的距离阈值。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "ShadowParam - Shadow: Far Fade Start",
+      "Name": "远景淡出起始距离",
+      "Description": "阴影开始淡出以降低远处阴影可见度的距离。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "ShadowParam - Shadow: Far Fade Dist",
+      "Name": "远景淡出距离",
+      "Description": "远处阴影完全淡出所经过的距离。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "ShadowParam - Shadow: Cascade Fade Range Scale",
+      "Name": "级联淡出范围缩放",
+      "Description": "控制阴影级联之间混合速度的缩放系数。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "ShadowParam - Shadow: Shadow Map FilterMode",
+      "Name": "阴影贴图过滤模式",
+      "Description": "采样阴影贴图时使用的过滤模式（例如 PCF、线性过滤）。",
+      "Type": "IntField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "ShadowParam - Shadow: Depth Offset",
+      "Name": "深度偏移",
+      "Description": "偏移阴影深度值，以减少表面自阴影伪影（阴影斑点）。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "ShadowParam - Volume Depth",
+      "Name": "体积深度",
+      "Description": "控制参与媒体或柔和阴影体的体积阴影深度影响。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "ShadowParam - Depth Bias",
+      "Name": "深度偏差",
+      "Description": "对阴影映射应用恒定深度偏差，以减少z遮挡伪影。",
+      "Type": "IntField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "ShadowParam - Slope Scaled Depth Bias",
+      "Name": "斜率缩放深度偏差",
+      "Description": "通过表面坡度缩放深度偏差，以减少陡峭角度上的阴影瑕疵。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Shadow Model Cull Flip",
+      "Name": "暗影模型削减翻转",
+      "Description": "用于阴影渲染的面部剔除行为，有助于纠正倒置的几何结构或坐标系统。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "ShadowParam - AlignTexel",
+      "Name": "对齐泰塞尔",
+      "Description": "将阴影投影与纹理网格对齐，以减少闪烁和爬行伪影。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "ShadowParam - DepthRate",
+      "Name": "深度比率",
+      "Description": "控制阴影计算中深度敏感度的缩放，影响精度分布。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "ShadowParam - DepthScale",
+      "Name": "深度比例",
+      "Description": "阴影深度值的全局乘数，用于调整整体阴影范围的压缩或扩展。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "ShadowParam - KernelScale",
+      "Name": "核心尺度",
+      "Description": "调整用于软阴影模糊的过滤内核大小。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "ShadowParam - DepthOffsetScale",
+      "Name": "深度偏移比例",
+      "Description": "应用于深度偏移的乘数，用于微调阴影偏差强度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "ShadowParam - Blur Count",
+      "Name": "模糊计数",
+      "Description": "应用于柔化阴影边缘的模糊次数。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "ShadowParam - Blur Radius",
+      "Name": "模糊半径",
+      "Description": "阴影模糊滤镜的半径，用于控制阴影边缘的柔和程度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "ShadowParam - TempAA Auto Jitter",
+      "Name": "时间伪装：自动抖动",
+      "Description": "启用阴影样本的自动抖动，以减少帧间混叠现象。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "ShadowParam Cascade Count",
+      "Name": "级联计数",
+      "Description": "用于方向光照的级联阴影映射层数。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "ShadowParam - Shadow: Shadow Map Resolution",
+      "Name": "阴影贴图分辨率",
+      "Description": "用于渲染阴影的阴影贴图纹理基础分辨率。",
+      "Type": "IntField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "ShadowParam Cascade0 Resolution",
+      "Name": "级联 0 分辨率",
+      "Description": "高细节阴影渲染的最近阴影瀑布效果分辨率。",
+      "Type": "IntField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "ShadowParam Cascade1 Resolution",
+      "Name": "级联1分辨率",
+      "Description": "覆盖中距离距离的第二个阴影瀑布的分辨率。",
+      "Type": "IntField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "ShadowParam Cascade2 Resolution",
+      "Name": "级联2分辨率",
+      "Description": "第三阴影瀑布的分辨率，用于更远的场景区域。",
+      "Type": "IntField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "ShadowParam Cascade3 Resolution",
+      "Name": "级联3分辨率",
+      "Description": "最远阴影瀑布的渲染，覆盖遥远的几何图形。",
+      "Type": "IntField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "ShadowParam CompartmentShadow Resolution",
+      "Name": "隔间阴影分辨率",
+      "Description": "用于特殊隔间或局部阴影渲染系统的分辨率。",
+      "Type": "IntField",
+      "Enum": null,
+      "IsBoolean": false
+    }
+  ]
+}

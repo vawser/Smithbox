@@ -1,0 +1,24 @@
+{
+  "Entries": [
+    {
+      "Key": "EDITOR_PropEdit_Remove_List_Entry",
+      "Text": "-"
+    },
+    {
+      "Key": "EDITOR_PropEdit_Remove_List_Entry_TT",
+      "Text": "从列表中移除此条目。"
+    },
+    {
+      "Key": "EDITOR_PropEdit_Add_List_Entry",
+      "Text": "+"
+    },
+    {
+      "Key": "EDITOR_PropEdit_Add_List_Entry_TT",
+      "Text": "在列表末尾添加一条新条目。"
+    },
+    {
+      "Key": "EDITOR_PropEdit_Add_List_Entry_Typed_TT",
+      "Text": "在列表末尾添加一条新条目。选择要添加的条目类型。"
+    }
+  ]
+}

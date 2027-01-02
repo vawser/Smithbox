@@ -1,0 +1,416 @@
+{
+  "Entries": [
+    {
+      "Key": "MAT_ToolWindow_View_Toggle_In_Game",
+      "Text": "材质重载器"
+    },
+    {
+      "Key": "MAT_InGameTool_Header",
+      "Text": "重新装填器"
+    },
+    {
+      "Key": "MAT_InGameTool_Game_Not_Supported",
+      "Text": "Material Reloader 适用于《艾尔登法环》、《艾尔登法环：黑夜君临》和《装甲核心VI》。"
+    },
+    {
+      "Key": "MAT_InGameTool_Hint",
+      "Text": "连接到正在运行的游戏以列出加载模型的材质，并通过此编辑器的副本重新加载游戏中选定的材质。游戏必须在EAC禁用的情况下离线运行。"
+    },
+    {
+      "Key": "MAT_InGameTool_Game_Header",
+      "Text": "游戏"
+    },
+    {
+      "Key": "MAT_InGameTool_Game_Header_TT",
+      "Text": "与《艾尔登法环》的连接。"
+    },
+    {
+      "Key": "MAT_InGameTool_State_Version",
+      "Text": "在版本 {0} ({1}) 中找不到游戏的材质功能。此游戏版本可能不受支持。"
+    },
+    {
+      "Key": "MAT_InGameTool_State_Not_Loaded",
+      "Text": "已连接，但游戏尚未加载其材质。"
+    },
+    {
+      "Key": "MAT_InGameTool_State_Bad_Map",
+      "Text": "已连接，但游戏的材质表看起来异常（{0} 个存储桶）。可能不支持此游戏版本。"
+    },
+    {
+      "Key": "MAT_InGameTool_State_Read_Failed",
+      "Text": "无法读取游戏信息：{0}"
+    },
+    {
+      "Key": "MAT_InGameTool_Auto_Refresh",
+      "Text": "自动刷新"
+    },
+    {
+      "Key": "MAT_InGameTool_Auto_Refresh_TT",
+      "Text": "当此工具显示时，每 {0} 秒读取游戏材质一次。"
+    },
+    {
+      "Key": "MAT_InGameTool_Refresh",
+      "Text": "刷新"
+    },
+    {
+      "Key": "MAT_InGameTool_Refresh_TT",
+      "Text": "现在阅读游戏资料。"
+    },
+    {
+      "Key": "MAT_InGameTool_Detach",
+      "Text": "断开"
+    },
+    {
+      "Key": "MAT_InGameTool_Detach_TT",
+      "Text": "关闭与游戏的连接并关闭自动刷新。"
+    },
+    {
+      "Key": "MAT_InGameTool_Reload_Header",
+      "Text": "重新加载"
+    },
+    {
+      "Key": "MAT_InGameTool_Reload_Header_TT",
+      "Text": "用此编辑器中的副本替换正在运行游戏中的所选材质，包括未保存的更改。"
+    },
+    {
+      "Key": "MAT_InGameTool_Reload_No_Selection",
+      "Text": "选择一种MATBIN材质进行重新加载。"
+    },
+    {
+      "Key": "MAT_InGameTool_Reload_Selected",
+      "Text": "已选择：{0}"
+    },
+    {
+      "Key": "MAT_InGameTool_Reload",
+      "Text": "游戏中重新加载"
+    },
+    {
+      "Key": "MAT_InGameTool_Reload_TT",
+      "Text": "将所选材质发送到游戏。此后加载的模型会使用新版本。"
+    },
+    {
+      "Key": "MAT_InGameTool_Reload_Running",
+      "Text": "正在重新加载..."
+    },
+    {
+      "Key": "MAT_InGameTool_Reload_Note",
+      "Text": "已加载的模型会保留旧材质，直到它们重新加载。重新加载世界（下方）以使用新材质重建每个模型。"
+    },
+    {
+      "Key": "MAT_InGameTool_Reload_Note_No_World",
+      "Text": "已经加载的模型会保留旧材质，直到它们重新加载，例如在下一次任务或远征时，或返回标题画面后。"
+    },
+    {
+      "Key": "MAT_InGameTool_Send_Vanilla",
+      "Text": "发送原版"
+    },
+    {
+      "Key": "MAT_InGameTool_Send_Vanilla_TT",
+      "Text": "发送游戏的原始版本，撤销游戏中的编辑，而不更改项目。"
+    },
+    {
+      "Key": "MAT_InGameTool_Vanilla_Not_Ready",
+      "Text": "原版材质仍在加载中。请稍后再试。"
+    },
+    {
+      "Key": "MAT_InGameTool_Vanilla_None",
+      "Text": "{0} 不是原版材质，因此没有原始素材可以发送。"
+    },
+    {
+      "Key": "MAT_InGameTool_Modified_Header",
+      "Text": "已修改"
+    },
+    {
+      "Key": "MAT_InGameTool_Modified_Header_TT",
+      "Text": "一次性发送所有包含未保存更改的材质，随后进行一次世界重加载（上述选项）。"
+    },
+    {
+      "Key": "MAT_InGameTool_Modified_Count",
+      "Text": "{0} 个材质有未保存的更改。"
+    },
+    {
+      "Key": "MAT_InGameTool_Modified_Reload",
+      "Text": "重新加载修改版"
+    },
+    {
+      "Key": "MAT_InGameTool_Modified_Reload_TT",
+      "Text": "将所有有未保存更改的材质发送到游戏，然后执行一次上方选项。有检查错误的材质会被排除。"
+    },
+    {
+      "Key": "MAT_InGameTool_Send_On_Save",
+      "Text": "在保存时发送到游戏"
+    },
+    {
+      "Key": "MAT_InGameTool_Send_On_Save_TT",
+      "Text": "当您连接时在材质编辑器中进行保存时，保存的材质也会发送到游戏中，同时遵循上述选项。自动保存则不会发送。"
+    },
+    {
+      "Key": "MAT_InGameTool_Reload_Busy",
+      "Text": "正在进行重新加载，因此{0}材质尚未发送到游戏中。当重新加载完成后，再次发送它们（历史记录或重新加载已修改）。"
+    },
+    {
+      "Key": "MAT_InGameTool_Reload_Many_Name",
+      "Text": "{0} 个材质"
+    },
+    {
+      "Key": "MAT_InGameTool_Reload_Many_Done",
+      "Text": "游戏中重新加载了{0}种{1}材质。"
+    },
+    {
+      "Key": "MAT_InGameTool_Reload_Many_Not_Found",
+      "Text": "游戏中不存在：{0}。"
+    },
+    {
+      "Key": "MAT_InGameTool_Reload_Many_Failed",
+      "Text": "{0} 失败。查看日志。"
+    },
+    {
+      "Key": "MAT_InGameTool_History_Header",
+      "Text": "历史记录"
+    },
+    {
+      "Key": "MAT_InGameTool_History_Header_TT",
+      "Text": "本次游戏发送的材质，最新优先。发送时使用编辑器当前版本；原始版本则发送原始版本。"
+    },
+    {
+      "Key": "MAT_InGameTool_History_Empty",
+      "Text": "尚未发送任何内容。"
+    },
+    {
+      "Key": "MAT_InGameTool_History_Column_Sent",
+      "Text": "已发送"
+    },
+    {
+      "Key": "MAT_InGameTool_History_Row_TT",
+      "Text": "上次发送自：{0}。结果：{1}。单击可选择它。"
+    },
+    {
+      "Key": "MAT_InGameTool_History_Send",
+      "Text": "发送"
+    },
+    {
+      "Key": "MAT_InGameTool_History_Send_TT",
+      "Text": "重新发送编辑器当前版本的此材质。"
+    },
+    {
+      "Key": "MAT_InGameTool_History_Vanilla",
+      "Text": "原版"
+    },
+    {
+      "Key": "MAT_InGameTool_History_Clear",
+      "Text": "清除历史记录"
+    },
+    {
+      "Key": "MAT_InGameTool_History_Clear_TT",
+      "Text": "清除历史记录。游戏中不会有任何更改。"
+    },
+    {
+      "Key": "MAT_InGameTool_Source_Selected",
+      "Text": "已选择"
+    },
+    {
+      "Key": "MAT_InGameTool_Source_Modified",
+      "Text": "已修改"
+    },
+    {
+      "Key": "MAT_InGameTool_Source_Save",
+      "Text": "保存"
+    },
+    {
+      "Key": "MAT_InGameTool_Source_History",
+      "Text": "重新发送"
+    },
+    {
+      "Key": "MAT_InGameTool_Source_Vanilla",
+      "Text": "原版"
+    },
+    {
+      "Key": "MAT_InGameTool_After_Nothing",
+      "Text": "然后：没有东西"
+    },
+    {
+      "Key": "MAT_InGameTool_After_Reload_World",
+      "Text": "然后：重新加载世界"
+    },
+    {
+      "Key": "MAT_InGameTool_After_Load_Save",
+      "Text": "然后：加载上次存档"
+    },
+    {
+      "Key": "MAT_InGameTool_After_Quit_Out",
+      "Text": "然后：退出至标题界面"
+    },
+    {
+      "Key": "MAT_InGameTool_After_Reload_Characters",
+      "Text": "然后：重新加载使用它的角色"
+    },
+    {
+      "Key": "MAT_InGameTool_After_TT",
+      "Text": "材质重新加载后会发生什么。重新加载角色只会重建使用该材质的已加载角色（包括玩家，对于盔甲和武器材质），使用“已使用”扫描；如果没有扫描，每个已加载的角色都会重新加载。重新加载世界存档会重新加载你的存档，因此每个模型都会用新材质重建。"
+    },
+    {
+      "Key": "MAT_InGameTool_Chr_Reload_Done",
+      "Text": "已重载 {1} 个角色中的 {0} 个：{2}。"
+    },
+    {
+      "Key": "MAT_InGameTool_Chr_Reload_None",
+      "Text": "没有加载的角色使用它，因此没有重新加载角色。"
+    },
+    {
+      "Key": "MAT_InGameTool_Chr_Reload_None_No_Scan",
+      "Text": "没有字符被重新加载：没有“被使用”的扫描，游戏的已加载模型也无法读取。"
+    },
+    {
+      "Key": "MAT_InGameTool_Chr_Reload_All_No_Scan",
+      "Text": "每个已加载的角色都被重新加载了，因为没有“使用者”扫描。运行一次扫描以仅重新加载使用该材质的角色。"
+    },
+    {
+      "Key": "MAT_InGameTool_World_Header_TT",
+      "Text": "从存档重新加载世界，或退出到标题界面。重新加载世界会重建所有模型，因此它们都会使用在此重载的材质。"
+    },
+    {
+      "Key": "MAT_InGameTool_Reload_Done",
+      "Text": "已在游戏中重新加载 {0}。"
+    },
+    {
+      "Key": "MAT_InGameTool_Reload_Not_Found",
+      "Text": "游戏中没有名为{0}的材质。只有游戏文件夹中的材质可以重新加载；新材质需要重启游戏。"
+    },
+    {
+      "Key": "MAT_InGameTool_Reload_Alloc_Failed",
+      "Text": "无法在游戏中分配内存。"
+    },
+    {
+      "Key": "MAT_InGameTool_Reload_Thread_Failed",
+      "Text": "无法在游戏中启动重载（错误 {0}）。"
+    },
+    {
+      "Key": "MAT_InGameTool_Reload_Timeout",
+      "Text": "重新加载未在10秒内完成。"
+    },
+    {
+      "Key": "MAT_InGameTool_Reload_Has_Errors",
+      "Text": "{0} 存在错误（参见问题），因此未发送到游戏。"
+    },
+    {
+      "Key": "MAT_InGameTool_Reload_Write_Failed",
+      "Text": "无法将 {0} 写成 MATBIN 格式。"
+    },
+    {
+      "Key": "MAT_InGameTool_Browse_Header",
+      "Text": "浏览"
+    },
+    {
+      "Key": "MAT_InGameTool_Browse_Header_TT",
+      "Text": "游戏中加载的模型及其使用的材质。点击模型即可显示其材质，或点击材质即可在此处选择。用户可以在游戏中使用多少个模型的材质。"
+    },
+    {
+      "Key": "MAT_InGameTool_Browse_Count",
+      "Text": "加载了{0}个模型；{2}种材质中{1}种正在使用。"
+    },
+    {
+      "Key": "MAT_InGameTool_List_Not_Attached",
+      "Text": "连接到游戏以查看其模型和材质。"
+    },
+    {
+      "Key": "MAT_InGameTool_Filter_Hint",
+      "Text": "筛选..."
+    },
+    {
+      "Key": "MAT_InGameTool_Filter_TT",
+      "Text": "仅显示其ID或名称包含此文本的模型，或使用名称包含此文本的材质的模型。"
+    },
+    {
+      "Key": "MAT_InGameTool_Kind_All",
+      "Text": "各种类型"
+    },
+    {
+      "Key": "MAT_InGameTool_Kind_Character",
+      "Text": "角色"
+    },
+    {
+      "Key": "MAT_InGameTool_Kind_Asset",
+      "Text": "资源"
+    },
+    {
+      "Key": "MAT_InGameTool_Kind_MapPiece",
+      "Text": "地图部件"
+    },
+    {
+      "Key": "MAT_InGameTool_Kind_Part",
+      "Text": "部件"
+    },
+    {
+      "Key": "MAT_InGameTool_Kind_TT",
+      "Text": "仅显示该类型使用的一种模型或材质。"
+    },
+    {
+      "Key": "MAT_InGameTool_Sort_Recent",
+      "Text": "最近首次加载"
+    },
+    {
+      "Key": "MAT_InGameTool_Sort_Recent_TT",
+      "Text": "按加载每个模型或材质的顺序排序，最新优先，这样你走到哪里，相关内容就会出现在最上面。在 {0} 秒内加载的内容会在“已加载”列中标记；在 Smithbox 连接时已经加载的内容则列在最后。"
+    },
+    {
+      "Key": "MAT_InGameTool_Tab_Models",
+      "Text": "模型"
+    },
+    {
+      "Key": "MAT_InGameTool_Tab_Materials",
+      "Text": "材质"
+    },
+    {
+      "Key": "MAT_InGameTool_Models_Unavailable",
+      "Text": "该版本中未找到游戏的加载模型列表。请使用“材质”选项卡。"
+    },
+    {
+      "Key": "MAT_InGameTool_Models_Needs_Scan",
+      "Text": "运行“使用情况扫描”以查看每个模型的材质。"
+    },
+    {
+      "Key": "MAT_InGameTool_Model_No_Materials_TT",
+      "Text": "该模型的材质均未使用，或者“使用量”扫描中并未包含它。"
+    },
+    {
+      "Key": "MAT_InGameTool_Column_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "MAT_InGameTool_Column_Kind",
+      "Text": "类型"
+    },
+    {
+      "Key": "MAT_InGameTool_Column_Users",
+      "Text": "用户"
+    },
+    {
+      "Key": "MAT_InGameTool_Column_Loaded",
+      "Text": "已加载"
+    },
+    {
+      "Key": "MAT_InGameTool_Loaded_Ago",
+      "Text": "{0} 之前"
+    },
+    {
+      "Key": "MAT_InGameTool_Selected_Not_In_Use",
+      "Text": "目前游戏中未使用。"
+    },
+    {
+      "Key": "MAT_InGameTool_Selected_In_Use",
+      "Text": "正被 {0} 个模型材质使用。"
+    },
+    {
+      "Key": "MAT_InGameTool_Selected_In_Use_By",
+      "Text": "被 {0} 型号的材质使用，在：{1}"
+    },
+    {
+      "Key": "MAT_InGameTool_Row_TT",
+      "Text": "选择此材质({0})。"
+    },
+    {
+      "Key": "MAT_InGameTool_Row_Not_In_Project_TT",
+      "Text": "该项目的材质绑定器没有这种材质。"
+    }
+  ]
+}

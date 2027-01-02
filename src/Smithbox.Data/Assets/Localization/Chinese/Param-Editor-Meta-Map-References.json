@@ -1,0 +1,40 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_MapRef_Action_View_In_Map",
+      "Text": "在地图中查看"
+    },
+    {
+      "Key": "PARAM_MapRef_Action_View_In_Map_Bonfire_TT",
+      "Text": "加载此篝火所在的地图，并选择篝火的Enemy地图对象，准备进行帧绘制。"
+    },
+    {
+      "Key": "PARAM_MapRef_Action_View_In_Map_Lamp_TT",
+      "Text": "加载该灯所在的地图，并选择灯的Enemy地图对象，准备进行帧绘制。"
+    },
+    {
+      "Key": "PARAM_MapRef_Action_View_In_Map_Boss_TT",
+      "Text": "加载该头目所在的地图，并选择头目的“Enemy map”对象，准备进行帧绘制。"
+    },
+    {
+      "Key": "PARAM_MapRef_Action_View_Model",
+      "Text": "查看模型"
+    },
+    {
+      "Key": "PARAM_MapRef_Action_View_Model_TT",
+      "Text": "在模型编辑器中加载并查看此模型。"
+    },
+    {
+      "Key": "PARAM_MapRef_Action_View_Model_ID",
+      "Text": "查看模型：{0}"
+    },
+    {
+      "Key": "PARAM_MapRef_Action_View_In_Map_BuddyStone_TT",
+      "Text": "加载地图并选择伙伴石头的敌人地图对象。"
+    },
+    {
+      "Key": "PARAM_MapRef_Action_View_In_Map_treasure_TT",
+      "Text": "加载地图并选择包含此宝藏的资产。"
+    }
+  ]
+}

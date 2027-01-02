@@ -1,0 +1,218 @@
+{
+  "Param": "THROW_PARAM_ST",
+  "Type": "THROW_PARAM_ST",
+  "Name": "THROW_PARAM_ST",
+  "Description": "投技、抓取、背刺和处决。带 AtkParam 投技标志的攻击命中时，游戏按 ID 顺序选取首个满足以下条件的行：攻击者与防御者角色 ID 及投技类型 ID 均匹配，投技类型与双方角色的投技状态匹配，且距离、角度和墙壁检查均通过。随后由该行设置双方角色的动画及连接方式。",
+  "Fields": [
+    {
+      "Field": "AtkChrId",
+      "Name": "攻击者角色ID",
+      "Description": "投掷者的角色ID（模型编号cXXXX，用XXXX表示）。0：玩家。"
+    },
+    {
+      "Field": "DefChrId",
+      "Name": "防御者角色ID",
+      "Description": "被投掷的角色的字符ID（模型编号cXXXX，用XXXX表示）。0：玩家。"
+    },
+    {
+      "Field": "Dist",
+      "Name": "最大距离",
+      "Description": "两个角色参考点之间的最大距离（参见Range Dummy Poly字段）。0或更小：该行 never 匹配。"
+    },
+    {
+      "Field": "DiffAngMin",
+      "Name": "面对差异最小值",
+      "Description": "防御者和攻击者之间的朝向最小允许差值，单位为度（−180到180；0表示朝向相同，±180表示朝向相对）。如果最小值大于最大值，范围会超出180：例如90和−90，接受从90到180以及从−180到−90的所有差值，如反击攻击所使用的。刺击攻击使用−90到90的范围。"
+    },
+    {
+      "Field": "DiffAngMax",
+      "Name": "面对差异最大值",
+      "Description": "防御者和攻击者之间允许的最大角度差异，以度为单位。参见最小角度差异。"
+    },
+    {
+      "Field": "upperYRange",
+      "Name": "上方最大高度",
+      "Description": "防御者距离攻击者参考点的高度，以米为单位。原版：大多为0.65。"
+    },
+    {
+      "Field": "lowerYRange",
+      "Name": "下方最大高度",
+      "Description": "防御者相对于攻击者参考点的距离，以米为单位。原版：大多为0.65。"
+    },
+    {
+      "Field": "diffAngMyToDef",
+      "Name": "防御者最大角度",
+      "Description": "攻击者朝向与防御者方向之间的最大角度（半角度：60°时，防御者可以位于任意方向60°以内）。180°：任意方向。"
+    },
+    {
+      "Field": "throwTypeId",
+      "Name": "投掷类型ID",
+      "Description": "必须等于触发投掷的攻击的投掷类型ID（AtkParam）。原版：大多数行为0，玩家投掷为10/20，某些敌人抓取为41xx。"
+    },
+    {
+      "Field": "atkAnimId",
+      "Name": "攻击者动画ID",
+      "Description": "投掷器在投掷成功时播放的动画。低于0：无。"
+    },
+    {
+      "Field": "defAnimId",
+      "Name": "防御者动画ID",
+      "Description": "投掷角色在投掷成功时进行的动画。低于0：无。"
+    },
+    {
+      "Field": "escHp",
+      "Name": "逃生点",
+      "Description": "投掷角色需要成功完成多少次按钮连击才能逃脱（参见逃脱周期时间和每次周期内的逃脱次数）。0：无法逃脱。"
+    },
+    {
+      "Field": "selfEscCycleTime",
+      "Name": "逃脱周期时间",
+      "Description": "按钮连击周期的长度以毫秒为单位。每个周期中，投掷的角色至少输入了“Escape Presses per Cycle”指令，则移除一个“Escape Point”。"
+    },
+    {
+      "Field": "sphereCastRadiusRateTop",
+      "Name": "墙检查半径百分比（上限）",
+      "Description": "如果攻击者向防御者投掷的球体，在角色身高的80%处击中地图碰撞点，则投掷失败。半径 = 两个角色胶囊半径中较大的值的此百分比。0：此投掷将被跳过。"
+    },
+    {
+      "Field": "sphereCastRadiusRateLow",
+      "Name": "墙检查半径百分比（较低）",
+      "Description": "作为墙壁检查半径百分比（上限），在角色高度为42%时施放。0：此施放被跳过。"
+    },
+    {
+      "Field": "PadType",
+      "Name": "操作类型",
+      "Description": "游戏中似乎未使用。原版：大多数行中为1，可逃脱的暗杀攻击中为3，少数抓取操作中为0。"
+    },
+    {
+      "Field": "AtkEnableState",
+      "Name": "攻击者投掷状态",
+      "Description": "攻击者必须处于的投掷状态。0：任意状态。被禁用的投掷能力的角色永远无法投掷。原版：每行均为0。"
+    },
+    {
+      "Field": "throwFollowingType",
+      "Name": "跟随假人多边形。",
+      "Description": "0：合并后的角色在吸收假体多边形上放置一次。1：在投掷持续期间继续跟随该假体多边形。原版：大多数行中为1。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "throwType",
+      "Name": "投掷类型",
+      "Description": "投掷条件规定两个角色都必须处于（SpEffect Throw Condition）状态。0：正常投掷或抓取，两个角色都不处于特殊状态。1：背刺，相同，但也可以对被格挡的防御者使用。10/11：攻击者处于状态2/3（10表示跳跃攻击的头部刺击）。20：防御者被格挡（状态10）。21–25：防御者处于状态11–15（22表示从坐骑上跌落，23为特殊背刺，24为睡眠，25为姿势破坏）。处于状态1的角色永远无法投掷或被投掷。"
+    },
+    {
+      "Field": "selfEscCycleCnt",
+      "Name": "每次循环逃出次数",
+      "Description": "投掷的角色必须在一个逃跑周期时间内完成输入，才能移除一个逃跑点。"
+    },
+    {
+      "Field": "dmyHasChrDirType",
+      "Name": "面对无吸收假体聚合物",
+      "Description": "当没有吸收假人多边形放置时，角色如何旋转。0：面向另一个角色。1：背向它（180°）。255：保持自己的朝向。"
+    },
+    {
+      "Field": "isTurnAtker",
+      "Name": "转向攻击者",
+      "Description": "游戏中似乎未使用。原版：大多数行为开启状态。"
+    },
+    {
+      "Field": "isSkipWepCate",
+      "Name": "跳过武器投掷检查。",
+      "Description": "如果启用，攻击者的武器不需要启用投掷功能（装备参数武器）。如果关闭，投掷仅在攻击手中的武器支持投掷时生效。"
+    },
+    {
+      "Field": "isSkipSphereCast",
+      "Name": "跳过墙检查",
+      "Description": "如果启用，球体投射的穿透墙壁的投掷能力（墙壁检查半径%）将被跳过。"
+    },
+    {
+      "Field": "isEnableCorrectPos_forThrowAdjust",
+      "Name": "扁平吸收位置",
+      "Description": "如果启用，吸收假人多边形位置会被修正，就好像两个角色都站在平坦地面上，因此斜坡不会倾斜合并后的角色的放置。"
+    },
+    {
+      "Field": "isEnableThrowFollowingFallAssist",
+      "Name": "跟随终点时的辅助下降。",
+      "Description": "如果启用，当以下情况发生时，连接的角色不会被从岩架上掉落，就像防落墙那样。"
+    },
+    {
+      "Field": "isEnableThrowFollowingFeedback",
+      "Name": "在跟随过程中从墙壁后方推进。",
+      "Description": "如果启用此选项，当连接的角色触碰墙壁或防落墙时，持有吸收假体多边形的角色会被推回，从而避免其位于墙壁内或悬空于岩架上。"
+    },
+    {
+      "Field": "pad0",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "atkSorbDmyId",
+      "Name": "攻击者吸收假体聚合物",
+      "Description": "在投掷过程中，攻击者放置的假体多边形上，防御者位于假体多边形的相反方向。优先级：当此值不为0时，防御者吸收假体多边形的操作将被忽略。0：未使用。"
+    },
+    {
+      "Field": "defSorbDmyId",
+      "Name": "防御者吸收假体聚合物",
+      "Description": "在攻击者投掷时，防御者身上放置的虚拟聚合物。仅在攻击者吸收虚拟聚合物为0时使用。0：未使用。"
+    },
+    {
+      "Field": "Dist_start",
+      "Name": "背刺开始：最大距离",
+      "Description": "对于背刺（投掷类型1），在触发背刺的检查中，会替换最大距离；找到的那一行随后用于投掷本身。其他投掷类型则不使用这一行。"
+    },
+    {
+      "Field": "DiffAngMin_start",
+      "Name": "背刺开始：面对差异最小值",
+      "Description": "对于背刺（投掷类型1），在触发背刺的检查中替换“面对差异最小值”。"
+    },
+    {
+      "Field": "DiffAngMax_start",
+      "Name": "背刺开始：面对差异最大值",
+      "Description": "对于背刺（投掷类型1），在触发背刺的检查中替换“面对差异最大值”。"
+    },
+    {
+      "Field": "upperYRange_start",
+      "Name": "背刺开始：最高高度以上",
+      "Description": "对于背刺（投掷类型1），在触发背刺的检查中替换“Max Height Above”。"
+    },
+    {
+      "Field": "lowerYRange_start",
+      "Name": "背刺开始：最低高度上限",
+      "Description": "对于背刺（投掷类型1），在触发背刺的检查中替换“最大高度低于”这一条件。"
+    },
+    {
+      "Field": "diffAngMyToDef_start",
+      "Name": "背刺开始：对防御者的最大角度。",
+      "Description": "对于背刺（投掷类型1），在引发背刺的检查中，将最大角度替换为防御者。"
+    },
+    {
+      "Field": "judgeRangeBasePosDmyId1",
+      "Name": "攻击者范围假人多边形",
+      "Description": "攻击者身上的虚拟多边形用于检测其距离、高度和角度（以及墙壁检测施法）。-1：角色的位置。"
+    },
+    {
+      "Field": "judgeRangeBasePosDmyId2",
+      "Name": "防御者范围模拟多边形",
+      "Description": "用于检查距离、高度和角度的防御者假体位置（以及墙壁检查的施法）。-1：角色的位置。"
+    },
+    {
+      "Field": "adsrobModelPosInterpolationTime",
+      "Name": "吸收模型混合时间",
+      "Description": "胶囊弹到吸收假体多边形后，联合角色模型从原位置移动到投掷动画中位置的秒数。0：无混合，模型从原位开始。"
+    },
+    {
+      "Field": "throwFollowingEndEasingTime",
+      "Name": "遵循终结融合时间。",
+      "Description": "当跟随结束时，联合角色模型返回其胶囊的秒数。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

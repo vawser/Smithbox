@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "SP_EFFECT_VFX_SOUL_PARAM_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "特殊效果特效灵魂参数类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "0 Default - No Trace"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "0 默认 - 无轨迹"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "1 Magic - Light Blue"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "1 魔法 - 浅蓝"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "2 Fire - Orange-Yellow"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "2 火 - 橙黄"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "3 Lightning - Light Yellow"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "3 雷 - 浅黄"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "4 Blood 1/2 - Red"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "4 血 1/2 - 红"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "5 Poison - Green"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "5 中毒 - 绿"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "6 Frost/Ice - Blue-White"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "6 冻伤/冰 - 蓝白"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "7 Royal Knight's Resolve - Silver"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "7 王室骑士的决心 - 银"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "9 Vyke Red Lightning - Red"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "9 维克红雷 - 红"
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "10 Holy - Light Yellow"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "10 圣 - 浅黄"
         }
       ]
     },
@@ -103,6 +147,10 @@
         {
           "Language": "English",
           "Text": "11 Blood 2/2 - Red"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "11 血 2/2 - 红"
         }
       ]
     },
@@ -112,6 +160,10 @@
         {
           "Language": "English",
           "Text": "12 Sleep - Light Purple"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "12 睡眠 - 浅紫"
         }
       ]
     },
@@ -121,6 +173,10 @@
         {
           "Language": "English",
           "Text": "14 Scarlet Rot - Pink-Red"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "14 猩红腐败 - 粉红"
         }
       ]
     },
@@ -130,6 +186,10 @@
         {
           "Language": "English",
           "Text": "15 Black and Yellow - Death Lightning"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "15 黑黄 - 死亡雷"
         }
       ]
     },
@@ -139,6 +199,10 @@
         {
           "Language": "English",
           "Text": "16 Dragon Wound - Light Red"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "16 龙伤 - 浅红"
         }
       ]
     },
@@ -148,6 +212,10 @@
         {
           "Language": "English",
           "Text": "17 Black Flame - Black-White"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "17 黑焰 - 黑白"
         }
       ]
     },
@@ -157,6 +225,10 @@
         {
           "Language": "English",
           "Text": "18 Blood Flame - Red"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "18 血焰 - 红"
         }
       ]
     },
@@ -166,6 +238,10 @@
         {
           "Language": "English",
           "Text": "19 Ghost Flame - White-Gray"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "19 鬼焰 - 白灰"
         }
       ]
     },
@@ -175,6 +251,10 @@
         {
           "Language": "English",
           "Text": "20 Darkmoon Greatsword - Blue"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "20 暗月大剑 - 蓝"
         }
       ]
     },
@@ -184,6 +264,10 @@
         {
           "Language": "English",
           "Text": "21 Ice Lightning - Blue-White"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "21 冰雷 - 蓝白"
         }
       ]
     },
@@ -193,6 +277,10 @@
         {
           "Language": "English",
           "Text": "24 Golden Holy - Gold"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "24 黄金圣 - 金"
         }
       ]
     },
@@ -202,6 +290,10 @@
         {
           "Language": "English",
           "Text": "25 Loretta's Blue Fire - Dark Blue"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "25 罗蕾塔的蓝火 - 深蓝"
         }
       ]
     }

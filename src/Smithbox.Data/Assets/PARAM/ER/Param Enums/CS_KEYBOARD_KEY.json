@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "CS_KEYBOARD_KEY"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "CS键盘按键"
     }
   ],
   "Options": []

@@ -1,0 +1,80 @@
+{
+  "Entries": [
+    {
+      "Key": "TEXT_ENUM_ExportModifier_All",
+      "Text": "全部"
+    },
+    {
+      "Key": "TEXT_ENUM_ExportModifier_Modified_Only",
+      "Text": "仅已修改"
+    },
+    {
+      "Key": "TEXT_ENUM_ExportModifier_Unique_Only",
+      "Text": "仅唯一"
+    },
+    {
+      "Key": "TEXT_ENUM_ImportBehavior_Append",
+      "Text": "追加"
+    },
+    {
+      "Key": "TEXT_ENUM_ImportBehavior_Replace",
+      "Text": "替换"
+    },
+    {
+      "Key": "TEXT_ENUM_TransferScope_Container",
+      "Text": "容器"
+    },
+    {
+      "Key": "TEXT_ENUM_TransferScope_Text_File",
+      "Text": "文本文件"
+    },
+    {
+      "Key": "TEXT_ENUM_TransferScope_Text_Entries",
+      "Text": "选定的条目"
+    },
+    {
+      "Key": "TEXT_ENUM_SearchFilterType_Primary_Category",
+      "Text": "主分类"
+    },
+    {
+      "Key": "TEXT_ENUM_SearchFilterType_All_Categories",
+      "Text": "所有分类"
+    },
+    {
+      "Key": "TEXT_ENUM_SearchMatchType_All",
+      "Text": "全部"
+    },
+    {
+      "Key": "TEXT_ENUM_SearchMatchType_ID",
+      "Text": "ID"
+    },
+    {
+      "Key": "TEXT_ENUM_SearchMatchType_Text",
+      "Text": "文本"
+    },
+    {
+      "Key": "TEXT_ENUM_TextContainerType_Loose",
+      "Text": "松散"
+    },
+    {
+      "Key": "TEXT_ENUM_TextContainerType_BND",
+      "Text": "BND"
+    },
+    {
+      "Key": "TEXT_ENUM_ContainerSubCategory_None",
+      "Text": "无"
+    },
+    {
+      "Key": "TEXT_ENUM_ContainerSubCategory_Common",
+      "Text": "通用"
+    },
+    {
+      "Key": "TEXT_ENUM_ContainerSubCategory_Blood_Message",
+      "Text": "血书留言"
+    },
+    {
+      "Key": "TEXT_ENUM_ContainerSubCategory_Talk",
+      "Text": "对话"
+    }
+  ]
+}

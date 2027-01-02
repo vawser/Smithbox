@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ATK_SUB_CATEGORY"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "攻击子类别"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Full Moon Sorcery"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "满月魔法"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Carian Sword Sorcery"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "卡利亚剑魔法"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Glintblade Sorcery"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "辉石剑魔法"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Stonedigger Sorcery"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "挖石魔法"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Crystalian Sorcery"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "结晶魔法"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Azur Academy Sorcery"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "亚兹勒学院魔法"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Lusat Academy Sorcery"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "卢瑟特学院魔法"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Magma Sorcery"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "熔岩魔法"
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "Thorn Sorcery"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "荆棘魔法"
         }
       ]
     },
@@ -103,6 +147,10 @@
         {
           "Language": "English",
           "Text": "Death Sorcery"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "死亡魔法"
         }
       ]
     },
@@ -112,6 +160,10 @@
         {
           "Language": "English",
           "Text": "Gravity Sorcery"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "重力魔法"
         }
       ]
     },
@@ -121,6 +173,10 @@
         {
           "Language": "English",
           "Text": "Night Sorcery"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "夜晚魔法"
         }
       ]
     },
@@ -130,6 +186,10 @@
         {
           "Language": "English",
           "Text": "Cold Sorcery"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "寒冷魔法"
         }
       ]
     },
@@ -139,6 +199,10 @@
         {
           "Language": "English",
           "Text": "Azur Primeval Sorcery"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "亚兹勒原始魔法"
         }
       ]
     },
@@ -148,6 +212,10 @@
         {
           "Language": "English",
           "Text": "Lusat Primeval Sorcery"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "卢瑟特原始魔法"
         }
       ]
     },
@@ -157,6 +225,10 @@
         {
           "Language": "English",
           "Text": "Ymir Sorcery"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "尤弥尔魔法"
         }
       ]
     },
@@ -166,6 +238,10 @@
         {
           "Language": "English",
           "Text": "Blackflame Incantation"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "黑焰祷告"
         }
       ]
     },
@@ -175,6 +251,10 @@
         {
           "Language": "English",
           "Text": "Giantsflame Incantation"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "巨人火焰祷告"
         }
       ]
     },
@@ -184,6 +264,10 @@
         {
           "Language": "English",
           "Text": "Dragon Cult Incantation"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "龙信仰祷告"
         }
       ]
     },
@@ -193,6 +277,10 @@
         {
           "Language": "English",
           "Text": "Bestial Incantation"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "兽性祷告"
         }
       ]
     },
@@ -202,6 +290,10 @@
         {
           "Language": "English",
           "Text": "Golden Order Incantation"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "黄金律法祷告"
         }
       ]
     },
@@ -211,6 +303,10 @@
         {
           "Language": "English",
           "Text": "Dragon Communion Incantation"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "龙飨祷告"
         }
       ]
     },
@@ -220,6 +316,10 @@
         {
           "Language": "English",
           "Text": "Frenzied Flame Incantation"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "癫火祷告"
         }
       ]
     },
@@ -229,6 +329,10 @@
         {
           "Language": "English",
           "Text": "Godslayer Incantation"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "弑神祷告"
         }
       ]
     },
@@ -238,6 +342,10 @@
         {
           "Language": "English",
           "Text": "Aspect of the Crucible Incantation"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "熔炉百相祷告"
         }
       ]
     },
@@ -247,6 +355,10 @@
         {
           "Language": "English",
           "Text": "Bear Incantation"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "熊祷告"
         }
       ]
     },
@@ -256,6 +368,10 @@
         {
           "Language": "English",
           "Text": "Guardian Spirit Sorcery"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "守护灵魔法"
         }
       ]
     },
@@ -265,6 +381,10 @@
         {
           "Language": "English",
           "Text": "Messmer Incantation"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "梅瑟莫祷告"
         }
       ]
     },
@@ -274,6 +394,10 @@
         {
           "Language": "English",
           "Text": "Miquella Incantation"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "米凯拉祷告"
         }
       ]
     },
@@ -283,6 +407,10 @@
         {
           "Language": "English",
           "Text": "Divine Bird Incantation"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "神鸟祷告"
         }
       ]
     },
@@ -292,6 +420,10 @@
         {
           "Language": "English",
           "Text": "Inquisitor Sorcery"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "审判官魔法"
         }
       ]
     },
@@ -301,6 +433,10 @@
         {
           "Language": "English",
           "Text": "Charged Heavy Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "蓄力重攻击"
         }
       ]
     },
@@ -310,6 +446,10 @@
         {
           "Language": "English",
           "Text": "Horseback Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "骑乘攻击"
         }
       ]
     },
@@ -319,6 +459,10 @@
         {
           "Language": "English",
           "Text": "Jump Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "跳跃攻击"
         }
       ]
     },
@@ -328,6 +472,10 @@
         {
           "Language": "English",
           "Text": "Guard Counter Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "防御反击"
         }
       ]
     },
@@ -337,6 +485,10 @@
         {
           "Language": "English",
           "Text": "Final Chain Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "最终连击"
         }
       ]
     },
@@ -346,6 +498,10 @@
         {
           "Language": "English",
           "Text": "Ammunition Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "弹药攻击"
         }
       ]
     },
@@ -355,6 +511,10 @@
         {
           "Language": "English",
           "Text": "Roar Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "咆哮攻击"
         }
       ]
     },
@@ -364,6 +524,10 @@
         {
           "Language": "English",
           "Text": "Breath Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "吐息攻击"
         }
       ]
     },
@@ -373,6 +537,10 @@
         {
           "Language": "English",
           "Text": "Thrown Pot Item Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "投掷壶道具攻击"
         }
       ]
     },
@@ -382,6 +550,10 @@
         {
           "Language": "English",
           "Text": "Perfume Item Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "香水道具攻击"
         }
       ]
     },
@@ -391,6 +563,10 @@
         {
           "Language": "English",
           "Text": "Charged Spell Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "蓄力法术攻击"
         }
       ]
     },
@@ -400,6 +576,10 @@
         {
           "Language": "English",
           "Text": "Charged Skill Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "蓄力战技攻击"
         }
       ]
     },
@@ -409,6 +589,10 @@
         {
           "Language": "English",
           "Text": "Skill Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "战技攻击"
         }
       ]
     },
@@ -418,6 +602,10 @@
         {
           "Language": "English",
           "Text": "Ranged Skill Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "远程战技攻击"
         }
       ]
     },
@@ -427,6 +615,10 @@
         {
           "Language": "English",
           "Text": "Vapor Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "蒸汽攻击"
         }
       ]
     },
@@ -436,6 +628,10 @@
         {
           "Language": "English",
           "Text": "Shriek of Milos"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "灭洛斯的狂嚎"
         }
       ]
     },
@@ -445,6 +641,10 @@
         {
           "Language": "English",
           "Text": "Wraith Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "怨灵攻击"
         }
       ]
     },
@@ -454,6 +654,10 @@
         {
           "Language": "English",
           "Text": "Ammunition On-Hit Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "弹药命中攻击"
         }
       ]
     },
@@ -463,6 +667,10 @@
         {
           "Language": "English",
           "Text": "Thrown Item Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "投掷道具攻击"
         }
       ]
     },
@@ -472,6 +680,10 @@
         {
           "Language": "English",
           "Text": "Two Handed Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "双手攻击"
         }
       ]
     },
@@ -481,6 +693,10 @@
         {
           "Language": "English",
           "Text": "Backstep / Rolling Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "后撤/翻滚攻击"
         }
       ]
     },
@@ -490,6 +706,10 @@
         {
           "Language": "English",
           "Text": "Dash Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "冲刺攻击"
         }
       ]
     },
@@ -499,6 +719,10 @@
         {
           "Language": "English",
           "Text": "Magma Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "熔岩攻击"
         }
       ]
     },
@@ -508,6 +732,10 @@
         {
           "Language": "English",
           "Text": "Storm Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "风暴攻击"
         }
       ]
     },
@@ -517,6 +745,10 @@
         {
           "Language": "English",
           "Text": "Divine Beast Frost Stomp Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "神兽冰霜踏地攻击"
         }
       ]
     },
@@ -526,6 +758,10 @@
         {
           "Language": "English",
           "Text": "Stomp / Kick Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "踏地/踢击攻击"
         }
       ]
     },
@@ -535,6 +771,10 @@
         {
           "Language": "English",
           "Text": "Unused Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未使用攻击"
         }
       ]
     },
@@ -544,6 +784,10 @@
         {
           "Language": "English",
           "Text": "Dance Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "舞蹈攻击"
         }
       ]
     },
@@ -553,6 +797,10 @@
         {
           "Language": "English",
           "Text": "Messmer Skill Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "梅瑟莫战技攻击"
         }
       ]
     },
@@ -562,6 +810,10 @@
         {
           "Language": "English",
           "Text": "Hefty Thrown Pot Item Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "重型投掷壶道具攻击"
         }
       ]
     },
@@ -571,6 +823,10 @@
         {
           "Language": "English",
           "Text": "Blood Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "血攻击"
         }
       ]
     },
@@ -580,6 +836,10 @@
         {
           "Language": "English",
           "Text": "Lightning Skill Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "雷战技攻击"
         }
       ]
     },
@@ -589,6 +849,10 @@
         {
           "Language": "English",
           "Text": "Redmane Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "红狮子攻击"
         }
       ]
     },
@@ -598,6 +862,10 @@
         {
           "Language": "English",
           "Text": "Igon's Harpoon Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "伊贡的鱼叉攻击"
         }
       ]
     }

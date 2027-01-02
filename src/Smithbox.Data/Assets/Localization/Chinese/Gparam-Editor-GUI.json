@@ -1,0 +1,100 @@
+{
+  "Entries": [
+    {
+      "Key": "GPARAM_Editor_Stub",
+      "Text": "图形参数编辑器"
+    },
+    {
+      "Key": "GPARAM_Editor_File_List",
+      "Text": "文件"
+    },
+    {
+      "Key": "GPARAM_Editor_Group_List",
+      "Text": "组"
+    },
+    {
+      "Key": "GPARAM_Editor_Field_List",
+      "Text": "字段"
+    },
+    {
+      "Key": "GPARAM_Editor_Value_List",
+      "Text": "值"
+    },
+    {
+      "Key": "GPARAM_Editor_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "GPARAM_Groups_Header",
+      "Text": "组"
+    },
+    {
+      "Key": "GPARAM_Groups_Add_All_Missing",
+      "Text": "添加所有缺失的组"
+    },
+    {
+      "Key": "GPARAM_Groups_Add_All_Missing_TT",
+      "Text": "将所有缺失的组添加到当前的GPARAM中。"
+    },
+    {
+      "Key": "GPARAM_Groups_Delete",
+      "Text": "删除选中的组"
+    },
+    {
+      "Key": "GPARAM_Groups_Delete_TT",
+      "Text": "删除所选组。"
+    },
+    {
+      "Key": "GPARAM_Fields_Header",
+      "Text": "字段"
+    },
+    {
+      "Key": "GPARAM_Fields_Duplicate",
+      "Text": "复制选中的字段"
+    },
+    {
+      "Key": "GPARAM_Fields_Duplicate_TT",
+      "Text": "复制所选字段。"
+    },
+    {
+      "Key": "GPARAM_Fields_Delete",
+      "Text": "删除选中的字段"
+    },
+    {
+      "Key": "GPARAM_Fields_Delete_TT",
+      "Text": "删除所选字段。"
+    },
+    {
+      "Key": "GPARAM_Values_Header",
+      "Text": "值"
+    },
+    {
+      "Key": "GPARAM_Values_Duplicate",
+      "Text": "复制选中的值"
+    },
+    {
+      "Key": "GPARAM_Values_Duplicate_TT",
+      "Text": "复制所选值。"
+    },
+    {
+      "Key": "GPARAM_Values_Delete",
+      "Text": "删除选中的值"
+    },
+    {
+      "Key": "GPARAM_Values_Delete_TT",
+      "Text": "删除所选值。"
+    },
+    {
+      "Key": "GPARAM_View_Toggle_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "GPARAM_Fields_Add_All_Missing",
+      "Text": "添加所有缺失的字段"
+    },
+    {
+      "Key": "GPARAM_Fields_Add_All_Missing_TT",
+      "Text": "将所有缺失的字段添加到选定的组中。\n\n要选择添加哪些字段，请在字段列表中按下添加键。"
+    }
+  ]
+}

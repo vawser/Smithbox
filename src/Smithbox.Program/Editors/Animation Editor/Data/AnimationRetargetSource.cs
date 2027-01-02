@@ -1,4 +1,4 @@
-#nullable enable
+﻿#nullable enable
 using Andre.IO.VFS;
 using SoulsFormats;
 using StudioCore.Application;
@@ -111,40 +111,23 @@ public sealed class AnimationRetargetProject : IDisposable
 
     /// <summary>
     /// A project's aliases of one type as its alias store would hold them (ProjectData.SetupAliases): the game's
-    /// bundled ones, then the project's own over them, each as the settings allow
+    /// bundled ones, then the project's own over them, each as the settings allow, with the same language layers
+    /// (project localized → base language pack → legacy project file → English).
     /// </summary>
     private static Dictionary<string, string> ReadAliases(ProjectDescriptor descriptor, ProjectAliasType type)
     {
-        var result = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        var folders = new List<string>();
-        if (CFG.Current.Project.Project_Alias_Editor_Use_Base_Source)
-            folders.Add(Path.Join(AppContext.BaseDirectory, "Assets", "Aliases", ProjectUtils.GetGameDirectory(descriptor.ProjectType)));
         // A vanilla game has no project folder (and an empty path would read from the working directory)
-        if (CFG.Current.Project.Project_Alias_Editor_Use_Project_Source && !string.IsNullOrEmpty(descriptor.ProjectPath))
-            folders.Add(Path.Join(descriptor.ProjectPath, ".smithbox", "Assets", "Aliases"));
+        var useProject = CFG.Current.Project.Project_Alias_Editor_Use_Project_Source &&
+                         !string.IsNullOrEmpty(descriptor.ProjectPath);
+        var resolver = LocalizedAssets.CreateForProjectPath(descriptor.ProjectPath);
 
-        foreach (var folder in folders)
-        {
-            var file = Path.Join(folder, $"{type}.json");
-            if (!File.Exists(file))
-                continue;
-
-            try
-            {
-                var entries = JsonSerializer.Deserialize(File.ReadAllText(file), ProjectJsonSerializerContext.Default.ListAliasEntry);
-                foreach (var entry in entries ?? new List<AliasEntry>())
-                {
-                    if (entry?.ID != null && !string.IsNullOrEmpty(entry.Name))
-                        result[entry.ID] = entry.Name;
-                }
-            }
-            catch (Exception e)
-            {
-                Smithbox.LogError(typeof(AnimationRetargetProject), LOC.Get("PROJECT_Data_Deseralize_Alias_FAIL", file), e);
-            }
-        }
-
-        return result;
+        return LocalizedAliases.LoadNames(
+            resolver,
+            descriptor.ProjectType,
+            type,
+            CFG.Current.Project.Project_Alias_Editor_Use_Base_Source,
+            useProject,
+            (file, e) => Smithbox.LogError(typeof(AnimationRetargetProject), LOC.Get("PROJECT_Data_Deseralize_Alias_FAIL", file), e));
     }
 
     // Steam's installs of the games, looked up once (reading Steam's library files), off the main thread

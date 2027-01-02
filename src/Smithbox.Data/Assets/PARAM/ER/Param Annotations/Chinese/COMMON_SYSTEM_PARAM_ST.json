@@ -1,0 +1,18 @@
+{
+  "Param": "COMMON_SYSTEM_PARAM_ST",
+  "Type": "COMMON_SYSTEM_PARAM_ST",
+  "Name": "COMMON_SYSTEM_PARAM_ST",
+  "Description": "系统级设置；仅读取第0行。存储在systemparam.parambnd中，不在regulation.bin中。",
+  "Fields": [
+    {
+      "Field": "mapSaveMapNameIdOnGameStart",
+      "Name": "游戏开始时保存的位置名称。",
+      "Description": "当尚未记录新角色时，PlaceName文本ID被用作角色保存的位置，并在下一个循环开始时的结局时再次设置。这是与保存槽一起存储的位置，直到玩家进入指定区域。原版编号10010（期待教堂）。"
+    },
+    {
+      "Field": "reserve0",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

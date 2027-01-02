@@ -1,0 +1,28 @@
+{
+  "Entries": [
+    {
+      "Key": "MAT_Window_Container_List",
+      "Text": "容器列表"
+    },
+    {
+      "Key": "MAT_Window_File_List",
+      "Text": "文件列表"
+    },
+    {
+      "Key": "MAT_Window_Properties",
+      "Text": "属性"
+    },
+    {
+      "Key": "MAT_Window_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "MAT_Window_Parameters",
+      "Text": "参数"
+    },
+    {
+      "Key": "MAT_Window_Textures",
+      "Text": "纹理"
+    }
+  ]
+}

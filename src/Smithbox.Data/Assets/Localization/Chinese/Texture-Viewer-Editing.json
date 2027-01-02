@@ -1,0 +1,564 @@
+{
+  "Entries": [
+    {
+      "Key": "TEXVIEW_Encoder_Log_No_GPU",
+      "Text": "GPU纹理编码器没有D3D11设备({0})，因此BC6H/BC7导入使用较慢且质量较低的CPU编码器。"
+    },
+    {
+      "Key": "TEXVIEW_ToolWindow_View_Toggle_Import_Texture",
+      "Text": "纹理导入"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Header",
+      "Text": "导入"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Hint",
+      "Text": "替换纹理的图像，添加纹理，或者替换所选TPF中所有在文件夹中有匹配图像的纹理。您可以导入DDS、PNG、TGA、TIFF、BMP、JPEG和WEBP文件。您可以撤销每次导入操作。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_No_TPF",
+      "Text": "在文件列表中选择一个TPF以将纹理导入其中。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Read_Only_Platform",
+      "Text": "此TPF用于{0}。目前只能编辑PC TPF。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Selected_Header",
+      "Text": "所选纹理"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Selected_Header_TT",
+      "Text": "替换选定纹理的纹理将被替换，之后会添加新的纹理。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Selected_Info",
+      "Text": "{0}：{1} x {2}，{3}，{4} mips，格式为字节{5}"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Selected_None",
+      "Text": "未选择纹理。新纹理会在TPF末尾添加。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Format_Header",
+      "Text": "格式"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Format_Header_TT",
+      "Text": "写入导入图像时使用的压缩格式。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Format_Keep",
+      "Text": "保留替换纹理的格式"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Format_TT",
+      "Text": "保留替换纹理的格式（推荐，因为游戏期望如此），或者选择一种格式。当格式发生变化时，TPF格式字节将被设置为游戏使用的数值。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Mips_Header",
+      "Text": "Mip 贴图"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Mips_Header_TT",
+      "Text": "在远处使用的图像缩小副本。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Mips_Match",
+      "Text": "替换后的纹理相匹配"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Mips_Full",
+      "Text": "完整链条"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Mips_None",
+      "Text": "仅顶级级别"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Mips_TT",
+      "Text": "匹配：具有完整 Mip 链的纹理在新尺寸下仍使用完整链，级别较少者保留原有数量。新纹理会获得完整链，除非选择“仅顶层”。格式、尺寸和 Mip 均正确的 DDS 文件将原样使用。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Size_Header",
+      "Text": "大小"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Size_Header_TT",
+      "Text": "导入图像的大小。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Match_Size",
+      "Text": "调整大小以适应替换后的纹理尺寸"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Match_Size_TT",
+      "Text": "将导入的图像缩放为其替换的纹理的大小。如果关闭此选项，图像将保持自身大小。块压缩格式需要大小为4的倍数。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Encoder_Header",
+      "Text": "编码器"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Encoder_Header_TT",
+      "Text": "BC6H和BC7在GPU上被压缩（使用D3D11设备的DirectXTex）。其他格式则在CPU上被压缩。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Encoder_GPU",
+      "Text": "BC6H/BC7在GPU上：{0}"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Encoder_Pending",
+      "Text": "GPU编码器从第一个BC6H/BC7导入开始。如果没有GPU，则使用快速的CPU编码器。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Actions_Header_TT",
+      "Text": "每项操作都会询问文件或文件夹，在后台编码，并作为一个可撤销步骤应用。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Replace_Selected",
+      "Text": "替换选定的纹理"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Replace_Selected_TT",
+      "Text": "将所选纹理的整个图像替换为图像文件。保留其名称、格式字节和标志。要更改精灵图中的一个图标，请使用下方的“替换所选单元格”功能。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Add",
+      "Text": "添加贴图"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Add_TT",
+      "Text": "将一个或多个图像文件作为新纹理添加到所选纹理之后，并以文件名命名。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Replace_Folder",
+      "Text": "从文件夹替换匹配的纹理"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Replace_Folder_TT",
+      "Text": "将所选TPF中的每个纹理，如果其图像文件与文件夹中的同名文件相同，则替换该文件（.dds格式优先于其他格式）。没有文件的纹理保持不变。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Progress_Header",
+      "Text": "进展"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Progress_Header_TT",
+      "Text": "正在进行的导入，或上一次导入的结果。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cancel_TT",
+      "Text": "停止导入。没有任何内容被应用。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Dialog_Replace",
+      "Text": "选择图像以替换纹理"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Dialog_Add",
+      "Text": "选择要添加的图片"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Dialog_Folder",
+      "Text": "选择包含替换图像的文件夹"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Status_No_Matches",
+      "Text": "{0} 纹理中没有任何一个在 {1} 中有匹配的图像。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Status_Done",
+      "Text": "在{4}毫秒内使用了{1}个文件中的{0}个（GPU上{2}个，DDS文件{3}个直接使用）。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Status_Cancelled",
+      "Text": "已取消。没有任何更改。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Log_Failed",
+      "Text": "导入 {0} 失败：{1}"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Log_Done",
+      "Text": "在{2}毫秒内导入了{1}个纹理文件中的{0}个。"
+    },
+    {
+      "Key": "TEXVIEW_TextureList_Context_Action_Replace",
+      "Text": "从文件替换"
+    },
+    {
+      "Key": "TEXVIEW_TextureList_Context_Action_Replace_TT",
+      "Text": "使用导入工具的选项，用图像文件替换此纹理的图像。"
+    },
+    {
+      "Key": "TEXVIEW_TextureList_Context_Action_Duplicate",
+      "Text": "复制"
+    },
+    {
+      "Key": "TEXVIEW_TextureList_Context_Action_Duplicate_TT",
+      "Text": "在此纹理后添加其副本，名称带有 _copy 后缀。"
+    },
+    {
+      "Key": "TEXVIEW_TextureList_Context_Action_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "TEXVIEW_TextureList_Context_Action_Delete_TT",
+      "Text": "从TPF中移除此纹理。使用其名称的材质将显示缺失纹理。"
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Add_Texture",
+      "Text": "从文件添加纹理"
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Add_Texture_TT",
+      "Text": "将一个或多个图像文件作为新纹理添加到此TPF中，文件名与文件名称相同。"
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Replace_Folder",
+      "Text": "从文件夹替换匹配的纹理"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Data_Header",
+      "Text": "纹理数据"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Data_Header_TT",
+      "Text": "所选纹理在TPF中的条目。每次更改都会在您离开字段时生效，并且您可以撤销。"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Name_TT",
+      "Text": "纹理的名称。材质根据名称来查找其纹理，因此重命名纹理会破坏使用该纹理的材质。"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Format_Byte",
+      "Text": "格式字节"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Format_Byte_TT",
+      "Text": "该纹理的TPF格式值。它应与DDS格式相匹配（例如，在《艾尔登法环》中，BC7为102，BC1为0）。"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Flags1",
+      "Text": "标志"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Flags1_TT",
+      "Text": "未知的TPF标志：0、1、2、3或128（0x80）。2和3存储了使用DCP_EDGE压缩的图像。"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Type",
+      "Text": "类型"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Type_TT",
+      "Text": "纹理、立方体贴图、体积纹理或数组。此项来自图像。"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Mipmaps",
+      "Text": "Mip 数量"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Mipmaps_TT",
+      "Text": "TPF的微型分辨率计数。此数据来自图像。"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_DDS_Size",
+      "Text": "图像大小"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_DDS_Size_TT",
+      "Text": "图像 DDS 标头中的尺寸和 Mip 级别。"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_DDS_Format",
+      "Text": "图像格式"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_DDS_Format_TT",
+      "Text": "图像DDS头文件中的DXGI格式，以及它使用的是DX10头还是旧版（DXT1/DXT5/ATI）头。"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Data_Size",
+      "Text": "数据大小"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_Data_Size_TT",
+      "Text": "存储图像的大小。"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_FloatStruct_Unk00",
+      "Text": "浮点数据（Unk00）"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_FloatStruct_TT",
+      "Text": "某些纹理所具有的额外值（如《黑暗之魂3》和《血源诅咒》的全局光照纹理，以及《黑暗之魂2》的天空纹理）。其含义未知。"
+    },
+    {
+      "Key": "TEXVIEW_Properties_Texture_FloatStruct_Value",
+      "Text": "浮点数据[{0}]"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cells_Header",
+      "Text": "布局单元格"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cells_Header_TT",
+      "Text": "此纹理是一个具有布局的精灵图。这些操作仅替换布局单元格中的像素；图表的其余部分保持其原始的字节结构。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cells_Selected",
+      "Text": "选择了{0}个单元格：{1}"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cells_None",
+      "Text": "在视口或布局窗口中选择单元格以替换它们。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Replace_Cell",
+      "Text": "替换所选单元格"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Replace_Cell_TT",
+      "Text": "将图像文件放入选定的布局单元格中，按照每个单元格的大小进行缩放。只有单元格下方的表单块会被重新编码，因此其他图标保持其字节数不变。这是一个可撤销的操作。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Replace_Cells_Folder",
+      "Text": "替换文件夹中的单元格"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Replace_Cells_Folder_TT",
+      "Text": "将所有图像放入布局单元格中，并为其命名（例如，MENU_ItemIcon_00123.png 放入该单元格中，或者放入具有相同矩形区域的单元格中），作为可撤销的步骤。没有文件的单元格保持不变。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Dialog_Replace_Cell",
+      "Text": "为所选单元格选择图像"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Dialog_Cells_Folder",
+      "Text": "选择包含以细胞名称命名的图像的文件夹"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Status_No_Cell_Matches",
+      "Text": "{0} 单元格中没有任何一个在 {1} 中有匹配的图像。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cells_Changed",
+      "Text": "在编码单元格时{0}发生了变化，因此没有应用任何内容。请尝试再次。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_New_Cells_Header",
+      "Text": "新单元格"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_New_Cells_Header_TT",
+      "Text": "将图片添加到表格中作为新的布局单元格（例如新物品图标）。每个图片都放置在整个块中的空闲位置，因此不会重新编码其他图标。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cell_Size_Image",
+      "Text": "新细胞：图像的大小"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cell_Size_Selected",
+      "Text": "新细胞：所选细胞的大小"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cell_Size_TT",
+      "Text": "每个新单元格的尺寸：使用图像自身尺寸，或使用所选（或上一个）单元格的尺寸并缩放图像。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Grow_Sheet",
+      "Text": "当纸张满时，进行扩展"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Grow_Sheet_TT",
+      "Text": "当新单元格无法容纳时，将纸张加倍（先高度，最多8192）。现有像素保持不变复制，并且布局中的图集大小会更新。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Insert_Cells",
+      "Text": "将图片插入为新单元格"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Insert_Cells_TT",
+      "Text": "将每个图像添加为以其文件命名的新单元格（MENU_ItemIcon_12345.png），格式与所选（或上一个）单元格一致，并将其像素粘贴到图集中。作为一个可撤销步骤。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Dialog_Insert_Cells",
+      "Text": "选择要添加为新单元格的图像"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Status_Nothing_Inserted",
+      "Text": "未添加任何单元格。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Status_Nothing_Synced",
+      "Text": "没有任何内容被复制到低层表格中。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cell_No_Size",
+      "Text": "{0}：无法读取图像尺寸。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cell_Exists",
+      "Text": "{0}：一个具有此名称的单元格已存在。请使用“替换选定单元格”来更改它。"
+    },
+    {
+      "Key": "TEXVIEW_TexImport_Cell_No_Space",
+      "Text": "{0}：该表格上没有空闲的{1} x {2}空间（当表格已满时，开启“扩展表格”功能）。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Replace_Cell_Image",
+      "Text": "替换单元格图片"
+    },
+    {
+      "Key": "TEXVIEW_NamePrompt_Accept",
+      "Text": "确定"
+    },
+    {
+      "Key": "TEXVIEW_NamePrompt_Accept_TT",
+      "Text": "使用此名称（Enter）。"
+    },
+    {
+      "Key": "TEXVIEW_NamePrompt_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "TEXVIEW_NamePrompt_Cancel_TT",
+      "Text": "关闭而不做任何更改。"
+    },
+    {
+      "Key": "TEXVIEW_TpfCommands_Name_Empty",
+      "Text": "请输入名称。"
+    },
+    {
+      "Key": "TEXVIEW_TpfCommands_Name_Invalid",
+      "Text": "名称不能包含点、斜线或 \\ : * ? \" < > |。"
+    },
+    {
+      "Key": "TEXVIEW_TpfCommands_Name_Taken",
+      "Text": "此容器已包含名为 {0} 的 TPF。"
+    },
+    {
+      "Key": "TEXVIEW_TpfCommands_Rename_Title",
+      "Text": "重新命名TPF"
+    },
+    {
+      "Key": "TEXVIEW_TpfCommands_Rename_Hint",
+      "Text": "{0}的新名称。其文件夹和扩展名保持不变。游戏按名称查找TPF，因此只有对新名称的引用才会找到重命名的TPF。"
+    },
+    {
+      "Key": "TEXVIEW_TpfCommands_Log_Copied",
+      "Text": "复制了纹理 {0}。"
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Paste_Textures",
+      "Text": "粘贴纹理"
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Paste_Textures_TT",
+      "Text": "将复制的纹理粘贴到这个TPF中，放在选定的纹理之后。已经使用的名称会加上一个数字。"
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Add_TPF",
+      "Text": "添加空TPF"
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Add_TPF_TT",
+      "Text": "在其中一个之后，向这个容器中添加一个新的空TPF，以相同的方式设置（平台、压缩、布局）。"
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Duplicate_TPF",
+      "Text": "复制 TPF"
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Duplicate_TPF_TT",
+      "Text": "在它之后添加一份此TPF及其所有纹理的副本，使用_copy后缀命名。"
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Rename_TPF",
+      "Text": "重新命名TPF"
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Rename_TPF_TT",
+      "Text": "在容器中重新命名此TPF。"
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Delete_TPF",
+      "Text": "删除 TPF"
+    },
+    {
+      "Key": "TEXVIEW_InternalFileList_Context_Delete_TPF_TT",
+      "Text": "将此TPF及其纹理从容器中移除。"
+    },
+    {
+      "Key": "TEXVIEW_TextureList_Context_Action_Copy",
+      "Text": "复制"
+    },
+    {
+      "Key": "TEXVIEW_TextureList_Context_Action_Copy_TT",
+      "Text": "复制此纹理，以便粘贴到另一台PC的TPF中（可在任何容器或视图中）。"
+    },
+    {
+      "Key": "TEXVIEW_TextureList_Context_Action_Paste",
+      "Text": "粘贴"
+    },
+    {
+      "Key": "TEXVIEW_TextureList_Context_Action_Paste_TT",
+      "Text": "复制的纹理请粘贴在此之后。"
+    },
+    {
+      "Key": "TEXVIEW_ContainerList_Context_Copy_As",
+      "Text": "复制为"
+    },
+    {
+      "Key": "TEXVIEW_ContainerList_Context_Copy_As_TT",
+      "Text": "将此容器（包括未保存的编辑）以新名称写入项目，例如为新角色将 c2010_h 复制为 c2011_h。容器内使用旧名称的文件也会重命名。"
+    },
+    {
+      "Key": "TEXVIEW_ContainerList_Copy_As_Title",
+      "Text": "复制容器为"
+    },
+    {
+      "Key": "TEXVIEW_ContainerList_Copy_As_Hint",
+      "Text": "{0} 副本的名称。它被写入到项目中的同一文件夹，并且具有相同的扩展名。"
+    },
+    {
+      "Key": "TEXVIEW_Copy_Exists",
+      "Text": "{0} 已存在。"
+    },
+    {
+      "Key": "TEXVIEW_Copy_Name_Taken",
+      "Text": "名为 {0} 的纹理容器已存在。编辑器按名称查找容器。"
+    },
+    {
+      "Key": "TEXVIEW_Copy_Log_Copied_To_Project",
+      "Text": "已将 {0} 复制到项目中。"
+    },
+    {
+      "Key": "TEXVIEW_Copy_Log_Copied_As",
+      "Text": "将 {0} 复制到项目中的 {1}。"
+    },
+    {
+      "Key": "TEXVIEW_Copy_Log_Failed",
+      "Text": "复制 {0} 失败。"
+    },
+    {
+      "Key": "TEXVIEW_Tool_Data_Transfer",
+      "Text": "数据传输"
+    }
+  ]
+}

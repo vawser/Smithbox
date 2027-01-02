@@ -1,0 +1,108 @@
+{
+  "Param": "SWORD_ARTS_PARAM_ST",
+  "Type": "SWORD_ARTS_PARAM_ST",
+  "Name": "SWORD_ARTS_PARAM_ST",
+  "Description": "定义了武器技能。武器的技能是当拥有战灰时，所安装的战灰的技能ID；否则就是武器自身的剑术参数ID。技能的动画是角色TAE中的a(600 + 剑术类型)部分；技能的大部分行为都体现在这些动画中，包括行为脚本和行为参数。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "网络测试版本的开发标志。原版游戏未读取此标志。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "artsSpeedType",
+      "Name": "技能速度类型",
+      "Description": "该行为脚本接收到的数值（HKS env 121）用于指定手的技能。根据开发者注释，它决定了技能的取消时机：0表示正常（左手攻击），1表示提前，2表示缓慢。原版：每个技能都为1或2。"
+    },
+    {
+      "Field": "isRefRightArts",
+      "Name": "使用右手技能在左手上",
+      "Description": "当拥有此战技的武器位于左手，且两把武器均未处于双手持用状态时，改用右手武器的战技（包括动画和 HUD 中显示的战技）。游戏原版：大多数武器战技开启；盾牌、弓和少数左手战技关闭。"
+    },
+    {
+      "Field": "isGrayoutLeftHand",
+      "Name": "左手侧隐藏",
+      "Description": "当该技能来自左手武器时（单手武器，不使用右手技能），将HUD技能名称调成灰色。"
+    },
+    {
+      "Field": "isGrayoutRightHand",
+      "Name": "右手中的灰色状态",
+      "Description": "通过“在左手使用右手战技”，以单手持用右手武器使用此战技时，将 HUD 中的战技名称置灰。游戏原版：仅火把攻击。"
+    },
+    {
+      "Field": "isGrayoutBothHand",
+      "Name": "双手使用时呈灰色状态",
+      "Description": "当使用此技能的武器为双手武器时，将HUD技能名称调为灰色。原版：仅限火炬攻击。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "reserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "textId",
+      "Name": "文本ID",
+      "Description": "技能名称（Skill Title FMG），显示在HUD上以及武器和《灰烬之战》的菜单中。"
+    },
+    {
+      "Field": "useMagicPoint_L1",
+      "Name": "FP成本：L1",
+      "Description": "该技能在L1使用时所需的FP成本。该成本会乘以当前生效的SpEffects的技能FP消耗百分比，并向上取整。原版：每个技能均为-1。"
+    },
+    {
+      "Field": "useMagicPoint_L2",
+      "Name": "FP 消耗：L2",
+      "Description": "该技能主要使用的FP成本（L2）。该成本会乘以当前SpEffects的技能FP消耗百分比并向上取整。当当前FP为0或低于成本的一半时，该技能视为使用FP不足。HUD和菜单会显示此成本（当FP低于成本的一半时，HUD会标记该技能）；当FP为0或更低时，它们会显示R1/R2中的较低正数。−1：未使用（原版）。"
+    },
+    {
+      "Field": "useMagicPoint_R1",
+      "Name": "FP成本：R1",
+      "Description": "R1技能使用或后续动作所需的FP成本（例如弓术技能、架势调整）。与FP成本类似，进行缩放和检查：L2。-1：未使用（原版）。"
+    },
+    {
+      "Field": "useMagicPoint_R2",
+      "Name": "FP 消耗：R2",
+      "Description": "R2技能使用或后续操作的FP成本。与FP成本类似，L2进行了缩放和检查。−1：未使用（原版）。"
+    },
+    {
+      "Field": "shieldIconType",
+      "Name": "盾牌图标类型",
+      "Description": "仅适用于旧版规则布局：已替换为剑术类型。当前游戏不读取。"
+    },
+    {
+      "Field": "endPadding",
+      "Name": "",
+      "Description": "填充（旧版 regulation 布局）。"
+    },
+    {
+      "Field": "swordArtsTypeNew",
+      "Name": "战技类型",
+      "Description": "战技的动画区段：其动画在角色 TAE 中为 a(600 + value)_xxxxxx。游戏原版：0–399（a600–a999）；255 表示无战技；大多数战技各自使用唯一数值。"
+    },
+    {
+      "Field": "iconId",
+      "Name": "图标ID",
+      "Description": "技能图标显示在HUD中。许多技能的显示值为0。"
+    },
+    {
+      "Field": "aiUsageId",
+      "Name": "AI使用识别码",
+      "Description": "通过GetAIUsageParam为此技能返回给AI脚本的值；脚本使用它来决定何时使用此技能。其含义由脚本定义。−1：无。"
+    }
+  ]
+}

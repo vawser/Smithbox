@@ -27,6 +27,22 @@
     {
       "Key": "PROJECT_Util_Failed_To_Delete",
       "Text": "[Project] 删除失败：{0}"
+    },
+    {
+      "Key": "PROJECT_Util_ME3_Create_Profile_FAIL",
+      "Text": "[ME3] 创建 ME3 配置文件失败：{0}"
+    },
+    {
+      "Key": "PROJECT_Util_ME3_Launch_FAIL",
+      "Text": "[ME3] 启动 ME3 配置失败：{0}"
+    },
+    {
+      "Key": "PROJECT_Util_ME3_Exe_Missing",
+      "Text": "[ME3] 无法找到 ME3。请从 https://github.com/garyttierney/me3 安装，或者设置在设置中的项目选项卡中指定 ME3 可执行文件。"
+    },
+    {
+      "Key": "PROJECT_Util_ME3_Exe_Setting_Missing",
+      "Text": "[ME3] 在设置中设置的 ME3 可执行文件（项目选项卡）不存在：{0}"
     }
   ]
 }

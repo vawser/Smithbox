@@ -1,0 +1,88 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Contents_TreeState_Open",
+      "Text": "树节点自动打开。"
+    },
+    {
+      "Key": "MAP_Contents_TreeState_Closed",
+      "Text": "树节点必须手动展开。"
+    },
+    {
+      "Key": "MAP_Contents_TreeState_TT",
+      "Text": "切换树节点是否自动展开。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "MAP_Contents_Filter_Exact_Match_TT",
+      "Text": "启用后，搜索词必须等于对象的完整名称或别名，type: 必须等于完整类别或类型名称。prop: 命令不受影响。"
+    },
+    {
+      "Key": "MAP_Contents_Show_All_Action_TT",
+      "Text": "显示此地图中的所有地图对象。"
+    },
+    {
+      "Key": "MAP_Contents_Hide_All_Action_TT",
+      "Text": "隐藏此地图中的所有地图对象。"
+    },
+    {
+      "Key": "MAP_Contents_Name_Display_Type_TT",
+      "Text": "地图对象名称的显示方式：{0}"
+    },
+    {
+      "Key": "MAP_Contents_Name_Display_Type_Raw",
+      "Text": "内部名称"
+    },
+    {
+      "Key": "MAP_Contents_Name_Display_Type_Community",
+      "Text": "社区名称"
+    },
+    {
+      "Key": "MAP_Contents_Name_Display_Type_Raw_Community",
+      "Text": "内部名称（社区）"
+    },
+    {
+      "Key": "MAP_Contents_Name_Display_Type_Raw_FMG",
+      "Text": "内部名称（FMG）"
+    },
+    {
+      "Key": "MAP_Contents_Name_Display_Type_Community_FMG",
+      "Text": "社区名称（FMG）"
+    },
+    {
+      "Key": "MAP_Contents_Name_Display_Type_Internal_Community_FMG",
+      "Text": "内部名称（社区）[FMG]"
+    },
+    {
+      "Key": "MAP_Contents_Contents_List",
+      "Text": "内容列表"
+    },
+    {
+      "Key": "MAP_Contents_Tree_Open_Behavior",
+      "Text": "自动打开树节点"
+    },
+    {
+      "Key": "MAP_Contents_Show_Hidden_Selection",
+      "Text": "即使隐藏时也显示选定的对象"
+    },
+    {
+      "Key": "MAP_Contents_Show_Hidden_Selection_TT",
+      "Text": "启用后，即使所选对象被隐藏，它仍会在视口中显示。一旦不再选中，它又会再次隐藏。"
+    },
+    {
+      "Key": "MAP_Contents_Visibility_Menu",
+      "Text": "可见性"
+    },
+    {
+      "Key": "MAP_Contents_Show_All_Action",
+      "Text": "全部显示"
+    },
+    {
+      "Key": "MAP_Contents_Hide_All_Action",
+      "Text": "隐藏全部"
+    },
+    {
+      "Key": "MAP_Contents_Name_Display_Menu",
+      "Text": "名称显示"
+    }
+  ]
+}

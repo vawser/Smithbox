@@ -1,0 +1,220 @@
+{
+  "Entries": [
+    {
+      "Key": "FILE_Exporter_Hint",
+      "Text": "将打包的存档文件导出到导出文件夹中。"
+    },
+    {
+      "Key": "FILE_FileExporter_Export_Directory_Header",
+      "Text": "导出目录"
+    },
+    {
+      "Key": "FILE_FileExporter_Export_Directory_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "FILE_FileExporter_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "FILE_FileExporter_Actions_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "FILE_FileExporter_Export_Dir_Hint",
+      "Text": "设置导出文件夹..."
+    },
+    {
+      "Key": "FILE_FileExporter_Set_Export_Dir_Action",
+      "Text": "设置输出目录"
+    },
+    {
+      "Key": "FILE_FileExporter_Set_Export_Dir_Action_TT",
+      "Text": "设置文件导出到的文件夹。"
+    },
+    {
+      "Key": "FILE_FileExporter_Open_Export_Dir_Action",
+      "Text": "打开输出目录"
+    },
+    {
+      "Key": "FILE_FileExporter_Open_Export_Dir_Action_TT",
+      "Text": "在文件资源管理器中打开导出文件夹。"
+    },
+    {
+      "Key": "FILE_FileExporter_Export_Folder",
+      "Text": "导出文件夹"
+    },
+    {
+      "Key": "FILE_FileExporter_Export_Folder_TT",
+      "Text": "将文件导出到所选文件夹及其子文件夹中。"
+    },
+    {
+      "Key": "FILE_FileExporter_Export_Container_File",
+      "Text": "导出容器文件"
+    },
+    {
+      "Key": "FILE_FileExporter_Export_Container_File_TT",
+      "Text": "导出所选容器文件。分离式绑定文件（.bhd）会与其 .bdt 一起导出。"
+    },
+    {
+      "Key": "FILE_FileExporter_Export_Internal_File",
+      "Text": "导出内部文件"
+    },
+    {
+      "Key": "FILE_FileExporter_Export_Internal_File_TT",
+      "Text": "导出所选的内部文件。"
+    },
+    {
+      "Key": "FILE_FileExporter_Export_Texture_File",
+      "Text": "导出纹理文件"
+    },
+    {
+      "Key": "FILE_FileExporter_Export_Texture_File_TT",
+      "Text": "导出所选的纹理文件。"
+    },
+    {
+      "Key": "FILE_FileExporter_Select_Output_Dir",
+      "Text": "选择输出目录"
+    },
+    {
+      "Key": "FILE_FileExporter_No_Output_Dir",
+      "Text": "导出文件夹未设置。"
+    },
+    {
+      "Key": "FILE_FileExporter_No_Folder_Selected",
+      "Text": "未选择文件夹。"
+    },
+    {
+      "Key": "FILE_FileExporter_Folder_Export_In_Progress",
+      "Text": "文件夹导出已在进行中。"
+    },
+    {
+      "Key": "FILE_FileExporter_No_Container_File_Selected",
+      "Text": "未选择主文件。"
+    },
+    {
+      "Key": "FILE_FileExporter_No_Internal_File_Selected",
+      "Text": "未选择内部文件。"
+    },
+    {
+      "Key": "FILE_FileExporter_No_Texture_Selected",
+      "Text": "未选择纹理。"
+    },
+    {
+      "Key": "FILE_FileExporter_Not_A_Container",
+      "Text": "所选文件不是绑定文件或 TPF：{0}"
+    },
+    {
+      "Key": "FILE_FileExporter_Internal_File_Not_Found",
+      "Text": "在选定的容器中未找到内部文件：{0}"
+    },
+    {
+      "Key": "FILE_FileExporter_Texture_Not_Found",
+      "Text": "在选定的TPF中未找到纹理：{0}"
+    },
+    {
+      "Key": "FILE_FileExporter_Empty_File",
+      "Text": "未导出任何内容：{0} 为空。"
+    },
+    {
+      "Key": "FILE_FileExporter_Exported_File",
+      "Text": "已导出文件：{0}"
+    },
+    {
+      "Key": "FILE_FileExporter_Skipped_Existing",
+      "Text": "已跳过，导出文件夹中已存在：{0}（启用“覆盖现有文件”可替换）"
+    },
+    {
+      "Key": "FILE_FileExporter_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "FILE_FileExporter_Options_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "FILE_FileExporter_Decompress",
+      "Text": "解压DCX"
+    },
+    {
+      "Key": "FILE_FileExporter_Decompress_TT",
+      "Text": "将DCX压缩文件解压后写入，不要保留其.dcx扩展名，以便其他工具可以直接读取。"
+    },
+    {
+      "Key": "FILE_FileExporter_Texture_Format",
+      "Text": "纹理格式"
+    },
+    {
+      "Key": "FILE_FileExporter_Texture_Format_TT",
+      "Text": "导出纹理的格式。主机纹理会先添加 DDS 标头；其他格式由此解码。"
+    },
+    {
+      "Key": "FILE_FileExporter_Export_Selected_Files",
+      "Text": "导出所选文件({0})"
+    },
+    {
+      "Key": "FILE_FileExporter_Export_Selected_Files_TT",
+      "Text": "将文件列表中选定的每个文件（通过Ctrl+点击添加，Shift+点击选择范围）导出到导出文件夹中的相应路径。"
+    },
+    {
+      "Key": "FILE_FileExporter_Export_Selected_Internal",
+      "Text": "导出选定的内部文件({0})"
+    },
+    {
+      "Key": "FILE_FileExporter_Export_Selected_Internal_TT",
+      "Text": "导出绑定文件列表中选中的所有条目（Ctrl+单击可添加）。"
+    },
+    {
+      "Key": "FILE_FileExporter_Export_Unpacked",
+      "Text": "导出容器未打包"
+    },
+    {
+      "Key": "FILE_FileExporter_Export_Unpacked_TT",
+      "Text": "将所选绑定文件（或TPF的每个纹理）的每一项都写入其路径下以该名称命名的文件夹中，例如chr/c0000-chrbnd-dcx/。"
+    },
+    {
+      "Key": "FILE_FileExporter_Unpacked_Done",
+      "Text": "将 {0} 解压为 {1}"
+    },
+    {
+      "Key": "FILE_FileExporter_Selected_Export_Complete",
+      "Text": "已导出所选文件：{0} 个已导出，{1} 个已跳过（原本已存在），{2} 个失败。"
+    },
+    {
+      "Key": "FILE_FileExporter_Overwrite",
+      "Text": "覆盖现有文件"
+    },
+    {
+      "Key": "FILE_FileExporter_Overwrite_TT",
+      "Text": "替换已存在于导出文件夹中的文件。如果关闭此选项，现有文件将被跳过并记录。"
+    },
+    {
+      "Key": "FILE_FileExporter_Keep_Container_Path",
+      "Text": "保留容器路径"
+    },
+    {
+      "Key": "FILE_FileExporter_Keep_Container_Path_TT",
+      "Text": "将内部文件和纹理导出到容器路径下以容器命名的文件夹（例如 chr/c0000-chrbnd-dcx/），而不是直接导出到导出文件夹。"
+    },
+    {
+      "Key": "FILE_FileExporter_Folder_Export_No_Files",
+      "Text": "文件夹“{0}”不包含任何文件。"
+    },
+    {
+      "Key": "FILE_FileExporter_Folder_Export_Complete",
+      "Text": "导出文件夹‘{0}’：{1}已导出，{2}已跳过（已存在），{3}失败。"
+    },
+    {
+      "Key": "FILE_FileExporter_Folder_Export_VFS_File_Read_FAIL",
+      "Text": "无法读取文件：{0}"
+    },
+    {
+      "Key": "FILE_FileExporter_Folder_Export_VFS_File_Write_FAIL",
+      "Text": "无法写入文件：{0}"
+    },
+    {
+      "Key": "FILE_FileExporter_Folder_Export_VFS_File_Extracted",
+      "Text": "已提取：{0}"
+    }
+  ]
+}

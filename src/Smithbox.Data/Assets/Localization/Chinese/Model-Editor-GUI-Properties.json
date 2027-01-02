@@ -1,0 +1,248 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_PropertyView_TreeState_Open",
+      "Text": "树节点自动打开"
+    },
+    {
+      "Key": "MODEL_Properties_Toggle_Type_Col_TT",
+      "Text": "如果启用，将显示字段类型列。"
+    },
+    {
+      "Key": "MODEL_PropertyView_Mesh_Data_Toggle_TT",
+      "Text": "如果启用，将显示与网格数据相关的字段。"
+    },
+    {
+      "Key": "MODEL_Properties_Multi_Edit",
+      "Text": "正在编辑多个对象。\n更改将应用于所有所选对象。"
+    },
+    {
+      "Key": "MODEL_Properties_Mixed_Types",
+      "Text": "选择中包含不同类型的对象({0})。选择单一类型的对象以便一起编辑。"
+    },
+    {
+      "Key": "MODEL_Properties_Collision_Read_Only",
+      "Text": "碰撞效果仅用于参考，模型编辑器不会保存它。要更改碰撞效果，请使用地图编辑器中的碰撞编辑器。"
+    },
+    {
+      "Key": "MODEL_Properties_Edge_Model_Space",
+      "Text": "EDGE点数位于此模型的空间中。"
+    },
+    {
+      "Key": "MODEL_Properties_Edge_Collision_Space",
+      "Text": "此 EDGE 文件属于碰撞 {0}（仅与该地图块共用编号）。其点位于该碰撞的空间中并落在碰撞表面上，碰撞会随这些点一起绘制。大多数点位于其他地图块上，而非此地图块。"
+    },
+    {
+      "Key": "MODEL_Properties_Edge_Read_Only",
+      "Text": "仅用于参考：模型编辑器不保存地图边缘文件。请在地图编辑器的碰撞部分对其进行编辑。"
+    },
+    {
+      "Key": "MODEL_Properties_Edge_No_Placement",
+      "Text": "地图的MSB无法同时放置这个地图块和{0}，因此碰撞点和点数绘制在模型原点，可能与地图块对齐不一致。"
+    },
+    {
+      "Key": "MODEL_Properties_Edge_Placed_By",
+      "Text": "放置于"
+    },
+    {
+      "Key": "MODEL_Properties_Edge_Placed_By_TT",
+      "Text": "地图 MSB（已保存）中的地图块部件和碰撞部件，用于确定碰撞相对于地图块的放置。此操作仅更改显示，不会更改 EDGE 文件。"
+    },
+    {
+      "Key": "MODEL_Properties_Reference_None",
+      "Text": "无"
+    },
+    {
+      "Key": "MODEL_Properties_Reference_Missing",
+      "Text": "<缺失>"
+    },
+    {
+      "Key": "MODEL_Properties_Reference_Filter_Hint",
+      "Text": "搜索..."
+    },
+    {
+      "Key": "MODEL_Properties_Reference_GoTo_TT",
+      "Text": "选择参考对象。"
+    },
+    {
+      "Key": "MODEL_Properties_Reference_Maintained_TT",
+      "Text": "编辑器将此与骨骼的父索引保持同步。更改骨骼的父节点即可更改这些值。"
+    },
+    {
+      "Key": "MODEL_Properties_Parent_Refused",
+      "Text": "无法将 {0} 置于节点 {1} 下：该节点是骨骼自身、其下级骨骼之一，或不存在。"
+    },
+    {
+      "Key": "MODEL_Properties_Page",
+      "Text": "{0}-{1} 来自 {2}"
+    },
+    {
+      "Key": "MODEL_Properties_Page_TT",
+      "Text": "长列表一次显示一页。"
+    },
+    {
+      "Key": "MODEL_Properties_Search_Hint_TT",
+      "Text": "搜索匹配字段名称。\n\n使用 val 开始搜索，以匹配字段值，例如 val:1000。\n勾选了精确匹配框后，整个数值必须匹配。"
+    },
+    {
+      "Key": "MODEL_Properties_Select_to_Edit",
+      "Text": "选择一个地图对象以编辑其属性。"
+    },
+    {
+      "Key": "MODEL_Properties_No_Selection",
+      "Text": "未选择任何内容。"
+    },
+    {
+      "Key": "MODEL_Properties_Col_Object_Type",
+      "Text": "对象类型"
+    },
+    {
+      "Key": "MODEL_Properties_Field_Hint_Array_Type",
+      "Text": "数组类型：{0}"
+    },
+    {
+      "Key": "MODEL_Properties_Field_Hint_Array_Length",
+      "Text": " （长度：{0}）"
+    },
+    {
+      "Key": "MODEL_Properties_Field_Hint_Value_Type",
+      "Text": "值类型：{0}"
+    },
+    {
+      "Key": "MODEL_Properties_Field_Hint_Value_Min_Max",
+      "Text": " （最小 {0}，最大 {1}）"
+    },
+    {
+      "Key": "MODEL_Properties_Field_Hint_String_Type",
+      "Text": "字符串类型：{0}"
+    },
+    {
+      "Key": "MODEL_Properties_Field_Hint_String_Length",
+      "Text": " （长度：{0}）"
+    },
+    {
+      "Key": "MODEL_Properties_Dummy_Ref_Hint",
+      "Text": "虚拟 {0}：{1}"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Header",
+      "Text": "MTD / MATBIN 预览"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Jump_TT",
+      "Text": "在材质编辑器中查看此材质。"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Not_Found",
+      "Text": "未找到{0}的MTD或MATBIN信息"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Shader",
+      "Text": "着色器：{0}"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Source",
+      "Text": "来源：{0}"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Description",
+      "Text": "描述：{0}"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Params",
+      "Text": "参数"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Textures",
+      "Text": "纹理"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Export_Texture_TT",
+      "Text": "将此纹理导出到项目文件夹中的输出文件夹，使用纹理编辑器中所设置的导出类型。"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Log_Texture_Not_Loaded",
+      "Text": "无法导出：贴图未加载：{0}"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Log_Texture_Exported",
+      "Text": "将纹理导出到 {0}"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Col_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Col_Value",
+      "Text": "值"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Col_Type",
+      "Text": "类型"
+    },
+    {
+      "Key": "MODEL_Properties_Material_Preview_Col_Path",
+      "Text": "路径"
+    },
+    {
+      "Key": "MODEL_PropertyView_Context_Action_Copy_Name",
+      "Text": "复制字段名称"
+    },
+    {
+      "Key": "MODEL_PropertyView_Context_Action_Copy_Name_TT",
+      "Text": "将此字段的名称复制到剪贴板。"
+    },
+    {
+      "Key": "MODEL_PropertyView_Context_Action_Copy_Description",
+      "Text": "复制字段描述"
+    },
+    {
+      "Key": "MODEL_PropertyView_Context_Action_Copy_Description_TT",
+      "Text": "将此字段的描述复制到剪贴板。"
+    },
+    {
+      "Key": "MODEL_PropertyView_Context_Action_Copy_Type",
+      "Text": "复制字段类型"
+    },
+    {
+      "Key": "MODEL_PropertyView_Context_Action_Copy_Type_TT",
+      "Text": "将此字段的类型复制到剪贴板。"
+    },
+    {
+      "Key": "MODEL_Properties_List_Menu",
+      "Text": "属性列表"
+    },
+    {
+      "Key": "MODEL_Properties_List_Name_Display_Menu",
+      "Text": "名称显示"
+    },
+    {
+      "Key": "MODEL_Properties_Name_Display_Internal",
+      "Text": "内部"
+    },
+    {
+      "Key": "MODEL_Properties_Name_Display_Internal_TT",
+      "Text": "如果启用，将使用内部名称进行字段命名。"
+    },
+    {
+      "Key": "MODEL_Properties_Name_Display_Community",
+      "Text": "社区"
+    },
+    {
+      "Key": "MODEL_Properties_Name_Display_Community_TT",
+      "Text": "如果启用，字段命名将使用社区名称。"
+    },
+    {
+      "Key": "MODEL_Properties_Toggle_Type_Col",
+      "Text": "显示类型列"
+    },
+    {
+      "Key": "MODEL_PropertyView_TreeState_Open_TT",
+      "Text": "切换树节点是否自动打开。"
+    },
+    {
+      "Key": "MODEL_PropertyView_Mesh_Data_Toggle",
+      "Text": "显示网格字段"
+    }
+  ]
+}

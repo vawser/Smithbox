@@ -1,0 +1,393 @@
+{
+  "Param": "ATTACK_ELEMENT_CORRECT_PARAM_ST",
+  "Type": "ATTACK_ELEMENT_CORRECT_PARAM_ST",
+  "Name": "ATTACK_ELEMENT_CORRECT_PARAM_ST",
+  "Description": "哪些伤害类型的武器数据比例适用于这一行，允许针对每个属性进行比例调整以及影响百分比。",
+  "Fields": [
+    {
+      "Field": "isStrengthCorrect_byPhysics",
+      "Name": "物理缩放：力量值。",
+      "Description": "力量会增加物理伤害，使用武器的力量缩放及其CalcCorrectGraph。"
+    },
+    {
+      "Field": "isDexterityCorrect_byPhysics",
+      "Name": "物理缩放：DEX",
+      "Description": "敏捷会增加物理伤害，利用武器的敏捷缩放及其计算修正图。"
+    },
+    {
+      "Field": "isMagicCorrect_byPhysics",
+      "Name": "物理缩放：INT",
+      "Description": "智力会增加物理伤害，这取决于武器的智力缩放比例及其CalcCorrectGraph。"
+    },
+    {
+      "Field": "isFaithCorrect_byPhysics",
+      "Name": "物理缩放：FTH",
+      "Description": "信仰使用武器的信仰补正及其 CalcCorrectGraph，增加物理伤害。"
+    },
+    {
+      "Field": "isLuckCorrect_byPhysics",
+      "Name": "物理缩放：ARC",
+      "Description": "奥术效果会叠加在物理伤害上，利用武器的奥术倍率及其计算校正图。"
+    },
+    {
+      "Field": "isStrengthCorrect_byMagic",
+      "Name": "魔法强度调整：力量值",
+      "Description": "力量会增加魔法伤害，使用武器的力量缩放及其CalcCorrectGraph。"
+    },
+    {
+      "Field": "isDexterityCorrect_byMagic",
+      "Name": "魔法强度：敏捷",
+      "Description": "敏捷会增加魔法伤害，利用武器的敏捷缩放及其计算修正图。"
+    },
+    {
+      "Field": "isMagicCorrect_byMagic",
+      "Name": "魔法缩放：智力",
+      "Description": "智力使用武器的智力补正及其 CalcCorrectGraph，增加魔力伤害。"
+    },
+    {
+      "Field": "isFaithCorrect_byMagic",
+      "Name": "魔法缩放：FTH",
+      "Description": "信仰会增加魔法伤害，使用武器的信仰倍率及其CalcCorrectGraph。"
+    },
+    {
+      "Field": "isLuckCorrect_byMagic",
+      "Name": "魔法缩放：ARC",
+      "Description": "奥术效果会增加魔法伤害，利用武器的奥术倍率及其计算校正图。"
+    },
+    {
+      "Field": "isStrengthCorrect_byFire",
+      "Name": "火力强度：力量属性。",
+      "Description": "力量会增加火焰伤害，使用武器的力量缩放比例及其CalcCorrectGraph。"
+    },
+    {
+      "Field": "isDexterityCorrect_byFire",
+      "Name": "火属性强度：敏捷",
+      "Description": "灵巧使用武器的灵巧补正及其 CalcCorrectGraph，增加火焰伤害。"
+    },
+    {
+      "Field": "isMagicCorrect_byFire",
+      "Name": "火力强度：智力",
+      "Description": "智力会增加火焰伤害，这取决于武器的智力缩放比例及其CalcCorrectGraph。"
+    },
+    {
+      "Field": "isFaithCorrect_byFire",
+      "Name": "火力调整：FTH",
+      "Description": "信仰值会增加火焰伤害，这取决于武器的信仰值缩放比例及其CalcCorrectGraph。"
+    },
+    {
+      "Field": "isLuckCorrect_byFire",
+      "Name": "火力调整：ARC",
+      "Description": "奥术效果会增加火焰伤害，利用武器的奥术倍率及其计算图。"
+    },
+    {
+      "Field": "isStrengthCorrect_byThunder",
+      "Name": "闪电缩放：力量值。",
+      "Description": "力气使用武器的力气补正及其 CalcCorrectGraph，增加雷属性伤害。"
+    },
+    {
+      "Field": "isDexterityCorrect_byThunder",
+      "Name": "闪电缩放：DEX",
+      "Description": "敏捷会增加闪电伤害，利用武器的敏捷缩放及其计算图。"
+    },
+    {
+      "Field": "isMagicCorrect_byThunder",
+      "Name": "闪电缩放：INT",
+      "Description": "智力会增加闪电伤害，这取决于武器的智力缩放比例及其CalcCorrectGraph。"
+    },
+    {
+      "Field": "isFaithCorrect_byThunder",
+      "Name": "闪电缩放：FTH",
+      "Description": "信仰会增加闪电伤害，利用武器的信仰倍率及其CalcCorrectGraph。"
+    },
+    {
+      "Field": "isLuckCorrect_byThunder",
+      "Name": "闪电缩放：ARC",
+      "Description": "感应使用武器的感应补正及其 CalcCorrectGraph，增加雷属性伤害。"
+    },
+    {
+      "Field": "isStrengthCorrect_byDark",
+      "Name": "神圣缩放：力量值。",
+      "Description": "力量会增加神圣伤害，使用武器的力量缩放及其CalcCorrectGraph。"
+    },
+    {
+      "Field": "isDexterityCorrect_byDark",
+      "Name": "神圣缩放：DEX",
+      "Description": "敏捷会增加神圣伤害，利用武器的敏捷缩放及其计算校正图。"
+    },
+    {
+      "Field": "isMagicCorrect_byDark",
+      "Name": "神圣缩放：智力",
+      "Description": "智力会增加神圣伤害，使用武器的智力缩放值及其CalcCorrectGraph。"
+    },
+    {
+      "Field": "isFaithCorrect_byDark",
+      "Name": "神圣缩放：FTH",
+      "Description": "信仰使用武器的信仰补正及其 CalcCorrectGraph，增加神圣伤害。"
+    },
+    {
+      "Field": "isLuckCorrect_byDark",
+      "Name": "神圣缩放：ARC",
+      "Description": "奥术效果会增加神圣伤害，利用武器的奥术强度及其计算图。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "overwriteStrengthCorrectRate_byPhysics",
+      "Name": "物理缩放覆盖：力量值。",
+      "Description": "替换了武器对物理伤害的力量缩放值。-1：使用武器自身的数值。仅当物理缩放：力量开启时适用。"
+    },
+    {
+      "Field": "overwriteDexterityCorrectRate_byPhysics",
+      "Name": "物理缩放覆盖：敏捷值",
+      "Description": "替换武器用于物理伤害的灵巧补正。-1：使用武器自身的值。仅在“物理补正：DEX”开启时生效。"
+    },
+    {
+      "Field": "overwriteMagicCorrectRate_byPhysics",
+      "Name": "物理缩放覆盖：INT",
+      "Description": "替换武器对物理伤害的智慧值缩放。-1：使用武器自身的数值。仅当物理缩放：INT开启时适用。"
+    },
+    {
+      "Field": "overwriteFaithCorrectRate_byPhysics",
+      "Name": "物理缩放覆盖：FTH",
+      "Description": "替代武器对物理伤害的信实缩放值。-1：使用武器自身的数值。仅当物理缩放：FTH开启时适用。"
+    },
+    {
+      "Field": "overwriteLuckCorrectRate_byPhysics",
+      "Name": "物理缩放覆盖：ARC",
+      "Description": "替换武器用于物理伤害的法术强度缩放。-1：使用武器自身的数值。仅当物理缩放：ARC开启时适用。"
+    },
+    {
+      "Field": "overwriteStrengthCorrectRate_byMagic",
+      "Name": "魔法缩放调整：力量值。",
+      "Description": "替换武器用于魔力伤害的力气补正。-1：使用武器自身的值。仅在“魔力补正：STR”开启时生效。"
+    },
+    {
+      "Field": "overwriteDexterityCorrectRate_byMagic",
+      "Name": "魔法强度调整：敏捷",
+      "Description": "替换武器用于魔法伤害时的敏捷数值。-1：使用武器自身的数值。仅当“魔法缩放：敏捷”开启时适用。"
+    },
+    {
+      "Field": "overwriteMagicCorrectRate_byMagic",
+      "Name": "魔法缩放调整：智力",
+      "Description": "替换武器用于魔法伤害的智慧值。-1：使用武器自身的数值。仅当魔法缩放：智慧时适用。"
+    },
+    {
+      "Field": "overwriteFaithCorrectRate_byMagic",
+      "Name": "魔法缩放调整：FTH",
+      "Description": "替换武器对魔法伤害的信实缩放值。-1：使用武器自身的数值。仅当魔法缩放：FTH开启时适用。"
+    },
+    {
+      "Field": "overwriteLuckCorrectRate_byMagic",
+      "Name": "魔法缩放调整：ARC",
+      "Description": "替换武器用于魔力伤害的感应补正。-1：使用武器自身的值。仅在“魔力补正：ARC”开启时生效。"
+    },
+    {
+      "Field": "overwriteStrengthCorrectRate_byFire",
+      "Name": "火属性强度调整：力量属性",
+      "Description": "替换了武器对火焰伤害的力量缩放值。-1：使用武器自身的数值。仅当“火焰缩放：力量”开启时适用。"
+    },
+    {
+      "Field": "overwriteDexterityCorrectRate_byFire",
+      "Name": "火属性强度调整：敏捷",
+      "Description": "替换武器用于火伤害的敏捷数值。-1：使用武器自身的数值。仅当“火伤害比例：敏捷”开启时适用。"
+    },
+    {
+      "Field": "overwriteMagicCorrectRate_byFire",
+      "Name": "火属性强度调整：智力",
+      "Description": "替换了武器用于火伤害的智力缩放值。-1：使用武器自身的数值。仅当“火伤害缩放：智力”开启时适用。"
+    },
+    {
+      "Field": "overwriteFaithCorrectRate_byFire",
+      "Name": "火属性强度调整：FTH",
+      "Description": "替换武器用于火焰伤害的信仰补正。-1：使用武器自身的值。仅在“火焰补正：FTH”开启时生效。"
+    },
+    {
+      "Field": "overwriteLuckCorrectRate_byFire",
+      "Name": "火属性强度调整：ARC",
+      "Description": "替换武器用于火伤害的奥术缩放值。-1：使用武器自身的数值。仅当“火伤害缩放：奥术”开启时适用。"
+    },
+    {
+      "Field": "overwriteStrengthCorrectRate_byThunder",
+      "Name": "闪电缩放替代：STR",
+      "Description": "替换了闪电伤害武器力量缩放值。-1：使用武器自身的数值。仅当闪电缩放：力量生效时适用。"
+    },
+    {
+      "Field": "overwriteDexterityCorrectRate_byThunder",
+      "Name": "闪电缩放替代：DEX",
+      "Description": "替换了武器用于闪电伤害时的敏捷缩放值。-1：使用武器自身的数值。仅当“闪电缩放：敏捷”开启时适用。"
+    },
+    {
+      "Field": "overwriteMagicCorrectRate_byThunder",
+      "Name": "闪电缩放覆盖：INT",
+      "Description": "替换武器用于雷属性伤害的智力补正。-1：使用武器自身的值。仅在“雷补正：INT”开启时生效。"
+    },
+    {
+      "Field": "overwriteFaithCorrectRate_byThunder",
+      "Name": "闪电缩放覆盖：FTH",
+      "Description": "替换了武器用于闪电伤害的信德缩放值。-1：使用武器自身的数值。仅当闪电缩放：FTH开启时适用。"
+    },
+    {
+      "Field": "overwriteLuckCorrectRate_byThunder",
+      "Name": "闪电缩放替代：ARC",
+      "Description": "替换武器用于闪电伤害的法术强度。-1：使用武器自身的数值。仅当“闪电伤害法术强度：ARC”开启时适用。"
+    },
+    {
+      "Field": "overwriteStrengthCorrectRate_byDark",
+      "Name": "神圣缩放替代：力量属性。",
+      "Description": "替换了武器对神圣伤害的强度缩放。-1：使用武器自身的数值。仅当“神圣缩放：力量”开启时适用。"
+    },
+    {
+      "Field": "overwriteDexterityCorrectRate_byDark",
+      "Name": "神圣缩放替代：敏捷型",
+      "Description": "替换武器用于神圣伤害的灵巧补正。-1：使用武器自身的值。仅在“神圣补正：DEX”开启时生效。"
+    },
+    {
+      "Field": "overwriteMagicCorrectRate_byDark",
+      "Name": "神圣缩放替代：智力",
+      "Description": "替换武器用于神圣伤害时的智力缩放值。-1：使用武器自身的数值。仅当Holy Scaling: INT开启时适用。"
+    },
+    {
+      "Field": "overwriteFaithCorrectRate_byDark",
+      "Name": "神圣缩放覆盖：FTH",
+      "Description": "替换武器用于神圣伤害时的信仰值。-1：使用武器自身的数值。仅当神圣缩放：FTH开启时适用。"
+    },
+    {
+      "Field": "overwriteLuckCorrectRate_byDark",
+      "Name": "神圣缩放替代：ARC",
+      "Description": "替换武器用于神圣伤害时的奥术缩放值。-1：使用武器自身的数值。仅当“神圣缩放：奥术”开启时适用。"
+    },
+    {
+      "Field": "InfluenceStrengthCorrectRate_byPhysics",
+      "Name": "物理缩放影响：力量值",
+      "Description": "应用于物理伤害的强度加成百分比。100：全额加成。"
+    },
+    {
+      "Field": "InfluenceDexterityCorrectRate_byPhysics",
+      "Name": "物理缩放影响：敏捷度",
+      "Description": "物理伤害中敏捷性加成的应用百分比。100：全额加成。"
+    },
+    {
+      "Field": "InfluenceMagicCorrectRate_byPhysics",
+      "Name": "物理缩放影响：智力",
+      "Description": "应用于物理伤害的智慧加成百分比。100：全额加成。"
+    },
+    {
+      "Field": "InfluenceFaithCorrectRate_byPhysics",
+      "Name": "物理缩放影响：FTH",
+      "Description": "物理伤害中应用的信仰奖励百分比。100：全额奖励。"
+    },
+    {
+      "Field": "InfluenceLuckCorrectRate_byPhysics",
+      "Name": "物理缩放影响：艾尔登法环",
+      "Description": "物理伤害中法术加成的使用百分比。100：全额加成。"
+    },
+    {
+      "Field": "InfluenceStrengthCorrectRate_byMagic",
+      "Name": "魔法缩放影响：力量属性",
+      "Description": "魔法伤害强度加成中应用的比例。100：全额加成。"
+    },
+    {
+      "Field": "InfluenceDexterityCorrectRate_byMagic",
+      "Name": "魔法缩放影响：敏捷",
+      "Description": "魔法伤害中敏捷加成所应用的百分比。100：全额加成。"
+    },
+    {
+      "Field": "InfluenceMagicCorrectRate_byMagic",
+      "Name": "魔法缩放影响：智力",
+      "Description": "魔法伤害智力加成的应用百分比。100：全额加成。"
+    },
+    {
+      "Field": "InfluenceFaithCorrectRate_byMagic",
+      "Name": "魔法缩放影响：FTH",
+      "Description": "应用于魔法伤害的信徒加成百分比。100：全额加成。"
+    },
+    {
+      "Field": "InfluenceLuckCorrectRate_byMagic",
+      "Name": "魔法缩放影响：艾尔登法环。",
+      "Description": "魔法伤害中法术加成的应用百分比。100：全额加成。"
+    },
+    {
+      "Field": "InfluenceStrengthCorrectRate_byFire",
+      "Name": "火属性影响强度：力量",
+      "Description": "应用于火焰伤害的强度奖励百分比。100：全额奖励。"
+    },
+    {
+      "Field": "InfluenceDexterityCorrectRate_byFire",
+      "Name": "火属性伤害加成影响：敏捷",
+      "Description": "应用于火焰伤害的敏捷性加成的百分比。100：全额加成。"
+    },
+    {
+      "Field": "InfluenceMagicCorrectRate_byFire",
+      "Name": "火属性影响强度：智力",
+      "Description": "应用于火焰伤害的智慧加成百分比。100：全额加成。"
+    },
+    {
+      "Field": "InfluenceFaithCorrectRate_byFire",
+      "Name": "火属性强度影响：FTH",
+      "Description": "应用于火焰伤害的信徒奖励百分比。100：全额奖励。"
+    },
+    {
+      "Field": "InfluenceLuckCorrectRate_byFire",
+      "Name": "火属性影响强度：ARC",
+      "Description": "应用于火焰伤害的法术加成所占比例。100：全额加成。"
+    },
+    {
+      "Field": "InfluenceStrengthCorrectRate_byThunder",
+      "Name": "闪电缩放影响：力量属性。",
+      "Description": "闪电伤害强度加成中应用的比例。100：全额加成。"
+    },
+    {
+      "Field": "InfluenceDexterityCorrectRate_byThunder",
+      "Name": "闪电缩放影响：DEX",
+      "Description": "闪电伤害中敏捷加成所应用的百分比。100：全额加成。"
+    },
+    {
+      "Field": "InfluenceMagicCorrectRate_byThunder",
+      "Name": "闪电缩放影响：智力",
+      "Description": "闪电伤害中应用的智力加成的百分比。100：全额加成。"
+    },
+    {
+      "Field": "InfluenceFaithCorrectRate_byThunder",
+      "Name": "闪电缩放影响：FTH",
+      "Description": "闪电伤害中应用到的信仰奖励百分比。100：全额奖励。"
+    },
+    {
+      "Field": "InfluenceLuckCorrectRate_byThunder",
+      "Name": "闪电缩放影响：ARC",
+      "Description": "闪电伤害中法术附加值的百分比。100：全额加成。"
+    },
+    {
+      "Field": "InfluenceStrengthCorrectRate_byDark",
+      "Name": "神圣缩放影响：力量属性。",
+      "Description": "应用于神圣伤害的强度加成百分比。100：全额加成。"
+    },
+    {
+      "Field": "InfluenceDexterityCorrectRate_byDark",
+      "Name": "神圣缩放影响：敏捷",
+      "Description": "神圣伤害中敏捷加成所应用的百分比。100：全额加成。"
+    },
+    {
+      "Field": "InfluenceMagicCorrectRate_byDark",
+      "Name": "神圣缩放影响：智力",
+      "Description": "应用于神圣伤害的智慧加成百分比。100：全额加成。"
+    },
+    {
+      "Field": "InfluenceFaithCorrectRate_byDark",
+      "Name": "神圣缩放影响：FTH",
+      "Description": "应用于神圣伤害的信徒加成百分比。100：全额加成。"
+    },
+    {
+      "Field": "InfluenceLuckCorrectRate_byDark",
+      "Name": "神圣缩放影响：ARC",
+      "Description": "施加在神圣伤害上的奥术加成的百分比。100：全额加成。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

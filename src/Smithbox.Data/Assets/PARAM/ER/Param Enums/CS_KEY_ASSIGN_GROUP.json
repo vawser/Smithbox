@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "CS_KEY_ASSIGN_GROUP"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "CS按键分配组"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Normal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "普通"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Conflicts only with rows in the same group."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅与同一组中的行发生冲突。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Checked Against Fixed Keys"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "与固定按键进行冲突检查"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Also checked against fixed keyboard bindings."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "也检查了与固定的键盘绑定是否匹配。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Conflicts with All Groups"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "与所有组发生冲突"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Conflicts with every group; also checked against fixed keyboard bindings."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "与每个组冲突；同时也检查了固定键盘绑定。"
         }
       ]
     }

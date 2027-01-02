@@ -1,0 +1,23 @@
+{
+  "Param": "CS_TEXTURE_FILTER_QUALITY_DETAIL",
+  "Type": "CS_TEXTURE_FILTER_QUALITY_DETAIL",
+  "Name": "CS_TEXTURE_FILTER_QUALITY_DETAIL",
+  "Description": "纹理质量选项的每个级别的纹理过滤设置。从系统参数加载，而非regulation.bin。文件顺序的前5行分别是关闭、低、中等、高和最高级别；行ID被忽略，后续行不会读取。如果参数版本不是1，则整个参数将被忽略。",
+  "Fields": [
+    {
+      "Field": "filter",
+      "Name": "纹理过滤",
+      "Description": "主纹理采样器的过滤模式，0–3；数值越高越好。原版：1 关闭，2 低，3 中等及以上。"
+    },
+    {
+      "Field": "dmy",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "maxAnisoLevel",
+      "Name": "最大各向异性",
+      "Description": "主纹理采样器的最大各向异性过滤级别。原版：1 关闭和较低、4 中等、8 高、16 最高。"
+    }
+  ]
+}

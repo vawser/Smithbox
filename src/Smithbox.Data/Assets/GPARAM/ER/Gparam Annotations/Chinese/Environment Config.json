@@ -1,0 +1,39 @@
+{
+  "ID": "EnvironmentConfig ParamEditor",
+  "Name": "环境配置",
+  "Description": "控制应用于用于基于图像的照明（IBL）的环境地图的颜色转换。允许在不修改源纹理的情况下进行反射和环境照明效果的艺术性调整。",
+  "Fields": [
+    {
+      "ID": "EnvironmentConfig EnvMapColorConvert Hue",
+      "Name": "环境地图：颜色转换：色调",
+      "Description": "对环境地图颜色应用色调旋转，改变所有反射光和环境光色调。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "EnvironmentConfig EnvMapColorConvert Saturate",
+      "Name": "环境地图：颜色转换：饱和色",
+      "Description": "控制环境地图的颜色饱和度。较高的值会增加颜色强度，而较低的值则会使颜色逐渐退化为灰度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "EnvironmentConfig EnvMapColorConvert Shift",
+      "Name": "环境地图：颜色转换：移位",
+      "Description": "应用于环境地图的每通道加法颜色偏移（RGBA）。适用于微调颜色平衡或引入全局色调。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "EnvironmentConfig EnvMapColorConvert Scale",
+      "Name": "环境地图：颜色转换：比例",
+      "Description": "应用于环境地图的每通道乘法缩放（RGBA）。控制反射光和环境光的整体强度和颜色权重。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    }
+  ]
+}

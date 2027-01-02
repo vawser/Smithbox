@@ -1,0 +1,12 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_RowDecorator_Action_Go_To_Text",
+      "Text": "转到文本"
+    },
+    {
+      "Key": "PARAM_RowDecorator_Action_Go_To_Text_TT",
+      "Text": "前往文本编辑器中的这一行的文本输入处。"
+    }
+  ]
+}

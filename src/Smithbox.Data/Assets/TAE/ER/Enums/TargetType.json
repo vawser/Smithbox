@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "TargetType"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "目标类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "0: Default"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "0:默认"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": ""
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "2: BonfireSacrificeIdle"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "2:篝火献祭闲置"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "3"
+        },
+        {
+          "Language": "Chinese",
+          "Text": ""
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "4"
+        },
+        {
+          "Language": "Chinese",
+          "Text": ""
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "5"
+        },
+        {
+          "Language": "Chinese",
+          "Text": ""
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "6: HeadTurn?"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "6:头部转向？"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "7: Throw?"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "7:投掷？"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "8"
+        },
+        {
+          "Language": "Chinese",
+          "Text": ""
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "9"
+        },
+        {
+          "Language": "Chinese",
+          "Text": ""
         }
       ]
     }

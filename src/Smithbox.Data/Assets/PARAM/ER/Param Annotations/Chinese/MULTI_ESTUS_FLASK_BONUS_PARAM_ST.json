@@ -1,0 +1,93 @@
+{
+  "Param": "MULTI_ESTUS_FLASK_BONUS_PARAM_ST",
+  "Type": "MULTI_ESTUS_FLASK_BONUS_PARAM_ST",
+  "Name": "MULTI_ESTUS_FLASK_BONUS_PARAM_ST",
+  "Description": "当会话中的另一个玩家被击败时，圣杯瓶充能会恢复。行数由接收玩家加入的方式决定：0表示主机或没有加入类型（仅在满足会话条件时；否则不给予任何充能），1000/1100/1200表示通过召唤记号获得的合作者（None/Umbasa/Berserker），2000/2100/2200表示红色召唤记号入侵者，3000/3500/3600表示入侵者，4000/4100表示猎人1/2，5000表示森林守护者，5100表示Anor守护者，6000表示竞技场，7000表示黄色僧侣。列数对被击败的玩家也以相同方式决定。MultiHPEstusFlaskBonusParam给予深红圣杯瓶充能，MultiMPEstusFlaskBonusParam给予天蓝圣杯瓶充能；仅在玩家持有的圣杯瓶数量少于其配额时才会给予充能。由两个参数共享。",
+  "Fields": [
+    {
+      "Field": "host",
+      "Name": "Flask恢复 - 宿主",
+      "Description": "当被击败的玩家是主持人或没有加入类型时， Flask费用恢复。原版：0。"
+    },
+    {
+      "Field": "WhiteGhost_None",
+      "Name": "Flask恢复 - 白色幻影 - 无",
+      "Description": "当被召唤记号召唤的战败玩家是合作者时， Flask费用恢复。"
+    },
+    {
+      "Field": "WhiteGhost_Umbasa",
+      "Name": "Flask恢复 - 白色幻影 - 黄金",
+      "Description": "当被击败的玩家是金级（Umbasa加入类型）合作者，并由召唤记号召唤时， Flask费用恢复。"
+    },
+    {
+      "Field": "WhiteGhost_Berserker",
+      "Name": "Flask恢复 - 白色幻影 - 狂战士",
+      "Description": "当被击败的玩家是由召唤记号召唤的狂战士加入型合作者时， Flask 的电荷会恢复。"
+    },
+    {
+      "Field": "BlackGhost_None_Sign",
+      "Name": "Flask恢复 - 黑色幻影 - 无",
+      "Description": "当被红色召唤记号召唤的入侵者击败的玩家时， Flask 的电荷恢复。"
+    },
+    {
+      "Field": "BlackGhost_Umbasa_Sign",
+      "Name": "Flask恢复 - 黑色幻影 - 黄金",
+      "Description": "当被击败的玩家是由红色召唤记号召唤的金色（Umbasa加入类型）入侵者时， Flask费用恢复。"
+    },
+    {
+      "Field": "BlackGhost_Berserker_Sign",
+      "Name": "Flask恢复 - 黑色幻影 - 狂战士",
+      "Description": "当被击败的玩家是由红色召唤记号召唤的狂战士加入型入侵者时， Flask 的电荷会恢复。"
+    },
+    {
+      "Field": "BlackGhost_None_Invade",
+      "Name": "Flask恢复 - 黑色幻影 - 无 - 入侵",
+      "Description": "当被击败的玩家是入侵者时， Flask的费用恢复。原版：对于宿主，费用为2；其他行（除竞技场外）的费用为1。"
+    },
+    {
+      "Field": "BlackGhost_Umbasa_Invade",
+      "Name": "Flask恢复 - 黑色幻影 - 黄金 - 入侵",
+      "Description": "当被击败的玩家是入侵的黄金（Umbasa加入类型）侵略者时， Flask费用会恢复。"
+    },
+    {
+      "Field": "BlackGhost_Berserker_Invade",
+      "Name": "Flask恢复 - 黑色幻影 - 狂战士 - 入侵",
+      "Description": "当被击败的玩家是入侵者且属于狂战士加入类型时， Flask 的充能会恢复。"
+    },
+    {
+      "Field": "RedHunter1",
+      "Name": "Flask恢复 - 红猎人 [1]",
+      "Description": "当被击败的玩家是猎人（第一种猎人加入类型）被召唤去猎杀入侵者时， Flask 的电荷会恢复。"
+    },
+    {
+      "Field": "RedHunter2",
+      "Name": "Flask恢复 - 红猎人 [2]",
+      "Description": "当被击败的玩家是猎人（第二种猎人加入类型）被召唤来猎杀入侵者时， Flask 的电荷会恢复。"
+    },
+    {
+      "Field": "GuardianOfForest",
+      "Name": "Flask恢复 - 森林守护者",
+      "Description": "当被击败的玩家是森林守护者时（区域守护者加入类型）， Flask费用恢复。"
+    },
+    {
+      "Field": "GuardianOfAnor",
+      "Name": "Flask恢复 - 阿诺守护者",
+      "Description": "当被击败的玩家是Anor守护者时（区域守护者加入类型），Flask费用恢复。"
+    },
+    {
+      "Field": "BattleRoyal",
+      "Name": "竞技场恢复药剂 - Flask Recovery",
+      "Description": "当被击败的玩家是竞技场对手时， Flask费用恢复。"
+    },
+    {
+      "Field": "YellowMonk",
+      "Name": "Flask恢复 - 黄衣僧",
+      "Description": "当被击败的玩家是黄色僧侣幻影时， Flask 的电荷恢复。原版：0。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

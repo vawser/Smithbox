@@ -1,0 +1,140 @@
+{
+  "Entries": [
+    {
+      "Key": "MAT_Texture_Empty_TT",
+      "Text": "无贴图路径：如果模型自带贴图，则使用该贴图。右键单击以选择贴图。"
+    },
+    {
+      "Key": "MAT_Texture_Indexed_TT",
+      "Text": "{0} 位于：\n{1}\n它未在视口中加载，因此预览从该位置读取。右键点击在纹理编辑器中打开，或选择其他纹理。"
+    },
+    {
+      "Key": "MAT_Texture_Not_Found_TT",
+      "Text": "在项目的纹理文件中没有名为{0}的纹理（根据最后一次纹理扫描）。游戏自身的许多材质使用了未提供的纹理名称，因此这对您设置的路径非常重要。"
+    },
+    {
+      "Key": "MAT_Texture_Pick",
+      "Text": "选择纹理..."
+    },
+    {
+      "Key": "MAT_Texture_Pick_Needs_Scan_TT",
+      "Text": "请先扫描贴图（见下方），再从中选择。"
+    },
+    {
+      "Key": "MAT_Texture_Scan",
+      "Text": "扫描纹理"
+    },
+    {
+      "Key": "MAT_Texture_Rescan",
+      "Text": "再次扫描纹理"
+    },
+    {
+      "Key": "MAT_Texture_Scanning",
+      "Text": "正在扫描纹理({0} / {1})..."
+    },
+    {
+      "Key": "MAT_Texture_Scan_TT",
+      "Text": "列出项目贴图文件中的所有贴图名称，以便检查路径并选择。在后台运行（约 10 秒到一分多钟，取决于游戏），结果会保留供后续会话使用。"
+    },
+    {
+      "Key": "MAT_Texture_Picker_Title",
+      "Text": "选择纹理"
+    },
+    {
+      "Key": "MAT_Texture_Picker_Hint",
+      "Text": "项目纹理文件中的{0}纹理名称。路径保留其文件夹和扩展名，并使用您选择的名称，因为游戏按名称查找纹理。"
+    },
+    {
+      "Key": "MAT_Texture_Picker_Filter_TT",
+      "Text": "纹理名称的一部分。"
+    },
+    {
+      "Key": "MAT_Texture_Picker_Count",
+      "Text": "{0} 个贴图"
+    },
+    {
+      "Key": "MAT_Texture_Picker_Double_Click",
+      "Text": "双击纹理即可使用它。将鼠标悬停在该文件所在的位置上。"
+    },
+    {
+      "Key": "MAT_TextureIndex_Scanned",
+      "Text": "纹理扫描：{1} 个文件中共有 {0} 个纹理名称。"
+    },
+    {
+      "Key": "MAT_TextureIndex_Failed",
+      "Text": "纹理扫描失败。"
+    },
+    {
+      "Key": "MAT_TextureIndex_Failed_Source",
+      "Text": "贴图扫描：无法读取 {0}"
+    },
+    {
+      "Key": "MAT_TextureIndex_Failed_Load",
+      "Text": "无法读取纹理扫描缓存：{0}"
+    },
+    {
+      "Key": "MAT_TextureIndex_Failed_Save",
+      "Text": "无法保存纹理扫描缓存：{0}"
+    },
+    {
+      "Key": "MAT_Check_Texture_Not_Found",
+      "Text": "{0}：项目纹理文件中没有名为{1}的纹理。"
+    },
+    {
+      "Key": "MAT_Texture_Preview",
+      "Text": "预览"
+    },
+    {
+      "Key": "MAT_Texture_Preview_Toggle_TT",
+      "Text": "切换每个纹理路径下的纹理预览。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "MAT_Texture_Preview_Shown",
+      "Text": "显示"
+    },
+    {
+      "Key": "MAT_Texture_Preview_Hidden",
+      "Text": "隐藏"
+    },
+    {
+      "Key": "MAT_Texture_Preview_Empty",
+      "Text": "没有纹理路径"
+    },
+    {
+      "Key": "MAT_Texture_Preview_Not_Loaded",
+      "Text": "尚未在视口中加载"
+    },
+    {
+      "Key": "MAT_Texture_Preview_Not_Found",
+      "Text": "未包含在项目的纹理中"
+    },
+    {
+      "Key": "MAT_Texture_Preview_Loading",
+      "Text": "正在加载..."
+    },
+    {
+      "Key": "MAT_Texture_Preview_Failed_Line",
+      "Text": "无法加载纹理"
+    },
+    {
+      "Key": "MAT_Texture_Preview_Needs_Scan",
+      "Text": "扫描贴图以预览（右键单击）"
+    },
+    {
+      "Key": "MAT_Texture_Preview_Loaded_TT",
+      "Text": "{0}，本次预览读取自：\n{1}\n右键点击在纹理编辑器中打开、选择其他纹理，或在编辑纹理后重新加载预览。"
+    },
+    {
+      "Key": "MAT_Texture_Preview_Failed",
+      "Text": "无法加载 {0} 用于纹理预览。"
+    },
+    {
+      "Key": "MAT_Texture_Reload_Preview",
+      "Text": "重新加载预览"
+    },
+    {
+      "Key": "MAT_Texture_Reload_Preview_TT",
+      "Text": "编辑或保存贴图后，重新读取贴图以更新预览。"
+    }
+  ]
+}

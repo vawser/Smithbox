@@ -1,0 +1,236 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_SearchTool_Local_Hint",
+      "Text": "按名称、字段和值查找已加载模型的头部、虚拟角色、材质、骨骼和网格。填写任意一项输入：空输入将被忽略，其余内容必须全部匹配。点击结果进行选择。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Global_Hint",
+      "Text": "在项目的每个模型中查找模型、虚拟角色、材质、骨骼和网格。填写任何输入项：空输入将被忽略，其余输入必须全部匹配。对编辑中未保存的模型也会进行搜索。点击某个结果以加载其模型并选择它。"
+    },
+    {
+      "Key": "MODEL_SearchTool_No_Model",
+      "Text": "加载模型后即可搜索。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Scope",
+      "Text": "范围"
+    },
+    {
+      "Key": "MODEL_SearchTool_Scope_TT",
+      "Text": "仅搜索已加载的模型，或文件中的每个模型（一个部分或地图绑定器可以包含多个）。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Scope_Current",
+      "Text": "当前型号"
+    },
+    {
+      "Key": "MODEL_SearchTool_Scope_All",
+      "Text": "文件中的所有模型"
+    },
+    {
+      "Key": "MODEL_SearchTool_Lists",
+      "Text": "列表"
+    },
+    {
+      "Key": "MODEL_SearchTool_Lists_TT",
+      "Text": "搜索项目中的每个模型，或者仅搜索一个源列表。搜索每个模型会读取每个文件，因此可能需要一些时间；在这里缩小搜索范围，或者提供模型名称，会更快。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Lists_All",
+      "Text": "所有列表"
+    },
+    {
+      "Key": "MODEL_SearchTool_Model",
+      "Text": "模型"
+    },
+    {
+      "Key": "MODEL_SearchTool_Model_TT",
+      "Text": "匹配模型名称、其文件名称或别名。单独使用时，这会列出模型本身。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Object",
+      "Text": "对象"
+    },
+    {
+      "Key": "MODEL_SearchTool_Object_TT",
+      "Text": "匹配对象类型（头部、虚拟物体、材质、节点或骨骼、网格）或其名称：按名称匹配骨骼或材质，按引用ID匹配虚拟物体，或按位置匹配网格。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Field",
+      "Text": "字段"
+    },
+    {
+      "Key": "MODEL_SearchTool_Field_TT",
+      "Text": "匹配属性视图中显示的字段名称。嵌套字段通过其路径命名，例如 Textures[0].Path 或 BoundingBox.Min；仅最后一个部分也可以匹配。网格还具有 VertexCount。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Value",
+      "Text": "值"
+    },
+    {
+      "Key": "MODEL_SearchTool_Value_TT",
+      "Text": "匹配任意字段的值或枚举值的名称。同时指定字段时，该值必须位于该字段中。向量写作 x, y, z，索引列表写作 1, 2, 3。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Value_Between_TT",
+      "Text": "该范围的端点。任一端点可以为空。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Value_Low_Hint",
+      "Text": "从"
+    },
+    {
+      "Key": "MODEL_SearchTool_Value_High_Hint",
+      "Text": "到"
+    },
+    {
+      "Key": "MODEL_SearchTool_Comparison_Contains",
+      "Text": "包含"
+    },
+    {
+      "Key": "MODEL_SearchTool_Comparison_Contains_TT",
+      "Text": "该值包含文本，或者其枚举项名称包含文本。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Comparison_Equals_TT",
+      "Text": "值相同。数字按数值比较，因此 1 匹配 1.0，但不匹配 10。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Comparison_Not_Equals_TT",
+      "Text": "该值不相同。数字会作为数字进行比较。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Comparison_Between",
+      "Text": "介于"
+    },
+    {
+      "Key": "MODEL_SearchTool_Comparison_Between_TT",
+      "Text": "该值是一个包含范围的数字，包含边界。任一端可以为空。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Comparison_Number_TT",
+      "Text": "该值是一个数字，与给定的数字进行比较。真和假分别计为1和0。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "MODEL_SearchTool_Options_Header_TT",
+      "Text": "输入如何匹配。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Exact",
+      "Text": "精确匹配"
+    },
+    {
+      "Key": "MODEL_SearchTool_Exact_TT",
+      "Text": "输入必须等于文本本身，而不是包含在其中。数字作为数字进行比较，因此1等于1.0。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MODEL_SearchTool_Actions_Header_TT",
+      "Text": "运行搜索，或重新开始。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Search",
+      "Text": "搜索"
+    },
+    {
+      "Key": "MODEL_SearchTool_Search_TT",
+      "Text": "执行搜索。更改输入后离开输入框，或在输入框中按 Enter，也会执行搜索。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "MODEL_SearchTool_Clear_TT",
+      "Text": "清空输入和结果。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Progress_Header",
+      "Text": "进展"
+    },
+    {
+      "Key": "MODEL_SearchTool_Progress_Header_TT",
+      "Text": "搜索在后台进行。结果会按照找到的顺序列出。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Progress",
+      "Text": "{0} / {1}"
+    },
+    {
+      "Key": "MODEL_SearchTool_Searching",
+      "Text": "正在搜索 {0}..."
+    },
+    {
+      "Key": "MODEL_SearchTool_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "MODEL_SearchTool_Cancel_TT",
+      "Text": "停止搜索。保留目前已找到的结果。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Results_Header",
+      "Text": "结果"
+    },
+    {
+      "Key": "MODEL_SearchTool_Results_Header_TT",
+      "Text": "点击一个结果即可跳转到该结果。过滤器会缩小列表，无需再次搜索。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Results",
+      "Text": "{0} 个结果"
+    },
+    {
+      "Key": "MODEL_SearchTool_Results_Truncated",
+      "Text": "结果超过 {0} 条；仅显示前 {0} 条。请缩小搜索范围以查看其余结果。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Results_Filtered",
+      "Text": "（显示 {0} 个）"
+    },
+    {
+      "Key": "MODEL_SearchTool_Jump_TT",
+      "Text": "跳转到此结果。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Kind_Header",
+      "Text": "标题"
+    },
+    {
+      "Key": "MODEL_SearchTool_Kind_Dummy",
+      "Text": "假人"
+    },
+    {
+      "Key": "MODEL_SearchTool_Kind_Material",
+      "Text": "材质"
+    },
+    {
+      "Key": "MODEL_SearchTool_Kind_Node",
+      "Text": "节点"
+    },
+    {
+      "Key": "MODEL_SearchTool_Kind_Mesh",
+      "Text": "网格"
+    },
+    {
+      "Key": "MODEL_SearchTool_Failed",
+      "Text": "模型搜索失败。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Model_Failed",
+      "Text": "未能搜索{0}的{1}。"
+    },
+    {
+      "Key": "MODEL_SearchTool_Stale_Result",
+      "Text": "搜索结果已不再存在。请再次搜索。"
+    }
+  ]
+}

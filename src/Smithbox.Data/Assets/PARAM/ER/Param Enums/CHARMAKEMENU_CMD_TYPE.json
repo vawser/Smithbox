@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "CHARMAKEMENU_CMD_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "角色创建菜单命令类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Blank"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "空白"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Slider"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "滑块"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Colour Picker"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "颜色选择器"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Icon Grid"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "图标网格"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Option List"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "选项列表"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Submenu"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "子菜单"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "End Submenu"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "结束子菜单"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Similar Face"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "相似面容"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Load Favourite"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "加载最爱"
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "Save Favourite"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "保存收藏"
         }
       ]
     },
@@ -103,6 +147,10 @@
         {
           "Language": "English",
           "Text": "Body Type"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "体型"
         }
       ]
     },
@@ -112,6 +160,10 @@
         {
           "Language": "English",
           "Text": "Age"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "年龄"
         }
       ]
     },
@@ -121,6 +173,10 @@
         {
           "Language": "English",
           "Text": "Voice"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "语音"
         }
       ]
     },
@@ -130,6 +186,10 @@
         {
           "Language": "English",
           "Text": "Origin"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "来源"
         }
       ]
     },
@@ -139,6 +199,10 @@
         {
           "Language": "English",
           "Text": "Keepsake"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "追忆"
         }
       ]
     },
@@ -148,6 +212,10 @@
         {
           "Language": "English",
           "Text": "Base Template"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "基础模板"
         }
       ]
     },
@@ -157,6 +225,10 @@
         {
           "Language": "English",
           "Text": "Name"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "名称"
         }
       ]
     },
@@ -166,6 +238,10 @@
         {
           "Language": "English",
           "Text": "Finish"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "完成"
         }
       ]
     }

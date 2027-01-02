@@ -1,0 +1,164 @@
+{
+  "Entries": [
+    {
+      "Key": "GPARAM_ValueList_Header",
+      "Text": "值"
+    },
+    {
+      "Key": "GPARAM_ValueList_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "GPARAM_ValueList_TimeOfDay_Column_Toggle_Show",
+      "Text": "显示时间段列"
+    },
+    {
+      "Key": "GPARAM_ValueList_TimeOfDay_Column_Toggle_Hide",
+      "Text": "隐藏时间段列"
+    },
+    {
+      "Key": "GPARAM_ValueList_TimeOfDay_Column_Toggle_TT",
+      "Text": "切换时间显示列。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "GPARAM_ValueList_Info_Column_Toggle_Show",
+      "Text": "显示信息列"
+    },
+    {
+      "Key": "GPARAM_ValueList_Info_Column_Toggle_Hide",
+      "Text": "隐藏信息列"
+    },
+    {
+      "Key": "GPARAM_ValueList_Info_Column_Toggle_TT",
+      "Text": "切换“信息”列。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "GPARAM_ValueList_Row_Header",
+      "Text": "行"
+    },
+    {
+      "Key": "GPARAM_ValueList_Row_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "GPARAM_ValueList_Row_Selectable",
+      "Text": "行 {0}"
+    },
+    {
+      "Key": "GPARAM_ValueList_Row_ID_Header",
+      "Text": "ID"
+    },
+    {
+      "Key": "GPARAM_ValueList_Row_ID_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "GPARAM_ValueList_Row_Time_of_Day_Header",
+      "Text": "时间段"
+    },
+    {
+      "Key": "GPARAM_ValueList_Row_Time_of_Day_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "GPARAM_ValueList_Row_Value_Header",
+      "Text": "值"
+    },
+    {
+      "Key": "GPARAM_ValueList_Row_Value_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "GPARAM_ValueList_Row_Information_Header",
+      "Text": "信息"
+    },
+    {
+      "Key": "GPARAM_ValueList_Row_Information_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "GPARAM_ValueList_InfoCol_Type",
+      "Text": "类型：{0}"
+    },
+    {
+      "Key": "GPARAM_ValueList_Empty_Selectable",
+      "Text": " 空"
+    },
+    {
+      "Key": "GPARAM_ValueList_Empty_Selectable_TT",
+      "Text": "点击添加新值。"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Duplicate_Header",
+      "Text": "复制"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_DupeID",
+      "Text": "ID"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_DupeOffset",
+      "Text": "偏移"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_DupeTime",
+      "Text": "时间段"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_DupeTime_TT",
+      "Text": "副本的当前时间。保留该ID，并选择另一个时间为该ID添加关键帧；如果该ID在那时已有值，则副本会移动到下一个空闲的ID。"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Dupe_Submit_Action",
+      "Text": "提交"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Dupe_Submit_Action_TT",
+      "Text": "使用以下ID作为新ID，复制所选值行。"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Delete_Action",
+      "Text": "删除"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Delete_Action_TT",
+      "Text": "删除值行。"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Copy_ID_Action",
+      "Text": "复制 ID"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Copy_ID_Action_TT",
+      "Text": "将值 ID 复制到剪贴板。"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Copy_Value_Action",
+      "Text": "复制值"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Copy_Value_Action_TT",
+      "Text": "将值复制到剪贴板。"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Target_Header",
+      "Text": "快速定位"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Target_In_Local_Search",
+      "Text": "在局部搜索中定位"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Target_In_Local_Search_TT",
+      "Text": "使用此值的ID、组和字段来填充本地搜索，以便在选定的文件中找到它。"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Target_In_Global_Search",
+      "Text": "在全局搜索中定位"
+    },
+    {
+      "Key": "GPARAM_ValueList_Context_Target_In_Global_Search_TT",
+      "Text": "用此值的ID、组和字段填充全局搜索，以便在项目中的每个文件中找到它。"
+    }
+  ]
+}

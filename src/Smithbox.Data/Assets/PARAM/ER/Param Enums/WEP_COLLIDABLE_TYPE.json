@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "WEP_COLLIDABLE_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "武器碰撞类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Light"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "轻"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Heavy"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "重"
         }
       ]
     }

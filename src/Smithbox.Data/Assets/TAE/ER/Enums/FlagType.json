@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "FlagType"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "旗帜类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "0: Do Nothing"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "0:无操作"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "1: Input - RH Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "1:输入 - 右翼攻击"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "3: Set Guard Type|ArgB:Guard BehaviorJudgeID"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "3:设置守卫类型|ArgB：守卫行为判断ID"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "4: Cancel - RH Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "4:取消 - 右攻击"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "5: Get-Parried Window|ArgC:Unknown"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "5: 获取挡开窗口|参数数量：未知"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "6: InvokeAnimCancelEndWithKeyboardKey"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "6:调用动画取消结束，使用键盘键"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "7: Disable Turning"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "7:禁用旋转"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "8: Flag As Dodging"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "8:标记为闪避"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "9: Input - LH Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "9: 输入 - 左翼攻击"
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "10: Input - Magic"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "10: 输入 - 魔法"
         }
       ]
     },
@@ -103,6 +147,10 @@
         {
           "Language": "English",
           "Text": "11: Cancel - LS Movement"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "11: 取消 - 左移移动"
         }
       ]
     },
@@ -112,6 +160,10 @@
         {
           "Language": "English",
           "Text": "12: Kill Character"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "12:杀死角色"
         }
       ]
     },
@@ -121,6 +173,10 @@
         {
           "Language": "English",
           "Text": "14: Input - RH Attack Release"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "14: 输入 - 右攻击释放"
         }
       ]
     },
@@ -130,6 +186,10 @@
         {
           "Language": "English",
           "Text": "15: Input - LH Attack Release"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "15: 输入 - 左臂攻击释放"
         }
       ]
     },
@@ -139,6 +199,10 @@
         {
           "Language": "English",
           "Text": "16: Cancel - LH Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "16: 取消 - 左翼攻击"
         }
       ]
     },
@@ -148,6 +212,10 @@
         {
           "Language": "English",
           "Text": "17: Cancel - Damage Dealt"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "17: 取消 - 已造成伤害"
         }
       ]
     },
@@ -157,6 +225,10 @@
         {
           "Language": "English",
           "Text": "18: Cancel - Throw"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "18: 取消 - 投掷"
         }
       ]
     },
@@ -166,6 +238,10 @@
         {
           "Language": "English",
           "Text": "19: Disable Map Collision"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "19:禁用地图碰撞"
         }
       ]
     },
@@ -175,6 +251,10 @@
         {
           "Language": "English",
           "Text": "20: Send Ghost Info"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "20:发送幽灵信息"
         }
       ]
     },
@@ -184,6 +264,10 @@
         {
           "Language": "English",
           "Text": "21: Input - Guard"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "21: 输入 - 守卫"
         }
       ]
     },
@@ -193,6 +277,10 @@
         {
           "Language": "English",
           "Text": "22: Cancel - Guard"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "22: 取消 - 保护"
         }
       ]
     },
@@ -202,6 +290,10 @@
         {
           "Language": "English",
           "Text": "23: Cancel - AI ComboAttack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "23: 取消 - AI连击"
         }
       ]
     },
@@ -211,6 +303,10 @@
         {
           "Language": "English",
           "Text": "24: Super Armor"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "24:超级护甲"
         }
       ]
     },
@@ -220,6 +316,10 @@
         {
           "Language": "English",
           "Text": "25: Input - Dodge"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "25: 输入 - 闪避"
         }
       ]
     },
@@ -229,6 +329,10 @@
         {
           "Language": "English",
           "Text": "26: Cancel - Dodge"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "26:取消 - 闪避"
         }
       ]
     },
@@ -238,6 +342,10 @@
         {
           "Language": "English",
           "Text": "27: Disable Gravity"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "27:禁用重力"
         }
       ]
     },
@@ -247,6 +355,10 @@
         {
           "Language": "English",
           "Text": "28: Disable Foot IK"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "28:禁用脚部IK"
         }
       ]
     },
@@ -256,6 +368,10 @@
         {
           "Language": "English",
           "Text": "29: Cancel - Magic"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "29:取消 - 魔法"
         }
       ]
     },
@@ -265,6 +381,10 @@
         {
           "Language": "English",
           "Text": "30: Input - Goods"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "30:输入 - 商品"
         }
       ]
     },
@@ -274,6 +394,10 @@
         {
           "Language": "English",
           "Text": "31: Cancel - Goods"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "31:取消 - 商品"
         }
       ]
     },
@@ -283,6 +407,10 @@
         {
           "Language": "English",
           "Text": "32: Cancel - Jump/Crouch/Weapon Switch"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "32:取消 - 跳跃/蹲伏/武器切换"
         }
       ]
     },
@@ -292,6 +420,10 @@
         {
           "Language": "English",
           "Text": "34: Cancel - Generic"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "34:取消 - 通用"
         }
       ]
     },
@@ -301,6 +433,10 @@
         {
           "Language": "English",
           "Text": "35: Input - First Step RH Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "35: 输入 - 第一步右翼攻击"
         }
       ]
     },
@@ -310,6 +446,10 @@
         {
           "Language": "English",
           "Text": "36: Input - First Step LH Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "36:输入 - 第一步左翼攻击"
         }
       ]
     },
@@ -319,6 +459,10 @@
         {
           "Language": "English",
           "Text": "37: Left/Right Movement Possible"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "37:可左右移动"
         }
       ]
     },
@@ -328,6 +472,10 @@
         {
           "Language": "English",
           "Text": "38: Flying Character Fall"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "38:飞行角色掉落"
         }
       ]
     },
@@ -337,6 +485,10 @@
         {
           "Language": "English",
           "Text": "39: Disable Character Collision"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "39:禁用角色碰撞"
         }
       ]
     },
@@ -346,6 +498,10 @@
         {
           "Language": "English",
           "Text": "40: Temporary Death State"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "40:临时死亡状态"
         }
       ]
     },
@@ -355,6 +511,10 @@
         {
           "Language": "English",
           "Text": "41: Gap (Take 40% More Damage) (env(325))"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "41:间隙（造成额外40%的伤害）（环境（325））"
         }
       ]
     },
@@ -364,6 +524,10 @@
         {
           "Language": "English",
           "Text": "42: Sweetspot (Deal 12.5% More Damage)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "42:甜点位置（造成12.5%更多伤害）"
         }
       ]
     },
@@ -373,6 +537,10 @@
         {
           "Language": "English",
           "Text": "44: Disable Object Collision"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "44:禁用物体碰撞"
         }
       ]
     },
@@ -382,6 +550,10 @@
         {
           "Language": "English",
           "Text": "46: Disappear Character"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "46:角色消失"
         }
       ]
     },
@@ -391,6 +563,10 @@
         {
           "Language": "English",
           "Text": "47: Kill Character (No Item Drop)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "47:杀死角色（无物品掉落）"
         }
       ]
     },
@@ -400,6 +576,10 @@
         {
           "Language": "English",
           "Text": "48: Item Drop From 47"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "48:从47号物品掉落"
         }
       ]
     },
@@ -409,6 +589,10 @@
         {
           "Language": "English",
           "Text": "49: Disable Lock-On"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "49:禁用锁定功能"
         }
       ]
     },
@@ -418,6 +602,10 @@
         {
           "Language": "English",
           "Text": "50: Disable Character Capsule Collision"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "50: 禁用角色胶囊碰撞"
         }
       ]
     },
@@ -427,6 +615,10 @@
         {
           "Language": "English",
           "Text": "51: Disable Fall Motion"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "51:禁用坠落动作"
         }
       ]
     },
@@ -436,6 +628,10 @@
         {
           "Language": "English",
           "Text": "52: Disable Vertical Movement Sync"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "52:禁用垂直移动同步"
         }
       ]
     },
@@ -445,6 +641,10 @@
         {
           "Language": "English",
           "Text": "53: Disable Floating Gauge Display"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "53:禁用浮动仪表显示"
         }
       ]
     },
@@ -454,6 +654,10 @@
         {
           "Language": "English",
           "Text": "54: Disable Start/Inputs"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "54:禁用启动/输入"
         }
       ]
     },
@@ -463,6 +667,10 @@
         {
           "Language": "English",
           "Text": "55: Disable Ability to Lock-On"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "55:禁用锁定功能"
         }
       ]
     },
@@ -472,6 +680,10 @@
         {
           "Language": "English",
           "Text": "56: Disable Wall Attack Bound"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "56:禁用墙壁攻击限制"
         }
       ]
     },
@@ -481,6 +693,10 @@
         {
           "Language": "English",
           "Text": "57: Disable NPC Wall Attack Bound"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "57:禁用NPC墙壁攻击限制"
         }
       ]
     },
@@ -490,6 +706,10 @@
         {
           "Language": "English",
           "Text": "58: SetStartbit6"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "58:设置起始位6"
         }
       ]
     },
@@ -499,6 +719,10 @@
         {
           "Language": "English",
           "Text": "59: Weakspot (Deal 20% Less Damage)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "59:弱点（伤害减少20%）"
         }
       ]
     },
@@ -508,6 +732,10 @@
         {
           "Language": "English",
           "Text": "60: Cancel - Throw Angle"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "60:取消 - 投掷角度"
         }
       ]
     },
@@ -517,6 +745,10 @@
         {
           "Language": "English",
           "Text": "61: Disable Y-Axis Of Movement Target"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "61:禁用Y轴移动目标"
         }
       ]
     },
@@ -526,6 +758,10 @@
         {
           "Language": "English",
           "Text": "62: Display Fixed Y-Axis Direction"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "62:显示固定的Y轴方向"
         }
       ]
     },
@@ -535,6 +771,10 @@
         {
           "Language": "English",
           "Text": "63: AI Parry Signal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "63:AI防御信号"
         }
       ]
     },
@@ -544,6 +784,10 @@
         {
           "Language": "English",
           "Text": "64: Mimicry Effect Allowed"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "64:允许拟态效果"
         }
       ]
     },
@@ -553,6 +797,10 @@
         {
           "Language": "English",
           "Text": "65: Extend SpEffect Lifetime"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "65:延长SpEffect寿命"
         }
       ]
     },
@@ -562,6 +810,10 @@
         {
           "Language": "English",
           "Text": "66: Special Transition (env(271))"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "66:特殊过渡（环境271）"
         }
       ]
     },
@@ -571,6 +823,10 @@
         {
           "Language": "English",
           "Text": "67: Invincible Excluding Throw Attacks (Defender)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "67:不包括投掷攻击的无敌状态（防御者）"
         }
       ]
     },
@@ -580,6 +836,10 @@
         {
           "Language": "English",
           "Text": "68: Invincible During Throw (Attacker)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "68:投掷时无敌（攻击者）"
         }
       ]
     },
@@ -589,6 +849,10 @@
         {
           "Language": "English",
           "Text": "69: Throw Death Transition (Defender)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "69:死亡投掷转变（防御者）"
         }
       ]
     },
@@ -598,6 +862,10 @@
         {
           "Language": "English",
           "Text": "70: Throw Escape Transition (Attacker)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "70:投掷逃生转换（攻击者）"
         }
       ]
     },
@@ -607,6 +875,10 @@
         {
           "Language": "English",
           "Text": "71: Poise Break Unrecoverable"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "71:平衡破坏无法恢复"
         }
       ]
     },
@@ -616,6 +888,10 @@
         {
           "Language": "English",
           "Text": "72: InvokeKnockbackValue"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "72:调用反冲值"
         }
       ]
     },
@@ -625,6 +901,10 @@
         {
           "Language": "English",
           "Text": "73: Parry Possible State"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "73:可防御状态"
         }
       ]
     },
@@ -634,6 +914,10 @@
         {
           "Language": "English",
           "Text": "74: Ladder Collision"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "74:碰撞拉杆"
         }
       ]
     },
@@ -643,6 +927,10 @@
         {
           "Language": "English",
           "Text": "75: Cancel - Item Pickup"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "75:取消 - 物品拾取"
         }
       ]
     },
@@ -652,6 +940,10 @@
         {
           "Language": "English",
           "Text": "76: Force Item Drop"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "76:强制物品掉落"
         }
       ]
     },
@@ -661,6 +953,10 @@
         {
           "Language": "English",
           "Text": "78: Cancel - AI Move"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "78:取消 - AI移动"
         }
       ]
     },
@@ -670,6 +966,10 @@
         {
           "Language": "English",
           "Text": "79: Cancel - AI Step"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "79:取消 - AI步骤"
         }
       ]
     },
@@ -679,6 +979,10 @@
         {
           "Language": "English",
           "Text": "80: Input - Item Pickup"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "80:输入 - 物品拾取"
         }
       ]
     },
@@ -688,6 +992,10 @@
         {
           "Language": "English",
           "Text": "81: Disable Input - Item Pickup (ActionButton4400)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "81:禁用输入-物品拾取（ActionButton4400）"
         }
       ]
     },
@@ -697,6 +1005,10 @@
         {
           "Language": "English",
           "Text": "82: Perfectly Match Ragdoll Pose"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "82:完美匹配软质玩偶姿势"
         }
       ]
     },
@@ -706,6 +1018,10 @@
         {
           "Language": "English",
           "Text": "83: Force Cancel Mimicry"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "83:强制取消伪装"
         }
       ]
     },
@@ -715,6 +1031,10 @@
         {
           "Language": "English",
           "Text": "84: Special Transition 2 (env(298))"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "84:特殊过渡2（环境298）"
         }
       ]
     },
@@ -724,6 +1044,10 @@
         {
           "Language": "English",
           "Text": "85: Light Lantern Weapon (Stateinfo 147)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "85:光之携带照明灯武器（状态信息147）"
         }
       ]
     },
@@ -733,6 +1057,10 @@
         {
           "Language": "English",
           "Text": "86: Cancel - AI Attack Queued"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "86:取消 - AI攻击队列"
         }
       ]
     },
@@ -742,6 +1070,10 @@
         {
           "Language": "English",
           "Text": "87: Input - Common"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "87: 输入 - 通用"
         }
       ]
     },
@@ -751,6 +1083,10 @@
         {
           "Language": "English",
           "Text": "88: Disable Precision Shooting"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "88:禁用精确射击"
         }
       ]
     },
@@ -760,6 +1096,10 @@
         {
           "Language": "English",
           "Text": "89: Disable All Movement"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "89:禁用所有移动。"
         }
       ]
     },
@@ -769,6 +1109,10 @@
         {
           "Language": "English",
           "Text": "90: Limit Move Speed To Walk"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "90:步行移动速度限制"
         }
       ]
     },
@@ -778,6 +1122,10 @@
         {
           "Language": "English",
           "Text": "91: Limit Move Speed To Dash"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "91:将移动速度限制为冲刺。"
         }
       ]
     },
@@ -787,6 +1135,10 @@
         {
           "Language": "English",
           "Text": "92: Sky Death Warp (act(144))"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "92:天空死亡扭曲（行动（144））"
         }
       ]
     },
@@ -796,6 +1148,10 @@
         {
           "Language": "English",
           "Text": "94: Perfect Invincibility"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "94:完美无敌"
         }
       ]
     },
@@ -805,6 +1161,10 @@
         {
           "Language": "English",
           "Text": "95: Disable Shadow"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "95:禁用阴影"
         }
       ]
     },
@@ -814,6 +1174,10 @@
         {
           "Language": "English",
           "Text": "96: Set Immortality"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "96:设定不朽"
         }
       ]
     },
@@ -823,6 +1187,10 @@
         {
           "Language": "English",
           "Text": "97: Disable Input - Magic/Goods"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "97:禁用输入 - 魔法/商品"
         }
       ]
     },
@@ -831,6 +1199,10 @@
       "Names": [
         {
           "Language": "English",
+          "Text": "98: SetBool32_0x7C_21_hks313"
+        },
+        {
+          "Language": "Chinese",
           "Text": "98: SetBool32_0x7C_21_hks313"
         }
       ]
@@ -841,6 +1213,10 @@
         {
           "Language": "English",
           "Text": "99: InvokeIsCultRitualProgressing"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "99:正在进行召唤仪式"
         }
       ]
     },
@@ -850,6 +1226,10 @@
         {
           "Language": "English",
           "Text": "100: During Cult/Ceremony"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "100:在崇拜/仪式期间"
         }
       ]
     },
@@ -859,6 +1239,10 @@
         {
           "Language": "English",
           "Text": "101: Corpse Carrying Keyframe"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "101:尸体携带关键帧"
         }
       ]
     },
@@ -868,6 +1252,10 @@
         {
           "Language": "English",
           "Text": "102: Poise Forced Break"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "102:强制突破的镇定度"
         }
       ]
     },
@@ -877,6 +1265,10 @@
         {
           "Language": "English",
           "Text": "103: Cancel - Quick WA"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "103:取消 - 快速放弃"
         }
       ]
     },
@@ -886,6 +1278,10 @@
         {
           "Language": "English",
           "Text": "104: Cancel - WA"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "104:取消 - 放弃"
         }
       ]
     },
@@ -895,6 +1291,10 @@
         {
           "Language": "English",
           "Text": "105: Input - Quick WA"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "105:输入 - 快速注销"
         }
       ]
     },
@@ -904,6 +1304,10 @@
         {
           "Language": "English",
           "Text": "106: Input - WA"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "106:输入 - 放弃"
         }
       ]
     },
@@ -913,6 +1317,10 @@
         {
           "Language": "English",
           "Text": "107: Cancel - Quick Goods"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "107:取消 - 快速道具"
         }
       ]
     },
@@ -922,6 +1330,10 @@
         {
           "Language": "English",
           "Text": "108: Input - Quick Goods"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "108:输入 - 快速道具"
         }
       ]
     },
@@ -931,6 +1343,10 @@
         {
           "Language": "English",
           "Text": "109: Can Double Cast (env(331))"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "109:可以双施法（环境331）"
         }
       ]
     },
@@ -940,6 +1356,10 @@
         {
           "Language": "English",
           "Text": "110: Disable Direction Change"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "110:禁用方向改变"
         }
       ]
     },
@@ -949,6 +1369,10 @@
         {
           "Language": "English",
           "Text": "111: Input - Emergency Step"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "111:输入 - 紧急步骤"
         }
       ]
     },
@@ -958,6 +1382,10 @@
         {
           "Language": "English",
           "Text": "112: Cancel - Emergency Step"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "112:取消 - 紧急步骤"
         }
       ]
     },
@@ -967,6 +1395,10 @@
         {
           "Language": "English",
           "Text": "113: InvokeHeightCorrection"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "113:调用高度修正"
         }
       ]
     },
@@ -976,6 +1408,10 @@
         {
           "Language": "English",
           "Text": "114: Enhanced Camera Tracking"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "114:增强型相机追踪"
         }
       ]
     },
@@ -985,6 +1421,10 @@
         {
           "Language": "English",
           "Text": "115: Cancel - R1 Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "115:取消 - R1攻击"
         }
       ]
     },
@@ -994,6 +1434,10 @@
         {
           "Language": "English",
           "Text": "116: Cancel - R2 Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "116:取消 - R2攻击"
         }
       ]
     },
@@ -1003,6 +1447,10 @@
         {
           "Language": "English",
           "Text": "117: Cancel - L1 Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "117:取消 - 长按L1攻击"
         }
       ]
     },
@@ -1012,6 +1460,10 @@
         {
           "Language": "English",
           "Text": "118: Cancel - L2 Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "118:取消 - L2攻击"
         }
       ]
     },
@@ -1021,6 +1473,10 @@
         {
           "Language": "English",
           "Text": "119: TryToInvokeForceParryMode"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "119:尝试调用力格格挡模式"
         }
       ]
     },
@@ -1030,6 +1486,10 @@
         {
           "Language": "English",
           "Text": "120: Input - L1_L2_ByWeaponParam"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "120:输入 - 通过武器参数"
         }
       ]
     },
@@ -1039,6 +1499,10 @@
         {
           "Language": "English",
           "Text": "121: Cancel - L1_l2_ByWeaponParam"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "121:取消 - 按L1和L2键通过武器参数"
         }
       ]
     },
@@ -1047,6 +1511,10 @@
       "Names": [
         {
           "Language": "English",
+          "Text": "122: SetBool32_0x1E0"
+        },
+        {
+          "Language": "Chinese",
           "Text": "122: SetBool32_0x1E0"
         }
       ]
@@ -1057,6 +1525,10 @@
         {
           "Language": "English",
           "Text": "123: SetBool32_0x1E0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "123: SetBool32_0x1E0"
         }
       ]
     },
@@ -1066,6 +1538,10 @@
         {
           "Language": "English",
           "Text": "124: InvokeLockOnAutoSearch"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "124:调用锁定自动搜索"
         }
       ]
     },
@@ -1075,6 +1551,10 @@
         {
           "Language": "English",
           "Text": "128: Set Ground Offset 0.1 (Physics Module)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "128:设置地面偏移0.1（物理模块）"
         }
       ]
     },
@@ -1084,6 +1564,10 @@
         {
           "Language": "English",
           "Text": "131: Physics Module Ground Offset Reset?"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "131:物理模块地面偏移重置？"
         }
       ]
     },
@@ -1093,6 +1577,10 @@
         {
           "Language": "English",
           "Text": "132: Jump Frames (Lower Body IFrames)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "132: 跳跃帧（下半身无敌帧）"
         }
       ]
     },
@@ -1102,6 +1590,10 @@
         {
           "Language": "English",
           "Text": "134: Falling Jump Frames (Use w/ 51)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "134:下落跳跃帧（与51一起使用）"
         }
       ]
     },
@@ -1111,6 +1603,10 @@
         {
           "Language": "English",
           "Text": "135: Unknown"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "135:未知"
         }
       ]
     },
@@ -1120,6 +1616,10 @@
         {
           "Language": "English",
           "Text": "139: Action Modifier Flag 30"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "139:动作修饰标志30"
         }
       ]
     },
@@ -1129,6 +1629,10 @@
         {
           "Language": "English",
           "Text": "143: PvE Only IFrames"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "143:仅限PvE模式"
         }
       ]
     },
@@ -1138,6 +1642,10 @@
         {
           "Language": "English",
           "Text": "13: Unknown (not in the flag switch, read elsewhere)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "13:未知（不在旗帜切换中，从其他地方读取）"
         }
       ]
     },
@@ -1147,6 +1655,10 @@
         {
           "Language": "English",
           "Text": "43: Unknown (not in the flag switch, read elsewhere)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "43:未知（不在旗帜切换中，从其他地方读取）"
         }
       ]
     },
@@ -1156,6 +1668,10 @@
         {
           "Language": "English",
           "Text": "126: Unknown (not in the flag switch, read elsewhere)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "126:未知（不在旗帜切换中，从其他地方读取）"
         }
       ]
     },
@@ -1165,6 +1681,10 @@
         {
           "Language": "English",
           "Text": "127: Unknown Toggle Off (same handler as 137)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "127:未知，关闭（处理程序与137相同）"
         }
       ]
     },
@@ -1174,6 +1694,10 @@
         {
           "Language": "English",
           "Text": "129: Action Modifier Flag 34"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "129:动作修饰标志34"
         }
       ]
     },
@@ -1183,6 +1707,10 @@
         {
           "Language": "English",
           "Text": "130: Unknown Toggle On (same handler as 136)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "130:未知开启（与136相同的处理程序）"
         }
       ]
     },
@@ -1192,6 +1720,10 @@
         {
           "Language": "English",
           "Text": "133: WheelRot Module"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "133:WheelRot模块"
         }
       ]
     },
@@ -1201,6 +1733,10 @@
         {
           "Language": "English",
           "Text": "136: Unknown Toggle On (same handler as 130)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "136:未知开启（与130相同的处理程序）"
         }
       ]
     },
@@ -1210,6 +1746,10 @@
         {
           "Language": "English",
           "Text": "137: Unknown Toggle Off (same handler as 127)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "137:未知切换关闭（处理程序与127相同）"
         }
       ]
     },
@@ -1219,6 +1759,10 @@
         {
           "Language": "English",
           "Text": "138: Action Modifier Flag 43"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "138:动作修饰标志43"
         }
       ]
     },
@@ -1228,6 +1772,10 @@
         {
           "Language": "English",
           "Text": "140: Action Modifier Flag 49"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "140:动作修饰标志49"
         }
       ]
     },
@@ -1237,6 +1785,10 @@
         {
           "Language": "English",
           "Text": "141: Unknown (Data Module)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "141:未知（数据模块）"
         }
       ]
     },
@@ -1246,6 +1798,10 @@
         {
           "Language": "English",
           "Text": "142: ChrCtrl Flag EA"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "142:ChrCtrl 标志 EA"
         }
       ]
     }

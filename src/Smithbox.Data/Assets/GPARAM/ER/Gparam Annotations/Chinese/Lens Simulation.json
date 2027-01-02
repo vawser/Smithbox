@@ -1,0 +1,223 @@
+{
+  "ID": "[GS]Lens Simulation",
+  "Name": "镜头模拟",
+  "Description": "使用模糊圈（CoC）、光圈塑造以及近/远焦点控制来模拟相机镜头的景深和光学模糊。支持物理启发式参数，如f值、胶片尺寸和时间稳定化，以实现电影般的焦点效果。",
+  "Fields": [
+    {
+      "ID": "[GS]Lens Simulation Param  Enable",
+      "Name": "启用镜头同步。",
+      "Description": "启用或禁用完整的镜头模拟系统，包括景深和光学模糊效果。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "[GS]Lens Simulation Param NearEnd",
+      "Name": "近焦距：结束距离",
+      "Description": "近焦范围中物体开始变得模糊的结束距离。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "[GS]Lens Simulation Param NearStart",
+      "Name": "近焦点：起始距离",
+      "Description": "近场景深过渡的起始距离。距离此距离以内的物体将被完全模糊。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "[GS]Lens Simulation Param FarStart",
+      "Name": "远焦点：起始距离",
+      "Description": "远场景深模糊的起始距离。超出此距离的物体开始失去焦点。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "[GS]Lens Simulation Param FarEnd",
+      "Name": "远距聚焦：结束距离",
+      "Description": "散焦达到最大强度的最大远距模糊距离。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "[GS]Lens Simulation Param FocusDist",
+      "Name": "焦点距离",
+      "Description": "虚拟摄像机的首要焦点距离。在此深度下的物体会显得清晰。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "[GS]Lens Simulation Param UseCameraFocus",
+      "Name": "使用相机焦点",
+      "Description": "启用时，焦点距离会自动由相机的内置对焦系统确定。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "[GS]Lens Simulation Param SkyMaskRate",
+      "Name": "天空面具费率",
+      "Description": "控制天空在景深计算中被排除或减弱的强度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "[GS]Lens Simulation Param Lens F",
+      "Name": "镜头F-数字",
+      "Description": "模拟相机光圈f值。较低的值会产生更强的模糊效果（浅景深），较高的值则会增加清晰度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "[GS]Lens Simulation Param Av (絞り値)",
+      "Name": "光圈值",
+      "Description": "以对数尺度控制曝光和景深强度的摄影光圈值。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "[GS]Lens Simulation Param FilmSize(mm)",
+      "Name": "电影尺寸",
+      "Description": "虚拟传感器/胶片尺寸以毫米为单位。更大的传感器在相同的光圈条件下会产生更浅的景深。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "[GS]Lens Simulation Param LinearCoCFactorNear",
+      "Name": "线性混乱圈：近因子",
+      "Description": "近场模糊圈大小的缩放因子，用于控制距离焦点较近的物体的模糊程度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "[GS]Lens Simulation Param LinearCoCFactorFar",
+      "Name": "线性混乱圈：远因因素",
+      "Description": "控制远处物体模糊强度的远场模糊圈大小缩放因子。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "[GS]Lens Simulation Param ApertureShape",
+      "Name": "光圈形状",
+      "Description": "定义模拟镜头光圈的形状（例如，圆形、多边形），影响散景效果。",
+      "Type": "IntField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "[GS]Lens Simulation Param DiaphragmRotate",
+      "Name": "光圈旋转",
+      "Description": "光圈叶片的旋转，影响散景高光的朝向。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "[GS]Lens Simulation Param CoCBlurCountPreMask",
+      "Name": "混乱之圈：预掩码模糊计数",
+      "Description": "在进行前景/背景遮蔽之前应用的模糊样本数量。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "[GS]Lens Simulation Param CoCBlurCount(1)",
+      "Name": "混乱之圈：模糊计数1",
+      "Description": "基于CoC的景深的主要模糊通过样本数量。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "[GS]Lens Simulation Param CoCBlurCount(2)",
+      "Name": "混乱之圈：模糊计数2",
+      "Description": "用于精细景深平滑的次级模糊处理样本数量。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Lens Simulation Param MaxBlurLevel",
+      "Name": "最大模糊等级",
+      "Description": "景深系统中允许的最大模糊强度级别。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "[GS]Lens Simulation Param CoCMode",
+      "Name": "混乱之环：模式",
+      "Description": "选择用于计算模糊圈的方法（线性、基于物理或艺术近似）。",
+      "Type": "IntField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "[GS]Lens Simulation Param NearCoCMode Linear",
+      "Name": "接近线性混乱圈模式",
+      "Description": "确定是否使用线性近似计算近场CoC。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "[GS]Lens Simulation Param FarCoCMode Linear",
+      "Name": "混乱模式远线性圆圈",
+      "Description": "决定是否使用线性近似计算远场CoC。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "[GS]Lens Simulation Param HiResolutionBlur",
+      "Name": "高分辨率模糊",
+      "Description": "启用高质量模糊采样，以改善背景模糊效果并减少伪影，但会牺牲性能。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "[GS]Lens Simulation Param NearFarSeparatedBlur",
+      "Name": "近远分离模糊",
+      "Description": "分离近场和远场模糊处理，以实现更精确的景深重建。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "[GS]Lens Simulation Param PreTempAA",
+      "Name": "时间伪装前",
+      "Description": "决定在时间抗锯齿之前应用镜头模糊以提高稳定性，还是在之后应用以获得更清晰的累积效果。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "[GS]Lens Simulation Param TemporalFeedbackWeight",
+      "Name": "时间反馈权重",
+      "Description": "控制帧间模糊的累积，以随时间稳定景深。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Lens Simulation Param AffectedByTransparentDepth",
+      "Name": "受透明深度影响",
+      "Description": "决定透明物体是否对景深计算有贡献。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    }
+  ]
+}

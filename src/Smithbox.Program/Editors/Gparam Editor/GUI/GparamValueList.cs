@@ -377,11 +377,11 @@ public class GparamValueList
 
                 foreach (var entry in targetEnum.Options)
                 {
-                    var name = entry.Names.FirstOrDefault(e => e.Language == CFG.Current.GparamEditor.GparamEditor_Annotation_Language);
+                    var name = entry.GetName();
 
-                    if (name != null)
+                    if (!string.IsNullOrEmpty(name))
                     {
-                        GUI.WrappedText($"{entry.Key} - {name.Text}");
+                        GUI.WrappedText($"{entry.Key} - {name}");
                     }
                     else
                     {

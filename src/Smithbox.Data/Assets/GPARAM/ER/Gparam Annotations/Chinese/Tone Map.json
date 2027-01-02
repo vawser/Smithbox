@@ -1,0 +1,215 @@
+{
+  "ID": "Tone Map[Yebis]",
+  "Name": "音调地图",
+  "Description": "涵盖与场景色调映射器相关的参数。",
+  "Fields": [
+    {
+      "ID": "GS Presents - ToneMap-Exposure",
+      "Name": "曝光",
+      "Description": "在应用色调映射之前控制整体场景亮度，模拟相机曝光。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - ToneMap-ToneMapMode",
+      "Name": "音调地图模式",
+      "Description": "选择用于将HDR值转换为可显示颜色范围的色调映射算法。",
+      "Type": "IntField",
+      "Enum": "TONE_MAP_MODE",
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - ToneMap-Contrast",
+      "Name": "对比",
+      "Description": "在色调映射后调整整体图像对比度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - ToneMap-ReinhardContrast",
+      "Name": "莱因哈德对比度",
+      "Description": "专门为莱因哈德色调映射操作符控制对比度调整。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - ToneMap-ReinhardWhiteBalance",
+      "Name": "莱因哈德白平衡",
+      "Description": "定义了在Reinhard色调映射中用于控制高光压缩的白色点。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - ToneMap-Enable AutoExposure",
+      "Name": "启用自动曝光。",
+      "Description": "基于随时间变化的场景亮度进行自动曝光调整。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "GS Presents - ToneMap-AutoExposure LightAdapt Speed",
+      "Name": "自动曝光：光线适应速度",
+      "Description": "控制曝光适应明亮场景的速度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - ToneMap-AutoExposure DarkAdapt Speed",
+      "Name": "自动曝光：暗适应速度",
+      "Description": "控制曝光适应暗场景的速度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - ToneMap-AutoExposure Middle Gray",
+      "Name": "自动曝光：中间灰色",
+      "Description": "定义用于曝光计算的被认为是中性灰色的参考亮度水平。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - ToneMap-AutoExposure Center Weight",
+      "Name": "自动曝光：居中权重",
+      "Description": "权重曝光计算朝向屏幕中心。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - ToneMap-AutoExposure Adaption Max",
+      "Name": "自动曝光：最大适应度",
+      "Description": "自动曝光调整的上限，以防止过度曝光。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - ToneMap-AutoExposure Adaption Min",
+      "Name": "自动曝光：最小适应度",
+      "Description": "防止曝光不足的自动曝光调整下限。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - ToneMap-FreezeAdaptionFade",
+      "Name": "冻结适应淡出",
+      "Description": "控制冻结或锁定时曝光适应是否平滑过渡。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "GS Presents - Chromatic Aberration Enable",
+      "Name": "启用色差。",
+      "Description": "在图像边缘启用基于镜头的颜色分离，以产生风格化的光学效果。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "GS Presents - ToneLateralDispersion[0]",
+      "Name": "音调横向扩散：0",
+      "Description": "控制用于色度横向色散的第一个通道偏移。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - ToneLateralDispersion[1]",
+      "Name": "音调横向扩散：1",
+      "Description": "控制用于色度横向色散的第二个通道偏移。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - Vignetting Power",
+      "Name": "渐变效果",
+      "Description": "控制屏幕边缘的暗化强度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - Vignetting Range",
+      "Name": "渐变范围",
+      "Description": "定义了从中心开始渐变模糊影响图像的程度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - Vignetting Shape",
+      "Name": "渐变形状",
+      "Description": "控制渐变效果的形状（圆形、椭圆形等）。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - Vignetting Fov Dependence",
+      "Name": "景深与视口依赖性",
+      "Description": "根据相机视野调整渐变强度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - ColorH",
+      "Name": "色彩分级：色调",
+      "Description": "改变最终图像的颜色调色整体色调。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - ColorS",
+      "Name": "色彩分级：饱和度",
+      "Description": "调整最终分级图像中颜色的强度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Tone Map Color Grading ColorShift",
+      "Name": "色彩分级：移动",
+      "Description": "偏移颜色通道以实现风格化的渐变或色调效果。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Tone Map Color Grading ColorScale",
+      "Name": "色彩分级：比例",
+      "Description": "单独调整颜色通道以实现精细的颜色调色控制。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - ColorV",
+      "Name": "色彩分级：价值",
+      "Description": "调整颜色分级过程中的整体亮度/值组件。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - Contrast",
+      "Name": "最终对比",
+      "Description": "在色调映射和色彩分级之后进行了最终对比度调整。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    }
+  ]
+}

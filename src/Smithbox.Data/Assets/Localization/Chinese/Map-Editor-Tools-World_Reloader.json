@@ -1,0 +1,36 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_WorldReloader_Header",
+      "Text": "世界重载器"
+    },
+    {
+      "Key": "MAP_ToolWindow_View_Toggle_World_Reloader",
+      "Text": "世界重载器"
+    },
+    {
+      "Key": "MAP_WorldReloader_Description",
+      "Text": "从存档重新加载正在运行游戏中的世界，无需返回标题界面。请先保存地图：游戏会从游戏文件加载地图。"
+    },
+    {
+      "Key": "MAP_WorldReloader_Game_Header",
+      "Text": "游戏"
+    },
+    {
+      "Key": "MAP_WorldReloader_Game_Header_TT",
+      "Text": "与运行游戏的连接。它与材质编辑器的Reloader工具和文本编辑器的工具共享。"
+    },
+    {
+      "Key": "MAP_WorldReloader_World_Header_TT",
+      "Text": "保存后，再重新加载同一个存档。重新加载世界时会从游戏文件中读取地图。"
+    },
+    {
+      "Key": "MAP_WorldReloader_World_Header_No_Save_TT",
+      "Text": "不先保存，直接重新加载游戏的上次存档。重新加载世界会从游戏文件读取地图。"
+    },
+    {
+      "Key": "MAP_WorldReloader_Busy",
+      "Text": "游戏链接正被另一个工具占用：可能是材质或文本重新加载，或者正在退出。"
+    }
+  ]
+}

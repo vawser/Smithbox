@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "GOODS_USE_ANIM"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "道具使用动画"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Consume Item"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "消耗道具"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Weapon Grease"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "武器油脂"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Throw Kukri"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "投掷弯刀"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Throw Pot #1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "投掷壶 #1"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Telescope"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "望远镜"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Soap"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "肥皂"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Memory of Grace"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "赐福记忆"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Drop Item"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "丢弃道具"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Finger"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "手指"
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "Crush Rune"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "捏碎卢恩"
         }
       ]
     },
@@ -103,6 +147,10 @@
         {
           "Language": "English",
           "Text": "Flask of Crimson Tears"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "红露滴圣杯瓶"
         }
       ]
     },
@@ -112,12 +160,20 @@
         {
           "Language": "English",
           "Text": "Needs Head Armor Removed"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "需要移除头部护甲"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Can only be used with no head armor equipped."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "只能在没有头部护甲装备的情况下使用。"
         }
       ]
     },
@@ -127,12 +183,20 @@
         {
           "Language": "English",
           "Text": "Transformation (Needs All Armor Removed)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "变形（需要移除所有护甲）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Can only be used with no armor equipped."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "只能在没有装备护甲的情况下使用。"
         }
       ]
     },
@@ -142,6 +206,10 @@
         {
           "Language": "English",
           "Text": "Unknown (Used in Retail)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知 (正式版中使用)"
         }
       ]
     },
@@ -151,6 +219,10 @@
         {
           "Language": "English",
           "Text": "Unknown (Used in Retail)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知 (正式版中使用)"
         }
       ]
     },
@@ -160,6 +232,10 @@
         {
           "Language": "English",
           "Text": "Unknown (Used in Retail)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知 (正式版中使用)"
         }
       ]
     },
@@ -169,6 +245,10 @@
         {
           "Language": "English",
           "Text": "Quick Weapon Grease"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "快速武器油脂"
         }
       ]
     },
@@ -178,6 +258,10 @@
         {
           "Language": "English",
           "Text": "Throw Dart"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "投掷飞镖"
         }
       ]
     },
@@ -187,6 +271,10 @@
         {
           "Language": "English",
           "Text": "Unknown (Used in Retail)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知 (正式版中使用)"
         }
       ]
     },
@@ -196,6 +284,10 @@
         {
           "Language": "English",
           "Text": "Flask of Cerulean Tears"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "蓝露滴圣杯瓶"
         }
       ]
     },
@@ -205,6 +297,10 @@
         {
           "Language": "English",
           "Text": "Throw Pot Backwards"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "向后投掷壶"
         }
       ]
     },
@@ -214,6 +310,10 @@
         {
           "Language": "English",
           "Text": "Unknown (Used in Retail)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知 (正式版中使用)"
         }
       ]
     },
@@ -223,6 +323,10 @@
         {
           "Language": "English",
           "Text": "Unknown (Used in Retail)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知 (正式版中使用)"
         }
       ]
     },
@@ -232,12 +336,20 @@
         {
           "Language": "English",
           "Text": "Needs Head Armor Removed (Variant)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "需要移除头部护甲（变体）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Can only be used with no head armor equipped."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "只能在没有头部护甲装备的情况下使用。"
         }
       ]
     },
@@ -247,12 +359,20 @@
         {
           "Language": "English",
           "Text": "Transformation (Variant, Needs All Armor Removed)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "变形（变体，需要移除所有护甲）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Can only be used with no armor equipped."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "只能在没有装备护甲的情况下使用。"
         }
       ]
     },
@@ -262,6 +382,10 @@
         {
           "Language": "English",
           "Text": "Consume Flesh"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "消耗肉块"
         }
       ]
     },
@@ -271,6 +395,10 @@
         {
           "Language": "English",
           "Text": "Lantern"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "携带照明灯"
         }
       ]
     },
@@ -280,6 +408,10 @@
         {
           "Language": "English",
           "Text": "Flask of Wondrous Physick"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "灵药圣杯瓶"
         }
       ]
     },
@@ -289,6 +421,10 @@
         {
           "Language": "English",
           "Text": "Prattling Pate"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "拟声石板"
         }
       ]
     },
@@ -298,6 +434,10 @@
         {
           "Language": "English",
           "Text": "Spectral Steed Whistle"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "灵马哨笛"
         }
       ]
     },
@@ -307,6 +447,10 @@
         {
           "Language": "English",
           "Text": "Spirit Summon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "骨灰召唤"
         }
       ]
     },
@@ -316,6 +460,10 @@
         {
           "Language": "English",
           "Text": "Finger Remedy"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "手指药"
         }
       ]
     },
@@ -325,6 +473,10 @@
         {
           "Language": "English",
           "Text": "Finger Severer"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "断指刀"
         }
       ]
     },
@@ -334,6 +486,10 @@
         {
           "Language": "English",
           "Text": "Taunter's Tongue"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "嘲弄者舌头"
         }
       ]
     },
@@ -343,6 +499,10 @@
         {
           "Language": "English",
           "Text": "Lucent Baldachin's Blessing"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "透光床帘恩泽"
         }
       ]
     },
@@ -352,6 +512,10 @@
         {
           "Language": "English",
           "Text": "Copher Ring"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "科菲尔戒指"
         }
       ]
     },
@@ -361,6 +525,10 @@
         {
           "Language": "English",
           "Text": "Effigy"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "雕像"
         }
       ]
     },
@@ -370,6 +538,10 @@
         {
           "Language": "English",
           "Text": "Throw Pot #2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "投掷壶 #2"
         }
       ]
     },
@@ -379,6 +551,10 @@
         {
           "Language": "English",
           "Text": "Miquella's Needle"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "米凯拉的针"
         }
       ]
     },
@@ -388,6 +564,10 @@
         {
           "Language": "English",
           "Text": "Baldachin's Blessing"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "床帘恩泽"
         }
       ]
     },
@@ -397,6 +577,10 @@
         {
           "Language": "English",
           "Text": "Unknown (Used in Retail)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知 (正式版中使用)"
         }
       ]
     },
@@ -406,6 +590,10 @@
         {
           "Language": "English",
           "Text": "Unknown (Used in Retail)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知 (正式版中使用)"
         }
       ]
     },
@@ -415,6 +603,10 @@
         {
           "Language": "English",
           "Text": "Unknown (Used in Retail)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知 (正式版中使用)"
         }
       ]
     },
@@ -424,6 +616,10 @@
         {
           "Language": "English",
           "Text": "Unknown (Used in Retail)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知 (正式版中使用)"
         }
       ]
     },
@@ -433,6 +629,10 @@
         {
           "Language": "English",
           "Text": "Shield Grease"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "坚盾油脂"
         }
       ]
     },
@@ -442,6 +642,10 @@
         {
           "Language": "English",
           "Text": "Wraith Calling Bell"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "召咒魂铃"
         }
       ]
     },
@@ -451,6 +655,10 @@
         {
           "Language": "English",
           "Text": "Mimic's Veil"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "拟态面纱"
         }
       ]
     },
@@ -460,6 +668,10 @@
         {
           "Language": "English",
           "Text": "Scriptstone"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "絮语石"
         }
       ]
     },
@@ -469,6 +681,10 @@
         {
           "Language": "English",
           "Text": "Ancestral Infant's Head"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "稚幼祖灵头部"
         }
       ]
     },
@@ -478,6 +694,10 @@
         {
           "Language": "English",
           "Text": "Raisin"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "葡萄干"
         }
       ]
     },
@@ -487,6 +707,10 @@
         {
           "Language": "English",
           "Text": "Glintstone Scrap"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "崩裂辉石"
         }
       ]
     },
@@ -496,6 +720,10 @@
         {
           "Language": "English",
           "Text": "Gravity Stone Chunk"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "块状重力石"
         }
       ]
     },
@@ -505,6 +733,10 @@
         {
           "Language": "English",
           "Text": "Gravity Stone Fan"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "扇形重力石"
         }
       ]
     },
@@ -514,6 +746,10 @@
         {
           "Language": "English",
           "Text": "Miranda's Prayer"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "米兰达的祈祷"
         }
       ]
     },
@@ -523,6 +759,10 @@
         {
           "Language": "English",
           "Text": "Bewitching Branch"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "魅惑树枝"
         }
       ]
     },
@@ -532,6 +772,10 @@
         {
           "Language": "English",
           "Text": "Blasphemous Claw"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "亵渎兽爪"
         }
       ]
     },
@@ -541,6 +785,10 @@
         {
           "Language": "English",
           "Text": "Omen Bairn"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "恶兆幼子像"
         }
       ]
     },
@@ -550,6 +798,10 @@
         {
           "Language": "English",
           "Text": "Shackle"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "枷锁"
         }
       ]
     },
@@ -559,6 +811,10 @@
         {
           "Language": "English",
           "Text": "Rune Arc"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "卢恩弯弧"
         }
       ]
     },
@@ -568,6 +824,10 @@
         {
           "Language": "English",
           "Text": "Soft Cotton"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "柔软棉花"
         }
       ]
     },
@@ -577,6 +837,10 @@
         {
           "Language": "English",
           "Text": "Hefty Pot"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "重型壶"
         }
       ]
     },
@@ -586,6 +850,10 @@
         {
           "Language": "English",
           "Text": "Unknown (Used in Retail)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知 (正式版中使用)"
         }
       ]
     },
@@ -595,6 +863,10 @@
         {
           "Language": "English",
           "Text": "Unknown (Used in Retail)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知 (正式版中使用)"
         }
       ]
     },
@@ -604,6 +876,10 @@
         {
           "Language": "English",
           "Text": "Spark Aromatic"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "火花香"
         }
       ]
     },
@@ -613,6 +889,10 @@
         {
           "Language": "English",
           "Text": "Uplifting Aromatic"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "振奋香"
         }
       ]
     },
@@ -622,6 +902,10 @@
         {
           "Language": "English",
           "Text": "Phnatom Great Rune"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "幻影大卢恩"
         }
       ]
     },
@@ -631,6 +915,10 @@
         {
           "Language": "English",
           "Text": "Bloodboil Aromatic"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "狂热香药"
         }
       ]
     },
@@ -640,6 +928,10 @@
         {
           "Language": "English",
           "Text": "Spraymist"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "喷雾"
         }
       ]
     },
@@ -649,6 +941,10 @@
         {
           "Language": "English",
           "Text": "Unknown (Used in Retail)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知 (正式版中使用)"
         }
       ]
     },
@@ -658,6 +954,10 @@
         {
           "Language": "English",
           "Text": "Unknown (Used in Retail)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知 (正式版中使用)"
         }
       ]
     }

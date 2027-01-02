@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "Condition"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "条件"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "0: Unconditional"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "0:无条件"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "1: OnGround"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "1:地面"
         }
       ]
     }

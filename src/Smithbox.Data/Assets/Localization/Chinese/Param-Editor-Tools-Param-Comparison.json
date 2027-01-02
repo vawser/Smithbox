@@ -1,0 +1,316 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_Comparison_Header",
+      "Text": "数据比较"
+    },
+    {
+      "Key": "PARAM_Comparison_Tab_Report",
+      "Text": "比较报告"
+    },
+    {
+      "Key": "PARAM_Comparison_Tab_Param_Compare",
+      "Text": "参数比较"
+    },
+    {
+      "Key": "PARAM_Comparison_Header_Loaded_Projects",
+      "Text": "已加载项目"
+    },
+    {
+      "Key": "PARAM_Comparison_Header_Loaded_Projects_TT",
+      "Text": "这些项目已加载并显示在比较列中。"
+    },
+    {
+      "Key": "PARAM_Comparison_Project_Context_Unload",
+      "Text": "卸载"
+    },
+    {
+      "Key": "PARAM_Comparison_Header_Available_Projects",
+      "Text": "可用项目"
+    },
+    {
+      "Key": "PARAM_Comparison_Header_Available_Projects_TT",
+      "Text": "这些项目可以加载出来进行比较。"
+    },
+    {
+      "Key": "PARAM_Comparison_Header_Options",
+      "Text": "选项"
+    },
+    {
+      "Key": "PARAM_Comparison_Header_Options_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_Comparison_Checkbox_Primary_Row_Name_Import",
+      "Text": "生成报告时为主库导入行名称"
+    },
+    {
+      "Key": "PARAM_Comparison_Checkbox_Comparison_Row_Name_Import",
+      "Text": "生成报告时为比较库导入行名称"
+    },
+    {
+      "Key": "PARAM_Comparison_Header_Actions",
+      "Text": "操作"
+    },
+    {
+      "Key": "PARAM_Comparison_Header_Actions_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_Comparison_Action_Clear_All",
+      "Text": "全部清除"
+    },
+    {
+      "Key": "PARAM_Comparison_Action_Clear_All_TT",
+      "Text": "清除所有参数比较。"
+    },
+    {
+      "Key": "PARAM_Comparison_Tab_Row_Compare",
+      "Text": "行比较"
+    },
+    {
+      "Key": "PARAM_Comparison_Header_Current_Row_Compare",
+      "Text": "当前行比较"
+    },
+    {
+      "Key": "PARAM_Comparison_Header_Current_Row_Compare_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_Comparison_No_Row_Compare",
+      "Text": "未设置行比较目标。"
+    },
+    {
+      "Key": "PARAM_Comparison_Action_Clear_Row_Compare",
+      "Text": "清除"
+    },
+    {
+      "Key": "PARAM_Comparison_Action_Clear_Row_Compare_TT",
+      "Text": "清除行比较目标。"
+    },
+    {
+      "Key": "PARAM_Comparison_Tab_Field_Compare",
+      "Text": "字段比较"
+    },
+    {
+      "Key": "PARAM_Comparison_Header_Current_Field_Compare",
+      "Text": "当前字段比较"
+    },
+    {
+      "Key": "PARAM_Comparison_Header_Current_Field_Compare_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_Comparison_No_Field_Compare",
+      "Text": "未设置字段比较目标。"
+    },
+    {
+      "Key": "PARAM_Comparison_Action_Clear_Field_Compare",
+      "Text": "清除"
+    },
+    {
+      "Key": "PARAM_Comparison_Action_Clear_Field_Compare_TT",
+      "Text": "清除字段对比目标。"
+    },
+    {
+      "Key": "PARAM_Comparison_Menu_Header_Report",
+      "Text": "比较报告"
+    },
+    {
+      "Key": "PARAM_Comparison_Menu_View_Report",
+      "Text": "查看"
+    },
+    {
+      "Key": "PARAM_Comparison_Menu_View_Report_TT",
+      "Text": "查看当前项目参数与原始参数之间的差异文本报告。"
+    },
+    {
+      "Key": "PARAM_Comparison_Menu_Header_Param_Compare",
+      "Text": "参数比较"
+    },
+    {
+      "Key": "PARAM_Comparison_Menu_Header_Select_Project",
+      "Text": "选择用于参数比较的项目"
+    },
+    {
+      "Key": "PARAM_Comparison_Menu_Header_Clear_Param_Compare",
+      "Text": "清除特定参数比较"
+    },
+    {
+      "Key": "PARAM_Comparison_Menu_Clear_All",
+      "Text": "全部清除"
+    },
+    {
+      "Key": "PARAM_Comparison_Menu_Clear_All_TT",
+      "Text": "卸载所有比较参数库。"
+    },
+    {
+      "Key": "PARAM_Comparison_Menu_Header_Row_Compare",
+      "Text": "行比较"
+    },
+    {
+      "Key": "PARAM_Comparison_Menu_Clear_Row_Compare",
+      "Text": "清除"
+    },
+    {
+      "Key": "PARAM_Comparison_Menu_Clear_Row_Compare_TT",
+      "Text": "清除行比较目标。"
+    },
+    {
+      "Key": "PARAM_Comparison_Menu_Header_Field_Compare",
+      "Text": "字段比较"
+    },
+    {
+      "Key": "PARAM_Comparison_Menu_Clear_Field_Compare",
+      "Text": "清除"
+    },
+    {
+      "Key": "PARAM_Comparison_Menu_Clear_Field_Compare_TT",
+      "Text": "清除字段对比目标。"
+    },
+    {
+      "Key": "PARAM_Comparison_Report_Hint",
+      "Text": "# [{0}] 与 [{1}] 比较_x000D_\n# 字段值格式如下：[来自 {0} 的值] -> [来自 {1} 的值]"
+    },
+    {
+      "Key": "PARAM_Comparison_Report_Missing_Param_Key",
+      "Text": "{0} 在 [{1}] 中不存在。"
+    },
+    {
+      "Key": "PARAM_Comparison_Report_Missing_Row_ID",
+      "Text": "{0} 在 [{1}] 中不存在。"
+    },
+    {
+      "Key": "PARAM_Comparison_Report_Missing_Row_ID_With_Name",
+      "Text": "  {0} ({1}) 不存在于 [{2}]。"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Header",
+      "Text": "比较报告"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Primary_Bank_Version",
+      "Text": "主库 - 参数版本：{0}"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Comparison_Bank_Version",
+      "Text": "比较库 - 参数版本：{0}"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Comparison_Bank_No_Load",
+      "Text": "比较库 - 未加载比较库。"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Header_Project_to_Compare",
+      "Text": "要比较的项目："
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Header_Project_to_Compare_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Vanilla_Select",
+      "Text": "原版"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Header_Options",
+      "Text": "选项"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Header_Options_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Header_Targeted_Params",
+      "Text": "目标参数"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Header_Targeted_Params_TT",
+      "Text": "需要包含在比较报告中的参数。留空则包含所有参数。"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Param_Target_Add_TT",
+      "Text": "添加参数目标输入行。"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Param_Target_Remove_TT",
+      "Text": "移除最后添加的参数目标输入行。"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Param_Target_Reset",
+      "Text": "重置"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Param_Target_Reset_TT",
+      "Text": "重置参数目标输入行。"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Param_to_Include_TT",
+      "Text": "要包含的目标参数。"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Header_Action",
+      "Text": "操作"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Header_Action_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Action_Generate_Report",
+      "Text": "生成报告"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Action_Generate_Report_TT",
+      "Text": "生成参数比较报告。"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Action_Copy_Report",
+      "Text": "复制报告"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Action_Copy_Report_TT",
+      "Text": "将参数比较报告复制到剪贴板。"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Action_Close_Report",
+      "Text": "关闭报告"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Action_Close_Report_TT",
+      "Text": "关闭参数比较报告菜单。"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Header_Report",
+      "Text": "报告"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Header_Report_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Generating_Report",
+      "Text": "正在生成报告..."
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Current_Param",
+      "Text": "当前参数：{0}"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Task_Generate_PASS",
+      "Text": "生成了比较报告。"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Task_Generate_FAIL",
+      "Text": "生成比较报告失败。"
+    },
+    {
+      "Key": "PARAM_ComparisonReport_Modal_Name",
+      "Text": "参数比较报告"
+    }
+  ]
+}

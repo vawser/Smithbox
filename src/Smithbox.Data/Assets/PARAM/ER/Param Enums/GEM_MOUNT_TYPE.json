@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "GEM_MOUNT_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "宝石镶嵌类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None (No Ash of War)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无（没有《艾尔登法环》的灰烬）"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Mountable, Not Changeable"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "可安装，不可更改"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Allow Change"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "允许更改"
         }
       ]
     }

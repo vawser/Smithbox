@@ -1,0 +1,356 @@
+{
+  "Entries": [
+    {
+      "Key": "TEXT_Tools_View_Fmg_Reloader",
+      "Text": "FMG 重装程序"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Send_On_Save_Skipped_Unsaved",
+      "Text": "保存时发送：{0} 个 FMG 因保存失败而未发送到游戏。请查看上方的保存错误。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Header",
+      "Text": "重新装填器"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Game_Not_Supported",
+      "Text": "FMG重装程序适用于艾尔登法环、黑夜君临、装甲核心VI、只狼、黑暗之魂III、黑暗之魂II（两个版本）、黑暗之魂：受死版以及黑暗之魂：重制版。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Hint",
+      "Text": "连接到正在运行的游戏，并用此编辑器的副本替换其文本（FMG文件），以便在不重启的情况下测试文本编辑。游戏必须在禁用EAC的情况下离线运行。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Game_Header",
+      "Text": "游戏"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Game_Header_TT",
+      "Text": "与运行游戏的连接。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_State_Version",
+      "Text": "找不到游戏的文本功能({0})。此游戏版本可能不受支持。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_State_Not_Loaded",
+      "Text": "游戏尚未加载其文本。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_State_Read_Failed",
+      "Text": "无法读取游戏文本：{0}"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Language",
+      "Text": "游戏语言：{0}"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Kept",
+      "Text": "本次游戏中替换的文本保留在游戏中：{0} KB。游戏关闭后将被释放。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Auto_Refresh",
+      "Text": "自动刷新"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Auto_Refresh_TT",
+      "Text": "显示此工具时，每 {0} 秒读取一次游戏的语言和文本文件。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Refresh",
+      "Text": "刷新"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Refresh_TT",
+      "Text": "连接到游戏，或重新阅读其文本文件。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Detach",
+      "Text": "断开"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Detach_TT",
+      "Text": "断开与游戏的连接并关闭自动刷新。已发送的文本会保留在游戏中。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Reload_Header",
+      "Text": "重新加载"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Reload_Header_TT",
+      "Text": "将选定的FMG或其整个容器发送给游戏，包括未保存的编辑内容。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_No_Selection",
+      "Text": "选择一个FMG以便在游戏中重新加载它。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Selected",
+      "Text": "已选择：{0}"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Reload_Running",
+      "Text": "正在重新加载..."
+    },
+    {
+      "Key": "TEXT_FmgReloader_Reload_Fmg",
+      "Text": "在游戏中重新加载FMG"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Reload_Fmg_TT",
+      "Text": "将游戏中的这个FMG替换为编辑器的副本，包括未保存的编辑内容。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Reload_Container",
+      "Text": "游戏中的重新装弹容器"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Reload_Container_TT",
+      "Text": "替换游戏所持有的所选容器中的每个 FMG。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Problem_Not_Resident",
+      "Text": "游戏无法加载 {0}。它只读取：{1}。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Problem_Language",
+      "Text": "这个容器是{0}，但游戏运行在{1}。请选择{1}容器。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Problem_Loaded_Instead",
+      "Text": "游戏加载了{1}，而不是{0}（黑暗之魂III根据DLC所有权来选择这些）。请选择{1}。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Problem_Not_Matched",
+      "Text": "游戏的 FMG 与 {0} 不匹配：其 FMG ID 并非游戏已加载的 ID。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Problem_No_Slot",
+      "Text": "游戏中没有ID为{0}的FMG，因此无法读取它。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Reload_Note",
+      "Text": "当游戏再次查询时，屏幕上的文本会发生变化：重新打开菜单，再次与角色交谈，或再次拾起物品。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Modified_Header",
+      "Text": "已修改"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Modified_Header_TT",
+      "Text": "自上次保存以来编辑过的 FMG，位于游戏读取的容器中。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Modified_Count",
+      "Text": "在{1}容器中修改了{0}个FMG(s)。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Modified_Reload",
+      "Text": "游戏中重新加载已修改"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Modified_Reload_TT",
+      "Text": "发送游戏读取的所有修改后的FMG。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Send_On_Save",
+      "Text": "保存时发送"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Send_On_Save_TT",
+      "Text": "连接时，手动保存也会将它修改的FMG发送到游戏中。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_List_Not_Attached",
+      "Text": "先连接到游戏。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Reload_Busy",
+      "Text": "[文本编辑器] 正在执行重新加载操作。{0} FMG(s) 尚未发送。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Reload_Many_Name",
+      "Text": "{0} 个 FMG"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Reload_Many_Done",
+      "Text": "重新加载了{0}辆{1}辆重型战斗机。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Reload_Many_Not_Found",
+      "Text": "游戏中不存在：{0}。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Reload_Many_Failed",
+      "Text": "{0} 失败。查看日志。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Reload_Done",
+      "Text": "已在游戏中重新加载 {0}。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Reload_Bad_Format",
+      "Text": "{0} 不是 {1} 小端字节序的 FMG版本，因此未被发送。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Reload_Different_Fmg",
+      "Text": "{0}：游戏的FMG {1}涵盖了入口ID {2}，这些ID与这个FMG的{3}不重叠。它包含的是不同的FMG，因此没有进行任何更改。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Reload_Out_Of_Range",
+      "Text": "{0}：ID {1} 位于游戏的 {2} FMG 插槽之外。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Reload_Not_Found",
+      "Text": "{0}：游戏中没有 ID 为 {1} 的 FMG。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Reload_Bad_Slot",
+      "Text": "{0}：游戏的FMG {1}看起来不像是FMG，因此没有进行任何更改。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Reload_No_Allocator",
+      "Text": "找不到游戏的文本分配器，因此没有进行任何更改。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Reload_Alloc_Failed",
+      "Text": "在游戏过程中无法分配内存，因此没有任何更改。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Reload_Game_Alloc_Failed",
+      "Text": "游戏无法为文本分配 {0} 字节，因此未做任何更改。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Reload_Thread_Failed",
+      "Text": "在游戏中无法开始重新加载（错误 {0}）。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Reload_Timeout",
+      "Text": "游戏在10秒内未完成重新加载。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Reload_Check_Failed",
+      "Text": "{0}：游戏重装后副本不匹配。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Write_Failed",
+      "Text": "[文本编辑器] 无法为 FMG 重载器写入 {0}。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_History_Header",
+      "Text": "历史记录"
+    },
+    {
+      "Key": "TEXT_FmgReloader_History_Header_TT",
+      "Text": "发送此会话的FMG，最新的优先。点击一个进行选择；发送则重新发送编辑器的当前副本。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_History_Empty",
+      "Text": "尚未发送任何内容。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_History_Column_Sent",
+      "Text": "已发送"
+    },
+    {
+      "Key": "TEXT_FmgReloader_History_Row_TT",
+      "Text": "来自：{0}\n结果：{1}"
+    },
+    {
+      "Key": "TEXT_FmgReloader_History_Send",
+      "Text": "发送"
+    },
+    {
+      "Key": "TEXT_FmgReloader_History_Send_TT",
+      "Text": "重新发送编辑器当前版本的这个FMG。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_History_Clear",
+      "Text": "清除历史记录"
+    },
+    {
+      "Key": "TEXT_FmgReloader_History_Clear_TT",
+      "Text": "清除历史记录。游戏会保留已发送的文本。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Source_Selected",
+      "Text": "已选中"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Source_Container",
+      "Text": "容器"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Source_Modified",
+      "Text": "已修改"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Source_Save",
+      "Text": "保存"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Source_History",
+      "Text": "历史记录"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Game_Fmgs_Header",
+      "Text": "游戏功能模块"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Game_Fmgs_Header_TT",
+      "Text": "游戏中持有的FMG，按绑定器ID分类，以游戏中该项目的容器名称命名。点击其中一个进行选择。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Game_Fmgs_Count",
+      "Text": "游戏中有 {0} 个 FMG，本次会话已替换 {1} 个。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Filter_Hint",
+      "Text": "按名称或ID筛选"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Filter_TT",
+      "Text": "显示名称或ID包含此文本的FMG。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Column_Id",
+      "Text": "ID"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Column_Fmg",
+      "Text": "FMG"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Column_Strings",
+      "Text": "字符串"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Column_State",
+      "Text": "状态"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Not_In_Project",
+      "Text": "（未包含在本项目的容器内）"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Row_Modified_TT",
+      "Text": "自上次保存以来已在编辑器中修改。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_State_Replaced",
+      "Text": "已发送"
+    },
+    {
+      "Key": "TEXT_FmgReloader_State_Modified",
+      "Text": "已修改"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Problem_Text_Not_Sendable",
+      "Text": "FMG重装程序无法发送{0}：游戏未将其与其他文本一起保存。"
+    },
+    {
+      "Key": "TEXT_FmgReloader_Problem_Text_Not_Loaded",
+      "Text": "游戏目前未加载 {0}。地图文本仅在其对应的地图上加载，标题屏幕文本仅在标题屏幕上加载。"
+    }
+  ]
+}

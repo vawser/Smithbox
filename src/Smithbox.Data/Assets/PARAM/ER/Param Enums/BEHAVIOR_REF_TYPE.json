@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "BEHAVIOR_REF_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "行为参考类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "攻击"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Bullet"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "子弹"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "SpEffect"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "特殊效果"
         }
       ]
     }

@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "CS_MOUSE_KEY"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "CS鼠标按键"
     }
   ],
   "Options": []

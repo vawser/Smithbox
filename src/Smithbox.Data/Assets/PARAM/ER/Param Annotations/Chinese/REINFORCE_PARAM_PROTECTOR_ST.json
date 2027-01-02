@@ -1,0 +1,103 @@
+{
+  "Param": "REINFORCE_PARAM_PROTECTOR_ST",
+  "Type": "REINFORCE_PARAM_PROTECTOR_ST",
+  "Name": "REINFORCE_PARAM_PROTECTOR_ST",
+  "Description": "定义了护甲强化。护甲部件使用强化行ID加上其ID的最后两位数字，其防御力和抗性会乘以该行的比率。在《艾尔登法环》中护甲无法升级：每个原版护甲都使用行0，其比率均为1。保留该行：如果没有强化行，护甲仍然提供防御力，但不提供状态抗性。",
+  "Fields": [
+    {
+      "Field": "physicsDefRate",
+      "Name": "防御力%：物理",
+      "Description": "护甲物理防御的倍增效果。护甲自身的打击、切割和穿刺加成仍然生效。"
+    },
+    {
+      "Field": "magicDefRate",
+      "Name": "防御力%：魔力",
+      "Description": "护甲魔法防御的倍增因子。"
+    },
+    {
+      "Field": "fireDefRate",
+      "Name": "防御力%：火",
+      "Description": "护甲火防御的倍增效果。"
+    },
+    {
+      "Field": "thunderDefRate",
+      "Name": "防御力%：雷",
+      "Description": "护甲防雷防御的倍增效果。游戏还将其用于护甲的神圣防御（防御百分比：神圣防御不计算）。"
+    },
+    {
+      "Field": "slashDefRate",
+      "Name": "防御百分比：切割",
+      "Description": "游戏中似乎未使用：护甲的斩击加成不会随强化等级增加而变化。原版：始终为1。"
+    },
+    {
+      "Field": "blowDefRate",
+      "Name": "防御百分比：攻击",
+      "Description": "游戏中似乎未使用：护甲的攻击加成不会随强化等级增加而变化。原版：始终为1。"
+    },
+    {
+      "Field": "thrustDefRate",
+      "Name": "防御百分比：刺击",
+      "Description": "游戏中似乎未使用：护甲的穿刺加成不会随强化等级增加而变化。原版：始终为1。"
+    },
+    {
+      "Field": "resistPoisonRate",
+      "Name": "异常状态抗性%：中毒",
+      "Description": "护甲抗毒能力提升倍数。"
+    },
+    {
+      "Field": "resistDiseaseRate",
+      "Name": "异常状态抗性%：猩红腐败",
+      "Description": "护甲对猩红腐烂的抵抗能力增加。"
+    },
+    {
+      "Field": "resistBloodRate",
+      "Name": "异常状态抗性%：出血",
+      "Description": "装甲对血液流失的抵抗能力增加。"
+    },
+    {
+      "Field": "resistCurseRate",
+      "Name": "异常状态抗性%：死亡咒死",
+      "Description": "装甲对死亡枯萎的抵抗力增加倍数。"
+    },
+    {
+      "Field": "residentSpEffectId1",
+      "Name": "被动 SpEffect ID [1] 偏移量",
+      "Description": "已添加到护甲的“Resident SpEffect”ID中[1]。原版：始终为0。"
+    },
+    {
+      "Field": "residentSpEffectId2",
+      "Name": "被动 SpEffect ID [2] 偏移量",
+      "Description": "已添加到护甲的“Resident SpEffect”ID中[2]。原版：始终为0。"
+    },
+    {
+      "Field": "residentSpEffectId3",
+      "Name": "被动 SpEffect ID [3] 偏移量",
+      "Description": "已添加到护甲的“Resident SpEffect”ID中[3]。原版：始终为0。"
+    },
+    {
+      "Field": "materialSetId",
+      "Name": "强化材料套装偏移量",
+      "Description": "在《艾尔登法环》中似乎未使用：在游戏中无法强化护甲。"
+    },
+    {
+      "Field": "darkDefRate",
+      "Name": "防御力%：圣",
+      "Description": "游戏中似乎未使用：神圣防御力乘以防御百分比：改为闪电力。原版：始终为1。"
+    },
+    {
+      "Field": "resistFreezeRate",
+      "Name": "异常状态抗性%：冻伤",
+      "Description": "装甲对霜冻抗性提升倍数。原版：始终为1。"
+    },
+    {
+      "Field": "resistSleepRate",
+      "Name": "异常状态抗性%：睡眠",
+      "Description": "护甲睡眠抵抗力的倍增系数。原版：始终为1。"
+    },
+    {
+      "Field": "resistMadnessRate",
+      "Name": "异常状态抗性%：发狂",
+      "Description": "护甲的抗狂热能力提升倍数。原版：始终为1。"
+    }
+  ]
+}

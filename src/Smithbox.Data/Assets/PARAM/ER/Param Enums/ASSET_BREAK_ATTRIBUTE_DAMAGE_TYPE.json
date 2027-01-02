@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ASSET_BREAK_ATTRIBUTE_DAMAGE_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "资产破坏属性伤害类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Never"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "永不"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Any Break"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "任何中断"
         }
       ]
     },
@@ -31,12 +43,20 @@
         {
           "Language": "English",
           "Text": "Last Hit Type A"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "最后命中类型A"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Only when the last hit was of one specific type (not identified)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "只有当最后一次攻击是特定类型时（未识别）。"
         }
       ]
     },
@@ -46,12 +66,20 @@
         {
           "Language": "English",
           "Text": "Last Hit Type B"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "最后命中类型B"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Only when the last hit was of one specific type (not identified)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "只有当最后一次攻击是特定类型时（未识别）。"
         }
       ]
     },
@@ -61,12 +89,20 @@
         {
           "Language": "English",
           "Text": "Last Hit Type C"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "最后命中类型 C"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Only when the last hit was of one specific type (not identified)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "只有当最后一次攻击是特定类型时（未识别）。"
         }
       ]
     },
@@ -76,12 +112,20 @@
         {
           "Language": "English",
           "Text": "Last Hit Type D"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "最后命中类型D"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Only when the last hit was of one specific type (not identified)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "只有当最后一次攻击是特定类型时（未识别）。"
         }
       ]
     }

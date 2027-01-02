@@ -1,10 +1,14 @@
 {
   "Key": "Sound",
   "DisplayNames": [
-      {
-        "Language": "English",
-        "Name": "Sound"
-      }
+    {
+      "Language": "English",
+      "Name": "Sound"
+    },
+    {
+      "Language": "Chinese",
+      "Name": "音效"
+    }
   ],
   "Params": [
     "WwiseValueToStrParam_BgmBossChrIdConv",

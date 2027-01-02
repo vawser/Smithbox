@@ -41,6 +41,22 @@
       "Text": "纹理查看器"
     },
     {
+      "Key": "INPUT_CATEGORY_Havok_Editor",
+      "Text": "Havok 编辑器"
+    },
+    {
+      "Key": "INPUT_CATEGORY_Projectile_Editor",
+      "Text": "投射物编辑器"
+    },
+    {
+      "Key": "INPUT_CATEGORY_Animation_Editor",
+      "Text": "动画编辑器"
+    },
+    {
+      "Key": "INPUT_CATEGORY_Cutscene_Editor",
+      "Text": "过场动画编辑器"
+    },
+    {
       "Key": "INPUT_CATEGORY_Developer",
       "Text": "开发者"
     },
@@ -119,6 +135,10 @@
     {
       "Key": "INPUT_Mousebinds_Failed_Load",
       "Text": "加载鼠标绑定 JSON 失败。"
+    },
+    {
+      "Key": "INPUT_Bindings_Skipped",
+      "Text": "在 {0} 中跳过了不再存在或无法读取的绑定：{1}"
     }
   ]
 }

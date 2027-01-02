@@ -1,0 +1,172 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_LightShell_Header",
+      "Text": "光壳"
+    },
+    {
+      "Key": "MAP_LightShell_Description",
+      "Text": "制作一个外壳：一个封闭的盒子，永远不会被绘制，但会投下阴影，因此阳光无法进入其内部。艾尔登法环的地下通道使用这种外壳来保持内部黑暗。"
+    },
+    {
+      "Key": "MAP_LightShell_Help_Header",
+      "Text": "这是如何工作的："
+    },
+    {
+      "Key": "MAP_LightShell_Help_Header_TT",
+      "Text": "制作光明外壳的步骤。"
+    },
+    {
+      "Key": "MAP_LightShell_Help",
+      "Text": "1. 点击放置点数，然后点击视口中区域的角点（矩形需要4个点，或者两个相对的角点）。\n2. 设置高度：屋顶距离最高点有这么多，地板位于最低点。\n3. 在视口中检查形状，然后点击创建光壳。\n\n外壳被保存为地图文件夹中的新地图部件，并且为其添加了一个部件到地图中。撤销操作会移除该部件，但文件仍然保留。"
+    },
+    {
+      "Key": "MAP_LightShell_Map_Header",
+      "Text": "地图"
+    },
+    {
+      "Key": "MAP_LightShell_Map_Header_TT",
+      "Text": "外壳添加到的地图：最后选定的对象的地图，或地图列表中选择的那张地图。"
+    },
+    {
+      "Key": "MAP_LightShell_No_Map",
+      "Text": "加载一张地图以制作外壳。"
+    },
+    {
+      "Key": "MAP_LightShell_Shape_Header",
+      "Text": "形状"
+    },
+    {
+      "Key": "MAP_LightShell_Shape_Header_TT",
+      "Text": "这些点的轮廓向上挤出成一个封闭盒子。"
+    },
+    {
+      "Key": "MAP_LightShell_Height_TT",
+      "Text": "屋顶距离最高点有多高。"
+    },
+    {
+      "Key": "MAP_LightShell_Show_Preview_TT",
+      "Text": "在视口中绘制外壳（使用地图部件）。放置时隐藏，因此点击时会落在地图上而不是外壳上。"
+    },
+    {
+      "Key": "MAP_LightShell_Model_Header",
+      "Text": "模型"
+    },
+    {
+      "Key": "MAP_LightShell_Model_Header_TT",
+      "Text": "新地图部件的数字。建议提供一个免费的选项。"
+    },
+    {
+      "Key": "MAP_LightShell_Number_TT",
+      "Text": "地图部件编号（{0}位数字）。"
+    },
+    {
+      "Key": "MAP_LightShell_Model_File",
+      "Text": "新地图部件：{0}"
+    },
+    {
+      "Key": "MAP_LightShell_Invalid_Number",
+      "Text": "输入一个 {0} 位数字。"
+    },
+    {
+      "Key": "MAP_LightShell_Number_Used",
+      "Text": "{0} 已存在。请选择其他号码。"
+    },
+    {
+      "Key": "MAP_LightShell_Template_Vanilla",
+      "Text": "基于游戏自身的光明外壳({0})构建。"
+    },
+    {
+      "Key": "MAP_LightShell_Template_Map",
+      "Text": "这款游戏没有自己的光明外壳，因此它是基于地图部件 {0} 构建的。"
+    },
+    {
+      "Key": "MAP_LightShell_Texture_Made",
+      "Text": "纹理：如果某个区域还没有纹理，则会在该区域的纹理中添加黑色纹理({0})。"
+    },
+    {
+      "Key": "MAP_LightShell_Texture_Kept",
+      "Text": "纹理：外壳使用其材料自身的纹理。"
+    },
+    {
+      "Key": "MAP_LightShell_Create",
+      "Text": "创建光明外壳"
+    },
+    {
+      "Key": "MAP_LightShell_Create_TT",
+      "Text": "将外壳保存为新的地图部件，并在地图中添加仅显示阴影的部件。"
+    },
+    {
+      "Key": "MAP_LightShell_Creating",
+      "Text": "正在创建..."
+    },
+    {
+      "Key": "MAP_LightShell_Created",
+      "Text": "已保存 {0}（构建于 {1}）。"
+    },
+    {
+      "Key": "MAP_LightShell_Select",
+      "Text": "选择 {0}"
+    },
+    {
+      "Key": "MAP_LightShell_Select_TT",
+      "Text": "选择新的部件并将摄像机移动到它上面。"
+    },
+    {
+      "Key": "MAP_LightShell_Texture_Added",
+      "Text": "已将纹理{0}添加到{1}。"
+    },
+    {
+      "Key": "MAP_LightShell_Texture_Existing",
+      "Text": "该区域已有纹理{0}，因此保持原样使用。"
+    },
+    {
+      "Key": "MAP_LightShell_Texture_No_Binders",
+      "Text": "未找到区域 {0} 的纹理文件，因此外壳保持其材质的纹理。"
+    },
+    {
+      "Key": "MAP_LightShell_Texture_No_Pattern",
+      "Text": "区域{0}中无法使用纹理作为黑色纹理的模式，因此外壳保持其材料的纹理。"
+    },
+    {
+      "Key": "MAP_LightShell_Texture_Save_Failed",
+      "Text": "黑色纹理无法保存到{0}，因此外壳保留了其材料的纹理。"
+    },
+    {
+      "Key": "MAP_LightShell_Error_No_Shape",
+      "Text": "分数尚未形成形状。"
+    },
+    {
+      "Key": "MAP_LightShell_Error_No_Template",
+      "Text": "未找到可用于构建外壳的地图部件：游戏自身的外壳缺失，且{0}没有可用的地图部件。"
+    },
+    {
+      "Key": "MAP_LightShell_Error_Exists",
+      "Text": "{0} 已存在。"
+    },
+    {
+      "Key": "MAP_LightShell_Error_Path",
+      "Text": "无法确定将 {0} 保存在哪里。"
+    },
+    {
+      "Key": "MAP_LightShell_Error_Map_Unloaded",
+      "Text": "文件已保存，但{0}未加载，因此没有添加任何部件。"
+    },
+    {
+      "Key": "MAP_LightShell_Error_No_Part_Type",
+      "Text": "文件已保存，但{0}没有要复制的部件，因此没有添加任何部件。"
+    },
+    {
+      "Key": "MAP_LightShell_Error_Exception",
+      "Text": "光壳无法制作：{0}"
+    },
+    {
+      "Key": "MAP_LightShell_Log_Written",
+      "Text": "写入到 {0} 的光壳来自 {1}（{2} 个三角形）。"
+    },
+    {
+      "Key": "MAP_LightShell_Log_Template_Skipped",
+      "Text": "光壳：跳过 {0} 作为模板：{1}"
+    }
+  ]
+}

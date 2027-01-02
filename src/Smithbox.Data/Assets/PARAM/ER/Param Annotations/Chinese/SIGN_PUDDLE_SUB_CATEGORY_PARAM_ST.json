@@ -1,0 +1,43 @@
+{
+  "Param": "SIGN_PUDDLE_SUB_CATEGORY_PARAM_ST",
+  "Type": "SIGN_PUDDLE_SUB_CATEGORY_PARAM_ST",
+  "Name": "SIGN_PUDDLE_SUB_CATEGORY_PARAM_ST",
+  "Description": "召唤池地图列表的子类别（标题）。召唤池通过其“子类别 ID”指向此处的行；其子类别的“标签页 ID”决定它列入哪个标签页。在标签页中，每个子类别均先显示标题，再按“子类别内排序顺序”列出其中的召唤池。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "标记了网络测试构建中遗漏的行。游戏中似乎未使用。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "textId",
+      "Name": "文本ID",
+      "Description": "子类别的标题文本，取自“菜单文本”。小于 0：不显示标题，但仍会列出其中的召唤池。"
+    },
+    {
+      "Field": "tabId",
+      "Name": "标签页 ID",
+      "Description": "此子类别中的SignPuddleTabParam行及其池已列出。"
+    },
+    {
+      "Field": "sortId",
+      "Name": "标签页中的排序顺序",
+      "Description": "此子类别在其标签页内的顺序，按升序排列。"
+    },
+    {
+      "Field": "endPad",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

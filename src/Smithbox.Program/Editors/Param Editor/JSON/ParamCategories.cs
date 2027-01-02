@@ -25,14 +25,17 @@ public class ParamCategoryEntry
     {
         var curLang = CFG.Current.ParamEditor.ParamEditor_Annotation_Language;
 
-        if(DisplayNames.Any(e => e.Language == curLang))
-        {
-            var name = DisplayNames.FirstOrDefault(e => e.Language == curLang);
+        // Current language, then English
+        var current = DisplayNames?.FirstOrDefault(e => e != null &&
+            string.Equals(e.Language, curLang, StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(e.Name));
 
-            return name.Name;
-        }
+        if (current != null)
+            return current.Name;
 
-        return "";
+        var english = DisplayNames?.FirstOrDefault(e => e != null &&
+            string.Equals(e.Language, "English", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(e.Name));
+
+        return english?.Name ?? "";
     }
 }
 

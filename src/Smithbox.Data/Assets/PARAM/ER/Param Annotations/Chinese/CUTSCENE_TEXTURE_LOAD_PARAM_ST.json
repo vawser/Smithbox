@@ -1,0 +1,108 @@
+{
+  "Param": "CUTSCENE_TEXTURE_LOAD_PARAM_ST",
+  "Type": "CUTSCENE_TEXTURE_LOAD_PARAM_ST",
+  "Name": "CUTSCENE_TEXTURE_LOAD_PARAM_ST",
+  "Description": "加载了与过场动画相关的额外纹理。行ID = 过场动画ID (s12_06_0000 → 12060000)；没有行：不会加载任何额外内容（没有行0的备用方案）。原版每次行加载一个角色的高细节纹理。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "在网络测试构建中遗漏了行。游戏中似乎未使用（原版在大多数行上设置为未使用，这些行正常工作）。"
+    },
+    {
+      "Field": "disableParam_Debug",
+      "Name": "禁用参数 - 调试",
+      "Description": "标记了仅用于调试的行。游戏中似乎未使用（每个原版行均关闭）。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "texName_00",
+      "Name": "纹理名称 [00]",
+      "Description": "纹理已加载于过场动画中。cNNNN（c或C以及4位数字）：角色NNNN的高细节纹理（cNNNN_h.texbnd）。其他名称：来自aet文件夹的该名称的资源纹理。空：无。原版仅使用此插槽，适用于角色（c2050, c3800等）。"
+    },
+    {
+      "Field": "texName_01",
+      "Name": "纹理名称 [01]",
+      "Description": "作为纹理名称[00]。"
+    },
+    {
+      "Field": "texName_02",
+      "Name": "纹理名称 [02]",
+      "Description": "作为纹理名称[00]。"
+    },
+    {
+      "Field": "texName_03",
+      "Name": "纹理名称 [03]",
+      "Description": "作为纹理名称[00]。"
+    },
+    {
+      "Field": "texName_04",
+      "Name": "纹理名称 [04]",
+      "Description": "作为纹理名称[00]。"
+    },
+    {
+      "Field": "texName_05",
+      "Name": "纹理名称 [05]",
+      "Description": "作为纹理名称[00]。"
+    },
+    {
+      "Field": "texName_06",
+      "Name": "纹理名称 [06]",
+      "Description": "作为纹理名称[00]。"
+    },
+    {
+      "Field": "texName_07",
+      "Name": "纹理名称 [07]",
+      "Description": "作为纹理名称[00]。"
+    },
+    {
+      "Field": "texName_08",
+      "Name": "纹理名称 [08]",
+      "Description": "作为纹理名称[00]。"
+    },
+    {
+      "Field": "texName_09",
+      "Name": "纹理名称 [09]",
+      "Description": "作为纹理名称[00]。"
+    },
+    {
+      "Field": "texName_10",
+      "Name": "纹理名称 [10]",
+      "Description": "作为纹理名称[00]。"
+    },
+    {
+      "Field": "texName_11",
+      "Name": "纹理名称 [11]",
+      "Description": "作为纹理名称[00]。"
+    },
+    {
+      "Field": "texName_12",
+      "Name": "纹理名称 [12]",
+      "Description": "作为纹理名称[00]。"
+    },
+    {
+      "Field": "texName_13",
+      "Name": "纹理名称 [13]",
+      "Description": "作为纹理名称[00]。"
+    },
+    {
+      "Field": "texName_14",
+      "Name": "纹理名称 [14]",
+      "Description": "作为纹理名称[00]。"
+    },
+    {
+      "Field": "texName_15",
+      "Name": "纹理名称 [15]",
+      "Description": "作为纹理名称[00]。"
+    }
+  ]
+}

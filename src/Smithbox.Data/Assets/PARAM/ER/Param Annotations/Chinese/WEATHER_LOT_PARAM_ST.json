@@ -1,0 +1,213 @@
+{
+  "Param": "WEATHER_LOT_PARAM_ST",
+  "Type": "WEATHER_LOT_PARAM_ST",
+  "Name": "WEATHER_LOT_PARAM_ST",
+  "Description": "天气抽选表。所用抽选由玩家所在 MSB WeatherLotRegion 的 WeatherLotParamID 决定；否则使用当前地图的 ID（mAA_BB_CC -> AABBCC000，例如 m10_00_00 对应 100000000）；再否则使用备用值，最后为 0。对于从 100,000,000 起且以 0 结尾的 ID，ID+1 至 ID+9 行是时间变体：其中时间条件匹配的最高编号行会取代它。一次抽取按权重从 16 种天气中选出一种。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "游戏中似乎未使用（这是网络测试版本的包装标志）。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "weatherType0",
+      "Name": "天气 [0]",
+      "Description": "天气类型（WeatherParam行）为0。-1：未使用。"
+    },
+    {
+      "Field": "weatherType1",
+      "Name": "天气 [1]",
+      "Description": "条目1的天气类型（WeatherParam行）。-1：未使用的条目。"
+    },
+    {
+      "Field": "weatherType2",
+      "Name": "天气 [2]",
+      "Description": "条目2的天气类型（WeatherParam行）。-1：该条目未使用。"
+    },
+    {
+      "Field": "weatherType3",
+      "Name": "天气 [3]",
+      "Description": "条目3的天气类型（WeatherParam行）。-1：未使用的条目。"
+    },
+    {
+      "Field": "weatherType4",
+      "Name": "天气 [4]",
+      "Description": "条目4的天气类型（WeatherParam行）。-1：该条目未使用。"
+    },
+    {
+      "Field": "weatherType5",
+      "Name": "天气 [5]",
+      "Description": "条目5的天气类型（WeatherParam行）。-1：未使用的条目。"
+    },
+    {
+      "Field": "weatherType6",
+      "Name": "天气 [6]",
+      "Description": "条目6的天气类型（WeatherParam行）。-1：该条目未使用。"
+    },
+    {
+      "Field": "weatherType7",
+      "Name": "天气 [7]",
+      "Description": "条目7的天气类型（WeatherParam行）。-1：该条目未使用。"
+    },
+    {
+      "Field": "weatherType8",
+      "Name": "天气 [8]",
+      "Description": "条目8的天气类型（WeatherParam行）。-1：未使用的条目。"
+    },
+    {
+      "Field": "weatherType9",
+      "Name": "天气 [9]",
+      "Description": "条目9的天气类型（WeatherParam行）。-1：未使用的条目。"
+    },
+    {
+      "Field": "weatherType10",
+      "Name": "天气 [10]",
+      "Description": "条目10的天气类型（WeatherParam行）。-1：未使用的条目。"
+    },
+    {
+      "Field": "weatherType11",
+      "Name": "天气 [11]",
+      "Description": "条目11的天气类型（WeatherParam行）。-1：该条目未使用。"
+    },
+    {
+      "Field": "weatherType12",
+      "Name": "天气 [12]",
+      "Description": "条目12的天气类型（WeatherParam行）。-1：该条目未使用。"
+    },
+    {
+      "Field": "weatherType13",
+      "Name": "天气 [13]",
+      "Description": "条目13的天气类型（WeatherParam行）。-1：未使用的条目。"
+    },
+    {
+      "Field": "weatherType14",
+      "Name": "天气 [14]",
+      "Description": "条目14的天气类型（WeatherParam行）。-1：未使用的条目。"
+    },
+    {
+      "Field": "weatherType15",
+      "Name": "天气 [15]",
+      "Description": "条目15的天气类型（WeatherParam行）。-1：未使用的条目。"
+    },
+    {
+      "Field": "lotteryWeight0",
+      "Name": "彩票权重 [0]",
+      "Description": "天气权重[0]：概率 = 权重 / 所有天气不为-1的条目的权重之和。全部为0：天气为0（默认）。"
+    },
+    {
+      "Field": "lotteryWeight1",
+      "Name": "彩票权重 [1]",
+      "Description": "天气权重[1]：概率 = 权重 / 天气不为-1的条目的权重之和。全部为0：天气为0（默认）。"
+    },
+    {
+      "Field": "lotteryWeight2",
+      "Name": "彩票权重 [2]",
+      "Description": "天气权重[2]：概率 = 权重 / 天气不为-1的条目的权重之和。全部为0：天气为0（默认）。"
+    },
+    {
+      "Field": "lotteryWeight3",
+      "Name": "彩票权重 [3]",
+      "Description": "天气权重[3]：概率 = 权重 / 天气不为-1的条目的权重之和。全部为0：天气为0（默认）。"
+    },
+    {
+      "Field": "lotteryWeight4",
+      "Name": "彩票权重 [4]",
+      "Description": "天气权重[4]：概率 = 权重 / 所有天气不为-1的条目的权重之和。全部为0：天气为0（默认）。"
+    },
+    {
+      "Field": "lotteryWeight5",
+      "Name": "彩票权重 [5]",
+      "Description": "天气权重[5]：概率 = 权重 / 所有天气不为-1的条目的权重之和。全部为0：天气为0（默认）。"
+    },
+    {
+      "Field": "lotteryWeight6",
+      "Name": "彩票权重 [6]",
+      "Description": "天气权重[6]：概率 = 权重 / 所有天气不为-1的条目的权重之和。全部为0：天气为0（默认）。"
+    },
+    {
+      "Field": "lotteryWeight7",
+      "Name": "彩票权重 [7]",
+      "Description": "天气权重[7]：概率 = 权重 / 所有天气不为-1的条目的权重之和。全部为0：天气为0（默认）。"
+    },
+    {
+      "Field": "lotteryWeight8",
+      "Name": "彩票权重 [8]",
+      "Description": "天气权重[8]：概率 = 权重 / 天气不为-1的条目的权重之和。全部为0：天气为0（默认）。"
+    },
+    {
+      "Field": "lotteryWeight9",
+      "Name": "彩票权重 [9]",
+      "Description": "天气权重[9]：概率 = 权重 / 所有天气不为-1的条目的权重之和。全部为0：天气为0（默认）。"
+    },
+    {
+      "Field": "lotteryWeight10",
+      "Name": "彩票权重 [10]",
+      "Description": "天气权重[10]：概率 = 权重 / 所有天气不为-1的条目的权重之和。全部为0：天气为0（默认）。"
+    },
+    {
+      "Field": "lotteryWeight11",
+      "Name": "彩票权重 [11]",
+      "Description": "天气权重[11]：概率 = 权重 / 所有天气不为-1的条目的权重之和。全部为0：天气为0（默认）。"
+    },
+    {
+      "Field": "lotteryWeight12",
+      "Name": "彩票权重 [12]",
+      "Description": "天气权重[12]：概率 = 权重 / 所有天气不为-1的条目的权重之和。全部为0：天气为0（默认）。"
+    },
+    {
+      "Field": "lotteryWeight13",
+      "Name": "彩票权重 [13]",
+      "Description": "天气权重[13]：概率 = 权重 / 所有天气不为-1的条目的权重之和。全部为0：天气为0（默认）。"
+    },
+    {
+      "Field": "lotteryWeight14",
+      "Name": "彩票权重 [14]",
+      "Description": "天气权重[14]：概率 = 权重 / 所有天气不为-1的条目的权重之和。全部为0：天气为0（默认）。"
+    },
+    {
+      "Field": "lotteryWeight15",
+      "Name": "彩票权重 [15]",
+      "Description": "天气权重[15]：概率 = 权重 / 所有天气不为-1的条目的权重之和。全部为0：天气为0（默认）。"
+    },
+    {
+      "Field": "timezoneLimit",
+      "Name": "时间条件",
+      "Description": "当适用时间变化的行（ID结尾为1-9）时：0表示任何时候，1表示早晨，2表示中午，3表示傍晚，4表示夜晚，5表示午夜，6表示以下开始和结束时间之间。其他行则被忽略。"
+    },
+    {
+      "Field": "timezoneStartHour",
+      "Name": "开始时间",
+      "Description": "时间条件6的时间范围起始（小时，0-23）。包含在内。"
+    },
+    {
+      "Field": "timezoneStartMinute",
+      "Name": "开始分钟数",
+      "Description": "时间条件6的时间范围起始（分钟）。"
+    },
+    {
+      "Field": "timezoneEndHour",
+      "Name": "结束时间",
+      "Description": "时间条件 6 的时间范围结束时刻（小时）。不包含该时刻；0:00 表示 24:00，若结束时间早于开始时间，则跨过午夜。"
+    },
+    {
+      "Field": "timezoneEndMinute",
+      "Name": "结束分钟。",
+      "Description": "时间条件6的时间范围结束（分钟）。"
+    },
+    {
+      "Field": "reserve",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

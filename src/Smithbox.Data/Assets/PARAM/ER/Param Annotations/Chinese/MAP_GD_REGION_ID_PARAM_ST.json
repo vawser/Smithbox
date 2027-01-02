@@ -1,0 +1,33 @@
+{
+  "Param": "MAP_GD_REGION_ID_PARAM_ST",
+  "Type": "MAP_GD_REGION_ID_PARAM_ST",
+  "Name": "MAP_GD_REGION_ID_PARAM_ST",
+  "Description": "每张地图的区域ID。行ID：地图mAA_BB_CC_DD表示为AA·1,000,000 + BB·10,000 + CC·100，加上DD表示世界地图的瓦片。在世界地图的瓦片上，会依次尝试父级512 m和1024 m的瓦片；由找到的第一行决定。如果没有找到行，则在DLC地图中为区域50（m20–m22, m25, m28, m40–m43, m61），否则为0。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "mapRegionId",
+      "Name": "地区 ID",
+      "Description": "此地图所属的区域。天气首先查找WeatherParam中的区域ID × 100 + 天气类型，然后返回到普通天气类型行（例如，区域20，天气20 → WeatherParam 2020）。原版：0–99个开放世界区域，1000及以上用于旧版地下城、洞穴和墓穴。MapGdRegionDrawParam行使用相同的ID。"
+    },
+    {
+      "Field": "Reserve",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

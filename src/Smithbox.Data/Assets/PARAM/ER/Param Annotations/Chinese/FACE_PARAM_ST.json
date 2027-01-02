@@ -1,0 +1,1218 @@
+{
+  "Param": "FACE_PARAM_ST",
+  "Type": "FACE_PARAM_ST",
+  "Name": "FACE_PARAM_ST",
+  "Description": "类似玩家的面部和身体：角色创建基础模板和职业默认设置、NPC玩家和入侵者（CharaInitParam），以及叠加面部（眼睛修改、烧伤痕迹）。一行数据被复制到角色的保存面部数据中；FaceRangeParam的第1和第2行分别给出每个字节的值范围。",
+  "Fields": [
+    {
+      "Field": "face_partsId",
+      "Name": "面部模型 - 肌肉结构，骨骼结构，年龄",
+      "Description": "面部模型由三个数字表示：百位 = 肌肉结构（0为标准，1为肌肉发达），十位 = 骨骼结构（0-5），个位 = 年龄（0-2）。例如151表示肌肉发达，骨骼结构5，年龄1。创作者的年龄、骨骼结构和肌肉结构选项可以读写这些数字。"
+    },
+    {
+      "Field": "skin_color_R",
+      "Name": "改变皮肤颜色R",
+      "Description": "皮肤颜色，红色通道。0-255覆盖面部范围参数（原版0.1到0.9）。"
+    },
+    {
+      "Field": "skin_color_G",
+      "Name": "皮肤颜色更改 G",
+      "Description": "皮肤颜色，绿色通道。0-255覆盖面部范围参数（原版为0.1到0.9）。"
+    },
+    {
+      "Field": "skin_color_B",
+      "Name": "改变皮肤颜色B",
+      "Description": "皮肤颜色，蓝色通道。0-255覆盖面部颜色参数范围（原版为0.1到0.9）。"
+    },
+    {
+      "Field": "skin_gloss",
+      "Name": "皮肤特性 - 皮肤光泽度",
+      "Description": "皮肤光泽度。0-255覆盖面部光泽度参数范围（原版为0到1）。"
+    },
+    {
+      "Field": "skin_pores",
+      "Name": "皮肤特性 - 毛孔",
+      "Description": "孔隙细节的强度。0到255的范围覆盖FaceRangeParam范围（原版为0到1）。"
+    },
+    {
+      "Field": "face_beard",
+      "Name": "面部毛发 - 胡须",
+      "Description": "胡须强度。0-255覆盖FaceRangeParam范围（原版为0到1）。"
+    },
+    {
+      "Field": "face_aroundEye",
+      "Name": "皮肤特性 - 黑眼圈",
+      "Description": "眼睛周围黑眼圈的严重程度。0到255的范围覆盖FaceRangeParam参数范围（原版为0到1）。"
+    },
+    {
+      "Field": "face_aroundEyeColor_R",
+      "Name": "皮肤特性 - 深色圆圈颜色R",
+      "Description": "暗圈颜色，红色通道。0-255覆盖FaceRangeParam范围（原版-1到3）。"
+    },
+    {
+      "Field": "face_aroundEyeColor_G",
+      "Name": "皮肤特性 - 深色圆圈颜色G",
+      "Description": "暗圈颜色，绿色通道。0-255覆盖面部参数范围（原版-1到3）。"
+    },
+    {
+      "Field": "face_aroundEyeColor_B",
+      "Name": "皮肤特性 - 深色圆圈颜色B",
+      "Description": "暗圈颜色，蓝色通道。0-255覆盖面部参数范围（原版-1到3）。"
+    },
+    {
+      "Field": "face_cheek",
+      "Name": "化妆品 - 脸颊",
+      "Description": "脸颊红晕强度。0-255覆盖FaceRangeParam范围（原版为0到1）。"
+    },
+    {
+      "Field": "face_cheekColor_R",
+      "Name": "化妆品 - 脸颊颜色R",
+      "Description": "脸颊红晕颜色，红色通道。0-255覆盖面部参数范围（原版从0到3）。"
+    },
+    {
+      "Field": "face_cheekColor_G",
+      "Name": "化妆品 - 脸颊颜色G",
+      "Description": "脸颊红晕颜色，绿色通道。0-255覆盖面部参数范围（原版从0到3）。"
+    },
+    {
+      "Field": "face_cheekColor_B",
+      "Name": "化妆品 - 脸颊颜色B",
+      "Description": "脸颊泛红的颜色，蓝色通道。0到255覆盖面部参数范围（原版从0到3）。"
+    },
+    {
+      "Field": "face_eyeLine",
+      "Name": "化妆品 - 眼线笔",
+      "Description": "眼线强度。0-255覆盖FaceRangeParam范围（原版为0到20）。"
+    },
+    {
+      "Field": "face_eyeLineColor_R",
+      "Name": "化妆品 - 眼线笔颜色选择",
+      "Description": "眼线颜色，红色通道。0-255覆盖面部参数范围（原版为0到0.4）。"
+    },
+    {
+      "Field": "face_eyeLineColor_G",
+      "Name": "化妆品 - 眼线笔颜色 G",
+      "Description": "眼线颜色，绿色通道。0-255覆盖面部参数范围（原版从0到0.4）。"
+    },
+    {
+      "Field": "face_eyeLineColor_B",
+      "Name": "化妆品 - 眼线笔颜色",
+      "Description": "眼线颜色，蓝色通道。0-255覆盖面部参数范围（原版为0到0.4）。"
+    },
+    {
+      "Field": "face_eyeShadowDown",
+      "Name": "化妆品 - 眼影（较低）",
+      "Description": "眼影强度较低。0-255覆盖FaceRangeParam范围（原版为0到1）。"
+    },
+    {
+      "Field": "face_eyeShadowDownColor_R",
+      "Name": "化妆品 - 眼影（低光）颜色R",
+      "Description": "较低的眼影颜色，红色通道。0-255覆盖FaceRangeParam范围（原版为0到0.4）。"
+    },
+    {
+      "Field": "face_eyeShadowDownColor_G",
+      "Name": "化妆品 - 眼影（低色号）G",
+      "Description": "较低的眼影颜色，绿色通道。0-255覆盖FaceRangeParam范围（原版为0到0.4）。"
+    },
+    {
+      "Field": "face_eyeShadowDownColor_B",
+      "Name": "化妆品 - 眼影（低饱和度）颜色B",
+      "Description": "较低的眼影颜色，蓝色通道。0到255覆盖FaceRangeParam范围（原版为0到0.4）。"
+    },
+    {
+      "Field": "face_eyeShadowUp",
+      "Name": "化妆品 - 眼影（上妆）",
+      "Description": "上眼影的强度。0-255覆盖FaceRangeParam范围（原版为0到1）。"
+    },
+    {
+      "Field": "face_eyeShadowUpColor_R",
+      "Name": "化妆品 - 眼影（上）颜色R",
+      "Description": "上眼影颜色，红色通道。0-255覆盖面部参数范围（原版-1到0.7）。"
+    },
+    {
+      "Field": "face_eyeShadowUpColor_G",
+      "Name": "化妆品 - 眼影（上）颜色G",
+      "Description": "上眼影颜色，绿色通道。0-255覆盖面部参数范围（原版-1到0.7）。"
+    },
+    {
+      "Field": "face_eyeShadowUpColor_B",
+      "Name": "化妆品 - 眼影（上）颜色B",
+      "Description": "上眼影颜色，蓝色通道。0-255覆盖面部参数范围（原版-1到0.7）。"
+    },
+    {
+      "Field": "face_lip",
+      "Name": "化妆品 - 口红",
+      "Description": "口红强度。0-255覆盖FaceRangeParam范围（原版为0到1）。"
+    },
+    {
+      "Field": "face_lipColor_R",
+      "Name": "化妆品 - 口红颜色选择",
+      "Description": "口红颜色，红色通道。0-255覆盖面部参数范围（原版为0到0.4）。"
+    },
+    {
+      "Field": "face_lipColor_G",
+      "Name": "化妆品 - 口红颜色G",
+      "Description": "口红颜色，绿色通道。0-255覆盖面部参数范围（原版为0到0.4）。"
+    },
+    {
+      "Field": "face_lipColor_B",
+      "Name": "化妆品 - 口红颜色B",
+      "Description": "口红颜色，蓝色通道。0-255覆盖面部参数范围（原版为0到0.4）。"
+    },
+    {
+      "Field": "body_hair",
+      "Name": "改变身体 - 身体毛发",
+      "Description": "体毛数量。0-255覆盖面部范围参数范围（原版-0.25到1）。"
+    },
+    {
+      "Field": "body_hairColor_R",
+      "Name": "改变身体 - 体毛颜色R",
+      "Description": "体毛颜色，红色通道。0-255覆盖面部范围参数（原版0.1到1）。"
+    },
+    {
+      "Field": "body_hairColor_G",
+      "Name": "改变身体 - 体毛颜色 G",
+      "Description": "体毛颜色，绿色通道。0-255覆盖面部范围参数（原版0.1到1）。"
+    },
+    {
+      "Field": "body_hairColor_B",
+      "Name": "改变身体 - 体毛颜色B",
+      "Description": "体毛颜色，蓝色通道。0-255覆盖面部范围参数（原版0.1到1）。"
+    },
+    {
+      "Field": "eye_partsId",
+      "Name": "眼睛 - 眼睛模型",
+      "Description": "眼睛模型。玩家和NPC的脸使用0；原版覆盖脸使用1（80000 Frenzied，81001 Dragon）和10-12（81000，81002，81003）。一个包含Override - Eye Model的覆盖行可以将角色的眼睛模型替换为这个模型。"
+    },
+    {
+      "Field": "eyeR_irisColor_R",
+      "Name": "眼睛 - 右虹膜颜色R",
+      "Description": "右眼虹膜颜色，红色通道。0-255覆盖FaceRangeParam范围（原版为0到1）。"
+    },
+    {
+      "Field": "eyeR_irisColor_G",
+      "Name": "眼睛 - 右虹膜颜色G",
+      "Description": "右眼虹膜颜色，绿色通道。0-255覆盖面部参数范围（原版从0到1）。"
+    },
+    {
+      "Field": "eyeR_irisColor_B",
+      "Name": "眼睛 - 右虹膜颜色B",
+      "Description": "右眼虹膜颜色，蓝色通道。0-255覆盖FaceRangeParam范围（原版从0到1）。"
+    },
+    {
+      "Field": "eyeR_irisScale",
+      "Name": "眼睛 - 右虹膜大小",
+      "Description": "右眼虹膜大小。0-255覆盖FaceRangeParam范围（原版从2降至0.9）。"
+    },
+    {
+      "Field": "eyeR_cataract",
+      "Name": "眼睛 - 右眼模糊",
+      "Description": "右眼模糊强度。0-255覆盖FaceRangeParam范围（原版为0到1）。"
+    },
+    {
+      "Field": "eyeR_cataractColor_R",
+      "Name": "眼睛 - 右眼模糊颜色R",
+      "Description": "右眼模糊颜色，红色通道。0到255覆盖面部参数范围（原版从0到1）。"
+    },
+    {
+      "Field": "eyeR_cataractColor_G",
+      "Name": "眼睛 - 右眼模糊颜色G",
+      "Description": "右眼模糊颜色，绿色通道。0-255覆盖面部范围参数范围（原版从0到1）。"
+    },
+    {
+      "Field": "eyeR_cataractColor_B",
+      "Name": "眼睛 - 右眼模糊颜色B",
+      "Description": "右眼模糊颜色，蓝色通道。0到255覆盖面部参数范围（原版从0到1）。"
+    },
+    {
+      "Field": "eyeR_scleraColor_R",
+      "Name": "眼睛 - 右眼白色颜色R",
+      "Description": "右眼白色颜色，红色通道。0-255覆盖面部颜色参数范围（原版0.1到1）。"
+    },
+    {
+      "Field": "eyeR_scleraColor_G",
+      "Name": "眼睛 - 右眼白色颜色G",
+      "Description": "右眼白色颜色，绿色通道。0-255覆盖面部范围参数范围（原版0.1到1）。"
+    },
+    {
+      "Field": "eyeR_scleraColor_B",
+      "Name": "眼睛 - 右眼白色颜色B",
+      "Description": "右眼白色颜色，蓝色通道。0-255覆盖面部参数范围（原版0.1到1）。"
+    },
+    {
+      "Field": "eyeR_irisDistance",
+      "Name": "眼睛 - 右眼位置",
+      "Description": "右眼虹膜位置偏移。0-255覆盖FaceRangeParam范围（原版-0.3到0.3）。"
+    },
+    {
+      "Field": "eyeL_irisColor_R",
+      "Name": "眼睛 - 左眼虹膜颜色R",
+      "Description": "左眼虹膜颜色，红色通道。0-255覆盖FaceRangeParam范围（原版为0到1）。"
+    },
+    {
+      "Field": "eyeL_irisColor_G",
+      "Name": "眼睛 - 左眼虹膜颜色G",
+      "Description": "左眼虹膜颜色，绿色通道。0-255覆盖FaceRangeParam范围（原版从0到1）。"
+    },
+    {
+      "Field": "eyeL_irisColor_B",
+      "Name": "眼睛 - 左眼虹膜颜色B",
+      "Description": "左眼虹膜颜色，蓝色通道。0-255覆盖FaceRangeParam范围（原版从0到1）。"
+    },
+    {
+      "Field": "eyeL_irisScale",
+      "Name": "眼睛 - 左眼虹膜大小",
+      "Description": "左眼虹膜大小。0-255覆盖FaceRangeParam范围（原版从2开始到0.9）。"
+    },
+    {
+      "Field": "eyeL_cataract",
+      "Name": "眼睛 - 左眼模糊",
+      "Description": "左眼模糊强度。0-255覆盖FaceRangeParam范围（原版为0到1）。"
+    },
+    {
+      "Field": "eyeL_cataractColor_R",
+      "Name": "眼睛 - 左眼模糊颜色R",
+      "Description": "左眼模糊颜色，红色通道。0-255覆盖面部参数范围（原版从0到1）。"
+    },
+    {
+      "Field": "eyeL_cataractColor_G",
+      "Name": "眼睛 - 左眼模糊颜色G",
+      "Description": "左眼模糊颜色，绿色通道。0-255覆盖面部参数范围（原版从0到1）。"
+    },
+    {
+      "Field": "eyeL_cataractColor_B",
+      "Name": "眼睛 - 左眼模糊颜色B",
+      "Description": "左眼模糊颜色，蓝色通道。0到255覆盖面部参数范围（原版从0到1）。"
+    },
+    {
+      "Field": "eyeL_scleraColor_R",
+      "Name": "眼睛 - 左眼白色颜色R",
+      "Description": "左眼白色颜色，红色通道。0-255覆盖面部颜色参数范围（原版为0.1到1）。"
+    },
+    {
+      "Field": "eyeL_scleraColor_G",
+      "Name": "眼睛 - 左眼白色颜色G",
+      "Description": "左眼白色颜色，绿色通道。0-255覆盖面部颜色参数范围（原版从0.1到1）。"
+    },
+    {
+      "Field": "eyeL_scleraColor_B",
+      "Name": "眼睛 - 左眼白色颜色B",
+      "Description": "左眼白色颜色，蓝色通道。0-255覆盖面部颜色参数范围（原版为0.1到1）。"
+    },
+    {
+      "Field": "eyeL_irisDistance",
+      "Name": "眼睛 - 左眼位置",
+      "Description": "左眼虹膜位置偏移。0-255覆盖FaceRangeParam范围（原版-0.3到0.3）。"
+    },
+    {
+      "Field": "hair_partsId",
+      "Name": "头发 - 头发模型",
+      "Description": "在创作者的“头发”选项中选择的头发模型。"
+    },
+    {
+      "Field": "hair_color_R",
+      "Name": "头发 - 头发颜色R",
+      "Description": "头发颜色，红色通道。0-255覆盖面部范围参数范围（原版从0到0.8）。"
+    },
+    {
+      "Field": "hair_color_G",
+      "Name": "头发 - 头发颜色G",
+      "Description": "发色，绿色通道。0-255覆盖面部参数范围（原版从0到0.8）。"
+    },
+    {
+      "Field": "hair_color_B",
+      "Name": "头发 - 头发颜色B",
+      "Description": "头发颜色，蓝色通道。0-255覆盖面部范围参数范围（原版从0到0.8）。"
+    },
+    {
+      "Field": "hair_shininess",
+      "Name": "头发 - 光泽",
+      "Description": "头发光泽度。0-255覆盖面部光泽度参数范围（原版为0.1到0.7）。"
+    },
+    {
+      "Field": "hair_rootBlack",
+      "Name": "头发 - 根黑暗",
+      "Description": "头发根部变暗。0-255覆盖面部参数范围（原版为0到1）。"
+    },
+    {
+      "Field": "hair_whiteDensity",
+      "Name": "头发 - 白色头发",
+      "Description": "白色毛发的数量。0到255覆盖面部范围参数范围（原版为0到1）。"
+    },
+    {
+      "Field": "beard_partsId",
+      "Name": "面部毛发 - 胡须模型",
+      "Description": "在创作者提供的面部毛发选项中选择的胡须模型。"
+    },
+    {
+      "Field": "beard_color_R",
+      "Name": "面部毛发 - 胡须颜色选项",
+      "Description": "胡须颜色，红色通道。0-255覆盖FaceRangeParam范围（原版为0到0.8）。"
+    },
+    {
+      "Field": "beard_color_G",
+      "Name": "面部毛发 - 胡须颜色G",
+      "Description": "胡须颜色，绿色通道。0-255覆盖FaceRangeParam范围（原版为0到0.8）。"
+    },
+    {
+      "Field": "beard_color_B",
+      "Name": "面部毛发 - 胡须颜色B",
+      "Description": "胡须颜色，蓝色通道。0-255覆盖FaceRangeParam范围（原版为0到0.8）。"
+    },
+    {
+      "Field": "beard_shininess",
+      "Name": "面部毛发 - 光泽",
+      "Description": "胡须的光泽度。0到255的范围覆盖FaceRangeParam范围（原版为0.1到0.7）。"
+    },
+    {
+      "Field": "beard_rootBlack",
+      "Name": "面部毛发 - 根部黑暗",
+      "Description": "胡须根部变暗。0-255覆盖面部参数范围（原版为0到1）。"
+    },
+    {
+      "Field": "beard_whiteDensity",
+      "Name": "面部毛发 - 白毛",
+      "Description": "胡须中白色毛发的数量。0到255的范围覆盖FaceRangeParam范围（原版为0到1）。"
+    },
+    {
+      "Field": "eyebrow_partsId",
+      "Name": "眉毛 - 眉毛模型",
+      "Description": "在创作者的“眉毛”选项中选择的眉毛模型。"
+    },
+    {
+      "Field": "eyebrow_color_R",
+      "Name": "眉毛 - 眉毛颜色R",
+      "Description": "眉毛颜色，红色通道。0-255覆盖面部参数范围（原版从0到0.8）。"
+    },
+    {
+      "Field": "eyebrow_color_G",
+      "Name": "眉毛 - 眉毛颜色G",
+      "Description": "眉毛颜色，绿色通道。0-255覆盖面部参数范围（原版从0到0.8）。"
+    },
+    {
+      "Field": "eyebrow_color_B",
+      "Name": "眉毛 - 眉毛颜色B",
+      "Description": "眉毛颜色，蓝色通道。0-255覆盖面部参数范围（原版从0到0.8）。"
+    },
+    {
+      "Field": "eyebrow_shininess",
+      "Name": "眉毛 - 光泽",
+      "Description": "眉毛光泽度。FaceRangeParam范围的0-255区间（原版为0.1到0.7）。"
+    },
+    {
+      "Field": "eyebrow_rootBlack",
+      "Name": "眉毛 - 根之黑暗",
+      "Description": "眉毛根部变暗。0到255的范围覆盖面部参数范围（原版为0到1）。"
+    },
+    {
+      "Field": "eyebrow_whiteDensity",
+      "Name": "眉毛 - 白发",
+      "Description": "眉毛中白色头发的数量。0-255覆盖FaceRangeParam范围（原版为0到1）。"
+    },
+    {
+      "Field": "eyelash_partsId",
+      "Name": "睫毛 - 睫毛模型",
+      "Description": "睫毛模型，在创建者中选择了睫毛选项下的（原版 0-3）。"
+    },
+    {
+      "Field": "eyelash_color_R",
+      "Name": "睫毛 - 睫毛颜色R",
+      "Description": "睫毛颜色，红色通道。0-255覆盖面部参数范围（原版从0到0.8）。"
+    },
+    {
+      "Field": "eyelash_color_G",
+      "Name": "睫毛 - 睫毛颜色G",
+      "Description": "睫毛颜色，绿色通道。0-255覆盖面部参数范围（原版从0到0.8）。"
+    },
+    {
+      "Field": "eyelash_color_B",
+      "Name": "睫毛 - 睫毛颜色B",
+      "Description": "睫毛颜色，蓝色通道。0-255覆盖面部参数范围（原版从0到0.8）。"
+    },
+    {
+      "Field": "accessories_partsId",
+      "Name": "眼罩 - 眼罩模型",
+      "Description": "在创作者选择的“眼罩”模型中。"
+    },
+    {
+      "Field": "accessories_color_R",
+      "Name": "眼罩 - 眼罩颜色选择",
+      "Description": "眼罩颜色，红色通道。0-255覆盖面部参数范围（原版从0.1到0.8）。"
+    },
+    {
+      "Field": "accessories_color_G",
+      "Name": "眼罩 - 眼罩颜色G",
+      "Description": "眼罩颜色，绿色通道。0-255覆盖面部参数范围（原版为0.1到0.8）。"
+    },
+    {
+      "Field": "accessories_color_B",
+      "Name": "眼罩 - 眼罩颜色B",
+      "Description": "眼罩颜色，蓝色通道。0-255覆盖面部参数范围（原版从0.1到0.8）。"
+    },
+    {
+      "Field": "decal_partsId",
+      "Name": "刺青/标记 - 设计",
+      "Description": "刺青/标记设计，如在创作者中选择的刺青/标记项下。"
+    },
+    {
+      "Field": "decal_posX",
+      "Name": "调整刺青/标记 - 水平位置",
+      "Description": "水平刺青/标记位置。0-255覆盖FaceRangeParam范围（原版-0.4到0.4）。"
+    },
+    {
+      "Field": "decal_posY",
+      "Name": "调整刺青/标记 - 垂直位置。",
+      "Description": "垂直刺青/标记位置。0-255覆盖FaceRangeParam范围（原版-0.4到0.4）。"
+    },
+    {
+      "Field": "decal_angle",
+      "Name": "调整刺青/标记 - 角度",
+      "Description": "刺青/标记旋转以弧度为单位。0-255覆盖FaceRangeParam范围（原版-3.14到3.14）。"
+    },
+    {
+      "Field": "decal_scale",
+      "Name": "调整刺青/标记 - 扩展",
+      "Description": "刺青/标记大小（创作者的扩展内容）。0-255覆盖FaceRangeParam范围（原版从4开始到1结束）。"
+    },
+    {
+      "Field": "decal_color_R",
+      "Name": "刺青/标记 - 刺青/标记颜色R",
+      "Description": "刺青/标记颜色，红色通道。0-255覆盖面部范围参数范围（原版从0到1）。"
+    },
+    {
+      "Field": "decal_color_G",
+      "Name": "刺青/标记 - 刺青/标记颜色G",
+      "Description": "刺青/标记颜色，绿色通道。0-255覆盖面部范围参数范围（原版从0到1）。"
+    },
+    {
+      "Field": "decal_color_B",
+      "Name": "刺青/标记 - 刺青/标记颜色B",
+      "Description": "刺青/标记颜色，蓝色通道。0-255覆盖面部范围参数范围（原版从0到1）。"
+    },
+    {
+      "Field": "decal_gloss",
+      "Name": "调整刺青/标记 - 光泽",
+      "Description": "刺青/标记光泽度；创作者没有对应的滑块。0到255覆盖FaceRangeParam范围（原版为0到1）。"
+    },
+    {
+      "Field": "decal_mirror",
+      "Name": "调整刺青/标记 - 翻转",
+      "Description": "翻转了刺青/标记（创作者的翻转）。在FaceRangeParam范围内以0-255传递（原版从0到1）；原版行使用0或1。"
+    },
+    {
+      "Field": "chrBodyScaleHead",
+      "Name": "改变身体 - 头部",
+      "Description": "头部大小。0-255覆盖FaceRangeParam头部范围（原版-1到1）；128约为不变。"
+    },
+    {
+      "Field": "chrBodyScaleBreast",
+      "Name": "改变身体 - 胸部",
+      "Description": "胸部大小。0-255表示FaceRangeParam的胸部范围（原版-1到1）；128约为不变。"
+    },
+    {
+      "Field": "chrBodyScaleAbdomen",
+      "Name": "改变身体 - 腹部",
+      "Description": "腹部大小。0-255覆盖面部范围参数中的腹部范围（原版-1到1）；128约为不变。"
+    },
+    {
+      "Field": "chrBodyScaleRArm",
+      "Name": "改变身体 - 右臂",
+      "Description": "右臂大小。0-255范围覆盖FaceRangeParam臂部范围（原版-1到1）；128约为不变。创建者的 Arms滑块设置双臂。"
+    },
+    {
+      "Field": "chrBodyScaleRLeg",
+      "Name": "改变身体 - 右腿",
+      "Description": "右腿尺寸。0-255覆盖FaceRangeParam腿部的范围（原版-1到1）；128约为不变。创建者的腿部滑块设置两条腿。"
+    },
+    {
+      "Field": "chrBodyScaleLArm",
+      "Name": "改变身体 - 左臂",
+      "Description": "左臂尺寸。0-255范围覆盖FaceRangeParam臂部范围（原版-1到1）；128约为不变。创建者的 Arms滑块同时设置左右臂。"
+    },
+    {
+      "Field": "chrBodyScaleLLeg",
+      "Name": "改变身体 - 左腿",
+      "Description": "左腿尺寸。0-255覆盖FaceRangeParam腿部的范围（原版-1到1）；128约为不变。创建者的腿部滑块设置两条腿。"
+    },
+    {
+      "Field": "burn_scar",
+      "Name": "改变身体 - 燃烧痕迹",
+      "Description": "燃烧标记强度。0-255覆盖FaceRangeParam范围（原版为0到1）。原版仅在如80000（狂怒）这样的覆盖面设置其强度为255，该设置通过Override - 燃烧标记来应用。"
+    },
+    {
+      "Field": "override_eye_partsId",
+      "Name": "覆盖 - 眼睛模型",
+      "Description": "当这一行作为覆盖面应用时，角色的眼模型会被这一行的眼模型替换。"
+    },
+    {
+      "Field": "override_eye_irisColor",
+      "Name": "覆盖 - 艾丽斯颜色",
+      "Description": "当这一行作为覆盖面应用时，两个虹膜颜色都会被替换为这一行的右侧和左侧虹膜颜色。"
+    },
+    {
+      "Field": "override_eye_cataract",
+      "Name": "覆盖 - 眼睛模糊",
+      "Description": "当这一行作为叠加面应用时，双眼的模糊强度会被这一行的值替代。"
+    },
+    {
+      "Field": "override_eye_cataractColor",
+      "Name": "覆盖 - 眼睛模糊颜色",
+      "Description": "当这一行作为叠加面应用时，双眼的模糊颜色会被替换为这一行的值。"
+    },
+    {
+      "Field": "override_eye_scleraColor",
+      "Name": "覆盖 - 眼白颜色",
+      "Description": "当这一行作为覆盖面应用时，两只眼睛的白色颜色都会被替换为这一行的数值。"
+    },
+    {
+      "Field": "override_burn_scar",
+      "Name": "覆盖 - 燃烧标记",
+      "Description": "当这一行作为覆盖面应用时，角色的烧伤痕迹会被这一行的烧伤痕迹替代。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "填充",
+      "Description": "填充。"
+    },
+    {
+      "Field": "pad",
+      "Name": "填充",
+      "Description": "填充。"
+    },
+    {
+      "Field": "age",
+      "Name": "调整面部模板 - 表面年龄",
+      "Description": "FaceGen年龄。0-255覆盖FaceRangeParam范围（原版为15到60岁）。"
+    },
+    {
+      "Field": "gender",
+      "Name": "调整面部模板 - 面部美学",
+      "Description": "FaceGen 面部男性/女性性别轴（与体型分开）。FaceRangeParam 范围从 0 到 255 覆盖（原版 -4 到 4）。"
+    },
+    {
+      "Field": "caricatureGeometry",
+      "Name": "调整面部模板 - 形成强调",
+      "Description": "FaceGen形状 caricature：夸大面部形状与平均值的偏差程度。FaceRangeParam范围从0到255（原版为0到2）。"
+    },
+    {
+      "Field": "caricatureTexture",
+      "Name": "调整面部模板 - 纹理强调",
+      "Description": "FaceGen纹理卡通化效果。通过其FaceRangeParam范围进行转换，但从未应用于面部，且创作者没有相关滑块。游戏中似乎未使用此效果。"
+    },
+    {
+      "Field": "faceGeoData00",
+      "Name": "布劳岭 - 布劳岭高度",
+      "Description": "创建者滑块“眉脊高度”在“眉脊”下方（面部生成形状控制“眉脊 - 高/低”）。0-255覆盖面部范围参数范围（原版为10到-10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData01",
+      "Name": "布劳岭 - 内布劳岭",
+      "Description": "创建者滑块中的内眉脊位于眉脊下方（FaceGen形状控制“眉脊内 - 向下/向上”）。0-255覆盖FaceRangeParam范围（原版-10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData02",
+      "Name": "布罗岭 - 外布罗岭",
+      "Description": "创建者滑块：外眉脊位于眉脊下方（FaceGen形状控制“眉脊外 - 上/下”）。0-255覆盖FaceRangeParam范围（原版为10到-10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData03",
+      "Name": "脸颊 - 脸颊骨高度",
+      "Description": "Creator滑块“脸颊下的颧骨高度”（FaceGen形状控制“颧骨 - 低/高”）。0-255覆盖FaceRangeParam范围（原版-10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData04",
+      "Name": "脸颊 - 脸颊骨深度",
+      "Description": "Creator滑块“脸颊骨深度”位于“脸颊”下方（FaceGen形状控制“脸颊骨 - 浅/明显”）。0-255覆盖FaceRangeParam范围（原版为-10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData05",
+      "Name": "脸颊 - 脸颊骨宽度",
+      "Description": "Creator滑块“脸颊下的颧骨宽度”（FaceGen形状控制“颧骨 - 细/宽”）。0-255覆盖FaceRangeParam范围（原版 -10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData06",
+      "Name": "脸颊 - 脸颊骨突出",
+      "Description": "Creator滑块“脸颊下的颧骨突出”（FaceGen形状控制“脸颊 - 凹/凸”）。0-255覆盖FaceRangeParam范围（原版 -10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData07",
+      "Name": "脸颊 - 脸颊",
+      "Description": "创建者滑块“脸颊之下脸颊”（FaceGen形状控制“脸颊 - 圆形/凹陷”）。0-255覆盖FaceRangeParam范围（原版为10到-10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData08",
+      "Name": "下巴 - 下巴位置",
+      "Description": "面部生成器滑块“下巴尖端位置”参数，用于控制FaceGen形状，“下巴 - 向前/向后”。0-255覆盖FaceRangeParam范围（原版-10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData09",
+      "Name": "下巴长度",
+      "Description": "创建者滑块：下巴长度在下巴下方（FaceGen形状控制“Chin - 发音/凹陷”）。0-255覆盖FaceRangeParam范围（原版为10到-10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData10",
+      "Name": "Chin - Chin 突出部分",
+      "Description": "面部凹陷程度滑块“下巴凹陷”（FaceGen形状控制“下巴-内收/突出”）。0-255覆盖面部范围参数范围（原版-10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData11",
+      "Name": "Chin - Chin深度",
+      "Description": "创建者滑块“下巴深度”在“下巴”下方（FaceGen形状控制“下巴 - 浅/深”）。0-255覆盖FaceRangeParam范围（原版 -10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData12",
+      "Name": "Chin - Chin 尺寸",
+      "Description": "创建者滑块的下巴尺寸，以下巴为基准（FaceGen形状控制“下巴 - 小/大”）。0-255覆盖FaceRangeParam范围（原版 -10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData13",
+      "Name": "Chin - Chin 高度",
+      "Description": "创建者滑块：下巴高度相对于下巴的高度（FaceGen形状控制“Chin - 高/低”）。0-255覆盖FaceRangeParam范围（原版-10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData14",
+      "Name": "Chin - Chin 宽度",
+      "Description": "创建者滑块：下巴宽度相对于下巴的位置（FaceGen形状控制“下巴 - 宽/窄”）。0-255覆盖FaceRangeParam范围（原版为10到-10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData15",
+      "Name": "眼睛 - 眼睛位置",
+      "Description": "创建者滑块的眼睛位置在眼睛下方（FaceGen形状控制“眼睛 - 向下/向上”）。0-255覆盖FaceRangeParam范围（原版 -10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData16",
+      "Name": "眼睛 - 眼睛大小",
+      "Description": "创建者滑块的眼睛大小在眼睛下方（FaceGen形状控制“眼睛 - 小/大”）。0-255覆盖FaceRangeParam范围（原版 -10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData17",
+      "Name": "眼睛 - 眼睛倾斜",
+      "Description": "Creator滑块“眼睛倾斜”（FaceGen形状控制“Eyes - 向内/向外倾斜”）为0。0到255覆盖FaceRangeParam范围（原版为-10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData18",
+      "Name": "眼睛 - 眼睛间距",
+      "Description": "创建者滑块眼睛间距（FaceGen形状控制“眼睛分开/靠近”）。0-255覆盖FaceRangeParam范围（原版为10到-10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData19",
+      "Name": "面部平衡 - 鼻子大小",
+      "Description": "创建者滑块的鼻子大小在面部平衡下（FaceGen形状控制“面部-眉毛-鼻子-下巴比例”）。0-255覆盖面部范围参数范围（原版为10到-10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData20",
+      "Name": "面部平衡 - 鼻子/额头比例",
+      "Description": "创建者滑块的鼻子/前额比例位于面部平衡之下（FaceGen形状控制“面部-前额-鼻子比例”）。0-255覆盖面部比例参数范围（原版-10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData21",
+      "Name": "隐藏形态 - 面部重/轻",
+      "Description": "FaceGen形状控制“Face - 重型/轻型”没有创建者滑块。已应用，但FaceRangeParam在原版中将其范围设定为0到0，因此没有效果。"
+    },
+    {
+      "Field": "faceGeoData22",
+      "Name": "面部平衡 - 面部突出",
+      "Description": "创建者滑块“面部突出度”在“面部平衡”下（FaceGen形状控制“面部 - 圆形/瘦削”）。0-255覆盖FaceRangeParam范围（原版为10到-10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData23",
+      "Name": "面部平衡 - 垂直面部比例",
+      "Description": "创建者滑块的垂直方向。面部比例在面部平衡下的数值（FaceGen形状控制“面部-高/低”）。0-255覆盖面部范围参数范围（原版为10到-10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData24",
+      "Name": "面部平衡 - 面部特征倾斜",
+      "Description": "创建者滑块面部特征倾斜度，在面部平衡下（FaceGen形状控制“面部向上/向下”）。0-255覆盖面部范围参数范围（原版为10到-10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData25",
+      "Name": "面部平衡 - 水平面部比例",
+      "Description": "创建者滑块水平面部比例在面部平衡下（FaceGen形状控制“宽/窄面部”）。0-255覆盖面部比例参数范围（原版为10到-10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData26",
+      "Name": "隐藏形状 - 额头小/大",
+      "Description": "FaceGen形状控制“前额 - 小/大”没有创建者滑块。已应用，但FaceRangeParam在原版中将其范围设定为0到0，因此没有效果。"
+    },
+    {
+      "Field": "faceGeoData27",
+      "Name": "前额/额骨 - 前额深度",
+      "Description": "创建者滑块：额头深度相对于额头/眉骨的高度（FaceGen形状控制“额头 - 高/低”）。0-255覆盖FaceRangeParam范围（原版 -5到5）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData28",
+      "Name": "前额/额骨 - 前额突出",
+      "Description": "Creator滑块：前额突出部分位于前额/眉骨下方（FaceGen形状控制“前额 - 向前/向后倾斜”）。0-255覆盖FaceRangeParam范围（原版为5到-5）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData29",
+      "Name": "隐藏形状 - 头部细长/宽大",
+      "Description": "FaceGen形状控制“头部 - 细长/宽大”。游戏未应用此功能，且没有创建者滑块。"
+    },
+    {
+      "Field": "faceGeoData30",
+      "Name": "下颌 - 下颌突出",
+      "Description": "Creator滑块“下颌突出度”下的“下颌”（FaceGen形状控制“下颌 - 缩回/突出”）。0-255覆盖FaceRangeParam范围（原版 -10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData31",
+      "Name": "颌部 - 颌部宽度",
+      "Description": "Creator滑块的颌部宽度在颌部下方（FaceGen形状控制“颌部 - 宽/窄”）。0-255覆盖FaceRangeParam范围（原版为5到-5）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData32",
+      "Name": "下颌 - 下颌",
+      "Description": "创建者滑块：下颌下方下颌（FaceGen形状控制“下颌-颈部 - 倾斜度高/低”）。0-255覆盖FaceRangeParam范围（原版为5到-5）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData33",
+      "Name": "颌部 - 颌部轮廓",
+      "Description": "创建者滑块：下颌轮廓下的下颌（FaceGen形状控制“下颌线 - 凹/凸”）。0-255覆盖面部范围参数范围（原版 -10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData34",
+      "Name": "嘴唇 - 嘴唇形状",
+      "Description": "创建者滑块“嘴唇下方的唇形”（FaceGen形状控制“嘴 - 画出的/紧闭的”）。0-255覆盖FaceRangeParam范围（原版为10到-10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData35",
+      "Name": "嘴唇 - 嘴唇大小",
+      "Description": "Creator滑块的嘴唇尺寸控制“嘴巴 - 开心/悲伤”。0-255覆盖FaceRangeParam范围（原版为10到-10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData36",
+      "Name": "嘴唇 - 嘴唇丰满度",
+      "Description": "Creator滑块：嘴唇丰满度（FaceGen形状控制“嘴巴 - 嘴唇凹陷/膨胀”）。范围覆盖FaceRangeParam的0-255区间（原版为-10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData37",
+      "Name": "嘴唇 - 口型表情",
+      "Description": "Creator滑块中的“嘴部表情”选项位于“嘴唇”下方（FaceGen形状控制“嘴部 - 大/小”）。其数值范围从0到255，覆盖FaceRangeParam范围（原版为10到-10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData38",
+      "Name": "嘴唇 - 唇部突出",
+      "Description": "Creator滑块：嘴唇下的突出部分（FaceGen形状控制“嘴巴 - 嘴唇撅起/收回”）。0-255覆盖FaceRangeParam范围（原版为10到-10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData39",
+      "Name": "嘴唇 - 唇部厚度",
+      "Description": "Creator滑块的嘴唇厚度（FaceGen形状控制“嘴 - 嘴唇薄/厚”）。0-255覆盖FaceRangeParam范围（原版-10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData40",
+      "Name": "嘴 - 嘴部突出",
+      "Description": "Creator滑块“嘴部突出”项下的“嘴部”（FaceGen形状控制“嘴部 - 突出/缩回”）。0-255覆盖FaceRangeParam范围（原版为10到-10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData41",
+      "Name": "嘴 - 嘴倾斜",
+      "Description": "Creator滑块“嘴部倾斜”选项下的“嘴部”（FaceGen形状控制“嘴部 - 向上/向下倾斜”）。0-255覆盖FaceRangeParam范围（原版为10到-10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData42",
+      "Name": "嘴 - 咬合",
+      "Description": "创建者滑块遮挡口部（FaceGen形状控制“口部 - 反颌/深颌”）。0-255覆盖FaceRangeParam范围（原版-10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData43",
+      "Name": "嘴 - 嘴的位置",
+      "Description": "Creator滑块的嘴部位置在嘴部下方（FaceGen形状控制“嘴部 - 向上/向下”）。0-255覆盖FaceRangeParam范围（原版为10到-10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData44",
+      "Name": "嘴 - 嘴宽",
+      "Description": "Creator滑块的嘴部宽度在嘴部下方（FaceGen形状控制“嘴部 - 宽/窄”）。0-255覆盖FaceRangeParam范围（原版为10到-10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData45",
+      "Name": "嘴与下巴距离",
+      "Description": "Creator滑块“嘴-下巴距离（FaceGen形状控制‘嘴-下巴距离 - 短/长’）”。0-255覆盖FaceRangeParam范围（原版-10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData46",
+      "Name": "鼻脊 - 鼻脊深度",
+      "Description": "创建者滑块“鼻梁深度”在“鼻梁”下方（FaceGen形状控制“鼻梁浅/深”）。0-255覆盖FaceRangeParam范围（原版-10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData47",
+      "Name": "鼻脊 - 鼻脊长度",
+      "Description": "创建者滑块“鼻梁长度”在“鼻梁”下方（FaceGen形状控制“鼻梁-短/长”）。0-255覆盖FaceRangeParam范围（原版-10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData48",
+      "Name": "鼻梁 - 鼻部位置",
+      "Description": "创建者滑块的鼻子位置位于鼻子脊下方（FaceGen形状控制“鼻子 - 向下/向上”）。0-255覆盖FaceRangeParam范围（原版 -10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData49",
+      "Name": "鼻梁 - 鼻尖高度",
+      "Description": "Creator滑块鼻尖高度相对于鼻梁的高度（FaceGen形状控制“鼻部 - 扁平/尖形”）。0-255覆盖FaceRangeParam范围（原版为10到-10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData50",
+      "Name": "鼻孔 - 鼻孔倾斜",
+      "Description": "创建者滑块“鼻孔倾斜”（FaceGen形状控制“鼻子 - 鼻孔向下/向上倾斜”）。0-255覆盖FaceRangeParam范围（原版-10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData51",
+      "Name": "鼻孔 - 鼻孔大小",
+      "Description": "Creator滑块“鼻孔大小”在“鼻孔”下方（FaceGen形状控制“鼻子 - 鼻孔小/大”）。0-255覆盖FaceRangeParam范围（原版-10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData52",
+      "Name": "鼻孔 - 鼻孔宽度",
+      "Description": "创建者滑块“鼻孔宽度”在“鼻孔”下（FaceGen形状控制“鼻子 - 鼻孔宽/窄”）。0-255覆盖FaceRangeParam范围（原版为10到-10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData53",
+      "Name": "鼻梁 - 鼻部突出",
+      "Description": "Creator滑块鼻部突出部分在鼻梁下方（FaceGen形状控制“鼻部 - 区域凹/凸”）。0-255覆盖FaceRangeParam范围（原版 -10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData54",
+      "Name": "前额/额骨 - 鼻梁高度",
+      "Description": "Creator滑块的鼻梁高度在额头/眉骨下方（FaceGen形状控制“鼻梁向下/向上”）。0-255覆盖FaceRangeParam范围（原版-10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData55",
+      "Name": "前额/头皮 - 桥突突出1",
+      "Description": "Creator滑块Bridge Protrusion 1位于前额/颅顶下方（FaceGen形状控制“鼻子 - 鼻翼浅/深”）。0-255覆盖FaceRangeParam范围（原版-10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData56",
+      "Name": "前额/头盖骨 - 桥突突出2",
+      "Description": "Creator滑块Bridge Protrusion 2位于前额/头盖骨下方（FaceGen形状控制“鼻子 - 鼻尖浅/深”）。0-255覆盖FaceRangeParam范围（原版-10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData57",
+      "Name": "前额/头皮 - 鼻梁宽度",
+      "Description": "Creator滑块的鼻梁宽度在额头/眉骨下方（FaceGen形状控制“鼻梁-窄/宽”）。0-255覆盖FaceRangeParam范围（原版-10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData58",
+      "Name": "鼻梁 - 鼻高",
+      "Description": "创建者滑块的鼻子高度在鼻子脊线下方（FaceGen形状控制“鼻子 - 短/长”）。0-255覆盖FaceRangeParam范围（原版 -10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData59",
+      "Name": "鼻脊 - 鼻斜",
+      "Description": "创建者滑块：鼻梁下方的鼻斜度（FaceGen形状控制“鼻部 - 向下/向上倾斜”）。0-255覆盖面部范围参数范围（原版 -10到10）；128约为中性值。"
+    },
+    {
+      "Field": "faceGeoData60",
+      "Name": "隐藏形态 - 寺庙细长/宽大",
+      "Description": "FaceGen形状控制“寺庙 - 细长/宽大”。游戏未应用此功能，且没有创建者滑块。"
+    },
+    {
+      "Field": "faceTexData00",
+      "Name": "面部纹理 - 胡须发红/苍白",
+      "Description": "FaceGen纹理控制“胡须 - 红润/苍白”。游戏未应用此功能，也没有创建者滑块。"
+    },
+    {
+      "Field": "faceTexData01",
+      "Name": "面部纹理 - 胡须明暗",
+      "Description": "FaceGen纹理控制“胡须 - 浅色/深色”。游戏未应用此功能，且没有创建者滑块。"
+    },
+    {
+      "Field": "faceTexData02",
+      "Name": "面部纹理 - 胡须脸颊明暗",
+      "Description": "FaceGen纹理控制“胡须 - 脸颊浅色/深色”。游戏未应用此设置，且没有创建者滑块。"
+    },
+    {
+      "Field": "faceTexData03",
+      "Name": "面部纹理 - 胡须圆形光/暗",
+      "Description": "FaceGen纹理控制“胡须 - 圆形光/暗”。游戏未应用此设置，且没有创建者滑块。"
+    },
+    {
+      "Field": "faceTexData04",
+      "Name": "面部纹理 - 胡须光/暗",
+      "Description": "FaceGen纹理控制“胡须 - 光/暗山羊胡子”。游戏未应用此功能，也没有创建者滑块。"
+    },
+    {
+      "Field": "faceTexData05",
+      "Name": "面部纹理 - 胡须八字须明暗",
+      "Description": "FaceGen纹理控制“胡须 - 小胡子浅色/深色”。游戏未应用此设置，也没有创建者滑块。"
+    },
+    {
+      "Field": "faceTexData06",
+      "Name": "面部纹理 - 脸颊腮红浅色/红色",
+      "Description": "FaceGen纹理控制“脸颊红晕 - 浅色/红色”没有创建者滑块。0-255覆盖FaceRangeParam范围（原版-10到10）。该控制应用于脸部的FaceGen纹理系数；ER的脸部颜色来自颜色字段，因此其可见效果尚未建立。"
+    },
+    {
+      "Field": "faceTexData07",
+      "Name": "面部纹理 - 眼窝有淤伤/发红",
+      "Description": "FaceGen纹理控制“眼窝 - 淤伤/明亮”没有创建者滑块。0-255覆盖FaceRangeParam范围（原版-10到10）。该控制应用于脸部的FaceGen纹理系数；ER的脸部颜色来自颜色字段，因此其可见效果尚未确定。"
+    },
+    {
+      "Field": "faceTexData08",
+      "Name": "面部纹理 - 眼窝深色/浅色",
+      "Description": "FaceGen纹理控制选项“眼窝 - 深色/浅色”没有创建者滑块。0-255覆盖FaceRangeParam范围（原版为-10到10）。该选项应用于脸部的FaceGen纹理系数；ER的脸部颜色来自颜色字段，因此其可见效果尚未确定。"
+    },
+    {
+      "Field": "faceTexData09",
+      "Name": "面部纹理 - 眉毛深色/浅色",
+      "Description": "FaceGen纹理控制“眉毛 - 深色/浅色”。游戏未应用此功能，也没有创建者滑块。"
+    },
+    {
+      "Field": "faceTexData10",
+      "Name": "面部纹理 - 眉毛低/高",
+      "Description": "FaceGen纹理控制“眉毛 - 低/高”。游戏未应用此设置，且没有创建者滑块。"
+    },
+    {
+      "Field": "faceTexData11",
+      "Name": "面部纹理 - 眉毛粗/细",
+      "Description": "FaceGen纹理控制“眉毛 - 浓密/稀疏”。游戏未应用此功能，也没有创建者滑块。"
+    },
+    {
+      "Field": "faceTexData12",
+      "Name": "面部纹理 - 眉毛非常细/粗",
+      "Description": "FaceGen纹理控制“眉毛 - 非常细/厚”。游戏未应用此设置，也没有创建者滑块。"
+    },
+    {
+      "Field": "faceTexData13",
+      "Name": "面部纹理 - 眉毛明暗调整",
+      "Description": "FaceGen纹理控制“眉毛 - 较浅光线/深色”。游戏未应用此设置，也没有创建者滑块。"
+    },
+    {
+      "Field": "faceTexData14",
+      "Name": "面部纹理 - 眉毛外部明暗",
+      "Description": "FaceGen纹理控制“眉毛 - 外部明暗”。游戏未应用此设置，也没有创建者滑块。"
+    },
+    {
+      "Field": "faceTexData15",
+      "Name": "面部纹理 - 眉毛上部分深色/浅色",
+      "Description": "FaceGen纹理控制“眉毛 - 上深/浅色”。游戏未应用此设置，也没有创建者滑块。"
+    },
+    {
+      "Field": "faceTexData16",
+      "Name": "面部纹理 - 眉毛的亮度修复，调整明暗程度",
+      "Description": "FaceGen纹理控制“眉毛 - 亮度调整 亮/暗”。游戏未应用此设置，且没有创建者滑块。"
+    },
+    {
+      "Field": "faceTexData17",
+      "Name": "面部纹理 - 内光下的眉毛修复明暗",
+      "Description": "FaceGen纹理控制“眉毛 - 内在柔和度修复 亮/暗”。游戏未应用此设置，且没有创建者滑块。"
+    },
+    {
+      "Field": "faceTexData18",
+      "Name": "面部纹理 - 眼睑明暗",
+      "Description": "FaceGen纹理控制“眼睑 - 亮/暗”没有创建者滑块。0-255覆盖FaceRangeParam范围（原版为10到-10）。该控制应用于脸部的FaceGen纹理系数；ER的脸部颜色来自颜色字段，因此其可见效果尚未确定。"
+    },
+    {
+      "Field": "faceTexData19",
+      "Name": "面部纹理 - 眼睑苍白/红色",
+      "Description": "FaceGen纹理控制“眼睑 - 苍白/红色”没有创建者滑块。0-255覆盖FaceRangeParam范围（原版-10到10）。该设置应用于脸部的FaceGen纹理系数；ER的脸部颜色来自颜色字段，因此其可见效果尚未确定。"
+    },
+    {
+      "Field": "faceTexData20",
+      "Name": "面部纹理 - 眼线明暗",
+      "Description": "FaceGen纹理控制“眼线 - 浅/深”没有创建者滑块。0-255覆盖FaceRangeParam范围（原版为10到-10）。该控制应用于脸部的FaceGen纹理系数；ER的脸部颜色来自颜色字段，因此其可见效果尚未确定。"
+    },
+    {
+      "Field": "faceTexData21",
+      "Name": "面部纹理 - 眼影明暗",
+      "Description": "FaceGen纹理控制“眼影 - 浅/深”没有创建者滑块。0-255覆盖FaceRangeParam范围（原版为10到-10）。该控制应用于脸部的FaceGen纹理系数；ER的脸部颜色来自颜色字段，因此其可见效果尚未建立。"
+    },
+    {
+      "Field": "faceTexData22",
+      "Name": "面部纹理 - 眼白暗/亮",
+      "Description": "FaceGen纹理控制“眼睛白色 - 暗/亮”。游戏未应用此功能，也没有创建者滑块。"
+    },
+    {
+      "Field": "faceTexData23",
+      "Name": "面部纹理 - 眼睛为深棕色/浅蓝色",
+      "Description": "FaceGen纹理控制“眼睛 - 深棕色/浅蓝色”。游戏未应用此设置，也没有创建者滑块。"
+    },
+    {
+      "Field": "faceTexData24",
+      "Name": "面部纹理 - 眼睛为深棕色/浅棕色",
+      "Description": "FaceGen纹理控制“眼睛 - 深棕色/浅棕色”。游戏未应用此设置，也没有创建者滑块。"
+    },
+    {
+      "Field": "faceTexData25",
+      "Name": "面部纹理 - 嘴唇发红/苍白",
+      "Description": "FaceGen纹理控制选项“嘴唇 - 发红/苍白”没有创建者滑块。0到255覆盖FaceRangeParam范围（原版为0到0）。该选项应用于脸部的FaceGen纹理系数；ER的脸部颜色来自颜色字段，因此其可见效果尚未建立。原版范围是0到0，因此没有效果。"
+    },
+    {
+      "Field": "faceTexData26",
+      "Name": "面部纹理 - 口红深红/浅蓝",
+      "Description": "FaceGen纹理控制“口红 - 深红/浅蓝”没有创建者滑块。0-255覆盖FaceRangeParam范围（原版为10到-10）。该控制应用于脸部的FaceGen纹理系数；ER的脸部颜色来自颜色字段，因此其可见效果尚未建立。"
+    },
+    {
+      "Field": "faceTexData27",
+      "Name": "面部纹理 - 口红深蓝色/浅红色",
+      "Description": "FaceGen纹理控制“口红 - 深蓝色/浅红色”没有创建者滑块。0-255覆盖FaceRangeParam范围（原版-10到10）。该控制应用于脸部的FaceGen纹理系数；ER的脸部颜色来自颜色字段，因此其可见效果尚未建立。"
+    },
+    {
+      "Field": "faceTexData28",
+      "Name": "面部纹理 - 鼻唇线明暗",
+      "Description": "FaceGen纹理控制“鼻唇线 - 浅色/深色”没有创建者滑块。0-255覆盖FaceRangeParam范围（原版为10到-10）。该控制应用于脸部的FaceGen纹理系数；ER的脸部颜色来自颜色字段，因此其可见效果尚未确定。"
+    },
+    {
+      "Field": "faceTexData29",
+      "Name": "面部纹理 - 纳雷斯小/大",
+      "Description": "FaceGen纹理控制选项“Nares - 小/大”没有创建者滑块。0到255覆盖FaceRangeParam范围（原版为0到10）。该选项应用于脸部的FaceGen纹理系数；ER的脸部颜色来自颜色字段，因此其可见效果尚未确定。"
+    },
+    {
+      "Field": "faceTexData30",
+      "Name": "面部纹理 - 鼻子苍白/红色",
+      "Description": "FaceGen纹理控制选项“鼻子 - 苍白/红色”没有创建者滑块。0-255覆盖FaceRangeParam范围（原版为-10到10）。该选项应用于脸部的FaceGen纹理系数；ER的脸部颜色来自颜色字段，因此其可见效果尚未确定。"
+    },
+    {
+      "Field": "faceTexData31",
+      "Name": "面部纹理 - 皮肤发红/苍白",
+      "Description": "FaceGen纹理控制选项“皮肤 - 潮红/苍白”没有创建者滑块。0-255覆盖FaceRangeParam范围（原版为10到-10）。该选项应用于脸部的FaceGen纹理系数；ER的脸部颜色来自颜色字段，因此其可见效果尚未确定。"
+    },
+    {
+      "Field": "faceTexData32",
+      "Name": "面部纹理 - 肤色深色/浅色",
+      "Description": "FaceGen纹理控制选项“肤色 - 深色/浅色”没有创建者滑块。0-255覆盖FaceRangeParam范围（原版为-0.5到0.5）。该选项应用于脸部的FaceGen纹理系数；ER的脸部颜色来自颜色字段，因此其可见效果尚未确定。"
+    },
+    {
+      "Field": "faceTexData33",
+      "Name": "面部纹理 - 皮肤色调为橙色/蓝色",
+      "Description": "FaceGen纹理控制选项“皮肤色调 - 橙色/蓝色”没有创建者滑块。0-255覆盖FaceRangeParam范围（原版为-2到2）。该选项应用于脸部的FaceGen纹理系数；ER的脸部颜色来自颜色字段，因此其可见效果尚未确定。"
+    },
+    {
+      "Field": "faceTexData34",
+      "Name": "面部纹理 - 皮肤色调为紫色/黄色",
+      "Description": "FaceGen纹理控制选项“皮肤色调 - 紫色/黄色”没有创建者滑块。0-255覆盖FaceRangeParam范围（原版为-4到5）。该选项应用于脸部的FaceGen纹理系数；ER的脸部颜色来自颜色字段，因此其可见效果尚未建立。"
+    },
+    {
+      "Field": "faceTexData35",
+      "Name": "面部纹理 - 皮肤色调红色/绿色",
+      "Description": "FaceGen纹理控制选项“皮肤色调 - 红色/绿色”没有创建者滑块。0到255覆盖FaceRangeParam范围（原版为-2到2）。该选项应用于脸部的FaceGen纹理系数；ER的脸部颜色来自颜色字段，因此其可见效果尚未确定。"
+    },
+    {
+      "Field": "faceGeoAsymData00",
+      "Name": "不对称 - 眉脊前轴扭曲",
+      "Description": "FaceGen 非对称形状控制“眉毛山脊 - 前进轴扭转”。将 0-255 映射到固定的 -10 到 10 之间（不是根据 FaceRangeParam 设定的）；128 约为中性值。没有创建者滑块；每个原版行都使用 128。"
+    },
+    {
+      "Field": "faceGeoAsymData01",
+      "Name": "不对称——颧骨突出不对称",
+      "Description": "FaceGen 非对称形状控制“脸颊骨骼 - 凸起不对称”。0-255 映射到固定的 -10 到 10 之间（不是来自 FaceRangeParam）；128 约为中性值。没有创建者滑块；每个原版行都使用 128。"
+    },
+    {
+      "Field": "faceGeoAsymData02",
+      "Name": "不对称 - 下巴轴线扭转",
+      "Description": "FaceGen 非对称形状控制“下巴-下巴轴扭转”。将 0-255 映射到固定的 -10 到 10 之间（不是来自 FaceRangeParam）；128 约为中性值。没有创建者滑块；每个原版行都使用 128。"
+    },
+    {
+      "Field": "faceGeoAsymData03",
+      "Name": "不对称——下巴前移轴扭曲",
+      "Description": "FaceGen 非对称形状控制“下巴-前倾轴扭转”。0-255 映射到固定的 -10 到 10 之间（不是来自 FaceRangeParam）；128 约为中性。没有创建者滑块；每个原版行都使用 128。"
+    },
+    {
+      "Field": "faceGeoAsymData04",
+      "Name": "不对称 - 下巴横向移动",
+      "Description": "FaceGen 非对称形状控制“下巴-横向移动”。0-255 映射到固定的 -10 到 10 之间（不是来自 FaceRangeParam）；128 约为中性值。没有创建者滑块；每个原版行都使用 128。"
+    },
+    {
+      "Field": "faceGeoAsymData05",
+      "Name": "不对称——眼睛高度差异",
+      "Description": "FaceGen 非对称形状控制“眼睛 - 高度差异”。0-255 映射到固定的 -10 到 10 之间（不是来自 FaceRangeParam）；128 约为中性值。没有创建者滑块；每个原版行都使用 128。"
+    },
+    {
+      "Field": "faceGeoAsymData06",
+      "Name": "不对称 - 眼睛横向偏移",
+      "Description": "FaceGen 不对称形状控制“眼睛 - 横向移动”。0-255 映射到固定的 -10 到 10 之间（不是来自 FaceRangeParam）；128 约为中性值。没有创建者滑块；每个原版行都使用 128。"
+    },
+    {
+      "Field": "faceGeoAsymData07",
+      "Name": "不对称 - 面部冠状弯曲",
+      "Description": "FaceGen 非对称形状控制“面部-冠状弯曲”。0-255 映射到固定的 -10 到 10 之间（不是来自 FaceRangeParam）；128 约为中性值。没有创建者滑块；每个原版行都使用 128。"
+    },
+    {
+      "Field": "faceGeoAsymData08",
+      "Name": "不对称性 - 面部冠状剪切",
+      "Description": "FaceGen 不对称形状控制“Face - 冠状剪切”。0-255 范围映射到固定的 -10 到 10 之间（不是来自 FaceRangeParam）；128 约为中性值。没有创建者滑块；每个原版行都使用 128。"
+    },
+    {
+      "Field": "faceGeoAsymData09",
+      "Name": "不对称 - 面部垂直轴扭曲",
+      "Description": "FaceGen 非对称形状控制“面部-垂直轴扭转”。0-255 映射到固定的 -10 到 10 之间（不是来自 FaceRangeParam）；128 约为中性值。没有创建者滑块；每个原版行都使用 128。"
+    },
+    {
+      "Field": "faceGeoAsymData10",
+      "Name": "不对称 - 前额正向轴扭曲",
+      "Description": "FaceGen 非对称形状控制“额头-前轴扭转”。0-255 映射到固定的 -10 到 10 之间（不是来自 FaceRangeParam）；128 约为中性值。没有创建者滑块；每个原版行都使用 128。"
+    },
+    {
+      "Field": "faceGeoAsymData11",
+      "Name": "不对称 - 嘴角横向偏移",
+      "Description": "FaceGen 非对称形状控制“嘴部-嘴角横向移动”。0-255 范围映射到固定的 -10 到 10 之间（不是根据 FaceRangeParam 设定的）；128 约为中性值。没有创建者滑块；每个原版行都使用 128。"
+    },
+    {
+      "Field": "faceGeoAsymData12",
+      "Name": "不对称 - 嘴部前轴扭曲",
+      "Description": "FaceGen 非对称形状控制“嘴部-前后轴扭转”。0-255 映射到固定的 -10 到 10 之间（不是来自 FaceRangeParam）；128 约为中性值。没有创建者滑块；每个原版行都使用 128。"
+    },
+    {
+      "Field": "faceGeoAsymData13",
+      "Name": "不对称 - 嘴部横向偏移",
+      "Description": "FaceGen 不对称形状控制“嘴部-横向移动”。0-255 映射到固定的 -10 到 10 之间（不是来自 FaceRangeParam）；128 约为中性值。没有创建者滑块；每个原版行都使用 128。"
+    },
+    {
+      "Field": "faceGeoAsymData14",
+      "Name": "不对称 - 嘴部扭曲与移动",
+      "Description": "FaceGen 非对称形状控制“嘴巴 - 扭转和移动”。0-255 映射到固定的 -10 到 10 之间（不是来自 FaceRangeParam）；128 约为中性。没有创建者滑块；每个原版行都使用 128。"
+    },
+    {
+      "Field": "faceGeoAsymData15",
+      "Name": "不对称性 - 口鼻冠状剪切",
+      "Description": "FaceGen 非对称形状控制“嘴-鼻子-冠状剪切”。0-255 映射到固定的 -10 到 10 之间（不是来自 FaceRangeParam）；128 约为中性值。没有创建者滑块；每个原版行都使用 128。"
+    },
+    {
+      "Field": "faceGeoAsymData16",
+      "Name": "不对称 - 口鼻横向偏移",
+      "Description": "FaceGen 非对称形状控制“嘴-鼻子-横向移动”。0-255 映射到固定的 -10 到 10 之间（不是来自 FaceRangeParam）；128 约为中性值。没有创建者滑块；每个原版行都使用 128。"
+    },
+    {
+      "Field": "faceGeoAsymData17",
+      "Name": "不对称 - 鼻梁横向偏移",
+      "Description": "FaceGen 非对称形状控制“鼻子-桥横向偏移”。0-255 映射到固定的 -10 到 10 之间（不是来自 FaceRangeParam）；128 约为中性值。没有创建者滑块；每个原版行都使用 128。"
+    },
+    {
+      "Field": "faceGeoAsymData18",
+      "Name": "不对称 - 鼻子前额轴扭曲",
+      "Description": "FaceGen 非对称形状控制“鼻子 - 正面轴扭转”。0-255 映射到固定的 -10 到 10 之间（不是来自 FaceRangeParam）；128 约为中性值。没有创建者滑块；每个原版行都使用 128。"
+    },
+    {
+      "Field": "faceGeoAsymData19",
+      "Name": "不对称 - 诺斯塞利昂横向偏移",
+      "Description": "FaceGen 非对称形状控制“鼻子 - sellion横向偏移”。0-255的数值映射到固定的-10到10之间（不是来自FaceRangeParam）；128约为中性值。没有创建者滑块；每个原版行都使用128。"
+    },
+    {
+      "Field": "faceGeoAsymData20",
+      "Name": "不对称 - 鼻尖横向偏移",
+      "Description": "FaceGen 非对称形状控制“鼻子-尖端横向移动”。0-255的数值映射到固定的-10到10之间（并非来自FaceRangeParam）；128约为中性值。没有创建者滑块；每个原版行都使用128。"
+    },
+    {
+      "Field": "faceGeoAsymData21",
+      "Name": "不对称 - 鼻子横向偏移",
+      "Description": "FaceGen 非对称形状控制“鼻子 - 横向移动”。0-255 映射到固定的 -10 到 10 之间（不是来自 FaceRangeParam）；128 约为中性值。没有创建者滑块；每个原版行都使用 128。"
+    },
+    {
+      "Field": "faceGeoAsymData22",
+      "Name": "不对称 - 鼻子垂直轴扭曲",
+      "Description": "FaceGen 非对称形状控制“鼻子 - 垂直轴扭转”。0-255 映射到固定的 -10 到 10 之间（不是从 FaceRangeParam 得来）；128 约为中性值。没有创建者滑块；每个原版行都使用 128。"
+    },
+    {
+      "Field": "faceGeoAsymData23",
+      "Name": "不对称 - 鼻子区域前额轴扭曲",
+      "Description": "FaceGen 非对称形状控制“鼻子区域 - 正面轴扭转”。将 0-255 映射到固定的 -10 到 10 之间（不是从 FaceRangeParam 得来）；128 约为中性值。没有创建者滑块；每个原版行都使用 128。"
+    },
+    {
+      "Field": "faceGeoAsymData24",
+      "Name": "不对称 - 鼻孔前额轴扭曲",
+      "Description": "FaceGen 非对称形状控制“鼻孔 - 前额轴扭转”。将 0-255 映射到固定的 -10 到 10 之间（不是根据 FaceRangeParam 设定的）；128 约为中性值。没有创建者滑块；每个原版行都使用 128。"
+    },
+    {
+      "Field": "faceGeoAsymData25",
+      "Name": "不对称 - 鼻孔横向偏移",
+      "Description": "FaceGen 非对称形状控制“鼻孔 - 横向移动”。0-255 映射到固定的 -10 到 10 之间（不是来自 FaceRangeParam）；128 约为中性值。没有创建者滑块；每个原版行都使用 128。"
+    }
+  ]
+}

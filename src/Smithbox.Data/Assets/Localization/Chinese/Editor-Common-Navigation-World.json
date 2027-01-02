@@ -1,0 +1,6 @@
+{
+  "Entries": [
+    { "Key": "NAV_WLD_Bhv_State", "Text": "{0} · {1} · 状态 {2}" },
+    { "Key": "NAV_WLD_Cutscene_Cut", "Text": "{0} · 剪辑 {1}" }
+  ]
+}

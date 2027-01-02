@@ -1,0 +1,388 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_Tools_Memory_Missing_AOB",
+      "Text": "在内存中找不到用于{0}的AOB。"
+    },
+    {
+      "Key": "PARAM_Tools_Memory_No_Game_Process",
+      "Text": "找不到 {0} 的游戏进程。请先启动游戏。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Param_ID",
+      "Text": "{0} ID"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Hint",
+      "Text": "将选中的物品传递给正在运行的玩家。先加载角色。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Unsupported_Param",
+      "Text": "选择以下参数中的一行：{0}。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Item_Header",
+      "Text": "项目"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Item_Header_TT",
+      "Text": "要给出的行。对于可堆叠物品，每个选定的行都会被给出。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Item_Selected_Count",
+      "Text": "已选择 {0} 行，且已全部给予。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Item_Designer_Active_Only",
+      "Text": "选择了{0}行。设置设计师选项后，只有当前行会被应用。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Number_of_Spawned_Items_TT",
+      "Text": "要给予多少件物品。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Quantity_Input_TT",
+      "Text": "要给出的物品数量，从1到999。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Reinforcement_Level_TT",
+      "Text": "武器的强化等级。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Reinforce_Input_TT",
+      "Text": "升级级别，从0到{0}。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Gem_Header_TT",
+      "Text": "武器上安装了“战灰”。右键点击该区域选择行。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Gem_Input_TT",
+      "Text": "装备参数宝石行ID，或-1表示无。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Durability_TT",
+      "Text": "给予物品时的耐久度。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Durability_Input_TT",
+      "Text": "耐用性，或全耐用性为-1。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Actions_Header_TT",
+      "Text": "将物品给予正在奔跑的玩家。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Action_Give_Item_TT",
+      "Text": "立即给予物品。游戏必须加载了角色。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Action_Reset_Designer",
+      "Text": "重置设计器"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Action_Reset_Designer_TT",
+      "Text": "将所有插槽重置为随机。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Designer_Header",
+      "Text": "遗迹设计师"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Designer_Header_TT",
+      "Text": "选择每个槽位的内容。随机保留的槽位将保持游戏的随机结果。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Designer_Missing_Params",
+      "Text": "设计器需要 {0} 和 {1} 参数，但它们尚未加载。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Designer_No_Slots",
+      "Text": "这一行没有设计槽位。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Designer_Allow_Any",
+      "Text": "允许任何效果"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Designer_Allow_Any_TT",
+      "Text": "列出每个槽位的所有效果，而不仅仅是该槽位可以滚动的效果。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Designer_Slot_TT",
+      "Text": "此槽位可随机生成的效果来自表 {0}。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Designer_Slot_Combo_TT",
+      "Text": "该插槽的效果。随机保持游戏的滚动；无则让该插槽保持空位。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Designer_Random",
+      "Text": "随机"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Designer_Random_TT",
+      "Text": "保留游戏为这个插槽生成的效果。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Designer_None",
+      "Text": "无"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Designer_None_TT",
+      "Text": "将此槽位留空。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Designer_Option_Weighted",
+      "Text": "{0}（权重{1}）"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Slot_Effect",
+      "Text": "效果 {0}"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Slot_Curse",
+      "Text": "诅咒 {0}"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_No_Active_Row",
+      "Text": "未选择活动行。请在参数编辑器中选择一行。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Number_of_Spawned_Items",
+      "Text": "生成物品数量"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Reinforcement_Level",
+      "Text": "强化等级"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Durability",
+      "Text": "耐久度"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Action_Give_Item",
+      "Text": "给予物品"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_No_Offsets",
+      "Text": "未找到物品Gib偏移量。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_No_Param",
+      "Text": "未选择用于物品传递的参数。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_No_Rows",
+      "Text": "物品生成尚未选择行。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_No_Base_Weapon",
+      "Text": "未找到 EquipParamCustomWeapon 的基础武器 ID。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_No_EquipParamWeapon",
+      "Text": "找不到ID为{0}的武器装备参数。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_No_Game_Offset",
+      "Text": "Item Gib 没有可用的游戏偏移。"
+    },
+    {
+      "Key": "PARAM_Tools_SpEffectGib_Hint",
+      "Text": "在运行游戏中将选定的SpEffect应用于玩家，例如休眠的夜幕力量。先加载角色。"
+    },
+    {
+      "Key": "PARAM_Tools_SpEffectGib_Select_Param",
+      "Text": "在{0}中选择一行。"
+    },
+    {
+      "Key": "PARAM_Tools_SpEffectGib_No_Active_Row",
+      "Text": "未选择活动行。请选择要应用的 SpEffect。"
+    },
+    {
+      "Key": "PARAM_Tools_SpEffectGib_SpEffect_Header",
+      "Text": "Sp效应"
+    },
+    {
+      "Key": "PARAM_Tools_SpEffectGib_SpEffect_Header_TT",
+      "Text": "要应用的SpEffect：当前行。"
+    },
+    {
+      "Key": "PARAM_Tools_SpEffectGib_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "PARAM_Tools_SpEffectGib_Actions_Header_TT",
+      "Text": "在运行游戏中将SpEffect应用于玩家。"
+    },
+    {
+      "Key": "PARAM_Tools_SpEffectGib_Action_Give",
+      "Text": "给予 SpEffect"
+    },
+    {
+      "Key": "PARAM_Tools_SpEffectGib_Action_Give_TT",
+      "Text": "现在对玩家应用SpEffect。游戏必须运行且已加载角色。"
+    },
+    {
+      "Key": "PARAM_Tools_SpEffectGib_Unresolved",
+      "Text": "找不到游戏的应用 SpEffect 函数。此游戏版本可能尚未支持。"
+    },
+    {
+      "Key": "PARAM_Tools_SpEffectGib_No_Player",
+      "Text": "玩家角色尚未加载。加载一个角色，然后再次尝试。"
+    },
+    {
+      "Key": "PARAM_Tools_SpEffectGib_Given",
+      "Text": "已向玩家应用 SpEffect {0}。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Unresolved",
+      "Text": "找不到游戏的给予物品功能。此游戏版本可能尚未支持。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_Version_Mismatch",
+      "Text": "运行游戏为版本 {0}，但选定的参数加载器偏移值适用于 {1}。请在参数编辑器偏好设置中选择匹配的偏移值。"
+    },
+    {
+      "Key": "PARAM_Tools_ItemGib_No_Manager",
+      "Text": "游戏的物品管理器尚未准备好。加载一个角色，然后再次尝试。"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Header",
+      "Text": "重新装填器"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Hint",
+      "Text": "警告：参数重载器仅适用于现有行。\n新增行和更改行 ID 后需要重启游戏。"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Header_Actions",
+      "Text": "操作"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Header_Actions_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Action_Reload_Individual",
+      "Text": "重载选中参数"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Action_Reload_Individual_TT",
+      "Text": "在游戏中重新加载选定的参数。\n快捷方式：{0}"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Action_Reload_All",
+      "Text": "重载所有参数"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Action_Reload_All_TT",
+      "Text": "重新加载游戏中的所有参数。\n快捷方式：{0}"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Action_Current_Param",
+      "Text": "当前参数"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Action_Current_Param_TT",
+      "Text": "警告：参数重载器仅适用于现有行。\n新增行和更改行 ID 后需要重启游戏。\n快捷键：{0}"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Action_All_Params",
+      "Text": "所有参数"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Action_All_Params_TT",
+      "Text": "警告：参数重载器仅适用于现有行。\n新增行和更改行 ID 后需要重启游戏。\n快捷键：{0}"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_No_Actions",
+      "Text": "该项目类型没有可用的操作。"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Task_Success",
+      "Text": "参数加载器更新了游戏中的参数。"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Task_Fail",
+      "Text": "参数加载器失败。"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Missing_Game",
+      "Text": "找不到正在运行的游戏。"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Invalid_Param",
+      "Text": "参数加载器无法加载{0}。"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Missing_AOB",
+      "Text": "参数加载器无法加载{0}，因为未找到给定的AOB。"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Missing_Base_Address",
+      "Text": "未能找到基址。"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Missing_Param_Offset",
+      "Text": "参数重载器找不到 {0} 的参数偏移。"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Invalid_Offset",
+      "Text": "参数类型 {0} 的偏移量无效或没有行供参数加载器使用。"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Missing_In_Editor",
+      "Text": "参数类型 {0}：行 {1} 索引 {2} 在内存中存在，但在参数重新加载操作期间不在编辑器中。\n尝试保存参数并重启游戏。"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Missing_Bitfield_Type",
+      "Text": "意外的 BitField 类型"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Missing_Field_Type",
+      "Text": "意外的字段类型"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Unknown_Bitfield_Length",
+      "Text": "未知的位域长度"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Failed_Game_Offset_Creation",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_No_Param_Selected",
+      "Text": "没有为参数加载器选择参数。"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Cannot_Reload",
+      "Text": "参数重载器无法重载此项目。"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Map_Not_Loaded",
+      "Text": "{0} 未重新加载：游戏已加载地图 {1}。"
+    },
+    {
+      "Key": "PARAM_Tools_Reloader_Map_Params_Skipped",
+      "Text": "对于未加载的地图，跳过了{0}个地图参数（游戏已加载了地图{1}）。"
+    },
+    {
+      "Key": "PARAM_Tools_Give_Header",
+      "Text": "给予玩家"
+    },
+    {
+      "Key": "PARAM_Tools_Give_Tab_Items",
+      "Text": "物品"
+    },
+    {
+      "Key": "PARAM_Tools_Give_Tab_SpEffects",
+      "Text": "特效效果"
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "Param": "REINFORCE_PARAM_WEAPON_ST",
+  "Type": "REINFORCE_PARAM_WEAPON_ST",
+  "Name": "REINFORCE_PARAM_WEAPON_ST",
+  "Description": "定义了武器升级等级。武器使用行强化类型ID加上其升级等级（武器ID的最后两位数字）。该行会提升武器在该等级下的攻击力、防御力，并提供该等级所需的材料及卢恩成本。比率是乘数：1表示武器价值不变。",
+  "Fields": [
+    {
+      "Field": "physicsAtkRate",
+      "Name": "伤害%：物理",
+      "Description": "该等级下武器基础物理攻击的倍增系数。"
+    },
+    {
+      "Field": "magicAtkRate",
+      "Name": "伤害%：魔力",
+      "Description": "该等级下武器基础魔法攻击的倍增系数。"
+    },
+    {
+      "Field": "fireAtkRate",
+      "Name": "伤害%：火",
+      "Description": "该等级下武器基础攻击的倍率。"
+    },
+    {
+      "Field": "thunderAtkRate",
+      "Name": "伤害%：雷",
+      "Description": "该等级下武器基础闪电攻击的倍增系数。"
+    },
+    {
+      "Field": "staminaAtkRate",
+      "Name": "伤害百分比：体力",
+      "Description": "该等级下武器基础精力攻击的倍数值（对防御目标造成的精力伤害）。"
+    },
+    {
+      "Field": "saWeaponAtkRate",
+      "Name": "伤害百分比：平衡度",
+      "Description": "该等级下武器姿态伤害的倍数。原版：始终为1。"
+    },
+    {
+      "Field": "saDurabilityRate",
+      "Name": "韧性耐久度",
+      "Description": "游戏中似乎未使用（该武器自身的耐久度也没有被读取）。原版：始终为1。"
+    },
+    {
+      "Field": "correctStrengthRate",
+      "Name": "修正百分比：力量",
+      "Description": "此级别下武器力量缩放的乘数。亲和力缩放的覆盖值（AttackElementCorrectParam）也会乘以此值。0会移除该缩放：原版弩和弩炮系列使用0。"
+    },
+    {
+      "Field": "correctAgilityRate",
+      "Name": "修正百分比：敏捷",
+      "Description": "此级别下武器敏捷性的加成倍数。任何亲和力的加成倍数（攻击元素修正参数）也会随之增加。值为0则移除该加成：原版的厚重武器以及弩/弩炮系列使用0。"
+    },
+    {
+      "Field": "correctMagicRate",
+      "Name": "修正百分比：智力",
+      "Description": "此等级下武器智力补正的倍率。质变的补正覆盖（AttackElementCorrectParam）也会乘以此值。0 会移除该补正：原版弩和弩炮行使用 0。"
+    },
+    {
+      "Field": "correctFaithRate",
+      "Name": "修正百分比：FTH",
+      "Description": "此级别下武器信仰值的乘数效果。任何亲和力的缩放覆盖值（AttackElementCorrectParam）也会随之乘以此乘数。0会移除该缩放效果：原版弩和弩炮系列使用0。"
+    },
+    {
+      "Field": "physicsGuardCutRate",
+      "Name": "护甲吸收率：物理",
+      "Description": "此等级下武器物理护盾伤害否定的倍率。原版：某些亲和性下为0.95，其他情况为1。"
+    },
+    {
+      "Field": "magicGuardCutRate",
+      "Name": "护甲吸收率：魔法",
+      "Description": "该等级下武器魔法护盾伤害否定的倍数。原版：根据亲和力不同，为0.95到1.25。"
+    },
+    {
+      "Field": "fireGuardCutRate",
+      "Name": "护甲吸收率：火属性",
+      "Description": "该等级下武器火护盾伤害否定的倍率。原版：根据亲和力，倍率为0.95到1.25（火属性行中最高）。"
+    },
+    {
+      "Field": "thunderGuardCutRate",
+      "Name": "护甲吸收率：闪电",
+      "Description": "该等级下武器闪电护盾伤害否定的倍率。原版：根据亲和力不同，倍率为0.95到1.25。"
+    },
+    {
+      "Field": "poisonGuardResistRate",
+      "Name": "防御抗性百分比：中毒",
+      "Description": "该等级下武器毒护抗性上的倍增效果（防护时有多少增益被阻挡）。原版：某些亲和性上为0.95，其他情况为1。"
+    },
+    {
+      "Field": "diseaseGuardResistRate",
+      "Name": "防御抗性百分比：猩红腐败",
+      "Description": "该等级下武器猩红腐守护甲的抗性提升倍数。原版：某些亲和性下为0.95，其他情况为1。"
+    },
+    {
+      "Field": "bloodGuardResistRate",
+      "Name": "防御抗性百分比：血液损失",
+      "Description": "此等级下武器血液损失防护抵抗力的倍增系数。原版：某些亲和性下为0.95，其他情况为1。"
+    },
+    {
+      "Field": "curseGuardResistRate",
+      "Name": "防御抗性百分比：死亡枯萎",
+      "Description": "该等级下武器对死亡枯萎护盾的抵抗能力增加倍数。原版：某些亲和性下为0.95，其他情况为1。"
+    },
+    {
+      "Field": "staminaGuardDefRate",
+      "Name": "护甲提升百分比",
+      "Description": "该等级下武器护盾提升的乘数。原版：1到1.32。"
+    },
+    {
+      "Field": "spEffectId1",
+      "Name": "行为 SpEffect [1] 偏移量",
+      "Description": "将武器行为中的SpEffect 1 ID添加到此级别，因此每个级别可以使用自己的SpEffect行。原版：Blood行会添加级别（1-25）。"
+    },
+    {
+      "Field": "spEffectId2",
+      "Name": "行为 SpEffect [2] 偏移量",
+      "Description": "将武器行为中的SpEffect 2 ID增加到此级别。原版：寒冷和中毒行会添加该级别（1-25）。"
+    },
+    {
+      "Field": "spEffectId3",
+      "Name": "行为 SpEffect [3] 偏移量",
+      "Description": "已将该行为添加到武器的Behavior SpEffect 3 ID的此级别中。原版：始终为0。"
+    },
+    {
+      "Field": "residentSpEffectId1",
+      "Name": "被动效果 SpEffect [1] 偏移量",
+      "Description": "已将该武器的被动SpEffect 1 ID增加到此级别。原版：始终为0。"
+    },
+    {
+      "Field": "residentSpEffectId2",
+      "Name": "被动效果 SpEffect [2] 偏移量",
+      "Description": "已将此武器的被动SpEffect 2 ID增加到此级别。原版：始终为0。"
+    },
+    {
+      "Field": "residentSpEffectId3",
+      "Name": "被动效果 SpEffect [3] 偏移量",
+      "Description": "已将此武器的被动SpEffect 3 ID增加到该级别。原版：始终为0。"
+    },
+    {
+      "Field": "materialSetId",
+      "Name": "强化材料套装偏移量",
+      "Description": "已添加到武器的强化材料集ID中，以选择所需的材料行来升级到此等级。原版：各材料行使用自己的等级，因此常规材料集需要2块锻造石[1]来提升1点，以及1块古代龙类锻造石来提升25点。"
+    },
+    {
+      "Field": "maxReinforceLevel",
+      "Name": "匹配升级等级",
+      "Description": "这一行在常规的0-25等级范围内所代表的等级。游戏记录玩家获得的所有武器中的最高值，并将其用于多人匹配，上限为25，受GameSystemCommonParam的武器等级限制。原版：与常规行中的等级相同；严肃等级将+1至+10映射到2、5、7、10、12、15、17、20、22和25。"
+    },
+    {
+      "Field": "darkAtkRate",
+      "Name": "伤害%：圣",
+      "Description": "该等级下武器基础神圣攻击的倍率。"
+    },
+    {
+      "Field": "darkGuardCutRate",
+      "Name": "护盾吸收率：神圣",
+      "Description": "该等级下武器神圣护盾伤害否定的倍率。原版：根据亲和力不同，倍率为0.95到1.25。"
+    },
+    {
+      "Field": "correctLuckRate",
+      "Name": "修正百分比：ARC",
+      "Description": "此级别下武器奥术属性的乘数。任何亲和力的属性乘数修正（AttackElementCorrectParam）也会与之相乘。0会移除该乘数：原版弩和弩炮系列使用0。"
+    },
+    {
+      "Field": "freezeGuardDefRate",
+      "Name": "防御抗性百分比：霜冻抗性",
+      "Description": "该等级下武器对霜冻护盾的抵抗能力提升倍数。原版：某些亲和性下为0.95，其他情况为1。"
+    },
+    {
+      "Field": "reinforcePriceRate",
+      "Name": "强化价格比率",
+      "Description": "武器强化价格的倍增系数：升级到此级别的费用是该价格乘以此比率，结果向下取整。"
+    },
+    {
+      "Field": "baseChangePriceRate",
+      "Name": "基础变更价格率",
+      "Description": "游戏中似乎未使用。原版：始终为1。"
+    },
+    {
+      "Field": "enableGemRank",
+      "Name": "战争之灰最高等级",
+      "Description": "只有当其等级不超过此值时，才能应用“战灰”效果（适用于允许“战灰”效果类型的武器）。原版：始终为0，因为“战灰”的等级始终如此。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "sleepGuardDefRate",
+      "Name": "防御抗性百分比：睡眠",
+      "Description": "该等级下武器睡眠防护的加成系数。原版：某些亲和性下为0.95，其他情况为1。"
+    },
+    {
+      "Field": "madnessGuardDefRate",
+      "Name": "防御抗性百分比：疯狂",
+      "Description": "该等级下武器疯狂防护的抵抗能力提升倍数。原版：某些亲和性下为0.95，其他情况为1。"
+    },
+    {
+      "Field": "baseAtkRate",
+      "Name": "伤害百分比：基础攻击力",
+      "Description": "在“AtkParam”参数中，当武器的基础攻击增加时，平击的倍率会随之增加，这一倍率通常基于“Ash of War”攻击。原版：当基础攻击为0时倍率为1，在常规攻击时增加到+25时倍率为4。"
+    }
+  ]
+}

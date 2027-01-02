@@ -1,0 +1,168 @@
+{
+  "Param": "ASSET_MATERIAL_SFX_PARAM_ST",
+  "Type": "ASSET_MATERIAL_SFX_PARAM_ST",
+  "Name": "ASSET_MATERIAL_SFX_PARAM_ST",
+  "Description": "当损坏的资产首次落地时播放的效果。该行是它落地的材质ID（可能是表面撞击材质）；列是资产的“落地SFX列”（AssetEnvironmentGeometryParam）。原版：只有列00被设置，且没有资产使用落地列。",
+  "Fields": [
+    {
+      "Field": "sfxId_00",
+      "Name": "音效ID [00]",
+      "Description": "对于其着陆音效列为0的资产，效果为0。0：无效果。"
+    },
+    {
+      "Field": "sfxId_01",
+      "Name": "音效ID [01]",
+      "Description": "对于其着陆音效列为1的资产，效果为0。0：无效果。"
+    },
+    {
+      "Field": "sfxId_02",
+      "Name": "音效ID [02]",
+      "Description": "对于其着陆音效列为2的资产，效果为0。无效果。"
+    },
+    {
+      "Field": "sfxId_03",
+      "Name": "音效ID [03]",
+      "Description": "对于其着陆音效列为3的资产，效果为0。无效果。"
+    },
+    {
+      "Field": "sfxId_04",
+      "Name": "音效ID [04]",
+      "Description": "对于其着陆音效列为4的资产，效果为0。0：无效果。"
+    },
+    {
+      "Field": "sfxId_05",
+      "Name": "音效ID [05]",
+      "Description": "对于其着陆音效列为5的资产，效果为0。无效果。"
+    },
+    {
+      "Field": "sfxId_06",
+      "Name": "音效ID [06]",
+      "Description": "对于其着陆音效列为6的资产，效果为0。0：无效果。"
+    },
+    {
+      "Field": "sfxId_07",
+      "Name": "音效ID [07]",
+      "Description": "对于其着陆音效列为7的资产，效果为0。0：无效果。"
+    },
+    {
+      "Field": "sfxId_08",
+      "Name": "音效ID [08]",
+      "Description": "对于其着陆音效列为8的资产，效果为0。0：无效果。"
+    },
+    {
+      "Field": "sfxId_09",
+      "Name": "音效ID [09]",
+      "Description": "对于其着陆音效列为9的资产，效果为0。0：无效果。"
+    },
+    {
+      "Field": "sfxId_10",
+      "Name": "音效ID [10]",
+      "Description": "对于其着陆音效列为10的资产，效果为0。0：无效果。"
+    },
+    {
+      "Field": "sfxId_11",
+      "Name": "声效ID [11]",
+      "Description": "对于其着陆音效列为11的资产，效果为0。0：无效果。"
+    },
+    {
+      "Field": "sfxId_12",
+      "Name": "声效ID [12]",
+      "Description": "对于其着陆音效列为12的资产，效果为0。0：无效果。"
+    },
+    {
+      "Field": "sfxId_13",
+      "Name": "声效ID [13]",
+      "Description": "对于其着陆音效列为13的资产，效果为0。0：无效果。"
+    },
+    {
+      "Field": "sfxId_14",
+      "Name": "音效ID [14]",
+      "Description": "对于其着陆音效列为14的资产，效果为0。0：无效果。"
+    },
+    {
+      "Field": "sfxId_15",
+      "Name": "声效ID [15]",
+      "Description": "对于其着陆音效列为15的资产，效果为0。0：无效果。"
+    },
+    {
+      "Field": "sfxId_16",
+      "Name": "声效ID [16]",
+      "Description": "对于其着陆音效列为16的资产，效果为0。0：无效果。"
+    },
+    {
+      "Field": "sfxId_17",
+      "Name": "音效ID [17]",
+      "Description": "对于其着陆音效列为17的资产，效果为0。0：无效果。"
+    },
+    {
+      "Field": "sfxId_18",
+      "Name": "音效ID [18]",
+      "Description": "对于其着陆音效列为18的资产，效果为0。0：无效果。"
+    },
+    {
+      "Field": "sfxId_19",
+      "Name": "音效ID [19]",
+      "Description": "对于其着陆音效列为19的资产，效果为0。无效果。"
+    },
+    {
+      "Field": "sfxId_20",
+      "Name": "音效ID [20]",
+      "Description": "对于其着陆音效列为20的资产，效果为0。0：无效果。"
+    },
+    {
+      "Field": "sfxId_21",
+      "Name": "声效ID [21]",
+      "Description": "对于其着陆音效列为21的资产，效果为0。0：无效果。"
+    },
+    {
+      "Field": "sfxId_22",
+      "Name": "音效ID [22]",
+      "Description": "对于其着陆音效列为22的资产，效果为0。无效果。"
+    },
+    {
+      "Field": "sfxId_23",
+      "Name": "音效ID [23]",
+      "Description": "对于其着陆音效列为23的资产，效果为0。0：无效果。"
+    },
+    {
+      "Field": "sfxId_24",
+      "Name": "音效ID [24]",
+      "Description": "对于其着陆音效列为24的资产，效果为0。0：无效果。"
+    },
+    {
+      "Field": "sfxId_25",
+      "Name": "声效ID [25]",
+      "Description": "对于其着陆音效列为25的资产，效果为0。0：无效果。"
+    },
+    {
+      "Field": "sfxId_26",
+      "Name": "声效ID [26]",
+      "Description": "对于其着陆音效列为26的资产，效果为0。0：无效果。"
+    },
+    {
+      "Field": "sfxId_27",
+      "Name": "音效ID [27]",
+      "Description": "对于其着陆音效列为27的资产，效果为0。0：无效果。"
+    },
+    {
+      "Field": "sfxId_28",
+      "Name": "音效ID [28]",
+      "Description": "对于其着陆音效列为28的资产，效果为0。0：无效果。"
+    },
+    {
+      "Field": "sfxId_29",
+      "Name": "音效ID [29]",
+      "Description": "对于其着陆音效列为29的资产，效果为0。无效果。"
+    },
+    {
+      "Field": "sfxId_30",
+      "Name": "音效ID [30]",
+      "Description": "对于着陆音效列为30的资产，效果为0。0：无效果。"
+    },
+    {
+      "Field": "sfxId_31",
+      "Name": "音效ID [31]",
+      "Description": "对于其着陆音效列为31的资产，效果为0。无效果。"
+    }
+  ]
+}

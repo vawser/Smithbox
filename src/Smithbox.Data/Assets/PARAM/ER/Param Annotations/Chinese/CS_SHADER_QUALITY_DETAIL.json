@@ -1,0 +1,28 @@
+{
+  "Param": "CS_SHADER_QUALITY_DETAIL",
+  "Type": "CS_SHADER_QUALITY_DETAIL",
+  "Name": "CS_SHADER_QUALITY_DETAIL",
+  "Description": "Shader质量选项的每个级别对应的着色器功能设置。从系统参数加载，而非regulation.bin。文件顺序的前5行分别是关闭、低、中等、高和最高级别；行ID被忽略，后续行不会读取。如果参数数据版本不是1，则整个参数将被忽略。",
+  "Fields": [
+    {
+      "Field": "sssEnabled",
+      "Name": "支持地下散射。",
+      "Description": "启用次表面散射（光线穿透皮肤等材质）。原版：关闭、开启和低档。"
+    },
+    {
+      "Field": "tessellationEnabled",
+      "Name": "网格化已启用。",
+      "Description": "启用镶嵌。原版：高和最大模式下为开。"
+    },
+    {
+      "Field": "highPrecisionNormalEnabled",
+      "Name": "高精度法线",
+      "Description": "在G缓冲区中以更高的精度存储表面法线。原版：仅对最大模式开启。"
+    },
+    {
+      "Field": "dmy",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

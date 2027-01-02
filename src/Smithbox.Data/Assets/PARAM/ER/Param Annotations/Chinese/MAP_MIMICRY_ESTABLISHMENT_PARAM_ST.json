@@ -1,0 +1,73 @@
+{
+  "Param": "MAP_MIMICRY_ESTABLISHMENT_PARAM_ST",
+  "Type": "MAP_MIMICRY_ESTABLISHMENT_PARAM_ST",
+  "Name": "MAP_MIMICRY_ESTABLISHMENT_PARAM_ST",
+  "Description": "模仿者的面纱根据区域进行伪装。行ID是玩家当前区域的PlayRegionParam Boss Area ID；没有行的区域使用行0。当面纱生效时，根据权重随机选择一个伪装槽位，其SFX会替换面纱的SpEffectVfx SFX。在伪装状态下切换到不同行区域的，会应用GameSystemCommonParam的伪装变更SpEffect。",
+  "Fields": [
+    {
+      "Field": "mimicryEstablishment0",
+      "Name": "伪装重量 [0]",
+      "Description": "伪装槽的随机权重为0，相对于其他槽位而言。0或更低：从未被选中。状态为509的活跃SpEffect也会排除此槽位，除非所有三个都被排除（原版：GameSystemCommonParam block-transform SpEffects）。每行均为333。"
+    },
+    {
+      "Field": "mimicryEstablishment1",
+      "Name": "伪装重量 [1]",
+      "Description": "伪装槽1的随机权重，相对于其他槽位。0或更低：从未选择过。状态为510的活跃SpEffect也会排除此槽位，除非所有三个都被排除（原版：GameSystemCommonParam块-transform SpEffects）。每行均为333。"
+    },
+    {
+      "Field": "mimicryEstablishment2",
+      "Name": "伪装重量 [2]",
+      "Description": "伪装槽2的随机权重，相对于其他槽位。0或更低：从未选择过。状态为511的活跃SpEffect也会排除此槽位，除非所有三个都被排除（原版：GameSystemCommonParam块-transform SpEffects）。每行均为333。"
+    },
+    {
+      "Field": "mimicryBeginSfxId0",
+      "Name": "拟态 - 初始音效ID [0]",
+      "Description": "当伪装槽位0启动时，播放了一次SFX，替代了SpEffectVfx启动的SFX。-1：无（原版）。"
+    },
+    {
+      "Field": "mimicrySfxId0",
+      "Name": "拟态 - 中间音效ID [0]",
+      "Description": "在伪装为0号插槽时显示音效（伪装本身），代替SpEffectVfx Midst音效。进入该区域时预加载。"
+    },
+    {
+      "Field": "mimicryEndSfxId0",
+      "Name": "拟态 - 结束音效ID [0]",
+      "Description": "当伪装槽位0结束时，播放了一次音效，取代了SpEffectVfx结束音效。原版：每行302603次。"
+    },
+    {
+      "Field": "mimicryBeginSfxId1",
+      "Name": "拟态 - 初始音效ID [1]",
+      "Description": "当伪装槽位1开始时，播放了一次SFX，代替了SpEffectVfx开始时的SFX。-1：无（原版）。"
+    },
+    {
+      "Field": "mimicrySfxId1",
+      "Name": "拟态 - 中间音效ID [1]",
+      "Description": "在伪装为1号插槽时显示音效（伪装本身），代替SpEffectVfx Midst音效。进入该区域时预加载。"
+    },
+    {
+      "Field": "mimicryEndSfxId1",
+      "Name": "拟态 - 结束音效ID [1]",
+      "Description": "当伪装槽1结束时播放了一次音效，替代了SpEffectVfx结束音效。原版：每行302603次。"
+    },
+    {
+      "Field": "mimicryBeginSfxId2",
+      "Name": "拟态 - 初始音效ID [2]",
+      "Description": "当伪装槽位2启动时，播放了一次SFX，替代了SpEffectVfx启动的SFX。-1：无（原版）。"
+    },
+    {
+      "Field": "mimicrySfxId2",
+      "Name": "拟态 - 中间音效ID [2]",
+      "Description": "在伪装为2号插槽时显示音效（伪装本身），代替SpEffectVfx Midst音效。进入该区域时预加载。"
+    },
+    {
+      "Field": "mimicryEndSfxId2",
+      "Name": "拟态 - 结束音效ID [2]",
+      "Description": "当伪装槽2结束时，播放了一次SFX，替代了SpEffectVfx结束SFX。原版：每行302603次。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

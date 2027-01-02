@@ -1,0 +1,119 @@
+{
+  "ID": "SSR ParamEditor",
+  "Name": "屏幕空间反射",
+  "Description": "涵盖与屏幕空间反射相关的参数。",
+  "Fields": [
+    {
+      "ID": "SSR Enable",
+      "Name": "启用屏幕空间反射。",
+      "Description": "启用或禁用场景中反射表面的屏幕空间反射。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "SSR TraverseMode",
+      "Name": "穿越模式",
+      "Description": "选择用于SSR采样期间光线遍历的算法或策略。",
+      "Type": "IntField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SSR Shininess Reject Threshold",
+      "Name": "亮度拒绝阈值",
+      "Description": "控制应用SSR所需的最低表面光泽度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SSR Depth Reject Threshold",
+      "Name": "深度拒绝阈值",
+      "Description": "基于深度不连续性拒绝反射样本，以减少错误的反射。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SSR Fade To Viewer Start",
+      "Name": "渐隐至查看器开始",
+      "Description": "SSR开始向观察者逐渐消失的距离，以减少伪影。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SSR Fresnel Reject Threshold",
+      "Name": "弗雷内尔拒绝阈值",
+      "Description": "控制菲涅尔响应对反射贡献的排斥程度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SSR Ray Trace Step Scale Min",
+      "Name": "光线追踪步长最小值",
+      "Description": "在通过屏幕空间行进光线进行反射追踪时使用的最小步长。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SSR Ray Trace Step Scale Max",
+      "Name": "光线追踪步长最大值",
+      "Description": "进行屏幕空间反射追踪时使用的最大步长。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SSR Display Mip Scale",
+      "Name": "显示最小细节缩放。",
+      "Description": "调整采样反射纹理时使用的子像素级别，以平衡性能与质量。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SSR Display Mip Offset",
+      "Name": "显示最小显示偏移。",
+      "Description": "调整反射采样时的最小像素级别选择以调节清晰度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SSR Depth Fade Range",
+      "Name": "深度渐变范围",
+      "Description": "定义了基于深度反射逐渐消失的距离范围。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SSR Geom Crack Detect Factor",
+      "Name": "几何裂纹检测因子",
+      "Description": "有助于检测并减少由几何不连续性或表面裂纹引起的反射伪影。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SSR Tex Blur Sigma",
+      "Name": "Sigma纹理模糊",
+      "Description": "控制应用于反射纹理的高斯模糊强度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SSR Tex Blur Sigma for Mip",
+      "Name": "纹理模糊西格玛用于Mip映射",
+      "Description": "调整反射纹理的低分辨率层模糊强度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    }
+  ]
+}

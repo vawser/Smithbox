@@ -1,0 +1,18 @@
+{
+  "Param": "CUTSCENE_TIMEZONE_CONVERT_PARAM_ST",
+  "Type": "CUTSCENE_TIMEZONE_CONVERT_PARAM_ST",
+  "Name": "CUTSCENE_TIMEZONE_CONVERT_PARAM_ST",
+  "Description": "定义 CutsceneGparamTimeParam 使用的七个游戏内时段，以及过场动画中各时段显示的小时。仅读取第 0–6 行，分别为时段 0 早晨、1 正午、2 下午、3 傍晚、4 夜晚、5 深夜 A、6 深夜 B。不在任何时段内的时间按早晨计算。",
+  "Fields": [
+    {
+      "Field": "SrcTimezoneStart",
+      "Name": "时区起始小时",
+      "Description": "游戏中的时区开始时间（5.75 = 5:45）。该时区将持续到下一行的开始时间（第6行直到第0行），并可能跨越午夜。原版：5.75, 8.5, 12.5, 16.5, 19.5, 1.5, 3。"
+    },
+    {
+      "Field": "DstCutscenTime",
+      "Name": "过场动画时间",
+      "Description": "在使用此时区的过场动画中显示的时间为18点（即18:00）。当过场动画播放时，世界的时间显示方式为这个小时；而游戏内的时钟本身不会改变。原版：6.5、10.5、14.5、18、22.5、2.25、3.75。"
+    }
+  ]
+}

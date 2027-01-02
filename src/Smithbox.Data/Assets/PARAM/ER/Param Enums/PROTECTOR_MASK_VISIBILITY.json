@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "PROTECTOR_MASK_VISIBILITY"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "保护器掩码可见性"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Shown"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "显示"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Hidden"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "隐藏"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Hidden on Body Type A"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "身体类型为A时隐藏"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Hidden on Body Type B"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "身体类型为B时隐藏"
         }
       ]
     }

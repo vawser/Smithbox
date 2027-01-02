@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "DefaultKeyAssignPcKey"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "默认按键分配PC按键"
     }
   ],
   "Options": []

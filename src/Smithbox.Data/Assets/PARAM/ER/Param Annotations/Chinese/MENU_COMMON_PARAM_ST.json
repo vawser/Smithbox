@@ -1,0 +1,343 @@
+{
+  "Param": "MENU_COMMON_PARAM_ST",
+  "Type": "MENU_COMMON_PARAM_ST",
+  "Name": "MENU_COMMON_PARAM_ST",
+  "Description": "全局菜单和HUD设置：死亡画面时间、生命值/法力值/精力条长度、按键提示图标、世界地图光标和旅行限制、指南针范围、系统公告以及HUD自动隐藏阈值。只有第0行被使用。",
+  "Fields": [
+    {
+      "Field": "soloPlayDeath_ToFadeOutTime",
+      "Name": "你死亡了 - 淡出延迟（宿主）",
+      "Description": "在你作为主机死亡或单人游戏时，死亡后几秒会出现此提示。原版：3.8。"
+    },
+    {
+      "Field": "partyGhostDeath_ToFadeOutTime",
+      "Name": "你死亡了 - 渐隐延迟（幻影）",
+      "Description": "在被召唤或入侵的幽灵死亡后，死亡信息出现后几秒屏幕才消失。其中一种死亡序列的等待时间为这个值加上1.5秒。原版：3.3。"
+    },
+    {
+      "Field": "playerMaxHpLimit",
+      "Name": "生命值条 - 满长度最大生命值",
+      "Description": "最大生命值，当生命值条达到其完整长度时。较低的最大生命值会使生命值条相应缩短；较高的值则被限制在完整长度。原版：3565。"
+    },
+    {
+      "Field": "playerMaxMpLimit",
+      "Name": "FP Bar - 全长最大FP值",
+      "Description": "FP条达到完整长度的最大FP值。较低的最大FP值会使FP条长度较短；较高的值则会被限制为完整长度。原版：825。"
+    },
+    {
+      "Field": "playerMaxSpLimit",
+      "Name": "精力条 - 全长度最大精力",
+      "Description": "最大精力值，在此值下精力条会达到其完整长度。较低的最大精力值会使精力条长度相应缩短；较高的值则会被限制在完整长度。原版：480。"
+    },
+    {
+      "Field": "actionPanelChangeThreshold_Vel",
+      "Name": "动作面板 - 最大切换速度",
+      "Description": "每秒米数。动作面板只能在玩家以该速度或低于该速度移动时切换。原版：0.5。"
+    },
+    {
+      "Field": "actionPanelChangeThreshold_PassTime",
+      "Name": "动作面板 - 平均时间",
+      "Description": "用于计算玩家在动作面板中的平均速度——最大切换速度的秒数。0使用当前速度。原版：0。"
+    },
+    {
+      "Field": "kgIconVspace",
+      "Name": "关键指南图标 - 垂直偏移",
+      "Description": "屏幕内按钮图标的垂直偏移量（以像素为单位）。正数表示图标向上移动，负数表示向下移动。原版：-16。"
+    },
+    {
+      "Field": "worldMapCursorSelectRadius",
+      "Name": "世界地图 - 光标选择半径",
+      "Description": "像素。光标此半径内的地图图标被选中。原版：60。"
+    },
+    {
+      "Field": "reserved8",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "decalPosOffsetX",
+      "Name": "贴花位置偏移X",
+      "Description": "游戏中似乎未使用。原版：-8。"
+    },
+    {
+      "Field": "decalPosOffsetY",
+      "Name": "贴花位置偏移Y",
+      "Description": "游戏中似乎未使用。原版：40。"
+    },
+    {
+      "Field": "targetStateSearchDurationTime",
+      "Name": "目标状态图标 - 搜索持续时间",
+      "Description": "游戏中似乎未使用。原版：2。"
+    },
+    {
+      "Field": "targetStateBattleDurationTime",
+      "Name": "目标状态图标 - 战斗持续时间",
+      "Description": "游戏中似乎未使用。原版：2。"
+    },
+    {
+      "Field": "worldMapCursorSpeed",
+      "Name": "世界地图 - 光标速度",
+      "Description": "全握杆倾斜时光标速度，以每秒像素为单位，根据握杆输入和当前缩放级别进行缩放。原版：420。"
+    },
+    {
+      "Field": "worldMapCursorFirstDistance",
+      "Name": "世界地图 - 光标第一步距离",
+      "Description": "游戏中似乎未使用。原版：35。"
+    },
+    {
+      "Field": "worldMapCursorFirstDelay",
+      "Name": "世界地图 - 光标首次移动延迟",
+      "Description": "游戏中似乎未使用。原版：0.09。"
+    },
+    {
+      "Field": "worldMapCursorWaitTime",
+      "Name": "世界地图 - 光标等待时间",
+      "Description": "游戏中似乎未使用。原版：0.09。"
+    },
+    {
+      "Field": "worldMapCursorSnapRadius",
+      "Name": "世界地图 - 光标捕捉半径",
+      "Description": "像素。光标会吸附到距离此范围以内的地图图标上。原版：30。"
+    },
+    {
+      "Field": "worldMapCursorSnapTime",
+      "Name": "世界地图 - 光标捕捉时间",
+      "Description": "光标移动到它点击到的图标所需的秒数。原版：0.09。"
+    },
+    {
+      "Field": "itemGetLogAliveTime",
+      "Name": "物品拾取日志 - 显示时间",
+      "Description": "游戏中似乎未使用。原版：6。"
+    },
+    {
+      "Field": "playerMaxSaLimit",
+      "Name": "平衡条 - 全长度最大平衡值",
+      "Description": "游戏中似乎未使用（没有玩家姿态栏）。原版：380。"
+    },
+    {
+      "Field": "worldMap_IsChangeableLayerEventFlagId",
+      "Name": "世界地图 - 地下层事件标志",
+      "Description": "必须开启的事件标志，才能使地下地图在世界地图上可用。-1使用标志0。原版：82001。"
+    },
+    {
+      "Field": "worldMap_TravelMargin",
+      "Name": "世界地图 - 已旅行区域边缘",
+      "Description": "米。每个地图层都保留一个可移动的矩形区域，该区域会扩展到包括玩家的位置以及这四个方向上的边缘；它决定了世界地图可以滚动的最大距离。原版：256。"
+    },
+    {
+      "Field": "systemAnnounceScrollBufferTime",
+      "Name": "系统公告 - 滚动暂停时间",
+      "Description": "每次滚动操作前后需要等待长时间的系统公告时间。原版：3。"
+    },
+    {
+      "Field": "systemAnnounceScrollSpeed",
+      "Name": "系统公告 - 滚动速度",
+      "Description": "长系统公告的滚动速度，以像素每秒为单位（1920 × 1080 菜单空间）。原版：150。"
+    },
+    {
+      "Field": "systemAnnounceNoScrollWaitTime",
+      "Name": "系统公告 - 短文本显示时间",
+      "Description": "系统公告的秒数较短，无需滚动即可显示在屏幕上。原版：15。"
+    },
+    {
+      "Field": "systemAnnounceScrollCount",
+      "Name": "系统公告 - 滚动重复次数",
+      "Description": "系统公告在消失前滚动的次数。原版：3。"
+    },
+    {
+      "Field": "reserved17",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "compassMemoDispDistance",
+      "Name": "指南针 - 地图标记显示距离",
+      "Description": "米数。玩家放置的地图标记仅在这个距离内出现在指南针上。原版：50。"
+    },
+    {
+      "Field": "compassBonfireDispDistance",
+      "Name": "指南针 - 赐福展示距离",
+      "Description": "游戏中似乎未使用。原版：50。"
+    },
+    {
+      "Field": "markerGoalThreshold",
+      "Name": "目的地标记 - 到达距离",
+      "Description": "水平距离。当玩家距离目标标记不超过此距离时，视为到达。原版：2。"
+    },
+    {
+      "Field": "svSliderStep",
+      "Name": "颜色选择器 - 饱和度/亮度滑块速度",
+      "Description": "颜色选择器中的饱和度和亮度滑块以每秒百分比的速度在最大倾斜度下移动（按摇杆输入缩放）。原版：100。"
+    },
+    {
+      "Field": "preOpeningMovie_WaitSec",
+      "Name": "开场电影 - 等待时间",
+      "Description": "播放开场电影前还有几秒。原版：3.5。"
+    },
+    {
+      "Field": "kgIconScale",
+      "Name": "关键指南图标 - 比例",
+      "Description": "屏幕上文本（键引导）中按钮图标的绘制占纹理大小的百分比。100表示纹理大小。原版：50。"
+    },
+    {
+      "Field": "kgIconScale_forTable",
+      "Name": "关键指南图标 - 比例（控制列表）",
+      "Description": "在控制列表中按钮图标绘制的纹理大小的百分比。100为纹理大小。原版：34。"
+    },
+    {
+      "Field": "kgIconVspace_forTable",
+      "Name": "关键指南图标 - 垂直偏移（控制列表）",
+      "Description": "控制列表中点按图标之间的垂直偏移量，以像素为单位。正数将图标向上移动，负数向下移动。原版：-16。"
+    },
+    {
+      "Field": "kgIconScale_forConfig",
+      "Name": "关键指南图标 - 比例（关键配置）",
+      "Description": "在关键配置菜单中绘制按钮图标时使用的纹理大小的百分比。100表示纹理大小。原版：47。"
+    },
+    {
+      "Field": "kgIconVspace_forConfig",
+      "Name": "关键指南图标 - 垂直偏移（关键配置）",
+      "Description": "键配置菜单中按钮图标的垂直偏移量，以像素为单位。正数表示图标向上移动，负数表示向下移动。原版：-16。"
+    },
+    {
+      "Field": "worldMap_SearchRadius",
+      "Name": "世界地图 - 显示半径",
+      "Description": "米数。玩家周围被标记为已访问的半径在世界地图上。原版：320。"
+    },
+    {
+      "Field": "tutorialDisplayTime",
+      "Name": "教程弹出窗口 - 显示时间",
+      "Description": "游戏中似乎未使用。原版：3。"
+    },
+    {
+      "Field": "compassFriendHostInnerDistance",
+      "Name": "指南针 - 友善宿主隐藏距离",
+      "Description": "水平距离。当距离小于此值时，指南针上不会显示友好的宿主。0始终会显示它们。原版：0。"
+    },
+    {
+      "Field": "compassEnemyHostInnerDistance",
+      "Name": "指南针 - 敌对宿主隐藏距离",
+      "Description": "水平距离。当距离小于此值时，指南针上不会显示敌对宿主（对于入侵者而言）。0 始终会显示它们。原版：30。"
+    },
+    {
+      "Field": "compassFriendGuestInnerDistance",
+      "Name": "指南针 - 友善宾客隐藏距离",
+      "Description": "水平距离。当距离小于此值时，友好的客机幽灵在指南针上不会显示。0始终会显示它们。原版：0。"
+    },
+    {
+      "Field": "cutsceneKeyGuideAliveTime",
+      "Name": "过场动画跳过提示 - 显示时间",
+      "Description": "在过场动画期间按下按钮后，跳过提示仍然停留在屏幕上。仅当提示显示时才能接受跳过。原版：5。"
+    },
+    {
+      "Field": "autoHideHpThresholdRatio",
+      "Name": "自动HUD - 在百分比下方显示生命值条",
+      "Description": "当HUD设置为自动时，当生命值达到或低于最大生命值的此百分比时，生命值条保持可见。结合OR设定的值阈值，-1则禁用此功能。原版：99。"
+    },
+    {
+      "Field": "autoHideHpThresholdValue",
+      "Name": "自动HUD - 在数值下方显示生命值条",
+      "Description": "将HUD设置为自动时，当前生命值处于或低于此值时，生命值条保持可见。结合OR设定的百分比阈值。-1则禁用。原版：-1。"
+    },
+    {
+      "Field": "autoHideMpThresholdRatio",
+      "Name": "自动HUD - 在百分比下方显示FP条",
+      "Description": "当HUD设置为自动时，当FP达到或低于最大FP的此百分比时，FP条保持可见。结合OR设定的值阈值，-1则禁用。原版：70。"
+    },
+    {
+      "Field": "autoHideMpThresholdValue",
+      "Name": "自动HUD - 在数值下方显示FP条",
+      "Description": "将HUD设置为自动模式时，当前FP值达到或低于此数值时，FP条会保持可见。结合OR设定的百分比阈值，-1则禁用此功能。原版：-1。"
+    },
+    {
+      "Field": "autoHideSpThresholdRatio",
+      "Name": "自动HUD - 在百分比下方显示体力条。",
+      "Description": "将HUD设置为自动模式时，当精力值达到或低于最大精力的此百分比时，精力条仍然可见。结合OR设定的值阈值，-1则禁用此功能。原版：-1。"
+    },
+    {
+      "Field": "autoHideSpThresholdValue",
+      "Name": "自动HUD - 在数值下方显示体力条。",
+      "Description": "将HUD设置为自动模式时，当前体力值达到或低于此值时，体力条保持可见。结合OR设定的百分比阈值。-1则禁用。原版：28。"
+    },
+    {
+      "Field": "worldMapZoomAnimationTime",
+      "Name": "世界地图 - 缩放动画时间",
+      "Description": "世界地图缩放动画所需的秒数。原版：0.5。"
+    },
+    {
+      "Field": "worldMapIconScaleMin",
+      "Name": "世界地图 - 最小图标比例",
+      "Description": "当完全缩小时，世界地图图标的缩放比例（0–1）。随着放大，图标会向1靠近，遵循缩放进度的平方根。原版：0.4。"
+    },
+    {
+      "Field": "worldMap_TravelMargin_Point",
+      "Name": "世界地图 - 已行进地图点边缘",
+      "Description": "米。当地图点（WorldMapPointParam）将其位置添加到行进矩形时，会在所有四个方向增加边距，如果解锁没有提供自己的边距。原版：64。"
+    },
+    {
+      "Field": "enemyTagSafeLeft",
+      "Name": "敌人生命值条 - 屏幕左侧限制",
+      "Description": "像素数（1920 × 1080菜单空间）。敌人悬浮的HP条中心保持在该X位置或其右侧。原版：130。"
+    },
+    {
+      "Field": "enemyTagSafeRight",
+      "Name": "敌人生命值条 - 右侧屏幕限制",
+      "Description": "像素数（1920 × 1080菜单空间）。敌人悬浮的HP条中心保持在该X位置的左侧。原版：1790。"
+    },
+    {
+      "Field": "enemyTagSafeTop",
+      "Name": "敌人生命值条 - 屏幕顶部限制",
+      "Description": "像素数（1920 × 1080菜单空间）。敌人悬浮的HP条中心保持在这个Y位置或以下。原版：175。"
+    },
+    {
+      "Field": "enemyTagSafeBottom",
+      "Name": "敌人生命值条 - 屏幕底部限制",
+      "Description": "像素数（1920 × 1080菜单空间）。敌人悬浮的HP条中心保持在这个Y位置或以上。原版：990。"
+    },
+    {
+      "Field": "pcHorseHpRecoverDispThreshold",
+      "Name": "种子生命值条 - 治疗显示阈值",
+      "Description": "当单次治疗恢复超过此数值的HP时，会显示Torrent的HP条。原版：5。"
+    },
+    {
+      "Field": "reserved",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "reserved33_old",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "worldMap_DlcLayerEventFlagId",
+      "Name": "世界地图 - 扩展包地图事件标志",
+      "Description": "事件标志必须设置为开启，才能使暗影领域地图在世界地图上可用。-1使用标志0。原版：82002。"
+    },
+    {
+      "Field": "mouseScrollArea_Left",
+      "Name": "地图鼠标滚动 - 左边缘区域",
+      "Description": "距屏幕左边缘多少像素内，鼠标光标会使地图向左滚动。游戏原版：150。"
+    },
+    {
+      "Field": "mouseScrollArea_Right",
+      "Name": "地图鼠标滚动 - 右侧区域",
+      "Description": "鼠标光标向右滚动地图时，从右侧屏幕边缘出现的像素数。原版：150。"
+    },
+    {
+      "Field": "mouseScrollArea_Top",
+      "Name": "地图鼠标滚动 - 顶部边缘区域",
+      "Description": "距屏幕上边缘多少像素内，鼠标光标会使地图向上滚动。游戏原版：150。"
+    },
+    {
+      "Field": "mouseScrollArea_Bottom",
+      "Name": "地图鼠标滚动 - 底部边缘区域",
+      "Description": "鼠标光标向下滚动地图时，从底部屏幕边缘开始的位置的像素数。原版：150。"
+    },
+    {
+      "Field": "reserved33",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

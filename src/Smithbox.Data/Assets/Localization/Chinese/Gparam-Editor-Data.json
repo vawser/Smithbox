@@ -1,0 +1,68 @@
+{
+  "Entries": [
+    {
+      "Key": "GPARAM_Data_Failed_Read_GPARAM",
+      "Text": "无法读取 GPARAM 文件：{0}"
+    },
+    {
+      "Key": "GPARAM_Data_Failed_Read_VFS",
+      "Text": "无法从 VFS 读取文件：{0}"
+    },
+    {
+      "Key": "GPARAM_Data_Failed_Find_VFS",
+      "Text": "无法在 VFS 中找到文件：{0}"
+    },
+    {
+      "Key": "GPARAM_Data_Failed_Write_Binder",
+      "Text": "无法写入 binder 文件：{0}"
+    },
+    {
+      "Key": "GPARAM_Data_Save_Failed",
+      "Text": "[图形参数编辑器] 保存因错误而停止。未保存的更改仍存在于编辑器中。"
+    },
+    {
+      "Key": "GPARAM_Data_Setup_Primary_Bank_PASS",
+      "Text": "设置主库。"
+    },
+    {
+      "Key": "GPARAM_Data_Setup_Primary_Bank_FAIL",
+      "Text": "设置主库失败。"
+    },
+    {
+      "Key": "GPARAM_Data_Setup_Vanilla_Bank_PASS",
+      "Text": "已设置原版库。"
+    },
+    {
+      "Key": "GPARAM_Data_Setup_Vanilla_Bank_FAIL",
+      "Text": "设置原版库失败。"
+    },
+    {
+      "Key": "GPARAM_Data_Setup_GPARAM_Annotations_PASS",
+      "Text": "设置GPARAM注释。"
+    },
+    {
+      "Key": "GPARAM_Data_Setup_GPARAM_Annotations_FAIL",
+      "Text": "无法设置GPARAM注释。"
+    },
+    {
+      "Key": "GPARAM_Data_Setup_GPARAM_Enums_PASS",
+      "Text": "已设置 GPARAM 枚举。"
+    },
+    {
+      "Key": "GPARAM_Data_Setup_GPARAM_Enums_FAIL",
+      "Text": "无法设置GPARAM枚举值。"
+    },
+    {
+      "Key": "GPARAM_Data_Failed_Deserialize_GPARAM_Annotation_Langs",
+      "Text": "无法读取GPARAM注释语言文件：{0}"
+    },
+    {
+      "Key": "GPARAM_Data_Failed_Deserialize_GPARAM_Annotation",
+      "Text": "无法读取GPARAM注释文件：{0}"
+    },
+    {
+      "Key": "GPARAM_Data_Failed_Deserialize_GPARAM_Enum",
+      "Text": "无法读取 GPARAM 枚举文件：{0}"
+    }
+  ]
+}

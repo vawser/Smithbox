@@ -1,0 +1,20 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Parts_Token_ID_List_Saved",
+      "Text": "已保存的部件令牌ID列表包括{0}。"
+    },
+    {
+      "Key": "MAP_Parts_Token_ID_List_Failed_Find",
+      "Text": "无法找到部件令牌 ID 列表 {0}。"
+    },
+    {
+      "Key": "MAP_Parts_Token_ID_List_Failed_Read",
+      "Text": "无法读取部件令牌ID列表{0}。"
+    },
+    {
+      "Key": "MAP_Parts_Token_ID_List_Failed_Write",
+      "Text": "无法写入部件令牌ID列表 {0}。"
+    }
+  ]
+}

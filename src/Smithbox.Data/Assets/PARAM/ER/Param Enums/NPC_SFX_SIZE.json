@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "NPC_SFX_SIZE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "NPC特效大小"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Normal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "普通"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Large"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Medium"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "中"
         }
       ]
     }

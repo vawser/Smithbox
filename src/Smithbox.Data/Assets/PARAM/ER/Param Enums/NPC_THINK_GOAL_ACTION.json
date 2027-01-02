@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "NPC_THINK_GOAL_ACTION"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "NPC思考_目标动作"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "None (Resume Normal)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无 (恢复正常行为)"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "No caution action; the AI carries on with its normal logic."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "没有警告措施；AI继续按照其正常逻辑运行。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Stay"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "保持"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Stays where it is."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "保持原处。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Walk to Source"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "走向来源"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Walks to where the sound or sighting came from."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "走向声音或景象的来源地。"
         }
       ]
     },
@@ -58,12 +86,20 @@
         {
           "Language": "English",
           "Text": "Run to Source"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "跑向来源"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Runs to where the sound or sighting came from."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "前往声音或目击发生的地方。"
         }
       ]
     },
@@ -73,12 +109,20 @@
         {
           "Language": "English",
           "Text": "Stay"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "保持"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Stays where it is (same as 1 in the common AI script)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "保持原处（与通用AI脚本中的1相同）。"
         }
       ]
     },
@@ -88,12 +132,20 @@
         {
           "Language": "English",
           "Text": "Back Away 15 m"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "后退 15 m"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Moves away from the source, up to 15 m."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "从源头移动最多15米。"
         }
       ]
     },
@@ -103,12 +155,20 @@
         {
           "Language": "English",
           "Text": "Move to Source, Then Walk Around"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "移动到来源处，然后绕行"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Moves to the source, then walks around it."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "移动到源头，然后绕其周围行走。"
         }
       ]
     },
@@ -118,12 +178,20 @@
         {
           "Language": "English",
           "Text": "Approach Source (Guarding)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "接近来源（防护）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Approaches the source while guarding."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在守卫的同时接近源头。"
         }
       ]
     },
@@ -133,12 +201,20 @@
         {
           "Language": "English",
           "Text": "Play Anim 3503"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "播放动画 3503"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Plays animation 3503."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "播放动画3503。"
         }
       ]
     },
@@ -148,12 +224,20 @@
         {
           "Language": "English",
           "Text": "Play Anim 3500, Then Wait"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "播放动画 3500，然后等待"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Plays animation 3500, then waits."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "播放动画3500次，然后等待。"
         }
       ]
     },
@@ -163,12 +247,20 @@
         {
           "Language": "English",
           "Text": "Turn, Play Anim 3500, Then Wait"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "旋转，播放动画3500，然后等待"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Turns to the source, plays animation 3500, then waits."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "转向源头，播放动画3500，然后等待。"
         }
       ]
     },
@@ -178,12 +270,20 @@
         {
           "Language": "English",
           "Text": "Play Anim 3500 or Walk"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "播放动画3500或行走"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Plays animation 3500, or walks to the source."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "播放动画3500次，或步行前往源头。"
         }
       ]
     },
@@ -193,12 +293,20 @@
         {
           "Language": "English",
           "Text": "Play Anim 3500 or Run"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "播放动画3500或跑步"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Plays animation 3500, or runs to the source."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "播放动画3500次，或跑向源头。"
         }
       ]
     },
@@ -208,12 +316,20 @@
         {
           "Language": "English",
           "Text": "Back Away 20 m, Play Anim 3500"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "后退 20 m，播放动画 3500"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Moves away up to 20 m, then plays animation 3500."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "移动距离最多达20米，然后播放3500次动画。"
         }
       ]
     },
@@ -223,12 +339,20 @@
         {
           "Language": "English",
           "Text": "Play Anim 3501"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "播放动画3501"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Plays animation 3501. The game also forces a 1 second forget time."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "播放动画3501。游戏还强制设置一个1秒的遗忘时间。"
         }
       ]
     },
@@ -238,12 +362,20 @@
         {
           "Language": "English",
           "Text": "Play Anim 3502 (or Turn)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "播放动画3502（或转动）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Plays animation 3502, or turns to the source."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "播放动画3502，或转向来源。"
         }
       ]
     },
@@ -253,12 +385,20 @@
         {
           "Language": "English",
           "Text": "Play Anim 3502 or Walk"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "播放动画3502或行走"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Plays animation 3502, or walks to the source."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "播放动画3502，或走向源头。"
         }
       ]
     },
@@ -268,12 +408,20 @@
         {
           "Language": "English",
           "Text": "Play Anim 3006"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "播放动画 3006"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Plays animation 3006."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "播放动画3006。"
         }
       ]
     },
@@ -283,12 +431,20 @@
         {
           "Language": "English",
           "Text": "Play Anim 3008"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "播放动画 3008"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Plays animation 3008."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "播放动画3008。"
         }
       ]
     }

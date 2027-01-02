@@ -1,0 +1,53 @@
+{
+  "Param": "MIMICRY_ESTABLISHMENT_TEX_PARAM_ST",
+  "Type": "MIMICRY_ESTABLISHMENT_TEX_PARAM_ST",
+  "Name": "MIMICRY_ESTABLISHMENT_TEX_PARAM_ST",
+  "Description": "伪装（模仿的面纱）插槽规则根据地图的不同部分，来自第二张地图信息纹理的红色通道。游戏中似乎未使用：该查询仅在m61地图上运行，这些地图使用MimicryEstablishmentTexParam_m61。原版有一个默认的默认行。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "srcR",
+      "Name": "源图像颜色：红色",
+      "Description": "在绘制的源地图图像中，该区域的颜色为红色；转换后的纹理保留了行ID本身。游戏中似乎未使用。"
+    },
+    {
+      "Field": "srcG",
+      "Name": "源图像颜色：绿色",
+      "Description": "在绘制的源地图图像中，该区域的颜色为绿色；转换后的纹理中保留了行ID本身。游戏中似乎未使用。"
+    },
+    {
+      "Field": "srcB",
+      "Name": "源图像颜色：蓝色",
+      "Description": "在绘制的源地图图像中，该区域的颜色为蓝色；转换后的纹理保留了行ID本身。游戏中似乎未使用。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "mimicryEstablishmentParamId",
+      "Name": "地图模拟建立参数ID",
+      "Description": "游戏中似乎未使用。伪装槽权重来自当前游戏区域的MapMimicryEstablishmentParam行。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

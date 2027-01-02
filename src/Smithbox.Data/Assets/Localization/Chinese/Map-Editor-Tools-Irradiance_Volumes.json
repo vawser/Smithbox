@@ -1,0 +1,96 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_GI_Failed_Read_IvInfo",
+      "Text": "无法将 {0} 读取为 IVINFO 绑定器"
+    },
+    {
+      "Key": "MAP_GI_Load_Bake",
+      "Text": "{0} 的辐照体积：烘焙 {1}"
+    },
+    {
+      "Key": "MAP_GI_Load_Summary",
+      "Text": "{0}的辐照体积：{1}体积信息，烘焙了{2}，生成了{3}环境地图文件。环境框：{4}，已链接{5}，未链接{6}，未链接但没有体积{7}，被游戏跳过{8}。"
+    },
+    {
+      "Key": "MAP_GI_Tool_Tab",
+      "Text": "辐照体积"
+    },
+    {
+      "Key": "MAP_GI_Tool_Description",
+      "Text": "每个环境盒体（EnvMapEffectBox）使用烘焙的辐照度体积照亮其内部区域。盒体与体积的关联方式与游戏相同：体积 ID 属性大于或等于 0 时使用该属性，否则使用名称最后三个字符（Env_Box203 对应体积 203）。游戏会跳过形状不是 Box 或名称不恰好为 10 个字符的盒体。原版盒体将该属性保留为 -1。“填充体积 ID”将名称中的 ID 写入属性，不会改变游戏中的效果，但重命名盒体后仍可保持关联。一步撤销即可还原。"
+    },
+    {
+      "Key": "MAP_GI_Tool_Description_AC6",
+      "Text": "每个环境框（EnvMapEffectBox）都会通过其Env Map Number属性或固定Env Map Number（当其为0或更大时）来使用烘焙的辐照度体积照亮其内部的区域。关闭使用辐照度体积的框将不会获得任何体积效果。"
+    },
+    {
+      "Key": "MAP_GI_Tool_No_Maps",
+      "Text": "未加载任何地图。"
+    },
+    {
+      "Key": "MAP_GI_Tool_Map_Summary",
+      "Text": "{0} 卷信息。环境框：{1}，链接的 {2}，未链接的 {3}，未链接卷的 {4}，游戏跳过 {5}。"
+    },
+    {
+      "Key": "MAP_GI_Tool_Fill",
+      "Text": "填充体积 ID（{0}）"
+    },
+    {
+      "Key": "MAP_GI_Tool_Fill_TT",
+      "Text": "将那些将其音量ID属性设置为-1的盒子设置为其名称中的ID。然后游戏会通过该属性找到相同的音量。地图会被标记为已更改，但直到你保存后才会保存。"
+    },
+    {
+      "Key": "MAP_GI_Tool_Fill_Log",
+      "Text": "已填充了环境盒体 {0} 的音量 ID，共 {1} 个。"
+    },
+    {
+      "Key": "MAP_GI_Tool_Column_Box",
+      "Text": "盒体"
+    },
+    {
+      "Key": "MAP_GI_Tool_Column_Property",
+      "Text": "ID 属性"
+    },
+    {
+      "Key": "MAP_GI_Tool_Column_Id",
+      "Text": "音量"
+    },
+    {
+      "Key": "MAP_GI_Tool_Column_Status",
+      "Text": "状态"
+    },
+    {
+      "Key": "MAP_GI_Tool_Status_Linked_Name",
+      "Text": "名称关联"
+    },
+    {
+      "Key": "MAP_GI_Tool_Status_Linked_Name_No_Volume",
+      "Text": "通过名称关联，但地图中没有此 ID 的体积"
+    },
+    {
+      "Key": "MAP_GI_Tool_Status_Linked_Property",
+      "Text": "通过ID属性链接，游戏使用该属性而非名称"
+    },
+    {
+      "Key": "MAP_GI_Tool_Status_Linked_Property_No_Volume",
+      "Text": "通过ID属性链接，但此ID对应的地图没有体积"
+    },
+    {
+      "Key": "MAP_GI_Tool_Status_Unlinked",
+      "Text": "音量为零"
+    },
+    {
+      "Key": "MAP_GI_Tool_Status_Not_Digits",
+      "Text": "名称末尾不是三位数字，因此游戏会从中读取不同的数字。"
+    },
+    {
+      "Key": "MAP_GI_Tool_Status_Skipped_Shape",
+      "Text": "游戏跳过这个框：它的形状不是盒子"
+    },
+    {
+      "Key": "MAP_GI_Tool_Status_Skipped_Name",
+      "Text": "游戏跳过这个框：它的名称并非恰好有10个字符"
+    }
+  ]
+}

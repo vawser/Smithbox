@@ -1,0 +1,53 @@
+{
+  "Param": "ENEMY_COMMON_PARAM_ST",
+  "Type": "ENEMY_COMMON_PARAM_ST",
+  "Name": "ENEMY_COMMON_PARAM_ST",
+  "Description": "全局敌人AI设置：敌人追逐声音目标、搜索和记忆目标的时间长度，用于按时间生成敌人的幻影着色器，以及路径末端对不可达目标的检查。仅使用了第0行。",
+  "Fields": [
+    {
+      "Field": "reserved0",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "soundTargetTryApproachTime",
+      "Name": "声音目标 - 接近时间限制",
+      "Description": "敌人放弃前持续前往所听到声音位置的秒数。此时间耗尽后，声音目标自身的记忆时间开始倒计时，并在降至 0 时遗忘该目标。原版：30。"
+    },
+    {
+      "Field": "searchTargetTryApproachTime",
+      "Name": "搜索目标 - 接近时间限制",
+      "Description": "敌人持续前往搜索目标直到放弃。此时间结束后，搜索目标自身的记忆时间开始倒计时，当倒计时达到0时，目标将被遗忘。原版：30。"
+    },
+    {
+      "Field": "memoryTargetTryApproachTime",
+      "Name": "记忆目标 - 接近时间限制",
+      "Description": "敌人会在继续前往记忆中的目标位置之前等待一段时间。这段时间结束后，记忆目标自身的记忆时间开始倒计时，当倒计时达到0时，目标将被遗忘。原版：30秒。"
+    },
+    {
+      "Field": "reserved5",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "activateChrByTime_PhantomId",
+      "Name": "时间生成 - Fade Phantom ID",
+      "Description": "在游戏中作为着色器使用的幻影参数行，同时那些仅在一天中的特定时间存在的敌人会淡入或淡出。原版：40。"
+    },
+    {
+      "Field": "findUnfavorableFailedPointDist",
+      "Name": "不可达路径终点 - 水平距离",
+      "Description": "米。当目标位于路径最后一点与该路径水平距离内，且至少位于路径末端上方无法到达的高度（加上坡度检查）时，敌人的路径终点被视为失败。原版：10。"
+    },
+    {
+      "Field": "findUnfavorableFailedPointHeight",
+      "Name": "无法到达的路径终点 - 高度",
+      "Description": "米数。目标必须位于路径最后一个点上方多远，才能使路径终点被视为失败接近（参见无法到达路径终点 - 水平距离）。原版：3。"
+    },
+    {
+      "Field": "reserved18",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

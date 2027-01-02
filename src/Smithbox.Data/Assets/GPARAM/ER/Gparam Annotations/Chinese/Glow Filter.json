@@ -1,0 +1,63 @@
+{
+  "ID": "Glow Filter-Editor",
+  "Name": "发光滤镜",
+  "Description": "应用了一种多尺度发光（光线溢出）后处理效果，通过模糊和增强亮度来增强明亮区域。通常用于发光材质、用户界面高亮以及风格化的照明效果。",
+  "Fields": [
+    {
+      "ID": "Glow Filter-Glow Enable",
+      "Name": "启用发光效果",
+      "Description": "启用或禁用发光效果。当禁用时，明亮区域不会产生任何光晕或光线溢出。",
+      "Type": "IntField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "Glow Filter - Glow NumLevels",
+      "Name": "发光关卡数量",
+      "Description": "用于构建辉光金字塔的下采样模糊级别数量。较高的值会增加辉光的扩散和柔和度，但会牺牲性能。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Glow Filter - Blur Smoothness",
+      "Name": "模糊平滑度",
+      "Description": "控制模糊核的平滑度随发光强度的变化。较高的值可以减少生硬的过渡，使发光效果更加柔和。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "New Glow Filter-Glow - FinalColorScale",
+      "Name": "最终颜色等级",
+      "Description": "应用于最终合成发光效果的整体强度乘数。控制发光对最终图像的影响强度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Glow Filter-Glow - BlurSampleScale",
+      "Name": "模糊样本比例",
+      "Description": "调整发光模糊处理过程中使用的采样半径。较高的值会产生更宽、更分散的发光效果。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Glow Filter-Glow - Blur RgbScale",
+      "Name": "模糊RGB比例",
+      "Description": "对辉光模糊的RGB组件应用了每通道缩放。用于给辉光贡献中的颜色通道添加色调或强调。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Glow Filter-Glow - Blur AlphaScale",
+      "Name": "模糊阿尔法比例",
+      "Description": "控制阿尔法如何贡献于发光模糊的积累。较高的值会增加不透明度在发光效果中的影响。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_MapCollisionEditType_High",
+      "Text": "高"
+    },
+    {
+      "Key": "MAP_MapCollisionEditType_Low",
+      "Text": "低"
+    },
+    {
+      "Key": "MAP_MapCollisionEditType_FallProtection",
+      "Text": "坠落保护"
+    }
+  ]
+}

@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "NPC_WEIGHT_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "NPC重量类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Light"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "轻"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Medium"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "中"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Normal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "普通"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Overweight"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "超重"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Ultralight"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "超轻"
         }
       ]
     }

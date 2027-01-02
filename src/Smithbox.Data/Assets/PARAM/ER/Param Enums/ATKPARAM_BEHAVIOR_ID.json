@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "Behavior Identifier"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "行为标识符"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "No tag."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无标签。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Rolling"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "滚动"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "HKS BEH_IDENTIFIER_ROLLING. Players and enemies play no damage reaction (enemies with the rolling-push SpEffect get a push instead). Riders and mounts ignore it."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "HKS BEH_IDENTIFIER_ROLLING。玩家和敌人不会进行伤害反应（具有滚动推动效果的敌人会获得推动效果）。骑手和坐骑则忽略此效果。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "No Additive Blend"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无添加混合"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "HKS BEH_IDENTIFIER_NO_ADD_BLEND. The hit plays no additive damage blend animation."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "HKS BEH_IDENTIFIER_NO_ADD_BLEND。该命中没有添加伤害混合动画。"
         }
       ]
     },
@@ -58,12 +86,20 @@
         {
           "Language": "English",
           "Text": "Large Damage 2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大伤害 2"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Player behaviour: a large-damage hit plays W_DamageLarge2 instead of the normal large damage."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "玩家行为：造成大量伤害的伤害触发W_DamageLarge2，而不是正常的大量伤害。"
         }
       ]
     },
@@ -73,12 +109,20 @@
         {
           "Language": "English",
           "Text": "Insect"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "昆虫"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "HKS BEH_IDENTIFIER_INSECT. Enemies with SpEffect 5731 play their special damage reaction."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "HKS BEH_IDENTIFIER_INSECT. 具有SpEffect 5731的敌人会触发其特殊伤害反应。"
         }
       ]
     },
@@ -88,12 +132,20 @@
         {
           "Language": "English",
           "Text": "Golem Confusion"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "戈勒姆混乱"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "HKS BEH_IDENTIFIER_GOLEM_CONFUSION. Adds confusion points to golems; past the threshold the golem is confused."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "HKS BEH_IDENTIFIER_GOLEM_CONFUSION. 为戈勒姆增加了混乱点；超过阈值后，戈勒姆变得混乱。"
         }
       ]
     },
@@ -103,12 +155,20 @@
         {
           "Language": "English",
           "Text": "Maliketh Parry"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "马利凯斯·帕里"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "HKS BEH_IDENTIFIER_MARIQUES_PARRY. Enemies with SpEffect 15280/15281 play their parry events."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "HKS BEH_IDENTIFIER_MARIQUES_PARRY。具有SpEffect 15280/15281的敌人执行格挡动作。"
         }
       ]
     },
@@ -118,12 +178,20 @@
         {
           "Language": "English",
           "Text": "Morgott Trauma"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "蒙葛特创伤"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "HKS BEH_IDENTIFIER_TRAUMA_MORGOTT. Trauma reaction on enemies with SpEffect 16248."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "HKS BEH_IDENTIFIER_TRAUMA_MORGOTT。具有SpEffect 16248的敌人上的创伤反应。"
         }
       ]
     },
@@ -133,12 +201,20 @@
         {
           "Language": "English",
           "Text": "Greater Demon Trauma"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "更强的恶魔创伤"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "HKS BEH_IDENTIFIER_TRAUMA_GREATER_DEMON. Trauma reaction on enemies with SpEffect 10680."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "HKS BEH_IDENTIFIER_TRAUMA_GREATER_DEMON. 具有SpEffect 10680的敌人产生的创伤反应。"
         }
       ]
     },
@@ -148,12 +224,20 @@
         {
           "Language": "English",
           "Text": "Chain Recover"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "链条恢复"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Player behaviour: the damage count uses chain recovery (UseChainRecover). Used by most player attacks."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "玩家行为：伤害计数使用链式恢复（UseChainRecover）。大多数玩家攻击都会使用。"
         }
       ]
     },
@@ -163,12 +247,20 @@
         {
           "Language": "English",
           "Text": "Fall Safe / Huge Blow 1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "安全坠落 / 巨大打击 1"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Player behaviour: no damage reaction when falling from 10 m or more; a huge blow uses damage variant 1."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "玩家行为：从10米或更高处落下时无伤害反应；巨大打击使用伤害变体1。"
         }
       ]
     },
@@ -178,12 +270,20 @@
         {
           "Language": "English",
           "Text": "Unknown (11)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知 (11)"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "No behaviour script tests this value."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "没有行为脚本测试这个值。"
         }
       ]
     },
@@ -193,12 +293,20 @@
         {
           "Language": "English",
           "Text": "Unknown (12)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知（12）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "No behaviour script tests this value."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "没有行为脚本测试这个值。"
         }
       ]
     },
@@ -208,12 +316,20 @@
         {
           "Language": "English",
           "Text": "Huge Blow 2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "巨大打击2"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Player behaviour: a huge blow uses damage variant 2."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "玩家行为：巨大的打击使用伤害变体2。"
         }
       ]
     },
@@ -223,12 +339,20 @@
         {
           "Language": "English",
           "Text": "Push SpEffect"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "推动 SpEffect"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Player behaviour: push-level damage applies SpEffect 19865."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "玩家行为：施加推级伤害，SpEffect为19865。"
         }
       ]
     },
@@ -238,12 +362,20 @@
         {
           "Language": "English",
           "Text": "No Weak Reaction"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无轻微受击反应"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Player behaviour: suppresses the weak-point damage reaction."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "玩家行为：抑制弱点伤害反应。"
         }
       ]
     },
@@ -253,12 +385,20 @@
         {
           "Language": "English",
           "Text": "Unknown (16)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知（16）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "No behaviour script tests this value."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "没有行为脚本测试这个值。"
         }
       ]
     }

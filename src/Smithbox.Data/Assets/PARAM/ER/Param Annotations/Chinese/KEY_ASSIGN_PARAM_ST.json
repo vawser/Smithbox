@@ -1,0 +1,38 @@
+{
+  "Param": "KEY_ASSIGN_PARAM_ST",
+  "Type": "KEY_ASSIGN_PARAM_ST",
+  "Name": "KEY_ASSIGN_PARAM_ST",
+  "Description": "默认控制绑定（KeyAssignParam_TypeA/B/C共用此布局）。行ID是游戏动作（KeyAssignMenuItemParam的Key）；控制重置为默认时读取行0-53，并且只使用三个预设之一，由游戏自行选择。在键盘上重新绑定组1或2的动作时，也会用TypeA行26-53作为检查的固定按键（冲突会将其标记为冲突）。缺少行时保留该动作的当前绑定。",
+  "Fields": [
+    {
+      "Field": "padKeyId",
+      "Name": "填充按钮",
+      "Description": "默认控制器按钮或操纵杆的动作方向。2900和2901是遵循系统确认按钮设置的两个面部按钮：当设置相反时，2900变为2005，2901变为2004，反之亦然。原版：对于没有控制器绑定的动作，值为-1。"
+    },
+    {
+      "Field": "keyboardModifyKey",
+      "Name": "键盘修饰键",
+      "Description": "修饰键与键盘键一起保持为同一操作。大多数行中，原版为0（无修饰）。"
+    },
+    {
+      "Field": "keyboardKeyId",
+      "Name": "键盘键",
+      "Description": "该动作的默认键盘键。-1：无（由于键盘配置的冲突检查而跳过）。"
+    },
+    {
+      "Field": "mouseModifyKey",
+      "Name": "鼠标修饰键",
+      "Description": "修改键与鼠标按钮一起保持为同一操作。大多数行中，原版为0（无修改键）。"
+    },
+    {
+      "Field": "mouseKeyId",
+      "Name": "鼠标按钮",
+      "Description": "默认鼠标按钮或滚轮输入的动作。原版：对于没有鼠标绑定的动作，为0。"
+    },
+    {
+      "Field": "reserved",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

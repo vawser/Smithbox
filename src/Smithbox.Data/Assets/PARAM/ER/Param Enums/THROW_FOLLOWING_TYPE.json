@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "THROW_FOLLOWING_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "投掷跟随类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Place Once"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅放置一次"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Follow Dummy Poly"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "跟随 Dummy 多边形"
         }
       ]
     }

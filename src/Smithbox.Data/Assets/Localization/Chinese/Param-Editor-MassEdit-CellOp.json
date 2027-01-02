@@ -1,0 +1,136 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_CellOp_Equals_Hint_1",
+      "Text": "数字或文本"
+    },
+    {
+      "Key": "PARAM_CellOp_Equals_TT",
+      "Text": "将给定值分配给所选值，如果可能的话，将其转换为相应数据类型。"
+    },
+    {
+      "Key": "PARAM_CellOp_Addition_Hint_1",
+      "Text": "数字或文本"
+    },
+    {
+      "Key": "PARAM_CellOp_Addition_TT",
+      "Text": "将数字添加到所选值中，如果值是文本，则附加文本。"
+    },
+    {
+      "Key": "PARAM_CellOp_Subtract_Hint_1",
+      "Text": "数字"
+    },
+    {
+      "Key": "PARAM_CellOp_Subtract_TT",
+      "Text": "从所选值中减去该数字。"
+    },
+    {
+      "Key": "PARAM_CellOp_Multiply_Hint_1",
+      "Text": "数字"
+    },
+    {
+      "Key": "PARAM_CellOp_Multiply_TT",
+      "Text": "将所选数值乘以该数字。"
+    },
+    {
+      "Key": "PARAM_CellOp_Divide_Hint_1",
+      "Text": "数字"
+    },
+    {
+      "Key": "PARAM_CellOp_Divide_TT",
+      "Text": "将所选数值除以该数字。"
+    },
+    {
+      "Key": "PARAM_CellOp_Modulo_Hint_1",
+      "Text": "数字"
+    },
+    {
+      "Key": "PARAM_CellOp_Modulo_TT",
+      "Text": "将所选数值除以该数后的余数。"
+    },
+    {
+      "Key": "PARAM_CellOp_Scale_Hint_1",
+      "Text": "因子数字"
+    },
+    {
+      "Key": "PARAM_CellOp_Scale_Hint_2",
+      "Text": "中心数字"
+    },
+    {
+      "Key": "PARAM_CellOp_Scale_TT",
+      "Text": "将所选值与中心数字之差乘以因子。"
+    },
+    {
+      "Key": "PARAM_CellOp_Replace_Hint_1",
+      "Text": "要替换的文本"
+    },
+    {
+      "Key": "PARAM_CellOp_Replace_Hint_2",
+      "Text": "新文本"
+    },
+    {
+      "Key": "PARAM_CellOp_Replace_TT",
+      "Text": "将所选值视为文本，并将出现的每个文本替换为新文本。"
+    },
+    {
+      "Key": "PARAM_CellOp_ReplaceEx_Hint_1",
+      "Text": "要替换的文本（正则表达式）"
+    },
+    {
+      "Key": "PARAM_CellOp_ReplaceEx_Hint_2",
+      "Text": "新文本（带分组）"
+    },
+    {
+      "Key": "PARAM_CellOp_ReplaceEx_TT",
+      "Text": "将所选值视为文本，并用替换内容替换给定正则表达式的每个匹配项。支持正则表达式组。"
+    },
+    {
+      "Key": "PARAM_CellOp_Max_Hint_1",
+      "Text": "数字"
+    },
+    {
+      "Key": "PARAM_CellOp_Max_TT",
+      "Text": "返回当前值和该数字中较大的一个。"
+    },
+    {
+      "Key": "PARAM_CellOp_Min_Hint_1",
+      "Text": "数字"
+    },
+    {
+      "Key": "PARAM_CellOp_Min_TT",
+      "Text": "返回当前值和该数字中的较小值。"
+    },
+    {
+      "Key": "PARAM_CellOp_Round_Hint_1",
+      "Text": "数字"
+    },
+    {
+      "Key": "PARAM_CellOp_Round_TT",
+      "Text": "将当前值四舍五入到给定的小数位数。"
+    },
+    {
+      "Key": "PARAM_CellOp_Ceil_Hint_1",
+      "Text": "数字"
+    },
+    {
+      "Key": "PARAM_CellOp_Ceil_TT",
+      "Text": "将当前值向上取整到最接近的整数。"
+    },
+    {
+      "Key": "PARAM_CellOp_Floor_Hint_1",
+      "Text": "数字"
+    },
+    {
+      "Key": "PARAM_CellOp_Floor_TT",
+      "Text": "将当前值向下取整到最接近的整数。"
+    },
+    {
+      "Key": "PARAM_CellOp_Prepend_Hint_1",
+      "Text": "要添加的文本"
+    },
+    {
+      "Key": "PARAM_CellOp_Prepend_TT",
+      "Text": "将文本添加到当前文本值的开头。"
+    }
+  ]
+}

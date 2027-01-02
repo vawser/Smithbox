@@ -1,0 +1,283 @@
+{
+  "Param": "CUTSCENE_GPARAM_WEATHER_PARAM_ST",
+  "Type": "CUTSCENE_GPARAM_WEATHER_PARAM_ST",
+  "Name": "CUTSCENE_GPARAM_WEATHER_PARAM_ST",
+  "Description": "选择当前游戏中开始时显示的过场动画天气。行ID = 过场动画ID (s10_00_0010 → 10000010)；没有自己行的过场动画使用行0。所选天气设置过场动画的天气GPARAM（一次性应用）、天气音效和声音，以及其WeatherOverride GPARAM文件(CutsceneWeatherOverrideGparamConvertParam)。过场动画结束时，游戏中的天气会恢复。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "在网络测试构建中遗漏了行。游戏中似乎未使用（原版在大多数行上设置为未使用，这些行正常工作）。"
+    },
+    {
+      "Field": "disableParam_Debug",
+      "Name": "禁用参数 - 调试",
+      "Description": "标记了仅用于调试的行。游戏中似乎未使用（每个原版行均关闭）。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "DstWeather_Sunny",
+      "Name": "目的地天气：晴天",
+      "Description": "当游戏中的天气为晴天时，过场动画中使用的天气类型（类型0）。天气类型：0 晴天，1 晴朗天空，10 轻云，11 云层，20 降雨，21 大雨，30 暴风雨，31 战斗用暴风雨，40 雪天，41 大雪，50 雾天，51 浓雾，52 浓雾和降雨，60 沙尘暴，81 雪暴，82 闪电暴风雨，83–88 保留。该类型选择WeatherParam行（参见使用区域天气变体）。"
+    },
+    {
+      "Field": "DstWeather_ClearSky",
+      "Name": "目的地天气：晴朗的天空",
+      "Description": "当游戏中的天气为晴朗天空（类型1）时，过场动画中使用的天气类型。与目的地天气相同：晴天。"
+    },
+    {
+      "Field": "DstWeather_WeakCloudy",
+      "Name": "目的地天气：轻云。",
+      "Description": "当游戏中的天气为云淡风轻（类型10）时，过场动画中使用的天气类型。与目的地天气相同：晴天。"
+    },
+    {
+      "Field": "DstWeather_Cloud",
+      "Name": "目的地天气：云层",
+      "Description": "当游戏中的天气为云时（类型11），过场动画中使用的天气类型。与目的地天气相同：晴天。"
+    },
+    {
+      "Field": "DstWeather_Rain",
+      "Name": "目的地天气：下雨。",
+      "Description": "当游戏中的天气为雨时（类型20），过场动画中使用的天气类型。与目的地天气相同：晴天。"
+    },
+    {
+      "Field": "DstWeather_HeavyRain",
+      "Name": "目的地天气：大雨",
+      "Description": "当游戏中的天气为大雨（类型21）时，过场动画中使用的天气类型。与目的地天气相同：晴天。"
+    },
+    {
+      "Field": "DstWeather_Storm",
+      "Name": "目的地天气：风暴",
+      "Description": "当游戏中的天气为风暴时，过场动画中使用的天气类型（类型30）。与目的地天气相同的值：晴天。"
+    },
+    {
+      "Field": "DstWeather_StormForBattle",
+      "Name": "战斗目的地天气：风暴。",
+      "Description": "当游戏中的天气为战斗风暴时（类型31）使用的天气类型。与目的地天气相同：晴天。"
+    },
+    {
+      "Field": "DstWeather_Snow",
+      "Name": "目的地天气：下雪。",
+      "Description": "当游戏中的天气为雪时，过场动画中使用的天气类型（类型40）。与目的地天气相同：晴天。"
+    },
+    {
+      "Field": "DstWeather_HeavySnow",
+      "Name": "目的地天气：大雪",
+      "Description": "当游戏中的天气为重度雪天（类型41）时，过场动画中使用的天气类型。与目的地天气相同：晴天。"
+    },
+    {
+      "Field": "DstWeather_Fog",
+      "Name": "目的地天气：雾",
+      "Description": "当游戏中的天气为雾时，过场动画中使用的天气类型（类型50）。与目的地天气相同：晴天。"
+    },
+    {
+      "Field": "DstWeather_HeavyFog",
+      "Name": "目的地天气：浓雾。",
+      "Description": "当游戏中的天气为浓雾（类型51）时，过场动画中使用的天气类型。与目的地天气相同：晴天。"
+    },
+    {
+      "Field": "DstWeather_SandStorm",
+      "Name": "目的地天气：沙尘暴",
+      "Description": "当游戏中的天气为沙暴时（类型60），过场动画中使用的天气类型。与目的地天气相同：晴天。"
+    },
+    {
+      "Field": "DstWeather_HeavyFogRain",
+      "Name": "目的地天气：浓雾和降雨。",
+      "Description": "当游戏中的天气为浓雾和降雨时（类型52），过场动画中使用的天气类型。与目的地天气“晴天”的值相同。"
+    },
+    {
+      "Field": "PostPlayIngameWeather",
+      "Name": "游戏内过场动画后的天气情况",
+      "Description": "游戏中似乎未使用：过场动画结束时会恢复之前游戏中的天气状态。每个原版行的值为-1。"
+    },
+    {
+      "Field": "IndoorOutdoorType",
+      "Name": "室内/室外类型",
+      "Description": "1（室内）：过场动画使用室内音效，没有室外或风声音效。0（室外）：天气的室外和风声音效。天气的整体音效可以在任何情况下播放。"
+    },
+    {
+      "Field": "TakeOverDstWeather_Sunny",
+      "Name": "保持天气音效：晴天",
+      "Description": "当过场动画的天气为晴天时：开启时保持该天气的音效（通用、室内/室外和风声）；关闭时不播放任何音效。天气的声音无论如何都会播放。在每一行原版中均开启。"
+    },
+    {
+      "Field": "TakeOverDstWeather_ClearSky",
+      "Name": "保持天气音效：晴朗天空",
+      "Description": "作为保持天气音效：阳光，用于清晰天空的过场动画。"
+    },
+    {
+      "Field": "TakeOverDstWeather_WeakCloudy",
+      "Name": "保持天气音效：轻云",
+      "Description": "作为保持天气音效：阳光，用于光云场景的天气效果。"
+    },
+    {
+      "Field": "TakeOverDstWeather_Cloud",
+      "Name": "保持天气音效：云层",
+      "Description": "作为保持天气音效：晴天，用于云层过场动画的天气。"
+    },
+    {
+      "Field": "TakeOverDstWeather_Rain",
+      "Name": "保持天气音效：雨",
+      "Description": "作为保持天气音效：晴天，用于雨天的过场动画。"
+    },
+    {
+      "Field": "TakeOverDstWeather_HeavyRain",
+      "Name": "保持天气音效：大雨。",
+      "Description": "作为保持天气音效：晴天，用于大雨天气的过场动画。"
+    },
+    {
+      "Field": "TakeOverDstWeather_Storm",
+      "Name": "保持天气音效：风暴",
+      "Description": "作为保持天气音效：晴天，用于风暴天气的过场动画。"
+    },
+    {
+      "Field": "TakeOverDstWeather_StormForBattle",
+      "Name": "保持天气音效：战斗用风暴音效。",
+      "Description": "作为保持天气音效：晴天，用于战斗中的风暴天气过场动画。"
+    },
+    {
+      "Field": "TakeOverDstWeather_Snow",
+      "Name": "保持天气音效：雪。",
+      "Description": "作为保持天气音效：阳光，用于雪景过场动画。"
+    },
+    {
+      "Field": "TakeOverDstWeather_HeavySnow",
+      "Name": "保持天气音效：大雪。",
+      "Description": "作为保持天气音效：阳光，用于大雪天气的过场动画。"
+    },
+    {
+      "Field": "TakeOverDstWeather_Fog",
+      "Name": "保持天气音效：雾。",
+      "Description": "作为保持天气音效：晴天，适用于雾天过场动画的天气。"
+    },
+    {
+      "Field": "TakeOverDstWeather_HeavyFog",
+      "Name": "保持天气音效：浓雾。",
+      "Description": "作为保持天气音效：阳光，用于浓雾天气的过场动画。"
+    },
+    {
+      "Field": "TakeOverDstWeather_SandStorm",
+      "Name": "保持天气音效：沙尘暴",
+      "Description": "作为保持天气音效：阳光，用于沙暴场景的天气音效。"
+    },
+    {
+      "Field": "TakeOverDstWeather_HeavyFogRain",
+      "Name": "保留天气音效：浓雾和降雨。",
+      "Description": "作为保持天气音效：晴天，适用于浓雾和雨天的过场动画。"
+    },
+    {
+      "Field": "reserved",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "DstWeather_Snowstorm",
+      "Name": "目的地天气：暴风雪",
+      "Description": "当游戏中的天气为暴风雪（类型81）时，过场动画中使用的天气类型。与目的地天气相同：晴天。"
+    },
+    {
+      "Field": "DstWeather_LightningStorm",
+      "Name": "目的地天气：闪电风暴",
+      "Description": "当游戏中的天气为闪电风暴（类型82）时，过场动画中使用的天气类型。与目的地天气相同：晴天。"
+    },
+    {
+      "Field": "DstWeather_Reserved3",
+      "Name": "目的地天气：预留3",
+      "Description": "当游戏中的天气为类型83时，过场动画中使用的天气类型。与目的地天气相同的值：晴天。"
+    },
+    {
+      "Field": "DstWeather_Reserved4",
+      "Name": "目的地天气：预留4。",
+      "Description": "当游戏中的天气为类型84时，过场动画中使用的天气类型。与目的地天气相同的值：晴天。"
+    },
+    {
+      "Field": "DstWeather_Reserved5",
+      "Name": "目的地天气：预留5。",
+      "Description": "当游戏中的天气为类型85时，过场动画中使用的天气类型。与目的地天气相同的值：晴天。"
+    },
+    {
+      "Field": "DstWeather_Reserved6",
+      "Name": "目的地天气：预留6",
+      "Description": "当游戏中的天气为类型86时，过场动画中使用的天气类型。与目的地天气相同的值：晴天。"
+    },
+    {
+      "Field": "DstWeather_Reserved7",
+      "Name": "目的地天气：预留7。",
+      "Description": "当游戏中的天气为类型87时，过场动画中使用的天气类型。与目的地天气相同的值：晴天。"
+    },
+    {
+      "Field": "DstWeather_Reserved8",
+      "Name": "目的地天气：预留8。",
+      "Description": "当游戏中的天气为类型88时，过场动画中使用的天气类型。与目的地天气相同的值：晴天。"
+    },
+    {
+      "Field": "TakeOverDstWeather_Snowstorm",
+      "Name": "保持天气音效：暴风雪",
+      "Description": "作为保持天气音效：阳光，用于雪暴场景的天气效果。"
+    },
+    {
+      "Field": "TakeOverDstWeather_LightningStorm",
+      "Name": "保持天气音效：闪电风暴",
+      "Description": "作为保持天气音效：晴天，用于闪电风暴过场动画的天气效果。"
+    },
+    {
+      "Field": "TakeOverDstWeather_Reserved3",
+      "Name": "天气音效保留：预留3个。",
+      "Description": "作为保持天气音效：阳光，用于类型83的过场动画天气。"
+    },
+    {
+      "Field": "TakeOverDstWeather_Reserved4",
+      "Name": "保持天气音效：预留4个。",
+      "Description": "作为保持天气音效：晴天，用于类型84的过场动画天气。"
+    },
+    {
+      "Field": "TakeOverDstWeather_Reserved5",
+      "Name": "天气音效保留：5个预留。",
+      "Description": "作为保持天气音效：阳光，适用于类型为85的过场动画天气。"
+    },
+    {
+      "Field": "TakeOverDstWeather_Reserved6",
+      "Name": "天气音效保留：预留6个。",
+      "Description": "作为保持天气音效：阳光，用于类型86的过场动画天气。"
+    },
+    {
+      "Field": "TakeOverDstWeather_Reserved7",
+      "Name": "天气音效保留：预留7个。",
+      "Description": "作为保持天气音效：阳光，用于类型87的过场动画天气。"
+    },
+    {
+      "Field": "TakeOverDstWeather_Reserved8",
+      "Name": "天气音效保留：预留8个。",
+      "Description": "作为保持天气音效：阳光，用于类型为88的过场动画的天气。"
+    },
+    {
+      "Field": "IsEnableApplyMapGdRegionIdForGparam",
+      "Name": "使用区域天气变体",
+      "Description": "开启时：过场动画使用该区域天气的变体，即WeatherParam行区域ID乘以100加上天气类型，与游戏内玩法相同（如果对应行不存在，则使用普通天气类型行）。关闭时：始终使用普通天气类型行。在20个原版行中开启。"
+    },
+    {
+      "Field": "reserved2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "OverrideMapGdRegionId",
+      "Name": "覆盖天气区域ID",
+      "Description": "区域ID用于替代当前区域的使用区域天气变体。-1：当前区域。当使用区域天气变体关闭时忽略。每个原版行中均为-1。"
+    },
+    {
+      "Field": "reserved1",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

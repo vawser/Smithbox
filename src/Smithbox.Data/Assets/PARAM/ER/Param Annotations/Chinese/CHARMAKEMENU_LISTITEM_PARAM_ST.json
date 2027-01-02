@@ -1,0 +1,28 @@
+{
+  "Param": "CHARMAKEMENU_LISTITEM_PARAM_ST",
+  "Type": "CHARMAKEMENU_LISTITEM_PARAM_ST",
+  "Name": "CHARMAKEMENU_LISTITEM_PARAM_ST",
+  "Description": "角色创建器图标网格、选项列表和设置的选项（体型、年龄、声音、出身、追忆、基础模板）。菜单项的表ID指定了第一行；选项是该行以及具有以下ID的其他行。",
+  "Fields": [
+    {
+      "Field": "value",
+      "Name": "价值",
+      "Description": "选择此选项时写入条目创建者的值（例如部件型号、起源索引）；当前值还会选择显示哪个选项的标题。"
+    },
+    {
+      "Field": "captionId",
+      "Name": "标题文本ID",
+      "Description": "选择的菜单文本。0：无文本（原版：大多数图标网格选项）。"
+    },
+    {
+      "Field": "iconId",
+      "Name": "图标ID",
+      "Description": "在选择项的图标网格瓷砖上显示图标。"
+    },
+    {
+      "Field": "reserved",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

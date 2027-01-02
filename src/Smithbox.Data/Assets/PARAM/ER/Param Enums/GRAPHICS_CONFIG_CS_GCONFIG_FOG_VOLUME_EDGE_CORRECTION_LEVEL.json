@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "GRAPHICS_CONFIG_CS_GCONFIG_FOG_VOLUME_EDGE_CORRECTION_LEVEL"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "图形配置_CS_GCONFIG_雾体积边缘校正等级"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Off"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "关"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Name from the paramdef text (unverified)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "参数定义文本中的名称（未验证）。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Half-Resolution"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "半分辨率"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Name from the paramdef text (unverified)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "参数定义文本中的名称（未验证）。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Half + Full (Reduced)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "半价 + 全价（折扣价）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Name from the paramdef text (unverified)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "参数定义文本中的名称（未验证）。"
         }
       ]
     },
@@ -58,12 +86,20 @@
         {
           "Language": "English",
           "Text": "Half + Full"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "半价 + 全价"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Name from the paramdef text (unverified)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "参数定义文本中的名称（未验证）。"
         }
       ]
     }

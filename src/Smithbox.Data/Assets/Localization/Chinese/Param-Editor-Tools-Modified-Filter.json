@@ -1,0 +1,156 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_ModifiedFilter_Header",
+      "Text": "已修改筛选器"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Hint",
+      "Text": "使用“批量编辑”的参数和行选择器定义规则。匹配规则的已修改行及其所属参数将使用“已修改筛选器”颜色，而不是普通的已修改颜色。仅检查已修改行。规则随项目保存。"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Header_Options",
+      "Text": "选项"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Header_Options_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Enabled",
+      "Text": "启用过滤"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Enabled_TT",
+      "Text": "开启时，符合规则的修改参数和行会使用修改过滤颜色。关闭时，所有修改过的条目会使用正常的修改颜色。"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Header_Match_Mode",
+      "Text": "匹配模式"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Header_Match_Mode_TT",
+      "Text": "已启用规则的组合方式。"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Match_Mode_TT",
+      "Text": "任何：如果至少有一个启用的规则与之匹配，则修改行会匹配。\n全部：只有当所有启用的规则都匹配时，修改过的行才会匹配。"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Match_Mode_Any",
+      "Text": "任何规则"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Match_Mode_All",
+      "Text": "所有规则"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Header_Rules",
+      "Text": "规则"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Header_Rules_TT",
+      "Text": "每条规则都有一个参数选择器和一个行选择器，格式如批量编辑所示。规则旁边的计数表示它自身匹配了多少条修改过的行。"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_No_Rules",
+      "Text": "尚未添加规则。请在下方添加一条规则。"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Rule_Title",
+      "Text": "规则 {0}"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Rule_Count",
+      "Text": "{0} 个匹配行"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Rule_Enabled_TT",
+      "Text": "切换此规则是否使用。"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Rule_Move_Up_TT",
+      "Text": "将这条规则提升。"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Rule_Move_Down_TT",
+      "Text": "将这条规则向下移动。"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Rule_Remove_TT",
+      "Text": "移除此规则。"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Param_Selector",
+      "Text": "参数编辑器"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Param_Selector_Hint",
+      "Text": "所有参数"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Param_Selector_TT",
+      "Text": "一个大规模编辑参数选择器，例如：EquipParamWeapon，或：param Equip.*\n保持空位以将规则应用于每个参数。使用下拉按钮来构建一个。"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Row_Selector",
+      "Text": "行选择器"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Row_Selector_Hint",
+      "Text": "所有修改过的行"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Row_Selector_TT",
+      "Text": "例如：属性排序ID 0，或：名称Dagger && ID范围1000000到2000000的批量编辑行选择器。\n使用 && 连接条件，并在其中一个前面加上 ! 来表示否定。将空置留空，以匹配所选参数中每个被修改的行。无法解析的选择器，或者参数没有的字段，则不匹配任何内容。"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Header_Actions",
+      "Text": "操作"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Header_Actions_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Add_Rule",
+      "Text": "添加规则"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Add_Rule_TT",
+      "Text": "添加规则。空规则匹配所有已修改行。"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Clear_Rules",
+      "Text": "清晰规则"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Clear_Rules_TT",
+      "Text": "移除所有规则。"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Header_Results",
+      "Text": "结果"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Header_Results_TT",
+      "Text": "符合规则的修改行，按参数分组。点击参数查看，或点击行进行选择。"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Inactive",
+      "Text": "筛选器已关闭，或没有已启用的规则。"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Result_Count",
+      "Text": "{0} 行在 {1} 参数中匹配到"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Result_Param_TT",
+      "Text": "点击查看此参数。展开以列出其匹配的行。"
+    },
+    {
+      "Key": "PARAM_ModifiedFilter_Result_Truncated",
+      "Text": "... 还有 {0} 行"
+    }
+  ]
+}

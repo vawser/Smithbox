@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "AUTO_REPLENISH_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "自动补充类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Type 0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型0"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Type 1 - Rune/Material"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型1 - 卢恩/材料"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Type 2 - Consumable"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型2 - 消耗品"
         }
       ]
     }

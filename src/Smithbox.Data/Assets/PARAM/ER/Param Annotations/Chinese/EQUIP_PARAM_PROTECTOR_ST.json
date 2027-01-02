@@ -1,0 +1,1418 @@
+{
+  "Param": "EQUIP_PARAM_PROTECTOR_ST",
+  "Type": "EQUIP_PARAM_PROTECTOR_ST",
+  "Name": "EQUIP_PARAM_PROTECTOR_ST",
+  "Description": "定义了所有可装备的护甲类型，包括无护甲。负责模型面具的设定。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "标有 * 的参数在NT版本包中排除。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "保留。游戏中似乎未使用。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "保留。游戏中似乎未使用。"
+    },
+    {
+      "Field": "sortId",
+      "Name": "排序ID",
+      "Description": "物品栏排序顺序。游戏会将其乘以 100，再加上强化等级。"
+    },
+    {
+      "Field": "wanderingEquipId",
+      "Name": "流浪装备ID",
+      "Description": "游荡的鬼魂上显示的护甲取代了这个。原版：始终为0。"
+    },
+    {
+      "Field": "resistSleep",
+      "Name": "抗性 - 睡眠",
+      "Description": "睡眠抗性。按强化行的睡眠抗性率进行缩放；如果没有强化行，则不会产生抗性。"
+    },
+    {
+      "Field": "resistMadness",
+      "Name": "抗性 - 发狂",
+      "Description": "发狂抗性。按强化行的发狂抗性率进行缩放；如果没有强化行，则不会提供抗性。"
+    },
+    {
+      "Field": "saDurability",
+      "Name": "韧性耐久度",
+      "Description": "韧性耐久度。各已穿戴部位按栏位加权后求和。原版：身体防具为 100，其余部位为 0。"
+    },
+    {
+      "Field": "toughnessCorrectRate",
+      "Name": "韧性修正",
+      "Description": "韧性。由磨损的部件累积而成的韧性，显示在装备菜单中。"
+    },
+    {
+      "Field": "fixPrice",
+      "Name": "修理价格",
+      "Description": "修复成本。游戏中似乎未使用：护甲无法修复。"
+    },
+    {
+      "Field": "basicPrice",
+      "Name": "基础价格",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "sellValue",
+      "Name": "出售价值",
+      "Description": "出售防具时获得的卢恩。"
+    },
+    {
+      "Field": "weight",
+      "Name": "重量",
+      "Description": "重量。与其他已穿戴装备一起计入装备负重。"
+    },
+    {
+      "Field": "residentSpEffectId",
+      "Name": "常驻特殊效果ID [1]",
+      "Description": "在穿戴护甲时应用了SpEffect。增加了加固行的被动SpEffect ID [1] 偏移值。-1：无。"
+    },
+    {
+      "Field": "residentSpEffectId2",
+      "Name": "常驻特殊效果ID [2]",
+      "Description": "在穿戴护甲时应用第二个SpEffect。将加固行的被动SpEffect ID [2]偏移值添加到其身上。-1：无。"
+    },
+    {
+      "Field": "residentSpEffectId3",
+      "Name": "常驻特殊效果ID [3]",
+      "Description": "穿戴防具时施加的第三个 SpEffect。会叠加强化行的“被动 SpEffect ID [3] 偏移”。-1：无。"
+    },
+    {
+      "Field": "materialSetId",
+      "Name": "强化材料ID",
+      "Description": "升级材料。游戏中似乎未使用：在《艾尔登法环》中无法强化护甲。"
+    },
+    {
+      "Field": "partsDamageRate",
+      "Name": "弱点部位伤害%",
+      "Description": "该护甲覆盖的身体部位受到攻击时的伤害倍率。原版：头部护甲为1.5，手臂护甲为1.1。"
+    },
+    {
+      "Field": "corectSARecover",
+      "Name": "韧性恢复修正",
+      "Description": "超级护甲恢复时间修正：每穿戴一件护甲，恢复时间乘以（1 + 数值）。原版：身体护甲为-0.4。"
+    },
+    {
+      "Field": "originEquipPro",
+      "Name": "原始护甲+0",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "originEquipPro1",
+      "Name": "原始护甲+1",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "originEquipPro2",
+      "Name": "原始护甲+2",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "originEquipPro3",
+      "Name": "原始护甲+3",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "originEquipPro4",
+      "Name": "原始护甲+4",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "originEquipPro5",
+      "Name": "原始护甲+5",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "originEquipPro6",
+      "Name": "原始护甲+6",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "originEquipPro7",
+      "Name": "原始护甲+7",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "originEquipPro8",
+      "Name": "原始护甲+8",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "originEquipPro9",
+      "Name": "原始护甲+9",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "originEquipPro10",
+      "Name": "原始护甲+10",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "originEquipPro11",
+      "Name": "原始护甲+11",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "originEquipPro12",
+      "Name": "原始护甲+12",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "originEquipPro13",
+      "Name": "原始护甲+13",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "originEquipPro14",
+      "Name": "原始护甲+14",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "originEquipPro15",
+      "Name": "原始护甲+15",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "faceScaleM_ScaleX",
+      "Name": "面部缩放 - 体型 A - 缩放 X",
+      "Description": "在穿戴护甲时，体型A的面部比例显示。游戏中似乎未使用。"
+    },
+    {
+      "Field": "faceScaleM_ScaleZ",
+      "Name": "面部比例 - 体型A - 缩放Z",
+      "Description": "在穿戴护甲时，体型A的面部比例显示。游戏中似乎未使用。"
+    },
+    {
+      "Field": "faceScaleM_MaxX",
+      "Name": "面部缩放 - 体型 A - 最大 X",
+      "Description": "在穿戴护甲时，体型A的面部比例显示。游戏中似乎未使用。"
+    },
+    {
+      "Field": "faceScaleM_MaxZ",
+      "Name": "面部比例 - 体型A - 最大Z",
+      "Description": "在穿戴护甲时，体型A的面部比例显示。游戏中似乎未使用。"
+    },
+    {
+      "Field": "faceScaleF_ScaleX",
+      "Name": "面部缩放 - 体型 B - 缩放 X",
+      "Description": "穿戴护甲时，身体类型B的面部比例。游戏中似乎未使用。"
+    },
+    {
+      "Field": "faceScaleF_ScaleZ",
+      "Name": "面部比例 - 体型B - 缩放Z",
+      "Description": "穿戴护甲时，身体类型B的面部比例。游戏中似乎未使用。"
+    },
+    {
+      "Field": "faceScaleF_MaxX",
+      "Name": "面部缩放 - 体型 B - 最大 X",
+      "Description": "穿戴护甲时，身体类型B的面部比例。游戏中似乎未使用。"
+    },
+    {
+      "Field": "faceScaleF_MaxZ",
+      "Name": "面部比例 - 体型B - 最大Z高度",
+      "Description": "穿戴护甲时，身体类型B的面部比例。游戏中似乎未使用。"
+    },
+    {
+      "Field": "qwcId",
+      "Name": "QWC ID",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "equipModelId",
+      "Name": "装备模型ID",
+      "Description": "型号。模型文件名由它构建，模型类别和机体类型也由它决定。"
+    },
+    {
+      "Field": "iconIdM",
+      "Name": "图标ID - 身体类型A",
+      "Description": "当角色为身体类型A时，菜单图标显示。"
+    },
+    {
+      "Field": "iconIdF",
+      "Name": "图标 ID - 体型 B",
+      "Description": "当角色为身体类型B时，菜单图标。"
+    },
+    {
+      "Field": "knockBack",
+      "Name": "击退",
+      "Description": "反冲减少量，以百分比表示。对磨损部件进行求和。原版：始终为0。"
+    },
+    {
+      "Field": "knockbackBounceRate",
+      "Name": "击退反弹率",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "durability",
+      "Name": "耐久度",
+      "Description": "初始耐久度。原版：0，防具没有耐久度。"
+    },
+    {
+      "Field": "durabilityMax",
+      "Name": "最大耐久度",
+      "Description": "最大耐久度。原版：0，护甲没有耐久度。"
+    },
+    {
+      "Field": "pad03",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "defFlickPower",
+      "Name": "武器弹开力",
+      "Description": "在防守时抵抗攻击的能力。原版：始终为0。"
+    },
+    {
+      "Field": "defensePhysics",
+      "Name": "防御力 - 物理",
+      "Description": "物理防御力。按强化行的物理防御倍率缩放。"
+    },
+    {
+      "Field": "defenseMagic",
+      "Name": "防御力 - 魔力",
+      "Description": "魔法防御。按加固行的魔法防御率进行缩放。"
+    },
+    {
+      "Field": "defenseFire",
+      "Name": "防御力 - 火",
+      "Description": "火防御。按加固行的火防御率进行缩放。"
+    },
+    {
+      "Field": "defenseThunder",
+      "Name": "防御力 - 雷",
+      "Description": "闪电防御。按加固行的闪电防御率进行缩放。"
+    },
+    {
+      "Field": "defenseSlash",
+      "Name": "防御力 - 斩击",
+      "Description": "对斩击攻击的物理防御力修正百分比：防御力 ×（100 + 数值）/ 100。"
+    },
+    {
+      "Field": "defenseBlow",
+      "Name": "防御力 - 打击",
+      "Description": "将防御改为对打击攻击的物理防御，以百分比表示：防御 × (100 + 数值) / 100。"
+    },
+    {
+      "Field": "defenseThrust",
+      "Name": "防御力 - 突刺",
+      "Description": "将防御改为对刺击的物理防御，以百分比表示：防御 × (100 + 数值) / 100。"
+    },
+    {
+      "Field": "resistPoison",
+      "Name": "抗性 - 中毒",
+      "Description": "中毒抗性。按强化行的抗毒率进行缩放；如果没有强化行，则不会提供中毒抗性。"
+    },
+    {
+      "Field": "resistDisease",
+      "Name": "抗性 - 猩红腐败",
+      "Description": "猩红腐败抗性。按强化行的腐败抗性倍率缩放；没有强化行时不提供抗性。"
+    },
+    {
+      "Field": "resistBlood",
+      "Name": "抗性 - 出血",
+      "Description": "出血抗性。按强化行的出血抗性率进行缩放；如果没有强化行，则不会产生抗性。"
+    },
+    {
+      "Field": "resistCurse",
+      "Name": "抗性 - 死亡咒死",
+      "Description": "死亡枯萎抗性。按强化行的诅咒抗性率进行缩放；如果没有强化行，则不会提供抗性。"
+    },
+    {
+      "Field": "reinforceTypeId",
+      "Name": "强化类型ID",
+      "Description": "强化参数保护器行。护甲的强化等级（其ID的最后两位数字）被添加到其中。"
+    },
+    {
+      "Field": "trophySGradeId",
+      "Name": "成就ID",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "shopLv",
+      "Name": "商店等级",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "knockbackParamId",
+      "Name": "击退参数ID",
+      "Description": "用于玩家碰撞反应的KnockBackParam行。仅计算护甲。原版：每种护甲均为1行。"
+    },
+    {
+      "Field": "flickDamageCutRate",
+      "Name": "武器弹开伤害%",
+      "Description": "反击时造成的伤害减少，以百分比表示。对磨损的部件进行求和。原版：始终为0。"
+    },
+    {
+      "Field": "equipModelCategory",
+      "Name": "装备模型类别",
+      "Description": "装备模型类型。"
+    },
+    {
+      "Field": "equipModelGender",
+      "Name": "装备模型性别",
+      "Description": "防具拥有模型的体型，以及模型是否因体型而异。"
+    },
+    {
+      "Field": "protectorCategory",
+      "Name": "护甲类别",
+      "Description": "装备位置：头部、身体、手臂或腿部。腿部护甲也会驱动自动脚部贴花。"
+    },
+    {
+      "Field": "rarity",
+      "Name": "稀有度",
+      "Description": "物品获得日志中使用的稀有度"
+    },
+    {
+      "Field": "sortGroupId",
+      "Name": "排序组ID",
+      "Description": "排序物品类型ID。在排序物品类型顺序中，相同ID作为同一组一起显示。"
+    },
+    {
+      "Field": "partsDmgType",
+      "Name": "部位伤害类型",
+      "Description": "攻击类型在弱部位伤害中算作部分命中百分比。0：仅当游戏已经将某些攻击视为部分命中时才会计算。原版：始终为0。"
+    },
+    {
+      "Field": "pad04",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "isDeposit",
+      "Name": "可存放",
+      "Description": "能否存入仓库？"
+    },
+    {
+      "Field": "headEquip",
+      "Name": "是否为头部装备",
+      "Description": "游戏中似乎未使用。装备栏位由“防具类别”决定。"
+    },
+    {
+      "Field": "bodyEquip",
+      "Name": "是否为身体装备",
+      "Description": "游戏中似乎未使用。装备栏位由“防具类别”决定。"
+    },
+    {
+      "Field": "armEquip",
+      "Name": "是否为手臂装备",
+      "Description": "游戏中似乎未使用。装备栏位由“防具类别”决定。"
+    },
+    {
+      "Field": "legEquip",
+      "Name": "是否为腿部装备",
+      "Description": "游戏中似乎未使用。装备栏位由“防具类别”决定。"
+    },
+    {
+      "Field": "useFaceScale",
+      "Name": "使用面部缩放",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "isSkipWeakDamageAnim",
+      "Name": "跳过弱点伤害动画",
+      "Description": "弱点伤害 是否跳过动画播放。仅通过不播放动画，部位伤害率和防御材质即被视为弱点。"
+    },
+    {
+      "Field": "isDisableGet",
+      "Name": "禁止获取",
+      "Description": "在原版版本中是否不可用？"
+    },
+    {
+      "Field": "defenseMaterialVariationValue_Weak",
+      "Name": "防御材质 - 变化值 - 弱点",
+      "Description": "它是与弱点防御材质组合，用于为异常状态、伤害SFX、SE提供变化的值。SEQ16473"
+    },
+    {
+      "Field": "autoFootEffectDecalBaseId2",
+      "Name": "自动脚部效果贴花基础ID [2]",
+      "Description": "自动脚部效果的贴花ID。也会考虑地面材质。仅当护甲类别为腿部时使用。"
+    },
+    {
+      "Field": "autoFootEffectDecalBaseId3",
+      "Name": "自动脚部效果贴花基础ID [3]",
+      "Description": "自动脚部效果的贴花ID。也会考虑地面材质。仅当护甲类别为腿部时使用。"
+    },
+    {
+      "Field": "defenseMaterialVariationValue",
+      "Name": "防御材质 - 变化值",
+      "Description": "游戏中似乎未使用。只有弱点版本被使用。"
+    },
+    {
+      "Field": "isDiscard",
+      "Name": "可丢弃",
+      "Description": "能否丢弃该物品？TRUE = 丢弃"
+    },
+    {
+      "Field": "isDrop",
+      "Name": "可掉落",
+      "Description": "能否将物品放置在地上？TRUE = 可放置"
+    },
+    {
+      "Field": "disableMultiDropShare",
+      "Name": "多人游戏中不可掉落",
+      "Description": "是否禁止多人掉落共享？"
+    },
+    {
+      "Field": "simpleModelForDlc",
+      "Name": "DLC简易模型1",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "showLogCondType",
+      "Name": "道具获得日志条件类型",
+      "Description": "获得物品时是否在物品获得日志中显示（未输入： ）"
+    },
+    {
+      "Field": "showDialogCondType",
+      "Name": "道具获得对话框条件类型",
+      "Description": "获得物品时是否在物品获得对话框中显示（未输入：仅新物品）"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "neutralDamageCutRate",
+      "Name": "减伤率 - 物理",
+      "Description": "物理伤害倍率（0.9 = 10% 被吸收）。穿戴的部件会相互叠加。"
+    },
+    {
+      "Field": "slashDamageCutRate",
+      "Name": "减伤率 - 斩击",
+      "Description": "切割伤害乘数（0.9 = 10%被吸收）。穿戴的部件会相互叠加。"
+    },
+    {
+      "Field": "blowDamageCutRate",
+      "Name": "减伤率 - 打击",
+      "Description": "打击伤害倍率（0.9 = 吸收 10% 伤害）。各已穿戴部位的倍率相乘。"
+    },
+    {
+      "Field": "thrustDamageCutRate",
+      "Name": "减伤率 - 突刺",
+      "Description": "推进伤害乘数（0.9 = 10%被吸收）。穿戴的部件会相互叠加。"
+    },
+    {
+      "Field": "magicDamageCutRate",
+      "Name": "减伤率 - 魔力",
+      "Description": "魔法伤害倍率（0.9 = 10% 被吸收）。穿戴的部件会相互叠加。"
+    },
+    {
+      "Field": "fireDamageCutRate",
+      "Name": "减伤率 - 火",
+      "Description": "火焰伤害乘数（0.9 = 10%被吸收）。穿戴的部件会相互叠加。"
+    },
+    {
+      "Field": "thunderDamageCutRate",
+      "Name": "减伤率 - 雷",
+      "Description": "雷属性伤害倍率（0.9 = 吸收 10% 伤害）。各已穿戴部位的倍率相乘。"
+    },
+    {
+      "Field": "defenseMaterialSfx1",
+      "Name": "防御材质特效 [1]",
+      "Description": "移动/防御时的SFX。1"
+    },
+    {
+      "Field": "defenseMaterialSfx_Weak1",
+      "Name": "防御材质特效 - 弱点 [1]",
+      "Description": "弱点受损时的SFX 1"
+    },
+    {
+      "Field": "defenseMaterial1",
+      "Name": "防御材质音效 [1]",
+      "Description": "移动/防御时的SE。1"
+    },
+    {
+      "Field": "defenseMaterial_Weak1",
+      "Name": "防御材质音效 - 弱点 [1]",
+      "Description": "弱点受损时的SE 1"
+    },
+    {
+      "Field": "defenseMaterialSfx2",
+      "Name": "防御材质特效 [2]",
+      "Description": "移动/防御时的SFX。2"
+    },
+    {
+      "Field": "defenseMaterialSfx_Weak2",
+      "Name": "防御材质特效 - 弱点 [2]",
+      "Description": "弱点受损时的SFX 2"
+    },
+    {
+      "Field": "footMaterialSe",
+      "Name": "脚部材质音效",
+      "Description": "脚部装备SE的材质。仅参考脚部装备。([GR] SEQ10061) 在139：无的情况下，参考防御材质1 [SE]。"
+    },
+    {
+      "Field": "defenseMaterial_Weak2",
+      "Name": "防御材质音效 - 弱点 [2]",
+      "Description": "弱点受损时的SE 2"
+    },
+    {
+      "Field": "autoFootEffectDecalBaseId1",
+      "Name": "自动脚部效果贴花基础ID [1]",
+      "Description": "自动脚部效果的贴花ID。也会考虑地面材质。仅当护甲类别为腿部时使用。"
+    },
+    {
+      "Field": "toughnessDamageCutRate",
+      "Name": "韧性减伤率",
+      "Description": "承受的韧性伤害倍率。佩戴的部件会相乘叠加。原版：始终为1。"
+    },
+    {
+      "Field": "toughnessRecoverCorrection",
+      "Name": "韧性恢复修正",
+      "Description": "韧性恢复时间修正项。佩戴的部件会进行乘法叠加。原版：始终为0。"
+    },
+    {
+      "Field": "darkDamageCutRate",
+      "Name": "减伤率 - 圣",
+      "Description": "神圣伤害倍率（0.9 = 10% 吸收）。穿戴的部件会相互叠加。"
+    },
+    {
+      "Field": "defenseDark",
+      "Name": "防御力 - 圣",
+      "Description": "神圣防御力。按强化行的“防御力 %：雷”倍率缩放（游戏从不使用强化的神圣倍率）。"
+    },
+    {
+      "Field": "invisibleFlag48",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag49",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag50",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag51",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag52",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag53",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag54",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag55",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag56",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag57",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag58",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag59",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag60",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag61",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag62",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag63",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag64",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag65",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag66",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag67",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag68",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag69",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag70",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag71",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag72",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag73",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag74",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag75",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag76",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag77",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag78",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag79",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "invisibleFlag80",
+      "Name": "",
+      "Description": "未使用。"
+    },
+    {
+      "Field": "padbit",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "postureControlId",
+      "Name": "姿态控制ID",
+      "Description": "调整笨重胸部护甲的姿态。选择PostureControlParam_Pro行中的姿态类型，数值为100加上这个值（姿态类型0为正常，1为骑乘，2为隐秘）。仅计算胸部护甲。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "saleValue",
+      "Name": "商店价格",
+      "Description": "原版。原版：始终为0。"
+    },
+    {
+      "Field": "resistFreeze",
+      "Name": "抗性 - 冻伤",
+      "Description": "霜冻抗性。按加固行的霜冻抗性比率进行缩放；如果没有加固行，则没有抗性。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer00",
+      "Name": "遮罩 00 - 上半脸",
+      "Description": "装备此防具时隐藏角色模型的这一部位。体型 A/B 隐藏：仅对相应体型隐藏。所有已穿戴防具的遮罩会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer01",
+      "Name": "遮罩 01 - 下巴",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer02",
+      "Name": "遮罩 02 - 鼻子和脸颊",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer03",
+      "Name": "遮罩 03 - 耳朵和头顶",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer04",
+      "Name": "遮罩 04 - 脖子",
+      "Description": "装备此防具时隐藏角色模型的这一部位。体型 A/B 隐藏：仅对相应体型隐藏。所有已穿戴防具的遮罩会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer05",
+      "Name": "遮罩 05 - 下颈部",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer06",
+      "Name": "遮罩 06 - 胸部",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer07",
+      "Name": "遮罩 07 - 上肘部",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer08",
+      "Name": "遮罩 08 - 肩部",
+      "Description": "装备此防具时隐藏角色模型的这一部位。体型 A/B 隐藏：仅对相应体型隐藏。所有已穿戴防具的遮罩会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer09",
+      "Name": "遮罩 09 - 下肘部",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer10",
+      "Name": "遮罩 10 - 下臂",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer11",
+      "Name": "遮罩 11 - 右手",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer12",
+      "Name": "遮罩 12 - 腰部",
+      "Description": "装备此防具时隐藏角色模型的这一部位。体型 A/B 隐藏：仅对相应体型隐藏。所有已穿戴防具的遮罩会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer13",
+      "Name": "遮罩 13 - 左手",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer14",
+      "Name": "遮罩 14 - 膝盖",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer15",
+      "Name": "遮罩 15 - 小腿",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer16",
+      "Name": "遮罩 16 - 脚部",
+      "Description": "装备此防具时隐藏角色模型的这一部位。体型 A/B 隐藏：仅对相应体型隐藏。所有已穿戴防具的遮罩会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer17",
+      "Name": "遮罩 17 - 眼罩",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer18",
+      "Name": "遮罩 18 - 未知",
+      "Description": "在穿戴护甲时，此部分角色模型会被隐藏。仅在该体型A/B上隐藏：仅在该体型上隐藏。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer19",
+      "Name": "遮罩 19 - 未知",
+      "Description": "在穿戴护甲时，此部分角色模型会被隐藏。仅在该体型A/B上隐藏：仅在该体型上隐藏。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer20",
+      "Name": "遮罩 20 - [手臂] 长手套（下臂）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer21",
+      "Name": "遮罩 21 - [手臂] 长手套（全长）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer22",
+      "Name": "遮罩 22 - 未知",
+      "Description": "在穿戴护甲时，此部分角色模型会被隐藏。仅在该体型A/B上隐藏：仅在该体型上隐藏。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer23",
+      "Name": "遮罩 23 - [身体] 高领（压缩）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer24",
+      "Name": "遮罩 24 - [身体] 袖子（束至肘部）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer25",
+      "Name": "遮罩 25 - [身体] 袖子（束至中部）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer26",
+      "Name": "遮罩 26 - [身体] 袖子（全长）",
+      "Description": "装备此防具时隐藏角色模型的这一部位。体型 A/B 隐藏：仅对相应体型隐藏。所有已穿戴防具的遮罩会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer27",
+      "Name": "面具27 - [身体] 大袖口（到肘部）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer28",
+      "Name": "遮罩 28 - [身体] 大袖子（全长）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer29",
+      "Name": "遮罩 29 - [身体] 袖子（腕部手镯）",
+      "Description": "装备此防具时隐藏角色模型的这一部位。体型 A/B 隐藏：仅对相应体型隐藏。所有已穿戴防具的遮罩会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer30",
+      "Name": "遮罩 30 - [身体] 肘甲/肘部护甲",
+      "Description": "在穿戴护甲时，此部分角色模型会被隐藏。仅在该体型A/B上隐藏：仅在该体型上隐藏。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer31",
+      "Name": "面具31 - [身体] 上臂护甲（较高）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer32",
+      "Name": "遮罩 32 - [身体] 小领",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer33",
+      "Name": "遮罩 33 - [身体] 小领（压缩）",
+      "Description": "装备此防具时隐藏角色模型的这一部位。体型 A/B 隐藏：仅对相应体型隐藏。所有已穿戴防具的遮罩会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer34",
+      "Name": "面具34 - [身体] 高领（完整）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer35",
+      "Name": "遮罩 35 - [身体] 下腹部遮盖",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer36",
+      "Name": "遮罩 36 - [身体] 小兜帽（放下）",
+      "Description": "装备此防具时隐藏角色模型的这一部位。体型 A/B 隐藏：仅对相应体型隐藏。所有已穿戴防具的遮罩会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer37",
+      "Name": "遮罩 37 - [身体] 小兜帽（戴上）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer38",
+      "Name": "遮罩 38 - [身体] 左肩甲/肩部",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer39",
+      "Name": "遮罩 39 - [身体] 右肩甲/肩部",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer40",
+      "Name": "遮罩 40 - [身体] 头巾",
+      "Description": "装备此防具时隐藏角色模型的这一部位。体型 A/B 隐藏：仅对相应体型隐藏。所有已穿戴防具的遮罩会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer41",
+      "Name": "遮罩 41 - [身体] 头巾（长）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer42",
+      "Name": "遮罩 42 - [身体] 头巾（中）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer43",
+      "Name": "遮罩 43 - [身体] 头巾（压缩）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer44",
+      "Name": "遮罩 44 - [头部] 护喉/颈饰",
+      "Description": "装备此防具时隐藏角色模型的这一部位。体型 A/B 隐藏：仅对相应体型隐藏。所有已穿戴防具的遮罩会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer45",
+      "Name": "遮罩 45 - [头部] 护喉/颈饰（压缩）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer46",
+      "Name": "面具46 - [头部] 兜帽/羽饰（低）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer47",
+      "Name": "遮罩 47 - [头部] 兜帽 / 羽饰（中）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer48",
+      "Name": "面具48 - [头部] 兜帽/羽饰（高）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer49",
+      "Name": "遮罩 49 - [头部] 兜帽 / 羽饰（短）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer50",
+      "Name": "遮罩 50 - [腿部] 高腰带",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer51",
+      "Name": "遮罩 51 - [腿部] 绑腿",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer52",
+      "Name": "遮罩 52 - [腿部] 绑腿（压缩）",
+      "Description": "装备此防具时隐藏角色模型的这一部位。体型 A/B 隐藏：仅对相应体型隐藏。所有已穿戴防具的遮罩会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer53",
+      "Name": "遮罩 53 - [腿部] 护膝",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer54",
+      "Name": "遮罩 54 - [腿部] 护膝（压缩）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer55",
+      "Name": "遮罩 55 - [腿部] 腰带",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer56",
+      "Name": "遮罩 56 - [腿部] 腰带（压缩）",
+      "Description": "装备此防具时隐藏角色模型的这一部位。体型 A/B 隐藏：仅对相应体型隐藏。所有已穿戴防具的遮罩会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer57",
+      "Name": "遮罩 57 - [腿部] 腰布",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer58",
+      "Name": "遮罩 58 - [腿部] 腰布（压缩）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer59",
+      "Name": "遮罩 59 - [腿部] 裤子大腿",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer60",
+      "Name": "遮罩 60 - 头发（前）",
+      "Description": "穿戴此防具时隐藏角色模型的这一部分。在体型A/B上隐藏：仅对该体型隐藏。所有已穿戴防具部件的遮罩会合并生效。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer61",
+      "Name": "遮罩 61 - 头发（额头）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer62",
+      "Name": "遮罩 62 - 头发（头盔下）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer63",
+      "Name": "遮罩 63 - 头发（头带上）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer64",
+      "Name": "遮罩 64 - 头发（全长）",
+      "Description": "穿戴此防具时隐藏角色模型的这一部分。在体型A/B上隐藏：仅对该体型隐藏。所有已穿戴防具部件的遮罩会合并生效。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer65",
+      "Name": "遮罩 65 - 头发（后脑）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer66",
+      "Name": "面具66 - 发辫/尾巴（低）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer67",
+      "Name": "遮罩 67 - 长发辫/马尾（高）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer68",
+      "Name": "面具68 - 发辫/尾巴（最高等级）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer69",
+      "Name": "遮罩 69 - 长发辫/马尾（最低）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer70",
+      "Name": "遮罩 70 - [头部] 护喉/颈饰（大）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer71",
+      "Name": "面具71 - [身体]长衬衫（至腰）",
+      "Description": "穿戴此防具时隐藏角色模型的这一部分。在体型A/B上隐藏：仅对该体型隐藏。所有已穿戴防具部件的遮罩会合并生效。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer72",
+      "Name": "面具72 - [身体]长衬衫（全长）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer73",
+      "Name": "遮罩 73 - 裸露躯干和上臂",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer74",
+      "Name": "遮罩 74 - [身体] 守墓人斗篷兜帽（放下）",
+      "Description": "穿戴此防具时隐藏角色模型的这一部分。在体型A/B上隐藏：仅对该体型隐藏。所有已穿戴防具部件的遮罩会合并生效。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer75",
+      "Name": "遮罩 75 - [身体] 守墓人斗篷兜帽（戴上）",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer76",
+      "Name": "遮罩 76 - 下颈部变形",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer77",
+      "Name": "遮罩 77 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer78",
+      "Name": "遮罩 78 - 胡须下颚",
+      "Description": "穿戴此防具时隐藏角色模型的这一部分。在体型A/B上隐藏：仅对该体型隐藏。所有已穿戴防具部件的遮罩会合并生效。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer79",
+      "Name": "遮罩 79 - 胡须下巴",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer80",
+      "Name": "遮罩 80 - 胡茬",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer81",
+      "Name": "面具81 - 未知",
+      "Description": "在穿戴护甲时，此部分角色模型会被隐藏。仅在该体型A/B上隐藏：仅在该体型上隐藏。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer82",
+      "Name": "面具82 - 未知",
+      "Description": "在穿戴护甲时，此部分角色模型会被隐藏。仅在该体型A/B上隐藏：仅在该体型上隐藏。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer83",
+      "Name": "面具83 - 未知",
+      "Description": "在穿戴护甲时，此部分角色模型会被隐藏。仅在该体型A/B上隐藏：仅在该体型上隐藏。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer84",
+      "Name": "面具84 - 未知",
+      "Description": "在穿戴护甲时，此部分角色模型会被隐藏。仅在该体型A/B上隐藏：仅在该体型上隐藏。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer85",
+      "Name": "面具85 - 未知",
+      "Description": "在穿戴护甲时，此部分角色模型会被隐藏。仅在该体型A/B上隐藏：仅在该体型上隐藏。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer86",
+      "Name": "面具86 - 未知",
+      "Description": "在穿戴护甲时，此部分角色模型会被隐藏。仅在该体型A/B上隐藏：仅在该体型上隐藏。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer87",
+      "Name": "面具87 - 未知",
+      "Description": "在穿戴护甲时，此部分角色模型会被隐藏。仅在该体型A/B上隐藏：仅在该体型上隐藏。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer88",
+      "Name": "面具88 - 未知",
+      "Description": "在穿戴护甲时，此部分角色模型会被隐藏。仅在该体型A/B上隐藏：仅在该体型上隐藏。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer89",
+      "Name": "面具89 - 未知",
+      "Description": "在穿戴护甲时，此部分角色模型会被隐藏。仅在该体型A/B上隐藏：仅在该体型上隐藏。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer90",
+      "Name": "面具90 - 未知",
+      "Description": "在穿戴护甲时，此部分角色模型会被隐藏。仅在该体型A/B上隐藏：仅在该体型上隐藏。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer91",
+      "Name": "面具91 - 未知",
+      "Description": "在穿戴护甲时，此部分角色模型会被隐藏。仅在该体型A/B上隐藏：仅在该体型上隐藏。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer92",
+      "Name": "面具92 - 未知",
+      "Description": "在穿戴护甲时，此部分角色模型会被隐藏。仅在该体型A/B上隐藏：仅在该体型上隐藏。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer93",
+      "Name": "面具93 - 未知",
+      "Description": "在穿戴护甲时，此部分角色模型会被隐藏。仅在该体型A/B上隐藏：仅在该体型上隐藏。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer94",
+      "Name": "面具94 - 未知",
+      "Description": "在穿戴护甲时，此部分角色模型会被隐藏。仅在该体型A/B上隐藏：仅在该体型上隐藏。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer95",
+      "Name": "面具95 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer96",
+      "Name": "遮罩 96 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer97",
+      "Name": "面具97 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer98",
+      "Name": "遮罩 98 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer99",
+      "Name": "面具99 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer100",
+      "Name": "遮罩 100 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer101",
+      "Name": "面具101 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer102",
+      "Name": "遮罩 102 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer103",
+      "Name": "面具103 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer104",
+      "Name": "遮罩 104 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer105",
+      "Name": "面具105 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer106",
+      "Name": "遮罩 106 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer107",
+      "Name": "面具107 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer108",
+      "Name": "遮罩 108 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer109",
+      "Name": "面具109 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer110",
+      "Name": "遮罩 110 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer111",
+      "Name": "掩码111 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer112",
+      "Name": "遮罩 112 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer113",
+      "Name": "面具113 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer114",
+      "Name": "遮罩 114 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer115",
+      "Name": "面具115 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer116",
+      "Name": "遮罩 116 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer117",
+      "Name": "面具117 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer118",
+      "Name": "遮罩 118 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer119",
+      "Name": "面具119 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer120",
+      "Name": "遮罩 120 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer121",
+      "Name": "面具121 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer122",
+      "Name": "遮罩 122 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer123",
+      "Name": "掩码123 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer124",
+      "Name": "遮罩 124 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer125",
+      "Name": "面具125 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "invisibleFlag_SexVer126",
+      "Name": "遮罩 126 - 未知",
+      "Description": "在穿戴护甲时，此角色模型部分会被隐藏。仅在该体型A/B上时隐藏：仅在该体型上。所有穿戴的护甲部件的面具会合并。"
+    },
+    {
+      "Field": "pad404",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "pad406",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "TUTORIAL_MENU_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "教程菜单类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Toast (One Line)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "吐司（单行）"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Toast (Multi-Line)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "弹出提示 (多行)"
         }
       ]
     },
@@ -31,12 +43,20 @@
         {
           "Language": "English",
           "Text": "Modal Window"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "模态窗口"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Shown in a window; takes over from a toast. Listed in the trigger menu Help."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "显示在窗口中；接替了Toast的功能。列在触发菜单的“帮助”中。"
         }
       ]
     }

@@ -1,0 +1,63 @@
+{
+  "Param": "CHR_MODEL_PARAM_ST",
+  "Type": "CHR_MODEL_PARAM_ST",
+  "Name": "CHR_MODEL_PARAM_ST",
+  "Description": "每个模型角色设置。行ID是角色模型编号（c2010使用第2010行），适用于敌人和玩家。当角色模型设置完成后读取数据；如果缺少行，则使用默认值（0）。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "在网络测试构建中遗漏了行。游戏中似乎未使用。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "modelMemoryType",
+      "Name": "模型内存类型",
+      "Description": "角色模型加载到的内存池类型（0-7）。由模型加载器读取；每种类型的具体含义尚未确定。"
+    },
+    {
+      "Field": "texMemoryType",
+      "Name": "纹理内存类型",
+      "Description": "角色纹理的存储池类型（0-7）。由模型加载器读取；每种类型的具体含义未确定。"
+    },
+    {
+      "Field": "cameraDitherFadeId",
+      "Name": "相机渐隐参数ID",
+      "Description": "当摄像机靠近时，用于使模型逐渐消失的CameraFadeParam行。-1：使用材料的设置；0：从不消失。对于大多数敌人，原版版本为101、110或120。"
+    },
+    {
+      "Field": "reportAnimMemSizeMb",
+      "Name": "报告阈值：动画内存（MB）",
+      "Description": "动画内存的开发报告阈值。游戏中似乎未使用。"
+    },
+    {
+      "Field": "isNoRayTracing",
+      "Name": "从光线追踪中排除",
+      "Description": "如果设置，模型不会添加到光线追踪场景中。原版中设置为未设置。"
+    },
+    {
+      "Field": "rayTracingCullingMode",
+      "Name": "光线追踪剔除模式",
+      "Description": "用于光线追踪中模型的剔除模式。0：默认（与无行相同）。原版在53个模型上使用3次，在一个模型上使用2次。"
+    },
+    {
+      "Field": "rayTracingBLASRebuildType",
+      "Name": "光线追踪 BLAS 重建类型",
+      "Description": "模型的光程追踪BLAS重建设置。0：默认（与无行相同）。在31个模型上设置为4原版（头目和大敌人），在3个模型上设置为5原版（例如Radahn、火巨人）。"
+    },
+    {
+      "Field": "reserve",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

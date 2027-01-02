@@ -1,0 +1,191 @@
+{
+  "ID": "LightShaft[Yebis]",
+  "Name": "光轴",
+  "Description": "模拟了当光线与大气散射和遮挡相互作用时产生的体积光轴（神之光线）。使用天空遮罩、方向过滤和模糊累积来近似屏幕空间中的体积散射。",
+  "Fields": [
+    {
+      "ID": "GS Presents - LightShaft Enable",
+      "Name": "启用光轴。",
+      "Description": "启用或禁用体积光轴渲染。当禁用时，不应用任何神光或体积光散射。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "GS Presents - LightShaft Angle",
+      "Name": "光轴：角度",
+      "Description": "光线轴效果的方向，通常源自屏幕空间中太阳或主光源的朝向。",
+      "Type": "Vector2Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - LightShaft EnableRefLight",
+      "Name": "光轴：启用参考光",
+      "Description": "允许使用参考光源来生成光轴方向和强度，而不是全局照明。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "GS Presents - LightShaft LightBankId",
+      "Name": "光轴：光库ID",
+      "Description": "选择哪个灯光组（灯光集合）作为灯光轴的光源。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - LightShaft LightId",
+      "Name": "光轴：光ID",
+      "Description": "指定所选银行中用于生成通道的确切光源。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - LightShaft HighQualitySkyMask",
+      "Name": "光轴：高品质天空面具",
+      "Description": "启用更高精度的天空遮罩，以减少伪影并改善天空与遮挡物之间的分离。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - LightShaft SkyMaskMode",
+      "Name": "光轴：天空面具模式",
+      "Description": "选择用于计算光线轴遮挡的天空遮蔽算法。",
+      "Type": "IntField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - LightShaft MaskDepthThreshold",
+      "Name": "光轴：面具深度阈值",
+      "Description": "用于确定像素是否对光轴遮挡有贡献的深度阈值。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - LightShaft SkyMaskSizeAngle",
+      "Name": "光轴：天空面具尺寸角度",
+      "Description": "控制影响光轴扩散和衰减的天空遮罩区域的角度大小。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - LightShaft SkyMaskCenterPower",
+      "Name": "光轴：天空面具中心能量",
+      "Description": "天空面具的强度向中心倾斜，控制体积光线的集中。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - Sky Multiply Color",
+      "Name": "光轴：天空倍增色",
+      "Description": "在光线轴计算中，应用于天空贡献的乘法颜色。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - Sky Add Color",
+      "Name": "光轴：天空添加颜色",
+      "Description": "将加法颜色贡献应用于基于天空的光轴散射。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - LightShaft SkyColorSaturate",
+      "Name": "光轴：天空颜色饱和度",
+      "Description": "控制天空颜色的饱和度，从而影响光线射线的活力。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - LightShaft SkyColorThreshold",
+      "Name": "光轴：天空颜色阈值",
+      "Description": "决定哪些天空亮度值贡献于光轴生成的阈值。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - ExposureInfluenceRate AddColor",
+      "Name": "曝光影响率：添加颜色",
+      "Description": "控制场景曝光程度对光轴中加法颜色贡献的影响。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - Parallel mode begin ang",
+      "Name": "并行模式：起始角度",
+      "Description": "起始角度定义了光线射出被视为平行的范围（方向均匀射线）。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - Parallel mode end ang",
+      "Name": "并行模式：结束角度",
+      "Description": "平行光轴行为的结束角度，转变为径向或非平行散射。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - Fade out begin ang",
+      "Name": "渐隐：起始角度",
+      "Description": "光线强度开始减弱的角度，取决于视角或光线方向。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - Fade out end ang",
+      "Name": "渐隐：结束角度",
+      "Description": "光线完全褪去的角度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - ShaftBlurRange",
+      "Name": "光轴：模糊范围",
+      "Description": "控制应用于光线射线的模糊空间范围，影响光线的柔和度和扩散。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - LightShaft ShaftBlurRange for Parallel",
+      "Name": "光轴：平行时的光轴模糊范围",
+      "Description": "当光线射线处于平行模式时特别使用的模糊范围。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - LightShaft ShaftBlurFallOff",
+      "Name": "光轴：光轴模糊减弱",
+      "Description": "控制光轴模糊随距离或采样步长减少的速率。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GS Presents - LightShaft ShaftBlurCount",
+      "Name": "光轴：光轴模糊计数",
+      "Description": "用于构建体积光轴的模糊样本数量。较高的值可以提高质量，但会降低性能。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    }
+  ]
+}

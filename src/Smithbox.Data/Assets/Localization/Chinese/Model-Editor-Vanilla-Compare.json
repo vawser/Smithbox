@@ -1,0 +1,284 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_ToolWindow_View_Toggle_Vanilla_Compare",
+      "Text": "原版对比"
+    },
+    {
+      "Key": "MODEL_Vanilla_Highlight",
+      "Text": "突出显示与原始版本的差异"
+    },
+    {
+      "Key": "MODEL_Vanilla_Highlight_TT",
+      "Text": "将内容与游戏自身的模型不同的材质、骨骼、假人和网格着色为绿色，不在游戏模型中的内容着色为蓝色。当加载模型时，原始模型会读取一次；工具 › 原始模型对比会列出差异。"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_Header",
+      "Text": "原版对比"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_Hint",
+      "Text": "加载的模型与游戏本身的模型有何不同。请选择一个对象（在这里，可以在内容中或视口中）将其字段与原始版本进行比较并恢复其状态。对象按名称配对（虚拟对象按引用ID，网格按材质和顶点数量），索引则按它们指向的骨骼或材质进行比较，因此添加或移动对象不会使其他对象看起来发生变化。"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_No_Model",
+      "Text": "加载一个模型以便与原始版本进行比较。"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_No_Vanilla",
+      "Text": "游戏没有模型 {0}（该模组添加了它），或者无法读取。"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_Summary_Header",
+      "Text": "摘要"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_Summary_Header_TT",
+      "Text": "此处与原版中每个列表的对象数量，以及已修改、新增和移除的数量。"
+    },
+    {
+      "Key": "MODEL_Vanilla_Column_List",
+      "Text": "列表"
+    },
+    {
+      "Key": "MODEL_Vanilla_Column_Current",
+      "Text": "当前"
+    },
+    {
+      "Key": "MODEL_Vanilla_Column_Vanilla",
+      "Text": "原版"
+    },
+    {
+      "Key": "MODEL_Vanilla_Column_Modified",
+      "Text": "已修改"
+    },
+    {
+      "Key": "MODEL_Vanilla_Column_Added",
+      "Text": "已添加"
+    },
+    {
+      "Key": "MODEL_Vanilla_Column_Removed",
+      "Text": "已移除"
+    },
+    {
+      "Key": "MODEL_Vanilla_Column_Field",
+      "Text": "字段"
+    },
+    {
+      "Key": "MODEL_Vanilla_Kind_Materials",
+      "Text": "材质"
+    },
+    {
+      "Key": "MODEL_Vanilla_Kind_Nodes",
+      "Text": "骨骼"
+    },
+    {
+      "Key": "MODEL_Vanilla_Kind_Dummies",
+      "Text": "假人"
+    },
+    {
+      "Key": "MODEL_Vanilla_Kind_Meshes",
+      "Text": "网格"
+    },
+    {
+      "Key": "MODEL_Vanilla_Kind_Material",
+      "Text": "材质"
+    },
+    {
+      "Key": "MODEL_Vanilla_Kind_Node",
+      "Text": "骨骼"
+    },
+    {
+      "Key": "MODEL_Vanilla_Kind_Dummy",
+      "Text": "假人"
+    },
+    {
+      "Key": "MODEL_Vanilla_Kind_Mesh",
+      "Text": "网格"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_Selected_Header",
+      "Text": "所选对象"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_Selected_Header_TT",
+      "Text": "所选的第一种材质，骨骼、假体或网格，与其原始版本相比。选择模型的根节点以设置模型自身的字段（标题、缓冲区布局、骨架集）。"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_Select_Something",
+      "Text": "选择材质、骨骼、虚拟模型或网格，或者模型的根节点。"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_Added",
+      "Text": "{0} 不是原版。"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_Unchanged",
+      "Text": "{0} 与原版相同。"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_Fields",
+      "Text": "{0}：{1}个字段不同。"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_Revert",
+      "Text": "还原"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_Revert_TT",
+      "Text": "将此字段恢复为原始值。骨骼或材质的索引被设置为该骨骼或材质的当前位置。你可以撤销此操作。"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_Revert_Geometry_TT",
+      "Text": "将网格的顶点、面、顶点缓冲区、边界和骨骼表还原为原版，并将骨骼和布局索引映射到此模型。下一次实时预览后（或使用“刷新视口”），视口会显示还原结果。此操作可撤销。"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_Revert_Object",
+      "Text": "撤销对象"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_Revert_Object_TT",
+      "Text": "将上述列出的每个字段撤销一次。无法撤销的字段会被记录。"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_Changes_Header",
+      "Text": "更改"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_Changes_Header_TT",
+      "Text": "所有已修改和新增的对象（单击以选择），以及此模型不再具有的原版对象。"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tab_Modified",
+      "Text": "已修改 ({0})"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tab_Added",
+      "Text": "添加了({0})"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tab_Removed",
+      "Text": "已移除（{0}）"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_None",
+      "Text": "无。"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_Select_TT",
+      "Text": "选择对象。"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_Restore",
+      "Text": "还原"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_Restore_TT",
+      "Text": "在列表末尾恢复原始对象，其骨骼按名称查找。你可以撤销此操作。"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_No_Restore",
+      "Text": "（网格）"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_Actions_Header_TT",
+      "Text": "还原整个模型。"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_Revert_Model",
+      "Text": "将模型恢复为默认状态"
+    },
+    {
+      "Key": "MODEL_Vanilla_Tool_Revert_Model_TT",
+      "Text": "将模型替换为原版模型。先询问，因为这样可以清除撤销历史记录。"
+    },
+    {
+      "Key": "MODEL_Vanilla_Revert_Model_Title",
+      "Text": "将模型恢复为默认状态"
+    },
+    {
+      "Key": "MODEL_Vanilla_Revert_Model_Text",
+      "Text": "要用游戏自带的模型替换 {0} 吗？所有材质、骨骼、虚拟点和网格都会还原为原版，并清空撤销历史，因此此操作无法撤销。保存前不会写入任何内容。布料和碰撞文件保持不变。"
+    },
+    {
+      "Key": "MODEL_Vanilla_Revert_Model_Yes",
+      "Text": "还原"
+    },
+    {
+      "Key": "MODEL_Vanilla_Revert_Model_Yes_TT",
+      "Text": "将模型替换为原版的。"
+    },
+    {
+      "Key": "MODEL_Vanilla_Revert_Model_No",
+      "Text": "取消"
+    },
+    {
+      "Key": "MODEL_Vanilla_Revert_Model_No_TT",
+      "Text": "保持模型不变。"
+    },
+    {
+      "Key": "MODEL_Vanilla_Revert_Model_Done",
+      "Text": "{0} 已还原为原版。保存以保留更改。"
+    },
+    {
+      "Key": "MODEL_Vanilla_Revert_Failed",
+      "Text": "无法撤销 {0}：{1}"
+    },
+    {
+      "Key": "MODEL_Vanilla_Revert_Skipped",
+      "Text": "{0} 个字段未被恢复：{1}"
+    },
+    {
+      "Key": "MODEL_Vanilla_Revert_Not_Here",
+      "Text": "仅在此处报告；将模型恢复至默认状态会重置它"
+    },
+    {
+      "Key": "MODEL_Vanilla_Revert_Missing",
+      "Text": "原版几何体使用了此模型缺少的 {0}"
+    },
+    {
+      "Key": "MODEL_Vanilla_Revert_Read_Only",
+      "Text": "该字段无法设置"
+    },
+    {
+      "Key": "MODEL_Vanilla_Revert_No_Node",
+      "Text": "该模型没有名为{0}的骨骼"
+    },
+    {
+      "Key": "MODEL_Vanilla_Revert_No_Material",
+      "Text": "该模型没有名为{0}的材质"
+    },
+    {
+      "Key": "MODEL_Vanilla_Restore_Failed",
+      "Text": "无法还原：{0}"
+    },
+    {
+      "Key": "MODEL_Vanilla_Restore_Mesh",
+      "Text": "被移除的网格无法自行恢复。将模型恢复到默认状态可以恢复所有网格。"
+    },
+    {
+      "Key": "MODEL_Vanilla_Read_Failed",
+      "Text": "无法读取原始模型 {0}。"
+    },
+    {
+      "Key": "MODEL_Vanilla_None_Value",
+      "Text": "无"
+    },
+    {
+      "Key": "MODEL_Vanilla_History_Revert",
+      "Text": "将 {0} 还原为原版"
+    },
+    {
+      "Key": "MODEL_Vanilla_History_Revert_Geometry",
+      "Text": "将{0}的几何形态恢复为原始状态"
+    },
+    {
+      "Key": "MODEL_Vanilla_History_Restore",
+      "Text": "从原始状态恢复 {0}"
+    }
+  ]
+}

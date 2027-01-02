@@ -1,0 +1,93 @@
+{
+  "Param": "MAP_PIECE_TEX_PARAM_ST_DLC02",
+  "Type": "MAP_PIECE_TEX_PARAM_ST_DLC02",
+  "Name": "MAP_PIECE_TEX_PARAM_ST_DLC02",
+  "Description": "保存位置名称和《暗影领域》每个部分的多人区域（m61；世界地图使用MapPieceTexParam）。游戏读取玩家所在1024米瓦片地图的信息纹理（256 × 256像素，每像素4米，北向上）：玩家下方的像素的红色通道是行ID（0–255）。每行要么为整个区域设置一个值，要么根据玩家的身高将其分为低海拔和高海拔部分（分别用High和Low Altitudes表示）。如果没有该值的行，则两个值都视为-1。除非其数据版本为2或更高（原版：2），否则游戏会忽略此参数。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "srcR",
+      "Name": "源图像颜色：红色",
+      "Description": "在绘制的源地图图像中，该区域的颜色为红色。只有转换工具使用它：游戏读取转换后的纹理，其像素中包含行ID。游戏中似乎未使用。"
+    },
+    {
+      "Field": "srcG",
+      "Name": "源图像颜色：绿色",
+      "Description": "在绘制的源地图图像中，该区域的颜色为绿色。只有转换工具使用它：游戏读取转换后的纹理，其像素中包含行ID。游戏中似乎未使用。"
+    },
+    {
+      "Field": "srcB",
+      "Name": "源图像颜色：蓝色",
+      "Description": "在绘制的源地图图像中，该区域的颜色为蓝色。只有转换工具使用它：游戏读取转换后的纹理，其像素中包含行ID。游戏中似乎未使用。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "saveMapNameId",
+      "Name": "保存的地图名称ID",
+      "Description": "该区域中的PlaceName文本记录为玩家当前所在位置的名称，与屏幕上的位置名称横幅分开显示。仅在“高低海拔分离”功能关闭时使用。-1：使用去掉符号的MapNameTexParam_m61位置名称。由游戏设置的位置名称（事件或地图覆盖）具有优先权。原版：每行使用-1。"
+    },
+    {
+      "Field": "multiPlayAreaId",
+      "Name": "多玩家区域ID",
+      "Description": "在玩家处于该区域时，该行将成为当前游戏区域（多人区域）。仅在“高海拔与低海拔分离”选项关闭时使用。-1：游戏区域从地图ID中派生。由游戏设置的游戏区域（事件或地图覆盖）具有优先权。"
+    },
+    {
+      "Field": "isUseHeightInfo",
+      "Name": "按高低海拔区分",
+      "Description": "开启时：该行使用其低海拔和高海拔字段，由玩家的身高决定是否超过高/低海拔边界高度，其普通存档地图名称ID和多人区域ID将被忽略。关闭时：普通字段生效，低/高字段将被忽略。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "borderHeight",
+      "Name": "高/低海拔边界高度",
+      "Description": "启用Separate by High and Low Altitudes时，用于划分区域的整数米高度。玩家高度是其在幽影之地地图自身坐标中的垂直位置：高于此值时应用High Altitude字段，等于或低于此值时应用Low Altitude字段。可以为负数（游戏原版分行上为-200至530）。"
+    },
+    {
+      "Field": "pad3",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "saveMapNameIdLowPlace",
+      "Name": "低海拔：保存地图名称ID",
+      "Description": "在玩家处于或低于边界高度时使用的保存地图名称ID（按高海拔和低海拔分开）。-1：使用去除符号的地名。原版：每行均为-1。"
+    },
+    {
+      "Field": "saveMapNameIdHighPlace",
+      "Name": "高海拔：存档地图名称ID",
+      "Description": "在玩家位于边界高度以上时使用的保存地图名称ID（按高海拔和低海拔分开）。-1：使用去除符号的地名。原版：每行均为-1。"
+    },
+    {
+      "Field": "multiPlayAreaIdLowPlace",
+      "Name": "低海拔：多人游戏区域ID",
+      "Description": "当玩家位于或低于边界高度时，用作游戏区域的行。High和Low Altitudes之间分隔。-1：游戏区域从地图ID中派生得出。"
+    },
+    {
+      "Field": "multiPlayAreaIdHighPlace",
+      "Name": "高海拔：多人游戏区域ID",
+      "Description": "当玩家位于边界高度以上时，将某行参数用作播放区域（分别用高海拔和低海拔表示）。-1：播放区域从地图ID中派生得出。"
+    }
+  ]
+}

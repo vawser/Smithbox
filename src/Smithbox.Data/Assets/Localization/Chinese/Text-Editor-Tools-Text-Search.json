@@ -1,0 +1,108 @@
+{
+  "Entries": [
+    {
+      "Key": "TEXT_TextSearch_Header_Search_Filter",
+      "Text": "搜索筛选器"
+    },
+    {
+      "Key": "TEXT_TextSearch_Header_Search_Filter_TT",
+      "Text": "用于筛选的搜索词。\n支持正则表达式。"
+    },
+    {
+      "Key": "TEXT_TextSearch_Header_Filter_Type",
+      "Text": "筛选类型"
+    },
+    {
+      "Key": "TEXT_TextSearch_Header_Filter_Type_TT",
+      "Text": "搜索哪种文本类别。"
+    },
+    {
+      "Key": "TEXT_TextSearch_Filter_Type_TT",
+      "Text": "用于搜索的筛选类型。"
+    },
+    {
+      "Key": "TEXT_TextSearch_Header_Match_Type",
+      "Text": "匹配类型"
+    },
+    {
+      "Key": "TEXT_TextSearch_Header_Match_Type_TT",
+      "Text": "在文本输入中，要与哪个部分匹配。"
+    },
+    {
+      "Key": "TEXT_TextSearch_Match_Type_TT",
+      "Text": "文本条目中要匹配的部分。"
+    },
+    {
+      "Key": "TEXT_TextSearch_Header_Options",
+      "Text": "选项"
+    },
+    {
+      "Key": "TEXT_TextSearch_Header_Options_TT",
+      "Text": ""
+    },
+    {
+      "Key": "TEXT_TextSearch_Checkbox_Ignore_Case",
+      "Text": "忽略大小写"
+    },
+    {
+      "Key": "TEXT_TextSearch_Checkbox_Ignore_Case_TT",
+      "Text": "匹配时忽略大小写。"
+    },
+    {
+      "Key": "TEXT_TextSearch_Heder_Actions",
+      "Text": "操作"
+    },
+    {
+      "Key": "TEXT_TextSearch_Heder_Actions_TT",
+      "Text": ""
+    },
+    {
+      "Key": "TEXT_TextSearch_Action_Search",
+      "Text": "搜索"
+    },
+    {
+      "Key": "TEXT_TextSearch_Action_Search_TT",
+      "Text": "按照给定设置运行文本搜索。"
+    },
+    {
+      "Key": "TEXT_TextSearch_Action_Clear_Result",
+      "Text": "清除结果列表"
+    },
+    {
+      "Key": "TEXT_TextSearch_Action_Clear_Result_TT",
+      "Text": "清除结果列表。"
+    },
+    {
+      "Key": "TEXT_TextSearch_Action_Copy_Results",
+      "Text": "复制结果到剪贴板"
+    },
+    {
+      "Key": "TEXT_TextSearch_Action_Copy_Results_TT",
+      "Text": "将结果列表复制到剪贴板。"
+    },
+    {
+      "Key": "TEXT_TextSearch_Header_Results",
+      "Text": "结果"
+    },
+    {
+      "Key": "TEXT_TextSearch_Header_Results_TT",
+      "Text": "文本搜索的结果。"
+    },
+    {
+      "Key": "TEXT_TextSearch_Already_Searched",
+      "Text": "没有与筛选器匹配的文本条目。"
+    },
+    {
+      "Key": "TEXT_TextSearch_No_Search_Term",
+      "Text": "未输入搜索词。"
+    },
+    {
+      "Key": "TEXT_TextSearch_Invalid_Regex",
+      "Text": "搜索过滤器正则表达式无效。"
+    },
+    {
+      "Key": "TEXT_TextSearch_No_Results_To_Copy",
+      "Text": "没有可复制的结果。"
+    }
+  ]
+}

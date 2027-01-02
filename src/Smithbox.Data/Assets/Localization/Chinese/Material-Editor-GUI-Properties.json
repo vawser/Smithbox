@@ -1,0 +1,140 @@
+{
+  "Entries": [
+    {
+      "Key": "MAT_Properties_Header_Properties",
+      "Text": "属性"
+    },
+    {
+      "Key": "MAT_Properties_Header_Properties_TT",
+      "Text": ""
+    },
+    {
+      "Key": "MAT_Properties_DisplayCommunityNames_Internal",
+      "Text": "内部"
+    },
+    {
+      "Key": "MAT_Properties_DisplayCommunityNames_Community",
+      "Text": "社区"
+    },
+    {
+      "Key": "MAT_Properties_DisplayCommunityNames_Hint",
+      "Text": "在内部名称和社区名称之间切换字段名称。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "MAT_Properties_Object_Type",
+      "Text": "对象类型"
+    },
+    {
+      "Key": "MAT_Properties_Action_Duplicate_TT",
+      "Text": "复制此条目。"
+    },
+    {
+      "Key": "MAT_Properties_Action_Delete_TT",
+      "Text": "删除此条目。"
+    },
+    {
+      "Key": "MAT_Properties_FieldHint_Array_Type",
+      "Text": "数组类型：{0}"
+    },
+    {
+      "Key": "MAT_Properties_FieldHint_Array_Length",
+      "Text": " （长度：{0}）"
+    },
+    {
+      "Key": "MAT_Properties_FieldHint_Value_Type",
+      "Text": "值类型：{0}"
+    },
+    {
+      "Key": "MAT_Properties_FieldHint_Value_Min_Max",
+      "Text": " （最小 {0}，最大 {1}）"
+    },
+    {
+      "Key": "MAT_Properties_FieldHint_String_Type",
+      "Text": "字符串类型：{0}"
+    },
+    {
+      "Key": "MAT_Properties_FieldHint_String_Length",
+      "Text": " （长度：{0}）"
+    },
+    {
+      "Key": "MAT_Properties_Derived_Key_TT",
+      "Text": "{0} 的 Adler-32 哈希值（UTF-16），如同所有原版 MATBIN 一样。\n当 {0} 被编辑时，它会更新。"
+    },
+    {
+      "Key": "MAT_Properties_Stale_Key_TT",
+      "Text": "此密钥与{0}不匹配，结果为{1}。"
+    },
+    {
+      "Key": "MAT_Properties_Fix_Key",
+      "Text": "修复"
+    },
+    {
+      "Key": "MAT_Properties_Action_Copy_Property_Name",
+      "Text": "复制属性名称"
+    },
+    {
+      "Key": "MAT_Properties_Action_Copy_Property_Name_TT",
+      "Text": "将属性名称复制到剪贴板。"
+    },
+    {
+      "Key": "MAT_Properties_Action_Copy_Property_Type",
+      "Text": "复制属性类型"
+    },
+    {
+      "Key": "MAT_Properties_Action_Copy_Property_Type_TT",
+      "Text": "将属性类型复制到剪贴板。"
+    },
+    {
+      "Key": "MAT_PropertyView_Context_Action_Copy_Name",
+      "Text": "复制字段名称"
+    },
+    {
+      "Key": "MAT_PropertyView_Context_Action_Copy_Name_TT",
+      "Text": "将此字段的名称复制到剪贴板。"
+    },
+    {
+      "Key": "MAT_PropertyView_Context_Action_Copy_Description",
+      "Text": "复制字段描述"
+    },
+    {
+      "Key": "MAT_PropertyView_Context_Action_Copy_Description_TT",
+      "Text": "将此字段的描述复制到剪贴板。"
+    },
+    {
+      "Key": "MAT_PropertyView_Context_Action_Copy_Type",
+      "Text": "复制字段类型"
+    },
+    {
+      "Key": "MAT_PropertyView_Context_Action_Copy_Type_TT",
+      "Text": "将此字段的类型复制到剪贴板。"
+    },
+    {
+      "Key": "MAT_PropertyView_Type_Column_Toggle_Hide",
+      "Text": "隐藏列"
+    },
+    {
+      "Key": "MAT_PropertyView_Type_Column_Toggle_Show",
+      "Text": "显示列"
+    },
+    {
+      "Key": "MAT_PropertyView_Type_Column_Toggle_TT",
+      "Text": "切换字段类型列。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "MAT_Properties_Header_Parameters",
+      "Text": "参数"
+    },
+    {
+      "Key": "MAT_Properties_Header_Parameters_TT",
+      "Text": "该材质的字段和参数。其采样器（MATBIN）或纹理（MTD）在纹理窗口中。"
+    },
+    {
+      "Key": "MAT_Properties_Header_Textures",
+      "Text": "纹理"
+    },
+    {
+      "Key": "MAT_Properties_Header_Textures_TT",
+      "Text": "材质的采样器（MATBIN）或纹理（MTD），每个纹理都有预览：一个是加载在视口中的，另一个是纹理扫描后从项目中读取的。"
+    }
+  ]
+}

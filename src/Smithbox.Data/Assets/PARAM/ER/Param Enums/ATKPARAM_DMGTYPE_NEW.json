@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ATKPARAM_DMGTYPE_NEW"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "攻击参数伤害类型_新"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "No Stagger [0: NONE]"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无硬直 [0：NONE]"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Short Stagger [1: SMALL]"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "短硬直 [1：SMALL]"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Medium Stagger [2: MIDDLE]"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "中硬直 [2：MIDDLE]"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Long Stagger [3: LARGE]"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "长硬直 [3：LARGE]"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Big Launch Back [4: EXLARGE]"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大击退 [4：EXLARGE]"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Push [5: PUSH]"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "推 [5：PUSH]"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Pancake [6: FLING]"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "拍扁 [6：FLING]"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Launch Back [7: SMALL_BLOW]"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击退 [7：SMALL_BLOW]"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Minimum Stagger [8: MINIMUM]"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "最小硬直 [8：MINIMUM]"
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "Air Juggle [9: UPPER]"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "空中浮空 [9：UPPER]"
         }
       ]
     },
@@ -103,6 +147,10 @@
         {
           "Language": "English",
           "Text": "Huge Launch Back [10: EX_BLAST]"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "巨大击退 [10：EX_BLAST]"
         }
       ]
     },
@@ -112,6 +160,10 @@
         {
           "Language": "English",
           "Text": "Flailing Arms [11: BREATH]"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "挥舞手臂 [11：BREATH]"
         }
       ]
     }

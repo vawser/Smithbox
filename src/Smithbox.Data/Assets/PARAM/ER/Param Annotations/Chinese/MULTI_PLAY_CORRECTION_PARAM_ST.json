@@ -1,0 +1,48 @@
+{
+  "Param": "MULTI_PLAY_CORRECTION_PARAM_ST",
+  "Type": "MULTI_PLAY_CORRECTION_PARAM_ST",
+  "Name": "MULTI_PLAY_CORRECTION_PARAM_ST",
+  "Description": "多玩家敌人缩放。这一行由敌人的NpcParam多玩家修正参数ID决定。当世界中有1、2或3个其他玩家时，匹配的SpEffect会应用于敌人；如果没有玩家（或SpEffect为-1）时，缩放的SpEffects（状态282）将被移除。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "在网络测试构建中遗漏了行。游戏中似乎未使用。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "client1SpEffectId",
+      "Name": "SpEffect ID：1 其他玩家",
+      "Description": "当另一个玩家在游戏中时，对敌人施加了SpEffect。-1：改为移除缩放效果。原版使用SpEffects 7800-7882（状态282）。"
+    },
+    {
+      "Field": "client2SpEffectId",
+      "Name": "SpEffect ID：2 其他玩家",
+      "Description": "在世界上还有2名其他玩家时，对敌人施加了SpEffect效果。-1：改为移除缩放效果。"
+    },
+    {
+      "Field": "client3SpEffectId",
+      "Name": "SpEffect ID：3 其他玩家",
+      "Description": "在3名其他玩家在游戏世界中时，对敌人施加了SpEffect效果。-1：改为移除缩放效果。"
+    },
+    {
+      "Field": "bOverrideSpEffect",
+      "Name": "更新模式",
+      "Description": "当缩放SpEffect被重新应用时。0：仅当事件命令应用时，使用会话记录的玩家数量（如Rennala这样的原版首领）；1：跟随当前玩家数量，当数量变化时重新应用（普通敌人）；2：仅当玩家数量超过最高记录时重新应用，因此缩放永远不会下降（例如Black Knife Assassin首领）。"
+    },
+    {
+      "Field": "pad3",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

@@ -1,0 +1,512 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_MassEdit_AutoFill_Select_Params",
+      "Text": "选择参数..."
+    },
+    {
+      "Key": "PARAM_MassEdit_AutoFill_Select_Rows",
+      "Text": "选择行..."
+    },
+    {
+      "Key": "PARAM_MassEdit_AutoFill_Select_Fields",
+      "Text": "选择字段..."
+    },
+    {
+      "Key": "PARAM_MassEdit_AutoFill_Add_Command",
+      "Text": "添加命令..."
+    },
+    {
+      "Key": "PARAM_MassEdit_AutoFill_Select_Param_And_Rows",
+      "Text": "选择参数和行..."
+    },
+    {
+      "Key": "PARAM_MassEdit_AutoFill_Select_Field_Op",
+      "Text": "选择字段操作..."
+    },
+    {
+      "Key": "PARAM_MassEdit_AutoFill_Select_Row_Op",
+      "Text": "选择行操作..."
+    },
+    {
+      "Key": "PARAM_MassEdit_AutoFill_Select_Global_Op",
+      "Text": "选择全局操作..."
+    },
+    {
+      "Key": "PARAM_MassEdit_AutoFill_Select_Variables",
+      "Text": "选择变量..."
+    },
+    {
+      "Key": "PARAM_MassEdit_AutoFill_Select_Value_Op",
+      "Text": "选择值操作..."
+    },
+    {
+      "Key": "PARAM_MassEdit_AutoFill_Defined_Variables",
+      "Text": "已定义变量..."
+    },
+    {
+      "Key": "PARAM_MassEdit_AutoFill_Exactly",
+      "Text": "精确..."
+    },
+    {
+      "Key": "PARAM_MassEdit_AutoFill_LiteralVal_Hint",
+      "Text": "字面值..."
+    },
+    {
+      "Key": "PARAM_MassEdit_AutoFill_InvertSelection",
+      "Text": "反转选择？"
+    },
+    {
+      "Key": "PARAM_MassEdit_AutoFill_AddCondition",
+      "Text": "添加另一个条件？"
+    },
+    {
+      "Key": "PARAM_MassEdit_AutoFill_DefaultFilter",
+      "Text": "默认筛选器..."
+    },
+    {
+      "Key": "PARAM_MassEdit_Header",
+      "Text": "批量编辑"
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_MassEdit_Menu_Hint",
+      "Text": "参数PARAM：ID值：字段：=值；"
+    },
+    {
+      "Key": "PARAM_MassEdit_Menu_Input",
+      "Text": "输入"
+    },
+    {
+      "Key": "PARAM_MassEdit_Menu_Input_TT",
+      "Text": "在此输入要应用的批量编辑命令。用 ; 分隔命令，用 : 分隔阶段。在值或搜索中需要字面量 ; 或 : 时，写成 \\; 或 \\:（例如 selection: Name: = Sword\\; Fire）。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_Output",
+      "Text": "输出"
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_Output_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_Actions",
+      "Text": "操作"
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_Actions_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Submit",
+      "Text": "执行"
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Submit_TT",
+      "Text": "运行当前的批量编辑命令。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_CSV_Export",
+      "Text": "CSV 导出"
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_CSV_Export_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Copy_to_Clipboard",
+      "Text": "复制到剪贴板"
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Copy_to_Clipboard_TT",
+      "Text": "将当前输出复制到剪贴板。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_CSV_Export_Field",
+      "Text": "CSV 导出（{0}）"
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_CSV_Import",
+      "Text": "CSV 导入"
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_CSV_Import_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_Delimiter",
+      "Text": "分隔符"
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_Delimiter_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_Options",
+      "Text": "选项"
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_Options_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_MassEdit_Checkbox_Append_Mode",
+      "Text": "追加新行"
+    },
+    {
+      "Key": "PARAM_MassEdit_Checkbox_Append_Mode_TT",
+      "Text": "追加新行，而不是按 ID 插入。这会生成乱序 ID。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Checkbox_Replace_Existing",
+      "Text": "替换现有行"
+    },
+    {
+      "Key": "PARAM_MassEdit_Checkbox_Replace_Existing_TT",
+      "Text": "替换现有行而不是更新它们。被替换的行将移动到末尾。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Import_CSV",
+      "Text": "导入"
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Import_CSV_TT",
+      "Text": "导入当前 CSV。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Paste_Clipboard",
+      "Text": "从剪贴板粘贴"
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Paste_Clipboard_TT",
+      "Text": "将剪贴板中的文本粘贴到导入文本框中。适用于大量粘贴的情况。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_Result",
+      "Text": "结果"
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_Result_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_CSV_Import_Field",
+      "Text": "CSV 导入（{0}）"
+    },
+    {
+      "Key": "PARAM_MassEdit_Tab_Command_Palette",
+      "Text": "命令面板"
+    },
+    {
+      "Key": "PARAM_MassEdit_Tab_Templates",
+      "Text": "模板"
+    },
+    {
+      "Key": "PARAM_MassEdit_Command_Palette_TT",
+      "Text": "在此处编写并运行批量编辑命令。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_Input",
+      "Text": "输入"
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_Input_TT",
+      "Text": "在此输入要应用的批量编辑命令。用 ; 分隔命令，用 : 分隔阶段。在值或搜索中需要字面量 ; 或 : 时，写成 \\; 或 \\:（例如 selection: Name: = Sword\\; Fire）。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Apply_Script",
+      "Text": "应用"
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Apply_Script_TT",
+      "Text": "应用此脚本。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Clear_Script",
+      "Text": "清除"
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Clear_Script_TT",
+      "Text": "清除此脚本。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_Templates",
+      "Text": "模板"
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_Templates_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Load_Script",
+      "Text": "加载"
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Load_Script_TT",
+      "Text": "加载此脚本。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_Output_Command_Palette",
+      "Text": "之前大规模编辑命令的结果。\n\n记得使用‘clear’命令来管理编辑之间的剪贴板。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Template_Hint",
+      "Text": "在此处创建和编辑批量编辑模板。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Template_Header_Existing",
+      "Text": "现有模板"
+    },
+    {
+      "Key": "PARAM_MassEdit_Template_Header_Existing_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Edit_Template_Script",
+      "Text": "编辑"
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Edit_Template_Script_TT",
+      "Text": "编辑选定的模板脚本。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Update_Template_List",
+      "Text": "更新模板列表"
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Update_Template_List_TT",
+      "Text": "刷新模板列表以包含新脚本。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Open_Template_Folder",
+      "Text": "打开模板目录"
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Open_Template_Folder_TT",
+      "Text": "在文件资源管理器中打开模板文件夹。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_Template_Contents",
+      "Text": "模板内容"
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_Template_Contents_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Save_Script",
+      "Text": "保存"
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Save_Script_TT",
+      "Text": "保存脚本。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_New_Template",
+      "Text": "新建模板"
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_New_Template_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_MassEdit_Input_New_Template",
+      "Text": "名称"
+    },
+    {
+      "Key": "PARAM_MassEdit_Input_New_Template_TT",
+      "Text": "此模板的文件名称。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Log_Template_Name_Empty",
+      "Text": "大规模编辑模板名称不能为空。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Log_Saved_Template",
+      "Text": "已将批量编辑模板 {0} 保存到 {1}。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Log_Failed_Save_Template",
+      "Text": "无法保存批量编辑模板 {0} 在 {1}。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Log_Template_Name_Exists",
+      "Text": "已经存在名为 {0} 的大规模编辑模板。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Log_Failed_Template_Load",
+      "Text": "无法加载批量编辑模板：{0}"
+    },
+    {
+      "Key": "PARAM_MassEdit_Log_Missing_Template_Dir",
+      "Text": "未能找到批量编辑模板文件夹：{0}"
+    },
+    {
+      "Key": "PARAM_MassEdit_Delimiter_Hint",
+      "Text": "输入分隔符..."
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Success_Cells_Affected",
+      "Text": "已影响 {0} 个单元格。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Unknown",
+      "Text": "第 {0} 行出现未知解析错误：{1}"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Global_Op",
+      "Text": "未知全局操作 {0}（第 {1} 行）"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Global_Op_Arg_Count",
+      "Text": "操作 {0} 的参数数量错误（行 {1}）：读取 {2}，预期 {3}。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Missing_Variable_Filter",
+      "Text": "找不到变量过滤器。添加：和其中一个 {0}（行 {1}）。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Cannot_Find_Var_Op",
+      "Text": "找不到变量操作。请检查你的冒号位置（行 {0}）。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Cannot_Find_Var_Op_Symbol",
+      "Text": "找不到要执行的操作。请添加 : 以及 + - * / replace 之一（第 {0} 行）。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Var_Op_Arg_Count",
+      "Text": "操作 {0} 的参数数量错误（行 {1}）。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Param_Row_Filter_Missing",
+      "Text": "无法找到参数/行过滤器。添加：和其中一个{0}（行{1}）。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Cell_Filter_Row_Op_Missing",
+      "Text": "找不到单元格过滤器或行操作。请检查你的列位置（行 {0}）。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Param_Filter_Missing",
+      "Text": "找不到参数筛选器。请添加 : 以及 {0} 之一（第 {1} 行）。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Row_Filter_Missing",
+      "Text": "找不到行过滤器。请检查你的冒号位置（行 {0}）。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Row_Filter_Missing_Op",
+      "Text": "找不到行过滤器。添加：和其中一个{0}（行{1}）。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Cell_Filter_Missing",
+      "Text": "找不到单元格/属性过滤器。添加：和其中一个{0}或名称（0个参数）（行{1}）。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Missing_Cell_Op",
+      "Text": "找不到要执行的操作。请检查冒号位置（第 {0} 行）。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Row_Op_Unknown",
+      "Text": "未知行操作 {0}（第 {1} 行）"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Row_Op_Invalid_Arg_Count",
+      "Text": "操作 {0} 的参数数量错误（行 {1}）。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Cell_Op_Missing_Symbol",
+      "Text": "找不到要执行的操作。请添加 : 以及 + - * / replace 之一（第 {0} 行）。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Cell_Op_Unknown",
+      "Text": "未知单元格操作 {0}（第 {1} 行）"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Cell_Op_Invalid_Arg_Count",
+      "Text": "操作 {0} 的参数数量错误（行 {1}）。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_On_Line",
+      "Text": "第 {0} 行出错_x000D_\n{1}"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Invalid_Global_Op",
+      "Text": "执行全局操作 {0} 时出错（第 {1} 行）"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Invalid_Var_Op",
+      "Text": "执行变量操作 {0} 时出错（第 {1} 行）"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Param_Stage_Invalid_Arg_Count",
+      "Text": "操作 {0} 的参数数量错误（行 {1}）。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Invalid_Row_Op",
+      "Text": "无法对行（线 {2}）执行操作 {0} {1}。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Cell_Op_Bad_Type",
+      "Text": "类型不正确：{0}"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Cell_Op_Bad_Cast",
+      "Text": "无法转换为正确的类型：{0}"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Cell_Op_Unknown_Error",
+      "Text": "未知错误：{0}"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Invalid_Cell_Op_ID",
+      "Text": "无法对ID ({2})（行 {3}）执行操作 {0} {1}。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Invalid_Cell_Op_Name",
+      "Text": "无法对名称({2})（行{3}）执行操作{0} {1}。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Error_Invalid_Cell_Op_Field",
+      "Text": "无法对字段{2}（{3}）执行操作{0} {1}（行{4}）。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_Quick_Commands",
+      "Text": "快速命令"
+    },
+    {
+      "Key": "PARAM_MassEdit_Header_Quick_Commands_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Add_Quick_Command",
+      "Text": "添加快速命令"
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Add_Quick_Command_TT",
+      "Text": "将当前批量编辑输入添加到快速命令列表。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Page_Count_TT",
+      "Text": "每页项数。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Current_Page",
+      "Text": "第 {0} 页"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Rolled_Back",
+      "Text": "此前的命令已被撤销，因此没有参数被更改。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Failing_Command",
+      "Text": "命令失败 ({0}): {1}"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Rollback_Failed",
+      "Text": "撤销之前的命令失败（{0}）。其中一些更改可能仍然生效。"
+    }
+  ]
+}

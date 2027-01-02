@@ -1,0 +1,63 @@
+{
+  "Param": "SOUND_AUTO_REVERB_SELECT_PARAM_ST",
+  "Type": "SOUND_AUTO_REVERB_SELECT_PARAM_ST",
+  "Name": "SOUND_AUTO_REVERB_SELECT_PARAM_ST",
+  "Description": "自动混响的规则。行按行ID顺序进行检查，如果所有条件都满足的第一行将设定混响类型；如果没有匹配项，自动混响类型将为-1（无）。当某个条件设置为-1时，将跳过该条件。",
+  "Fields": [
+    {
+      "Field": "reverbType",
+      "Name": "混响类型",
+      "Description": "当这一行匹配时，设置混响类型。"
+    },
+    {
+      "Field": "AreaNo",
+      "Name": "条件：区域编号",
+      "Description": "仅在玩家处于此地图区域时匹配（mAA_BB_CC_DD的AA；原版为12，地下区域）。0或以下：任何区域。"
+    },
+    {
+      "Field": "IndoorOutdoor",
+      "Name": "条件：室内/室外",
+      "Description": "0：仅适用于户外。1：仅适用于室内（包括半室内）。-1：任一情况均可。"
+    },
+    {
+      "Field": "useDistNoA",
+      "Name": "条件：评估距离A",
+      "Description": "条件A使用的评估距离：SoundAutoReverbEvaluationDistParam中的行位置（0–5）（原版行ID 0–5）。-1：无条件A。"
+    },
+    {
+      "Field": "useDistNoB",
+      "Name": "条件：评估距离B",
+      "Description": "条件B使用的评估距离：SoundAutoReverbEvaluationDistParam中的行位置（0–5）（原版行ID 0–5）。-1：无条件B。"
+    },
+    {
+      "Field": "pad0",
+      "Name": "填充",
+      "Description": "填充。"
+    },
+    {
+      "Field": "DistMinA",
+      "Name": "条件：评估距离A - 最小值",
+      "Description": "当评估距离至少达到这个值时，条件A满足。低于0：条件A不满足。"
+    },
+    {
+      "Field": "DistMaxA",
+      "Name": "条件：评估距离A - 最大值",
+      "Description": "当评估距离最多为这个值时，条件A满足。低于0：条件A不满足。"
+    },
+    {
+      "Field": "DistMinB",
+      "Name": "条件：评估距离B - 最小值",
+      "Description": "当评估距离至少达到此值时，条件B满足。低于0：条件B不满足。"
+    },
+    {
+      "Field": "DistMaxB",
+      "Name": "条件：评估距离B - 最大值",
+      "Description": "当评估距离最多为这个值时，条件B满足。低于0：条件B不满足。"
+    },
+    {
+      "Field": "NoHitNumMin",
+      "Name": "条件：最低无伤害。",
+      "Description": "仅在无击中点数至少达到此值时匹配：未被击中的射线在碰撞点，超出常见距离限制的击中，或击中室外碰撞点（过去10次更新平均值）。低于0：无条件。"
+    }
+  ]
+}

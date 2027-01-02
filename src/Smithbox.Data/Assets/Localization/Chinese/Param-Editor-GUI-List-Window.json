@@ -1,0 +1,180 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_ParamWindow_Title",
+      "Text": "参数列表"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Title_Version",
+      "Text": "参数列表 - 版本 {0}"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Title_Version_Out_of_Date",
+      "Text": "参数列表 - 版本 {0}（已过期）"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Search_Hint",
+      "Text": "搜索..."
+    },
+    {
+      "Key": "PARAM_ParamWindow_Search_Hint_TT",
+      "Text": "搜索 <{0}>"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Search_Match_Count",
+      "Text": "{0} / {1}"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Category_StayParams",
+      "Text": "停留参数"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Category_FarModelParams",
+      "Text": "远模型参数"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Category_General",
+      "Text": "常规"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Info_Header",
+      "Text": "信息"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_ParamType",
+      "Text": "参数类型：{0}"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Action_Copy_Name",
+      "Text": "复制名称"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Action_Copy_Type",
+      "Text": "复制参数类型"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Pin_Header",
+      "Text": "固定"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Action_Pin",
+      "Text": "固定"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Action_Pin_TT",
+      "Text": "将选中的参数固定在参数列表的顶部。"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Action_Unpin",
+      "Text": "取消固定"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Action_Unpin_TT",
+      "Text": "将选中的参数从参数列表顶部移除。"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Export_Header",
+      "Text": "导出"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Action_Export_Loose_Param",
+      "Text": "将参数导出为松散文件"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Action_Export_Loose_Param_TT",
+      "Text": "提取此参数并将其保存为独立的 .PARAM 文件。"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Wiki_Header",
+      "Text": "Wiki"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Action_Copy_Param_List",
+      "Text": "导出参数列表"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Action_Copy_Param_TT",
+      "Text": "将参数列表复制到剪贴板，格式适用于 SoulsModding Wiki。"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Action_Copy_Field_List",
+      "Text": "导出字段列表"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Action_Copy_Field_TT",
+      "Text": "将此参数的字段列表复制到剪贴板，格式适用于 SoulsModding Wiki。"
+    },
+    {
+      "Key": "PARAM_ParamWindow_ExportParam_Error_Invalid_ParamData",
+      "Text": "找不到 {0} 的有效参数数据。"
+    },
+    {
+      "Key": "PARAM_ParamWindow_ExportParam_Log",
+      "Text": "已将参数导出到 {0}"
+    },
+    {
+      "Key": "PARAM_ParamWindow_ParamList",
+      "Text": "参数列表"
+    },
+    {
+      "Key": "PARAM_ParamWindow_ParamList_Name_Display",
+      "Text": "名称显示"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Display_Table_View",
+      "Text": "显示表格部分"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Display_Table_View_TT",
+      "Text": "切换显示表格部分与行部分的位置。"
+    },
+    {
+      "Key": "PARAM_ParamWindow_NameDisplay_Internal",
+      "Text": "内部"
+    },
+    {
+      "Key": "PARAM_ParamWindow_NameDisplay_Internal_TT",
+      "Text": "使用来源参数名称。"
+    },
+    {
+      "Key": "PARAM_ParamWindow_NameDisplay_Community",
+      "Text": "社区"
+    },
+    {
+      "Key": "PARAM_ParamWindow_NameDisplay_Community_TT",
+      "Text": "使用社区提供的参数名称。"
+    },
+    {
+      "Key": "PARAM_ParamWindow_DisplayParamCategories",
+      "Text": "显示参数类别"
+    },
+    {
+      "Key": "PARAM_ParamWindow_DisplayParamCategories_TT",
+      "Text": "如果启用，参数将按类别排序。"
+    },
+    {
+      "Key": "PARAM_ParamWindow_DisplayStayParams",
+      "Text": "显示停留参数"
+    },
+    {
+      "Key": "PARAM_ParamWindow_DisplayStayParams_TT",
+      "Text": "如果启用，将显示stayparams。"
+    },
+    {
+      "Key": "PARAM_ParamWindow_DisplayFarParams",
+      "Text": "显示远模型参数"
+    },
+    {
+      "Key": "PARAM_ParamWindow_DisplayFarParams_TT",
+      "Text": "如果启用，将显示远模型参数。"
+    },
+    {
+      "Key": "PARAM_ParamWindow_CogMenu_Filter_Modified_Action",
+      "Text": "按修改时间筛选"
+    },
+    {
+      "Key": "PARAM_ParamWindow_CogMenu_Filter_Modified_Action_TT",
+      "Text": "将已修改的筛选器添加到搜索栏，如果已存在则清除它。"
+    }
+  ]
+}

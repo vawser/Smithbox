@@ -1,0 +1,368 @@
+{
+  "Param": "PLAYER_COMMON_PARAM_ST",
+  "Type": "PLAYER_COMMON_PARAM_ST",
+  "Name": "PLAYER_COMMON_PARAM_ST",
+  "Description": "全局玩家设置：抵抗恢复、药剂分配、低属性惩罚、拾取动画等。仅使用第一行。",
+  "Fields": [
+    {
+      "Field": "playerFootEffect_bySFX",
+      "Name": "自动脚步效果音效标识符",
+      "Description": "脚步声效果组：自动脚步声音效ID的最后三位数字。"
+    },
+    {
+      "Field": "snipeModeDrawAlpha_FadeTime",
+      "Name": "精确射击 - 玩家模型淡出时间",
+      "Description": "玩家在第一人称视角瞄准时消失所需的秒数（鞠躬、交叉鞠躬）。"
+    },
+    {
+      "Field": "toughnessRecoverCorrection",
+      "Name": "韧性恢复修正",
+      "Description": "玩家恢复力量时间的倍增因子。原版：1。"
+    },
+    {
+      "Field": "baseMagicSlotSize",
+      "Name": "基础内存插槽数量",
+      "Description": "玩家拥有的内存插槽中无记忆石。原版：2。"
+    },
+    {
+      "Field": "baseAccSlotNum",
+      "Name": "基础护符插槽数量",
+      "Description": "玩家拥有的护符插槽中没有护符皮袋。原版：1。"
+    },
+    {
+      "Field": "reserved02",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "animeID_DropItemPick",
+      "Name": "物品拾取 - 动画ID",
+      "Description": "拾取掉落物品的动画。"
+    },
+    {
+      "Field": "resistRecoverPoint_Sleep_Player",
+      "Name": "玩家抗性恢复 - 睡眠",
+      "Description": "玩家每延迟一秒会损失睡眠值。"
+    },
+    {
+      "Field": "flareOverrideHomingAngle",
+      "Name": "Flare 覆盖归航角度",
+      "Description": "转向速率，以每秒度为单位，在闪光效果激活时强制应用于归航弹丸。-1：无覆盖。"
+    },
+    {
+      "Field": "flareOverrideHomingStopRange",
+      "Name": "Flare 覆盖追击停止范围",
+      "Description": "在闪光效果激活时，归航停止的距离，以米为单位。-1：无覆盖。"
+    },
+    {
+      "Field": "animeID_SleepCollectorItemPick",
+      "Name": "睡眠收集者物品拾取 - 动画ID",
+      "Description": "从睡着的敌人处取物的动画。"
+    },
+    {
+      "Field": "unlockEventFlagBaseId_forWepAttr",
+      "Name": "武器亲和力解锁 - 基础事件标志ID",
+      "Description": "解锁武器特性的第一个事件标志。特性N通过标志基础值加上N乘以步骤数来解锁。"
+    },
+    {
+      "Field": "systemEnchant_BigRune",
+      "Name": "伟大卢恩激活 - SpEffect ID",
+      "Description": "激活大卢恩时应用SpEffect。"
+    },
+    {
+      "Field": "lowStatus_AtkPowDown",
+      "Name": "统计数据不足 - 攻击力减少",
+      "Description": "在未配备所需属性的武器时，攻击率降低（0.4：攻击造成60%的伤害）。"
+    },
+    {
+      "Field": "lowStatus_ConsumeStaminaRate",
+      "Name": "体力消耗不足。",
+      "Description": "没有满足要求的属性时，武器的精力成本乘数。原版：1.5。"
+    },
+    {
+      "Field": "lowStatus_AtkGuardBreak",
+      "Name": "状态不足 - 精力伤害减少",
+      "Description": "用于未具备所需属性的武器的护甲破坏值。原版：5。"
+    },
+    {
+      "Field": "guardStatusCorrect_MaxStatusVal",
+      "Name": "护甲提升修正 - 最大值",
+      "Description": "护盾性能加成停止增加的统计数据值。原版：70。"
+    },
+    {
+      "Field": "unlockEventFlagStepNum_forWepAttr",
+      "Name": "武器亲和力解锁 - 事件标志步骤偏移",
+      "Description": "亲和力之间的标志间距。亲和力N通过标志基础加上N乘以步数解锁。"
+    },
+    {
+      "Field": "retributionMagic_damageCountNum",
+      "Name": "报应魔法 - 伤害触发计数",
+      "Description": "在指定时间内触发报复法术的命中次数。"
+    },
+    {
+      "Field": "retributionMagic_damageCountRemainTime",
+      "Name": "报应魔法 - 伤害触发持续时间",
+      "Description": "击中必须落在多长时间内才能触发报复法术。"
+    },
+    {
+      "Field": "retributionMagic_burstDmypolyId",
+      "Name": "报应魔法 - 爆炸假人聚合物标识符",
+      "Description": "玩家假人处于哪种姿态时，报复法术会被施放。"
+    },
+    {
+      "Field": "retributionMagic_burstMagicParamId",
+      "Name": "报应魔法 - 爆炸魔法参数ID",
+      "Description": "报复效果引发的魔法施放。"
+    },
+    {
+      "Field": "chrAimCam_rideOffsetHeight",
+      "Name": "安装精度射击 - 相机偏移高度",
+      "Description": "当以第一人称视角瞄准时，相机高度偏移。"
+    },
+    {
+      "Field": "reserved23",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "arrowCaseWepBindDmypolyId",
+      "Name": "箭袋假货多边形ID",
+      "Description": "箭筒附着的假货。"
+    },
+    {
+      "Field": "boltPouchWepBindDmypolyId",
+      "Name": "螺栓箱假货多用途识别码",
+      "Description": "假象多边形被螺栓套固定。单独使用的螺栓套会使用箭筒的假象多边形。"
+    },
+    {
+      "Field": "estusFlaskAllocateRate",
+      "Name": "多人游戏中的 Flask 减少量",
+      "Description": "召唤玩家获得的 Flask 倍数：他们获得的 Flask 数量乘以此数值，结果向下取整。原版：0.5。"
+    },
+    {
+      "Field": "reserved38",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "kickAcceptanceDeg",
+      "Name": "踢击接受角度",
+      "Description": "角度，以度为单位，在玩家前方可以进行踢击的角度范围内。"
+    },
+    {
+      "Field": "npcPlayerAnalogWeightRate_Light",
+      "Name": "NPC玩家 - 重量比率光",
+      "Description": "轻负荷NPC玩家的移动输入强度，以百分比表示。"
+    },
+    {
+      "Field": "npcPlayerAnalogWeightRate_Normal",
+      "Name": "NPC玩家 - 权重比率正常",
+      "Description": "中等负荷NPC玩家的移动输入强度，以百分比表示。原版：26。"
+    },
+    {
+      "Field": "npcPlayerAnalogWeightRate_Heavy",
+      "Name": "NPC玩家 - 重型武器重量比率",
+      "Description": "重型负载NPC玩家的移动输入强度，以百分比表示。原版：51。"
+    },
+    {
+      "Field": "npcPlayerAnalogWeightRate_WeightOver",
+      "Name": "NPC玩家 - 负重比率受阻",
+      "Description": "过载NPC玩家的移动输入强度，以百分比表示。原版：101。"
+    },
+    {
+      "Field": "npcPlayerAnalogWeightRate_SuperLight",
+      "Name": "NPC玩家 - 重量比率忍者",
+      "Description": "最轻体重类别的NPC玩家的移动输入强度，以百分比表示。"
+    },
+    {
+      "Field": "reserved45",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "clearCountCorrectBaseSpEffectId",
+      "Name": "游戏清除 - 基础SpEffect ID",
+      "Description": "第一次旅行的SpEffect。新游戏+循环N适用此ID + (N - 1)。"
+    },
+    {
+      "Field": "arrowBoltModelIdOffset",
+      "Name": "弹药模型ID偏移",
+      "Description": "添加到第二弹药槽的箭或弹模型ID中。"
+    },
+    {
+      "Field": "arrowBoltRemainingNumModelMaskThreshold1",
+      "Name": "弹药计数模型掩码阈值1",
+      "Description": "剩余弹药，以百分比表示，超过此百分比时，箭筒会显示首次装填状态。"
+    },
+    {
+      "Field": "arrowBoltRemainingNumModelMaskThreshold2",
+      "Name": "弹药计数模型掩码阈值2",
+      "Description": "剩余弹药，以百分比表示，超过此百分比时，箭筒会显示第二次填充状态。"
+    },
+    {
+      "Field": "reserved27",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "resistRecoverPoint_Poision_Player",
+      "Name": "玩家抗性恢复 - 中毒",
+      "Description": "毒液积累，玩家每秒损失。"
+    },
+    {
+      "Field": "resistRecoverPoint_Desease_Player",
+      "Name": "玩家抗性恢复 - 猩红腐烂",
+      "Description": "猩红腐败的积累会导致玩家每秒损失生命值。"
+    },
+    {
+      "Field": "resistRecoverPoint_Blood_Player",
+      "Name": "玩家抗性恢复 - 血液损失",
+      "Description": "玩家的每秒血液损失累积值。"
+    },
+    {
+      "Field": "resistRecoverPoint_Curse_Player",
+      "Name": "玩家抗性恢复 - 死亡枯萎",
+      "Description": "死亡瘟疫的积累会导致玩家每秒损失生命值。"
+    },
+    {
+      "Field": "resistRecoverPoint_Freeze_Player",
+      "Name": "玩家抗寒恢复 - 冻伤",
+      "Description": "冰霜堆积，玩家每秒损失。"
+    },
+    {
+      "Field": "resistRecoverPoint_Poision_Enemy",
+      "Name": "敌人抗性恢复 - 毒",
+      "Description": "毒液积累，敌人每秒损失。"
+    },
+    {
+      "Field": "resistRecoverPoint_Desease_Enemy",
+      "Name": "敌人抗性恢复 - 猩红腐烂",
+      "Description": "猩红腐败的积累会导致敌人每秒损失。"
+    },
+    {
+      "Field": "resistRecoverPoint_Blood_Enemy",
+      "Name": "敌人抵抗恢复 - 血液损失",
+      "Description": "每秒血液流失量，敌人会因此损失。"
+    },
+    {
+      "Field": "resistRecoverPoint_Curse_Enemy",
+      "Name": "敌人抵抗恢复 - 死亡枯萎",
+      "Description": "死亡枯萎病蔓延时，敌人每秒损失生命值。"
+    },
+    {
+      "Field": "resistRecoverPoint_Freeze_Enemy",
+      "Name": "敌人抗伤恢复 - 霜冻伤害",
+      "Description": "冰霜堆积，敌人每秒损失。"
+    },
+    {
+      "Field": "requestTimeLeftBothHand",
+      "Name": "双手左键输入时间。",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "resistRecoverPoint_Madness_Player",
+      "Name": "玩家抗性恢复 - 疯狂",
+      "Description": "玩家每秒因疯狂状态损失点数。"
+    },
+    {
+      "Field": "animeID_MaterialItemPick",
+      "Name": "材料拾取 - 动画ID",
+      "Description": "收集材料的动画。原版：999999（没有特殊动画）。"
+    },
+    {
+      "Field": "hpEstusFlaskAllocateRateForYellowMonk",
+      "Name": "生命值药剂减少 - 黄衣僧",
+      "Description": "黄色幽影之老僧的 Crimson Tears 乘数（拥有 x 此数量，向下取整，再加上偏移值）。"
+    },
+    {
+      "Field": "hpEstusFlaskAllocateOffsetForYellowMonk",
+      "Name": "生命值药剂偏移 - 黄色法师",
+      "Description": "黄色幻影的老僧侣增加了 Crimson Tears。原版：3（单价为0，正好3个）。"
+    },
+    {
+      "Field": "mpEstusFlaskAllocateRateForYellowMonk",
+      "Name": "FP Flask Reduction - 黄衣僧",
+      "Description": "黄影之老僧的天蓝露滴乘数（拥有x此数量，向下取整，加上偏移值）。"
+    },
+    {
+      "Field": "mpEstusFlaskAllocateOffsetForYellowMonk",
+      "Name": "FP Flask 偏移 - 黄色蒙克",
+      "Description": "黄色幻影的老僧侣增加了天蓝露滴。原版：3。"
+    },
+    {
+      "Field": "resistRecoverPoint_Sleep_Enemy",
+      "Name": "敌人抵抗恢复 - 睡眠",
+      "Description": "睡眠累积的敌人每秒损失。"
+    },
+    {
+      "Field": "resistRecoverPoint_Madness_Enemy",
+      "Name": "敌人抗性恢复 - 疯狂",
+      "Description": "疯狂情绪积累，敌人每秒损失。"
+    },
+    {
+      "Field": "resistCurseItemId",
+      "Name": "抵抗死亡枯萎物品ID",
+      "Description": "能够抵御死亡枯萎病的物品。原版：-1（无）。"
+    },
+    {
+      "Field": "resistCurseItemMaxNum",
+      "Name": "抵抗死亡枯萎植物物品最大数量",
+      "Description": "最多可持有死亡枯萎保护物品的数量。原版：0。"
+    },
+    {
+      "Field": "reserved_123",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "resistCurseItemSpEffectBaseId",
+      "Name": "抵抗死亡枯萎物品 - 基础SpEffect ID",
+      "Description": "持有死亡枯萎保护物品的基础SpEffect。原版：-1。"
+    },
+    {
+      "Field": "resistCurseItemLotParamId_map",
+      "Name": "抵抗死亡枯萎物品 - 地图物品批次ID",
+      "Description": "用于死亡枯萎保护物品的地图物品参数。原版：-1。"
+    },
+    {
+      "Field": "reserved41_old",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "duelExtraFlaskRate",
+      "Name": "对决：额外 Flask 费率",
+      "Description": "竞技场对决中的圣杯瓶倍率。原版：0。"
+    },
+    {
+      "Field": "duelExtraFlaskCount",
+      "Name": "对决：额外 Flask 数量",
+      "Description": "在竞技场对决中添加了药瓶。原版：3。"
+    },
+    {
+      "Field": "brawlExtraFlaskRate",
+      "Name": "战斗考验：额外 Flask 率",
+      "Description": "竞技场“战斗试炼”（自由混战）中的圣杯瓶倍率。游戏原版：0。"
+    },
+    {
+      "Field": "brawlExtraFlaskCount",
+      "Name": "战斗考验：额外 Flask 数量",
+      "Description": "在竞技战斗考验中添加了 圣杯瓶（免费对战模式）。原版：1。"
+    },
+    {
+      "Field": "teamMatchExtraFlaskRate",
+      "Name": "联合战斗：额外 Flask 费率",
+      "Description": "联合战斗竞技场中的圣杯瓶倍率（团队）。原版：0。"
+    },
+    {
+      "Field": "teamMatchExtraFlaskCount",
+      "Name": "联合战斗：额外 Flask 数量",
+      "Description": "在联合战斗竞技场中添加了药瓶（团队）。原版：1。"
+    },
+    {
+      "Field": "reserved41",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

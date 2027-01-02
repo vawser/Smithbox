@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ASSET_EXCLUDE_ACTIVATE_RATIO_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "资产排除激活比例类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Type 0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型0"
         }
       ]
     }

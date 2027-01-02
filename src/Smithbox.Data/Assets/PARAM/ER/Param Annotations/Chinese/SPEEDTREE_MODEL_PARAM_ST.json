@@ -1,0 +1,58 @@
+{
+  "Param": "SPEEDTREE_MODEL_PARAM_ST",
+  "Type": "SPEEDTREE_MODEL_PARAM_ST",
+  "Name": "SPEEDTREE_MODEL_PARAM_ST",
+  "Description": "SpeedTree植被设置，显然每棵树资产对应一行（原版行ID 801000起遵循AEG8xx资产ID）。游戏中似乎未使用：该参数未被读取。",
+  "Fields": [
+    {
+      "Field": "MinFadeLeaf",
+      "Name": "叶 - 最小褪色",
+      "Description": "似乎未被游戏使用（除 2 行外，游戏原版均为 0）。"
+    },
+    {
+      "Field": "MinFadeFrond",
+      "Name": "叶 - 小凋谢",
+      "Description": "似乎未被游戏使用（除 2 行外，游戏原版均为 0）。"
+    },
+    {
+      "Field": "MinFadeBranch",
+      "Name": "分支 - 最小淡出",
+      "Description": "游戏中未使用（大多数行上的原版为0.5）。"
+    },
+    {
+      "Field": "MinTranslucencyLeaf",
+      "Name": "叶 - 最小透明度",
+      "Description": "游戏中似乎未使用（大多数行上的原版为10，第14行为0）。"
+    },
+    {
+      "Field": "MaxTranslucencyLeaf",
+      "Name": "叶 - 最大透明度",
+      "Description": "似乎未被游戏使用（游戏原版大多数行设为 10，18 行设为 5）。"
+    },
+    {
+      "Field": "MinTranslucencyFrond",
+      "Name": "叶 - 透明度",
+      "Description": "游戏中未使用（每行的原版值为0）。"
+    },
+    {
+      "Field": "MaxTranslucencyFrond",
+      "Name": "叶瓣 - 最大透明度",
+      "Description": "似乎未被游戏使用（游戏原版所有行均为 5）。"
+    },
+    {
+      "Field": "MinTranslucencyBranch",
+      "Name": "分支 - 最小透明度",
+      "Description": "游戏中未使用（每行的原版值为0）。"
+    },
+    {
+      "Field": "MaxTranslucencyBranch",
+      "Name": "分支 - 最大透明度",
+      "Description": "似乎未被游戏使用（游戏原版所有行均为 5）。"
+    },
+    {
+      "Field": "BillboardBackSpecularWeakenParam",
+      "Name": "公告板镜面抑制值",
+      "Description": "游戏中似乎未使用（除1行外，原版为0.25）。"
+    }
+  ]
+}

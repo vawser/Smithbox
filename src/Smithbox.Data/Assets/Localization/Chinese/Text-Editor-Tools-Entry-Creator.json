@@ -54,7 +54,7 @@
     },
     {
       "Key": "TEXT_Creator_Header_Amount_TT",
-      "Text": "要创建的文本条目数量。"
+      "Text": "在基础 ID 之后要创建的条目数量，每个条目按 ID 间隔递增。如果基础 ID 本身空闲，也会在该 ID 创建条目（通常它是当前选中的条目，因此会跳过）。"
     },
     {
       "Key": "TEXT_Creator_Header_ID_Spacing",

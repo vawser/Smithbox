@@ -1,0 +1,43 @@
+{
+  "Param": "CS_MOTION_BLUR_QUALITY_DETAIL",
+  "Type": "CS_MOTION_BLUR_QUALITY_DETAIL",
+  "Name": "CS_MOTION_BLUR_QUALITY_DETAIL",
+  "Description": "运动模糊选项的每级设置。从系统参数加载，而非regulation.bin。文件顺序的前5行分别是关闭、低、中、高和最大级别；行ID被忽略，后续行不再读取。如果参数版本不是2，则整个参数将被忽略。",
+  "Fields": [
+    {
+      "Field": "enabled",
+      "Name": "启用动态模糊",
+      "Description": "此关卡开启运动模糊效果。原版：仅在“关闭”行上关闭。"
+    },
+    {
+      "Field": "ombEnabled",
+      "Name": "启用了物体运动模糊。",
+      "Description": "让移动物体模糊，不仅仅是相机运动。原版：关闭、开启和低档。"
+    },
+    {
+      "Field": "forceScaleVelocityBuffer",
+      "Name": "低分辨率速度缓冲区",
+      "Description": "开启：用于模糊的速度缓冲区以较低分辨率绘制。原版：开启，最高可达高分辨率，关闭时可达最大分辨率。"
+    },
+    {
+      "Field": "cheapFilterMode",
+      "Name": "廉价过滤模式",
+      "Description": "开启：模糊滤镜仅限于其较便宜的模式，而不是完整的重建滤镜。原版：开启适用于关闭和低档模式。"
+    },
+    {
+      "Field": "sampleCountBias",
+      "Name": "样本计数偏移量",
+      "Description": "已添加到模糊样本计数中；结果被限制在2–32之间，并向下取整为偶数。原版：-2 低和中等，0 高，2 最大。"
+    },
+    {
+      "Field": "recurrenceCountBias",
+      "Name": "模糊通过次数偏移",
+      "Description": "增加了递归模糊处理次数；结果被限制在1-4之间。原版：-1表示低，0表示中等，1表示高。"
+    },
+    {
+      "Field": "blurMaxLengthScale",
+      "Name": "最大模糊长度比例",
+      "Description": "最大模糊长度的倍增系数。原版：低为0.5，中等为0.75，高和最高为1。"
+    }
+  ]
+}

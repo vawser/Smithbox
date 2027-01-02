@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "THROW_DMY_CHR_DIR_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "投掷Dummy角色方向类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Face Partner"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "面向对方"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Face Away"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "面朝相反方向"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Keep Facing"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "持续面对"
         }
       ]
     }

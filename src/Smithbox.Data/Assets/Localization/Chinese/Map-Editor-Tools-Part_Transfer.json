@@ -1,0 +1,292 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_ToolWindow_View_Toggle_Part_Transfer",
+      "Text": "部件转移"
+    },
+    {
+      "Key": "MAP_PartTransfer_Description",
+      "Text": "将地图片段和对象从另一个已加载的地图复制到选定的地图中。地图片段属于其所在地图，因此每个地图片段模型都会被复制到选定地图中，并赋予新的ID，同时所需的部分纹理也会复制到选定地图的区域。"
+    },
+    {
+      "Key": "MAP_PartTransfer_No_Map",
+      "Text": "加载地图并在地图列表中选择它。部件将复制到此地图中。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Target_Header",
+      "Text": "目标地图"
+    },
+    {
+      "Key": "MAP_PartTransfer_Target_Header_TT",
+      "Text": "选定的地图，部件将被复制到其中。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Source_Header",
+      "Text": "源地图"
+    },
+    {
+      "Key": "MAP_PartTransfer_Source_Header_TT",
+      "Text": "作为部件复制来源的已加载地图。"
+    },
+    {
+      "Key": "MAP_PartTransfer_No_Source",
+      "Text": "选择一张已加载的地图来复制部件。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Same_Map",
+      "Text": "来源是选定的地图。请选择其他地图，或选择在地图列表中要复制进来的地图。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Same_Assets",
+      "Text": "两个地图都从{0}读取它们的地图部件，因此地图部件保留其模型，没有进行任何移植。"
+    },
+    {
+      "Key": "MAP_PartTransfer_No_Map_Pieces",
+      "Text": "此游戏将一张地图的所有地图块保存在一个文件中，因此无法移植地图块；只能转移物体。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "MAP_PartTransfer_Options_Header_TT",
+      "Text": "复制部分如何放置和命名，以及是否复制纹理。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Move_To_Orb",
+      "Text": "移动到放置球"
+    },
+    {
+      "Key": "MAP_PartTransfer_Move_To_Orb_TT",
+      "Text": "将复制的部分作为一个组移动到视口的放置圆中。当关闭时，它们保留相对于每个地图原点的坐标，因此来自不同原点地图的部分可以落在较远的位置。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Rename_Parts",
+      "Text": "根据新模型重命名地图块"
+    },
+    {
+      "Key": "MAP_PartTransfer_Rename_Parts_TT",
+      "Text": "按照游戏风格，将每个移植的地图部件名称命名为其新模型后的编号（如m000500_0000）。当关闭此选项时，保留源名称（使其唯一）。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Copy_Textures",
+      "Text": "复制缺失的纹理"
+    },
+    {
+      "Key": "MAP_PartTransfer_Copy_Textures_TT",
+      "Text": "复制那些部件使用的地图纹理，这些纹理不在目标区域的纹理绑定器中，从有这些纹理的绑定器中提取。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Textures_Global",
+      "Text": "此游戏的地图块和物体使用共享资产贴图，因此没有贴图需要复制。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Textures_Unsupported",
+      "Text": "此游戏的地图纹理不会被复制。需要手动将纹理复制到所需的部分。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_PartTransfer_Actions_Header_TT",
+      "Text": "转移已检查的部件。提示框会显示首先写入的内容。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Checked",
+      "Text": "已检查：{0}个地图元素，{1}个对象"
+    },
+    {
+      "Key": "MAP_PartTransfer_Transfer",
+      "Text": "转移 {0} 个部件"
+    },
+    {
+      "Key": "MAP_PartTransfer_Transfer_TT",
+      "Text": "审查并将已检查的部分转移到选定的地图中。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Check_Selected",
+      "Text": "检查已选中的"
+    },
+    {
+      "Key": "MAP_PartTransfer_Check_Selected_TT",
+      "Text": "检查在视口或地图列表中被选中的源地图部分。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Check_None",
+      "Text": "全部取消勾选"
+    },
+    {
+      "Key": "MAP_PartTransfer_Check_None_TT",
+      "Text": "取消选中所有部分。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Parts_Header",
+      "Text": "部件"
+    },
+    {
+      "Key": "MAP_PartTransfer_Parts_Header_TT",
+      "Text": "源地图的地图碎片和物体。检查需要转移的部分。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Parts_Count",
+      "Text": "{0} 个地图部件和 {1} 个对象在 {2} 中。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Check_Shown",
+      "Text": "勾选显示的项"
+    },
+    {
+      "Key": "MAP_PartTransfer_Check_Shown_TT",
+      "Text": "检查过滤器显示的部分。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Uncheck_Shown",
+      "Text": "取消选中“显示”"
+    },
+    {
+      "Key": "MAP_PartTransfer_Uncheck_Shown_TT",
+      "Text": "取消选中过滤器显示的部分。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Kind_Map_Piece",
+      "Text": "地图部件"
+    },
+    {
+      "Key": "MAP_PartTransfer_Kind_Object",
+      "Text": "对象"
+    },
+    {
+      "Key": "MAP_PartTransfer_Confirm_Title",
+      "Text": "转移部件"
+    },
+    {
+      "Key": "MAP_PartTransfer_Confirm",
+      "Text": "将{0}部分从{1}复制到{2}？"
+    },
+    {
+      "Key": "MAP_PartTransfer_Confirm_Ports_Header",
+      "Text": "地图块移植"
+    },
+    {
+      "Key": "MAP_PartTransfer_Confirm_Ports_Header_TT",
+      "Text": "该地图块模型被复制到目标地图中，使用新的ID：如果目标地图不使用源地图的ID，则使用源地图的编号，否则使用下一个空闲编号。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Confirm_No_Ports",
+      "Text": "这些地图共用地图块文件夹，因此不会移植模型。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Confirm_No_Map_Pieces",
+      "Text": "没有地图碎片被检查。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Confirm_Ports",
+      "Text": "{0} 个地图角色模型将被写入项目："
+    },
+    {
+      "Key": "MAP_PartTransfer_Confirm_Port_Row",
+      "Text": "{0} -> {1}（{2}部分）"
+    },
+    {
+      "Key": "MAP_PartTransfer_Confirm_Skipped",
+      "Text": "跳过 {0} 个地图块部件，因为其模型无法移植。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Confirm_Textures_Header",
+      "Text": "纹理"
+    },
+    {
+      "Key": "MAP_PartTransfer_Confirm_Textures_Header_TT",
+      "Text": "地图纹理了这些部件使用的部分，与目标地图区域的纹理绑定进行了对比。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Scanning",
+      "Text": "正在检查纹理... {0}"
+    },
+    {
+      "Key": "MAP_PartTransfer_Scan_Failed",
+      "Text": "无法检查纹理。在传输时它们会被再次检查。"
+    },
+    {
+      "Key": "MAP_PartTransfer_No_Target_Binders",
+      "Text": "目标区域（{0}）没有地图贴图绑定包，因此无法复制贴图。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Texture_Summary",
+      "Text": "使用了{0}纹理：{1}已存在于目标绑定文件中，{2}存在于对象自身的文件中，{3}用于复制到{4}中。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Texture_Not_Found",
+      "Text": "{0} 纹理未出现在任何地图纹理绑定器中（光贴图、系统纹理），因此不会被复制。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Confirm_Note",
+      "Text": "你可以取消部分副本，但是编写的地图片段和纹理文件仍保留在项目中。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Confirm_Transfer",
+      "Text": "转移"
+    },
+    {
+      "Key": "MAP_PartTransfer_Confirm_Transfer_TT",
+      "Text": "编写移植后的地图片段，将部分内容复制到目标地图中，并复制纹理。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "MAP_PartTransfer_Cancel_TT",
+      "Text": "关闭而不写入任何内容。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Cancel_Work_TT",
+      "Text": "停止正在进行的操作。已写入的文件将被保留。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Problem_Model",
+      "Text": "{0}：{1}"
+    },
+    {
+      "Key": "MAP_PartTransfer_Progress_Header",
+      "Text": "进展"
+    },
+    {
+      "Key": "MAP_PartTransfer_Working",
+      "Text": "正在使用：{0}"
+    },
+    {
+      "Key": "MAP_PartTransfer_Done",
+      "Text": "将{0}部分复制到{1}中，并移植了{2}个地图模型。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Done_Problems",
+      "Text": "{0} 个问题。请参阅日志。"
+    },
+    {
+      "Key": "MAP_PartTransfer_No_Texture_Bank",
+      "Text": "纹理未被复制：纹理编辑器的数据未加载。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Textures_None_Missing",
+      "Text": "无需复制纹理（{0} 不在任何地图纹理绑定器中）。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Textures_Added",
+      "Text": "已复制 {0} 个纹理和 {1} 个低细节双胞胎纹理到 {2} 个绑定器中（{3} 个未出现在任何地图纹理绑定器中）。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Textures_Errors",
+      "Text": "无法复制 {0} 张贴图。请参阅日志。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Cancelled",
+      "Text": "已取消。"
+    },
+    {
+      "Key": "MAP_PartTransfer_Failed",
+      "Text": "传输失败：{0}"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "Param": "FE_TEXT_EFFECT_PARAM_ST",
+  "Type": "FE_TEXT_EFFECT_PARAM_ST",
+  "Name": "FE_TEXT_EFFECT_PARAM_ST",
+  "Description": "大型屏幕横幅，例如“YOU DIED”“GREAT ENEMY FELLED”或“LOST GRACE DISCOVERED”。行ID即事件和游戏请求的横幅ID。",
+  "Fields": [
+    {
+      "Field": "resId",
+      "Name": "布局ID",
+      "Description": "用于横幅的菜单布局：横幅屏幕中的元素TextEffect_<value>，用于设置其外观和动画。多行可以共享一个（原版：十级褶皱手指等级提升横幅为30）。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "textId",
+      "Name": "文本ID",
+      "Description": "横幅中显示的文本，来自菜单文本。-1：无文本。"
+    },
+    {
+      "Field": "seId",
+      "Name": "声音ID",
+      "Description": "使用横幅播放的声音（类别m）。0或以下：无。"
+    },
+    {
+      "Field": "canMixMapName",
+      "Name": "同时显示地图名称。",
+      "Description": "当地图名称横幅等待显示时，它会与这个横幅一起显示（不再等待）。关闭：横幅单独显示。原版：仅在LOST GRACE DISCOVERED模式下显示。"
+    },
+    {
+      "Field": "pad3",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "Param": "LOCK_CAM_PARAM_ST",
+  "Type": "LOCK_CAM_PARAM_ST",
+  "Name": "LOCK_CAM_PARAM_ST",
+  "Description": "玩家相机设置，逐行进行。自由视角：强制相机，否则由事件脚本设置的相机ID，否则默认（第0行）。锁定目标：强制相机，否则锁定目标的NpcParam Lock Camera Param ID，否则默认。在骑乘时，第1000行（自由）/第1001行（锁定）与第0行之间的差异会被叠加。更改会平滑过渡。同时保留锁定范围以及未锁定时使用的自动瞄准限制。",
+  "Fields": [
+    {
+      "Field": "camDistTarget",
+      "Name": "相机目标距离",
+      "Description": "摄像机与角色之间的距离，以米为单位。"
+    },
+    {
+      "Field": "rotRangeMinX",
+      "Name": "旋转范围 - 最小X",
+      "Description": "相机俯角限制以度为单位（大多数行上的原版为-40度）。"
+    },
+    {
+      "Field": "lockRotXShiftRatio",
+      "Name": "锁定旋转X - 切换比例",
+      "Description": "锁定时相机俯仰变化幅度，0–1。"
+    },
+    {
+      "Field": "chrOrgOffset_Y",
+      "Name": "角色起源 - Y轴偏移",
+      "Description": "相机焦点点相对于角色原点的高度，以米为单位。"
+    },
+    {
+      "Field": "chrLockRangeMaxRadius",
+      "Name": "角色锁定范围 - 最大半径",
+      "Description": "最大锁定距离，以米为单位。取自默认摄像机行（原版中的第0行），而非来自事件或目标覆盖；更改会平滑过渡。"
+    },
+    {
+      "Field": "camFovY",
+      "Name": "视野 - 垂直视野",
+      "Description": "垂直视野，以度为单位。"
+    },
+    {
+      "Field": "chrLockRangeMaxRadius_forD",
+      "Name": "角色锁定范围 - 最大半径（黑暗）",
+      "Description": "在黑暗中的最大锁定距离，以米为单位。负数：使用最大半径。"
+    },
+    {
+      "Field": "chrLockRangeMaxRadius_forPD",
+      "Name": "角色锁定范围 - 最大半径（全黑暗）",
+      "Description": "在完全黑暗中的最大锁定距离，以米为单位。负数：使用黑暗值。"
+    },
+    {
+      "Field": "closeMaxHeight",
+      "Name": "近战自动瞄准 - 最大高度",
+      "Description": "虽然未锁定，但目标在距离攻击者上方多高时仍能被近战攻击自动瞄准，以米为单位，从攻击者脚底上方1.5米开始计算。"
+    },
+    {
+      "Field": "closeMinHeight",
+      "Name": "近战自动瞄准 - 最大深度",
+      "Description": "虽然未锁定，但目标在距离攻击者多远时仍会被我方近战攻击自动瞄准，以米为单位（正值），从攻击者脚背上方1.5米开始计算。"
+    },
+    {
+      "Field": "closeAngRange",
+      "Name": "近战自动瞄准 - 角度范围",
+      "Description": "未锁定时，攻击者朝向方向与近战自动瞄准目标之间的最大角度，以度为单位。"
+    },
+    {
+      "Field": "closeMaxRadius",
+      "Name": "近战自动瞄准 - 最大半径",
+      "Description": "虽然未锁定，但近战自动瞄准的最大距离，以米为单位（目标自身的半径已计入）。"
+    },
+    {
+      "Field": "closeMaxRadius_forD",
+      "Name": "近战自动瞄准 - 最大半径（黑暗）",
+      "Description": "游戏中似乎未使用：与其他自动瞄准值一起存储，但仅检查了近战自动瞄准的最大半径。"
+    },
+    {
+      "Field": "closeMaxRadius_forPD",
+      "Name": "近战自动瞄准 - 最大半径（全黑暗）",
+      "Description": "游戏中似乎未使用：与其他自动瞄准值一起存储，但仅检查了近战自动瞄准的最大半径。"
+    },
+    {
+      "Field": "bulletMaxRadius",
+      "Name": "投射物自动瞄准 - 最大半径",
+      "Description": "虽然未锁定，但投射物自动瞄准的最大距离，以米为单位（目标自身的半径已计入）。"
+    },
+    {
+      "Field": "bulletMaxRadius_forD",
+      "Name": "投射物自动瞄准 - 最大半径（黑暗）",
+      "Description": "游戏中似乎未使用：与其他自动瞄准值一起存储，但仅“Projectile Auto-Aim - Max Radius”被选中。"
+    },
+    {
+      "Field": "bulletMaxRadius_forPD",
+      "Name": "投射物自动瞄准 - 最大半径（全黑暗）",
+      "Description": "游戏中似乎未使用：与其他自动瞄准值一起存储，但仅“Projectile Auto-Aim - Max Radius”被选中。"
+    },
+    {
+      "Field": "bulletAngRange",
+      "Name": "投射物自动瞄准 - 角度范围",
+      "Description": "未锁定时，弹丸自动瞄准对目标的最大角度，以度为单位。"
+    },
+    {
+      "Field": "lockTgtKeepTime",
+      "Name": "锁定目标保持时间",
+      "Description": "当条件未满足时，锁定状态会保持一段时间，之后才会解除；如果时间达到0或更小，则不会保持锁定状态。当目标Npc有锁定相机参数ID行时，从该行获取；否则从行0获取。原版：2（在某些行上为10）。"
+    },
+    {
+      "Field": "chrTransChaseRateForNormal",
+      "Name": "相机跟随率",
+      "Description": "相机跟随角色移动的速度有多快。负数：保持相机的默认速率（大多数行上为原版-1，六行中为0.2或0.5）。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "ID": "Anti-Alias-Editor",
+  "Name": "抗锯齿",
+  "Description": "控制包括后处理边缘平滑（FXAA/DLAA）和时间累积在内的抗锯齿技术。提供对边缘检测、时间反馈、锐化以及稳定性精细控制，以平衡图像质量和性能。",
+  "Fields": [
+    {
+      "ID": "Yebis-Anti-Alias Enable",
+      "Name": "启用反别名功能",
+      "Description": "启用或禁用抗锯齿系统。当禁用时，不会应用任何边缘平滑或时间累积效果。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "AntiAlias - AntiAliasType",
+      "Name": "反别名类型",
+      "Description": "选择抗锯齿方法。确定哪些参数处于激活状态。",
+      "Type": "IntField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - fFxaaAlpha",
+      "Name": "FXAA：阿尔法",
+      "Description": "控制FXAA边缘平滑的融合强度。数值越高，平滑效果越强，但可能会模糊细节。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - FxaaReduceMin",
+      "Name": "FXAA：降低最低要求",
+      "Description": "FXAA的边缘检测最低阈值。较低的值会使过滤器对细微边缘更敏感。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - FxaaReduceMul",
+      "Name": "FXAA：降低乘数",
+      "Description": "控制边缘检测敏感度的乘数。较高的值通过限制弱边缘的影响来减少过度模糊。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - FxaaSpanMax",
+      "Name": "FXAA：最大跨度",
+      "Description": "FXAA边缘搜索的最大采样跨度。较高的值可以提高大边缘处的质量，但会增加成本。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - DlaaThreshold",
+      "Name": "DLAA：阈值",
+      "Description": "DLAA的边缘检测阈值。决定了需要多大的对比度才能被视为边缘。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - DlaaRamda",
+      "Name": "DLAA：平滑强度",
+      "Description": "在DLAA中控制平滑强度。较高的值会增加检测到的边缘之间的融合程度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - DlaaEpsilon",
+      "Name": "DLAA：艾普西隆",
+      "Description": "用于稳定DLAA边缘检测并防止噪声或闪烁的小偏差值。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - FeedbackWeight",
+      "Name": "反馈权重",
+      "Description": "时间抗锯齿中前帧贡献的基础权重。较高的值会增加稳定性，但可能导致伪影。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - JitterCount",
+      "Name": "不安计数",
+      "Description": "用于时间抗锯齿的子像素抖动样本数量。较高的值可以提高收敛性，但可能会增加闪烁。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - EnableDitherSwitch",
+      "Name": "启用抖动切换",
+      "Description": "启用抖动技术以减少条纹效应，并提高低对比度区域的视觉平滑度。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "AntiAlias - EnableMotionVectorDilation",
+      "Name": "启用运动向量扩展",
+      "Description": "将运动矢量扩展到相邻像素，以提高时间重投影的稳定性，尤其是在薄几何形状上。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "AntiAlias - SharpenIntensity",
+      "Name": "增强强度",
+      "Description": "在抗锯齿后应用的锐化强度，以恢复丢失的细节。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - SharpenRangeMin",
+      "Name": "缩小范围最小值",
+      "Description": "锐化生效的最低亮度或对比度阈值。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - SharpenRangeMax",
+      "Name": "最大范围锐化",
+      "Description": "锐化的最大亮度或对比度范围。有助于将锐化限制在适当的细节水平。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - SubpixelFeedbackFactor",
+      "Name": "子像素反馈因子",
+      "Description": "控制时间AA中子像素细节的累积强度。较高的值可以提高细节的稳定性。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - CBFeedbackWeightSampled",
+      "Name": "CB反馈采样权重",
+      "Description": "在时间混合过程中，直接采样的历史颜色所应用的权重。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - CBFeedbackWeightFiltered",
+      "Name": "CB反馈加权过滤",
+      "Description": "应用于过滤或邻域裁剪后的历史样本上的权重，以减少幽灵伪影。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - EnableStencilMask",
+      "Name": "启用模板遮罩",
+      "Description": "使用模板缓冲区将抗锯齿限制在特定屏幕区域。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "AntiAlias - RejectedPixelBlurIntensity",
+      "Name": "被拒绝的像素模糊强度",
+      "Description": "在时间重投影过程中被拒绝的像素所应用的模糊程度，有助于隐藏不连续性。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - FeedbackWeightScale(None)",
+      "Name": "反馈权重比例（无）",
+      "Description": "当没有特殊条件（例如运动或深度变化）被检测到时，反馈权重应用缩放因子。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - FeedbackWeightScale(0)",
+      "Name": "反馈权重比例（0）",
+      "Description": "条件集0的反馈权重缩放（通常是低运动或稳定像素）。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - FeedbackWeightScale(1)",
+      "Name": "反馈权重比例（1）",
+      "Description": "条件集1的反馈权重缩放（中等运动或变化）。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - FeedbackWeightScale(2)",
+      "Name": "反馈权重比例（2）",
+      "Description": "条件集2的反馈权重缩放（高运动或不稳定）。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - FBWeightCancelByDepth(0)",
+      "Name": "反馈权重按深度取消（0）",
+      "Description": "基于深度差异的临时反馈减少量，适用于条件集0。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - FBWeightCancelByDepth(1)",
+      "Name": "反馈权重按深度取消（1）",
+      "Description": "基于深度差异的临时反馈减少量，适用于条件集1。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - FBWeightCancelByDepth(2)",
+      "Name": "反馈权重按深度取消（2）",
+      "Description": "基于深度差异的第二种条件下的时间反馈减少量。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - FBWeightCancelByDepth(3)",
+      "Name": "反馈权重按深度取消（3）",
+      "Description": "基于深度差异的第三条件下的时间反馈减少量。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - FBWeightBorderDepth(0)",
+      "Name": "反馈权重边界深度（0）",
+      "Description": "定义条件集0时反馈减少开始的深度阈值。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - FBWeightBorderDepth(1)",
+      "Name": "反馈权重边界深度（1）",
+      "Description": "定义条件集1中反馈减少开始的深度阈值。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "AntiAlias - FBWeightBorderDepth(2)",
+      "Name": "反馈权重边界深度（2）",
+      "Description": "定义条件集2的反馈减少开始时的深度阈值。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    }
+  ]
+}

@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "GRASS_CLUSTER_TYPE_ENUM"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "草簇类型枚举"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Model"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "模型"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Billboard"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "公告板"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Flat tuft"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "扁平草丛"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Simple Model"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "简易模型"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Second Model (Unverified)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "第二模型（未验证）"
         }
       ]
     }

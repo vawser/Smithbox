@@ -1,0 +1,80 @@
+{
+  "Entries": [
+    {
+      "Key": "FX_Cog_Import",
+      "Text": "导入效果文件..."
+    },
+    {
+      "Key": "FX_Cog_Show_Aliases",
+      "Text": "显示效果名称"
+    },
+    {
+      "Key": "FX_Cog_Show_Aliases_TT",
+      "Text": "在显示每个效果的名称后，从粒子别名列表中选择其名称。"
+    },
+    {
+      "Key": "FX_Cog_Group_By_Binder",
+      "Text": "按绑定器分组"
+    },
+    {
+      "Key": "FX_Cog_Group_By_Binder_TT",
+      "Text": "将效果归类到存储它们的绑定文件下，而不是放在一个平面列表中。存储在多个绑定文件中的效果会列在每个绑定文件下，并同时保存到所有绑定文件中。"
+    },
+    {
+      "Key": "FX_Cog_Show_All_Nodes",
+      "Text": "显示所有节点"
+    },
+    {
+      "Key": "FX_Cog_Hide_All_Nodes",
+      "Text": "隐藏所有节点"
+    },
+    {
+      "Key": "FX_Cog_Highlight_Selected",
+      "Text": "高亮显示已选节点"
+    },
+    {
+      "Key": "FX_Cog_Highlight_Selected_TT",
+      "Text": "在视口中标记已选节点的粒子。"
+    },
+    {
+      "Key": "FX_Cog_Show_Summaries",
+      "Text": "显示概要"
+    },
+    {
+      "Key": "FX_Cog_Show_Summaries_TT",
+      "Text": "显示每个节点在类型之后的功能：其外观、纹理或模型以及发射器。"
+    },
+    {
+      "Key": "FX_Cog_Show_Checks",
+      "Text": "显示警告"
+    },
+    {
+      "Key": "FX_Cog_Show_Checks_TT",
+      "Text": "在看起来错误的节点上显示警告。"
+    },
+    {
+      "Key": "FX_Cog_Show_Descriptions",
+      "Text": "显示描述"
+    },
+    {
+      "Key": "FX_Cog_Show_Descriptions_TT",
+      "Text": "显示每个动作和值的在此处及曲线编辑器中的功能。"
+    },
+    {
+      "Key": "FX_Cog_Show_Raw",
+      "Text": "显示原始数值"
+    },
+    {
+      "Key": "FX_Cog_Show_Unknown",
+      "Text": "显示未知值"
+    },
+    {
+      "Key": "FX_Cog_Auto_Frame",
+      "Text": "新效果帧"
+    },
+    {
+      "Key": "FX_Cog_Effect_Display_Menu",
+      "Text": "效果显示"
+    }
+  ]
+}

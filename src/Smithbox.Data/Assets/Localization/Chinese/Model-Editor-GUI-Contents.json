@@ -1,0 +1,116 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_Contents_Header",
+      "Text": "内容"
+    },
+    {
+      "Key": "MODEL_Contents_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "MODEL_Contents_No_Flver_Hint",
+      "Text": "未加载FLVER版本。"
+    },
+    {
+      "Key": "MODEL_Contents_Has_Collision_Hint",
+      "Text": "此 FLVER 内置碰撞。"
+    },
+    {
+      "Key": "MODEL_Contents_Lacks_Collision_Hint",
+      "Text": "此版本没有内置碰撞功能。"
+    },
+    {
+      "Key": "MODEL_Contents_Toggle_Show_All_TT",
+      "Text": "显示所有模型对象。"
+    },
+    {
+      "Key": "MODEL_Contents_Toggle_Hide_All_TT",
+      "Text": "隐藏所有模型对象。"
+    },
+    {
+      "Key": "MODEL_Contents_Context_Info_Header",
+      "Text": "信息"
+    },
+    {
+      "Key": "MODEL_Contents_Action_Copy_Model_Name",
+      "Text": "复制模型名称"
+    },
+    {
+      "Key": "MODEL_Contents_Action_Copy_Model_Name_TT",
+      "Text": "将模型名称复制到剪贴板。"
+    },
+    {
+      "Key": "MODEL_Contents_Entry_Title",
+      "Text": "条目"
+    },
+    {
+      "Key": "MODEL_Contents_Mesh_Title",
+      "Text": ""
+    },
+    {
+      "Key": "MODEL_Contents_Visibility_Button_TT",
+      "Text": "显示或隐藏此模型对象。"
+    },
+    {
+      "Key": "MODEL_Contents_Node_Hierarchy_TT",
+      "Text": "切换节点显示方式。\n\n在层级结构中，将骨骼拖动到另一个骨骼上，将其置于该骨骼下方；或者拖到“节点”标题上，将其置于层级顶部。将假人拖动到骨骼上，可将其连接到该骨骼或移入该骨骼的空间。\n移动后的骨骼和假人保留在模型中的位置。"
+    },
+    {
+      "Key": "MODEL_Contents_Drop_Into_Own_Child",
+      "Text": "{0} 无法放在 {1} 之下，因为它就是该骨骼本身或它下方的某根骨骼。"
+    },
+    {
+      "Key": "MODEL_Contents_Drop_Dummy_Attach",
+      "Text": "附加到{0}"
+    },
+    {
+      "Key": "MODEL_Contents_Drop_Dummy_Attach_TT",
+      "Text": "该假人跟随这根骨骼（其连接骨骼），并保持其位置。"
+    },
+    {
+      "Key": "MODEL_Contents_Drop_Dummy_Parent",
+      "Text": "移入 {0} 的空间"
+    },
+    {
+      "Key": "MODEL_Contents_Drop_Dummy_Parent_TT",
+      "Text": "假人的位置是从这个骨骼（它的父骨骼）测量的，并且列在它的下方。它保持自己的位置。\n\n游戏将每个假人放置在Dmypoly组骨骼中，所以这很少是你想要的情况。"
+    },
+    {
+      "Key": "MODEL_Contents_Node_Hierarchy_On",
+      "Text": "层级结构：节点嵌套在其父节点之下，并带有其虚拟节点。在过滤时使用扁平列表。"
+    },
+    {
+      "Key": "MODEL_Contents_Node_Hierarchy_Off",
+      "Text": "平面列表"
+    },
+    {
+      "Key": "MODEL_Contents_Toggle_Show_All",
+      "Text": "全部显示"
+    },
+    {
+      "Key": "MODEL_Contents_Toggle_Hide_All",
+      "Text": "隐藏全部"
+    },
+    {
+      "Key": "MODEL_Contents_Refresh_Viewport",
+      "Text": "刷新视口"
+    },
+    {
+      "Key": "MODEL_Contents_Model_Contents_List_Menu",
+      "Text": "内容列表"
+    },
+    {
+      "Key": "MODEL_Contents_OpenTreeNodes",
+      "Text": "自动打开树节点"
+    },
+    {
+      "Key": "MODEL_Contents_OpenTreeNodes_TT",
+      "Text": "树节点自动打开。"
+    },
+    {
+      "Key": "MODEL_Contents_Display_Node_Hierarchy",
+      "Text": "显示节点层次结构"
+    }
+  ]
+}

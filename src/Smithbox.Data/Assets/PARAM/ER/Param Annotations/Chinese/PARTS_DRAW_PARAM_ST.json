@@ -1,0 +1,203 @@
+{
+  "Param": "PARTS_DRAW_PARAM_ST",
+  "Type": "PARTS_DRAW_PARAM_ST",
+  "Name": "PARTS_DRAW_PARAM_ST",
+  "Description": "绘制模型设置：LOD切换距离、纹理LOD、带有淡化的绘制和阴影距离、阴影和反射标志，以及运动模糊范围。当数值大于0时，角色使用NpcParam的默认LOD参数ID；否则，玩家使用第6行（主机）或第7行（客户端），当角色加载时使用第8行。资源使用AssetEnvironmentGeometryParam的绘制参数ID。距离单位为米。LOD类型和负载均衡器缩放ID决定了应用于它们的缩放因子。",
+  "Fields": [
+    {
+      "Field": "lv01_BorderDist",
+      "Name": "LOD 0-1 边界距离",
+      "Description": "模型从LOD 0切换到LOD 1的距离（米），乘以LOD类型的缩放比例。如果启用交叉淡入，两个LOD会从这里融合到这里并播放。如果不启用，切换会在边界处发生，播放结束后边界处开始，播放结束后边界处结束。9999表示从不。"
+    },
+    {
+      "Field": "lv01_PlayDist",
+      "Name": "LOD 0-1 游戏距离",
+      "Description": "在 LOD 0-1 边界处的过渡宽度（单位：米，未缩放）。启用交叉淡入时，这是穿过边界的交叉淡入长度。不启用时，这是防止闪烁的边界外边缘距离（在边界 + 播放时结束，在边界 - 播放时重新开始）。"
+    },
+    {
+      "Field": "lv12_BorderDist",
+      "Name": "LOD 1-2 边界距离",
+      "Description": "模型从低细节等级切换到高细节等级的距离（米），乘以低细节等级类型的缩放比例。其工作原理类似于低细节等级0到1的边界距离。9999表示从未切换。"
+    },
+    {
+      "Field": "lv12_PlayDist",
+      "Name": "LOD 1-2 游戏距离",
+      "Description": "过渡宽度（单位：米，未缩放）位于 LOD 1-2 边界处：即渐变长度，或者启用渐变功能之外的切换边缘。"
+    },
+    {
+      "Field": "lv23_BorderDist",
+      "Name": "LOD 2-3 边界距离",
+      "Description": "模型从低细节等级切换到高细节等级的距离（米），乘以低细节等级类型的缩放比例。其工作原理类似于低细节等级0到1的边界距离。9999表示从不（大多数原版版本的行）。"
+    },
+    {
+      "Field": "lv23_PlayDist",
+      "Name": "LOD 2-3 游戏距离",
+      "Description": "过渡宽度（单位：米，未缩放）位于 LOD 2-3 边界处：即渐变长度，或者启用渐变功能之外的切换边缘。"
+    },
+    {
+      "Field": "lv34_BorderDist",
+      "Name": "LOD 3-4 边界距离",
+      "Description": "模型从LOD 3切换到LOD 4的距离（米），乘以LOD类型的缩放比例。其工作原理类似于LOD 0-1边界距离。9999表示从不（大多数原版版本）。"
+    },
+    {
+      "Field": "lv34_PlayDist",
+      "Name": "LOD 3-4 游戏距离",
+      "Description": "过渡宽度（单位：米，未缩放）位于 LOD 3-4 边界处：即渐变长度，或者启用渐变功能之外的切换边缘。"
+    },
+    {
+      "Field": "lv45_BorderDist",
+      "Name": "LOD 4-5 边界距离",
+      "Description": "模型从LOD 4切换到LOD 5的距离（米），乘以LOD类型的缩放比例。其工作原理类似于LOD 0-1边界距离。9999表示从不（大多数原版版本）。"
+    },
+    {
+      "Field": "lv45_PlayDist",
+      "Name": "LOD 4-5 游戏距离",
+      "Description": "过渡宽度（单位：米，未缩放）位于 LOD 4-5 边界处：即渐变长度，或者启用渐变功能之外的切换边缘。"
+    },
+    {
+      "Field": "tex_lv01_BorderDist",
+      "Name": "纹理层级边界距离",
+      "Description": "模型使用低分辨率纹理的距离（米）。该距离由LOD类型的纹理缩放比例和游戏的纹理距离设置决定。0表示纹理LOD关闭（始终使用全分辨率）。"
+    },
+    {
+      "Field": "tex_lv01_PlayDist",
+      "Name": "纹理分级播放距离",
+      "Description": "纹理LOD边界距离周围的边缘值（单位：m），用于防止闪烁：从边界开始低分辨率播放，在边界以下再次恢复高分辨率播放。与边界一起进行缩放。"
+    },
+    {
+      "Field": "enableCrossFade",
+      "Name": "启用LOD渐变。",
+      "Description": "开启时：LOD变化会在边界之外的每个LOD播放距离上逐渐融合。关闭时：LOD会立即切换，播放距离成为边界周围的边缘。"
+    },
+    {
+      "Field": "drawDist",
+      "Name": "绘制距离",
+      "Description": "模型开始逐渐消失的距离（米），乘以负载均衡器规模ID的绘制比例。在绘制距离加上绘制淡出范围时完全消失。9999表示始终被绘制。"
+    },
+    {
+      "Field": "drawFadeRange",
+      "Name": "绘制淡出范围",
+      "Description": "在绘制距离之后模型逐渐消失的距离（单位：米，未缩放）。0表示立即消失。"
+    },
+    {
+      "Field": "shadowDrawDist",
+      "Name": "阴影绘制距离",
+      "Description": "模型阴影开始逐渐消失的距离（米），乘以负载均衡器规模ID的阴影缩放比例。当阴影绘制距离加上阴影渐隐范围时，阴影完全消失。9999表示始终如此。"
+    },
+    {
+      "Field": "shadowFadeRange",
+      "Name": "暗影淡出范围",
+      "Description": "阴影绘制距离后阴影消失的距离（米，未缩放）。0表示立即消失。"
+    },
+    {
+      "Field": "motionBlur_BorderDist",
+      "Name": "运动模糊距离",
+      "Description": "该模型仅在距离小于此值（m）时产生运动模糊，乘以LOD类型的运动模糊比例。0表示从不。"
+    },
+    {
+      "Field": "isPointLightShadowSrc",
+      "Name": "投射点光源阴影。",
+      "Description": "该模型从点光源投射阴影。实例自身的设置可以覆盖此设置。当未找到行时，设置为关闭。"
+    },
+    {
+      "Field": "isDirLightShadowSrc",
+      "Name": "投射阳光阴影。",
+      "Description": "该模型会根据方向光（阳光）投射阴影。实例自身的设置可以覆盖此设置。当找不到行时，设置为开启。"
+    },
+    {
+      "Field": "isShadowDst",
+      "Name": "接收阴影。",
+      "Description": "模型接收阴影。实例自身的设置可以覆盖此设置。当找不到行时设置为开。"
+    },
+    {
+      "Field": "isShadowOnly",
+      "Name": "仅阴影可见。",
+      "Description": "该模型仅作为阴影绘制。实例自身的设置可以覆盖此设置。所有原版行中均关闭。"
+    },
+    {
+      "Field": "drawByReflectCam",
+      "Name": "在反射中绘制。",
+      "Description": "该模型由反射相机绘制。实例自身的设置可以覆盖此设置。所有原版中均处于关闭状态。"
+    },
+    {
+      "Field": "drawOnlyReflectCam",
+      "Name": "仅在反射中绘制。",
+      "Description": "该模型仅由反射相机绘制。实例自身的设置可以覆盖此设置。所有原版中均处于关闭状态。"
+    },
+    {
+      "Field": "IncludeLodMapLv",
+      "Name": "包含LOD地图层级。",
+      "Description": "游戏中似乎未使用。原版设置范围较广（-1到2）。"
+    },
+    {
+      "Field": "isNoFarClipDraw",
+      "Name": "忽略远剪影。",
+      "Description": "读取以获取资源。原版将其设置在天空穹顶行（850–899）和其他几行。游戏将其读取到资源的绘制设置中；其渲染效果未被追踪。"
+    },
+    {
+      "Field": "lodType",
+      "Name": "LOD类型",
+      "Description": "选择LoadBalancerDrawDistScaleParam行，其当前负载级别的值会缩放该模型的距离。对于LOD边界，该行为LOD类型；对于纹理LOD，为100 + LOD类型；对于运动模糊，为400 + LOD类型。范围0–10。原版：大多数行为1，玩家主机/客户端/加载时为8/9/10。"
+    },
+    {
+      "Field": "shadowDrawLodOffset",
+      "Name": "阴影细节等级偏移",
+      "Description": "当模型被绘制到阴影中时，添加LOD级别，以便阴影可以使用更简单的LOD。原版0–2。"
+    },
+    {
+      "Field": "isTraceCameraXZ",
+      "Name": "在XZ平面上跟随相机。",
+      "Description": "读取以获取资源。原版将其设置在天空穹顶行（850–899）和其他几行。游戏将其读取到资源的绘制设置中；其效果未被追踪。"
+    },
+    {
+      "Field": "isSkydomeDrawPhase",
+      "Name": "在天空穹顶阶段进行绘制。",
+      "Description": "读取以获取资源。原版将其设置在天空穹顶行（840–899）以及其他几行。游戏将其读取到资源的绘制设置中；其效果未被追踪。"
+    },
+    {
+      "Field": "DistantViewModel_BorderDist",
+      "Name": "远距离视图边界距离",
+      "Description": "读取资产信息（m）。游戏将其读取到资产的绘制设置中（当未找到行时为30）；其效果未被追踪。原版设置它在几行上（2060–3160）。"
+    },
+    {
+      "Field": "DistantViewModel_PlayDist",
+      "Name": "远距离视角播放距离",
+      "Description": "读取资产信息（m），与Distant View Border Distance相结合。游戏将其读取到资产的绘制设置中（当未找到行时为5）；其效果未被追踪。"
+    },
+    {
+      "Field": "LimtedActivate_BorderDist_forGrid",
+      "Name": "网格激活限制距离",
+      "Description": "读取资产信息（m）。游戏将其读取到资产的绘制设置中（当没有找到行时设置为-1）；其效果未被追踪。大多数原版行中设置为-1；某些远视图行中则设置为该值。"
+    },
+    {
+      "Field": "LimtedActivate_PlayDist_forGrid",
+      "Name": "网格激活限制游戏距离",
+      "Description": "读取资产信息（m），与网格激活限制距离相关联。游戏将其读取到资产的绘制设置中（当未找到行时为10）；其效果未被追踪。"
+    },
+    {
+      "Field": "zSortOffsetForNoFarClipDraw",
+      "Name": "Z排序偏移（忽略远剪裁）",
+      "Description": "读取以用于资源。游戏将其读取到资源的绘制设置中；其效果未被追踪。原版在天空穹顶行（850–899）和其他一些行中设置为512–8000。"
+    },
+    {
+      "Field": "shadowDrawAlphaTestDist",
+      "Name": "阴影阿尔法测试距离",
+      "Description": "Alpha测试仅在模型距离此值更近时用于模型的阴影部分（m）。9999表示始终使用。当找不到行时启用。"
+    },
+    {
+      "Field": "fowardDrawEnvmapBlendType",
+      "Name": "向前绘制环境映射混合类型",
+      "Description": "读取以设置资源。游戏仅当数值为0时才会将其写入资源的绘制设置中；其效果未被追踪。所有原版行中的数值均为0。"
+    },
+    {
+      "Field": "LBDrawDistScaleParamID",
+      "Name": "负载均衡器规模ID",
+      "Description": "LoadBalancerNewDrawDistScaleParam行（0–47），该行通过负载均衡器降低质量来缩放绘制距离和阴影绘制距离。如果缺少行或ID为48及以上，则表示不进行缩放。大多数行的原版缩放比例为20（缩放1）。"
+    },
+    {
+      "Field": "resereve",
+      "Name": "保留",
+      "Description": "填充。"
+    }
+  ]
+}

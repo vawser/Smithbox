@@ -1,0 +1,247 @@
+{
+  "ID": "FogVolume ParamEditor",
+  "Name": "雾气量",
+  "Description": "定义了一个可控制密度、光照和基于噪声变化的体积雾区。用于模拟限定区域内的雾、霾或烟等大气效应。",
+  "Fields": [
+    {
+      "ID": "FogVolume DrawArea NearFadeMinDistance",
+      "Name": "绘制区域：接近淡色区域：最小距离",
+      "Description": "从相机到雾开始消散的距离。距离此距离以内的物体不会受到雾的影响。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume DrawArea NearFadeMaxDistance",
+      "Name": "绘制区域：接近淡色区域：最大距离",
+      "Description": "雾气在几乎消失后达到完全强度时与相机的距离。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume DrawArea EdgeFadeDistance",
+      "Name": "绘制区域：边缘淡入：距离",
+      "Description": "控制雾气从音量边界开始逐渐消失的距离，以避免硬边效果。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume DrawArea EdgeFadeExponent",
+      "Name": "绘制区域：边缘淡入：指数",
+      "Description": "控制边缘渐隐平滑度的指数。较高的值会在边界附近产生更尖锐的渐变。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume DrawArea HeightFallOff",
+      "Name": "绘制区域：高度衰减",
+      "Description": "控制雾气密度随高度降低的方式。较高的值会使高处的雾气更稀薄。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume DrawArea FadeDistanceForHeightMap",
+      "Name": "绘制区域：高度图的淡显距离",
+      "Description": "基于高度混合雾衰减的距离范围，在使用地形或高度图时非常有用。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume DrawArea MaxInjectingDepth",
+      "Name": "绘制区域：最大注入深度",
+      "Description": "在场景中注入雾气的极限深度，以限制雾气对远处几何图形的影响范围。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume RayMarching MaxSampleCount",
+      "Name": "射线行进：最大样本计数",
+      "Description": "用于采样雾体体积的最大射线行进步数。较高的值可以提高质量，但会降低性能。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume RayMarching SteppingDistance",
+      "Name": "射线行进：步距",
+      "Description": "每个光线推进样本之间的距离。较小的值可以提高准确性，但需要更多的样本。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume RayMarching SuspendedTransmittance",
+      "Name": "光线传播：悬浮透射率",
+      "Description": "基础透射率值控制光线在衰减发生之前通过雾气的程度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume RayMarching LightProcessingInterval",
+      "Name": "光线传输间隔：",
+      "Description": "在光线步进 过程中进行照明计算的时间间隔（以步骤为单位），以优化性能。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume RayMarching LightProcessingIntervalThreshold",
+      "Name": "光线行进：光处理间隔阈值",
+      "Description": "用于维持视觉质量而减少光线处理间隔的阈值距离或密度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume Light Overwrite",
+      "Name": "光：覆盖",
+      "Description": "如果启用，将用雾气的自定义照明参数覆盖全局场景照明。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "FogVolume Light DirectionalLightAngle",
+      "Name": "光：方向光角度",
+      "Description": "影响雾气的主要光源的方向，通常表示为方位角和高度角。",
+      "Type": "Vector2Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume Light DirectionalLightColor",
+      "Name": "光：方向光颜色",
+      "Description": "透过雾气的主要方向性光散射的颜色和强度。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume Light DirectionalLightOppositeColor",
+      "Name": "光：相反颜色的定向光",
+      "Description": "从相反方向散射的光的颜色，模拟后向散射效果。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume Light AmbientColor",
+      "Name": "光线：环境颜色",
+      "Description": "为雾气区域的整体照明提供辅助的环境光线颜色。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume Light ShadowingIntensity",
+      "Name": "光：阴影强度",
+      "Description": "雾中阴影的清晰度。更高的数值会产生更明显的体积阴影。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume Light AttenuationIntensity",
+      "Name": "光：衰减强度",
+      "Description": "控制光线强度在穿过雾气时衰减的速度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume Light AttenuationOffset",
+      "Name": "光：衰减偏移",
+      "Description": "应用于光线衰减的偏差，改变雾中衰减开始的位置。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume Light OctaveNumPerlinNoise",
+      "Name": "光：珀林噪声的八度数",
+      "Description": "用于调节雾中光照变化的Perlin噪声八度数量。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume Density Intensity",
+      "Name": "密度强度",
+      "Description": "雾的整体密度乘数。数值越高，雾越浓，越不透明。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume PerlinNoise Frequency",
+      "Name": "柏林噪声频率",
+      "Description": "用于塑造雾层密度的Perlin噪声频率。较高的值会产生更精细的细节。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume PerlinNoise Lacunarity",
+      "Name": "珀林噪声模糊度",
+      "Description": "控制噪声频率在八度音程中的增加方式，从而影响雾状图案的复杂性。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume PerlinNoise Gain",
+      "Name": "柏林噪声增益",
+      "Description": "控制噪声八度之间的振幅降低，影响雾状结构的对比度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume PerlinNoise Offset",
+      "Name": "柏林噪声偏移",
+      "Description": "应用于噪声采样位置的偏移量，适用于移动或动画化雾状图案。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume Scroll Speed-x",
+      "Name": "滚动速度：X",
+      "Description": "雾噪声图案沿X轴滚动的速度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume Scroll Speed-y",
+      "Name": "滚动速度：Y",
+      "Description": "雾噪声图案沿Y轴滚动的速度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume Scroll Speed-z",
+      "Name": "滚动速度：Z",
+      "Description": "雾噪声图案沿Z轴滚动的速度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "FogVolume Scroll DetailScale",
+      "Name": "滚动细节比例",
+      "Description": "应用于滚动噪声细节的缩放因子，控制动画特征显示的大小。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    }
+  ]
+}

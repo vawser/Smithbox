@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "GEM_WEP_ATTR"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "宝石武器属性"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Standard"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "标准"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Heavy"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "厚重"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Keen"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "锋利"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Quality"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优质"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Fire"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "火焰"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Flame Art"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "火焰艺术"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Lightning"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "雷电"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Sacred"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "神圣"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Magic"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "魔力"
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "Cold"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "寒冷"
         }
       ]
     },
@@ -103,6 +147,10 @@
         {
           "Language": "English",
           "Text": "Poison"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "中毒"
         }
       ]
     },
@@ -112,6 +160,10 @@
         {
           "Language": "English",
           "Text": "Blood"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "出血"
         }
       ]
     },
@@ -121,6 +173,10 @@
         {
           "Language": "English",
           "Text": "Occult"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "神秘"
         }
       ]
     },
@@ -130,6 +186,10 @@
         {
           "Language": "English",
           "Text": "Unused"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未使用"
         }
       ]
     },
@@ -139,6 +199,10 @@
         {
           "Language": "English",
           "Text": "Unused"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未使用"
         }
       ]
     },
@@ -148,6 +212,10 @@
         {
           "Language": "English",
           "Text": "Unused"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未使用"
         }
       ]
     },
@@ -157,6 +225,10 @@
         {
           "Language": "English",
           "Text": "Unused"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未使用"
         }
       ]
     },
@@ -166,6 +238,10 @@
         {
           "Language": "English",
           "Text": "Unused"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未使用"
         }
       ]
     },
@@ -175,6 +251,10 @@
         {
           "Language": "English",
           "Text": "Unused"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未使用"
         }
       ]
     },
@@ -184,6 +264,10 @@
         {
           "Language": "English",
           "Text": "Unused"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未使用"
         }
       ]
     },
@@ -193,6 +277,10 @@
         {
           "Language": "English",
           "Text": "Unused"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未使用"
         }
       ]
     },
@@ -202,6 +290,10 @@
         {
           "Language": "English",
           "Text": "Unused"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未使用"
         }
       ]
     },
@@ -211,6 +303,10 @@
         {
           "Language": "English",
           "Text": "Unused"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未使用"
         }
       ]
     },
@@ -220,6 +316,10 @@
         {
           "Language": "English",
           "Text": "Unused"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未使用"
         }
       ]
     }

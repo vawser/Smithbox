@@ -1,0 +1,28 @@
+{
+  "Entries": [
+    {
+      "Key": "GPARAM_Tools_Data_Transfer",
+      "Text": "数据传输"
+    },
+    {
+      "Key": "GPARAM_Tools_View_Header",
+      "Text": "查看"
+    },
+    {
+      "Key": "GPARAM_Tools_View_Local_Search",
+      "Text": "局部搜索"
+    },
+    {
+      "Key": "GPARAM_Tools_View_Global_Search",
+      "Text": "全局搜索"
+    },
+    {
+      "Key": "GPARAM_Tools_View_Mass_Edit",
+      "Text": "批量编辑"
+    },
+    {
+      "Key": "GPARAM_Tools_View_Data_Transfer",
+      "Text": "数据传输"
+    }
+  ]
+}

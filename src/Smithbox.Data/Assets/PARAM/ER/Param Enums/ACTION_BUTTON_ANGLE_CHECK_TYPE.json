@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ACTION_BUTTON_ANGLE_CHECK_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "动作按钮角度检查类型"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Face Region Centre"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "面部区域中心"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The player must face the centre of the region."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "玩家必须面对该区域的中心。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Face Against Dummy Poly"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "面向虚拟多边形"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The player must face opposite the dummy poly direction."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "玩家必须面对假人多面体方向的对立面。"
         }
       ]
     }

@@ -1,0 +1,40 @@
+{
+  "Entries": [
+    {
+      "Key": "HAVOK_BinderView_Header",
+      "Text": "源列表"
+    },
+    {
+      "Key": "HAVOK_BinderView_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "HAVOK_BinderView_No_Source_File_Selected",
+      "Text": "未选择源文件。"
+    },
+    {
+      "Key": "HAVOK_BinderView_BinderPath_Display_Short",
+      "Text": "显示短名称"
+    },
+    {
+      "Key": "HAVOK_BinderView_BinderPath_Display_Full",
+      "Text": "显示完整名称"
+    },
+    {
+      "Key": "HAVOK_BinderView_BinderPath_Display_TT",
+      "Text": "切换 binder 列表中使用的显示名称。_x000D_\n_x000D_\n当前模式：_x000D_\n{0}"
+    },
+    {
+      "Key": "HAVOK_BinderView_BinderPath_Display_Alias_Show",
+      "Text": "显示别名"
+    },
+    {
+      "Key": "HAVOK_BinderView_BinderPath_Display_Alias_Hide",
+      "Text": "隐藏别名"
+    },
+    {
+      "Key": "HAVOK_BinderView_BinderPath_Display_Alias_TT",
+      "Text": "切换 binder 列表中的别名。\n\n当前模式：\n{0}"
+    }
+  ]
+}
