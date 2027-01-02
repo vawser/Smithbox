@@ -1,0 +1,500 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_FirstPerson_Header",
+      "Text": "第一人称"
+    },
+    {
+      "Key": "MAP_ToolWindow_View_Toggle_First_Person",
+      "Text": "第一人称"
+    },
+    {
+      "Key": "MAP_FirstPerson_Description",
+      "Text": "以头部高度在加载的地图上行走，与它们的碰撞和它们的资产发生碰撞。在视口中点击选择玩家的起始位置。碰撞信息从游戏文件中读取，因此无论是否显示碰撞效果，此功能都能正常工作。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Unsupported",
+      "Text": "目前该游戏不支持第一人称视角。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Collision_Loading_Off",
+      "Text": "在地图编辑器的设置中，碰撞加载已关闭，因此没有可行走的碰撞区域。请打开它并重新加载地图。"
+    },
+    {
+      "Key": "MAP_FirstPerson_No_Map",
+      "Text": "加载地图以在其中行走。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Spawn_Header",
+      "Text": "生成"
+    },
+    {
+      "Key": "MAP_FirstPerson_Spawn_Header_TT",
+      "Text": "玩家开始的位置。球体标记脚部，其上方的胶囊表示玩家占据的空间。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Spawn_None",
+      "Text": "没有生成设置。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Spawn_State_None",
+      "Text": "碰撞构建后会检查一次出生点。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Spawn_State_Ready",
+      "Text": "出生点位于可行走的地面上，有足够的空间供玩家通行。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Spawn_State_NotWalkable",
+      "Text": "出生点位于一个太陡而无法站立的平面上。请选择一个更平坦的地方，或者提高玩家下方的可行走斜坡。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Spawn_State_Blocked",
+      "Text": "玩家在生成点无法放置：胶囊撞到墙壁或天花板。请选择一个更开阔的位置。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Spawn_State_NoGround",
+      "Text": "出生点下方没有碰撞。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Spawn_Position_TT",
+      "Text": "玩家双脚的位置。输入的姿势会被检查，不会将其直接放在地面上。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Pick",
+      "Text": "选择生成点"
+    },
+    {
+      "Key": "MAP_FirstPerson_Pick_TT",
+      "Text": "在视口中点击在光标下的碰撞点上放置生成物。光标后会显示预览：绿色表示玩家可以站立，红色表示无法站立。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Pick_Cancel",
+      "Text": "取消拾取"
+    },
+    {
+      "Key": "MAP_FirstPerson_Pick_Cancel_TT",
+      "Text": "停止选择，保持当前的生成状态。"
+    },
+    {
+      "Key": "MAP_FirstPerson_From_Camera",
+      "Text": "在相机下方生成"
+    },
+    {
+      "Key": "MAP_FirstPerson_From_Camera_TT",
+      "Text": "将生成点放置在视口相机正下方的碰撞线上。"
+    },
+    {
+      "Key": "MAP_FirstPerson_From_Selection",
+      "Text": "在所选对象下方出生"
+    },
+    {
+      "Key": "MAP_FirstPerson_From_Selection_TT",
+      "Text": "将生成点放置在下方的碰撞区域，例如玩家的起始点。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Clear_Spawn",
+      "Text": "清除生成"
+    },
+    {
+      "Key": "MAP_FirstPerson_Clear_Spawn_TT",
+      "Text": "移除生成功能。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Status_Picking",
+      "Text": "在视口中单击以放置出生点。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Status_Picking_Wait",
+      "Text": "构建碰撞体。完成后，点击放置生成点。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Status_Wait_Build",
+      "Text": "碰撞效果仍在构建中。完成后再次点击。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Status_Nothing_Hit",
+      "Text": "在光标下方没有碰撞。点击玩家可以站立的地面。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Status_Nothing_Below",
+      "Text": "该点下方没有碰撞。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Walk_Header",
+      "Text": "行走"
+    },
+    {
+      "Key": "MAP_FirstPerson_Walk_Header_TT",
+      "Text": "从出生点开始在视口中行走，使用上一次的位置。相机随鼠标移动，保持在与玩家视线水平的位置。离开后恢复相机的位置。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Enter",
+      "Text": "进入第一人称模式"
+    },
+    {
+      "Key": "MAP_FirstPerson_Enter_TT",
+      "Text": "从出生点开始行走。视口会捕获鼠标，直到按下释放键。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Exit",
+      "Text": "退出第一人称模式"
+    },
+    {
+      "Key": "MAP_FirstPerson_Exit_TT",
+      "Text": "停止行走并恢复摄像机的位置。"
+    },
+    {
+      "Key": "MAP_FirstPerson_State_Walking",
+      "Text": "行走。按{0}释放鼠标。"
+    },
+    {
+      "Key": "MAP_FirstPerson_State_Paused",
+      "Text": "已暂停：玩家静止不动。在视口中单击以继续，或再次按 {0} 离开。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Status_Fell_Out",
+      "Text": "玩家从加载的碰撞区域掉落，并被返回到出生点。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Enter_Wait_Build",
+      "Text": "碰撞效果仍在构建中。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Enter_No_Spawn",
+      "Text": "先选择出生点。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Enter_Spawn_Not_Ready",
+      "Text": "玩家无法站在出生点。请选择其他位置。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Enter_No_Collision",
+      "Text": "没有可行走的碰撞区域。请先建造它。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Enter_No_Viewport",
+      "Text": "首先点击视口，这样工具就知道要进入哪个视口。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Controls_Header",
+      "Text": "控制"
+    },
+    {
+      "Key": "MAP_FirstPerson_Controls_Header_TT",
+      "Text": "在行走过程中使用的键位，设置在键绑定设置中。当鼠标被捕获时，编辑器的其他快捷键将被禁用。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Control_Move",
+      "Text": "移动：{0} {1} {2} {3}"
+    },
+    {
+      "Key": "MAP_FirstPerson_Control_Run",
+      "Text": "运行：按住 {0}"
+    },
+    {
+      "Key": "MAP_FirstPerson_Control_Jump",
+      "Text": "跳跃：{0}"
+    },
+    {
+      "Key": "MAP_FirstPerson_Control_Look",
+      "Text": "查看：移动鼠标"
+    },
+    {
+      "Key": "MAP_FirstPerson_Control_Noclip",
+      "Text": "穿墙（穿过墙壁，朝视线方向飞行；跳跃键上升）：{0}"
+    },
+    {
+      "Key": "MAP_FirstPerson_Control_Teleport",
+      "Text": "传送到准星位置：{0}"
+    },
+    {
+      "Key": "MAP_FirstPerson_Overlay_Noclip",
+      "Text": "Noclip（从{0}降落）"
+    },
+    {
+      "Key": "MAP_FirstPerson_Status_Rebuilt",
+      "Text": "由于加载或卸载了地图、编辑了碰撞效果或更改了选项，碰撞效果已被重建。你现在正在行走于新的碰撞区域上。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Status_Noclip_On",
+      "Text": "穿墙：穿过一切飞行。再次按穿墙键即可在当前位置落地。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Status_Noclip_Stuck",
+      "Text": "无法在此处降落：玩家在某种物体内部。飞向开阔地带，然后再次尝试。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Status_Teleport_Nothing",
+      "Text": "十字线下方没有可传送的目标。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Status_Teleport_No_Room",
+      "Text": "十字线所指的位置没有站立空间。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Control_Release",
+      "Text": "释放鼠标并暂停：{0}；再次按下离开"
+    },
+    {
+      "Key": "MAP_FirstPerson_Overlay_Walking",
+      "Text": "第一人称：{0} 以释放鼠标"
+    },
+    {
+      "Key": "MAP_FirstPerson_Overlay_Paused",
+      "Text": "第一人称暂停：点击恢复，{0}离开"
+    },
+    {
+      "Key": "MAP_FirstPerson_Display_Header",
+      "Text": "显示"
+    },
+    {
+      "Key": "MAP_FirstPerson_Display_Header_TT",
+      "Text": "行走时视口显示的内容，以及之后相机的最终位置。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Hide_Helpers",
+      "Text": "隐藏编辑器辅助对象"
+    },
+    {
+      "Key": "MAP_FirstPerson_Hide_Helpers_TT",
+      "Text": "在行走时，隐藏游戏未绘制的元素：碰撞、导航网格、区域、灯光、虚拟角色以及其他编辑器标记。当你离开时，这些元素会重新出现。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Crosshair",
+      "Text": "准星"
+    },
+    {
+      "Key": "MAP_FirstPerson_Crosshair_TT",
+      "Text": "行走时，在视口中心显示一个小十字标记。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Show_Surface",
+      "Text": "显示脚下表面"
+    },
+    {
+      "Key": "MAP_FirstPerson_Show_Surface_TT",
+      "Text": "行走时，显示玩家脚下碰撞材质的HitMtrlParam行（表面的声音和效果）及其属性（安全，滑动）。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Surface",
+      "Text": "表面：{0}"
+    },
+    {
+      "Key": "MAP_FirstPerson_Surface_Air",
+      "Text": "在空中"
+    },
+    {
+      "Key": "MAP_FirstPerson_Surface_Flying",
+      "Text": "飞行中"
+    },
+    {
+      "Key": "MAP_FirstPerson_Surface_None",
+      "Text": "没有材质（原始形状，或旧游戏的网格）"
+    },
+    {
+      "Key": "MAP_FirstPerson_Keep_Camera",
+      "Text": "将相机留在你走过的位置"
+    },
+    {
+      "Key": "MAP_FirstPerson_Keep_Camera_TT",
+      "Text": "离开时，保持摄像机在玩家的视线水平位置，而不是返回到行走前的位置。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Collision_Header",
+      "Text": "碰撞"
+    },
+    {
+      "Key": "MAP_FirstPerson_Collision_Header_TT",
+      "Text": "玩家行走所用的碰撞，由已加载地图构建：具有玩家命中过滤器（HitFilterID 8；DS2 中为 Map）的碰撞部件和资产碰撞。选择出生点时构建；加载或卸载地图、编辑碰撞或更改下方选项时会重新构建。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Building",
+      "Text": "建筑：{0} / {1}"
+    },
+    {
+      "Key": "MAP_FirstPerson_Build_Failed",
+      "Text": "碰撞无法构建。请查看日志以获取错误信息。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Not_Built",
+      "Text": "尚未构建。当你选择生成点时，它将被构建。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Built_Map",
+      "Text": "{0} 个地图：{1} 个碰撞部件，{2} 个三角形。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Built_Map_Filtered",
+      "Text": "{0}个碰撞部件未被使用：它们不是玩家的（HitFilterID不同于{1}）。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Built_Map_Other",
+      "Text": "{0} 部分使用其他层，因为它们没有这个层；{1} 没有碰撞。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Built_Assets",
+      "Text": "资源：{0}个{1}模型，{2}个三角形。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Built_Cost",
+      "Text": "{0} MB，构建耗时 {1} 秒。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Built_Errors",
+      "Text": "{0} 个文件无法读取。请查看日志。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Out_Of_Date",
+      "Text": "过时：下次选择生成点或点击构建时重新构建。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Build",
+      "Text": "构建"
+    },
+    {
+      "Key": "MAP_FirstPerson_Build_TT",
+      "Text": "立即重建已加载地图的碰撞。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Layer_Header",
+      "Text": "碰撞层"
+    },
+    {
+      "Key": "MAP_FirstPerson_Layer_Header_TT",
+      "Text": "玩家与哪个地图的碰撞发生了碰撞。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Layer_TT",
+      "Text": "较低的碰撞度是两者中较为粗糙的，但构建速度更快。较高的碰撞度则更为详细，但在遗留地牢中，它可能会使用十倍的三角形，并占用数百MB的内存。没有选择该层的部分会使用其他层。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Fall_Protection",
+      "Text": "坠落保护"
+    },
+    {
+      "Key": "MAP_FirstPerson_Fall_Protection_TT",
+      "Text": "也与边缘处的坠落防护墙碰撞。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Assets",
+      "Text": "资源碰撞"
+    },
+    {
+      "Key": "MAP_FirstPerson_Assets_TT",
+      "Text": "也与资产和物体的碰撞发生冲突。许多地图主要是用资产构建的，因此关闭此功能后，几乎没有什么东西可以站立。你会穿过没有自身碰撞机制的易碎物体。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Dummy_Assets",
+      "Text": "虚拟资源"
+    },
+    {
+      "Key": "MAP_FirstPerson_Dummy_Assets_TT",
+      "Text": "也与虚拟资产发生碰撞，这些虚拟资产是过场动画的替代物，在游戏中没有碰撞效果。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Player_Header",
+      "Text": "玩家"
+    },
+    {
+      "Key": "MAP_FirstPerson_Player_Header_TT",
+      "Text": "玩家的体型以及他们可以站立的斜坡。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Eye_Height_Format",
+      "Text": "眼睛高度：%.2f 米"
+    },
+    {
+      "Key": "MAP_FirstPerson_Eye_Height_TT",
+      "Text": "相机距离脚部的高度。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Height_Format",
+      "Text": "高度：%.2f m"
+    },
+    {
+      "Key": "MAP_FirstPerson_Height_TT",
+      "Text": "玩家胶囊的高度。它始终高于眼睛高度。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Radius_Format",
+      "Text": "半径：%.2f 米"
+    },
+    {
+      "Key": "MAP_FirstPerson_Radius_TT",
+      "Text": "玩家胶囊的半径，决定了他们可以靠近墙壁的距离。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Max_Slope_Format",
+      "Text": "可行走坡度：%.0f 度"
+    },
+    {
+      "Key": "MAP_FirstPerson_Max_Slope_TT",
+      "Text": "玩家能够站立的最陡峭的地面角度，以度数表示。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Movement_Header",
+      "Text": "移动"
+    },
+    {
+      "Key": "MAP_FirstPerson_Movement_Header_TT",
+      "Text": "玩家行走和奔跑的速度，跳跃的高度，以及他们不跳跃时攀爬的台阶。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Walk_Speed_Format",
+      "Text": "行走速度：%.1f m/s"
+    },
+    {
+      "Key": "MAP_FirstPerson_Walk_Speed_TT",
+      "Text": "玩家行走的速度。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Run_Speed_Format",
+      "Text": "运行速度：%.1f 米/秒"
+    },
+    {
+      "Key": "MAP_FirstPerson_Run_Speed_TT",
+      "Text": "玩家跑步时的移动速度。它永远不会比步行慢。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Jump_Height_Format",
+      "Text": "跳跃高度：%.2f m"
+    },
+    {
+      "Key": "MAP_FirstPerson_Jump_Height_TT",
+      "Text": "玩家跳跃时双脚上升的高度。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Gravity_Format",
+      "Text": "重力：%.1f 米/秒²"
+    },
+    {
+      "Key": "MAP_FirstPerson_Gravity_TT",
+      "Text": "玩家下落的速度有多快。高于真实重力（9.8）的数值会让跳跃感觉更快，就像在游戏中一样。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Step_Height_Format",
+      "Text": "台阶高度：%.2f m"
+    },
+    {
+      "Key": "MAP_FirstPerson_Step_Height_TT",
+      "Text": "玩家无需跳跃即可达到的最高台阶或路缘。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Slide_Not_Standable",
+      "Text": "滑动表面无法站立"
+    },
+    {
+      "Key": "MAP_FirstPerson_Slide_Not_Standable_TT",
+      "Text": "将具有滑动属性的碰撞材质（Slide1, Slide2）的地面视为过于陡峭而无法站立，因此玩家会滑落。游戏如何处理滑动表面尚未确认；可以关闭此选项以能够站在上面。"
+    },
+    {
+      "Key": "MAP_FirstPerson_Player_Reset",
+      "Text": "重置玩家"
+    },
+    {
+      "Key": "MAP_FirstPerson_Player_Reset_TT",
+      "Text": "将玩家的体型、可行走的斜坡以及移动方式重置为默认设置。"
+    }
+  ]
+}

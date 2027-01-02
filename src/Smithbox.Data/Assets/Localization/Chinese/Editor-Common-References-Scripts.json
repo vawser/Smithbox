@@ -1,0 +1,17 @@
+{
+  "Entries": [
+    { "Key": "REF_SCR_Role_Cutscene", "Text": "过场动画" },
+    { "Key": "REF_SCR_Role_Cutscene_Plural", "Text": "过场动画" },
+    { "Key": "REF_SCR_Role_Cutscene_None", "Text": "无过场动画" },
+    { "Key": "REF_SCR_Role_Cutscene_Id", "Text": "过场动画 {0}" },
+    { "Key": "REF_SCR_Source_Emevd", "Text": "事件脚本" },
+    { "Key": "REF_SCR_Usage_Emevd_Location", "Text": "{0}，事件 {1}，第 {2} 行" },
+    { "Key": "REF_SCR_Usage_Emevd_Detail", "Text": "{0} · {1}" },
+    { "Key": "REF_SCR_Usage_Emevd_Detail_Passed", "Text": "{0} · {1}，传递给事件 {2}（{3} · {4}）" },
+    { "Key": "REF_SCR_Source_Esd", "Text": "对话脚本" },
+    { "Key": "REF_SCR_Usage_Esd_Location", "Text": "{0} / {1}，状态机 {2}，状态 {3}" },
+    { "Key": "REF_SCR_Usage_Esd_Detail", "Text": "{0} · {1}" },
+    { "Key": "REF_SCR_Source_Lua", "Text": "AI 脚本" },
+    { "Key": "REF_SCR_Usage_Lua_Location", "Text": "{0} / {1}，第 {2} 行" }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "Entries": [
+    { "Key": "RVP_Window_Created", "Text": "已为 ImGui 视口 {0} 创建系统窗口，位置 ({1}, {2})，大小 {3} x {4}，标志 {5}。" },
+    { "Key": "RVP_Window_Destroyed", "Text": "已关闭 ImGui 视口 {0} 的系统窗口。" },
+    { "Key": "RVP_Swapchain_Failed", "Text": "无法为 ImGui 视口 {0} 的系统窗口创建交换链：该窗口将保持空白。" },
+    { "Key": "RVP_Callback_Failed", "Text": "多视口后端在 {0} 中失败。" }
+  ]
+}

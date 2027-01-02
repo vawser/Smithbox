@@ -1,0 +1,93 @@
+{
+  "Param": "ENV_OBJ_LOT_PARAM_ST",
+  "Type": "ENV_OBJ_LOT_PARAM_ST",
+  "Name": "ENV_OBJ_LOT_PARAM_ST",
+  "Description": "用于世界地图图块的随机环境资源。行ID是图块的地图ID的数字形式（m60_08_10_02 → 60081002）；没有行的图块使用包含它的较大图块的行（最多到_02图块）。靠近玩家的环境生成器根据权重从行中选择一个资源，并以随机旋转将其放置在地面上。",
+  "Fields": [
+    {
+      "Field": "AssetId_0",
+      "Name": "资产 ID [0]",
+      "Description": "当选择槽位0时创建资产模型（AssetEnvironmentGeometryParam行，AEG095_002 → 95002）。-1：当选择此槽位时不会创建任何内容。"
+    },
+    {
+      "Field": "AssetId_1",
+      "Name": "资产ID [1]",
+      "Description": "当选择槽1时创建资产模型（AssetEnvironmentGeometryParam行，AEG095_002 → 95002）。-1：当选择此槽时不会创建任何内容。"
+    },
+    {
+      "Field": "AssetId_2",
+      "Name": "资产ID [2]",
+      "Description": "当选择2号槽时创建资产模型（AssetEnvironmentGeometryParam行，AEG095_002 → 95002）。-1：当选择此槽时不会创建任何内容。"
+    },
+    {
+      "Field": "AssetId_3",
+      "Name": "资产ID [3]",
+      "Description": "当选择第3个插槽时创建资产模型（AssetEnvironmentGeometryParam行，AEG095_002 → 95002）。-1：当选择此插槽时不会创建任何内容。"
+    },
+    {
+      "Field": "AssetId_4",
+      "Name": "资产ID [4]",
+      "Description": "当选择第4个插槽时创建资产模型（AssetEnvironmentGeometryParam行，AEG095_002 → 95002）。-1：当选择此插槽时不会创建任何内容。"
+    },
+    {
+      "Field": "AssetId_5",
+      "Name": "资产ID [5]",
+      "Description": "当选择第5个插槽时创建资产模型（AssetEnvironmentGeometryParam行，AEG095_002 → 95002）。-1：当选择此插槽时不会创建任何内容。"
+    },
+    {
+      "Field": "AssetId_6",
+      "Name": "资产ID [6]",
+      "Description": "当选择第6个插槽时创建资产模型（AssetEnvironmentGeometryParam行，AEG095_002 → 95002）。-1：当选择此插槽时不会创建任何内容。"
+    },
+    {
+      "Field": "AssetId_7",
+      "Name": "资产ID [7]",
+      "Description": "当选择第7个插槽时创建资产模型（AssetEnvironmentGeometryParam行，AEG095_002 → 95002）。-1：当选择此插槽时不会创建任何内容。"
+    },
+    {
+      "Field": "CreateWeight_0",
+      "Name": "创建权重 [0]",
+      "Description": "槽位0的随机权重，相对于其他槽位（随机权重 = 权重 / 所有权重之和）。0：从未被选中；权重均为0的行不会产生任何效果。"
+    },
+    {
+      "Field": "CreateWeight_1",
+      "Name": "创建权重 [1]",
+      "Description": "槽1的随机权重，相对于其他槽位（随机权重 = 权重 / 所有权重之和）。0：从未被选中。"
+    },
+    {
+      "Field": "CreateWeight_2",
+      "Name": "创建权重 [2]",
+      "Description": "槽位2的随机权重，相对于其他槽位（随机权重 = 权重 / 所有权重之和）。0：从未被选中。"
+    },
+    {
+      "Field": "CreateWeight_3",
+      "Name": "创建权重 [3]",
+      "Description": "第3个插槽的随机权重，相对于其他插槽（随机权重 = 权重 / 所有权重之和）。0：从未被选中。"
+    },
+    {
+      "Field": "CreateWeight_4",
+      "Name": "创建权重 [4]",
+      "Description": "第4个插槽的随机权重，相对于其他插槽（随机权重 = 权重 / 所有权重之和）。0：从未被选中。"
+    },
+    {
+      "Field": "CreateWeight_5",
+      "Name": "创建权重 [5]",
+      "Description": "第5个插槽的随机权重，相对于其他插槽（随机权重 = 权重 / 所有权重之和）。0：从未被选中。"
+    },
+    {
+      "Field": "CreateWeight_6",
+      "Name": "创建权重 [6]",
+      "Description": "第6个插槽的随机权重，相对于其他插槽（随机权重 = 权重 / 所有权重之和）。0：从未被选中。"
+    },
+    {
+      "Field": "CreateWeight_7",
+      "Name": "创建权重 [7]",
+      "Description": "第7个插槽的随机权重，相对于其他插槽（随机权重 = 权重 / 所有权重之和）。0：从未被选中。"
+    },
+    {
+      "Field": "Reserve_0",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

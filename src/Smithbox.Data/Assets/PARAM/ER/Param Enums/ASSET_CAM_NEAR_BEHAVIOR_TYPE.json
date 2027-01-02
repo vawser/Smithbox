@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ASSET_CAM_NEAR_BEHAVIOR_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "资产相机近距离行为类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Never disappear"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "永不消失"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Assets (higher than Player)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "资产（高于玩家）"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Assets (lower than Player)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "资产（低于玩家）"
         }
       ]
     }

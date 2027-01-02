@@ -1,0 +1,104 @@
+{
+  "Entries": [
+    {
+      "Key": "TEXT_Data_FMG_Descriptor_Setup_PASS",
+      "Text": "设置FMG描述符数据。"
+    },
+    {
+      "Key": "TEXT_Data_FMG_Descriptor_Setup_FAIL",
+      "Text": "未能设置FMG描述符数据。"
+    },
+    {
+      "Key": "TEXT_Data_Incremental_Templates_Setup_PASS",
+      "Text": "设置增量模板。"
+    },
+    {
+      "Key": "TEXT_Data_Incremental_Templates_Setup_FAIL",
+      "Text": "设置增量模板失败。"
+    },
+    {
+      "Key": "TEXT_Data_Primary_Bank_Setup_PASS",
+      "Text": "设置主库。"
+    },
+    {
+      "Key": "TEXT_Data_Primary_Bank_Setup_FAIL",
+      "Text": "设置主库失败。"
+    },
+    {
+      "Key": "TEXT_Data_Vanilla_Bank_Setup_PASS",
+      "Text": "已设置原版库。"
+    },
+    {
+      "Key": "TEXT_Data_Vanilla_Bank_Setup_FAIL",
+      "Text": "设置原版库失败。"
+    },
+    {
+      "Key": "TEXT_Data_Aux_Bank_Setup_PASS",
+      "Text": "设置 {0} 的辅助银行。"
+    },
+    {
+      "Key": "TEXT_Data_Aux_Bank_Setup_FAIL",
+      "Text": "未能为 {0} 设置辅助银行。"
+    },
+    {
+      "Key": "TEXT_Data_Deserialize_Incremental_Template_FAIL",
+      "Text": "无法读取增量模板：{0}"
+    },
+    {
+      "Key": "TEXT_Data_Other_Languages_Preloaded",
+      "Text": "已在后台加载 {0} 个其他语言文件的文本。"
+    },
+    {
+      "Key": "TEXT_Data_Incremental_Template_Folder_Missing",
+      "Text": "增量模板文件夹未找到，因此没有模板可用：{0}"
+    },
+    {
+      "Key": "TEXT_Data_Read_Incremental_Template_FAIL",
+      "Text": "无法读取增量模板：{0}"
+    },
+    {
+      "Key": "TEXT_Data_Deserialize_FMG_Descriptors_FAIL",
+      "Text": "读取 FMG 描述符注册表失败：{0}"
+    },
+    {
+      "Key": "TEXT_Data_Read_FMG_Descriptors_FAIL",
+      "Text": "读取 FMG 描述符注册表失败：{0}"
+    },
+    {
+      "Key": "TEXT_Data_Load_FMG_Container_FAIL",
+      "Text": "无法加载 FMG 容器：{0} 位于 {1}，用于 {2}"
+    },
+    {
+      "Key": "TEXT_Data_Find_FMG_Container_FAIL",
+      "Text": "无法找到 FMG 容器：{0}，用于 {1}"
+    },
+    {
+      "Key": "TEXT_Data_Load_FMG_Wrapper_FAIL",
+      "Text": "无法加载FMG包装器。"
+    },
+    {
+      "Key": "TEXT_Data_Find_FMG_Wrapper_FAIL",
+      "Text": "未能找到FMG包装文件：{0}"
+    },
+    {
+      "Key": "TEXT_Data_Load_FMG_FAIL",
+      "Text": "无法加载 FMG：{0} 位于 {1}，用于 {2}"
+    },
+    {
+      "Key": "TEXT_Data_Read_File_VFS_FAIL",
+      "Text": "无法从 VFS 读取 {0}，用于 {1}。"
+    },
+    {
+      "Key": "TEXT_Data_Find_File_VFS_FAIL",
+      "Text": "在VFS中未能找到{0}用于{1}。"
+    },
+    {
+      "Key": "TEXT_Data_Write_File_FAIL",
+      "Text": "无法将 {0} 写入为文件，用于 {1}。"
+    },
+    {
+      "Key": "TEXT_Data_Write_FMG_FAIL",
+      "Text": "无法写入 FMG 文件：{0}，用于 {1}。"
+    }
+  ]
+}

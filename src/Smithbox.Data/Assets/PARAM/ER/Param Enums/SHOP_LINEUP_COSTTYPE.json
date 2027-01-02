@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "SHOP_LINEUP_COSTTYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "商店阵容费用类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Runes"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "卢恩"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Dragon Heart (Goods 10060)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "龙心（道具10060）"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Starlight Shard (Goods 1290)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "星光碎片（道具1290）"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Unknown (Goods 22000)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知（道具22000）"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Lost Ashes of War (Goods 10070)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "失落的战灰（道具10070）"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Heart of Bayle (Goods 2008011)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "贝勒的心脏 (道具 2008011)"
         }
       ]
     }

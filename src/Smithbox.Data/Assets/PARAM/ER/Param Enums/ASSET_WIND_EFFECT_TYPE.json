@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ASSET_WIND_EFFECT_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "资产风效果类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Disabled"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "禁用"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Enabled"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "启用"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Valid (Individual Judgment)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "有效（单独判定）"
         }
       ]
     }

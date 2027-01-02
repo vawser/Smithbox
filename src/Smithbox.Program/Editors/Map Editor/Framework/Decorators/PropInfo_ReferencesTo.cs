@@ -2,6 +2,7 @@
 using StudioCore.Application;
 using StudioCore.Editors.Common;
 using StudioCore.Editors.Viewport;
+using StudioCore.Interface;
 using System.Collections.Generic;
 using System.Numerics;
 using Veldrid.Utilities;
@@ -117,7 +118,7 @@ public static class PropInfo_ReferencesTo
                         MapContainer map = view.Selection.GetMapContainerFromMapID(mapid);
                         if (map == null)
                         {
-                            if (ImGui.Selectable("Load Map"))
+                            if (ImGui.Selectable(LOC.Get("MAP_List_Load_Map")))
                             {
                                 view.Universe.LoadMap(mapid, true);
                             }

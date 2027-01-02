@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "DECAL_PARAM_DIR_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "贴花参数方向类型"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Spawn Point"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "生成点"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Uses the spawn point orientation."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "使用生成点方向。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "World Axes at Spawn Point"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "生成点处的世界坐标轴"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Uses world axes at the spawn point position."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在生成点位置使用世界轴。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Attacker Facing (Hit Decals)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "攻击者面对（击中贴花）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Uses the attacker orientation for hit decals; the spawn point for other sources."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "使用攻击者的朝向来设置命中贴纸；其他来源的生成点。"
         }
       ]
     },
@@ -58,12 +86,20 @@
         {
           "Language": "English",
           "Text": "Hit Character Facing"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "击中面向的角色"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Uses the hit character orientation for hit decals. No retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "使用命中角色方向来绘制命中贴图。无原版使用。"
         }
       ]
     }

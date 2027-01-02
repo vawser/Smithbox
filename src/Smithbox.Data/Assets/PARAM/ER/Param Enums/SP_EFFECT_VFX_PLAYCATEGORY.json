@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "SP_EFFECT_VFX_PLAYCATEGORY"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "特殊效果特效播放类别"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None (Always Plays)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无（始终播放）"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Category 1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类别1"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Category 2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类别2"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Category 3"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类别3"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Category 4"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类别4"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Category 5"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类别5"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Category 6"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类别6"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Category 7"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类别7"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Category 8"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类别8"
         }
       ]
     }

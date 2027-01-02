@@ -1,0 +1,236 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_SaveCheck_Window_Title",
+      "Text": "模型保存检查"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Hint",
+      "Text": "在即将写入的模型中发现问题。点击一个对象进行选择，修复列出的问题，然后再次检查。错误会导致保存失败或写入游戏无法使用的模型；警告会被保存，但可能是错误；备注适用于那些原版模型也有的情况。"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Summary_Header",
+      "Text": "摘要"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Summary_Header_TT",
+      "Text": "最后检查发现了什么。"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Summary",
+      "Text": "{3} 个模型中有 {0} 个错误、{1} 个警告和 {2} 条说明。"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Summary_None",
+      "Text": "在检查的{0}模型中未找到问题。"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Summary_Can_Save",
+      "Text": "这里没有任何东西会阻止保存。"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Actions_Header_TT",
+      "Text": "再次检查相同的模型，保存或关闭此窗口。"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Check_Again",
+      "Text": "再次检查"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Check_Again_TT",
+      "Text": "在解决了一些问题之后，再次对相同的模型进行检查。"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Save",
+      "Text": "保存"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Save_TT",
+      "Text": "运行被停止的存档。"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Save_Anyway",
+      "Text": "无论如何保存"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Save_Anyway_TT",
+      "Text": "不进行检查，继续执行已停止的保存。无法写入的模型仍会保存失败，日志会说明原因。"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Close",
+      "Text": "关闭"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Close_TT",
+      "Text": "关闭此窗口而不保存。"
+    },
+    {
+      "Key": "MODEL_SaveCheck_List_Header",
+      "Text": "问题"
+    },
+    {
+      "Key": "MODEL_SaveCheck_List_Header_TT",
+      "Text": "首先显示错误，然后按模型显示警告和备注。"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Show_Warnings",
+      "Text": "显示警告"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Show_Warnings_TT",
+      "Text": "列出警告以及错误。"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Show_Info",
+      "Text": "显示注释"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Show_Info_TT",
+      "Text": "同时列出注释：那些原版模型也会做的事情，例如共享参考ID的虚拟对象。注释不会停止保存。"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Column_Severity",
+      "Text": "严重程度"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Column_Model",
+      "Text": "模型"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Column_Object",
+      "Text": "对象"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Column_Problem",
+      "Text": "问题"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Severity_Error",
+      "Text": "错误"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Severity_Warning",
+      "Text": "警告"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Severity_Info",
+      "Text": "注意"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Select_TT",
+      "Text": "选中并聚焦该对象。"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Not_Loaded_TT",
+      "Text": "加载模型（或再次检查）以选择此对象。自检查以来它可能被删除了。"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Object_Mesh",
+      "Text": "网格 {0}"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Object_Node",
+      "Text": "节点 {0}：{1}"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Object_Dummy",
+      "Text": "虚拟点 {0} [{1}]"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Object_Skeleton_Set",
+      "Text": "骨架集"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Object_Model",
+      "Text": "模型"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Issue_Material",
+      "Text": "{0} 是 {1}，但模型有 {2} 种材质"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Issue_Node",
+      "Text": "{0} 为 {1}，但模型只有 {2} 个节点"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Issue_Node_Many",
+      "Text": "{0} 在 {3} 节点之后有 {1} 个条目，第一个是 {2}"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Issue_Layout",
+      "Text": "{0} 是 {1}，但模型有 {2} 个缓冲布局"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Issue_Vertex_Bone_Table",
+      "Text": "{0}个顶点指的是骨骼槽{1}，但网格的骨骼表中却有{2}个条目"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Issue_Vertex_Node",
+      "Text": "{0} 个顶点引用了骨骼 {1}，但模型只有 {2} 个节点"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Issue_Face_Index",
+      "Text": "{0} 在 {3} 个顶点之后有 {1} 个索引，第一个是 {2}"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Issue_Vertex_Buffer_Missing",
+      "Text": "该网格有{0}个顶点，但没有顶点缓冲来写入它们"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Issue_Parent_Loop",
+      "Text": "根据ParentIndex {0}中的父节点，可以返回到这个节点"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Issue_Sibling_Chain",
+      "Text": "{0}（{1}）与节点的 ParentIndex 值不一致"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Issue_Missing_Skeleton_Set",
+      "Text": "版本 {0} 模型必须包含骨架，但这个模型没有，因此保存失败"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Issue_Skeleton_Link",
+      "Text": "{0} 是 {1}，但那个骨架有 {2} 根骨头"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Issue_Flver0_Limit",
+      "Text": "{0} 是 {1}，但《恶魔之魂》的模型最多只能容纳 {2}"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Issue_Duplicate_Dummy_ID",
+      "Text": "引用 ID {0} 也被虚拟点 {1} 使用"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Log_Stopped",
+      "Text": "未保存任何内容：保存检查发现了{0}个错误和{1}个警告。请查看模型保存检查窗口。"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Menu_Enabled",
+      "Text": "保存前检查模型"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Menu_Enabled_TT",
+      "Text": "在保存或全部保存之前，检查模型中的索引是否超出范围、顶点骨骼、节点链接、骨架集以及Demon's Souls的限制。错误会停止保存并打开模型保存检查窗口。自动保存未选中。"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Menu_Stop_On_Warnings",
+      "Text": "遇到警告时停止"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Menu_Stop_On_Warnings_TT",
+      "Text": "在警告时也停止保存，而不仅仅是错误时。"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Menu_Check_Now",
+      "Text": "立即检查模型"
+    },
+    {
+      "Key": "MODEL_SaveCheck_Menu_Check_Now_TT",
+      "Text": "检查已加载的模型，并在模型保存检查窗口中显示结果，无需保存。"
+    }
+  ]
+}

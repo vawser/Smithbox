@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "SP_EFFECT_THROW_CONDITION_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "特殊效果投掷条件类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Forbidden"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "禁止"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Parry"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "招架"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Unknown"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Fall"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "坠落"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Hornet Ring"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "黄蜂戒指"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Lifedrain"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "生命吸取"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Unknown"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Unknown"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知"
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "Unknown"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知"
         }
       ]
     },
@@ -103,6 +147,10 @@
         {
           "Language": "English",
           "Text": "Riposte (Parried)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "致命一击 (弹反)"
         }
       ]
     },
@@ -112,6 +160,10 @@
         {
           "Language": "English",
           "Text": "Unknown"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知"
         }
       ]
     },
@@ -121,6 +173,10 @@
         {
           "Language": "English",
           "Text": "Fallen Off Mount"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "从山上坠落"
         }
       ]
     },
@@ -130,6 +186,10 @@
         {
           "Language": "English",
           "Text": "Special Backstab"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "特殊背刺"
         }
       ]
     },
@@ -139,6 +199,10 @@
         {
           "Language": "English",
           "Text": "Asleep"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "睡着了"
         }
       ]
     },
@@ -148,6 +212,10 @@
         {
           "Language": "English",
           "Text": "Stance Broken"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "架势崩溃"
         }
       ]
     }

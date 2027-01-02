@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ATKPARAM_SFX_ATK_POW"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "攻击参数特效攻击强度"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Normal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "普通"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Small"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "小型"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Large"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Special 1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "特殊1"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Special 2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "特别版2"
         }
       ]
     }

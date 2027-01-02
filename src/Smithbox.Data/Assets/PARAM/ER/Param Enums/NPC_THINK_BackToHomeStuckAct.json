@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "NPC_THINK_BackToHomeStuckAct"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "NPC思考_返回家园卡住动作"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Walk Back"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "步行返回"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Fade and Warp Home"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "淡入淡出返回主页"
         }
       ]
     }

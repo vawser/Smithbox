@@ -1,0 +1,53 @@
+{
+  "Param": "MAP_NAME_TEX_PARAM_ST",
+  "Type": "MAP_NAME_TEX_PARAM_ST",
+  "Name": "MAP_NAME_TEX_PARAM_ST",
+  "Description": "游戏中的世界地图名称区域（m60；m61使用MapNameTexParam_m61）。游戏读取玩家所在位置1024米 tiles的地图信息纹理（256 × 256像素，每个像素4米，北向上）：玩家下方的像素的绿色通道是行ID（0–255）。如果该值为空，则表示没有名称。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "srcR",
+      "Name": "源图像颜色：红色",
+      "Description": "在绘制的源地图图像中，该区域的颜色为红色。只有转换工具使用它：游戏读取转换后的纹理，其像素中包含行ID。游戏中似乎未使用。"
+    },
+    {
+      "Field": "srcG",
+      "Name": "源图像颜色：绿色",
+      "Description": "在绘制的源地图图像中，该区域的颜色为绿色。只有转换工具使用它：游戏读取转换后的纹理，其像素中包含行ID。游戏中似乎未使用。"
+    },
+    {
+      "Field": "srcB",
+      "Name": "源图像颜色：蓝色",
+      "Description": "在绘制的源地图图像中，该区域的颜色为蓝色。只有转换工具使用它：游戏读取转换后的纹理，其像素中包含行ID。游戏中似乎未使用。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "mapNameId",
+      "Name": "地点名称ID",
+      "Description": "该区域的地名文本，由地名横幅显示；该文本是绝对值，符号选择取决于横幅出现时的情况。负数：每当玩家从名称不同的区域进入时都会显示。正数：仅当自上次重置以来没有显示地名横幅时显示，因此从有名称的邻近区域进入时不会显示任何内容（大多数地区原版使用两种符号）。0：无名称。同时也是默认存档位置名称（MapPieceTexParam）。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

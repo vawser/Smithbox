@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "RUNTIME_BONE_CONTROL_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "运行时骨骼控制类型"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Halfway Blend"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "中途混合"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The apply bone is set halfway between Target 1 and Target 2."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "应用骨骼位于目标1和目标2之间的一半位置。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Orient from Target 1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "从目标1方向定位"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Re-orients the apply bone from its own and Target 1 transforms; Target 2 unused."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "重新定位应用骨骼来自自身，目标1发生转换；目标2未使用。"
         }
       ]
     }

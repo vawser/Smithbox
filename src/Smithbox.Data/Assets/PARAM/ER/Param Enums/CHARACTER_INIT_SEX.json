@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "CHARACTER_INIT_SEX"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "角色初始化性别"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Body Type B"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "体型B"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Body Type A"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "体型 A"
         }
       ]
     }

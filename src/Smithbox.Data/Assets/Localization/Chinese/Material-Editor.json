@@ -1,0 +1,48 @@
+{
+  "Entries": [
+    {
+      "Key": "MAT_Editor_Stub",
+      "Text": "材质编辑器"
+    },
+    {
+      "Key": "MAT_View_Toggle_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "MAT_View_Toggle_Live_Preview",
+      "Text": "实时预览"
+    },
+    {
+      "Key": "MAT_View_Toggle_Live_Preview_TT",
+      "Text": "在编辑后不久重新加载使用材质的模型，以便模型和地图编辑器的视口显示变化。如果关闭此选项，则会在保存时重新加载。尚未在模型编辑器中进行保存的模型将保持不变。"
+    },
+    {
+      "Key": "MAT_Preview_Refreshed",
+      "Text": "使用 {1} 个已编辑材质重新加载了 {0} 个模型。"
+    },
+    {
+      "Key": "MAT_Texture_Loaded_TT",
+      "Text": "{0}\n加载自 {1}。右键点击在纹理编辑器中打开。"
+    },
+    {
+      "Key": "MAT_Texture_Not_Loaded_TT",
+      "Text": "{0} 未在任何视口中加载，因此无法在此处预览。右键点击→扫描纹理以查找其所在文件，或者打开使用该文件的模型。"
+    },
+    {
+      "Key": "MAT_Texture_Open_In_Viewer",
+      "Text": "在纹理编辑器中打开"
+    },
+    {
+      "Key": "MAT_Texture_Copy_Name",
+      "Text": "复制贴图名称"
+    },
+    {
+      "Key": "MAT_Save_Entry",
+      "Text": "已在 {1} 中保存 {0}。"
+    },
+    {
+      "Key": "MAT_Failed_Save_Entry",
+      "Text": "无法在 {1} 中保存 {0}。"
+    }
+  ]
+}

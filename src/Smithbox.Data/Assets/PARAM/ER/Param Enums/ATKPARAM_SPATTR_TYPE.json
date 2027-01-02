@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "Special Attribute"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "特殊属性"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Default (No Element)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "默认（无元素）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "No element: the hit plays no element body effect and sets no damage element for animations. On a bullet this overrides the weapon or buff element with none, since only 254 means \"don't override\"."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "没有元素：该命中事件不触发任何元素身体效果，也不为动画设置任何伤害元素。对于子弹，这会覆盖武器或增益元素，使其没有任何效果，因为只有254表示“不要覆盖”。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Magic"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "魔力"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Magic. A hit that deals magic damage plays the magic body effect (SFX 2003000 + size) on the victim, and ends the victim's effects with Delete Criteria Damage 8."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "魔法。一个造成伤害的攻击会触发魔法身体效果（音效2003000 + 大小），并对目标施加效果，并以删除标准伤害8结束目标的效果。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Fire"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "火"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Fire. A hit that deals fire damage plays the burn body effect (SFX 2001000 + size, +10 for corpse burn type). It also ignites oil (state 252, SFX 4000), thaws frostbite (applies SpEffect 5247), ends effects with Delete Criteria Damage 9 (oil, frost build-up), and drives HKS fire damage and death animations."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "火焰。造成火焰伤害的攻击会触发燃烧身体的效果（声音效果2001000 + 大小，尸体燃烧类型加10）。它还会点燃油（状态252，声音效果4000），融化冻伤（应用SpEffect 5247），结束带有删除标准伤害9的效果（油、霜冻堆积），并引发HKS的火焰伤害和死亡动画。"
         }
       ]
     },
@@ -58,12 +86,20 @@
         {
           "Language": "English",
           "Text": "Lightning"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "雷"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Lightning. A hit that deals lightning damage plays the lightning body effect (SFX 2002000 + size), and ends the victim's effects with Delete Criteria Damage 10."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "闪电。造成闪电伤害的攻击会触发闪电身体效果（音效2002000 + 大小），并以删除标准伤害10结束受害者的效果。"
         }
       ]
     },
@@ -73,12 +109,20 @@
         {
           "Language": "English",
           "Text": "Holy"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "圣"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Holy (DAMAGE_ELEMENT_DARK in HKS). A hit that deals holy damage plays the holy body effect (SFX 2004000 + size), and ends the victim's effects with Delete Criteria Damage 11."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "神圣（HKS中DAMAGE_ELEMENT_DARK）。造成神圣伤害的伤害会触发神圣身体效果（SFX 2004000 + 大小），并以删除标准伤害11结束受害者的效果。"
         }
       ]
     },
@@ -88,12 +132,20 @@
         {
           "Language": "English",
           "Text": "Poison"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "中毒"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Poison. A hit that builds up poison plays the poison body effect (SFX 2005000 + size). On a poison effect (state info 2) that deals HP damage, the tick sets the damage element, so dying to it uses the poison death animation."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "毒药。一种会积累毒药的攻击会触发毒药身体效果（音效2005000 + 大小）。在一种造成生命值伤害的毒药效果（状态信息2）上，tick会设定伤害元素，因此死亡时会使用毒药死亡动画。"
         }
       ]
     },
@@ -103,12 +155,20 @@
         {
           "Language": "English",
           "Text": "Scarlet Rot"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "猩红腐败"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Scarlet rot (DAMAGE_ELEMENT_BLIGHT in HKS). A hit that builds up rot plays the rot body effect (SFX 2006000 + size). On a rot effect (state info 5) that deals HP damage, the tick sets the damage element, so dying to it uses the poison death animation."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "猩红腐烂（HKS中的伤害元素病）。一种会引发腐烂的攻击会触发腐烂身体效果（音效2006000 + 大小）。在一种会造成生命值伤害的腐烂效果（状态信息5）上，该伤害元素会被设定，因此死亡时会使用毒药死亡动画。"
         }
       ]
     },
@@ -118,12 +178,20 @@
         {
           "Language": "English",
           "Text": "Blood Loss"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "失血量"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Blood loss. A hit that builds up bleed plays the blood body effect (SFX 2007000 + size). On a blood loss effect (state info 6) that deals HP damage, the tick sets the damage element."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "失血。累积的伤害效果会触发血液体效果（音效2007000 + 大小）。在造成生命值伤害的血失血效果（状态信息6）上，该 tick 会设定伤害元素。"
         }
       ]
     },
@@ -133,12 +201,20 @@
         {
           "Language": "English",
           "Text": "Frostbite"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "冻伤"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Frostbite. A hit that builds up frost plays the frost body effect (SFX 2008000 + size). On a frostbite effect (state info 260) that deals HP damage, the tick sets the damage element."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "霜冻。一种会积累霜冻的打击会触发霜冻身体效果（音效2008000 + 大小）。在一种造成生命值伤害的霜冻效果上（状态信息260），该 tick会设定伤害元素。"
         }
       ]
     },
@@ -148,12 +224,20 @@
         {
           "Language": "English",
           "Text": "Sleep"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "睡眠"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Sleep. A hit that builds up sleep plays the sleep body effect (SFX 2009000 + size). On a sleep effect (state info 436) that deals HP damage, the tick sets the damage element."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "睡眠。一个能积累睡眠的打击会触发睡眠身体效果（音效2009000 + 大小）。在一种能造成生命值伤害的睡眠效果（状态信息436）上，这个tick会设定伤害元素。"
         }
       ]
     },
@@ -163,12 +247,20 @@
         {
           "Language": "English",
           "Text": "Madness"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "发狂"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Madness. A hit that builds up madness plays the madness body effect (SFX 2010000 + size). On a madness effect (state info 437) that deals HP damage, the tick sets the damage element, so dying to it uses the madness death animation (also when riding)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "疯狂。一个引发疯狂的打击会触发疯狂身体效果（音效2010000 + 大小）。在一种会造成伤害生命值的疯狂效果（状态信息437）下，这个tick会设定伤害元素，因此死亡时会使用疯狂死亡动画（骑乘时也是如此）。"
         }
       ]
     },
@@ -178,12 +270,20 @@
         {
           "Language": "English",
           "Text": "Death Blight"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "死亡咒死"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Death blight (DAMAGE_ELEMENT_CURSE in HKS). A hit that builds up death blight plays the death blight body effect (SFX 2011000 + size). On a death blight effect (state info 116) that deals HP damage, the tick sets the damage element."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "死亡枯萎（HKS中的DAMAGE_ELEMENT_CURSE）。一种累积产生死亡枯萎效果的攻击会触发死亡枯萎身体效果（SFX 2011000 + 大小）。在产生HP伤害的死亡枯萎效果（状态信息116）上，该 tick会设定伤害元素。"
         }
       ]
     },
@@ -193,12 +293,20 @@
         {
           "Language": "English",
           "Text": "None (No Override)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无 (不覆盖)"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "No element. On a SpEffect or bullet this means \"don't override\": the attack keeps the element from its AtkParam, weapon or (for SpEffects) other buffs. This is the default for SpEffect and bullet rows."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "没有元素。在SpEffect或子弹中，这意味着“不要覆盖”：攻击会保持元素在其AtkParam、武器或（对于SpEffects）其他增益效果不变。这是SpEffect和子弹行的默认设置。"
         }
       ]
     },
@@ -208,12 +316,20 @@
         {
           "Language": "English",
           "Text": "Use Weapon Attribute"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "使用武器属性"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "AtkParam only: use the weapon's Special Attribute and its variation value. Don't use it on a SpEffect: the weapon lookup runs before SpEffect overrides, so there it means no element."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅AtkParam：使用武器的特殊属性及其变化值。不要在SpEffect上使用它：武器查找在SpEffect覆盖之前进行，因此这里表示没有元素。"
         }
       ]
     }

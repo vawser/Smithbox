@@ -1,0 +1,363 @@
+{
+  "Param": "SP_EFFECT_VFX_PARAM_ST",
+  "Type": "SP_EFFECT_VFX_PARAM_ST",
+  "Name": "SP_EFFECT_VFX_PARAM_ST",
+  "Description": "SpEffect的视觉和声音效果：音效和声音、伪装、护甲变换、材质变化以及武器附魔痕迹。通过SpEffectParam VFX IDs使用；每个活跃的SpEffect的每一行VFX都会在每个帧重新评估。",
+  "Fields": [
+    {
+      "Field": "midstSfxId",
+      "Name": "持续特效ID",
+      "Description": "在效果激活期间持续播放的SFX，来自Midst Dummy Poly ID。对于武器附魔（效果类型1/2），这是附魔虚拟多边形之间播放的附魔SFX。-1：无。多个使用相同VFX行的SpEffects共享一个实例。"
+    },
+    {
+      "Field": "midstSeId",
+      "Name": "持续音效ID",
+      "Description": "在效果激活时播放的声音类型（s型），来自Midst Dummy Poly ID。-1：无。"
+    },
+    {
+      "Field": "initSfxId",
+      "Name": "起始特效ID",
+      "Description": "此 VFX 初次出现在角色身上时，从“起始 Dummy Poly ID”播放的一次性 SFX。若 VFX 已显示，则不会重播。-1：无。"
+    },
+    {
+      "Field": "initSeId",
+      "Name": "起始音效ID",
+      "Description": "当这个视觉特效首次出现时，播放一次性声音（s型），来自Start Dummy Poly ID。-1：无。"
+    },
+    {
+      "Field": "finishSfxId",
+      "Name": "结束特效ID",
+      "Description": "当此视觉特效结束时，播放一次性音效，来自End Dummy Poly ID。-1：无。"
+    },
+    {
+      "Field": "finishSeId",
+      "Name": "结束音效ID",
+      "Description": "当此视觉特效结束时播放的一次性声音（s型），来自End Dummy Poly ID。-1：无。"
+    },
+    {
+      "Field": "camouflageBeginDist",
+      "Name": "伪装 - 起始距离",
+      "Description": "角色与本地玩家之间的距离（米），超过此距离角色会淡出。与“结束距离”共同形成迟滞：一旦进入伪装，角色会保持淡出，直到玩家接近到小于“结束距离”。游戏原版的配对：17/12、15/14、10/9、6/5、5/4；0/0 会使角色在任何距离都保持淡出。"
+    },
+    {
+      "Field": "camouflageEndDist",
+      "Name": "伪装 - 结束距离",
+      "Description": "距离下方本地玩家的距离（米），低于这个距离，伪装角色会消失。将其设置得比起始距离还要低。"
+    },
+    {
+      "Field": "transformProtectorId",
+      "Name": "变形 - 防具ID",
+      "Description": "仅显示玩家角色：在效果激活时，显示此护甲部件而非已装备的部件。默认情况下，它替换头部部件；选择“全身变形”和“手臂变形”可以指定其他覆盖选项。-1：无。"
+    },
+    {
+      "Field": "midstDmyId",
+      "Name": "持续Dummy Poly ID",
+      "Description": "在中间放置的假体上播放音效和效果音。音效会在这个ID的所有假体上播放，如果模型中没有任何假体则不会播放。-1：角色的根节点。"
+    },
+    {
+      "Field": "initDmyId",
+      "Name": "起始Dummy Poly ID",
+      "Description": "起始 SFX 和 SE 播放位置所用的 Dummy Poly（具有此 ID 的每个 Dummy Poly）。-1：角色根节点。"
+    },
+    {
+      "Field": "finishDmyId",
+      "Name": "结束Dummy Poly ID",
+      "Description": "使用该ID的每个虚拟多边形播放终结SFX和SE音效。-1：角色的根节点。"
+    },
+    {
+      "Field": "effectType",
+      "Name": "效果类型",
+      "Description": "VFX应用的方面。0：角色（音效、声音、贴花）。1：右手武器附魔。2：左手武器附魔。武器附魔仅适用于玩家角色，使用附魔虚拟多边形，并在模仿面纱期间隐藏。其他字段（伪装、变形、材质、湿润度）适用于所有类型。"
+    },
+    {
+      "Field": "soulParamIdForWepEnchant",
+      "Name": "武器附魔 - 材质类型",
+      "Description": "武器附魔（效果类型 1/2）：施加到被附魔武器上的内置材质效果（刀身辉光）。0：无。盾牌和火把对同一数值使用另一套材质效果。"
+    },
+    {
+      "Field": "playCategory",
+      "Name": "播放类别",
+      "Description": "专用于视觉特效的组，不得叠加。0：始终播放。1–8：在同一类别中的所有活跃视觉特效中，仅播放优先级最低的特效（具有相同优先级的情况最多为4个）。"
+    },
+    {
+      "Field": "playPriority",
+      "Name": "播放优先级",
+      "Description": "在游戏类别中的优先级；数值最低的玩法。为了伪装效果，数值最低的伪装视觉特效会设定距离、阿尔法值以及淡入淡出速率。"
+    },
+    {
+      "Field": "existEffectForLarge",
+      "Name": "使用SFX大小变体",
+      "Description": "若设置，六个 SFX 和 SE ID 会按角色 NpcParam 的 SFX 尺寸偏移：普通 +0，中型 +1，大型 +2。对应变体 ID 必须存在。"
+    },
+    {
+      "Field": "existEffectForSoul",
+      "Name": "存在灵魂效果",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "effectInvisibleAtCamouflage",
+      "Name": "伪装 - 隐藏音效",
+      "Description": "如果设置，此VFX的音效将在角色进行伪装时隐藏。"
+    },
+    {
+      "Field": "useCamouflage",
+      "Name": "伪装 - 启用",
+      "Description": "使角色按与本地玩家的距离淡出（参见伪装距离、透明度和淡出速率）。未启用“对友方隐形”时，只有敌对角色会看到淡出。"
+    },
+    {
+      "Field": "invisibleAtFriendCamouflage",
+      "Name": "伪装 - 对友方隐身",
+      "Description": "如果设置，当本地玩家与角色为友好关系时，伪装也会生效；否则，友好的观察者会正常看到角色。"
+    },
+    {
+      "Field": "isHideFootEffect_forCamouflage",
+      "Name": "伪装 - 隐藏脚部效果",
+      "Description": "如果设置，角色的脚步效果将在伪装激活时关闭。"
+    },
+    {
+      "Field": "halfCamouflage",
+      "Name": "伪装 - 半透明外观",
+      "Description": "如果设置，伪装功能将忽略最小透明度：当角色进行伪装时，透明度会降至20%，而当玩家靠近时，透明度会保持为80%。"
+    },
+    {
+      "Field": "isFullBodyTransformProtectorId",
+      "Name": "全身变身",
+      "Description": "如果设置，Transform - Protector ID 将用作全身外观的覆盖，而不是头部外观的覆盖。"
+    },
+    {
+      "Field": "isInvisibleWeapon",
+      "Name": "是否为隐形武器",
+      "Description": "武器附魔：在附魔效果消失后，隐藏了被附魔武器的模型。"
+    },
+    {
+      "Field": "isSilence",
+      "Name": "是否无声",
+      "Description": "如果设置，该角色在效果激活时将被标记为静默状态（无论是否带有伪装）。"
+    },
+    {
+      "Field": "isMidstFullbody",
+      "Name": "持续特效是否全身",
+      "Description": "似乎未被游戏使用（会针对玩家角色读取，但从未应用）。游戏原版在 92 行中设置了此项。"
+    },
+    {
+      "Field": "isInitFullbody",
+      "Name": "起始特效是否全身",
+      "Description": "游戏中似乎未使用（为玩家角色阅读，但从未应用）。原版将其设置为18行。"
+    },
+    {
+      "Field": "isFinishFullbody",
+      "Name": "结束特效是否全身",
+      "Description": "游戏中似乎未使用（为玩家角色阅读，但从未应用）。原版将其设置为47行。"
+    },
+    {
+      "Field": "isVisibleDeadChr",
+      "Name": "在死亡角色上可见",
+      "Description": "若设置，VFX 会在角色死亡后继续播放；否则角色死亡时不会应用 VFX。"
+    },
+    {
+      "Field": "isUseOffsetEnchantSfxSize",
+      "Name": "使用附魔特效大小偏移特效ID",
+      "Description": "武器附魔：将武器EquipParamWeapon附魔音效大小添加到Midst音效ID中，这样一行可以为每种武器选择一条轨迹大小。"
+    },
+    {
+      "Field": "pad_1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "isEnableLockOn_forCamouflage",
+      "Name": "伪装 - 允许锁定",
+      "Description": "若设置，处于伪装状态的角色仍可被锁定。"
+    },
+    {
+      "Field": "decalId1",
+      "Name": "贴花ID [0]",
+      "Description": "效果开始时放置的贴花（效果类型0）。-1：无。原版中未使用。"
+    },
+    {
+      "Field": "decalId2",
+      "Name": "贴花ID [1]",
+      "Description": "效果开始时放置的第二贴花（效果类型0）。-1：无。原版中未使用。"
+    },
+    {
+      "Field": "footEffectPriority",
+      "Name": "脚部效果优先级",
+      "Description": "游戏中似乎未使用。原版保留为0。"
+    },
+    {
+      "Field": "footEffectOffset",
+      "Name": "脚部效果偏移",
+      "Description": "似乎未被游戏使用。游戏原版在 35 行中设置了此项。"
+    },
+    {
+      "Field": "traceSfxIdOffsetType",
+      "Name": "轨迹特效ID偏移类型",
+      "Description": "更改武器挥动轨迹的音效。0：无变化；n（1–28）：轨迹音效ID偏移9000 + 1000 × n（1 → +10000，28 → +37000）。效果类型0更改所有武器；武器附魔仅更改该手。"
+    },
+    {
+      "Field": "forceDeceasedType",
+      "Name": "强制死亡类型",
+      "Description": "强制显示/死亡显示类型，在效果激活时设置在角色上。0：无变化。每种值的具体作用未明确。原版在4行中使用1。"
+    },
+    {
+      "Field": "enchantStartDmyId_0",
+      "Name": "附魔特效起始 - Dummy Poly ID [0]",
+      "Description": "武器附魔：武器虚拟多边形，附魔路径从1开始（原版：右手为10xxx/11xxx，左手为20xxx/21xxx）。该路径仅在武器拥有此虚拟多边形时才生效。-1：无。鞭子仅使用它们最后拥有的起始虚拟多边形。"
+    },
+    {
+      "Field": "enchantEndDmyId_0",
+      "Name": "附魔 SFX 结束 - Dummy Poly ID [0]",
+      "Description": "武器附魔：武器虚拟多边形，其中附魔轨迹1结束。-1：无。"
+    },
+    {
+      "Field": "enchantStartDmyId_1",
+      "Name": "附魔特效起始 - Dummy Poly ID [1]",
+      "Description": "武器附魔：开始模拟附魔路径2的聚合物。-1：无。"
+    },
+    {
+      "Field": "enchantEndDmyId_1",
+      "Name": "附魔特效结束 - Dummy Poly ID [1]",
+      "Description": "武器附魔：结束虚拟多边形附魔路径2。-1：无。"
+    },
+    {
+      "Field": "enchantStartDmyId_2",
+      "Name": "附魔特效起始 - Dummy Poly ID [2]",
+      "Description": "武器附魔：附魔轨迹 3 的起始 Dummy Poly。-1：无。"
+    },
+    {
+      "Field": "enchantEndDmyId_2",
+      "Name": "附魔特效结束 - Dummy Poly ID [2]",
+      "Description": "武器附魔：结束虚拟多边形附魔轨迹3。-1：无。"
+    },
+    {
+      "Field": "enchantStartDmyId_3",
+      "Name": "附魔特效起始 - Dummy Poly ID [3]",
+      "Description": "武器附魔：开始使用虚拟多边形附魔轨迹4。-1：无。"
+    },
+    {
+      "Field": "enchantEndDmyId_3",
+      "Name": "附魔特效结束 - Dummy Poly ID [3]",
+      "Description": "武器附魔：结束虚拟多边形附魔路径4。-1：无。"
+    },
+    {
+      "Field": "enchantStartDmyId_4",
+      "Name": "附魔特效起始 - Dummy Poly ID [4]",
+      "Description": "武器附魔：附魔轨迹 5 的起始 Dummy Poly。-1：无。"
+    },
+    {
+      "Field": "enchantEndDmyId_4",
+      "Name": "附魔特效结束 - Dummy Poly ID [4]",
+      "Description": "武器附魔：结束虚拟多边形附魔路径5。-1：无。"
+    },
+    {
+      "Field": "enchantStartDmyId_5",
+      "Name": "附魔特效起始 - Dummy Poly ID [5]",
+      "Description": "武器附魔：开始使用虚拟多边形附魔轨迹6。-1：无。"
+    },
+    {
+      "Field": "enchantEndDmyId_5",
+      "Name": "附魔特效结束 - Dummy Poly ID [5]",
+      "Description": "武器附魔：结束虚拟多边形附魔路径6。-1：无。"
+    },
+    {
+      "Field": "enchantStartDmyId_6",
+      "Name": "附魔特效起始 - Dummy Poly ID [6]",
+      "Description": "武器附魔：附魔轨迹 7 的起始 Dummy Poly。-1：无。"
+    },
+    {
+      "Field": "enchantEndDmyId_6",
+      "Name": "附魔特效结束 - Dummy Poly ID [6]",
+      "Description": "武器附魔：结束虚拟多边形附魔轨迹7。-1：无。"
+    },
+    {
+      "Field": "enchantStartDmyId_7",
+      "Name": "附魔特效起始 - Dummy Poly ID [7]",
+      "Description": "武器附魔：开始使用8的虚拟多边形附魔轨迹。-1：无。"
+    },
+    {
+      "Field": "enchantEndDmyId_7",
+      "Name": "附魔特效结束 - Dummy Poly ID [7]",
+      "Description": "武器附魔：结束虚拟多边形附魔路径8。-1：无。"
+    },
+    {
+      "Field": "SfxIdOffsetType",
+      "Name": "特效ID偏移类型",
+      "Description": "起始、持续和结束 SFX ID 的来源。0：此行。1：此行的 ID 加上每个角色的偏移（尚未确定；游戏原版未使用）。2：拟态面纱：使用 MapMimicryEstablishmentParam 中当前拟态的 SFX（没有拟态则不播放）；声音仍来自此行。"
+    },
+    {
+      "Field": "phantomParamOverwriteType",
+      "Name": "幻影参数覆盖类型",
+      "Description": "在效果激活时覆盖角色的幻影外观。0：无变化。1：无幻影参数。2：使用幻影参数覆盖ID。每帧重新评估一次，因此效果会在最后结束。"
+    },
+    {
+      "Field": "camouflageMinAlpha",
+      "Name": "伪装 - 最小透明度",
+      "Description": "伪装时角色的透明度降为0。0：完全不可见。与“半透明外观”一起被忽略。"
+    },
+    {
+      "Field": "wetAspectType",
+      "Name": "潮湿外观类型",
+      "Description": "当效果生效时，角色会呈现湿润效果。0：无。类型1-3、5、6和19与效果的持续时间相关；其他类型则施加固定的湿润效果。"
+    },
+    {
+      "Field": "phantomParamOverwriteId",
+      "Name": "幻影参数覆盖ID",
+      "Description": "“幻影参数覆盖类型”为 2 时使用的 PhantomParam 行。"
+    },
+    {
+      "Field": "materialParamId",
+      "Name": "材质参数ID",
+      "Description": "在效果激活时，材质参数会在角色的材质上动画显示。0–99：内置参数；100及以上：MaterialExParam行。-1：无。每个角色最多同时显示4个。"
+    },
+    {
+      "Field": "materialParamInitValue",
+      "Name": "材质参数 - 起始值",
+      "Description": "效果开始时的材质参数值。"
+    },
+    {
+      "Field": "materialParamTargetValue",
+      "Name": "材质参数 - 结束值",
+      "Description": "材质参数在褪色时间后达到的值。"
+    },
+    {
+      "Field": "materialParamFadeTime",
+      "Name": "材质参数 - 淡出时间",
+      "Description": "距离起始值到达结束值还有几秒。"
+    },
+    {
+      "Field": "footDecalMaterialOffsetOverwriteId",
+      "Name": "脚部贴花材质偏移覆盖ID",
+      "Description": "在效果激活时，覆盖角色足迹贴花的地面材质偏移值。-1：无覆盖。"
+    },
+    {
+      "Field": "pad_old",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "fadeOutRateCamouflage",
+      "Name": "伪装 - 淡出速率",
+      "Description": "淡出进入伪装时，每秒损失的不透明度（%）。默认值为 150（从完全不透明到隐形约需 0.7 秒）。"
+    },
+    {
+      "Field": "fadeInRateCamouflage",
+      "Name": "伪装 - 淡入速率",
+      "Description": "每秒获得的不透明度（%）同时逐渐减弱。默认值为150。"
+    },
+    {
+      "Field": "isTransformGauntlet",
+      "Name": "是否为武器转换",
+      "Description": "若设置（且未设置“全身变身”），“变身 - 防具 ID”将用作手臂覆盖，而非头部覆盖。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

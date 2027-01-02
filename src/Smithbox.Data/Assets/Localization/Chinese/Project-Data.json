@@ -1,4 +1,4 @@
-{
+﻿{
   "Entries": [
     {
       "Key": "PROJECT_Data_Setup_Aliases_PASS",
@@ -34,11 +34,11 @@
     },
     {
       "Key": "PROJECT_Data_Setup_Map_Data_PASS",
-      "Text": "[Map Editor] 安装地图数据库。"
+      "Text": "[地图编辑器] 设置地图数据银行。"
     },
     {
       "Key": "PROJECT_Data_Setup_Map_Data_FAIL",
-      "Text": "[Map Editor] 安装地图数据库失败。"
+      "Text": "[地图编辑器] 未能设置地图数据银行。"
     },
     {
       "Key": "PROJECT_Data_Setup_Model_Data_PASS",
@@ -47,6 +47,14 @@
     {
       "Key": "PROJECT_Data_Setup_Model_Data_FAIL",
       "Text": "[Model Editor] 安装模型数据库失败。"
+    },
+    {
+      "Key": "PROJECT_Data_Setup_TimeAct_Data_PASS",
+      "Text": "[时间动作编辑器] 已设置时间动作数据库。"
+    },
+    {
+      "Key": "PROJECT_Data_Setup_TimeAct_Data_FAIL",
+      "Text": "[时间动作编辑器] 未能设置时间动作数据库。"
     },
     {
       "Key": "PROJECT_Data_Setup_Material_Data_PASS",
@@ -74,11 +82,11 @@
     },
     {
       "Key": "PROJECT_Data_Setup_Gparam_Data_PASS",
-      "Text": "[Graphics Param Editor] 安装 GPARAM 库。"
+      "Text": "[图形参数编辑器] 设置 GPARAM 银行。"
     },
     {
       "Key": "PROJECT_Data_Setup_Gparam_Data_FAIL",
-      "Text": "[Graphics Param Editor] 安装 GPARAM 库失败。"
+      "Text": "[图形参数编辑器] 未能设置 GPARAM 银行。"
     },
     {
       "Key": "PROJECT_Data_Setup_Texture_Data_PASS",
@@ -95,6 +103,82 @@
     {
       "Key": "PROJECT_Data_Setup_Anim_Data_FAIL",
       "Text": "[Animation Editor] 安装动画库失败。"
+    },
+    {
+      "Key": "PROJECT_Data_Setup_Havok_Data_PASS",
+      "Text": "[Havok 编辑器] 设置 Havok 银行。"
+    },
+    {
+      "Key": "PROJECT_Data_Setup_Havok_Data_FAIL",
+      "Text": "[Havok Editor] 未能设置Havok库。"
+    },
+    {
+      "Key": "PROJECT_Data_Setup_Fx_Data_PASS",
+      "Text": "[特效编辑器] 已加载 FXR 架构。"
+    },
+    {
+      "Key": "PROJECT_Data_Setup_Fx_Data_FAIL",
+      "Text": "[FX Editor] 无法加载FXR架构。"
+    },
+    {
+      "Key": "PROJECT_Data_Setup_Cutscene_Data_PASS",
+      "Text": "[过场动画编辑器]列出了项目的过场动画。"
+    },
+    {
+      "Key": "PROJECT_Data_Setup_Cutscene_Data_FAIL",
+      "Text": "[过场动画编辑器] 未能列出项目的过场动画。"
+    },
+    {
+      "Key": "PROJECT_Data_Setup_Behavior_Data_PASS",
+      "Text": "[行为编辑器] 已加载 behbnds。"
+    },
+    {
+      "Key": "PROJECT_Data_Setup_Behavior_Data_FAIL",
+      "Text": "[行为编辑器] 无法加载行为设置。"
+    },
+    {
+      "Key": "PROJECT_Data_Setup_Emevd_Data_PASS",
+      "Text": "[EMEVD Editor] 已加载指令布局和事件文件列表。"
+    },
+    {
+      "Key": "PROJECT_Data_Setup_Emevd_Data_FAIL",
+      "Text": "[EMEVD Editor] 无法加载指令布局或事件文件列表。"
+    },
+    {
+      "Key": "PROJECT_Data_Setup_Esd_Data_PASS",
+      "Text": "[ESD 编辑器] 已加载目录和 ESD 文件列表。"
+    },
+    {
+      "Key": "PROJECT_Data_Setup_Esd_Data_FAIL",
+      "Text": "[ESD 编辑器] 无法加载 ESD 文件列表。"
+    },
+    {
+      "Key": "PROJECT_Data_Setup_Lua_Data_PASS",
+      "Text": "[Lua 编辑器] 列出了 Lua 绑定器。"
+    },
+    {
+      "Key": "PROJECT_Data_Setup_Lua_Data_FAIL",
+      "Text": "[Lua 编辑器] 未能列出 Lua 绑定器。"
+    },
+    {
+      "Key": "PROJECT_Data_Setup_Sound_Data_PASS",
+      "Text": "[声音编辑器] 已列出声音库。"
+    },
+    {
+      "Key": "PROJECT_Data_Setup_Sound_Data_FAIL",
+      "Text": "[声音编辑器] 未能列出声音库。"
+    },
+    {
+      "Key": "PROJECT_Data_Setup_Common_Data_PASS",
+      "Text": "[项目] 设置通用数据。"
+    },
+    {
+      "Key": "PROJECT_Data_Setup_Common_Data_FAIL",
+      "Text": "[项目] 未能设置通用数据。"
+    },
+    {
+      "Key": "L10N_Refresh_Project_Data_Failed",
+      "Text": "[本地化] 刷新项目“{0}”的本地化数据失败。"
     }
   ]
 }

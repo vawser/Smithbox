@@ -1,0 +1,300 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_RowName_Dialog_Prompt",
+      "Text": "要导入 {0} 个行名称吗？"
+    },
+    {
+      "Key": "PARAM_Menubar_Header_Param_Row",
+      "Text": "参数行"
+    },
+    {
+      "Key": "PARAM_Menubar_Action_Duplicate",
+      "Text": "复制"
+    },
+    {
+      "Key": "PARAM_Menubar_Action_Duplicate_TT",
+      "Text": "复制所选行。"
+    },
+    {
+      "Key": "PARAM_Menubar_Action_Duplicate_to_Commutative_Param",
+      "Text": "复制到可交换参数"
+    },
+    {
+      "Key": "PARAM_Menubar_Action_Duplicate_to_Commutative_Param_TT",
+      "Text": "将选中的行复制到其他参数中，使用相同的参数定义。"
+    },
+    {
+      "Key": "PARAM_Menubar_Action_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "PARAM_Menubar_Action_Delete_TT",
+      "Text": "删除所选行。"
+    },
+    {
+      "Key": "PARAM_Menubar_Action_Copy",
+      "Text": "复制"
+    },
+    {
+      "Key": "PARAM_Menubar_Action_Copy_TT",
+      "Text": "将所选行复制到剪贴板。"
+    },
+    {
+      "Key": "PARAM_Menubar_Action_Paste",
+      "Text": "粘贴"
+    },
+    {
+      "Key": "PARAM_Menubar_Action_Paste_TT",
+      "Text": "将剪贴板中的行粘贴到选定的参数中。"
+    },
+    {
+      "Key": "PARAM_Menubar_Action_Jump",
+      "Text": "跳转到选中行"
+    },
+    {
+      "Key": "PARAM_Menubar_Action_Jump_TT",
+      "Text": "滚动到选定的行。"
+    },
+    {
+      "Key": "PARAM_Menubar_View_Editor",
+      "Text": "编辑器"
+    },
+    {
+      "Key": "PARAM_Menubar_Tool_Window",
+      "Text": "工具"
+    },
+    {
+      "Key": "PARAM_Params_Saved",
+      "Text": "参数已保存。"
+    },
+    {
+      "Key": "PARAM_Params_Saving",
+      "Text": "保存参数中..."
+    },
+    {
+      "Key": "PARAM_Params_Saved_Modified",
+      "Text": "已保存 {0} 个参数中的更改：{1}"
+    },
+    {
+      "Key": "PARAM_Params_Saved_More",
+      "Text": "以及另外 {0} 个"
+    },
+    {
+      "Key": "PARAM_Menubar_Saving",
+      "Text": "正在保存..."
+    },
+    {
+      "Key": "PARAM_Undo_All_Dialog_Prompt",
+      "Text": "取消本次会话中的所有{0}操作？之后可以重新执行，但任何新的编辑都会清除重新执行的历史记录。"
+    },
+    {
+      "Key": "PARAM_Action_Name_Edit_Value",
+      "Text": "编辑值"
+    },
+    {
+      "Key": "PARAM_Action_Name_Edit_Values",
+      "Text": "编辑数值"
+    },
+    {
+      "Key": "PARAM_Action_Name_Add_Rows",
+      "Text": "添加行数"
+    },
+    {
+      "Key": "PARAM_Action_Name_Delete_Rows",
+      "Text": "删除行"
+    },
+    {
+      "Key": "PARAM_Action_Name_Reorder_Rows",
+      "Text": "重新排序行"
+    },
+    {
+      "Key": "PARAM_Action_Name_Multiple",
+      "Text": "多次更改"
+    },
+    {
+      "Key": "PARAM_Data_Skip_Save",
+      "Text": "跳过保存：参数未被修改：{0}"
+    },
+    {
+      "Key": "PARAM_Param_Save_in_Progress",
+      "Text": "参数已经正在保存中。"
+    },
+    {
+      "Key": "PARAM_Data_Edited_During_Save",
+      "Text": "保存期间有 {0} 个参数被编辑。它们仍标记为已修改，请再次保存以写入这些编辑。"
+    },
+    {
+      "Key": "PARAM_Action_Blocked_During_Save",
+      "Text": "参数正在保存中。添加、删除或重新排序行，撤销/重做以及批量编辑功能在保存完成之前将被禁用。"
+    },
+    {
+      "Key": "PARAM_FieldInput_Invalid_Value_TT",
+      "Text": "不是有效的{0}值（允许的值范围：{1}到{2}）。保留该字段则保持当前值。"
+    },
+    {
+      "Key": "PARAM_Action_Name_Edit_Field",
+      "Text": "编辑 {0}（行 {1}）"
+    },
+    {
+      "Key": "PARAM_Action_Name_Mass_Edit",
+      "Text": "批量编辑：{0}"
+    },
+    {
+      "Key": "PARAM_EditHistory_Header",
+      "Text": "编辑历史记录"
+    },
+    {
+      "Key": "PARAM_EditHistory_Hint",
+      "Text": "参数编辑器的撤销历史记录，按时间顺序显示。点击某个步骤可以返回到之前的状态，或者点击已标记为灰色（已撤销）的步骤可以重新执行到该步骤为止。你可以不断重新执行已撤销的步骤，直到进行新的编辑。"
+    },
+    {
+      "Key": "PARAM_EditHistory_Steps_Header",
+      "Text": "步骤（{0} 个，共 {1} 个）"
+    },
+    {
+      "Key": "PARAM_EditHistory_Steps_Header_TT",
+      "Text": "每个可撤销或重做的步骤。高亮步骤为当前状态；灰色步骤已撤销。"
+    },
+    {
+      "Key": "PARAM_EditHistory_Empty",
+      "Text": "尚未进行编辑。"
+    },
+    {
+      "Key": "PARAM_EditHistory_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "PARAM_EditHistory_Actions_Header_TT",
+      "Text": "撤销或重做一步操作。"
+    },
+    {
+      "Key": "PARAM_EditHistory_Undo",
+      "Text": "撤销"
+    },
+    {
+      "Key": "PARAM_EditHistory_Redo",
+      "Text": "重做"
+    },
+    {
+      "Key": "PARAM_EditHistory_Undo_TT",
+      "Text": "撤销：{0}"
+    },
+    {
+      "Key": "PARAM_EditHistory_Redo_TT",
+      "Text": "重做：{0}"
+    },
+    {
+      "Key": "PARAM_EditHistory_Nothing_TT",
+      "Text": "无可执行操作。"
+    },
+    {
+      "Key": "PARAM_EditHistory_Step_Undo_TT",
+      "Text": "点击返回到这一步之前的状态（撤销{0}步）。"
+    },
+    {
+      "Key": "PARAM_EditHistory_Step_Redo_TT",
+      "Text": "点击重做至此步骤（{0}步）。"
+    },
+    {
+      "Key": "PARAM_EditHistory_Menu",
+      "Text": "历史记录"
+    },
+    {
+      "Key": "PARAM_EditHistory_Menu_TT",
+      "Text": "打开编辑历史工具（工具窗口，常规）。"
+    },
+    {
+      "Key": "PARAM_Action_Name_Reset_Param",
+      "Text": "将参数重置为原始状态"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Action_Reset_To_Vanilla",
+      "Text": "重置为原始状态..."
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Action_Reset_To_Vanilla_TT",
+      "Text": "使此参数与原版一致：已修改行恢复原版值（保留其名称），移除新增行，恢复已删除行，并恢复原版行顺序。执行前会显示更改内容并询问。此操作可撤销。"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Action_Reset_To_Vanilla_No_Vanilla_TT",
+      "Text": "不可用：原版没有此名称的参数。"
+    },
+    {
+      "Key": "PARAM_ParamWindow_Context_Action_Reset_To_Vanilla_Incompatible_TT",
+      "Text": "不可用：此参数的布局与原版不同（例如参数类型或行大小不同，或者属于其他版本的规定）。"
+    },
+    {
+      "Key": "PARAM_Reset_Param_Dialog_Prompt",
+      "Text": "将 {0} 重置为原版？\n\n{1} 行被修改后恢复了其原始值（名称保持不变）\n已添加的{2}行已被移除。\n已删除的{3}行已恢复。\n原始行顺序已恢复。\n\n你可以撤销这个操作。"
+    },
+    {
+      "Key": "PARAM_Reset_Param_Already_Vanilla",
+      "Text": "{0} 已与原版一致，因此未重置任何内容。"
+    },
+    {
+      "Key": "PARAM_FieldInput_Bitfield_Type",
+      "Text": "{0}位字段"
+    },
+    {
+      "Key": "PARAM_FieldInput_Clamped_Value_TT",
+      "Text": "超出 {1} 的范围（允许范围：{2} 到 {3}）。离开该字段会将它设置为 {0}。"
+    },
+    {
+      "Key": "PARAM_FieldInput_Invalid_Value_Rejected",
+      "Text": "“{0}”不是此字段的有效值，因此保留在{1}处。"
+    },
+    {
+      "Key": "PARAM_CSV_Invalid_Row_ID",
+      "Text": "第 {0} 行：\"{1}\" 不是有效的行 ID。未导入任何内容。"
+    },
+    {
+      "Key": "PARAM_SE_Error_Condition",
+      "Text": "“{0}”：{1}"
+    },
+    {
+      "Key": "PARAM_SE_Error_Unknown_Field",
+      "Text": "没有名为“{0}”的字段（使用 \\s 表示空格）"
+    },
+    {
+      "Key": "PARAM_SE_Error_Missing_Args",
+      "Text": "\"{0}\" 需要 {1} 个参数：{2}"
+    },
+    {
+      "Key": "PARAM_SE_Error_Unknown_Variable",
+      "Text": "没有名为 \"${0}\" 的批量编辑变量"
+    },
+    {
+      "Key": "PARAM_SE_Error_Search_Header",
+      "Text": "未应用搜索，因此没有过滤任何内容："
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Search_Warnings",
+      "Text": "部分搜索失败，未匹配到任何内容："
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Preview_Script",
+      "Text": "预览"
+    },
+    {
+      "Key": "PARAM_MassEdit_Action_Preview_Script_TT",
+      "Text": "运行脚本并显示会更改的内容，但不实际更改。"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Preview_Header",
+      "Text": "仅预览。没有任何更改："
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Param_Stats",
+      "Text": "{0}：{1}行中的{2}个字段"
+    },
+    {
+      "Key": "PARAM_MassEdit_Result_Param_Stats_Added",
+      "Text": "{0}：{1}行中的{2}个字段，增加了{3}行"
+    },
+    {
+      "Key": "PARAM_CSV_Import_Failed",
+      "Text": "无法导入 CSV，因此未做任何更改：{0}"
+    }
+  ]
+}

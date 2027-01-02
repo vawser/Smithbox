@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "GAITEM_CATEGORY"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "道具类别"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Weapon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "武器"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Protector"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "防具"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Accessory"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "护符"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Goods"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "商品"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Gem"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "宝石"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     }

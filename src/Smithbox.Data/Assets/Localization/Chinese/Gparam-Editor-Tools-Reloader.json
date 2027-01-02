@@ -1,0 +1,236 @@
+{
+  "Entries": [
+    {
+      "Key": "GPARAM_Reloader_Header",
+      "Text": "重新装填器"
+    },
+    {
+      "Key": "GPARAM_Reloader_Game_Not_Supported",
+      "Text": "该游戏无法使用Gparam Reloader。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Hint",
+      "Text": "用编辑器复制的GPARAM替换正在运行的游戏中的GPARAM，这样光照和后期处理编辑可以显示，而无需重启游戏。游戏必须正在运行。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Game_Header",
+      "Text": "游戏"
+    },
+    {
+      "Key": "GPARAM_Reloader_Game_Header_TT",
+      "Text": "与跑步游戏的连接，与其他重新加载者共享。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Auto_Refresh",
+      "Text": "自动刷新"
+    },
+    {
+      "Key": "GPARAM_Reloader_Auto_Refresh_TT",
+      "Text": "当此工具打开时，每 {0} 秒刷新一次已加载的 GPARAMs 列表。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Refresh",
+      "Text": "刷新"
+    },
+    {
+      "Key": "GPARAM_Reloader_Refresh_TT",
+      "Text": "如果需要，请连接到游戏，并查看它已加载了哪些GPARAMs。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Detach",
+      "Text": "断开"
+    },
+    {
+      "Key": "GPARAM_Reloader_Detach_TT",
+      "Text": "与游戏断开连接。这也会使其他重新加载器断开连接。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Push_Header",
+      "Text": "推送"
+    },
+    {
+      "Key": "GPARAM_Reloader_Push_Header_TT",
+      "Text": "将选定的GPARAM以编辑器中所示的形式发送给游戏，无论是否保存。"
+    },
+    {
+      "Key": "GPARAM_Reloader_No_Selection",
+      "Text": "选择一份GPARAM文件进行推送。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Selected",
+      "Text": "已选择：{0}"
+    },
+    {
+      "Key": "GPARAM_Reloader_Selected_Loaded",
+      "Text": "已在游戏中加载。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Selected_Not_Loaded",
+      "Text": "目前未在游戏中加载。先前往使用它的区域。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Push",
+      "Text": "推送选定的GPARAM"
+    },
+    {
+      "Key": "GPARAM_Reloader_Push_TT",
+      "Text": "用编辑器中的副本替换游戏所选的GPARAM副本。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Running",
+      "Text": "正在推送..."
+    },
+    {
+      "Key": "GPARAM_Reloader_Write_Failed",
+      "Text": "[图形参数编辑器]无法将 {0} 写入游戏。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Loaded_Header",
+      "Text": "游戏中已加载"
+    },
+    {
+      "Key": "GPARAM_Reloader_Loaded_Header_TT",
+      "Text": "游戏已加载的GPARAMs。点击其中一个以在编辑器中选择它。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Loaded_None",
+      "Text": "尚未读取任何内容。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Loaded_Entry_Active",
+      "Text": "{0}（正在使用）"
+    },
+    {
+      "Key": "GPARAM_Reloader_Loaded_Entry_TT",
+      "Text": "在编辑器中选择此GPARAM。"
+    },
+    {
+      "Key": "GPARAM_Reloader_State_Version",
+      "Text": "Gparam Reloader 不支持此游戏版本 ({0})：{1}"
+    },
+    {
+      "Key": "GPARAM_Reloader_State_Read_Failed",
+      "Text": "无法读取游戏的 GPARAM：{0}"
+    },
+    {
+      "Key": "GPARAM_Reloader_State_Not_Loaded",
+      "Text": "游戏尚未加载任何GPARAM参数。"
+    },
+    {
+      "Key": "GPARAM_Reloader_State_Bad_Map",
+      "Text": "游戏的GPARAM列表看起来无效（{0}个桶）。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Busy",
+      "Text": "[图形参数编辑器] 已有推送正在运行。{0} 尚未发送。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Not_Found",
+      "Text": "游戏中未加载 {0}。"
+    },
+    {
+      "Key": "GPARAM_Reloader_No_Handle",
+      "Text": "{0}已加载，但游戏没有相关数据（可能是之前的推送失败了）。离开该区域然后返回。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Compressed",
+      "Text": "{0} 已写入压缩格式，但游戏需要未压缩格式。未发送任何内容。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Alloc_Failed",
+      "Text": "无法在游戏中分配内存。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Thread_Failed",
+      "Text": "无法在游戏中启动重新加载（错误 {0}）。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Timeout",
+      "Text": "游戏未能及时完成重新加载。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Done",
+      "Text": "已推送到 {0}。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Parse_Failed",
+      "Text": "游戏无法读取已推送的{0}，因此现在没有相关数据。请推送一个有效的副本，或者离开该区域再返回。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Changed",
+      "Text": "推送期间，{0} 在游戏中发生了更改（区域可能已变化）。未执行任何操作。请再次推送。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Patch_Scanning",
+      "Text": "扫描游戏的内存..."
+    },
+    {
+      "Key": "GPARAM_Reloader_Patch_Scan",
+      "Text": "扫描"
+    },
+    {
+      "Key": "GPARAM_Reloader_Patch_Not_Scanned",
+      "Text": "尚未扫描。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Patch_Unchanged",
+      "Text": "游戏中的 {0} 已经相同。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Live_Hint",
+      "Text": "将编辑后的值写入游戏当前使用的这些值中，以便过滤后的编辑结果显示而无需重新加载地图。只能对游戏显示的字段进行推送（大约一半：不包括SSAO，以及少数方向光和阴影字段），并且仅对正在使用的过滤器ID进行推送。重新加载地图会恢复磁盘上的文件。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Live_Scan_TT",
+      "Text": "如果需要，请连接到游戏，并找到它显示的过滤值。这需要一些时间，也会在第一次推送时发生。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Live_Push_Header_TT",
+      "Text": "将编辑器中的选定文件的更改值写入游戏中，无论是否已保存。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Live_Push_TT",
+      "Text": "将与游戏不同的值写入游戏的实时值。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Live_Groups_Header",
+      "Text": "暴露的字段"
+    },
+    {
+      "Key": "GPARAM_Reloader_Live_Groups_Header_TT",
+      "Text": "对于所选文件中的每个组，游戏暴露了多少个字段并且可以对其进行操作。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Live_Registrations",
+      "Text": "游戏暴露了{0}个值。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Live_Group_Entry",
+      "Text": "{0}：{2} 个字段中的 {1} 个"
+    },
+    {
+      "Key": "GPARAM_Reloader_Live_No_Registrations",
+      "Text": "游戏未显示任何过滤值。确认已加载地图，然后再次扫描。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Live_No_Fields",
+      "Text": "游戏未使用任何{0}的字段。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Live_Not_Active",
+      "Text": "{0} 没有作为过滤器使用：游戏中的任何值都不匹配它。前往使用它的区域。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Live_Nothing_Written",
+      "Text": "未为 {0} 写入任何内容：{1} 个已更改值，其中 {2} 个位于已公开字段中，但没有对应当前筛选器 ID 的值（或游戏正在不同 ID 之间混合）。"
+    },
+    {
+      "Key": "GPARAM_Reloader_Live_Done",
+      "Text": "已写入 {0}：{1} 个值。{2} 更改的值位于游戏未公开的字段中。"
+    },
+    {
+      "Key": "GPARAM_Data_Deserialize_Reloader_Offsets_FAIL",
+      "Text": "[图形参数编辑器] 无法读取Gparam重装程序偏移量：{0}"
+    }
+  ]
+}

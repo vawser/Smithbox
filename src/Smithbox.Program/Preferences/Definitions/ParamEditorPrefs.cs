@@ -1,5 +1,6 @@
 ﻿using Hexa.NET.ImGui;
 using StudioCore.Application;
+using StudioCore.Interface;
 using StudioCore.Editors.ParamEditor;
 using StudioCore.Utilities;
 using System;
@@ -43,9 +44,14 @@ public class ParamEditorPrefs
 
                 var languages = curProject.Handler.ParamData.ParamAnnotationLanguages;
 
-                var curLanguage = languages.Languages.FirstOrDefault(e => e.Name == CFG.Current.ParamEditor.ParamEditor_Annotation_Language);
+                var curLanguage = languages.Languages.FirstOrDefault(e => e.Name == CFG.Current.ParamEditor.ParamEditor_Annotation_Language)
+                    ?? languages.Languages.FirstOrDefault();
 
-                var previewName = LOC.Get(curLanguage.Key);
+                // The configured language may not be registered (e.g. from a different game or an older config)
+                var previewName = curLanguage != null ? LOC.Get(curLanguage.Key) : CFG.Current.ParamEditor.ParamEditor_Annotation_Language;
+
+                if (curLanguage == null)
+                    return;
 
                 DPI.ApplyInputWidth();
                 if (ImGui.BeginCombo("##inputValue", previewName))
@@ -57,6 +63,7 @@ public class ParamEditorPrefs
                         if (ImGui.Selectable(displayName))
                         {
                             CFG.Current.ParamEditor.ParamEditor_Annotation_Language = entry.Name;
+                            LocalizedAssets.OnAnnotationLanguageChanged();
                         }
                     }
                     ImGui.EndCombo();
@@ -89,9 +96,14 @@ public class ParamEditorPrefs
 
                 var languages = curProject.Handler.ParamData.RowImportLanguages;
 
-                var curLanguage = languages.Options.FirstOrDefault(e => e.Name == CFG.Current.ParamEditor.ParamEditor_Import_Language);
+                var curLanguage = languages.Options.FirstOrDefault(e => e.Name == CFG.Current.ParamEditor.ParamEditor_Import_Language)
+                    ?? languages.Options.FirstOrDefault();
 
-                var previewName = LOC.Get(curLanguage.Key);
+                // The configured language may not be one this game registers; fall back to the first option
+                var previewName = curLanguage != null ? LOC.Get(curLanguage.Key) : CFG.Current.ParamEditor.ParamEditor_Import_Language;
+
+                if (curLanguage == null)
+                    return;
 
                 DPI.ApplyInputWidth();
                 if (ImGui.BeginCombo("##inputValue", previewName))

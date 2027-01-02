@@ -1,0 +1,12 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_Action_Order_Map_Object_Error",
+      "Text": "一次只能重新排序一个地图对象。"
+    },
+    {
+      "Key": "MODEL_Action_Delete_Blocked",
+      "Text": "无法删除：模型的其他部分仍引用所选材质或节点。请先移除或更改这些引用：\n{0}"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_ToolWindow_View_Toggle_Display_Rotation",
+      "Text": "显示旋转"
+    },
+    {
+      "Key": "MODEL_DisplayRotation_Header",
+      "Text": "显示轮播图"
+    },
+    {
+      "Key": "MODEL_DisplayRotation_Hint",
+      "Text": "在视口中旋转模型以从其他角度查看它。这只会改变模型的显示方式：模型数据不会改变，旋转也不会被保存。"
+    },
+    {
+      "Key": "MODEL_DisplayRotation_No_Model",
+      "Text": "首先加载模型以使用此工具。"
+    },
+    {
+      "Key": "MODEL_DisplayRotation_Rotation_Header",
+      "Text": "旋转"
+    },
+    {
+      "Key": "MODEL_DisplayRotation_Rotation_Header_TT",
+      "Text": "显示模型绕其原点的旋转角度，以度为单位。"
+    },
+    {
+      "Key": "MODEL_DisplayRotation_Rotation_Input_TT",
+      "Text": "绕X、Y和Z轴的旋转角度，以度为单位。拖动可以更改数值，双击可以输入数值。当加载其他模型时，该值保持不变。"
+    },
+    {
+      "Key": "MODEL_DisplayRotation_Quick_Header",
+      "Text": "快速旋转"
+    },
+    {
+      "Key": "MODEL_DisplayRotation_Quick_Header_TT",
+      "Text": "使模型绕某一轴旋转四分之一圈。"
+    },
+    {
+      "Key": "MODEL_DisplayRotation_Quick_X",
+      "Text": "绕X轴旋转90度"
+    },
+    {
+      "Key": "MODEL_DisplayRotation_Quick_X_TT",
+      "Text": "将模型向前旋转四分之一圈。"
+    },
+    {
+      "Key": "MODEL_DisplayRotation_Quick_Y",
+      "Text": "绕 Y 轴旋转 90°"
+    },
+    {
+      "Key": "MODEL_DisplayRotation_Quick_Y_TT",
+      "Text": "使模型绕垂直轴旋转四分之一圈。"
+    },
+    {
+      "Key": "MODEL_DisplayRotation_Quick_Z",
+      "Text": "绕 Z 轴旋转 90°"
+    },
+    {
+      "Key": "MODEL_DisplayRotation_Quick_Z_TT",
+      "Text": "将模型向侧面旋转四分之一圈。"
+    },
+    {
+      "Key": "MODEL_DisplayRotation_Turntable_Header",
+      "Text": "转盘"
+    },
+    {
+      "Key": "MODEL_DisplayRotation_Turntable_Header_TT",
+      "Text": "使模型绕垂直轴持续旋转。"
+    },
+    {
+      "Key": "MODEL_DisplayRotation_Spin",
+      "Text": "旋转"
+    },
+    {
+      "Key": "MODEL_DisplayRotation_Spin_TT",
+      "Text": "将模型绕垂直轴旋转。当另一个工具显示时，它继续旋转。"
+    },
+    {
+      "Key": "MODEL_DisplayRotation_Spin_Speed_TT",
+      "Text": "旋转速度，以每秒度为单位。负速度表示反向旋转。"
+    },
+    {
+      "Key": "MODEL_DisplayRotation_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MODEL_DisplayRotation_Actions_Header_TT",
+      "Text": "显示旋转的操作。"
+    },
+    {
+      "Key": "MODEL_DisplayRotation_Reset",
+      "Text": "重置"
+    },
+    {
+      "Key": "MODEL_DisplayRotation_Reset_TT",
+      "Text": "将模型重置为其原始方向，并停止转盘。"
+    }
+  ]
+}

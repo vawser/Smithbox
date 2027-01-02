@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "Skill Speed Type"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "技能速度类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Normal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "普通"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Early"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "早期"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Slow"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "缓慢"
         }
       ]
     }

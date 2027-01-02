@@ -1,0 +1,173 @@
+{
+  "Param": "LOAD_BALANCER_PARAM_ST",
+  "Type": "LOAD_BALANCER_PARAM_ST",
+  "Name": "LOAD_BALANCER_PARAM_ST",
+  "Description": "图形负载均衡器。当帧率保持较低时，负载水平（0–20）会逐步上升；当负载水平保持较高时，该水平会再次下降。每个效果都有一个水平值：当负载水平低于该值时，效果处于开启状态，一旦达到该水平值，效果会在0.5秒内逐渐消失。0 = 始终关闭，21或更高 = 从不关闭。PC游戏读取第2行（一种图形模式下的第12行）。绘制距离缩放参数使用独立的负载水平，不受此参数影响。",
+  "Fields": [
+    {
+      "Field": "lowerFpsThreshold",
+      "Name": "将等级提升至低于帧率。",
+      "Description": "帧率（FPS）低于此数值时，帧数才会计入提升负载水平。原版：30.6（在60 FPS的行中为58.6）。默认值为23，没有相关行。"
+    },
+    {
+      "Field": "upperFpsThreshold",
+      "Name": "FPS 之上的较低等级。",
+      "Description": "帧率（FPS）超过该数值时，该帧数才会计入降低负载级别。在两个阈值之间的帧数会重置计数。原版：31.6（在60 FPS行中为59.6）。默认值为27，没有该行。"
+    },
+    {
+      "Field": "lowerFpsContinousCount",
+      "Name": "缓慢帧数用于提升等级。",
+      "Description": "当连续运行在低于提升等级以下帧数超过此数量时，负载等级再次上升1。原版：5。"
+    },
+    {
+      "Field": "upperFpsContinousCount",
+      "Name": "快速帧率以降低等级。",
+      "Description": "当连续运行超过此数量帧数时，负载等级下降1。低于最低水平且高于帧率的情况下。原版：20。"
+    },
+    {
+      "Field": "downAfterChangeSleep",
+      "Name": "等级掉落后的等待帧数。",
+      "Description": "加载级别下降后需要等待的帧数，之后才会再次检查帧率。原版：30。"
+    },
+    {
+      "Field": "upAfterChangeSleep",
+      "Name": "等级提升后的等待帧数。",
+      "Description": "加载级别上升后需要等待的帧数，之后才会再次检查帧率。原版：10。"
+    },
+    {
+      "Field": "postProcessLightShaft",
+      "Name": "光轴关闭等级",
+      "Description": "加载级别，在此级别下后期处理光轴关闭。21 = 从不。"
+    },
+    {
+      "Field": "postProcessBloom",
+      "Name": "级别关闭开花。",
+      "Description": "加载级别，在此级别下光晕会消失并关闭。21 = 从不。"
+    },
+    {
+      "Field": "postProcessGlow",
+      "Name": "熄灭等级",
+      "Description": "加载级别，在该级别下发光贴纸效果会消失并关闭。21 = 从不（所有原版行）。"
+    },
+    {
+      "Field": "postProcessAA",
+      "Name": "抗锯齿关闭级别。",
+      "Description": "禁用抗锯齿的加载等级。21 = 从不（所有原版行）。"
+    },
+    {
+      "Field": "postProcessSSAO",
+      "Name": "SSAO关闭级别。",
+      "Description": "关闭环境光遮蔽（SSAO）的加载等级。21 = 从不。"
+    },
+    {
+      "Field": "postProcessDOF",
+      "Name": "景深关闭级别",
+      "Description": "加载级别，在此级别下景深功能被关闭。21 = 从不。"
+    },
+    {
+      "Field": "postProcessMotionBlur",
+      "Name": "运动模糊关闭等级",
+      "Description": "运动模糊消失并关闭的加载等级。21 = 从不。"
+    },
+    {
+      "Field": "postProcessMotionBlurIteration",
+      "Name": "运动模糊样本减少级别。",
+      "Description": "加载级别，在该级别下运动模糊使用的样本较少（在0.5秒内逐渐减少）。21表示从未使用。"
+    },
+    {
+      "Field": "reserve0",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "shadowBlur",
+      "Name": "阴影模糊等级关闭。",
+      "Description": "加载级别，在该级别下阴影边缘模糊消失并关闭。21 = 从不。"
+    },
+    {
+      "Field": "sfxParticleHalf",
+      "Name": "将音效粒子数量减半。",
+      "Description": "加载级别，在此级别下，SFX粒子发射和LOD设置将逐步缩小到一半（在0.5秒内逐渐减小）。21表示从未发生过。"
+    },
+    {
+      "Field": "sfxReflection",
+      "Name": "音效反射在关卡上。",
+      "Description": "加载级别，在此级别下反射中的音效不再绘制。21 = 从不。"
+    },
+    {
+      "Field": "sfxWaterInteraction",
+      "Name": "音效水交互功能在关卡中关闭。",
+      "Description": "加载级别，在该级别下SFX水面交互将被关闭。21表示从不。"
+    },
+    {
+      "Field": "sfxGlow",
+      "Name": "音效渐弱等级",
+      "Description": "加载级别，在该级别下声效的发光效果将被关闭。21 = 从不（所有原版行）。"
+    },
+    {
+      "Field": "sfxDistortion",
+      "Name": "音效失真未开启。",
+      "Description": "加载级别，在该级别下，声音特效的失真效果将被关闭。21表示从不。"
+    },
+    {
+      "Field": "sftSoftSprite",
+      "Name": "音效软精灵关闭级别。",
+      "Description": "加载级别，在此级别下音效软精灵（软粒子边缘）将被关闭。21 = 从不（所有原版行）。"
+    },
+    {
+      "Field": "sfxLightShaft",
+      "Name": "音效光轴在关卡中关闭。",
+      "Description": "灯光从音效中关闭的加载等级。21 = 从不。"
+    },
+    {
+      "Field": "sfxScaleRenderDistanceScale",
+      "Name": "音效距离减少等级",
+      "Description": "加载等级，在此等级下，用于剔除和减少声音效果的距离翻倍（在0.5秒以上逐渐增加），因此效果在通常范围的一半处被减弱。21 = 从不。"
+    },
+    {
+      "Field": "dynamicResolution",
+      "Name": "动态分辨率等级",
+      "Description": "动态分辨率生效的加载等级。在此等级以下，分辨率保持为动态分辨率最大值%；在此等级时，分辨率在最小值和最大值之间以1%的步长变化，以保持帧率在两个FPS阈值之间，且加载等级仅在达到最小值时上升（并在达到最大值时下降）；在此等级以上，分辨率保持为最小值。原版：2（第32行和42行为0）。"
+    },
+    {
+      "Field": "shadowCascade0ResolutionHalf",
+      "Name": "减半暗影瀑布 0 分辨率等级",
+      "Description": "加载等级，在此等级下，最近的阴影瀑布分辨率会逐渐减半，减半幅度在0.5秒内完成。原版：1（0表示在第32行和第42行时始终减半）。"
+    },
+    {
+      "Field": "shadowCascade1ResolutionHalf",
+      "Name": "将暗影瀑布的等级减半 1 级",
+      "Description": "加载级别，在此级别下第二个阴影级联的分辨率会逐渐减半，持续0.5秒以上。原版：14。"
+    },
+    {
+      "Field": "chrWetDisablePlayer",
+      "Name": "玩家湿润度关闭等级",
+      "Description": "本地玩家不再因雨水或水体而变湿的加载等级。21 = 永不。"
+    },
+    {
+      "Field": "chrWetDisableRemotePlayer",
+      "Name": "远程玩家湿度降低等级",
+      "Description": "加载等级，在此等级下其他在线玩家不再会被雨水弄湿。21 = 从不。"
+    },
+    {
+      "Field": "chrWetDisableEnemy",
+      "Name": "敌人湿度值已取消。",
+      "Description": "加载等级，在此等级下，敌人和NPC不会因雨水而变湿。21 = 从不。"
+    },
+    {
+      "Field": "dynamicResolutionPercentageMin",
+      "Name": "动态分辨率最低百分比",
+      "Description": "最低渲染分辨率（占全分辨率的比例）可能使用的动态分辨率。0 = 100%。原版PC行分辨率：70。"
+    },
+    {
+      "Field": "dynamicResolutionPercentageMax",
+      "Name": "动态分辨率最大百分比",
+      "Description": "最高渲染分辨率（占全分辨率的比例）可能会使用。0 = 100%。原版：100（在第32行和第42行中为75）。"
+    },
+    {
+      "Field": "reserve1",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

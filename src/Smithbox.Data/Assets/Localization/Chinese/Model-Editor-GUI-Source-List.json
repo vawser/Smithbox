@@ -1,0 +1,116 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_SourceList_Header",
+      "Text": "容器"
+    },
+    {
+      "Key": "MODEL_SourceList_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "MODEL_SourceList_Tab_Characters",
+      "Text": "角色"
+    },
+    {
+      "Key": "MODEL_SourceList_Tab_Objects",
+      "Text": "对象"
+    },
+    {
+      "Key": "MODEL_SourceList_Tab_Assets",
+      "Text": "资源"
+    },
+    {
+      "Key": "MODEL_SourceList_Tab_Parts",
+      "Text": "部件"
+    },
+    {
+      "Key": "MODEL_SourceList_MapPieces",
+      "Text": "地图部件"
+    },
+    {
+      "Key": "MODEL_SourceList_Filter_TT",
+      "Text": "筛选模型列表条目。\n\n命令：\nedge：仅列出包含 EDGE 文件的容器（只狼对象的 objbnd 中，或地图片段所在地图的 edgebhd 中）。\ngrass：仅列出包含 GRASS 文件的容器。\n命令后的文本仍会按名称筛选，例如 edge: o002。首次在标签页中使用时，会在后台读取该标签页的文件。"
+    },
+    {
+      "Key": "MODEL_SourceList_Indexing_Edge",
+      "Text": "查找EDGE文件：已读取{0} / {1}个容器。"
+    },
+    {
+      "Key": "MODEL_SourceList_Indexing_Grass",
+      "Text": "正在查找 GRASS 文件：已读取 {0} / {1} 个容器。"
+    },
+    {
+      "Key": "MODEL_SourceList_Sidecar_Index_Failed",
+      "Text": "无法读取{0}以查找其EDGE和GRASS文件。"
+    },
+    {
+      "Key": "MODEL_SourceList_Toggle_Load_Mode_Select",
+      "Text": "选择时加载"
+    },
+    {
+      "Key": "MODEL_SourceList_Toggle_Load_Mode_Double_Click",
+      "Text": "双击时加载"
+    },
+    {
+      "Key": "MODEL_SourceList_Toggle_Load_Mode_TT",
+      "Text": "模型如何从模型源列表加载。\n加载类型：{0}"
+    },
+    {
+      "Key": "MODEL_SourceList_Context_Action_Load",
+      "Text": "加载"
+    },
+    {
+      "Key": "MODEL_SourceList_Context_Action_Copy_Name",
+      "Text": "复制名称"
+    },
+    {
+      "Key": "MODEL_SourceList_Context_Action_Copy_Name_TT",
+      "Text": "将此容器的名称复制到剪贴板。"
+    },
+    {
+      "Key": "MODEL_SourceList_Context_Action_Update_Alias_Header",
+      "Text": "更新别名"
+    },
+    {
+      "Key": "MODEL_SourceList_Context_Action_Update_Alias_TT",
+      "Text": "更新此容器名称的别名。"
+    },
+    {
+      "Key": "MODEL_SourceList_Alias_Name",
+      "Text": "别名名称"
+    },
+    {
+      "Key": "MODEL_SourceList_Alias_Name_TT",
+      "Text": "此模型名称的别名。"
+    },
+    {
+      "Key": "MODEL_SourceList_Commit_Alias",
+      "Text": "提交"
+    },
+    {
+      "Key": "MODEL_SourceList_Commit_Alias_TT",
+      "Text": "更新此模型名称的别名条目。"
+    },
+    {
+      "Key": "MODEL_SourceList_Log_Update_Alias",
+      "Text": "已更新别名。"
+    },
+    {
+      "Key": "MODEL_SourceList_Menu_Header",
+      "Text": "源列表"
+    },
+    {
+      "Key": "MODEL_SourceList_Toggle_Load_Mode",
+      "Text": "加载风格"
+    },
+    {
+      "Key": "MODEL_SourceList_Toggle_Load_Mode_Select_TT",
+      "Text": "当在源列表中选中时，模型容器已加载。"
+    },
+    {
+      "Key": "MODEL_SourceList_Toggle_Load_Mode_Double_Click_TT",
+      "Text": "在源列表双击时，模型容器将被加载。"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "Param": "ESTUS_FLASK_RECOVERY_PARAM_ST",
+  "Type": "ESTUS_FLASK_RECOVERY_PARAM_ST",
+  "Name": "ESTUS_FLASK_RECOVERY_PARAM_ST",
+  "Description": "当敌人被杀死时，圣杯瓶充能会恢复。敌人的NpcParam 圣杯瓶恢复参数ID决定行号；相同的ID会在HPEstusFlaskRecoveryParam（深红色圣杯瓶充能）和MPEstusFlaskRecoveryParam（天蓝色圣杯瓶充能）中进行查找。列号由本地玩家的多人在线角色以及他们加入的方式决定。只有当敌人的圣杯瓶恢复机会（NpcParam）成功，且玩家持有的费用少于他们的圣杯瓶配额时，才会给予费用。这两个参数共享这一规则。",
+  "Fields": [
+    {
+      "Field": "host",
+      "Name": "主机",
+      "Description": "Flask费用恢复给主机，或恢复给任何既不是合作者也不是入侵者的玩家（包括离线游戏）。原版：1到15。"
+    },
+    {
+      "Field": "invadeOrb_None",
+      "Name": "入侵球 - 无",
+      "Description": "通过入侵加入的入侵者重新获得了 Flask 费用（而非通过召唤记号）。"
+    },
+    {
+      "Field": "invadeOrb_Umbasa",
+      "Name": "入侵球 - 金色",
+      "Description": "游戏中似乎未使用（仅读取了第一次入侵列）。"
+    },
+    {
+      "Field": "invadeOrb_Berserker",
+      "Name": "入侵球 - 狂暴者",
+      "Description": "游戏中似乎未使用（仅读取了第一次入侵列）。"
+    },
+    {
+      "Field": "invadeOrb_Sinners",
+      "Name": "入侵球 - 罪人",
+      "Description": "游戏中似乎未使用（仅读取了第一次入侵列）。"
+    },
+    {
+      "Field": "invadeSign_None",
+      "Name": "入侵标志 - 无",
+      "Description": "由红色召唤记号召唤的入侵者所消耗的 Flask 药剂已恢复。"
+    },
+    {
+      "Field": "invadeSign_Umbasa",
+      "Name": "入侵标志 - 金色",
+      "Description": "游戏中似乎未使用（仅读取第一个登录入侵者列）。"
+    },
+    {
+      "Field": "invadeSign_Berserker",
+      "Name": "入侵标志 - 狂战士",
+      "Description": "游戏中似乎未使用（仅读取第一个登录入侵者列）。"
+    },
+    {
+      "Field": "invadeSign_Sinners",
+      "Name": "入侵标志 - 罪人",
+      "Description": "游戏中似乎未使用（仅读取第一个登录入侵者列）。"
+    },
+    {
+      "Field": "invadeRing_Sinners",
+      "Name": "入侵环",
+      "Description": "通过环形召唤（猎人或守护者加入类型）加入的入侵者，Flask费用恢复。仅在满足额外会话条件时使用；否则入侵者得0。"
+    },
+    {
+      "Field": "invadeRing_Rosalia",
+      "Name": "《入侵环 - 罗萨利亚》",
+      "Description": "游戏中似乎未使用（仅读取了第一个环型入侵者列）。"
+    },
+    {
+      "Field": "invadeRing_Forest",
+      "Name": "入侵环 - 森林",
+      "Description": "游戏中似乎未使用（仅读取了第一个环型入侵者列）。"
+    },
+    {
+      "Field": "coopSign_None",
+      "Name": "合作标志 - 无",
+      "Description": "通过召唤记号召唤的协作者所消耗的 Flask 费用恢复（例如使用卷曲手指）。原版：0到8。"
+    },
+    {
+      "Field": "coopSign_Umbasa",
+      "Name": "合作标志 - 金色",
+      "Description": "游戏中似乎未使用（仅读取第一个合作者标记列）。"
+    },
+    {
+      "Field": "coopSign_Berserker",
+      "Name": "合作标志 - 狂战士",
+      "Description": "游戏中似乎未使用（仅读取第一个合作者标记列）。"
+    },
+    {
+      "Field": "coopSign_Sinners",
+      "Name": "合作标志 - 罪人",
+      "Description": "游戏中似乎未使用（仅读取第一个合作者标记列）。"
+    },
+    {
+      "Field": "coopRing_RedHunter",
+      "Name": "合作环 - 猎人",
+      "Description": "通过戒指加入的合作者（猎人，如蓝色密码戒指）的 Flask 费用恢复。仅在满足额外会话条件时使用；否则合作者得 0。"
+    },
+    {
+      "Field": "invadeRing_Anor",
+      "Name": "《入侵环 - 阿诺尔》",
+      "Description": "游戏中似乎未使用（仅读取了第一个环型入侵者列）。"
+    },
+    {
+      "Field": "paramReplaceRate",
+      "Name": "更换率",
+      "Description": "每次击杀时有10000分之一的机会使用替换ID行而不是这一行（当滚动结果为0到10000且小于或等于此值时，0仍然有1/10001的概率被替换）。仅在替换ID为0或更高时进行检查。在10100–10600和20100–20600链中，原版为300（HP）和150（FP）。"
+    },
+    {
+      "Field": "paramReplaceId",
+      "Name": "替换ID。",
+      "Description": "当替换率滚动成功时，使用相同参数的行代替。只进行一次替换：替换行的自身替换ID不会被遵循。缺失的行保留此行。-1：无。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

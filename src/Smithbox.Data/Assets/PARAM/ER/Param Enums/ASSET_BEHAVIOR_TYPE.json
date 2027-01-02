@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ASSET_BEHAVIOR_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "资产行为类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Dynamic"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "动态"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Static"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "静态"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Partial Static"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部分静态"
         }
       ]
     }

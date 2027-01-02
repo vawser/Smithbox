@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "PARTS_DRAW_FOWARD_DRAW_ENVMAP_BLEND_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "部件绘制前向绘制环境贴图混合类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Type 0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型0"
         }
       ]
     }

@@ -886,75 +886,113 @@ public class ParamData : IDisposable
 
     public async Task<bool> SetupParamAnnotations()
     {
-        await Task.Yield(); 
+        await Task.Yield();
 
-        ParamAnnotationLanguages = new();
+        var resolver = LocalizedAssets.CreateForProjectPath(Project.Descriptor.ProjectPath);
+        var languages = await LoadParamAnnotationLanguages(resolver);
+        var game = ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType);
 
-        // Build the language list first
-        var sourcefile = Path.Join(AppContext.BaseDirectory, "Assets", "PARAM", "Annotation Languages.json");
+        var annotations = new ParamAnnotations();
 
-        if (Path.Exists(sourcefile))
-        {
-            var file = await File.ReadAllTextAsync(sourcefile);
-            try
-            {
-                ParamAnnotationLanguages = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamAnnotationLanguages);
-            }
-            catch (Exception e)
-            {
-                Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Param_Annotation_Languages", file), LogPriority.High, e);
-            }
-        }
-        else
-        {
-            // Default to English if the file is missing
-            var english = new ParamAnnotationLanguageEntry();
-            english.Name = "English";
-            english.Folder = "English";
-
-            ParamAnnotationLanguages.Languages.Add(english);
-        }
-
-        // Then build the annotations
-        ParamAnnotations = new();
-
-        foreach (var lang in ParamAnnotationLanguages.Languages)
+        foreach (var lang in languages.Languages)
         {
             var paramList = new ParamAnnotationList();
-            ParamAnnotations.Entries.Add(lang, paramList);
+            annotations.Entries.Add(lang, paramList);
 
-            var sourceFolder = Path.Join(AppContext.BaseDirectory, "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Param Annotations", lang.Folder);
+            if (string.IsNullOrEmpty(lang.Folder))
+                continue;
 
-#if DEBUG
-            if (CFG.Current.Developer.Developer_Enable_Tools)
+            var currentRelative = $"PARAM/{game}/Param Annotations/{lang.Folder}";
+            var defaultRelative = $"PARAM/{game}/Param Annotations/{LocalizedAssetResolver.EnglishFolder}";
+            var directories = resolver.GetCandidates(currentRelative, currentRelative, defaultRelative, defaultRelative);
+
+            // Low priority first: base English → project English → base language → project language
+            foreach (var directory in LocalizedAssetResolver.MergeOrder(directories))
             {
-                sourceFolder = Path.Join(CFG.Current.Developer.Developer_Smithbox_Build_Folder, $@"\src\Smithbox.Data\Assets\PARAM\{ProjectUtils.GetGameDirectory(Project)}\Param Annotations", lang.Folder);
-            }
-#endif
+                if (!Directory.Exists(directory.Path))
+                    continue;
 
-            if (Path.Exists(sourceFolder))
-            {
-                foreach (var entry in Directory.EnumerateFiles(sourceFolder))
+                foreach (var entry in Directory.EnumerateFiles(directory.Path))
                 {
-                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
+                        var file = await File.ReadAllTextAsync(entry);
                         var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamAnnotationEntry);
 
-                        if (!ParamAnnotations.Entries[lang].Params.Any(e => e.Param == layout.Param))
-                        {
-                            ParamAnnotations.Entries[lang].Params.Add(layout);
-                        }
+                        if (layout == null)
+                            continue;
+
+                        LocalizedDataMerge.MergeParamAnnotationEntries(paramList.Params, new[] { layout });
                     }
                     catch (Exception e)
                     {
-                        Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Param_Annotation_Entry", file), LogPriority.High, e);
+                        Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Param_Annotation_Entry", entry), LogPriority.High, e);
                     }
                 }
             }
         }
 
+        ParamAnnotationLanguages = languages;
+        ParamAnnotations = annotations;
+
         return true;
+    }
+
+    /// <summary>
+    /// The annotation languages from the base registration file, with any extra languages the project registers
+    /// in .smithbox/Assets/PARAM/Annotation Languages.json.
+    /// </summary>
+    private async Task<ParamAnnotationLanguages> LoadParamAnnotationLanguages(LocalizedAssetResolver resolver)
+    {
+        var result = new ParamAnnotationLanguages();
+
+        async Task ReadRegistration(string path)
+        {
+            if (string.IsNullOrEmpty(path) || !File.Exists(path))
+                return;
+
+            try
+            {
+                var file = await File.ReadAllTextAsync(path);
+                var loaded = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamAnnotationLanguages);
+
+                if (loaded?.Languages == null)
+                    return;
+
+                foreach (var lang in loaded.Languages)
+                {
+                    if (lang == null || string.IsNullOrEmpty(lang.Name))
+                        continue;
+
+                    var existing = result.Languages.FirstOrDefault(e =>
+                        string.Equals(e.Name, lang.Name, StringComparison.OrdinalIgnoreCase));
+
+                    if (existing == null)
+                        result.Languages.Add(lang);
+                    else if (!string.IsNullOrEmpty(lang.Folder))
+                        existing.Folder = lang.Folder;
+                }
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Param_Annotation_Languages", path), LogPriority.High, e);
+            }
+        }
+
+        await ReadRegistration(resolver.ResolveBasePath("PARAM/Annotation Languages.json"));
+        await ReadRegistration(resolver.ResolveProjectRootPath(".smithbox/Assets/PARAM/Annotation Languages.json"));
+
+        if (!result.Languages.Any(e => string.Equals(e.Name, LocalizedAssetResolver.EnglishFolder, StringComparison.OrdinalIgnoreCase)))
+        {
+            result.Languages.Add(new ParamAnnotationLanguageEntry
+            {
+                Key = "PARAM_Language_English",
+                Name = LocalizedAssetResolver.EnglishFolder,
+                Folder = LocalizedAssetResolver.EnglishFolder,
+            });
+        }
+
+        return result;
     }
 
     public async Task<bool> SetupSecondaryLanguageOptions()
@@ -997,66 +1035,42 @@ public class ParamData : IDisposable
     {
         await Task.Yield();
 
-        Enums = new();
+        var resolver = LocalizedAssets.CreateForProjectPath(Project.Descriptor.ProjectPath);
+        var game = ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType);
+        var enums = new ParamEnums();
+
+        async Task ReadFolder(string folder)
+        {
+            if (string.IsNullOrEmpty(folder) || !Directory.Exists(folder))
+                return;
+
+            foreach (var entry in Directory.EnumerateFiles(folder))
+            {
+                try
+                {
+                    var file = await File.ReadAllTextAsync(entry);
+                    var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamEnumEntry);
+
+                    if (layout == null || string.IsNullOrEmpty(layout.Key))
+                        continue;
+
+                    LocalizedDataMerge.MergeParamEnumEntries(enums.List, new[] { layout });
+                }
+                catch (Exception e)
+                {
+                    Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Param_Enum_Entry", entry), LogPriority.High, e);
+                }
+            }
+        }
+
+        // Base first (lower priority), then the project's own entries merged over it by key and language node
+        if (!CFG.Current.ParamEditor.Param_Editor_Enable_Param_Enum_Override)
+            await ReadFolder(resolver.ResolveBasePath($"PARAM/{game}/Param Enums"));
 
         if (CFG.Current.ParamEditor.Param_Editor_Enable_Param_Enum_Addition)
-        {
-            // Build project-local first, so it takes precedence over the base versions
-            var projectFolder = Path.Join(Project.Descriptor.ProjectPath, ".smithbox", "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Param Enums");
+            await ReadFolder(resolver.ResolveProjectRootPath($".smithbox/Assets/PARAM/{game}/Param Enums"));
 
-            if (Path.Exists(projectFolder))
-            {
-                foreach (var entry in Directory.EnumerateFiles(projectFolder))
-                {
-                    var file = await File.ReadAllTextAsync(entry);
-                    try
-                    {
-                        var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamEnumEntry);
-
-                        if (!Enums.List.Any(e => e.Key == layout.Key))
-                        {
-                            Enums.List.Add(layout);
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Param_Enum_Entry", file), LogPriority.High, e);
-                    }
-                }
-            }
-        }
-
-        if (!CFG.Current.ParamEditor.Param_Editor_Enable_Param_Enum_Override)
-        {
-            var sourceFolder = Path.Join(AppContext.BaseDirectory, "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Param Enums");
-
-#if DEBUG
-            if (CFG.Current.Developer.Developer_Enable_Tools)
-            {
-                sourceFolder = Path.Join(CFG.Current.Developer.Developer_Smithbox_Build_Folder, $@"\src\Smithbox.Data\Assets\PARAM\{ProjectUtils.GetGameDirectory(Project)}\Param Enums");
-            }
-#endif
-            if (Path.Exists(sourceFolder))
-            {
-                foreach (var entry in Directory.EnumerateFiles(sourceFolder))
-                {
-                    var file = await File.ReadAllTextAsync(entry);
-                    try
-                    {
-                        var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamEnumEntry);
-
-                        if (!Enums.List.Any(e => e.Key == layout.Key))
-                        {
-                            Enums.List.Add(layout);
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Param_Enum_Entry", file), LogPriority.High, e);
-                    }
-                }
-            }
-        }
+        Enums = enums;
 
         return true;
     }
@@ -1066,50 +1080,36 @@ public class ParamData : IDisposable
     {
         await Task.Yield();
 
-        GraphAnnotations = new();
+        var resolver = LocalizedAssets.CreateForProjectPath(Project.Descriptor.ProjectPath);
+        var game = ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType);
+        var annotations = new GraphAnnotations();
 
-        if (CFG.Current.ParamEditor.Param_Editor_Enable_Graph_Annotation_Addition)
+        var includeProject = CFG.Current.ParamEditor.Param_Editor_Enable_Graph_Annotation_Addition;
+        var includeBase = !CFG.Current.ParamEditor.Param_Editor_Enable_Graph_Annotation_Override;
+
+        var candidates = resolver.GetSubfolderLanguageCandidates($"PARAM/{game}/Graph Annotations/Annotations.json")
+            .Where(c => c.IsProject ? includeProject : includeBase)
+            .ToList();
+
+        // Low priority first: base English → project flat → base language → project language
+        foreach (var candidate in LocalizedAssetResolver.MergeOrder(candidates))
         {
-            // Build project-local first, so it takes precedence over the base versions
-            var projectFolder = Path.Join(Project.Descriptor.ProjectPath, ".smithbox", "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Graph Annotations");
+            if (!File.Exists(candidate.Path))
+                continue;
 
-            if (Path.Exists(projectFolder))
+            try
             {
-                var fileName = Path.Combine(projectFolder, $"Annotations.json");
-
-                var file = await File.ReadAllTextAsync(fileName);
-
-                try
-                {
-                    GraphAnnotations = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.GraphAnnotations);
-                }
-                catch (Exception e)
-                {
-                    Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Graph_Annotation", file), LogPriority.High, e);
-                }
+                var file = await File.ReadAllTextAsync(candidate.Path);
+                var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.GraphAnnotations);
+                LocalizedDataMerge.MergeGraphAnnotations(annotations, layout);
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Graph_Annotation", candidate.Path), LogPriority.High, e);
             }
         }
 
-        if (!CFG.Current.ParamEditor.Param_Editor_Enable_Graph_Annotation_Override)
-        {
-            var sourceFolder = Path.Join(AppContext.BaseDirectory, "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Graph Annotations");
-
-            if (Path.Exists(sourceFolder))
-            {
-                var fileName = Path.Combine(sourceFolder, $"Annotations.json");
-
-                var file = await File.ReadAllTextAsync(fileName);
-
-                try
-                {
-                    GraphAnnotations = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.GraphAnnotations);
-                }
-                catch (Exception e)
-                {
-                    Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Graph_Annotation", file), LogPriority.High, e);
-                }
-            }
-        }
+        GraphAnnotations = annotations;
 
         return true;
     }
@@ -1117,57 +1117,36 @@ public class ParamData : IDisposable
     {
         await Task.Yield();
 
-        RowFmgAnnotations = new();
+        var resolver = LocalizedAssets.CreateForProjectPath(Project.Descriptor.ProjectPath);
+        var game = ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType);
+        var annotations = new RowFmgAnnotations();
 
-        if (CFG.Current.ParamEditor.Param_Editor_Enable_Row_FMG_Annotation_Addition)
+        var includeProject = CFG.Current.ParamEditor.Param_Editor_Enable_Row_FMG_Annotation_Addition;
+        var includeBase = !CFG.Current.ParamEditor.Param_Editor_Enable_Row_FMG_Annotation_Override;
+
+        var candidates = resolver.GetSubfolderLanguageCandidates($"PARAM/{game}/Row FMG Annotations/Annotations.json")
+            .Where(c => c.IsProject ? includeProject : includeBase)
+            .ToList();
+
+        // Low priority first: base English → project flat → base language → project language
+        foreach (var candidate in LocalizedAssetResolver.MergeOrder(candidates))
         {
-            // Build project-local first, so it takes precedence over the base versions
-            var projectFolder = Path.Join(Project.Descriptor.ProjectPath, ".smithbox", "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Row FMG Annotations");
+            if (!File.Exists(candidate.Path))
+                continue;
 
-            if (Path.Exists(projectFolder))
+            try
             {
-                var fileName = Path.Combine(projectFolder, $"Annotations.json");
-
-                var file = await File.ReadAllTextAsync(fileName);
-
-                try
-                {
-                    RowFmgAnnotations = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.RowFmgAnnotations);
-                }
-                catch (Exception e)
-                {
-                    Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Row_FMG_Annotation", file), LogPriority.High, e);
-                }
+                var file = await File.ReadAllTextAsync(candidate.Path);
+                var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.RowFmgAnnotations);
+                LocalizedDataMerge.MergeRowFmgAnnotations(annotations, layout);
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Row_FMG_Annotation", candidate.Path), LogPriority.High, e);
             }
         }
 
-        if (!CFG.Current.ParamEditor.Param_Editor_Enable_Row_FMG_Annotation_Override)
-        {
-            var sourceFolder = Path.Join(AppContext.BaseDirectory, "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Row FMG Annotations");
-
-#if DEBUG
-            if (CFG.Current.Developer.Developer_Enable_Tools)
-            {
-                sourceFolder = Path.Join(CFG.Current.Developer.Developer_Smithbox_Build_Folder, $@"\src\Smithbox.Data\Assets\PARAM\{ProjectUtils.GetGameDirectory(Project)}\Row FMG Annotations");
-            }
-#endif
-
-            if (Path.Exists(sourceFolder))
-            {
-                var fileName = Path.Combine(sourceFolder, $"Annotations.json");
-
-                var file = await File.ReadAllTextAsync(fileName);
-
-                try
-                {
-                    RowFmgAnnotations = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.RowFmgAnnotations);
-                }
-                catch (Exception e)
-                {
-                    Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Row_FMG_Annotation", file), LogPriority.High, e);
-                }
-            }
-        }
+        RowFmgAnnotations = annotations;
 
         return true;
     }
@@ -1276,59 +1255,41 @@ public class ParamData : IDisposable
     {
         await Task.Yield();
 
-        ParamCategories = new();
+        var resolver = LocalizedAssets.CreateForProjectPath(Project.Descriptor.ProjectPath);
+        var game = ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType);
+        var categories = new ParamCategories();
 
-        if (CFG.Current.ParamEditor.Param_Editor_Enable_Param_Category_Addition)
+        async Task ReadFolder(string folder)
         {
-            var projectFolder = Path.Join(Project.Descriptor.ProjectPath, ".smithbox", "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Param Categories");
+            if (string.IsNullOrEmpty(folder) || !Directory.Exists(folder))
+                return;
 
-            if (Path.Exists(projectFolder))
+            foreach (var entry in Directory.EnumerateFiles(folder))
             {
-                foreach (var entry in Directory.EnumerateFiles(projectFolder))
+                try
                 {
                     var file = await File.ReadAllTextAsync(entry);
-                    try
-                    {
-                        var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamCategoryEntry);
+                    var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamCategoryEntry);
 
-                        if (!ParamCategories.Categories.Any(e => e.Key == layout.Key))
-                        {
-                            ParamCategories.Categories.Add(layout);
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Param_Categories", file), LogPriority.High, e);
-                    }
+                    if (layout == null || string.IsNullOrEmpty(layout.Key))
+                        continue;
+
+                    LocalizedDataMerge.MergeParamCategoryEntries(categories.Categories, new[] { layout });
+                }
+                catch (Exception e)
+                {
+                    Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Param_Categories", entry), LogPriority.High, e);
                 }
             }
         }
 
         if (!CFG.Current.ParamEditor.Param_Editor_Enable_Param_Category_Override)
-        {
-            var sourceFolder = Path.Join(AppContext.BaseDirectory, "Assets", "PARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Param Categories");
+            await ReadFolder(resolver.ResolveBasePath($"PARAM/{game}/Param Categories"));
 
-            if (Path.Exists(sourceFolder))
-            {
-                foreach (var entry in Directory.EnumerateFiles(sourceFolder))
-                {
-                    var file = await File.ReadAllTextAsync(entry);
-                    try
-                    {
-                        var layout = JsonSerializer.Deserialize(file, ParamEditorJsonSerializerContext.Default.ParamCategoryEntry);
+        if (CFG.Current.ParamEditor.Param_Editor_Enable_Param_Category_Addition)
+            await ReadFolder(resolver.ResolveProjectRootPath($".smithbox/Assets/PARAM/{game}/Param Categories"));
 
-                        if (!ParamCategories.Categories.Any(e => e.Key == layout.Key))
-                        {
-                            ParamCategories.Categories.Add(layout);
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        Smithbox.LogError(this, LOC.Get("PARAM_Data_Log_Failed_Deseralize_Param_Categories", file), LogPriority.High, e);
-                    }
-                }
-            }
-        }
+        ParamCategories = categories;
 
         return true;
     }

@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "MAGIC_CATEGORY"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "魔法类别"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Sorcery"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "魔法"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Incantation"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "祷告"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Pyromancy"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "祷告"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Vow Magic"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "誓言魔法"
         }
       ]
     }

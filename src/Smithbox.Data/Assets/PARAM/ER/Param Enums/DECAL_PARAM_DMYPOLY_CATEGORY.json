@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "DECAL_PARAM_DMYPOLY_CATEGORY"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "DECAL_PARAM_DMYPOLY_CATEGORY"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Character"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "角色"
         }
       ]
     },
@@ -22,12 +30,20 @@
         {
           "Language": "English",
           "Text": "Weapon Slot A"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "武器槽A"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One of the two hand weapon models; which hand is unverified."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "两种手持武器模型之一；哪一把手尚未确认。"
         }
       ]
     },
@@ -37,12 +53,20 @@
         {
           "Language": "English",
           "Text": "Weapon Slot B"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "武器槽B"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The other hand weapon model; which hand is unverified."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "另一只手的武器模型；哪只手尚未确认。"
         }
       ]
     }

@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "Attack Category"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "攻击类别"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Only SpEffects with Weapon Param Change = None affect these attacks."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "只有具有武器参数更改的SpEffects不影响这些攻击。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Right-Hand Weapon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "右手武器"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Player right-hand attacks. SpEffects with Weapon Param Change None or Right-hand affect them."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "玩家使用右手攻击。使用武器参数编辑时，没有参数或右手攻击会对其产生影响。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Left-Hand Weapon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "左手武器"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Player left-hand attacks. SpEffects with Weapon Param Change None or Left-hand affect them."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "玩家左手攻击。使用武器参数编辑时，没有更改或左手参数会影响它们。"
         }
       ]
     },
@@ -58,12 +86,20 @@
         {
           "Language": "English",
           "Text": "Sorcery"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "魔法"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Sorceries. Only SpEffects with Sorcery Param Change (magParamChange) set affect them."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "魔法效果。只有设置了“魔法参数修改”（magParamChange）的魔法效果会影响它们。"
         }
       ]
     },
@@ -73,12 +109,20 @@
         {
           "Language": "English",
           "Text": "Incantation"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "祷告"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Incantations. Only SpEffects with Incantation Param Change (miracleParamChange) set affect them."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "咒语。只有设置了“咒语参数更改”（miracleParamChange）的SpEffects才会受到影响。"
         }
       ]
     },
@@ -88,12 +132,20 @@
         {
           "Language": "English",
           "Text": "Body"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "身体"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Unarmed and body attacks (also thrown goods). Only SpEffects with Weapon Param Change = None affect these attacks."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无武器且身体攻击（包括投掷物品）。只有带有武器参数更改的SpEffects等于None的攻击才会受到影响。"
         }
       ]
     },
@@ -103,12 +155,20 @@
         {
           "Language": "English",
           "Text": "NPC Attack 1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "NPC 攻击 1"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Default NPC attacks. Only SpEffects with Weapon Param Change = None affect these attacks."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "默认NPC攻击。只有武器参数编辑为“无”的SpEffects会影响这些攻击。"
         }
       ]
     },
@@ -118,12 +178,20 @@
         {
           "Language": "English",
           "Text": "NPC Attack 2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "NPC攻击2"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Secondary NPC attacks. Only SpEffects with Weapon Param Change = None affect these attacks."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "次要NPC攻击。只有武器参数编辑为“无”的SpEffects会影响这些攻击。"
         }
       ]
     },
@@ -133,12 +201,20 @@
         {
           "Language": "English",
           "Text": "NPC Attack 3"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "NPC攻击3"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Only SpEffects with Weapon Param Change = None affect these attacks. Unused in vanilla."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "只有具有武器参数更改的SpEffects不影响这些攻击。在原始版本中未使用。"
         }
       ]
     },
@@ -148,12 +224,20 @@
         {
           "Language": "English",
           "Text": "Kick"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "踢"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Kicks. SpEffects with Weapon Param Change None or Kick affect them."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "踢击。使用武器参数编辑时，如果没有更改，则效果为踢击。"
         }
       ]
     },
@@ -163,12 +247,20 @@
         {
           "Language": "English",
           "Text": "Shaman"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "萨满"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Only SpEffects with Shaman Param Change set affect them (DS3 used this for pyromancy). Unused in vanilla."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "只有具有萨满参数变化的SpEffects会影响它们（DS3使用此效果处理火术）。在原始版本中未使用。"
         }
       ]
     },
@@ -178,12 +270,20 @@
         {
           "Language": "English",
           "Text": "Both Hands"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "双手"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "SpEffects with Weapon Param Change None, Right-hand or Left-hand affect them. Unused in vanilla."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "武器参数修改无效果，影响为右手或左手操作。在原始版本中未使用。"
         }
       ]
     },
@@ -193,12 +293,20 @@
         {
           "Language": "English",
           "Text": "Active Weapon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "现役武器"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Player weapon attacks. SpEffects with Weapon Param Change None or Right-hand affect them; Left-hand buffs also apply while the left weapon is two-handed."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "玩家武器攻击。使用武器参数编辑时，右手操作的效果会生效；左手操作的力量加成在左手武器为双手武器时也会生效。"
         }
       ]
     }

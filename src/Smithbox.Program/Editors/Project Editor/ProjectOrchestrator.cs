@@ -1056,6 +1056,7 @@ public class ProjectOrchestrator : IDisposable
                 RunOnMainThread(() =>
                 {
                     Smithbox.Instance.ResetProgramName();
+                    LocalizedAssets.OnProjectChanged();
                     EndProjectLoad();
                 });
 
@@ -1069,7 +1070,11 @@ public class ProjectOrchestrator : IDisposable
             LogProjectLoadFailure(curProject, e);
             ShowLoadFailure(curProject, e.Message);
 
-            RunOnMainThread(EndProjectLoad);
+            RunOnMainThread(() =>
+            {
+                LocalizedAssets.OnProjectChanged();
+                EndProjectLoad();
+            });
 
             return false;
         }
@@ -1115,6 +1120,9 @@ public class ProjectOrchestrator : IDisposable
         curProject.IsSelected = true;
 
         SelectedProject = curProject;
+
+        // Localization follows the selected project: UI overrides and localized caches are reloaded
+        LocalizedAssets.OnProjectChanged();
 
         // Used for the DCX heuristic
         BinaryReaderEx.CurrentProjectType = $"{curProject.Descriptor.ProjectType}";
@@ -1272,6 +1280,9 @@ public class ProjectOrchestrator : IDisposable
             else
             {
                 Smithbox.Instance.ResetProgramName();
+
+                // No project left: the UI falls back to the base language pack
+                LocalizedAssets.OnProjectChanged();
             }
         }
     }
@@ -1288,6 +1299,9 @@ public class ProjectOrchestrator : IDisposable
 
         project.IsSelected = true;
         SelectedProject = project;
+
+        // Localization follows the selected project: UI overrides and localized caches are reloaded
+        LocalizedAssets.OnProjectChanged();
 
         BinaryReaderEx.CurrentProjectType = $"{project.Descriptor.ProjectType}";
 
@@ -1384,7 +1398,7 @@ public class ProjectOrchestrator : IDisposable
         if (!IsProjectLoading)
             return;
 
-        ImGui.OpenPopup($"Loading Project##ProjectLoad");
+        ImGui.OpenPopup($"{LOC.Get("PROJECT_Setup_Progress_Title")}##ProjectLoad");
 
         if (!InitialLayout)
         {
@@ -1393,7 +1407,7 @@ public class ProjectOrchestrator : IDisposable
         }
 
         if (ImGui.BeginPopupModal(
-            $"Loading Project##ProjectLoad",
+            $"{LOC.Get("PROJECT_Setup_Progress_Title")}##ProjectLoad",
             ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoMove))
         {
             ProjectLoadProgress progress;
@@ -1435,6 +1449,8 @@ public class ProjectOrchestrator : IDisposable
 
         Projects.Clear();
         SelectedProject = null;
+
+        LocalizedAssets.Invalidate();
 
         _disposed = true;
     }

@@ -1,0 +1,28 @@
+{
+  "Param": "BULLET_CREATE_LIMIT_PARAM_ST",
+  "Type": "BULLET_CREATE_LIMIT_PARAM_ST",
+  "Name": "BULLET_CREATE_LIMIT_PARAM_ST",
+  "Description": "显示同一组同时可以存在多少发子弹。子弹或法术通过其创建限制组ID（子弹、魔法）加入组，这里指的是行ID；组0永远不受限制。",
+  "Fields": [
+    {
+      "Field": "limitNum_byGroup",
+      "Name": "组中的最大子弹数",
+      "Description": "该组中的大多数子弹可以同时存在。当某个组中的子弹与弹盖一起被创建时，最旧的子弹（及其子子弹）会被移除以腾出空间。创建限制组已达到上限的法术无法再次施放。"
+    },
+    {
+      "Field": "isLimitEachOwner",
+      "Name": "每位所有者限制",
+      "Description": "如果启用，计数仅包括同一所有者发射的该组的子弹，且计算的是该所有者最旧的子弹。如果关闭，则计算该组的所有子弹，无论谁发射的。原版：除0行外，每行均启用。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "ID": "MotionBlur-Editor[Yebis]",
+  "Name": "运动模糊",
+  "Description": "基于相机和物体速度应用屏幕空间运动模糊，以模拟相机快门曝光随时间的变化。产生方向性拖影和时间混合效果，以增强运动真实感或电影感。",
+  "Fields": [
+    {
+      "ID": "GSPresents-MotionBlur-Enable",
+      "Name": "启用运动模糊。",
+      "Description": "启用或禁用运动模糊效果。当禁用时，不会应用基于速度的时间模糊。",
+      "Type": "ByteField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "MotionBlur[GS Presents] Motion Blur Intensity",
+      "Name": "运动模糊强度",
+      "Description": "控制运动模糊的整体强度。较高的值会增加条纹长度以及快速移动物体的时间融合。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "MotionBlur[GS Presents] Blur Max Length",
+      "Name": "模糊最大长度",
+      "Description": "运动模糊条纹的最大允许屏幕空间长度，以限制极端速度伪影。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "MotionBlur[GS Presents] Shutter Speed",
+      "Name": "快门速度",
+      "Description": "模拟相机快门曝光时间。较慢的快门速度会增加运动模糊的强度，而较快的速度则会减少它。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "MotionBlur[GS Presents] Sample Count",
+      "Name": "样本计数",
+      "Description": "沿运动向量采集的样本数量。较高的值可以提高质量，但会增加性能成本。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "MotionBlur[GS Presents] Blur ReccurenceCount",
+      "Name": "模糊恢复计数",
+      "Description": "用于模拟更强的运动痕迹时间累积的迭代模糊处理次数。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "MotionBlur[GS Presents] Bidirectional Blur",
+      "Name": "双向模糊",
+      "Description": "允许在向前和向后运动方向都应用模糊效果，从而产生更平滑且更对称的拖影效果。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "MotionBlur[GS Presents] Blur Cutoff threshold in Pixel",
+      "Name": "像素中的模糊截止阈值",
+      "Description": "应用模糊所需的最小运动长度（以像素为单位）。减少非常小的运动产生的不必要的模糊。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "GSPresents-MotionBlur-bInnerTime",
+      "Name": "启用内部模拟时间。",
+      "Description": "启用用于运动模糊评估的内部模拟时间步长，与帧时间分离，以确保稳定性。",
+      "Type": "ByteField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "GSPresents-MotionBlur-Enable Average Inner Simulation Time",
+      "Name": "启用平均内部模拟时间",
+      "Description": "平均化不同帧之间的内部模拟时间，以减少运动模糊累积的抖动。",
+      "Type": "ByteField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "GSPresents-MotionBlur-Enable Fixed Inner Simulation Time",
+      "Name": "启用固定的内部模拟时间。",
+      "Description": "使用固定的时间步长进行运动模糊模拟，以确保模糊行为的确定性和稳定性。",
+      "Type": "ByteField",
+      "Enum": null,
+      "IsBoolean": true
+    }
+  ]
+}

@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ASSET_SLIDING_BULLET_HIT_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "资产滑动子弹命中类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Static Assets Only"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅静态物件"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Never"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "永不"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Always"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "始终"
         }
       ]
     }

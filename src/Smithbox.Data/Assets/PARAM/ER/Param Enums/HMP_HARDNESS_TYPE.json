@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "HMP_HARDNESS_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "HMP硬度类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Soft"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "软"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Normal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "普通"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Hard"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "硬"
         }
       ]
     }

@@ -1,0 +1,48 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_ENUM_ModelListType_Characters",
+      "Text": "角色"
+    },
+    {
+      "Key": "MODEL_ENUM_ModelListType_Assets",
+      "Text": "资源"
+    },
+    {
+      "Key": "MODEL_ENUM_ModelListType_Parts",
+      "Text": "部件"
+    },
+    {
+      "Key": "MODEL_ENUM_ModelListType_MapPieces",
+      "Text": "地图部件"
+    },
+    {
+      "Key": "MODEL_ENUM_ModelListType_Collisions",
+      "Text": "碰撞"
+    },
+    {
+      "Key": "MODEL_ENUM_ModelListType_Navmesh",
+      "Text": "导航网格"
+    },
+    {
+      "Key": "MODEL_ENUM_ModeSelect_FLVER",
+      "Text": "FLVER"
+    },
+    {
+      "Key": "MODEL_ENUM_ModeSelect_CLM2",
+      "Text": "CLM2"
+    },
+    {
+      "Key": "MODEL_ENUM_ModeSelect_HKXPWV",
+      "Text": "HKXPWV"
+    },
+    {
+      "Key": "MODEL_ENUM_ModeSelect_EDGE",
+      "Text": "EDGE"
+    },
+    {
+      "Key": "MODEL_ENUM_ModeSelect_GRASS",
+      "Text": "GRASS"
+    }
+  ]
+}

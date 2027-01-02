@@ -1,0 +1,820 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_DisplayGroups_Header",
+      "Text": "显示组"
+    },
+    {
+      "Key": "MAP_ToolWindow_View_Toggle_Display_Groups",
+      "Text": "显示组"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Description",
+      "Text": "当任何绘制组显示时，地图对象会被绘制。站在碰撞上会显示该碰撞的绘制组。没有绘制组的地图对象总是会被绘制。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Tab_View",
+      "Text": "查看"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Tab_Selection",
+      "Text": "选择"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Tab_Edit",
+      "Text": "编辑"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Tab_View_Hint",
+      "Text": "选择视口显示哪些组。这仅影响编辑器，不会随地图保存。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Preview_Header",
+      "Text": "预览"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Selection_None",
+      "Text": "选择一张地图对象以查看它是否被绘制，并从中查看地图。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Selection_Actions_Header",
+      "Text": "从选择位置查看"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Selection_Actions_Header_TT",
+      "Text": "从选择中设置视口的组。没有保存任何内容。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_EditSet_Header",
+      "Text": "要编辑的组"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Copy_Header",
+      "Text": "从视口复制"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Copy_Header_TT",
+      "Text": "将目标保存的组替换为视口当前显示的组（在“视图”选项卡中设置）。每次更改都相当于一步撤销，并标记地图为已修改。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Nearby_Header",
+      "Text": "建议来自附近"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Nearby_Header_TT",
+      "Text": "将周围地图对象一致的组赋予每个目标。适用于放置或移动地图对象后。邻居来自同一地图，并按其包围盒之间的距离计算，因此地图块内的资产也视为与其接触。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Nearby_Count",
+      "Text": "邻居：{0}"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Nearby_Count_TT",
+      "Text": "最近地图对象中有多少投票。每次投票的权重为1 / (1 + 距离以米为单位)，因此距离更近的地图对象计票更多。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Nearby_Agreement",
+      "Text": "协议：{0}"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Nearby_Agreement_TT",
+      "Text": "一个组需要占邻居权重的比例才能保留。较低的值会产生更多组；较高的值仅保留几乎所有邻居共有的组。如果没有组达到该比例，则保留支持度最高的组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Nearby_Display",
+      "Text": "还建议为碰撞情况显示分组"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Nearby_Display_TT",
+      "Text": "对于碰撞目标，也将其显示组替换为最近发生的碰撞所显示的组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Nearby_Assign",
+      "Text": "从附近分配组"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Nearby_Assign_TT",
+      "Text": "将每个目标的绘制组替换为其最近的地图对象一致拥有的组。具有 Collision Name 的地图对象会根据碰撞的位置更改其碰撞的组。只需一步撤销。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Nearby_Result_Draw",
+      "Text": "{0}：从{3}米范围内的{2}个邻居中绘制{1}组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Nearby_Result_Display",
+      "Text": "显示组 {0}。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Nearby_Result_Skipped",
+      "Text": "{0} 目标被跳过：他们的地图中没有附近的地图对象具有绘制组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Nearby_Result_Unchanged",
+      "Text": "目标已具有建议的组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Tab_Auto",
+      "Text": "自动分配"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Hint",
+      "Text": "按照FromSoftware的构建方式来处理绘制和显示：玩家行走的每个碰撞点都会生成一个独立的组，而每个地图对象都是根据其可识别的碰撞组来绘制的。视觉测试是通过从每个碰撞点的底部点发出的光线来进行的，使用与第一人称模式相同的碰撞方式，因此碰撞加载必须开启。所有改变都是一步撤销操作。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Maps_Header",
+      "Text": "地图"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Maps_TT",
+      "Text": "要更改其组的地图。所有已加载地图仍会阻挡视线；执行填充时，其碰撞可看到新地图对象。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_All_Maps",
+      "Text": "所有已加载的地图"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Mode_Header",
+      "Text": "模式"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Mode_TT",
+      "Text": "是否替换所有组，还是保留它们并只填写缺失的部分。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Mode_Rebuild",
+      "Text": "重建所有组"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Mode_Rebuild_TT",
+      "Text": "替换所选地图中每个地图对象的绘制组和每个碰撞的显示组。每个碰撞获得自己的组；如果碰撞多于组，则所见内容大致相同的碰撞共享一组。其他已加载地图使用的组最后分配。从任何碰撞都看不到的地图对象不分组，因此始终绘制。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Mode_Fill",
+      "Text": "仅填写缺失的组"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Mode_Fill_TT",
+      "Text": "保留每个现有的组。没有绘制组的地图对象会从它们可以被看到的每个碰撞处获得一个组。没有显示组的碰撞则获得能够绘制它们可见内容的组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Settings_Header",
+      "Text": "设置"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Settings_TT",
+      "Text": "更多的点会找到更多可见的内容，但耗时更长。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Samples",
+      "Text": "每个碰撞的采样点：最多 {0}"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Samples_TT",
+      "Text": "从碰撞地面看去，最多可看到的点数。每次碰撞在10平方米的地板上获得1点分数，最多可达此数量。可见的点数越多，能看到的范围越大，但所需时间也更长。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Eye_Height",
+      "Text": "眼睛高度：{0} 米"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Eye_Height_TT",
+      "Text": "每个点距离地面的高度，以米为单位。默认值是摄像机位于玩家身后的位置。在低矮的天花板下方，该点会降低。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Neighbours",
+      "Text": "包含相接碰撞可见的内容"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Neighbours_TT",
+      "Text": "站在碰撞点上也会绘制出从接触它的碰撞点可以看到的内容，因此当玩家踏上该点时，前方区域就已经被绘制出来了。FromSoftware的团队对此的理解更为准确。关闭此功能可以隐藏更多内容，但可能会导致地图对象出现延迟。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Distance",
+      "Text": "视距：{0} 米"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Distance_None",
+      "Text": "查看距离：无限制"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Distance_TT",
+      "Text": "距碰撞超过此距离的地图对象不会从该碰撞处被看到。0 表示无限制。限制距离可大幅提高大型地图的处理速度。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Asset_Collision",
+      "Text": "资产块视野"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Asset_Collision_TT",
+      "Text": "在测试可见内容时，包括资产（墙壁、门、板条箱和其他放置的物体）的碰撞以及地图本身的碰撞。如果资产遮挡了不应该遮挡的部分，则关闭此功能。这与第一人称模式的资产碰撞设置相同，因此在这里更改会同时改变那里，并且碰撞会在下一次运行时再次读取。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Run",
+      "Text": "分配组"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Run_TT",
+      "Text": "按需读取已加载地图的碰撞，测试每个碰撞能看到什么，然后以一步撤销应用组。运行时请保持此工具窗口打开。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Cancel_TT",
+      "Text": "不做任何更改就停止。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Status_Collision",
+      "Text": "读取碰撞信息：{0} 占 {1}。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Status_Running",
+      "Text": "测试每个碰撞能看到的内容：{0} 来自 {1}。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Error_Unsupported",
+      "Text": "自动分配需要第一人称模式的碰撞，而此游戏无法提供。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Error_Collision_Loading",
+      "Text": "在地图编辑器的设置中，碰撞加载已关闭，因此没有碰撞需要查看。请打开它并重新加载地图。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Error_No_Collision",
+      "Text": "加载的地图无法读取碰撞信息。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Error_No_Targets",
+      "Text": "所选地图中没有带有组的地图对象。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Result_Rebuild",
+      "Text": "从 {0} 个碰撞处观察，并使用了 {1} 个组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Result_Merged",
+      "Text": "{0} 次碰撞与另一个组共享同一组，因为碰撞次数多于组的数量。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Result_Fill",
+      "Text": "从{0}次碰撞来看。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Result_New_Collisions",
+      "Text": "{0}个未显示组的碰撞事件被赋予了一些新的({1}组)。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Result_Grouped",
+      "Text": "已为 {0} 个地图对象指定绘制组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Result_Unseen",
+      "Text": "{0} 个地图对象无法从任何碰撞中看到，因此它们没有绘制组，总是被绘制出来。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Result_No_Floor",
+      "Text": "所选地图中{0}个碰撞点没有可观察的底层结构，或者它们的碰撞无法被识别，因此它们没有自己的组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Result_Changes",
+      "Text": "在{1}秒内，{0}组列表发生了更改，仅一步撤销操作。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Result_Unchanged",
+      "Text": "无需更改任何内容。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Result_Cancelled",
+      "Text": "已取消。没有任何更改。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Result_Failed",
+      "Text": "自动分配失败。详情请参阅日志。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Edit_Groups_Header_TT",
+      "Text": "勾选编辑列以在每个目标中添加或移除一个组。填充的方块表示只有部分目标具有该组。每次更改都是一次撤销步骤，并标记地图为已修改。\n\n在“视图”选项卡中显示、绘制和显示。目标组始终会列出。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_No_Viewport",
+      "Text": "打开视口以使用显示组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Targets_Header",
+      "Text": "目标"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Targets_Header_TT",
+      "Text": "以下操作属于谁的组？一个具有碰撞名称的地图对象使用其碰撞的组而不是自己的组，因此编辑它就会编辑该碰撞以及所有使用它的地图对象。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Targets_None",
+      "Text": "选择一张地图对象以读取或编辑其组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Target_Inherited",
+      "Text": "{0}（碰撞，由 {1} 个地图对象共享）"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Targets_More",
+      "Text": "……以及{0}更多。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Visibility_Header",
+      "Text": "可见性"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Visibility_Header_TT",
+      "Text": "视口是否绘制每个选定的地图对象，以及哪些组决定这一点。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Visibility_Always",
+      "Text": "{0}：始终绘制，因为没有绘制组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Visibility_Shown",
+      "Text": "{0}：已抽取，因为显示了组{1}。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Visibility_Hidden",
+      "Text": "{0}：隐藏。显示任何{1}组即可绘制它。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Viewport_Header",
+      "Text": "视口"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Viewport_Header_TT",
+      "Text": "更改视口显示的组。这仅影响编辑器，不会随地图保存。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Show_All",
+      "Text": "全部显示"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Show_All_TT",
+      "Text": "显示每个组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Hide_All",
+      "Text": "隐藏全部"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Hide_All_TT",
+      "Text": "隐藏所有组。没有绘制组的对象保持可见。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_View_From_Collision",
+      "Text": "从碰撞处查看"
+    },
+    {
+      "Key": "MAP_DisplayGroups_View_From_Collision_TT",
+      "Text": "显示玩家站在第一个目标上时看到的内容：选定的碰撞效果，或选定地图对象使用的碰撞效果。只有使用该碰撞的地图会显示这些组：其连接碰撞点指向显示的连接组，而其他地图仅显示没有组的地图对象（在《黑暗之魂：重制版》中，无）。在《黑暗之魂：重制版》中，地图部件和对象也会显示在由 Navmesh 组与 20 米内的导航网格链接的碰撞组中。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Isolate",
+      "Text": "分离选择集的组"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Isolate_TT",
+      "Text": "仅显示所选地图对象被绘制的组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Show_Selection",
+      "Text": "显示所选对象的组"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Show_Selection_TT",
+      "Text": "同时向组展示所选地图对象是如何绘制的，这样隐藏的对象就会显示出来。已经显示的组保持不变。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Presets_Header",
+      "Text": "预设"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Presets_Header_TT",
+      "Text": "保存了显示组的集合，与项目一起保留。点击预设即可显示其对应的组；右键点击即可覆盖或删除它。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Presets_None",
+      "Text": "尚无预设。设置要显示的组，在下方为视图命名并保存。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Presets_Last_Used",
+      "Text": "{0}（最后一次使用）"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Presets_Entry_TT",
+      "Text": "显示{0}组。点击显示这些组；右键点击可以覆盖或删除。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Presets_Overwrite",
+      "Text": "用当前视图覆盖"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Presets_Overwrite_TT",
+      "Text": "用视口当前显示的组替换此预设的组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Presets_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Presets_Delete_TT",
+      "Text": "删除此预设。此操作无法撤销。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Presets_Name_Hint",
+      "Text": "预设名称"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Presets_Name_TT",
+      "Text": "用于保存当前视图的名称。使用现有的预设名称会替代它。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Presets_Save",
+      "Text": "保存当前视图"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Presets_Replace",
+      "Text": "用当前视图替换预设"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Presets_Save_TT",
+      "Text": "将当前视口显示的组保存为预设，并与项目一起保留。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Presets_Apply_Last",
+      "Text": "应用上次使用的预设"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Presets_Apply_Last_TT",
+      "Text": "显示最近应用或保存的预设中的组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Presets_Read_Failed",
+      "Text": "无法读取来自{0}的显示组预设。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Presets_Write_Failed",
+      "Text": "无法将显示组预设保存到{0}。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Edit_No_Targets",
+      "Text": "选择一张地图对象以编辑其组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Edit_Hint",
+      "Text": "勾选下方列表中的编辑列，为所有目标添加或移除一个组。实心方块表示只有部分目标具有该组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Copy_To_Draw",
+      "Text": "将显示的副本组复制到绘制组"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Copy_To_Draw_TT",
+      "Text": "将每个目标的绘制组替换为视口当前显示的组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Copy_To_Display",
+      "Text": "将显示的组复制到显示组中"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Copy_To_Display_TT",
+      "Text": "用视口当前显示的组替换每个目标的显示组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Groups_Header",
+      "Text": "组"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Groups_Header_TT",
+      "Text": "加载的地图所使用的组。\n\n显示：视口是否显示该组。向下拖动刻度以同时设置多个。\n绘制：在组显示时绘制的地图对象。\n显示于：当玩家站在碰撞物体上时显示该组的碰撞。\n\n点击计数以选择那些地图对象。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Show_Unused",
+      "Text": "显示未使用的组"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Show_Unused_TT",
+      "Text": "列出所有组，包括那些没有加载地图对象或碰撞体使用的组。需要为目标组提供一个既未被使用也未被加载的组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Status",
+      "Text": "已使用 {1} 个组中的 {0} 个。{3} 个地图对象中隐藏了 {2} 个；{4} 个没有绘制组并始终绘制。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Empty_No_Maps",
+      "Text": "加载一张地图以查看其分组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Empty_No_Groups",
+      "Text": "加载的地图不使用绘制或显示组，因此每个地图对象总是会被绘制出来。点击“显示未使用组”以无论如何编辑这些组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Column_Shown",
+      "Text": "显示"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Column_Group",
+      "Text": "组"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Column_Drawn",
+      "Text": "绘制"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Column_Shown_By",
+      "Text": "由游戏显示"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Column_Target_Draw",
+      "Text": "绘制"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Column_Target_Display",
+      "Text": "显示"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Shown_TT",
+      "Text": "在视口中显示或隐藏此组。拖动可一次设置多个组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Group_TT",
+      "Text": "组 {0}：属性中单词 {1} 的位 {2}（组数组在属性中的索引 {1}）。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Drawn_TT",
+      "Text": "选择用此组绘制的已加载地图对象。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Shown_By_TT",
+      "Text": "选择显示此组的已加载碰撞。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Target_Draw_TT",
+      "Text": "{1} 个目标中有 {0} 个使用此组绘制。单击可将其添加到所有目标；如果所有目标都具有该组，则将其移除。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Target_Display_TT",
+      "Text": "{0}个{1}目标显示此组。点击将其添加到每个目标，或者如果所有目标都拥有它，则将其移除。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Loader_TT",
+      "Text": "选择哪个版本的组进行视口测试。根据游戏状态，游戏的地图加载器可以切换或合并每个地图对象的备用组；选择一个状态来预览游戏会显示的内容。编辑总是会改变存储的组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Loader_Stored",
+      "Text": "存储组"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Loader_Stored_TT",
+      "Text": "地图中实际存储的组，不包含加载器所做的更改。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Loader_Merged",
+      "Text": "加载状态：合并"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Loader_Merged_TT",
+      "Text": "加载器状态字节为0，这是游戏的起始值。具有“使用替代组开启”（且“不合并替代组关闭”）的地图对象将通过掩码合并其替代组（仅限地图部件、碰撞和资源）。没有替代组的地图对象始终被绘制。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Loader_Replaced",
+      "Text": "加载状态：替代"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Loader_Replaced_TT",
+      "Text": "加载器状态字节为1。具有“使用替代组”功能的地图对象将使用其替代显示组，而不是其原始显示组（仅限地图部件、碰撞和资源）。没有组的地图对象永远不会被绘制。设置此状态的游戏状态未知；原版地图会隐藏其中的许多资源，因此它不是正常的游戏状态。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Loader_NoAlternate",
+      "Text": "加载时：无替代方案"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Loader_NoAlternate_TT",
+      "Text": "加载器状态字节为0xFF时：备用组被忽略。没有组的地图对象永远不会被绘制。就像备用状态一样，这也不是正常的播放状态。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_EditSet_TT",
+      "Text": "哪个目标组的数组会更改列表的编辑列。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_EditSet_Main",
+      "Text": "编辑：绘制组和显示组"
+    },
+    {
+      "Key": "MAP_DisplayGroups_EditSet_Main_TT",
+      "Text": "绘制和显示组。一个具有碰撞名称的地图对象会编辑其碰撞组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_EditSet_Alternate",
+      "Text": "编辑：替代组"
+    },
+    {
+      "Key": "MAP_DisplayGroups_EditSet_Alternate_TT",
+      "Text": "每个选定的地图对象都有自己的替代绘制和显示组，当“使用替代组”选项开启时使用。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_EditSet_AlternateMask",
+      "Text": "编辑：备用组掩码"
+    },
+    {
+      "Key": "MAP_DisplayGroups_EditSet_AlternateMask_TT",
+      "Text": "每个选定的地图对象都有自己的掩码。在合并时，此处设置的位保留存储的值，其余的来自其他组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_EditSet_Backread",
+      "Text": "编辑：回读组"
+    },
+    {
+      "Key": "MAP_DisplayGroups_EditSet_Backread_TT",
+      "Text": "每个选定的地图对象都有自己的回读组，游戏使用这些组进行加载。视口不使用它们。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_EditSet_Navmesh",
+      "Text": "编辑：导航网格组"
+    },
+    {
+      "Key": "MAP_DisplayGroups_EditSet_Navmesh_TT",
+      "Text": "每个选定的地图对象都有自己的导航网格组。视口不使用它们。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Column_Alt_Draw",
+      "Text": "备用绘制"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Column_Alt_Display",
+      "Text": "Alt 显示"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Column_Draw_Mask",
+      "Text": "绘制掩码"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Column_Display_Mask",
+      "Text": "显示掩码"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Column_Backread",
+      "Text": "回读"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Column_Navmesh",
+      "Text": "导航网格"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Target_Edit_TT",
+      "Text": "{0} 个 {1} 个目标在 {2} 中有此组。点击将其添加到每个目标，或者如果所有目标都有此组则删除它。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Error_No_Selection",
+      "Text": "请先选择具有显示组和绘制组的地图对象。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Error_No_Last_Preset",
+      "Text": "尚未使用任何预设。请在显示组工具的“视图”选项卡中应用或保存一个。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Warning_Not_Collision",
+      "Text": "{0} 不是碰撞，因此其显示组可能并非玩家所见。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_EditSet_ConnectTarget",
+      "Text": "编辑：连接目标组"
+    },
+    {
+      "Key": "MAP_DisplayGroups_EditSet_ConnectTarget_TT",
+      "Text": "每个已选的连接碰撞的目标地图组（其 Display Group Struct：条件组和解散组）：在玩家站在链接的碰撞体上时，在目标地图中显示。使用“从连接视角查看”在编辑时在视口中看到它们。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Column_Connect_Target",
+      "Text": "目标"
+    },
+    {
+      "Key": "MAP_DisplayGroups_View_From_Connect",
+      "Text": "从连接视角查看"
+    },
+    {
+      "Key": "MAP_DisplayGroups_View_From_Connect_TT",
+      "Text": "显示玩家在选定的连接碰撞上所看到的内容：碰撞的显示组，对于地图，连接指向连接自身的组。同时将编辑设置切换为连接目标组。必须加载目标地图。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Error_No_Connect",
+      "Text": "请先选择一个连接碰撞。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Warning_Connect_Target_Not_Loaded",
+      "Text": "先加载连接的目标地图{0}。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Connect_View_Status",
+      "Text": "{0} 显示了 {1} 的组。链接的碰撞地图显示组已勾选为显示；其他地图仅显示没有组的地图对象（在《黑暗之魂：重制版》中，无）。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Connect_View_Stop",
+      "Text": "停止碰撞视图"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Connect_View_Stop_TT",
+      "Text": "再次显示具有相同组的每个地图。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Alternate",
+      "Text": "也编写备用组"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Alternate_TT",
+      "Text": "此游戏中有许多对象也有备用组，游戏在加载地图时会将这些备用组混入普通组中。开启此选项后，自动分配会在游戏加载时从备用组开始进行，并将结果写入备用组，同时清除掩码，就像游戏自己的地图那样。最终游戏会按照加载地图的方式呈现新的组。关闭此选项后，只有普通组会发生变化，对于使用备用组的对象，游戏可能会将其大部分替换为旧的组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Result_Borrowed",
+      "Text": "{0} 玩家与无可查看对象发生碰撞时，被赋予最近碰撞的组，因此玩家仍然绘制在它们上。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Result_Alternate_Ignored",
+      "Text": "{0} 已更改的对象使用备用组，游戏在加载地图时会合并这些组，因此游戏中它们可能保留旧组。同时开启“写入备用组”功能以更改这些组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Result_Stale_Connects",
+      "Text": "{0} 连接碰撞显示重建地图的组，这意味着其他碰撞：{1}。更新它们的连接目标组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Auto_Result_Characters",
+      "Text": "{0}个字符拥有自己的绘制或显示组，这些组不再适合新的组。它们已被清除，因此角色将基于其所在的碰撞区域进行绘制。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Copy_To_Draw_ErLayout",
+      "Text": "将显示的组复制到显示组中"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Copy_To_Draw_TT_ErLayout",
+      "Text": "将每个目标的显示组（其绘制的组）替换为视口当前显示的组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Copy_To_Display_ErLayout",
+      "Text": "将显示的组复制到自己的组"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Copy_To_Display_TT_ErLayout",
+      "Text": "仅碰撞：将玩家站在其上的每个目标自身的组替换为视口当前显示的组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Column_Target_Draw_ErLayout",
+      "Text": "显示"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Column_Target_Display_ErLayout",
+      "Text": "拥有"
+    },
+    {
+      "Key": "MAP_DisplayGroups_EditSet_Main_ErLayout",
+      "Text": "编辑：显示组及其所属组"
+    },
+    {
+      "Key": "MAP_DisplayGroups_EditSet_Main_TT_ErLayout",
+      "Text": "显示：地图对象被绘制到的组；对于碰撞，可以从其中看出其碰撞。自身（仅限碰撞）：碰撞自身的组，在玩家站在其上时显示，保存在其 Display Group Struct 中。当为空时，将显示碰撞的显示组。具有 Collision Name 的地图对象会编辑其碰撞的组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_EditSet_StandingDraw",
+      "Text": "编辑：角色活动组"
+    },
+    {
+      "Key": "MAP_DisplayGroups_EditSet_StandingDraw_TT",
+      "Text": "每个选定的地图对象都有自己的绘制组字段。在这个游戏中，它不决定什么会被绘制：站在对象上的角色继续运行，但不会被绘制出来，而这些组则会被显示。视口不会使用它。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Column_Standing_Draw",
+      "Text": "活动"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Collision_View_Status",
+      "Text": "从 {0} 查看。其地图显示已勾选的组为显示，地图的连接碰撞点指向显示的组，而其他地图仅显示没有组的地图对象（在《黑暗之魂：重制版》中，无）。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Collision_View_Maps",
+      "Text": "显示组别的地图：{0}"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Back_Mask_Status",
+      "Text": "距离20米内的导航网格：{0}。通过导航网格组连接的碰撞体为地图部件和对象添加其显示组：{1}。仅角色使用标记为显示的组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Back_Mask_Select",
+      "Text": "选择链接的碰撞"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Back_Mask_Select_TT",
+      "Text": "选择那些附近的导航网格会添加到此视图中的碰撞对象显示组。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Back_Mask_Unplaced",
+      "Text": "{0}次碰撞或导航网格没有加载模型，因此它们的距离未知，被排除在外。"
+    },
+    {
+      "Key": "MAP_DisplayGroups_Warning_Connect_No_Collision",
+      "Text": "{0} 链接到碰撞点 {1}，该点不在地图中。"
+    }
+  ]
+}

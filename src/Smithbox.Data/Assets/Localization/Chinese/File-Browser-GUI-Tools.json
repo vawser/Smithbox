@@ -1,0 +1,92 @@
+{
+  "Entries": [
+    {
+      "Key": "FILE_Tools_File_Unpacker_Header",
+      "Text": "文件解包器"
+    },
+    {
+      "Key": "FILE_Tools_File_Exporter_Header",
+      "Text": "文件导出器"
+    },
+    {
+      "Key": "FILE_Tools_ViewToggle_File_Unpacker",
+      "Text": "文件解包器"
+    },
+    {
+      "Key": "FILE_Tools_ViewToggle_File_Exporter",
+      "Text": "文件导出器"
+    },
+    {
+      "Key": "FILE_Tools_ViewToggle_Binder_Search",
+      "Text": "在文件夹中找到"
+    },
+    {
+      "Key": "FILE_Tools_Binder_Search_Header",
+      "Text": "在文件夹中找到"
+    },
+    {
+      "Key": "FILE_BinderSearch_Hint",
+      "Text": "查找所选文件夹下哪些绑定文件包含名称匹配的条目（或纹理），例如哪个 chrbnd 包含 c2010.flver。文件夹中的每个绑定文件都会被打开，因此大文件夹需要一些时间。"
+    },
+    {
+      "Key": "FILE_BinderSearch_Include_Textures",
+      "Text": "包含纹理名称"
+    },
+    {
+      "Key": "FILE_BinderSearch_Include_Textures_TT",
+      "Text": "这也与TPF内部纹理的名称相匹配。这比较慢，因为必须读取每一个TPF。"
+    },
+    {
+      "Key": "FILE_BinderSearch_Scope",
+      "Text": "在 {0} 中搜索"
+    },
+    {
+      "Key": "FILE_BinderSearch_No_Folder",
+      "Text": "（在文件列表中选择一个文件夹）"
+    },
+    {
+      "Key": "FILE_BinderSearch_Progress",
+      "Text": "正在搜索... {0} / {1} 个文件"
+    },
+    {
+      "Key": "FILE_BinderSearch_Run",
+      "Text": "搜索选定的文件夹"
+    },
+    {
+      "Key": "FILE_BinderSearch_Run_TT",
+      "Text": "打开文件列表中选定的文件夹下的每个绑定文件和技术参数文件，并列出名称匹配的条目。"
+    },
+    {
+      "Key": "FILE_BinderSearch_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "FILE_BinderSearch_Cancel_TT",
+      "Text": "停止搜索。保留目前已找到的结果。"
+    },
+    {
+      "Key": "FILE_BinderSearch_No_Results",
+      "Text": "没有匹配项。"
+    },
+    {
+      "Key": "FILE_BinderSearch_Result_Count",
+      "Text": "{0} 与 {1} 匹配。点击一个进行选择。"
+    },
+    {
+      "Key": "FILE_BinderSearch_Result_Limit",
+      "Text": "在 {0} 次匹配中停止。缩小搜索范围以查看更多。"
+    },
+    {
+      "Key": "FILE_BinderSearch_Failed",
+      "Text": "在绑定文件中查找失败。"
+    },
+    {
+      "Key": "FILE_BinderSearch_No_Query",
+      "Text": "输入一个名称进行搜索。"
+    },
+    {
+      "Key": "FILE_BinderSearch_No_Folder_Selected",
+      "Text": "在文件列表中选择一个文件夹进行搜索。"
+    }
+  ]
+}

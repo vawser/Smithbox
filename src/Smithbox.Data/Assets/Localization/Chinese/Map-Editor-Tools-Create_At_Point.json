@@ -1,0 +1,244 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_CreateAtPoint_Tab",
+      "Text": "在点处创建"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Hint",
+      "Text": "设置一个部分或区域，然后在视口中点击放置它。第一次点击会在光标下的表面上放置一个标记，点击标记会在那里创建对象。在其他位置点击会移动标记，因此双击可以一步完成放置和创建。按Escape键可以停止放置。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Target_Map_Header",
+      "Text": "目标地图"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Target_Map_Header_TT",
+      "Text": "用于创建对象的地图。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_No_Map",
+      "Text": "加载地图，或选择已加载的地图，以在其中创建对象。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_No_Type",
+      "Text": "选择一种子类型来设置其属性。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Template_Failed",
+      "Text": "无法创建 {0}。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Base_Type_Header",
+      "Text": "基础类型"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Base_Type_Header_TT",
+      "Text": "要创建的地图对象类型。只有部件和区域具有可放置的位置。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Base_Type_Part",
+      "Text": "部件"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Base_Type_Part_TT",
+      "Text": "创建一个角色，例如敌人或资产。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Base_Type_Region",
+      "Text": "区域"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Base_Type_Region_TT",
+      "Text": "创建一个区域，例如生成点或触发体积。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Sub_Type_Header",
+      "Text": "子类型"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Sub_Type_Header_TT",
+      "Text": "要创建的部分或区域的类型。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Sub_Type_None",
+      "Text": "无"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Sub_Type_TT",
+      "Text": "更改类型会重置其属性。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Placement_Header",
+      "Text": "放置"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Placement_Header_TT",
+      "Text": "对象的放置和命名方式。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Height_Offset_Format",
+      "Text": "高度偏移：%.2f 米"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Height_Offset_TT",
+      "Text": "将物体沿世界的上轴抬升（或降低）到点击点上方。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Keep_Placing",
+      "Text": "继续放置"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Keep_Placing_TT",
+      "Text": "创建对象后继续放置，以便连续放置多个对象。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Auto_Name",
+      "Text": "名称自动生成"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Auto_Name_TT",
+      "Text": "为每个游戏地图尚未使用的对象命名。部件根据其模型命名（对于《艾尔登法环》和《黑夜君临》有唯一的实例ID），地区则根据其类型命名。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Name_TT",
+      "Text": "该对象创建所使用的名称。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Random_Rotation_Header",
+      "Text": "随机旋转"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Random_Rotation_Header_TT",
+      "Text": "为每个创建的对象随机赋予一个旋转角度，这样重复放置时不会都朝向同一个方向。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Random_Rotation_Enable",
+      "Text": "应用随机旋转"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Random_Rotation_Enable_TT",
+      "Text": "在属性设置中，为旋转添加随机角度，该角度需位于所选轴的范围之内。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Random_Rotation_Axis_X",
+      "Text": "X 轴"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Random_Rotation_Axis_Y",
+      "Text": "Y轴"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Random_Rotation_Axis_Z",
+      "Text": "Z轴"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Random_Rotation_Axis_TT",
+      "Text": "随机化围绕{0}轴的旋转。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Random_Rotation_Range_Format",
+      "Text": "%.1f 度"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Random_Rotation_Range_TT",
+      "Text": "在{0}轴上添加的最小和最大角度，以度为单位。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Actions_Header_TT",
+      "Text": "将物体放置在视口中。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Status_Place",
+      "Text": "在视口中点击放置点。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Status_Confirm",
+      "Text": "单击标记以创建对象，或单击其他位置以移动标记。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Status_Nothing_Hit",
+      "Text": "没有东西在光标下方可以放置点。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Status_Created",
+      "Text": "在{1}中创建了{0}。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Place",
+      "Text": "在视口中放置"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Place_TT",
+      "Text": "开始放置：在视口中单击以放置点，然后再次单击该点以创建对象。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Create",
+      "Text": "在点处创建"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Create_TT",
+      "Text": "在放置点创建对象。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Cancel_TT",
+      "Text": "停止放置并清除该点。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Point_Header",
+      "Text": "点"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Point_Header_TT",
+      "Text": "对象创建时的世界位置，在高度偏移之前。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Position_TT",
+      "Text": "拖动或输入以调整该点。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Point_Not_Set",
+      "Text": "没有放置点数。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Properties_Header",
+      "Text": "属性：{0}"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Properties_Header_TT",
+      "Text": "每个创建对象的属性都以该属性开头。位置来自点击点。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Reset",
+      "Text": "重置属性"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Reset_TT",
+      "Text": "将属性重置为类型的默认值。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_From_Selection",
+      "Text": "从所选对象复制"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_From_Selection_TT",
+      "Text": "复制所选对象的相同类型属性。"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Overlay_Place",
+      "Text": "点击放置点"
+    },
+    {
+      "Key": "MAP_CreateAtPoint_Overlay_Confirm",
+      "Text": "点击创建 {0}"
+    }
+  ]
+}

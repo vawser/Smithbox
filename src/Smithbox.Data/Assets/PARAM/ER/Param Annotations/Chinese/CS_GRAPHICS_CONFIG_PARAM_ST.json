@@ -1,0 +1,88 @@
+{
+  "Param": "CS_GRAPHICS_CONFIG_PARAM_ST",
+  "Type": "CS_GRAPHICS_CONFIG_PARAM_ST",
+  "Name": "CS_GRAPHICS_CONFIG_PARAM_ST",
+  "Description": "画质预设，每个选项一个等级（1 最低 – 4 最高）。游戏中似乎未使用：PC 的低/中/高/最高预设是内置的。原版第 0–8 行主要在纹理过滤和光线追踪方面有所不同，可能是各平台的默认设置。",
+  "Fields": [
+    {
+      "Field": "m_textureFilterQuality",
+      "Name": "纹理过滤质量",
+      "Description": "游戏中似乎未使用。原版：第0、2、3、5、7行为2；第1、6、8行为3；第4行为1。"
+    },
+    {
+      "Field": "m_aaQuality",
+      "Name": "AA质量",
+      "Description": "游戏中似乎未使用。原版：所有行中均为3。"
+    },
+    {
+      "Field": "m_ssaoQuality",
+      "Name": "SSAO质量",
+      "Description": "游戏中似乎未使用。原版：3，第4行中1个除外。"
+    },
+    {
+      "Field": "m_dofQuality",
+      "Name": "景深效果",
+      "Description": "游戏中似乎未使用。原版：3，第4行中1个除外。"
+    },
+    {
+      "Field": "m_motionBlurQuality",
+      "Name": "运动模糊质量",
+      "Description": "游戏中似乎未使用。原版：3，第4行中除2外。"
+    },
+    {
+      "Field": "m_shadowQuality",
+      "Name": "阴影质量",
+      "Description": "游戏中似乎未使用。原版：3；第6行和第8行为4；第4行为2。"
+    },
+    {
+      "Field": "m_lightingQuality",
+      "Name": "照明质量",
+      "Description": "游戏中似乎未使用。原版：3，第4行中除2外。"
+    },
+    {
+      "Field": "m_effectQuality",
+      "Name": "效果质量",
+      "Description": "游戏中似乎未使用。原版：3，第4行中除2外。"
+    },
+    {
+      "Field": "m_decalQuality",
+      "Name": "贴花质量",
+      "Description": "游戏中似乎未使用。原版：3，第4行中除2外。"
+    },
+    {
+      "Field": "m_reflectionQuality",
+      "Name": "反射质量",
+      "Description": "游戏中似乎未使用。原版：3；第6行和第8行为4；第4行为1。"
+    },
+    {
+      "Field": "m_waterQuality",
+      "Name": "水质",
+      "Description": "游戏中似乎未使用。原版：3，第4行中除2外。"
+    },
+    {
+      "Field": "m_shaderQuality",
+      "Name": "着色器质量",
+      "Description": "游戏中似乎未使用。原版：3，第4行中除2外。"
+    },
+    {
+      "Field": "m_volumetricEffectQuality",
+      "Name": "体积效果质量",
+      "Description": "游戏中似乎未使用。原版：3；第6行和第8行为4；第4行为1。"
+    },
+    {
+      "Field": "m_dummy",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "m_RayTracingQuality",
+      "Name": "光线追踪质量",
+      "Description": "游戏中似乎未使用。原版：第0行和第1行为3；第6行和第8行为2；其余行为0（0不在1-4的质量等级范围内）。"
+    },
+    {
+      "Field": "m_dummy",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

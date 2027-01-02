@@ -1,0 +1,156 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_ToolWindow_View_Toggle_Dummies",
+      "Text": "虚拟点多边形"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Header",
+      "Text": "虚拟点多边形"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Hint",
+      "Text": "通过引用ID选择假人，并同时更改多个假人的ID。TAE事件、参数和效果通过引用ID查找假人。在内容中，在过滤器中输入ref:后跟ID（ref:200-299）来列出这些假人。"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_No_Model",
+      "Text": "加载一个模型以处理其虚拟对象。"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_No_Dummies",
+      "Text": "此模型没有虚拟点。"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Query_TT",
+      "Text": "参考ID和范围，用逗号分隔：220，或200-299，或100、120、300-310。"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Select_Header",
+      "Text": "按参考ID选择"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Select_Header_TT",
+      "Text": "选择具有列出参考ID的假体，或者与所选假体共享相同ID的假体。"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Select_Query",
+      "Text": "选择匹配项（{0}）"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Select_Query_TT",
+      "Text": "将选中的内容替换为所有具有上述ID之一的虚拟物品。"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Select_Same",
+      "Text": "选择所有已选ID的项目"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Select_Same_TT",
+      "Text": "选择所有与所选假人具有引用ID相同的假人，例如一个碰撞箱或效果的所有点。"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Change_Header",
+      "Text": "更改引用 ID"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Change_Header_TT",
+      "Text": "为所选假体或具有列出ID的假体添加数量，或设置参考ID。撤销一步操作。"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Scope_Selected",
+      "Text": "选定的假人({0})"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Scope_Selected_TT",
+      "Text": "更改“内容”或视口中选定的虚拟对象。"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Scope_Query",
+      "Text": "具有这些 ID 的虚拟点"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Scope_Query_TT",
+      "Text": "更改所有参考ID如下的虚拟角色。"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Operation_Offset",
+      "Text": "由游戏抵消"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Operation_Offset_TT",
+      "Text": "将金额添加到每个ID：200-210减去100后变为300-310。"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Operation_Set",
+      "Text": "设置为"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Operation_Set_TT",
+      "Text": "给每个假体相同的ID。"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Value_Offset_TT",
+      "Text": "添加到每个ID的数量。使用负值进行减法。"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Value_Set_TT",
+      "Text": "给每个虚拟角色的ID。"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_No_Targets",
+      "Text": "没有可更改的虚拟点。请选择一些虚拟点，或输入 ID。"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Preview",
+      "Text": "{0} 个 {1} 个虚拟对象发生变化：{2}"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Out_Of_Range",
+      "Text": "{0} 标识符将超出 -32768 到 32767 的范围，因此无法应用任何内容。"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Shared",
+      "Text": "新ID中的{0}已经被其他假体使用。游戏组这样指定，可能是有意为之。"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Apply",
+      "Text": "应用（{0}）"
+    },
+    {
+      "Key": "MODEL_Dummy_Tool_Apply_TT",
+      "Text": "按照预览更改ID。可以一次性撤销此操作。"
+    },
+    {
+      "Key": "MODEL_Dummy_Context_Ids",
+      "Text": "{0} 标识符"
+    },
+    {
+      "Key": "MODEL_Dummy_Context_Select_Same",
+      "Text": "选择所有带有参考ID {0} 的项目"
+    },
+    {
+      "Key": "MODEL_Dummy_Context_Select_Same_TT",
+      "Text": "选择具有此引用 ID（或所选虚拟点的 ID）的所有虚拟点。"
+    },
+    {
+      "Key": "MODEL_Dummy_Context_Change",
+      "Text": "更改参考ID。"
+    },
+    {
+      "Key": "MODEL_Dummy_Context_Change_TT",
+      "Text": "打开“工具”>“虚拟模型”以偏移或设置所选虚拟模型的参考ID。"
+    },
+    {
+      "Key": "MODEL_Dummy_History_Change",
+      "Text": "更改 {0} 虚拟对象的引用ID"
+    },
+    {
+      "Key": "MODEL_Framework_Filter_Labels_Selected_Only",
+      "Text": "仅显示所选对象的标签"
+    },
+    {
+      "Key": "MODEL_Framework_Filter_Labels_Selected_Only_TT",
+      "Text": "仅为选定的假体和骨骼绘制假体及骨骼标签，因为一个角色有数百个。打开上方的标签。"
+    }
+  ]
+}

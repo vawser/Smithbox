@@ -1,0 +1,78 @@
+{
+  "Param": "WEATHER_LOT_TEX_PARAM_ST_DLC02",
+  "Type": "WEATHER_LOT_TEX_PARAM_ST_DLC02",
+  "Name": "WEATHER_LOT_TEX_PARAM_ST_DLC02",
+  "Description": "《暗影领域》每个区域的天气lot数量（m61；主世界使用WeatherLotTexParam）。游戏读取玩家所在位置1024米 tiles的地图信息纹理（256 × 256像素，每像素4米，从北向上看）：玩家下方的像素的蓝色通道是行ID（0–255）。每行要么为整个区域设置一个lot，要么根据玩家的身高将其分为低海拔和高海拔部分（分别标记为高海拔和低海拔）。如果没有该值的行，则不会从该参数获取lot。除非其数据版本为2或更高（原版：2），否则游戏会忽略此参数。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "srcR",
+      "Name": "源图像颜色：红色",
+      "Description": "在绘制的源地图图像中，该区域的颜色为红色。只有转换工具使用它：游戏读取转换后的纹理，其像素中包含行ID。游戏中似乎未使用。"
+    },
+    {
+      "Field": "srcG",
+      "Name": "源图像颜色：绿色",
+      "Description": "在绘制的源地图图像中，该区域的颜色为绿色。只有转换工具使用它：游戏读取转换后的纹理，其像素中包含行ID。游戏中似乎未使用。"
+    },
+    {
+      "Field": "srcB",
+      "Name": "源图像颜色：蓝色",
+      "Description": "在绘制的源地图图像中，该区域的颜色为蓝色。只有转换工具使用它：游戏读取转换后的纹理，其像素中包含行ID。游戏中似乎未使用。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "weatherLogId",
+      "Name": "天气批次ID",
+      "Description": "此区域使用的WeatherLotParam行。仅当没有MSB天气区域包含玩家且玩家的地图没有自己的WeatherLotParam行时适用。ID大于99,999,999且以0结尾的ID，从ID到ID+9的行中按WeatherLotParam的描述进行选取。-1或缺少WeatherLotParam行：未使用。仅在“分离高低海拔”选项关闭时使用。"
+    },
+    {
+      "Field": "isUseHeightInfo",
+      "Name": "按高低海拔区分",
+      "Description": "开启时：该行使用其低海拔和高海拔天气批次，由玩家身高决定其是否处于高/低海拔边界高度范围内，其普通天气批次ID将被忽略。关闭时：天气批次ID生效，低/高字段将被忽略。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "borderHeight",
+      "Name": "高 / 低海拔边界高度",
+      "Description": "当高海拔和低海拔区域分开时，其高度以整米为单位。玩家的身高是他们在暗影领域地图自身坐标中的垂直位置：高于此值适用高海拔区域，等于或低于此值适用低海拔区域。可以是负数（在分割行上，原版为-200到600）。"
+    },
+    {
+      "Field": "pad3",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "weatherLotIdLowPlace",
+      "Name": "低空：天气批次ID",
+      "Description": "启用“按高 / 低海拔区分”时，玩家位于边界高度或以下所使用的天气抽选 ID；规则与“天气抽选 ID”相同。-1：不使用。"
+    },
+    {
+      "Field": "weatherLotIdHighPlace",
+      "Name": "高海拔：天气批次ID",
+      "Description": "当玩家位于边界高度以上时使用的天气批次ID（需分别列出高海拔和低海拔）；规则与天气批次ID相同。-1：未使用。"
+    }
+  ]
+}

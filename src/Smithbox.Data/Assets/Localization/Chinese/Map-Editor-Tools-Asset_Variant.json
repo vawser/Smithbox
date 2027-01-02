@@ -1,0 +1,476 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_AssetVariant_Context",
+      "Text": "制作变体..."
+    },
+    {
+      "Key": "MAP_AssetVariant_Context_TT",
+      "Text": "将 {0} 复制到免费名称下（模型、碰撞和参数行），这样就可以更改其颜色或碰撞材质而不影响原始对象。使用它的 {1} 选定部分可以切换到副本。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Selector_Context_TT",
+      "Text": "将 {0} 复制到免费名称下（模型、碰撞和参数行），这样就可以更改其颜色或碰撞材质而不影响原始对象。使用它的选定部分可以切换到副本。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Busy",
+      "Text": "一个变体仍在编写中。等它完成后再试一次。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Prompt_Title",
+      "Text": "制作变体"
+    },
+    {
+      "Key": "MAP_AssetVariant_Prompt",
+      "Text": "以新名称复制 {0}。副本初始与原资源完全相同。请为要重新着色的材质创建分支：副本会拥有自己的 MATBIN，因此编辑它们不会影响原资源（以及使用它们的其他所有模型）。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Name_Header",
+      "Text": "新名称"
+    },
+    {
+      "Key": "MAP_AssetVariant_Name_Header_TT",
+      "Text": "副本的资产名称（aegXXX_YYY）。任何资产文件或资产参数行均不得使用此名称。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Name_TT",
+      "Text": "aegXXX_YYY：XXX是组号，YYY是其中的数字。参数行是XXX * 1000 + YYY。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Suggest",
+      "Text": "建议"
+    },
+    {
+      "Key": "MAP_AssetVariant_Suggest_TT",
+      "Text": "填写下一个空闲名称：在原始项目中，或者当该选项开启时，在项目组中。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Use_Project_Group",
+      "Text": "使用项目组"
+    },
+    {
+      "Key": "MAP_AssetVariant_Use_Project_Group_TT",
+      "Text": "为该项目的新变体（例如eg900_*）建议一组独立的名称，这些名称应与游戏自身的资源分开，而不是与原始资源组相同。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Project_Group_TT",
+      "Text": "项目组（0 到 999）。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Group_Full",
+      "Text": "此组中未找到免费名称。请在其他组输入名称，或使用项目组。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Files_Header",
+      "Text": "文件"
+    },
+    {
+      "Key": "MAP_AssetVariant_Files_Header_TT",
+      "Text": "写入项目中的文件：原版文件的副本，内部已重命名（绑定条目、模型的根骨骼、碰撞体名称）。材质路径仅对下面分叉的材质进行更改；纹理路径保持不变。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Files_Note",
+      "Text": "当你确认时，文件会被写入。在地图编辑器中撤销会将这些部分恢复，而在参数编辑器中撤销会删除这些行，但文件仍会保留在项目中。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Materials_Header",
+      "Text": "材质"
+    },
+    {
+      "Key": "MAP_AssetVariant_Materials_Header_TT",
+      "Text": "原资源的材质（MATBIN）。共享：副本使用相同的 MATBIN，因此编辑它也会更改原资源。分支：以新名称为副本复制 MATBIN，副本的模型将引用它。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Materials_None",
+      "Text": "原版的模型没有列出材质。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Materials_Unavailable",
+      "Text": "材质无法分割：材质编辑器未加载。所有材质都是共享的。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Fork_All",
+      "Text": "全部复制"
+    },
+    {
+      "Key": "MAP_AssetVariant_Fork_All_TT",
+      "Text": "为副本提供每种材质自己的副本。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Share_All",
+      "Text": "分享全部"
+    },
+    {
+      "Key": "MAP_AssetVariant_Share_All_TT",
+      "Text": "让副本使用原版的材质。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Material_Shared",
+      "Text": "{0}：共享"
+    },
+    {
+      "Key": "MAP_AssetVariant_Material_No_Matbin",
+      "Text": "{0}：共享（没有此名称的 MATBIN，因此无法创建分支）"
+    },
+    {
+      "Key": "MAP_AssetVariant_Material_TT",
+      "Text": "着色器：{0}\n{1}\n勾选以创建分支：副本将获得独立的 MATBIN，并从此材质复制。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Material_Users",
+      "Text": "被 {0} 其他模型使用。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Material_Users_Unknown",
+      "Text": "其他用户未知：在材质编辑器的“被使用者”中运行“扫描”以查看它们。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Material_Fork_To",
+      "Text": "-> {0}"
+    },
+    {
+      "Key": "MAP_AssetVariant_Material_Shared_With",
+      "Text": "共享（也被{0}其他模型使用）"
+    },
+    {
+      "Key": "MAP_AssetVariant_Material_Shared_Short",
+      "Text": "共享"
+    },
+    {
+      "Key": "MAP_AssetVariant_Materials_Added",
+      "Text": "在材质编辑器中被分割的材质（尚未保存）：{0}。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Materials_Missing",
+      "Text": "未创建分支（未找到其材质文件）：{0}。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Materials_Read_Failed",
+      "Text": "{0} 的材质无法读取：{1}"
+    },
+    {
+      "Key": "MAP_AssetVariant_Textures_None",
+      "Text": "该材质未列出可以分叉的资产纹理（AET）。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Texture_Fork",
+      "Text": "复制纹理 {0} ({1})"
+    },
+    {
+      "Key": "MAP_AssetVariant_Texture_Fork_TT",
+      "Text": "以可用名称复制此纹理容器（及其低细节对应容器），并将分支材质指向这些副本，从而可重新着色而不更改原纹理。容器包含：\n{0}"
+    },
+    {
+      "Key": "MAP_AssetVariant_Texture_Group_Full",
+      "Text": "此组中没有免费名称"
+    },
+    {
+      "Key": "MAP_AssetVariant_Textures_Forked",
+      "Text": "纹理已分割（写入到项目中）：{0}。请在纹理编辑器中重新着色它们。"
+    },
+    {
+      "Key": "MAP_VariantTool_Make_Header",
+      "Text": "制作变体"
+    },
+    {
+      "Key": "MAP_VariantTool_Make_Header_TT",
+      "Text": "在选定部分的上下文菜单中与“制作变体...”相同的功能：将选定部分的模型复制为新名称，以便在不修改原始部分的情况下更改其着色或碰撞材质。"
+    },
+    {
+      "Key": "MAP_VariantTool_Make_Select",
+      "Text": "选择使用同一模型的资源或对象部件，以创建其变体。"
+    },
+    {
+      "Key": "MAP_VariantTool_Make_Several_Models",
+      "Text": "选定的部分 {0} 使用了多个模型。选择单一模型的部件以创建其变体。"
+    },
+    {
+      "Key": "MAP_VariantTool_Make_Selection",
+      "Text": "{0} 个选中的部件使用了 {1}。"
+    },
+    {
+      "Key": "MAP_VariantTool_Make_Switch",
+      "Text": "将选定部分切换到 {0} 的另一种形式："
+    },
+    {
+      "Key": "MAP_VariantTool_Make_Switch_Source",
+      "Text": "{0}（原版）"
+    },
+    {
+      "Key": "MAP_VariantTool_Make_Switch_TT",
+      "Text": "将选定的 {0} 部分切换为 {1}，相当于撤销一步操作。"
+    },
+    {
+      "Key": "MAP_VariantTool_Not_Variant",
+      "Text": "{0} 并非通过制作变体制作，因此在这里没有色调或颜色变化。请在上面制作一个变体。"
+    },
+    {
+      "Key": "MAP_VariantTool_Collision",
+      "Text": "碰撞材质在模型编辑器中更改：在其中打开变体，然后使用“碰撞”工具的“材质”选项卡，依次执行“替换材质”、“提交”并保存模型。"
+    },
+    {
+      "Key": "MAP_AssetVariant_History_Tint",
+      "Text": "{0}的{1}色调"
+    },
+    {
+      "Key": "MAP_AssetVariant_History_Shift",
+      "Text": "颜色偏移 {0}（色调 {1:0}，饱和度 x{2:0.00}，亮度 x{3:0.00}）"
+    },
+    {
+      "Key": "MAP_AssetVariant_History_Shift_Reset",
+      "Text": "重置 {0} 的颜色偏移"
+    },
+    {
+      "Key": "MAP_AssetVariant_Lineage_Read_Failed",
+      "Text": "无法读取变体记录 {0}：{1}"
+    },
+    {
+      "Key": "MAP_AssetVariant_Lineage_Write_Failed",
+      "Text": "变体记录 {0} 无法写入：{1}"
+    },
+    {
+      "Key": "MAP_AssetVariant_Shift_Unreadable",
+      "Text": "{0} 无法作为纹理读取。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Textures_Read_Failed",
+      "Text": "{0} 的纹理无法读取：{1}"
+    },
+    {
+      "Key": "MAP_AssetVariant_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "MAP_AssetVariant_Copy_Param_Rows",
+      "Text": "复制参数行"
+    },
+    {
+      "Key": "MAP_AssetVariant_Copy_Param_Rows_TT",
+      "Text": "复制原版的AssetEnvironmentGeometryParam行{0}，以及其由资产指定的参数行（AssetModelSfxParam、SpeedtreeParam、AssetTranscriptionParam），添加到副本的ID下。这些参数将在参数编辑器中作为一个可撤销的编辑项添加，并在保存参数时写入。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Swap_Parts",
+      "Text": "将选定的 {0} 部件切换为副本"
+    },
+    {
+      "Key": "MAP_AssetVariant_Swap_Parts_TT",
+      "Text": "将使用原版的选定部分切换到副本，通过模型选择器的名称和实例ID选项进行撤销操作。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Confirm",
+      "Text": "制作变体"
+    },
+    {
+      "Key": "MAP_AssetVariant_Confirm_TT",
+      "Text": "将副本文件写入项目中，然后添加参数行并切换部分。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "MAP_AssetVariant_Cancel_TT",
+      "Text": "关闭后没有任何操作。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Result_Title",
+      "Text": "制作变体"
+    },
+    {
+      "Key": "MAP_AssetVariant_Done",
+      "Text": "已从 {0} 制作 {1}（向项目写入 {2} 个文件）。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Swapped",
+      "Text": "{0} 部分已切换到副本。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Undo_Note",
+      "Text": "在地图编辑器中撤销操作会切换回之前的设置；在参数编辑器中撤销操作会删除这些行。文件仍保留在项目中。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Params_Added",
+      "Text": "在参数编辑器中添加了参数行（尚未保存）：{0}。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Params_None",
+      "Text": "原版没有参数行可以复制（行 {0}）。游戏也附带了一些没有参数的模型。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Params_Unavailable",
+      "Text": "参数未加载，因此未复制任何参数行。请在参数编辑器中添加 {0} 行。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Row_Name",
+      "Text": "{0}（{1}的变体）"
+    },
+    {
+      "Key": "MAP_AssetVariant_Save_Params",
+      "Text": "现在保存参数"
+    },
+    {
+      "Key": "MAP_AssetVariant_Save_Params_TT",
+      "Text": "立即保存参数，与参数编辑器的“保存”相同。这会保存所有未保存的参数编辑，而不仅是这些行。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Save_Materials",
+      "Text": "现在保存材质"
+    },
+    {
+      "Key": "MAP_AssetVariant_Save_Materials_TT",
+      "Text": "现在保存材质，因为材质编辑器的保存功能会保存所有未保存的材质编辑，而不仅仅是分叉的材质。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Save_Both",
+      "Text": "现在保存参数和材质"
+    },
+    {
+      "Key": "MAP_AssetVariant_Save_Both_TT",
+      "Text": "立即保存参数和材质，与参数编辑器和材质编辑器的“保存”相同。这会保存两者中所有未保存的编辑，而不仅是变体的行和材质。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Close",
+      "Text": "关闭"
+    },
+    {
+      "Key": "MAP_AssetVariant_Open_Model_Editor",
+      "Text": "在模型编辑器中打开"
+    },
+    {
+      "Key": "MAP_AssetVariant_Open_Model_Editor_TT",
+      "Text": "在模型编辑器中加载 {0}，以更改其材质或碰撞设置。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Model_Editor_TT",
+      "Text": "将 {0} 复制到免费名称下（模型、碰撞和参数行），这样就可以更改其颜色或碰撞材质而不影响原始模型。如果模型有未保存的更改，请先保存或重新加载该模型：副本是从文件生成的。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Failed",
+      "Text": "制作变体失败：{0}"
+    },
+    {
+      "Key": "MAP_AssetVariant_Partial",
+      "Text": "这些文件在错误发生之前编写，并且存在于项目中：\n{0}"
+    },
+    {
+      "Key": "MAP_AssetVariant_Error_Unsupported",
+      "Text": "“制作变体”适用于《艾尔登法环》、《黑夜君临》和《装甲核心VI》的资源，以及《黑暗之魂III》、《只狼》、《血源诅咒》和《黑暗之魂：重制版》的对象。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Error_Not_Asset",
+      "Text": "{0} 不是本游戏中的资源或对象的名称。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Error_No_Source",
+      "Text": "未找到 {0} 的模型文件。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Error_Name_Format",
+      "Text": "名称必须采用 aegXXX_YYY 格式，XXX 和 YYY 均为三位数字。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Error_Name_Source",
+      "Text": "名称是原版的。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Error_Name_Taken",
+      "Text": "{0} 已被模型文件或参数行（{1}）或具有相同编号的参数键使用。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Error_Name_Exists",
+      "Text": "{0} 已存在。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Error_No_Project_FS",
+      "Text": "该项目没有自己的文件夹可供写入。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Error_Read",
+      "Text": "{0} 无法读取。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Error_Write",
+      "Text": "{0} 无法写入：{1}"
+    },
+    {
+      "Key": "MAP_AssetVariant_Prompt_Object",
+      "Text": "将 {0} 复制为一个新名称。副本最初看起来相同。对于你想重新上色的纹理或材质，进行分支操作：副本拥有自己的副本，因此编辑它们不会影响原始对象（以及所有使用它们的模型）。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Name_Header_TT_Object",
+      "Text": "副本的对象名称。不得被任何对象文件或对象参数行使用。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Name_TT_Object",
+      "Text": "字母 o 和 {0} 位数字。该数字也是对象参数行。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Use_Project_Group_TT_Object",
+      "Text": "为这个项目的变体单独设置一组建议名称（例如从o900000到o900999），这些名称要与游戏本身的对象分开，而不是与原始名称相邻。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Files_Header_TT_Object",
+      "Text": "写入项目中的文件：原始文件的副本，内部已重命名（其文件、模型的骨骼、碰撞体名称）。它包含模型、碰撞、动画以及副本自己的纹理。材质和纹理路径仅针对下面创建的分支进行更改。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Materials_Header_TT_Object",
+      "Text": "原作的材质（MTD）及其模型使用的纹理。共享：副本使用相同的纹理，因此编辑它也会改变原作。分支：副本以新名称拥有自己的纹理。纹理可以单独分支，而不需要分支其材质。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Material_No_Matbin_Object",
+      "Text": "{0}：共享（没有名为此的 MTD，因此无法创建分支）"
+    },
+    {
+      "Key": "MAP_AssetVariant_Material_TT_Object",
+      "Text": "着色器：{0}\n{1}\n勾选后创建分支：副本拥有独立的 MTD，是从这个副本复制的。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Textures_None_Object",
+      "Text": "这里的纹理无法创建分支。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Texture_Fork_Object",
+      "Text": "复制纹理 {0}"
+    },
+    {
+      "Key": "MAP_AssetVariant_Texture_Fork_TT_Object",
+      "Text": "将此纹理复制到副本自己的文件中，并采用新名称，以便在不改变原始文件的情况下进行重新着色。该纹理来自 {0}。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Texture_Own",
+      "Text": "纹理 {0} -> {1}"
+    },
+    {
+      "Key": "MAP_AssetVariant_Texture_Own_TT",
+      "Text": "原版在其自己的文件中保留此纹理，因此副本也有此纹理。它会获得一个新名称，因为当两个模型同时加载时，相同名称的两个纹理会产生冲突。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Fork_Textures",
+      "Text": "全部复制纹理"
+    },
+    {
+      "Key": "MAP_AssetVariant_Fork_Textures_TT",
+      "Text": "为副本复制所有可找到的纹理。只有材质名称的纹理也需要复制该材质。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Share_Textures",
+      "Text": "分享纹理"
+    },
+    {
+      "Key": "MAP_AssetVariant_Share_Textures_TT",
+      "Text": "让副本使用原版的纹理，但原版保留在自身文件中的纹理除外。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Copy_Param_Rows_TT_Object",
+      "Text": "复制原始对象的参数行 {0}，以及该对象在参数中的行（ModelSfxParam、ObjActParam），添加到副本的ID下。这些将在参数编辑器中以一次撤销的编辑形式添加，并在保存参数时写入。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Error_Name_Format_Object",
+      "Text": "名称必须由字母o和{0}个数字组成。"
+    },
+    {
+      "Key": "MAP_AssetVariant_Error_Textures",
+      "Text": "未找到这些纹理：{0}。"
+    }
+  ]
+}

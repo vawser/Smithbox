@@ -206,7 +206,15 @@
     },
     {
       "Key": "PREF_ParamEditor_CompressionOverride_TT",
-      "Text": "决定对保存的规则文件应用哪种 DCX 压缩方式。"
+      "Text": "决定对保存的规则文件应用哪种 DCX 压缩方式。对于艾尔登法环和只鹿传说，KRAK-MAX 被忽略，因为它们无法读取它。"
+    },
+    {
+      "Key": "PREF_ParamEditor_Upgrader_Keep_Regulation_Snapshots",
+      "Text": "为参数升级器保留规则快照"
+    },
+    {
+      "Key": "PREF_ParamEditor_Upgrader_Keep_Regulation_Snapshots_TT",
+      "Text": "当游戏的regulation.bin是Smithbox尚未获得升级数据的版本时，请在此计算机上保留一份副本。游戏更新后，参数升级器可以针对新版本进行升级数据处理。该副本绝不会共享或打包。"
     },
     {
       "Key": "PREF_ParamReloader_Use_Latest_Offset",
@@ -475,6 +483,14 @@
     {
       "Key": "PREF_ParamEditor_Field_Input_Display_Traditional_Percentage",
       "Text": "显示传统百分比"
+    },
+    {
+      "Key": "PREF_ParamEditor_Field_Input_Clamp_Out_Of_Range",
+      "Text": "限制超出范围的数字"
+    },
+    {
+      "Key": "PREF_ParamEditor_Field_Input_Clamp_Out_Of_Range_TT",
+      "Text": "启用后，当离开字段时，超出整数字段范围的数字（例如在 0 到 255 的字段中输入 300，或在 2 位字段中输入 5）会设为最接近的允许值。禁用时，字段保留其当前值。"
     },
     {
       "Key": "PREF_ParamEditor_Field_Input_Display_Traditional_Percentage_TT",

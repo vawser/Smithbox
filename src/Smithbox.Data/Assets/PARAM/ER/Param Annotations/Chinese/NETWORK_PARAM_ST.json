@@ -1,0 +1,788 @@
+{
+  "Param": "NETWORK_PARAM_ST",
+  "Type": "NETWORK_PARAM_ST",
+  "Name": "NETWORK_PARAM_ST",
+  "Description": "在线多人游戏设置：召唤记号、消息、血迹和幽灵下载间隔、入侵搜索、竞技场（快速匹配）以及访客匹配计时器。只有第0行被使用。大多数字段是从早期游戏继承而来，不会被《艾尔登法环》读取。",
+  "Fields": [
+    {
+      "Field": "signVerticalOffset",
+      "Name": "常见 - 标志高度偏移",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "maxSignPosCorrectionRange",
+      "Name": "常见 - 最大符号位置校正范围",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "summonTimeoutTime",
+      "Name": "常见 - 召唤超时时间",
+      "Description": "收到召唤或入侵通知后执行的加入步骤的时限，单位为秒。"
+    },
+    {
+      "Field": "pad_0",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "signPuddleActiveMessageIntervalSec",
+      "Name": "召唤记号 - 标志水坑激活消息间隔",
+      "Description": "召唤池状态消息在召唤池标志激活期间重复出现的间隔秒数。"
+    },
+    {
+      "Field": "signPuddleSendInterval",
+      "Name": "召唤记号 - 标志水坑发送间隔",
+      "Description": "当召唤池标志处于激活状态时，其标志会每隔这么多秒再次发送。"
+    },
+    {
+      "Field": "signPuddleMatchAreasNum",
+      "Name": "召唤记号 - 标志水坑匹配区域数量",
+      "Description": "每次从洗牌的区域列表中轮流发送的召唤池标志数量。"
+    },
+    {
+      "Field": "signPuddleUpdateSignInterval",
+      "Name": "召唤记号 - 标志水坑更新间隔",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "reloadSignTotalCount_0",
+      "Name": "召唤记号 - 重新加载标志总计数",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "reloadSignCellCount_0",
+      "Name": "召唤记号 - 重新加载标志单元计数",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "updateSignIntervalTime",
+      "Name": "召唤记号 - 更新标志间隔时间",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "basicExclusiveRange_0",
+      "Name": "召唤记号 - 基本水平绘制范围",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "basicExclusiveHeight_0",
+      "Name": "召唤记号 - 基本垂直绘制高度",
+      "Description": "似乎未被游戏使用。"
+    },
+    {
+      "Field": "previewChrWaitingTime",
+      "Name": "召唤记号 - 预览 Chr 等待时间",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "signVisibleRange_0",
+      "Name": "召唤记号 - 可见范围内的标志",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "cellGroupHorizontalRange_0",
+      "Name": "召唤记号 - 获取细胞范围（水平方向）",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "cellGroupTopRange_0",
+      "Name": "召唤记号 - 获取细胞范围（顶部）",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "cellGroupBottomRange_0",
+      "Name": "召唤记号 - 获取细胞范围（底部）",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "minWhitePhantomLimitTimeScale",
+      "Name": "召唤记号 - 最小白色幽灵限制时间比例",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "minSmallPhantomLimitTimeScale",
+      "Name": "召唤记号 - 最小小型幻影限制时间比例",
+      "Description": "似乎未被游戏使用。"
+    },
+    {
+      "Field": "whiteKeywordLimitTimeScale",
+      "Name": "召唤记号 - 白色关键词限制时间倍率",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "smallKeywordLimitTimeScale",
+      "Name": "召唤记号 - 小关键词限制时间倍率",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "blackKeywordLimitTimeScale",
+      "Name": "召唤记号 - 黑色暗语限制时间倍率",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "dragonKeywordLimitTimeScale",
+      "Name": "召唤记号 - 龙关键词限制时间倍率",
+      "Description": "似乎未被游戏使用。"
+    },
+    {
+      "Field": "singGetMax",
+      "Name": "召唤记号 - 获取最大标志",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "signDownloadSpan",
+      "Name": "召唤记号 - 标志下载范围",
+      "Description": "召唤记号下载之间的秒数。"
+    },
+    {
+      "Field": "signUpdateSpan",
+      "Name": "召唤记号 - 标志更新间隔",
+      "Description": "召唤记号刷新之间的秒数。"
+    },
+    {
+      "Field": "signPad",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "maxBreakInTargetListCount",
+      "Name": "入侵 - 最大入侵者列表计数",
+      "Description": "每次入侵搜索向服务器请求的入侵目标数量。"
+    },
+    {
+      "Field": "breakInRequestIntervalTimeSec",
+      "Name": "入侵 - 入侵者请求间隔时间",
+      "Description": "入侵搜索请求之间的秒数。"
+    },
+    {
+      "Field": "breakInRequestTimeOutSec",
+      "Name": "入侵 - 入侵者请求超时",
+      "Description": "在这么多秒后，入侵请求仍然待处理。"
+    },
+    {
+      "Field": "breakInRequestAreaCount",
+      "Name": "入侵 - 入侵者请求区域计数",
+      "Description": "每次入侵搜索请求中包含的区域数量。"
+    },
+    {
+      "Field": "pad_1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "keyGuideRange",
+      "Name": "血腥信息 - 关键指南水平范围",
+      "Description": "似乎未被游戏使用。"
+    },
+    {
+      "Field": "keyGuideHeight_1",
+      "Name": "血色信息 - 关键指南垂直范围",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "reloadSignTotalCount_1",
+      "Name": "血色信息 - 重新加载标志总计数",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "reloadNewSignCellCount",
+      "Name": "血之信息 - 重新加载新的标志细胞计数",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "reloadRandomSignCellCount",
+      "Name": "血色信息 - 重新加载随机符号细胞计数",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "maxSignTotalCount_0",
+      "Name": "血色信息 - 最大签名总数",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "maxSignCellCount_0",
+      "Name": "血色信息 - 最大信号细胞计数",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "basicExclusiveRange_1",
+      "Name": "血色信息 - 基础独家范围",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "basicExclusiveHeight_1",
+      "Name": "血之信息 - 基础独家高度",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "signVisibleRange_1",
+      "Name": "血色信息 - 可见标志范围",
+      "Description": "似乎未被游戏使用。"
+    },
+    {
+      "Field": "maxWriteSignCount",
+      "Name": "血腥信息 - 最大写入签名计数",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "maxReadSignCount",
+      "Name": "血色信息 - 最大阅读签名计数",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "bloodMessageDownloadTime",
+      "Name": "血之信息 - 下载间隔",
+      "Description": "消息下载之间的秒数。"
+    },
+    {
+      "Field": "cellGroupHorizontalRange_1",
+      "Name": "血色信息 - 细胞群水平范围",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "cellGroupTopRange_1",
+      "Name": "血色信息 - 细胞群顶级范围",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "cellGroupBottomRange_1",
+      "Name": "血色信息 - 细胞群底部范围",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "lifeTime_0",
+      "Name": "血色信息 - 终身有效",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "downloadSpan_0",
+      "Name": "血之信息 - 下载范围",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "downloadEvaluationSpan",
+      "Name": "血之信息 - 下载评估范围",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "pad_2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "deadingGhostStartPosThreshold",
+      "Name": "血迹 - 死亡幽灵起始位置阈值",
+      "Description": "只有当其死亡幽灵录像开始距离血迹不超过此距离（米）时，才会上传血迹录像。"
+    },
+    {
+      "Field": "keyGuideHeight_2",
+      "Name": "血迹 - 关键指南高度",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "keyGuideRangePlayer",
+      "Name": "血迹 - 关键指南范围玩家",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "keyGuideHeightPlayer",
+      "Name": "血迹 - 关键指南：玩家身高",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "reloadSignTotalCount_2",
+      "Name": "血迹 - 重新加载标志总计数",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "reloadSignCellCount_1",
+      "Name": "血迹 - 重装标志细胞计数",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "maxSignTotalCount_1",
+      "Name": "血迹 - 最大符号总数",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "maxSignCellCount_1",
+      "Name": "血迹 - 最大签名细胞计数",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "bloodStainDownloadTime",
+      "Name": "血迹 - 下载间隔",
+      "Description": "血迹下载之间的间隔秒数。"
+    },
+    {
+      "Field": "signVisibleRange_2",
+      "Name": "血迹——可见范围",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "basicExclusiveRange_2",
+      "Name": "血迹 - 基础独家范围",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "basicExclusiveHeight_2",
+      "Name": "血迹 - 基础独家高度",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "cellGroupHorizontalRange_2",
+      "Name": "血迹 - 细胞群水平范围",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "cellGroupTopRange_2",
+      "Name": "血迹 - 细胞群顶级范围",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "cellGroupBottomRange_2",
+      "Name": "血迹 - 细胞群底部范围",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "lifeTime_1",
+      "Name": "血迹 - 终身",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "recordDeadingGhostTotalTime",
+      "Name": "血迹 - 记录死亡幽灵的总时间",
+      "Description": "似乎未被游戏使用。"
+    },
+    {
+      "Field": "recordDeadingGhostMinTime",
+      "Name": "血迹——记录死亡幽灵的最小时间",
+      "Description": "只有当其死亡幽灵录像持续至少这么多秒时，才会上传血迹。"
+    },
+    {
+      "Field": "downloadSpan_1",
+      "Name": "血迹 - 下载片段",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "statueCreatableDistance",
+      "Name": "血迹 - 可创建雕像的距离",
+      "Description": "创建雕像的最小距离（米）：距离检查位置更近的雕像位置将被跳过。最多创建20座雕像。"
+    },
+    {
+      "Field": "reloadGhostTotalCount",
+      "Name": "幽灵 - 重新加载幽灵总数",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "reloadGhostCellCount",
+      "Name": "幽灵 - 重新加载幽灵细胞计数",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "maxGhostTotalCount",
+      "Name": "幽灵 - 最大幽灵总数",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "distanceOfBeginRecordVersus",
+      "Name": "幽灵 - 开始记录距离（对抗）",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "distanceOfEndRecordVersus",
+      "Name": "幽灵 - 对抗记录距离",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "updateWanderGhostIntervalTime",
+      "Name": "幽灵 - 更新徘徊幽灵的间隔时间",
+      "Description": "游荡幻影更新周期之间的间隔秒数（录制并上传玩家自己的幻影）。"
+    },
+    {
+      "Field": "updateVersusGhostIntervalTime",
+      "Name": "幽灵 - 更新与幽灵的间隔时间",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "recordWanderingGhostTime",
+      "Name": "幽灵 - 记录游荡的幽灵时间",
+      "Description": "幽灵徘徊录音的时长（以秒为单位，至少1秒）。录音每秒采集6个样本。"
+    },
+    {
+      "Field": "recordWanderingGhostMinTime",
+      "Name": "幽灵 - 记录游荡的幽灵最小时间",
+      "Description": "录制时间短于此多的游荡幽灵未被上传。"
+    },
+    {
+      "Field": "updateBonfireGhostIntervalTime",
+      "Name": "幽灵 - 更新篝火幽灵间隔时间",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "replayGhostRangeOnView",
+      "Name": "幽影 - 查看幽影范围回放",
+      "Description": "已下载的幻影在此距离（米）内且位于视野中时，可以开始回放。"
+    },
+    {
+      "Field": "replayGhostRangeOutView",
+      "Name": "幽影 - 重放幽影范围输出视图",
+      "Description": "当下载的幽灵超出此距离（米）且不在视野范围内时，可以开始重新播放。"
+    },
+    {
+      "Field": "replayBonfireGhostTime",
+      "Name": "幽灵 - 重放篝火幽灵时间",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "minBonfireGhostValidRange",
+      "Name": "幽灵 - 篝火幽灵 最小有效范围",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "maxBonfireGhostValidRange",
+      "Name": "幽灵 - 篝火幽灵最大有效范围",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "minReplayIntervalTime",
+      "Name": "幽灵 - 回放间隔最短时间",
+      "Description": "幽灵重放之间最短的等待时间（以秒为单位）。该等待时间介于此和最大值之间，且是随机的。"
+    },
+    {
+      "Field": "maxReplayIntervalTime",
+      "Name": "幽灵 - 回放间隔最大时间",
+      "Description": "幻影回放之间最长等待秒数。等待时间在最小值与此值之间随机选取。"
+    },
+    {
+      "Field": "reloadGhostIntervalTime",
+      "Name": "幽灵 - 重新加载幽灵间隔时间",
+      "Description": "幽灵重新下载之间的秒数。"
+    },
+    {
+      "Field": "cellGroupHorizontalRange_3",
+      "Name": "幽灵 - 细胞群水平范围",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "cellGroupTopRange_3",
+      "Name": "幽影 - 细胞群顶级范围",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "replayBonfirePhantomParamIdForCodename",
+      "Name": "幽影 - 重放篝火幻影ID（代号）",
+      "Description": "当幽灵的代号标志被设置为开启时，在篝火模式下重放幽灵会出现幻影外观（PhantomParam）（被认为是一个匹配的多人游戏密码）。否则将使用下方的字段。"
+    },
+    {
+      "Field": "replayBonfireModeRange",
+      "Name": "幽灵 - 重放篝火模式范围",
+      "Description": "篝火幽灵寻找靠近篝火位置的角色的距离（米）。"
+    },
+    {
+      "Field": "replayBonfirePhantomParamId",
+      "Name": "幽灵 - 重放篝火幻影ID",
+      "Description": "幽灵出现（PhantomParam）用于在篝火模式下重放幽灵。"
+    },
+    {
+      "Field": "ghostpad",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "reloadVisitListCoolTime",
+      "Name": "访问 - 重新加载 访问列表 凉爽时光",
+      "Description": "似乎未被游戏使用。"
+    },
+    {
+      "Field": "maxCoopBlueSummonCount",
+      "Name": "访问 - 最大合作蓝色召唤次数",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "maxBellGuardSummonCount",
+      "Name": "访问 - 马克斯·贝尔守护召唤次数",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "maxVisitListCount",
+      "Name": "访问次数 - 最大访问列表计数",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "reloadSearch_CoopBlue_Min",
+      "Name": "访问 - 重新搜索 - 合作模式 - 蓝色 - 最低",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "reloadSearch_CoopBlue_Max",
+      "Name": "访问 - 重新搜索 - 合作模式 - 蓝色 - 最大",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "reloadSearch_BellGuard_Min",
+      "Name": "访问 - 重新搜索 - 钟卫 - 分钟",
+      "Description": "似乎未被游戏使用。"
+    },
+    {
+      "Field": "reloadSearch_BellGuard_Max",
+      "Name": "访问 - 重新搜索 - 钟卫 - 最大值",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "reloadSearch_RatKing_Min",
+      "Name": "访问 - 重新搜索 - 老鼠王 - 迷你",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "reloadSearch_RatKing_Max",
+      "Name": "访问 - 重新搜索 - 老鼠王 - 最大",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "visitpad00",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "srttMaxLimit",
+      "Name": "额外 - SRTT 最大限制",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "srttMeanLimit",
+      "Name": "额外 - SRTT平均限制",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "srttMeanDeviationLimit",
+      "Name": "额外 - SRTT 均值偏差限制",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "darkPhantomLimitBoostTime",
+      "Name": "额外 - 暗影幻影限制提升时间",
+      "Description": "似乎未被游戏使用。"
+    },
+    {
+      "Field": "darkPhantomLimitBoostScale",
+      "Name": "额外 - 暗影幻影极限提升比例",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "multiplayDisableLifeTime",
+      "Name": "额外 - 多人模式禁用终身",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "abyssMultiplayLimit",
+      "Name": "额外 - 深渊多人游戏限制",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "phantomWarpMinimumTime",
+      "Name": "额外 - 幻影扭曲最小时间",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "phantomReturnDelayTime",
+      "Name": "额外 - 幻影返回延迟时间",
+      "Description": "似乎未被游戏使用。"
+    },
+    {
+      "Field": "terminateTimeoutTime",
+      "Name": "额外 - 终止超时时间",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "penaltyPointLanDisconnect",
+      "Name": "额外 - 处罚点局域网断开",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "penaltyPointSignout",
+      "Name": "额外 - 罚分记录",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "penaltyPointReboot",
+      "Name": "额外 - 惩罚点重启",
+      "Description": "似乎未被游戏使用。"
+    },
+    {
+      "Field": "penaltyPointBeginPenalize",
+      "Name": "额外 - 处罚点开始处罚",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "penaltyForgiveItemLimitTime",
+      "Name": "额外 - 惩罚减免物品限制时间",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "allAreaSearchRate_CoopBlue",
+      "Name": "额外 - 所有区域搜索率 - 合作蓝色",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "allAreaSearchRate_VsBlue",
+      "Name": "额外 - 所有区域搜索率 - 对比合作模式蓝色",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "allAreaSearchRate_BellGuard",
+      "Name": "额外 - 所有区域搜索率 - 钟卫",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "bloodMessageEvalHealRate",
+      "Name": "额外 - 血液信息评估治疗率",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "smallGoldSuccessHostRewardId",
+      "Name": "额外 - 小型黄金成功主机奖励ID",
+      "Description": "似乎未被游戏使用。"
+    },
+    {
+      "Field": "doorInvalidPlayAreaExtents",
+      "Name": "额外 - 无效游戏区域范围",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "signDisplayMax",
+      "Name": "额外 - 标志显示最大值",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "bloodStainDisplayMax",
+      "Name": "额外 - 血迹显示最大值",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "bloodMessageDisplayMax",
+      "Name": "额外 - 血液信息显示最大值",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "pad00",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "pad10",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "summonMessageInterval",
+      "Name": "快速匹配 - 召唤消息间隔",
+      "Description": "在寻找快速匹配时（竞技场），重复等待消息之间的间隔为几秒（网络消息参数第410/411行）。"
+    },
+    {
+      "Field": "hostRegisterUpdateTime",
+      "Name": "快速匹配 - 主机注册更新时间",
+      "Description": "快速匹配主持人：主持人注册更新之间的秒数。"
+    },
+    {
+      "Field": "hostTimeOutTime",
+      "Name": "快速匹配 - 主机超时时间",
+      "Description": "快速匹配Host：超时秒数。"
+    },
+    {
+      "Field": "guestUpdateTime",
+      "Name": "快速匹配 - 嘉宾更新时间",
+      "Description": "快速匹配嘉宾：搜索更新之间的秒数。"
+    },
+    {
+      "Field": "guestPlayerNoTimeOutTime",
+      "Name": "快速匹配 - 游客玩家无超时时间",
+      "Description": "快速匹配嘉宾：当嘉宾加入时，等待步骤设置的时间超时。"
+    },
+    {
+      "Field": "hostPlayerNoTimeOutTime",
+      "Name": "快速匹配 - 主机玩家无超时时间",
+      "Description": "快速匹配主持人：当主持人匹配时，等待步骤设置的时间超时。"
+    },
+    {
+      "Field": "requestSearchQuickMatchLimit",
+      "Name": "快速匹配 - 请求搜索快速匹配限制",
+      "Description": "每次搜索请求的快速匹配条目数量。"
+    },
+    {
+      "Field": "quickMatchSearchTimeout",
+      "Name": "快速匹配 - 快速匹配搜索超时",
+      "Description": "快速匹配搜索超时时间（以秒为单位，一种匹配模式下多5秒）。"
+    },
+    {
+      "Field": "BattleRoyalMatchSearchMin",
+      "Name": "快速匹配 - 大逃杀匹配搜索最小",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "BattleRoyalMatchSearchMax",
+      "Name": "快速匹配 - 大逃杀模式搜索最大",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "pad11",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "VisitorListMax",
+      "Name": "访客 - 访客列表最大值",
+      "Description": "下载访客列表时请求的条目数量。"
+    },
+    {
+      "Field": "VisitorTimeOutTime",
+      "Name": "访客 - 访客超时时间",
+      "Description": "作为访客加入的超时时间（以秒为单位）。"
+    },
+    {
+      "Field": "VisitorDownloadSpan",
+      "Name": "访客 - 下载范围",
+      "Description": "访客列表下载之间的秒数。"
+    },
+    {
+      "Field": "VisitorGuestRequestMessageIntervalSec",
+      "Name": "访客 - 访客宾客请求消息间隔",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "wanderGhostIntervalLifeTime",
+      "Name": "幽灵添加 - 游荡幽灵间隔寿命",
+      "Description": "游荡幽灵数据的限制：存储间隔值高于此值的条目将被拒绝，新条目将被赋予此值。单位未确定（原版240）。"
+    },
+    {
+      "Field": "pad13",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "YellowMonkTimeOutTime",
+      "Name": "黄僧 - 黄僧超时时间",
+      "Description": "通过“Yellow Monk”访问者类型（内部名称）加入时的超时秒数，替代正常的访问者超时。"
+    },
+    {
+      "Field": "YellowMonkDownloadSpan",
+      "Name": "黄僧 - 黄僧下载范围",
+      "Description": "“黄衣僧”（内部名称）列表下载之间的秒数。"
+    },
+    {
+      "Field": "YellowMonkOverallFlowTimeOutTime",
+      "Name": "黄衣僧 - 黄衣僧整体流程时间 超时时间",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "pad14_0",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "pad14_1",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_InstanceFinder_Header",
+      "Text": "使用方"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Hint",
+      "Text": "列出每个使用模型的地图部分，按地图分组。点击某个部分以在地图编辑器中加载其地图并选择它。地图在后台一次性读取到索引中；地图本身不会被保留。"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Model_Name_Header",
+      "Text": "模型名称"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Model_Name_Header_TT",
+      "Text": "地图部件使用的模型名称：c4100、AEG099_090，或者地图部件的MSB名称（Elden Ring中的m001000，不是文件名）。Loaded Model可以自动处理这一点。"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Use_Loaded",
+      "Text": "使用已加载模型"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Use_Loaded_TT",
+      "Text": "以地图部件使用的名称搜索已加载模型：{0}"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Options_Header_TT",
+      "Text": "哪些地图被读取，名称如何匹配。"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Checkbox_Target_Project",
+      "Text": "目标项目文件"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Checkbox_Target_Project_TT",
+      "Text": "阅读项目的地图（对于项目未更改的地图，则使用游戏的地图）。当关闭此选项时，仅读取游戏的地图。更改此选项将重建索引。"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Checkbox_Loose_Name_Match",
+      "Text": "松散名称匹配"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Checkbox_Loose_Name_Match_TT",
+      "Text": "匹配所有名称包含该文本的模型（c41 查找 c4100、c4110……），而不是精确的名称。"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Actions_Header_TT",
+      "Text": "先搜索索引，或者再次阅读地图。"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Search_Action",
+      "Text": "搜索"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Search_Action_TT",
+      "Text": "列出使用该模型的部件。第一次搜索会读取每一张地图，这在较大的游戏中需要一段时间。"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Refresh_Action",
+      "Text": "刷新并搜索"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Refresh_Action_TT",
+      "Text": "重新阅读每一张地图以包含自保存以来的更改，然后进行搜索。"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Reading_Maps",
+      "Text": "阅读地图... {0} / {1}"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Index_Summary",
+      "Text": "索引：{0}部分位于{1}地图中，使用{2}模型({3})。"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Index_Project",
+      "Text": "项目文件"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Index_Vanilla",
+      "Text": "游戏文件"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Results_Header",
+      "Text": "结果"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Results_Header_TT",
+      "Text": "每个使用该模型的部件，按地图显示。展开地图以查看其部件；点击部件在地图编辑器中选择它。"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Not_Searched",
+      "Text": "输入模型名称进行搜索。"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_No_Results",
+      "Text": "没有部分使用该模型。"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Result_Summary",
+      "Text": "{1} 张地图中有 {0} 个部件（匹配到 {2} 个模型）。"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Map_TT",
+      "Text": "展开列出地图的组成部分。双击以在地图编辑器中加载地图。"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Part_TT",
+      "Text": "{0}部分。点击在地图编辑器中加载其地图并选择它。"
+    },
+    {
+      "Key": "MODEL_InstanceFinder_Log_Failed_MSB_Read",
+      "Text": "无法读取 MSB：{0}"
+    }
+  ]
+}

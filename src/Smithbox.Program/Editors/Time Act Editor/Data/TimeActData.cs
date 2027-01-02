@@ -1,5 +1,6 @@
 ﻿using SoulsFormats;
 using StudioCore.Application;
+using StudioCore.Editors.Common;
 using StudioCore.Editors.MetadataEditor;
 using StudioCore.Editors.ModelEditor;
 using StudioCore.Editors.ParamEditor;
@@ -425,20 +426,10 @@ public class TimeActData : IDisposable
             }
         }
 
-        var annotationPath = GetAnnotationPath(folder, defName);
+        var annotations = LoadAnnotations(defName);
 
-        if (annotationPath != null)
-        {
-            try
-            {
-                def.Annotations = JsonSerializer.Deserialize(File.ReadAllText(annotationPath),
-                    TimeActEditorJsonSerializerContext.Default.TimeActAnnotations) ?? new TimeActAnnotations();
-            }
-            catch (Exception e)
-            {
-                Smithbox.LogError(this, LOC.Get("TAE_Data_Failed_To_Read_Annotations", annotationPath), e);
-            }
-        }
+        if (annotations != null)
+            def.Annotations = annotations;
 
         def.BuildIndex();
 
@@ -446,22 +437,49 @@ public class TimeActData : IDisposable
     }
 
     /// <summary>
-    /// The annotations in the language picked for the param annotations, or else in English
+    /// The annotations for a def, in the language picked for the param annotations, merged across layers:
+    /// project current language → base current language → project English → base English. Fields or events only
+    /// the lower layer defines keep falling back to it.
     /// </summary>
-    private static string GetAnnotationPath(string folder, string defName)
+    private TimeActAnnotations LoadAnnotations(string defName)
     {
-        foreach (var language in new[] { CFG.Current.ParamEditor.ParamEditor_Annotation_Language, "English" })
+        var game = Project.Descriptor.ProjectType switch
         {
-            if (string.IsNullOrEmpty(language))
+            ProjectType.DS1R => ProjectType.DS1,
+            ProjectType.DB_NT => ProjectType.DB,
+            var type => type
+        };
+        var gameDirectory = ProjectUtils.GetGameDirectory(game);
+        var languageFolder = LocalizedAssets.GetLanguageFolder(CFG.Current.ParamEditor.ParamEditor_Annotation_Language);
+        var resolver = LocalizedAssets.CreateForProjectPath(Project.Descriptor.ProjectPath, languageFolder);
+        var candidates = resolver.GetLanguageFolderCandidates($"TAE/{gameDirectory}/Annotations/{defName}.json");
+
+        TimeActAnnotations merged = null;
+
+        // Low priority first: base English → project English → base language → project language
+        foreach (var candidate in LocalizedAssetResolver.MergeOrder(candidates))
+        {
+            if (!File.Exists(candidate.Path))
                 continue;
 
-            var path = Path.Join(folder, "Annotations", language, $"{defName}.json");
+            try
+            {
+                var loaded = JsonSerializer.Deserialize(File.ReadAllText(candidate.Path),
+                    TimeActEditorJsonSerializerContext.Default.TimeActAnnotations);
 
-            if (File.Exists(path))
-                return path;
+                if (loaded == null)
+                    continue;
+
+                merged ??= new TimeActAnnotations();
+                LocalizedDataMerge.MergeTimeActAnnotations(merged, loaded);
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(this, LOC.Get("TAE_Data_Failed_To_Read_Annotations", candidate.Path), e);
+            }
         }
 
-        return null;
+        return merged;
     }
 
     /// <summary>
@@ -490,30 +508,62 @@ public class TimeActData : IDisposable
     private Dictionary<string, ParamEnumEntry> LoadEnums()
     {
         var enums = new Dictionary<string, ParamEnumEntry>();
-        var folder = Path.Join(GetGameFolder(), "Enums");
+        var gameDirectory = ProjectUtils.GetGameDirectory(GetGame());
+        var resolver = LocalizedAssets.CreateForProjectPath(Project.Descriptor.ProjectPath);
 
-        if (!Directory.Exists(folder))
-            return enums;
-
-        foreach (var path in Directory.EnumerateFiles(folder, "*.json"))
+        void ReadFolder(string folder)
         {
-            try
-            {
-                var entry = JsonSerializer.Deserialize(File.ReadAllText(path),
-                    ParamEditorJsonSerializerContext.Default.ParamEnumEntry);
+            if (string.IsNullOrEmpty(folder) || !Directory.Exists(folder))
+                return;
 
-                if (entry?.Key != null)
-                {
-                    enums.TryAdd(entry.Key, entry);
-                }
-            }
-            catch (Exception e)
+            foreach (var path in Directory.EnumerateFiles(folder, "*.json"))
             {
-                Smithbox.LogError(this, LOC.Get("TAE_Data_Failed_To_Read_Enum", path), e);
+                try
+                {
+                    var entry = JsonSerializer.Deserialize(File.ReadAllText(path),
+                        ParamEditorJsonSerializerContext.Default.ParamEnumEntry);
+
+                    if (entry?.Key == null)
+                        continue;
+
+                    // Base first, then the project's entries merged over it by key and language node
+                    if (enums.TryGetValue(entry.Key, out var existing))
+                        LocalizedDataMerge.MergeParamEnumEntry(existing, entry);
+                    else
+                        enums[entry.Key] = entry;
+                }
+                catch (Exception e)
+                {
+                    Smithbox.LogError(this, LOC.Get("TAE_Data_Failed_To_Read_Enum", path), e);
+                }
             }
         }
 
+        ReadFolder(resolver.ResolveBasePath($"TAE/{gameDirectory}/Enums"));
+        ReadFolder(resolver.ResolveProjectRootPath($".smithbox/Assets/TAE/{gameDirectory}/Enums"));
+
         return enums;
+    }
+
+    private ProjectType GetGame()
+    {
+        return Project.Descriptor.ProjectType switch
+        {
+            ProjectType.DS1R => ProjectType.DS1,
+            ProjectType.DB_NT => ProjectType.DB,
+            var type => type
+        };
+    }
+
+    /// <summary>
+    /// Drops the lazily loaded defs/enums so annotations are re-read in the new language/project context on next use.
+    /// </summary>
+    public void ReloadLocalization()
+    {
+        Defs = new();
+        EventDefs = new();
+        Enums = null;
+        SoundTypeLetters = null;
     }
 
     #region Dispose

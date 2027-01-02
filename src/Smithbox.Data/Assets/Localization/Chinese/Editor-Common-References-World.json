@@ -1,0 +1,13 @@
+{
+  "Entries": [
+    { "Key": "REF_WLD_More_Refs", "Text": "……以及另外 {0} 项" },
+    { "Key": "REF_WLD_Graph_Hint", "Text": "右键单击：转到" },
+    { "Key": "REF_WLD_Viewport_Hint", "Text": "单击：选择事件 · {0}" },
+    { "Key": "REF_WLD_Viewport_Hint_Select", "Text": "单击：选择事件" },
+    { "Key": "REF_WLD_Select_Event", "Text": "选择事件" },
+    { "Key": "REF_WLD_Map_Refs_Failed", "Text": "无法读取地图对象 {0} 的引用。" },
+    { "Key": "REF_WLD_Source_TimeActs", "Text": "时间动作" },
+    { "Key": "REF_WLD_Source_Maps", "Text": "地图" },
+    { "Key": "REF_WLD_Source_Failed", "Text": "无法在 {0} 中搜索使用方。" }
+  ]
+}

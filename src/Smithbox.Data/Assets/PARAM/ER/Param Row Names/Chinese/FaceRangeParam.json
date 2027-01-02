@@ -1,0 +1,17 @@
+{
+  "Name": "FaceRangeParam",
+  "Entries": [
+    {
+      "ID": 1,
+      "Entries": [
+        "最低限度"
+      ]
+    },
+    {
+      "ID": 2,
+      "Entries": [
+        "最大"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "ID": "Setting Info[Yebis]",
+  "Name": "设置信息",
+  "Description": "用于后期处理和场景评估的全球场景和渲染配置参数，包括环境照明、背景颜色以及动态光照收集。",
+  "Fields": [
+    {
+      "ID": "GS - BG Color-Data",
+      "Name": "背景颜色数据",
+      "Description": "在渲染中用作场景或天空默认背景色的RGBA颜色。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SceneSetting-  LightCollect- Auto Compute Enable",
+      "Name": "光之收集：启用自动计算",
+      "Description": "支持自动收集和评估场景灯光，用于后期处理和全局光照设置。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "SceneSetting-  LightCollect- BaseDist",
+      "Name": "光收集：基础距离",
+      "Description": "用于确定哪些灯光被包含在灯光收集系统中的基础半径。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SceneSetting-  LightCollect-DistScaler",
+      "Name": "光收集：距离缩放器",
+      "Description": "应用于光收集距离阈值的乘数，以扩大或缩小光影响范围。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SceneSetting-  LightCollect-DistMax",
+      "Name": "光之收集：最大距离",
+      "Description": "场景照明计算中考虑灯光包含的最大距离。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "SceneSetting-  ReflectScene Assign DynamicLight",
+      "Name": "反射场景：分配动态光照",
+      "Description": "允许在反射渲染中包含动态灯光，以更精确地呈现反射表面。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    }
+  ]
+}

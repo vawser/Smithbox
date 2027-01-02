@@ -1,0 +1,36 @@
+{
+  "Entries": [
+    {
+      "Key": "SETTINGS_Editor_Title",
+      "Text": "设置"
+    },
+    {
+      "Key": "SETTINGS_Help_Text",
+      "Text": "空"
+    },
+    {
+      "Key": "SETTINGS_Menu_Developer",
+      "Text": "开发者"
+    },
+    {
+      "Key": "SETTINGS_Menu_File",
+      "Text": "文件"
+    },
+    {
+      "Key": "SETTINGS_Action_Save_Preferences",
+      "Text": "保存偏好设置"
+    },
+    {
+      "Key": "SETTINGS_Action_Save_Shortcuts",
+      "Text": "保存快捷方式"
+    },
+    {
+      "Key": "SETTINGS_Action_Revert_Preferences",
+      "Text": "恢复偏好设置"
+    },
+    {
+      "Key": "SETTINGS_Action_Revert_Shortcuts",
+      "Text": "还原快捷键"
+    }
+  ]
+}

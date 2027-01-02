@@ -1,0 +1,56 @@
+{
+  "Entries": [
+    {
+      "Key": "HAVOK_ENUM_HavokCategoryMode_None",
+      "Text": "无"
+    },
+    {
+      "Key": "HAVOK_ENUM_HavokCategoryMode_Animation",
+      "Text": "动画"
+    },
+    {
+      "Key": "HAVOK_ENUM_HavokCategoryMode_Behavior",
+      "Text": "行为"
+    },
+    {
+      "Key": "HAVOK_ENUM_HavokCategoryMode_Character",
+      "Text": "角色"
+    },
+    {
+      "Key": "HAVOK_ENUM_HavokCategoryMode_Map_Collision",
+      "Text": "地图碰撞"
+    },
+    {
+      "Key": "HAVOK_ENUM_HavokCategoryMode_Asset_Collision",
+      "Text": "资源碰撞"
+    },
+    {
+      "Key": "HAVOK_ENUM_HavokCategoryMode_Character_Collision",
+      "Text": "角色碰撞"
+    },
+    {
+      "Key": "HAVOK_ENUM_HavokCategoryMode_Navmesh",
+      "Text": "导航网格"
+    },
+    {
+      "Key": "HAVOK_ENUM_HavokCategoryMode_Cutscene",
+      "Text": "过场动画"
+    },
+    {
+      "Key": "HAVOK_ENUM_HavokCategoryMode_Part_Collidable",
+      "Text": "部件碰撞"
+    },
+    {
+      "Key": "HAVOK_ENUM_HavokCategoryMode_Rumble",
+      "Text": "震动"
+    },
+    {
+      "Key": "HAVOK_ENUM_HavokPropertyViewType_Flat",
+      "Text": "树"
+    },
+    {
+      "Key": "HAVOK_ENUM_HavokPropertyViewType_Structured",
+      "Text": "选项卡"
+    }
+  ]
+}

@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "THROW_ENABLE_STATE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "投掷启用状态"
     }
   ],
   "Options": [
@@ -12,7 +16,11 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Any State"
+          "Text": "Type 0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "任意状态"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Type 1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型1"
         }
       ]
     }

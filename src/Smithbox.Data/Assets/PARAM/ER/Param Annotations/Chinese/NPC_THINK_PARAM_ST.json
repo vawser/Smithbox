@@ -1,0 +1,528 @@
+{
+  "Param": "NPC_THINK_PARAM_ST",
+  "Type": "NPC_THINK_PARAM_ST",
+  "Name": "NPC_THINK_PARAM_ST",
+  "Description": "敌人 AI 设置：感官（视觉、听觉、嗅觉）、搜索与遗忘计时器、返回初始位置的距离、寻路权限、队伍支援，以及 Lua 逻辑和战斗目标脚本。NpcParam 选择所使用的行；许多数值由共享 AI 脚本（aicommon）通过 GetExcelParam 读取。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "网络测试构建的开发标志。游戏中似乎未使用。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "填充",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "填充",
+      "Description": "填充。"
+    },
+    {
+      "Field": "logicId",
+      "Name": "逻辑ID",
+      "Description": "运行此AI的Lua逻辑脚本（其文件编号，例如10000 → 010000_logic）。-1：无。"
+    },
+    {
+      "Field": "battleGoalID",
+      "Name": "战斗目标ID",
+      "Description": "当NPC战斗时，Lua战斗目标逻辑会添加（其文件编号，例如431000 → 431000_battle）。-1：无。脚本通过GetExcelParam(battleGoalID)读取它。"
+    },
+    {
+      "Field": "searchEye_dist",
+      "Name": "视野 - 搜索距离加成",
+      "Description": "搜索 NPC 已在追踪的角色时，加到“视觉 - 距离”上的米数。应用“更新战斗视觉”时不使用。"
+    },
+    {
+      "Field": "searchEye_angY",
+      "Name": "视觉 - 搜索宽度角度奖励",
+      "Description": "为寻找NPC正在追踪的角色而增加的视野度数——宽度角度。"
+    },
+    {
+      "Field": "isNoAvoidHugeEnemy",
+      "Name": "不回避巨型敌人",
+      "Description": "当启用时，路径选择会忽略导航网格对用于大型敌人的区域所增加的额外成本，因此NPC会直接穿过这些区域而不是绕道而行。"
+    },
+    {
+      "Field": "enableWeaponOnOff",
+      "Name": "启用武器切换",
+      "Description": "开启后，通用 AI 脚本会按状态收刀和拔刀：未警觉时，在“武器切换入 - SpEffect ID”生效期间播放“武器切换出 - 动画 ID”；警觉时，在“武器切换出 - SpEffect ID”生效期间播放“武器切换入 - 动画 ID”。"
+    },
+    {
+      "Field": "targetAILockDmyPoly",
+      "Name": "AI目标锁定Dummy Poly ID瞄准",
+      "Description": "被AI识别为是/否设置；根据其名称，它使AI瞄准目标锁定虚拟多边形。默认开启；302个原版行（例如《艾尔登法环》）会将其关闭。"
+    },
+    {
+      "Field": "pad8",
+      "Name": "填充",
+      "Description": "填充。"
+    },
+    {
+      "Field": "spEffectId_RangedAttack",
+      "Name": "远程攻击 - 特殊效果ID",
+      "Description": "供寻路失败时的侧移目标使用：当此项与“远程攻击 - 位移动画 ID”均已设置且 NPC 没有此 SpEffect 时，会先播放位移动画。-1：无。"
+    },
+    {
+      "Field": "searchTargetLv1ForgetTime",
+      "Name": "搜索遗忘时间 - 等级1",
+      "Description": "这个NPC在忘记之前会保持搜索级别1的目标。目标行动 - 将搜索级别1设置为14后，这一时间缩短到了1秒。"
+    },
+    {
+      "Field": "searchTargetLv2ForgetTime",
+      "Name": "搜索遗忘时间 - 等级2",
+      "Description": "这个NPC在忘记之前会保持搜索级别2的目标。目标行动 - 将搜索级别2设置为14后，这一时间缩短到了1秒。"
+    },
+    {
+      "Field": "BackHomeLife_OnHitEneWal",
+      "Name": "触碰敌人墙壁时返回家园时间",
+      "Description": "当NPC撞到敌方墙壁（阻挡敌人的边界）时，常见的AI脚本会让它返回家园持续这么多秒。0：无反应。"
+    },
+    {
+      "Field": "SightTargetForgetTime",
+      "Name": "视觉 - 搜索遗忘时间",
+      "Description": "NPC 再也看不见的目标被遗忘前的秒数。"
+    },
+    {
+      "Field": "idAttackCannotMove",
+      "Name": "移动受阻 - 攻击ID",
+      "Description": "攻击在可破坏物体上常用的常见AI脚本，这些脚本会阻挡NPC的路径（物体防御≤10，对于大型敌人≤100），并在使用武器切换时围绕该物体进行绘制和换弹。-1：从不打破障碍物。"
+    },
+    {
+      "Field": "ear_dist",
+      "Name": "听觉 - 距离",
+      "Description": "听觉范围以米为单位，加上声音本身的半径：当NPC位于半径加此距离范围内时，声音可以被听到。"
+    },
+    {
+      "Field": "callHelp_ActionAnimId",
+      "Name": "呼叫支援 - 回应动作 ID",
+      "Description": "在接到求助电话后，NPC对呼叫者进行的攻击行为。-1：无。由回复-求助脚本读取。"
+    },
+    {
+      "Field": "callHelp_CallActionId",
+      "Name": "呼叫支援 - 呼叫动作ID",
+      "Description": "当NPC呼救时，面向目标进行攻击行为。"
+    },
+    {
+      "Field": "eye_dist",
+      "Name": "视觉 - 距离",
+      "Description": "视野范围以米为单位。根据黑暗乘数（除非启用了禁用黑暗修饰器）以及其他视野乘数进行缩放，仅适用于起始距离之外的部分。"
+    },
+    {
+      "Field": "isGuard_Act",
+      "Name": "动作期间使用防御",
+      "Description": "开启后，NPC 在寻路失败或达到返回初始位置限制后侧移或撤退时，会进行防御（动作 9910）。"
+    },
+    {
+      "Field": "pad6",
+      "Name": "填充",
+      "Description": "填充。"
+    },
+    {
+      "Field": "ear_soundcut_dist",
+      "Name": "听觉 - 声音截止距离",
+      "Description": "在听力检查之前，声音的半径减少了米数，使得NPC的听力变得更差。0：无。"
+    },
+    {
+      "Field": "nose_dist",
+      "Name": "嗅觉 - 距离",
+      "Description": "气味范围以米为单位。0：无气味感知。"
+    },
+    {
+      "Field": "maxBackhomeDist",
+      "Name": "撤退返回 - 最大距离",
+      "Description": "距离家园（或其移动点）9999米时，NPC停止战斗并返回家园；在《回到家园》第一幕中，它会走回去并消失回起始位置。9999：实际上从未到达。SpEffect可以覆盖此设置。"
+    },
+    {
+      "Field": "backhomeDist",
+      "Name": "撤退返回 - 距离",
+      "Description": "距离家园米数之外，NPC仅在撤退家园范围内继续保留战斗目标——战斗距离内；否则它会返回或执行其失败路径动作。SpEffect可以覆盖此设置。"
+    },
+    {
+      "Field": "backhomeBattleDist",
+      "Name": "撤退返回 - 战斗距离",
+      "Description": "超过“撤退返回初始位置 - 距离”后，NPC 仍会与距离小于此值（米）的目标战斗。SpEffect 可覆盖此值。"
+    },
+    {
+      "Field": "nonBattleActLife",
+      "Name": "战斗中非战斗动作持续时间",
+      "Description": "非战斗行为的时间（回家），当NPC放弃后，常见的AI脚本会在撤退回家的最大距离之后运行。"
+    },
+    {
+      "Field": "BackHome_LookTargetTime",
+      "Name": "撤退返回 - 寻找目标时间",
+      "Description": "回家前还有几秒可以观察目标。可供脚本使用（GetExcelParam），但没有Elden Ring的脚本能读取它；也没有找到其他读取器。"
+    },
+    {
+      "Field": "BackHome_LookTargetDist",
+      "Name": "撤退返回 - 寻找目标距离",
+      "Description": "NPC观察目标并返回家园的距离（米）。可供脚本使用（GetExcelParam），并且可以通过SpEffect进行覆盖，但没有任何Elden Ring脚本读取该参数。"
+    },
+    {
+      "Field": "SoundTargetForgetTime",
+      "Name": "听觉 - 搜索遗忘时间",
+      "Description": "听到的声音目标被遗忘前的秒数。声音自身设置的遗忘时间（大于或等于 0 时）优先；将“目标动作 - 转为警觉”设为 14 会将此时间缩短至 1 秒。"
+    },
+    {
+      "Field": "BattleStartDist",
+      "Name": "战斗 - 开始距离",
+      "Description": "战斗应开始的距离（米）。可供脚本使用（通过GetExcelParam），但没有任何Elden Ring脚本读取它；没有找到其他读取器，尽管原版在大多数行中设置了该值。"
+    },
+    {
+      "Field": "callHelp_MyPeerId",
+      "Name": "呼叫支援 - 我的同伴ID",
+      "Description": "此NPC会回应那些Call Help - Call Peer ID与此匹配的NPC的求助呼叫。每个原版行中均为0。"
+    },
+    {
+      "Field": "callHelp_CallPeerId",
+      "Name": "呼叫支援 - 呼叫同伴ID",
+      "Description": "将此NPC的求助请求与帮助者呼叫求助的情况进行匹配——我的同伴ID。0：从未呼叫。每个原版行中的数值均为0。"
+    },
+    {
+      "Field": "targetSys_DmgEffectRate",
+      "Name": "目标系统 - 伤害效果率",
+      "Description": "选择目标时，来自某角色的伤害按此百分比计入将其选为目标的评估。100：全额计入；0：伤害不影响目标选择。"
+    },
+    {
+      "Field": "TeamAttackEffectivity",
+      "Name": "队伍攻击效果",
+      "Description": "该NPC在团队攻击槽位中的权重：数值越高，同时攻击的团队成员越少。"
+    },
+    {
+      "Field": "eye_angX",
+      "Name": "视觉 - 高度角",
+      "Description": "从正前方开始的视线垂直半角度，单位为度（180度：全方位）。SpEffects可以更改它。"
+    },
+    {
+      "Field": "eye_angY",
+      "Name": "视觉 - 宽度角",
+      "Description": "水平视角半角以度为单位，从正前方开始计算（180：全方位）。SpEffects可以更改它。"
+    },
+    {
+      "Field": "disableDark",
+      "Name": "禁用黑暗修正",
+      "Description": "开启时，视野范围会忽略黑暗乘数。"
+    },
+    {
+      "Field": "caravanRole",
+      "Name": "商队角色",
+      "Description": "在车队中担任角色，根据车队脚本读取：0为攻击，1为守卫，2为首领。当其中一名守卫或首领受到伤害或处于战斗状态时，他们会做出反应。"
+    },
+    {
+      "Field": "callHelp_CallValidMinDistTarget",
+      "Name": "呼叫支援 - 有效目标最小距离",
+      "Description": "只有在目标距离超过此数量米时才会发出求助信号。"
+    },
+    {
+      "Field": "callHelp_CallValidRange",
+      "Name": "呼叫支援 - 有效目标范围",
+      "Description": "只呼叫距离在此值（米）以内的友方。"
+    },
+    {
+      "Field": "callHelp_ForgetTimeByArrival",
+      "Name": "呼叫支援 - 到达后遗忘时间",
+      "Description": "普通AI脚本在NPC接听电话时开始执行的回复帮助目标的持续时间（秒）。每个原版行中均为0。"
+    },
+    {
+      "Field": "callHelp_MinWaitTime",
+      "Name": "呼叫支援 - 最小等待时间",
+      "Description": "接求助电话前的最小等待时间，以十分之一秒为单位（101 = 10.1秒）。每批原版中均为0。"
+    },
+    {
+      "Field": "callHelp_MaxWaitTime",
+      "Name": "呼叫支援 - 最大等待时间",
+      "Description": "等待求助电话接通的最长时间，以秒的十分之一表示（101 = 10.1秒）。每批原版中均为0。"
+    },
+    {
+      "Field": "goalAction_ToCaution",
+      "Name": "目标动作 - 转为警戒（声音）",
+      "Description": "普通声音使 NPC 警觉时，通用 AI 脚本执行的动作（参见目标动作列表：1 停留，2 走向声源，3 跑向声源，14 播放动画 3501，……）。0：忽略并恢复正常行为。"
+    },
+    {
+      "Field": "ear_listenLevel",
+      "Name": "听觉 - 听觉等级",
+      "Description": "等级高于此的声音不会被听到。默认值为128。"
+    },
+    {
+      "Field": "callHelp_ReplyBehaviorType",
+      "Name": "呼叫支援 - 回复行为类型",
+      "Description": "NPC在回答后如何到达呼叫者：0步行走，1步奔跑（它在3米范围内保持不动）。"
+    },
+    {
+      "Field": "disablePathMove",
+      "Name": "禁用路径移动",
+      "Description": "开启时，NPC会直接朝目的地移动，而不是遵循导航网格路径。"
+    },
+    {
+      "Field": "skipArrivalVisibleCheck",
+      "Name": "跳过到达可见性检查",
+      "Description": "旨在无需视线即可判定到达。未找到读取此项的代码；游戏原版所有行均为 0。"
+    },
+    {
+      "Field": "thinkAttr_doAdmirer",
+      "Name": "思考属性 - 做仰慕者",
+      "Description": "当启用时，NPC会参与包围目标（欣赏者角色），而不是一直攻击；通过GetExcelParam和DoAdmirer_ThinkAttr读取许多战斗脚本。"
+    },
+    {
+      "Field": "enableNaviFlg_Edge",
+      "Name": "导航 - 边缘",
+      "Description": "旨在允许导航网格的悬崖边缘显示。在《艾尔登法环》中未找到读取器（仅能读取梯子和熔岩）。"
+    },
+    {
+      "Field": "enableNaviFlg_LargeSpace",
+      "Name": "导航 - 大空间",
+      "Description": "旨在允许宽空间导航网格。在《艾尔登法环》中未找到读取器（仅能读取梯子和熔岩）。"
+    },
+    {
+      "Field": "enableNaviFlg_Ladder",
+      "Name": "导航 - 梯子",
+      "Description": "开启后，NPC 可经由梯子寻路，并会定期寻找可用的梯子。"
+    },
+    {
+      "Field": "enableNaviFlg_Hole",
+      "Name": "导航 - 洞",
+      "Description": "旨在允许导航网格孔洞。在《艾尔登法环》中未找到读取器；所有原版行中均为0。"
+    },
+    {
+      "Field": "enableNaviFlg_Door",
+      "Name": "导航 - 门",
+      "Description": "旨在允许导航网格门。在《艾尔登法环》中未找到读取器（仅能读取梯子和熔岩），尽管许多原版版本都设置了该功能。"
+    },
+    {
+      "Field": "enableNaviFlg_InSideWall",
+      "Name": "导航 - 忽略导航网格墙壁",
+      "Description": "旨在允许导航网格位于墙壁内。在《艾尔登法环》中未找到读取器；所有原版行中均为0。"
+    },
+    {
+      "Field": "enableNaviFlg_Lava",
+      "Name": "导航 - 熔岩",
+      "Description": "开启后，NPC 可通过熔岩导航网格寻路，且不附加熔岩路径代价。"
+    },
+    {
+      "Field": "enableNaviFlg_Edge_Ordinary",
+      "Name": "导航 - 悬崖边缘",
+      "Description": "旨在允许战斗外的悬崖边缘。在《艾尔登法环》中未找到读取器（仅能读取梯子和熔岩）。"
+    },
+    {
+      "Field": "enableNaviFlg_reserve1",
+      "Name": "填充",
+      "Description": "填充。"
+    },
+    {
+      "Field": "searchThreshold_Lv0toLv1",
+      "Name": "搜索阈值 - 等级0到等级1",
+      "Description": "达到搜索等级 1 所需的搜索量表点数。NPC 感知到目标时量表（0–999）上升，否则每秒下降 10 点。-1：永不达到。"
+    },
+    {
+      "Field": "searchThreshold_Lv1toLv2",
+      "Name": "搜索阈值 - 等级1到等级2",
+      "Description": "在0级到1级之间，需要额外的搜索计量器点才能达到2级搜索。-1：从未需要。"
+    },
+    {
+      "Field": "platoonReplyTime",
+      "Name": "小队 - 回复时间",
+      "Description": "用于表示对排队命令做出反应之前的延迟。未找到读取器。"
+    },
+    {
+      "Field": "platoonReplyAddRandomTime",
+      "Name": "小队 - 回复附加随机时间",
+      "Description": "用作排队反应的随机额外延迟。未找到读取器，尽管大多数原版行都设置了它。"
+    },
+    {
+      "Field": "searchEye_angX",
+      "Name": "视觉 - 搜索高度角加成",
+      "Description": "添加到视野中的度数——当寻找该NPC已经跟踪的角色时的高度角度（搜索）。"
+    },
+    {
+      "Field": "isUpdateBattleSight",
+      "Name": "更新战斗视觉",
+      "Description": "当启用时，战斗视野距离和角度将取代NPC正在跟踪的角色的正常视线。"
+    },
+    {
+      "Field": "battleEye_updateDist",
+      "Name": "战斗视觉 - 覆盖距离",
+      "Description": "视觉范围以米为单位，用于替代视野——在“更新战斗视野”功能开启时使用的距离（采用相同的乘数）。"
+    },
+    {
+      "Field": "battleEye_updateAngX",
+      "Name": "战斗视觉 - 覆盖高度角",
+      "Description": "开启“更新战斗视觉”时使用的垂直半视角（度）。"
+    },
+    {
+      "Field": "battleEye_updateAngY",
+      "Name": "战斗视觉 - 覆盖宽度角",
+      "Description": "更新战斗视野时使用的水平半视角度数。"
+    },
+    {
+      "Field": "pad4",
+      "Name": "填充",
+      "Description": "填充。"
+    },
+    {
+      "Field": "eye_BackOffsetDist",
+      "Name": "视觉 - 起始位置 - 向后偏移",
+      "Description": "将视觉起点移到角色后方此距离（米），使视锥也覆盖其侧方。"
+    },
+    {
+      "Field": "eye_BeginDist",
+      "Name": "视觉 - 起始距离",
+      "Description": "距离视觉源小于此多米的角色不会被看到；视觉倍率不会缩放这一范围的这部分。"
+    },
+    {
+      "Field": "actTypeOnFailedPath",
+      "Name": "路径失败时的动作类型",
+      "Description": "在失败路径后或达到返回家园限制时，来自常见AI脚本的动作：0/1 返回家园，2 使用攻击ID进行侧步——在远程攻击时，3 不攻击进行侧步。"
+    },
+    {
+      "Field": "goalAction_ToCautionImportant",
+      "Name": "目标动作 - 被重要声音警觉的目标",
+      "Description": "当重要声音提醒NPC时，常见的AI脚本会执行什么操作（值与Goal Action - To Caution相同）。14还将声音遗忘时间缩短到1秒。"
+    },
+    {
+      "Field": "shiftAnimeId_RangedAttack",
+      "Name": "远程攻击时的切换动画ID",
+      "Description": "在已设置“远程攻击 - SpEffect ID”但其未生效时，于寻路失败侧移前播放的动画。-1：无。"
+    },
+    {
+      "Field": "actTypeOnNonBtlFailedPath",
+      "Name": "非战斗路径失败时的动作类型",
+      "Description": "根据常见的AI脚本，当路径失败时，NPC在战斗之外的行为是：0时停留，1时四处走动。"
+    },
+    {
+      "Field": "isBuddyAI",
+      "Name": "是否为骨灰召唤AI",
+      "Description": "将AI标记为骨灰伙伴；感官对其处理方式不同。原版将其置于骨灰伙伴行列中。"
+    },
+    {
+      "Field": "goalAction_ToSearchLv1",
+      "Name": "目标动作 - 目标搜索等级1",
+      "Description": "当NPC达到搜索等级1时，常见的AI脚本会执行什么操作（与Goal Action - To Caution相同的值）。14还将等级1的遗忘时间缩短到1秒。"
+    },
+    {
+      "Field": "goalAction_ToSearchLv2",
+      "Name": "目标动作 - 目标搜索等级2",
+      "Description": "NPC 达到搜索等级 2 时，通用 AI 脚本执行的动作（数值与“目标动作 - 转为警觉”相同）。14 还会将等级 2 的遗忘时间缩短至 1 秒。"
+    },
+    {
+      "Field": "enableJumpMove",
+      "Name": "跳跃移动类型",
+      "Description": "使用navmesh跳跃链接离开战斗的情况：0表示从不允许；1表示允许但极力避免；2表示允许自由使用；3表示允许但需支付少量代价。"
+    },
+    {
+      "Field": "disableLocalSteering",
+      "Name": "禁用本地转向",
+      "Description": "开启此选项时，NPC在移动时不再绕过其他角色。"
+    },
+    {
+      "Field": "goalAction_ToDisappear",
+      "Name": "目标动作 - 目标丢失",
+      "Description": "当NPC失去目标时，常见的AI脚本会执行什么操作（与Goal Action - To Caution相同的值）。14还将记忆遗忘时间缩短到1秒。"
+    },
+    {
+      "Field": "changeStateAction_ToNormal",
+      "Name": "改变状态动作 - 转为正常",
+      "Description": "NPC 恢复正常状态时执行的动作，由通用 AI 脚本定义：1 朝初始位置播放动画 1810（距离小于 10 米时保持不动），2 先转向，再执行相同动作。0：无（游戏原版所有行）。"
+    },
+    {
+      "Field": "MemoryTargetForgetTime",
+      "Name": "遗忘目标时间",
+      "Description": "在记忆中的目标被遗忘之前还有几秒钟。"
+    },
+    {
+      "Field": "rangedAttackId",
+      "Name": "攻击ID - 远程攻击时",
+      "Description": "在失败路径侧步过程中使用了攻击（失败路径2上的行为类型）。-1：无。"
+    },
+    {
+      "Field": "useFall_onNormalCaution",
+      "Name": "使用下落跳跃 - 战斗外",
+      "Description": "战斗外使用navmesh下拉链接的情况：0表示从不；1表示允许但极力避免；其他值表示允许。"
+    },
+    {
+      "Field": "useFall_onSearchBattle",
+      "Name": "使用下落跳跃 - 战斗中",
+      "Description": "战斗中使用导航网格下落连接的方式：0 从不；1 允许但会极力避免；其他值允许。"
+    },
+    {
+      "Field": "enableJumpMove_onBattle",
+      "Name": "启用跳跃 - 战斗中",
+      "Description": "在战斗中使用navmesh跳跃链接的情况：0从不使用；1允许但极力避免；2允许自由使用；3允许但需支付少量费用。"
+    },
+    {
+      "Field": "backToHomeStuckAct",
+      "Name": "返回家园卡住动作",
+      "Description": "1：当NPC位于撤退家园之外的最大距离处或返回家园时，它会逐渐消失并回到起始位置。0：它会步行返回。"
+    },
+    {
+      "Field": "pad3",
+      "Name": "填充",
+      "Description": "填充。"
+    },
+    {
+      "Field": "soundBehaviorId01",
+      "Name": "声音行为ID [1]",
+      "Description": "只有当它们的行为ID与八个声音行为ID之一匹配时，才会听到行为声音（声音类型7）。-1：无。脚本通过GetLatestSoundBehaviorID读取到听到的ID。"
+    },
+    {
+      "Field": "soundBehaviorId02",
+      "Name": "声音行为ID [2]",
+      "Description": "参见“声音行为 ID [1]”。"
+    },
+    {
+      "Field": "soundBehaviorId03",
+      "Name": "声音行为ID [3]",
+      "Description": "参见“声音行为 ID [1]”。"
+    },
+    {
+      "Field": "soundBehaviorId04",
+      "Name": "声音行为ID [4]",
+      "Description": "参见“声音行为 ID [1]”。"
+    },
+    {
+      "Field": "soundBehaviorId05",
+      "Name": "声音行为ID [5]",
+      "Description": "参见“声音行为 ID [1]”。"
+    },
+    {
+      "Field": "soundBehaviorId06",
+      "Name": "声音行为ID [6]",
+      "Description": "参见“声音行为 ID [1]”。"
+    },
+    {
+      "Field": "soundBehaviorId07",
+      "Name": "声音行为ID [7]",
+      "Description": "参见“声音行为 ID [1]”。"
+    },
+    {
+      "Field": "soundBehaviorId08",
+      "Name": "声音行为ID [8]",
+      "Description": "参见“声音行为 ID [1]”。"
+    },
+    {
+      "Field": "weaponOffSpecialEffectId",
+      "Name": "武器切换出 - 特殊效果ID",
+      "Description": "标记为隐藏的武器效果；当启用武器切换功能时，NPC在收到警报时会拔出武器（武器切换进入 - 动画ID）。"
+    },
+    {
+      "Field": "weaponOnSpecialEffectId",
+      "Name": "武器切换入 - 特殊效果ID",
+      "Description": "标记为已拔枪的SpEffect；当NPC保持冷静时，启用武器切换功能，该武器会缩回（武器切换出 - 动画ID）。"
+    },
+    {
+      "Field": "weaponOffAnimId",
+      "Name": "武器切换出 - 动画ID",
+      "Description": "使武器变软的动画。"
+    },
+    {
+      "Field": "weaponOnAnimId",
+      "Name": "武器切换入 - 动画ID",
+      "Description": "拔出武器的动画。"
+    },
+    {
+      "Field": "surpriseAnimId",
+      "Name": "惊讶 - 动画ID",
+      "Description": "当NPC从不知情状态直接进入战斗时，动画只播放一次。-1：无。"
+    }
+  ]
+}

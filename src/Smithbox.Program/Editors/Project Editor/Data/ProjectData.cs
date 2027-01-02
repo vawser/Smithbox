@@ -95,72 +95,32 @@ public class ProjectData : IDisposable
     }
 
     /// <summary>
-    /// Setup the alias store for this project
+    /// Setup the alias store for this project. Aliases resolve project-localized → base language pack → legacy
+    /// flat project file → bundled English, merged by ID; the base/project source toggles still gate each group.
     /// </summary>
     /// <returns></returns>
     public async Task<bool> SetupAliases()
     {
         await Task.Yield();
 
-        Aliases = new();
+        var resolver = LocalizedAssets.CreateForProjectPath(Project.Descriptor.ProjectPath);
 
-        HashSet<string> sourceDirectories = new();
-
-        if(CFG.Current.Project.Project_Alias_Editor_Use_Base_Source)
-        {
-            var baseDir = Path.Join(AppContext.BaseDirectory, "Assets", "Aliases", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType));
-
-            sourceDirectories.Add(baseDir);
-        }
-
-        if (CFG.Current.Project.Project_Alias_Editor_Use_Project_Source)
-        {
-            var projectDir = Path.Join(Project.Descriptor.ProjectPath, ".smithbox", "Assets", "Aliases");
-
-            sourceDirectories.Add(projectDir);
-        }
-
-        List<string> sourceFiles = sourceDirectories.Where(Directory.Exists).Select(dir => Directory.GetFiles(dir, "*.json")).SelectMany(f => f).ToList();
-
-        foreach (string sourceFile in sourceFiles)
-        {
-            try
+        var store = await LocalizedAliases.LoadAsync(
+            resolver,
+            Project.Descriptor.ProjectType,
+            CFG.Current.Project.Project_Alias_Editor_Use_Base_Source,
+            CFG.Current.Project.Project_Alias_Editor_Use_Project_Source,
+            (sourceFile, e) =>
             {
-                if (!Enum.TryParse(Path.GetFileNameWithoutExtension(sourceFile), out ProjectAliasType type)) continue;
-                string text = await File.ReadAllTextAsync(sourceFile);
-                try
-                {
-                    // A file holding "null" gave a null list, which made the sort below throw and stop every alias
-                    // from loading
-                    var entries = JsonSerializer.Deserialize(text, ProjectJsonSerializerContext.Default.ListAliasEntry) ?? new();
-                    if (!Aliases.ContainsKey(type))
-                    {
-                        Aliases.TryAdd(type, entries);
-                        continue;
-                    }
-                    Aliases[type] = entries.UnionBy(Aliases[type], e => e.ID).ToList();
-                }
-                catch (Exception e)
-                {
-                    Smithbox.LogError(this,
-                        LOC.Get("PROJECT_Data_Deseralize_Alias_FAIL", sourceFile), e);
-
-                    // The next alias save would write the aliases that did load over this file, losing the user's
-                    // own: a copy is kept as .bak (or, if that fails, the file isn't saved over this session)
-                    StudioCore.Application.ConfigFiles.KeepUnreadable(sourceFile, typeof(ProjectData));
-                }
-            }
-            catch (Exception e)
+                Smithbox.LogError(this, LOC.Get("PROJECT_Data_Deseralize_Alias_FAIL", sourceFile), e);
+            },
+            sourceFile =>
             {
-                Smithbox.LogError(this,
-                    LOC.Get("PROJECT_Data_Read_Alias_FAIL", sourceFile), e);
-            }
-        }
+                StudioCore.Application.ConfigFiles.KeepUnreadable(sourceFile, typeof(ProjectData));
+            });
 
-        foreach ((ProjectAliasType type, List<AliasEntry> entries) in Aliases)
-        {
-            Aliases[type] = entries.OrderBy(e => e.ID).ToList();
-        }
+        Aliases = store;
+        AliasHelper.InvalidateCache();
 
         return true;
     }
@@ -170,6 +130,7 @@ public class ProjectData : IDisposable
     {
         // Swapped for an empty store rather than null: editors may still read it after the project closes
         Aliases = new();
+        AliasHelper.InvalidateCache();
         eventFlags = null;
         GC.SuppressFinalize(this);
     }

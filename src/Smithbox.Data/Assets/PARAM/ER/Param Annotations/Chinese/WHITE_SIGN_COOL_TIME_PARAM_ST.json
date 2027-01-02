@@ -1,0 +1,28 @@
+{
+  "Param": "WHITE_SIGN_COOL_TIME_PARAM_ST",
+  "Type": "WHITE_SIGN_COOL_TIME_PARAM_ST",
+  "Name": "WHITE_SIGN_COOL_TIME_PARAM_ST",
+  "Description": "合作灵体离开宿主世界后，召唤新的白色记号灵体所需的冷却时间。行号为这类离场事件的累计次数（1–10；第 10 次及以后均使用第 10 行）。",
+  "Fields": [
+    {
+      "Field": "limitationTime_Normal",
+      "Name": "合作冷却时间 - 正常",
+      "Description": "秒数。当合作幻影离开宿主的世界（例如死亡）时，会开始一个这样的冷却时间；每个正在进行的冷却时间会减少宿主还能召唤的合作幻影数量。在地图守护区域之外使用，且当“Taunter's Tongue”未激活时。原版：第1-4行为180秒，第5-10行为360秒。"
+    },
+    {
+      "Field": "limitationTime_NormalDriedFinger",
+      "Name": "合作冷却时间 - 正常（嘲讽之舌）",
+      "Description": "秒数。作为合作冷却时间——正常模式，在主机拥有“嘲讽之舌”激活时使用。当“嘲讽之舌”状态改变时，超过新限制的冷却时间会被缩短到该值（不会延长）。原版：与正常模式相同。"
+    },
+    {
+      "Field": "limitationTime_Guardian",
+      "Name": "合作冷却时间 - 守护者区域",
+      "Description": "秒数。作为合作冷却时间——正常模式，在主机处于标记为地图守护者区域的游戏区域（PlayRegionParam）时可以使用，此时多人游戏可以开始。原版：与正常模式相同。"
+    },
+    {
+      "Field": "limitationTime_GuardianDriedFinger",
+      "Name": "合作冷却时间 - 守护者区域（嘲弄者的舌头）",
+      "Description": "秒数。作为合作冷却时间——守护区域，在主机同时拥有探询之舌激活时使用。原版：与普通版相同。"
+    }
+  ]
+}

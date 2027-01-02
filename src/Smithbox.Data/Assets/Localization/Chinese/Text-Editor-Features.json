@@ -1,0 +1,440 @@
+{
+  "Entries": [
+    {
+      "Key": "TEXT_GroupSlot_Title",
+      "Text": "标题"
+    },
+    {
+      "Key": "TEXT_GroupSlot_Summary",
+      "Text": "摘要"
+    },
+    {
+      "Key": "TEXT_GroupSlot_Description",
+      "Text": "描述"
+    },
+    {
+      "Key": "TEXT_GroupSlot_Effect",
+      "Text": "效果"
+    },
+    {
+      "Key": "TEXT_GroupSlot_Help",
+      "Text": "帮助"
+    },
+    {
+      "Key": "TEXT_GroupSlot_Details",
+      "Text": "详细信息"
+    },
+    {
+      "Key": "TEXT_GroupSlot_Location",
+      "Text": "位置"
+    },
+    {
+      "Key": "TEXT_Contents_Add_Group_Entry",
+      "Text": "添加 {0} 条记录"
+    },
+    {
+      "Key": "TEXT_Creator_Header_Slot_TT",
+      "Text": "创建的{0}条目文本。"
+    },
+    {
+      "Key": "TEXT_Creator_Checkbox_Create_Slot",
+      "Text": "创建 {0}"
+    },
+    {
+      "Key": "TEXT_Creator_Checkbox_Create_Slot_TT",
+      "Text": "创建 {0} 条目。"
+    },
+    {
+      "Key": "TEXT_Data_Entry_Groups_Read_FAIL",
+      "Text": "无法读取文本条目组：{0}"
+    },
+    {
+      "Key": "TEXT_Data_Entry_Groups_Invalid_Slots",
+      "Text": "文本输入组'{0}'：忽略了{1}个没有意义或其FMG已在该组中的槽位。"
+    },
+    {
+      "Key": "TEXT_Data_Entry_Groups_Too_Many_Slots",
+      "Text": "文本输入组‘{0}’有{1}个槽位；仅使用了前{2}个。"
+    },
+    {
+      "Key": "TEXT_BulkEdit_Action",
+      "Text": "编辑所选内容..."
+    },
+    {
+      "Key": "TEXT_BulkEdit_Action_TT",
+      "Text": "一次性更改每个选定条目的文本：设置它，添加前缀或后缀，或者查找并替换。"
+    },
+    {
+      "Key": "TEXT_BulkEdit_Header",
+      "Text": "编辑所选的 {0} 条条目"
+    },
+    {
+      "Key": "TEXT_BulkEdit_Mode_Set",
+      "Text": "设置文本"
+    },
+    {
+      "Key": "TEXT_BulkEdit_Mode_Prefix",
+      "Text": "添加前缀"
+    },
+    {
+      "Key": "TEXT_BulkEdit_Mode_Suffix",
+      "Text": "添加后缀"
+    },
+    {
+      "Key": "TEXT_BulkEdit_Mode_Replace",
+      "Text": "查找并替换"
+    },
+    {
+      "Key": "TEXT_BulkEdit_Label_Text",
+      "Text": "新文本："
+    },
+    {
+      "Key": "TEXT_BulkEdit_Label_Prefix",
+      "Text": "要添加的前缀："
+    },
+    {
+      "Key": "TEXT_BulkEdit_Label_Suffix",
+      "Text": "要添加的后缀："
+    },
+    {
+      "Key": "TEXT_BulkEdit_Label_Find",
+      "Text": "查找（纯文本）"
+    },
+    {
+      "Key": "TEXT_BulkEdit_Label_Replace",
+      "Text": "替换为："
+    },
+    {
+      "Key": "TEXT_BulkEdit_Ignore_Case",
+      "Text": "忽略大小写"
+    },
+    {
+      "Key": "TEXT_BulkEdit_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "TEXT_BulkEdit_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "TEXT_BulkEdit_Find_Empty",
+      "Text": "编辑选择：输入文本进行查找。"
+    },
+    {
+      "Key": "TEXT_BulkEdit_Result",
+      "Text": "编辑选择：已更改所选 {1} 项中的 {0} 个。"
+    },
+    {
+      "Key": "TEXT_EntryClipboard_Copy",
+      "Text": "复制条目"
+    },
+    {
+      "Key": "TEXT_EntryClipboard_Copy_TT",
+      "Text": "复制所选条目（ID 和文本；启用分组时还包括其标题、概要、描述和效果文本），供粘贴到当前文件、其他文件或其他语言中。文本也会复制到系统剪贴板。"
+    },
+    {
+      "Key": "TEXT_EntryClipboard_Paste",
+      "Text": "粘贴条目"
+    },
+    {
+      "Key": "TEXT_EntryClipboard_Paste_TT",
+      "Text": "将复制的条目粘贴到它们各自的ID位置。现有的条目将获得复制的文本，缺失的条目将被添加。"
+    },
+    {
+      "Key": "TEXT_EntryClipboard_Paste_As_New",
+      "Text": "粘贴为新条目"
+    },
+    {
+      "Key": "TEXT_EntryClipboard_Paste_As_New_TT",
+      "Text": "将复制的条目粘贴为新条目，每个条目使用其自身 ID 之后的下一个空闲 ID。"
+    },
+    {
+      "Key": "TEXT_EntryClipboard_Copied",
+      "Text": "复制了 {0} 条记录。"
+    },
+    {
+      "Key": "TEXT_EntryClipboard_Pasted",
+      "Text": "粘贴的条目：{0} 已添加，{1} 已更改。"
+    },
+    {
+      "Key": "TEXT_EntryClipboard_Nothing_To_Paste",
+      "Text": "没有可粘贴的内容：这些条目已经包含此文本。使用“粘贴为新条目”来添加副本。"
+    },
+    {
+      "Key": "TEXT_Vanilla_Revert",
+      "Text": "还原为原版"
+    },
+    {
+      "Key": "TEXT_Vanilla_Revert_TT",
+      "Text": "将所选的修改条目恢复为原始文本。仅由该模组修改的条目保持不变。"
+    },
+    {
+      "Key": "TEXT_Vanilla_Reverted",
+      "Text": "已将 {0} 条条目恢复为原始文本。"
+    },
+    {
+      "Key": "TEXT_Vanilla_Tooltip",
+      "Text": "原版文本：\n{0}"
+    },
+    {
+      "Key": "TEXT_Vanilla_Cache_Disabled",
+      "Text": "原版比较已关闭（在文本编辑器设置中启用“包含原版缓存”）。"
+    },
+    {
+      "Key": "TEXT_Vanilla_No_Deleted_Entries",
+      "Text": "此文件中没有缺少的纯正版本条目。"
+    },
+    {
+      "Key": "TEXT_Vanilla_Deleted_Row_TT",
+      "Text": "一个该模组不再拥有的原始条目。右键点击恢复它。"
+    },
+    {
+      "Key": "TEXT_Vanilla_Restore",
+      "Text": "还原"
+    },
+    {
+      "Key": "TEXT_Vanilla_Restore_All",
+      "Text": "恢复所有列出的({0})"
+    },
+    {
+      "Key": "TEXT_Vanilla_Restored",
+      "Text": "已还原 {0} 个原版条目。"
+    },
+    {
+      "Key": "TEXT_Reference_Toggle_TT",
+      "Text": "显示只读参考列：来自原版或项目其他语言的相同条目。"
+    },
+    {
+      "Key": "TEXT_Reference_Source_TT",
+      "Text": "参考文本的来源。"
+    },
+    {
+      "Key": "TEXT_Reference_Source_Vanilla",
+      "Text": "原版"
+    },
+    {
+      "Key": "TEXT_Reference_Source_Vanilla_TT",
+      "Text": "此条目的原版版本，使用相同语言。"
+    },
+    {
+      "Key": "TEXT_Reference_Cell_TT",
+      "Text": "引用：{0}"
+    },
+    {
+      "Key": "TEXT_Reference_Not_Found",
+      "Text": "(不在{0}中)"
+    },
+    {
+      "Key": "TEXT_Markup_Warning_Unclosed_Font",
+      "Text": "标记：{0} 个 <font> 标签未以 </font> 关闭。"
+    },
+    {
+      "Key": "TEXT_Markup_Warning_Stray_Font_Close",
+      "Text": "标记：{0} </font>标签中没有前面的<font>。"
+    },
+    {
+      "Key": "TEXT_Markup_Warning_Unclosed_Tag",
+      "Text": "标记：{0} 个 '<' 没有闭合的 '>'。"
+    },
+    {
+      "Key": "TEXT_Find_Mode_ID",
+      "Text": "ID"
+    },
+    {
+      "Key": "TEXT_Find_Mode_Text",
+      "Text": "文本"
+    },
+    {
+      "Key": "TEXT_Find_Jump_TT",
+      "Text": "查找所选条目之后的下一个匹配项。在框中按Enter键将跳到第一个匹配项。"
+    },
+    {
+      "Key": "TEXT_Find_Not_Found",
+      "Text": "未在此文件中找到。"
+    },
+    {
+      "Key": "TEXT_Tools_Translation_Coverage",
+      "Text": "翻译覆盖率"
+    },
+    {
+      "Key": "TEXT_Coverage_Hint",
+      "Text": "对于每种其他语言，列出那些在源语言中有所文本但在该语言中缺失或为空的项，以及那些文本与源语言匹配的项（可能未翻译）。"
+    },
+    {
+      "Key": "TEXT_Coverage_Header_Source",
+      "Text": "源语言"
+    },
+    {
+      "Key": "TEXT_Coverage_Header_Source_TT",
+      "Text": "用于与其他语言进行比较的语言。"
+    },
+    {
+      "Key": "TEXT_Coverage_Run",
+      "Text": "运行"
+    },
+    {
+      "Key": "TEXT_Coverage_Run_TT",
+      "Text": "将其他所有语言与源语言比较。编辑后再次运行以刷新结果。"
+    },
+    {
+      "Key": "TEXT_Coverage_Header_Results",
+      "Text": "结果"
+    },
+    {
+      "Key": "TEXT_Coverage_Header_Results_TT",
+      "Text": "点击条目ID即可跳转到该条目。缺失的条目会以源语言显示。"
+    },
+    {
+      "Key": "TEXT_Coverage_No_Languages",
+      "Text": "该项目没有其他语言可供比较。"
+    },
+    {
+      "Key": "TEXT_Coverage_Language_Row",
+      "Text": "{0}：缺少{1}，{2}相同"
+    },
+    {
+      "Key": "TEXT_Coverage_File_Row",
+      "Text": "{0} - {1}：缺失 {2} 条，相同 {3} 条"
+    },
+    {
+      "Key": "TEXT_Coverage_Complete",
+      "Text": "每个条目都已被翻译。"
+    },
+    {
+      "Key": "TEXT_Coverage_Missing_Header",
+      "Text": "缺失或为空："
+    },
+    {
+      "Key": "TEXT_Coverage_Identical_Header",
+      "Text": "与源文件相同："
+    },
+    {
+      "Key": "TEXT_Tools_Undo_History",
+      "Text": "编辑历史记录"
+    },
+    {
+      "Key": "TEXT_History_Empty",
+      "Text": "目前没有需要撤销或重新执行的操作。"
+    },
+    {
+      "Key": "TEXT_History_Hint",
+      "Text": "点击一个步骤可以撤销（或重做）直到包括该步骤的所有操作。撤销操作适用于此视图中的所有文件。"
+    },
+    {
+      "Key": "TEXT_History_Undo_Header",
+      "Text": "撤销 ({0})"
+    },
+    {
+      "Key": "TEXT_History_Redo_Header",
+      "Text": "重做（{0}）"
+    },
+    {
+      "Key": "TEXT_History_Undo_TT",
+      "Text": "撤销 {0} 步，回到之前的状态。"
+    },
+    {
+      "Key": "TEXT_History_Redo_TT",
+      "Text": "重新执行 {0} 步，包括当前这一步。"
+    },
+    {
+      "Key": "TEXT_History_Item",
+      "Text": "{0} - {1}"
+    },
+    {
+      "Key": "TEXT_History_Group_Same",
+      "Text": "{0} x{1}"
+    },
+    {
+      "Key": "TEXT_History_Group_Mixed",
+      "Text": "{0} 发生了变化"
+    },
+    {
+      "Key": "TEXT_History_Kind_Edit_Text",
+      "Text": "文本已编辑"
+    },
+    {
+      "Key": "TEXT_History_Kind_Change_ID",
+      "Text": "更改 ID"
+    },
+    {
+      "Key": "TEXT_History_Kind_Add",
+      "Text": "添加条目"
+    },
+    {
+      "Key": "TEXT_History_Kind_Duplicate",
+      "Text": "重复条目"
+    },
+    {
+      "Key": "TEXT_History_Kind_Delete",
+      "Text": "删除条目"
+    },
+    {
+      "Key": "TEXT_History_Kind_Sort",
+      "Text": "排序"
+    },
+    {
+      "Key": "TEXT_History_Kind_Group",
+      "Text": "更改"
+    },
+    {
+      "Key": "TEXT_History_Kind_Other",
+      "Text": "更改"
+    },
+    {
+      "Key": "TEXT_CogMenu_Show_Raw_Text",
+      "Text": "显示原始文本"
+    },
+    {
+      "Key": "TEXT_CogMenu_Show_Raw_Text_TT",
+      "Text": "开启模式：文本框显示存储的文本，包括标签。\n关闭：标签被隐藏，文本以原有颜色和样式显示。文本大小和对齐方式不显示。\n\n阿拉伯文文本始终以原始形式显示。"
+    },
+    {
+      "Key": "TEXT_Markup_Menu_Color",
+      "Text": "文本颜色"
+    },
+    {
+      "Key": "TEXT_Markup_Menu_Size",
+      "Text": "文本大小"
+    },
+    {
+      "Key": "TEXT_Markup_Menu_Bold",
+      "Text": "大胆"
+    },
+    {
+      "Key": "TEXT_Markup_Menu_Italic",
+      "Text": "斜体"
+    },
+    {
+      "Key": "TEXT_Markup_Menu_Font_Style_TT",
+      "Text": "如果字体没有这样的样式，游戏可能会将其显示为普通文本。"
+    },
+    {
+      "Key": "TEXT_Markup_Menu_Underline",
+      "Text": "下划线"
+    },
+    {
+      "Key": "TEXT_Markup_Menu_Align",
+      "Text": "对齐方式"
+    },
+    {
+      "Key": "TEXT_Markup_Menu_Align_Left",
+      "Text": "左侧"
+    },
+    {
+      "Key": "TEXT_Markup_Menu_Align_Center",
+      "Text": "中心"
+    },
+    {
+      "Key": "TEXT_Markup_Menu_Align_Right",
+      "Text": "正确"
+    },
+    {
+      "Key": "TEXT_Markup_Menu_Clear",
+      "Text": "清除格式"
+    },
+    {
+      "Key": "TEXT_Markup_Menu_Apply",
+      "Text": "应用"
+    }
+  ]
+}

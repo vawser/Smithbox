@@ -1,0 +1,404 @@
+{
+  "Entries": [
+    {
+      "Key": "FX_Reloader_Header",
+      "Text": "重新装填器"
+    },
+    {
+      "Key": "FX_Reloader_Game_Not_Supported",
+      "Text": "该FX Reloader适用于《黑暗之魂3》、《只狼》、《艾尔登法环》、《装甲核心VI》以及《艾尔登法环：黑夜君临》。"
+    },
+    {
+      "Key": "FX_Reloader_Hint",
+      "Text": "连接正在运行的游戏，从编辑器的副本重新加载所选特效，并列出游戏已加载的特效。游戏必须离线运行并禁用 EAC。"
+    },
+    {
+      "Key": "FX_Reloader_Offsets_Read_Failed",
+      "Text": "无法读取FX Reloader偏移文件{0}。"
+    },
+    {
+      "Key": "FX_Reloader_Game_Header",
+      "Text": "游戏"
+    },
+    {
+      "Key": "FX_Reloader_Game_Header_TT",
+      "Text": "与游戏的连接，与其他重新加载者共享。"
+    },
+    {
+      "Key": "FX_Reloader_State_Version",
+      "Text": "在版本 {0}（{1}）中找不到游戏的特效函数。可能不支持此游戏版本。"
+    },
+    {
+      "Key": "FX_Reloader_State_Read_Failed",
+      "Text": "无法读取游戏效果：{0}"
+    },
+    {
+      "Key": "FX_Reloader_State_Not_Loaded",
+      "Text": "游戏尚未加载其效果。进入世界。"
+    },
+    {
+      "Key": "FX_Reloader_State_List_Changed",
+      "Text": "在读取时游戏效果列表发生了变化（某个区域正在加载）。将在下一次刷新时再次读取。"
+    },
+    {
+      "Key": "FX_Reloader_Auto_Refresh",
+      "Text": "自动刷新"
+    },
+    {
+      "Key": "FX_Reloader_Auto_Refresh_TT",
+      "Text": "当此工具显示时，每 {0} 秒读取游戏的加载效果。"
+    },
+    {
+      "Key": "FX_Reloader_Refresh_Seconds_Format",
+      "Text": "每 %.1f 秒"
+    },
+    {
+      "Key": "FX_Reloader_Refresh_Seconds_TT",
+      "Text": "使用此工具时，读取游戏的频率为从{0}秒到{1}秒。较短的时间间隔可以捕捉到最近检测到的短暂效果，但每次读取会遍历游戏的全部效果列表（约9,000种效果），因此非常短的时间间隔会消耗更多的CPU资源。最后一次读取耗时{2}毫秒。按Ctrl+点击可以输入数值。"
+    },
+    {
+      "Key": "FX_Reloader_Refresh",
+      "Text": "刷新"
+    },
+    {
+      "Key": "FX_Reloader_Refresh_TT",
+      "Text": "现在读取游戏的加载效果。"
+    },
+    {
+      "Key": "FX_Reloader_Detach",
+      "Text": "断开"
+    },
+    {
+      "Key": "FX_Reloader_Detach_TT",
+      "Text": "断开与游戏的连接（每次重新加载时），并关闭自动刷新。"
+    },
+    {
+      "Key": "FX_Reloader_Reload_Header",
+      "Text": "重新加载"
+    },
+    {
+      "Key": "FX_Reloader_Reload_Header_TT",
+      "Text": "用编辑器中的副本替换正在运行的游戏中的特效，包括未保存的编辑。不会更改项目文件。"
+    },
+    {
+      "Key": "FX_Reloader_After_Nothing",
+      "Text": "然后：没有东西"
+    },
+    {
+      "Key": "FX_Reloader_After_Reload_World",
+      "Text": "然后：保存并重新加载世界"
+    },
+    {
+      "Key": "FX_Reloader_After_Load_Save",
+      "Text": "然后：加载上次存档"
+    },
+    {
+      "Key": "FX_Reloader_After_Quit_Out",
+      "Text": "然后：退出至标题界面"
+    },
+    {
+      "Key": "FX_Reloader_After_TT",
+      "Text": "重新加载后该怎么办。重新加载世界会重新启动正在播放的效果，例如火把和其他循环效果，这样它们也会显示新的版本。"
+    },
+    {
+      "Key": "FX_Reloader_No_Selection",
+      "Text": "在效果列表中选择一个效果。"
+    },
+    {
+      "Key": "FX_Reloader_Selected",
+      "Text": "已选择：{0}"
+    },
+    {
+      "Key": "FX_Reloader_Selected_Loaded",
+      "Text": "已在游戏中加载，{0} 个正在播放。"
+    },
+    {
+      "Key": "FX_Reloader_Selected_Not_Loaded",
+      "Text": "在游戏中未加载。游戏会加载使用这些效果的区域、角色和物品。加载完成后重新加载一次。"
+    },
+    {
+      "Key": "FX_Reloader_Selected_Not_Fxr",
+      "Text": "此效果无法发送。仅能重新加载FXR效果。"
+    },
+    {
+      "Key": "FX_Reloader_Reload",
+      "Text": "游戏中重新加载"
+    },
+    {
+      "Key": "FX_Reloader_Reload_TT",
+      "Text": "用编辑器中的副本替换游戏中的特效。此后生成的特效将使用新版本；已在播放的特效会保留旧版本，直至结束。"
+    },
+    {
+      "Key": "FX_Reloader_Send_Vanilla",
+      "Text": "发送原版"
+    },
+    {
+      "Key": "FX_Reloader_Send_Vanilla_TT",
+      "Text": "在运行游戏中恢复游戏自身的效果版本，而不更改项目。"
+    },
+    {
+      "Key": "FX_Reloader_Send_Vanilla_None",
+      "Text": "游戏没有要发送的{0}版本。"
+    },
+    {
+      "Key": "FX_Reloader_Reload_Running",
+      "Text": "正在重新加载..."
+    },
+    {
+      "Key": "FX_Reloader_Modified_Count",
+      "Text": "未保存编辑的效果：{0}"
+    },
+    {
+      "Key": "FX_Reloader_Modified_Reload",
+      "Text": "游戏中重新加载已修改"
+    },
+    {
+      "Key": "FX_Reloader_Modified_Reload_TT",
+      "Text": "发送所有带有未保存编辑的效果。未加载的游戏效果将被跳过。"
+    },
+    {
+      "Key": "FX_Reloader_Watch",
+      "Text": "{0}：已发送的版本正在使用，{1} 个正在播放。"
+    },
+    {
+      "Key": "FX_Reloader_Watch_TT",
+      "Text": "最近重新加载的效果，每次刷新都会读取。在发送时{0}正在播放；它们会保留旧版本直到结束。发送后生成的所有内容都使用新版本。"
+    },
+    {
+      "Key": "FX_Reloader_Restart_After",
+      "Text": "重新加载后重启武器和SpEffect效果"
+    },
+    {
+      "Key": "FX_Reloader_Restart_After_TT",
+      "Text": "重新加载后，武器产生的效果（增益、注入）和SpEffects（aura、状态效果）会在游戏的参数中短暂地关闭和开启，因此游戏在重新加载版本时会再次生成这些效果。项目的参数不会发生变化。在之后重新加载世界时，这些效果会被跳过。"
+    },
+    {
+      "Key": "FX_Reloader_Restart",
+      "Text": "在游戏中重启"
+    },
+    {
+      "Key": "FX_Reloader_Restart_TT",
+      "Text": "在武器或SpEffect播放的任意位置重新启动所选效果，而不发送它。"
+    },
+    {
+      "Key": "FX_Reloader_Restart_Unavailable",
+      "Text": "重新启动武器和SpEffect效果需要参数编辑器的数据。为该项目启用参数编辑器。"
+    },
+    {
+      "Key": "FX_Reloader_Restart_Done",
+      "Text": "在{0}件武器和{1}个SpEffect上重新启动。"
+    },
+    {
+      "Key": "FX_Reloader_Restart_None",
+      "Text": "没有武器或 SpEffect 播放它。"
+    },
+    {
+      "Key": "FX_Reloader_Restart_Failed",
+      "Text": "无法重新启动：{0}"
+    },
+    {
+      "Key": "FX_Reloader_Restart_No_Params",
+      "Text": "项目的参数数据未加载。"
+    },
+    {
+      "Key": "FX_Reloader_Restart_No_Offsets",
+      "Text": "未找到游戏的参数({0})。"
+    },
+    {
+      "Key": "FX_Reloader_Watch_Replaced",
+      "Text": "游戏再次从其文件加载了 {0}（区域或世界重新加载），因此不再使用已发送的版本。请再次发送。"
+    },
+    {
+      "Key": "FX_Reloader_Watch_Unloaded",
+      "Text": "{0} 在游戏中不再加载。"
+    },
+    {
+      "Key": "FX_Reloader_Reload_Note",
+      "Text": "效果在播放时会保持旧版本状态直到结束，因此需要再次触发效果以查看变化。循环效果（火炬、光环）在您离开后返回时或重新加载世界时重新开始。如果游戏从文件中再次加载该效果，此处会显示警告；请再次尝试。"
+    },
+    {
+      "Key": "FX_Reloader_Reload_Busy",
+      "Text": "正在运行重新加载。{0} 效果未发送。"
+    },
+    {
+      "Key": "FX_Reloader_Reload_Many_Name",
+      "Text": "{0} 个特效"
+    },
+    {
+      "Key": "FX_Reloader_Reload_Many_Done",
+      "Text": "重新加载了{0}个{1}效果。"
+    },
+    {
+      "Key": "FX_Reloader_Reload_Many_Not_Loaded",
+      "Text": "在游戏中未加载：{0}。"
+    },
+    {
+      "Key": "FX_Reloader_Reload_Many_Failed",
+      "Text": "{0} 失败（请参阅日志）。"
+    },
+    {
+      "Key": "FX_Reloader_Reload_Done",
+      "Text": "已重新加载 {0}。"
+    },
+    {
+      "Key": "FX_Reloader_Reload_Done_Playing",
+      "Text": "重新加载了 {0}。{1} 玩家一直使用旧版本直到结束。"
+    },
+    {
+      "Key": "FX_Reloader_Reload_Not_Loaded",
+      "Text": "游戏中未加载 {0}。"
+    },
+    {
+      "Key": "FX_Reloader_Reload_Bad_File",
+      "Text": "{0} 不是具有自己ID的 FXR版本{1}文件，因此游戏无法加载它。"
+    },
+    {
+      "Key": "FX_Reloader_Reload_Alloc_Failed",
+      "Text": "无法在游戏中分配内存。"
+    },
+    {
+      "Key": "FX_Reloader_Reload_Thread_Failed",
+      "Text": "在游戏中无法开始重新加载（错误 {0}）。"
+    },
+    {
+      "Key": "FX_Reloader_Reload_Timeout",
+      "Text": "游戏未能及时完成重新加载。"
+    },
+    {
+      "Key": "FX_Reloader_Reload_Changed",
+      "Text": "在发送过程中，游戏重新加载了{0}本身。请尝试再次。"
+    },
+    {
+      "Key": "FX_Reloader_Reload_Load_Failed",
+      "Text": "游戏的加载器拒绝了 {0}。"
+    },
+    {
+      "Key": "FX_Reloader_World_Header_TT",
+      "Text": "重新加载世界会重新开始所有效果，因此循环出现的效果会显示重新加载后的版本。"
+    },
+    {
+      "Key": "FX_Reloader_History_Header",
+      "Text": "历史记录"
+    },
+    {
+      "Key": "FX_Reloader_History_Header_TT",
+      "Text": "效果按此顺序发送，最新优先。"
+    },
+    {
+      "Key": "FX_Reloader_History_Empty",
+      "Text": "尚未发送任何内容。"
+    },
+    {
+      "Key": "FX_Reloader_History_Column_Sent",
+      "Text": "已发送"
+    },
+    {
+      "Key": "FX_Reloader_History_Row_TT",
+      "Text": "{0}：{1}"
+    },
+    {
+      "Key": "FX_Reloader_History_Send",
+      "Text": "发送"
+    },
+    {
+      "Key": "FX_Reloader_History_Send_TT",
+      "Text": "从编辑器的副本再次发送此特效。"
+    },
+    {
+      "Key": "FX_Reloader_History_Vanilla",
+      "Text": "原版"
+    },
+    {
+      "Key": "FX_Reloader_History_Clear",
+      "Text": "清除历史记录"
+    },
+    {
+      "Key": "FX_Reloader_History_Clear_TT",
+      "Text": "清除历史记录。游戏没有变化。"
+    },
+    {
+      "Key": "FX_Reloader_Source_Selected",
+      "Text": "已选择"
+    },
+    {
+      "Key": "FX_Reloader_Source_Modified",
+      "Text": "已修改"
+    },
+    {
+      "Key": "FX_Reloader_Source_History",
+      "Text": "历史"
+    },
+    {
+      "Key": "FX_Reloader_Source_Vanilla",
+      "Text": "原版"
+    },
+    {
+      "Key": "FX_Reloader_Recent_Header",
+      "Text": "最近检测到"
+    },
+    {
+      "Key": "FX_Reloader_Recent_Header_TT",
+      "Text": "自连接以来已加载或开始播放的特效，最新的排在前面。单击一项可将其选中。每 {0} 秒读取一次游戏，因此在两次读取之间开始并结束的特效不会被发现。"
+    },
+    {
+      "Key": "FX_Reloader_Recent_Empty",
+      "Text": "目前还没有什么变化。效果会在游戏加载或开始播放时在此处显示。"
+    },
+    {
+      "Key": "FX_Reloader_Recent_Loaded",
+      "Text": "{0} 分钟前已加载"
+    },
+    {
+      "Key": "FX_Reloader_Recent_Started",
+      "Text": "{0} 开始前"
+    },
+    {
+      "Key": "FX_Reloader_Column_Detected",
+      "Text": "检测到"
+    },
+    {
+      "Key": "FX_Reloader_Loaded_Header",
+      "Text": "已加载"
+    },
+    {
+      "Key": "FX_Reloader_Loaded_Header_TT",
+      "Text": "当前加载的游戏效果，以及每种效果的数量。点击一个即可选择。"
+    },
+    {
+      "Key": "FX_Reloader_Loaded_Not_Attached",
+      "Text": "未连接到游戏。"
+    },
+    {
+      "Key": "FX_Reloader_Loaded_Count",
+      "Text": "{0} 已加载，{1} 正在播放。"
+    },
+    {
+      "Key": "FX_Reloader_Filter_Hint",
+      "Text": "筛选器"
+    },
+    {
+      "Key": "FX_Reloader_Filter_TT",
+      "Text": "显示 ID 或别名包含此文本的特效。"
+    },
+    {
+      "Key": "FX_Reloader_Playing_First",
+      "Text": "先玩"
+    },
+    {
+      "Key": "FX_Reloader_Playing_First_TT",
+      "Text": "列出当前正在播放的效果，然后排序。"
+    },
+    {
+      "Key": "FX_Reloader_Column_Effect",
+      "Text": "效果"
+    },
+    {
+      "Key": "FX_Reloader_Column_Playing",
+      "Text": "播放"
+    },
+    {
+      "Key": "FX_Reloader_Loaded_Not_In_Project_TT",
+      "Text": "项目中没有具有此 ID 的特效。"
+    }
+  ]
+}

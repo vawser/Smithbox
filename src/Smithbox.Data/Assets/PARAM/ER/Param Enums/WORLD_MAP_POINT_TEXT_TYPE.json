@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "WORLD_MAP_POINT_TEXT_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "世界地图点文本类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Place Name"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "地点名称"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "NPC Name"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "NPC名称"
         }
       ]
     }

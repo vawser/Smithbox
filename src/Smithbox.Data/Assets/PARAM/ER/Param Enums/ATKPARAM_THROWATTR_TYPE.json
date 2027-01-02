@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ATKPARAM_THROWATTR_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "攻击参数投掷属性类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Apply Target Throw Damage Modifiers"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "应用目标投掷伤害修正因子"
         }
       ]
     }

@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "NPC_DRAW_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "NPC绘制类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Normal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "普通"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "White Phantom"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "白灵"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Black Phantom"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "黑灵"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Ghoul Body"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "食尸鬼身体"
         }
       ]
     }

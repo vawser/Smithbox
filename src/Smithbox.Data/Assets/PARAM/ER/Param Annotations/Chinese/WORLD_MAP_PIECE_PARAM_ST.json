@@ -1,0 +1,88 @@
+{
+  "Param": "WORLD_MAP_PIECE_PARAM_ST",
+  "Type": "WORLD_MAP_PIECE_PARAM_ST",
+  "Name": "WORLD_MAP_PIECE_PARAM_ST",
+  "Description": "世界地图碎片：每一行对应一块可揭开某个地图层一部分的碎片。行 ID = 图层组 × 100 + 碎片编号：组 0 为交界地，组 1 为地下，组 10 为幽影之地；仅使用编号 0–31 的碎片（每个编号占一个位）。每块碎片揭开哪些地图图块取决于地图纹理，而非此参数。幽影之地组的第 70 行（1070）较为特殊：仅在其标志开启时，才添加该碎片的可通行区域。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "在网络测试构建中遗漏了行。游戏中似乎未使用（原版在大多数行上设置为未使用，这些行正常工作）。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "openEventFlagId",
+      "Name": "打开 - 事件标志ID",
+      "Description": "当此标志开启时，该棋子在其地图层上被显示出来。0或-1：从未显示。原版：62000–62084，每个棋子一个。"
+    },
+    {
+      "Field": "openTravelAreaLeft",
+      "Name": "打开 - 遍历区域 - X分钟",
+      "Description": "当棋子未被覆盖时，在世界地图坐标中添加了遍历区域的左边缘（X分钟）。地图屏幕的区域是每个未被覆盖的棋子的矩形边界框；宽度和高度为0的矩形将被忽略。"
+    },
+    {
+      "Field": "openTravelAreaRight",
+      "Name": "打开 - 遍历区域 - X最大值",
+      "Description": "当棋子未被覆盖时，世界地图坐标中增加了遍历区域的右边缘（X最大）。参见“开放”-“遍历区域”-“X最小”。"
+    },
+    {
+      "Field": "openTravelAreaTop",
+      "Name": "打开 - 遍历区域 - Y 最小值",
+      "Description": "当角色未被覆盖时，移动区域的顶部边缘（Y最小值）会添加，以世界地图坐标为准（Y值向南增加）。参见“开放 - 移动区域 - X最小值”。"
+    },
+    {
+      "Field": "openTravelAreaBottom",
+      "Name": "打开 - 遍历区域 - Y最大值",
+      "Description": "当角色未被覆盖时，世界地图坐标中添加了移动区域的底部边缘（Y最大值）。参见“开放 - 移动区域 - X最小值”。"
+    },
+    {
+      "Field": "acquisitionEventFlagId",
+      "Name": "获取 - 事件标志ID",
+      "Description": "当地图开启此标志时，会为该棋子播放“获得地图碎片”的对话框，然后游戏会关闭该标志。对话框文本按行ID固定（从GR_Dialogues 241000开始），此处不设置。0或-1：无对话框。"
+    },
+    {
+      "Field": "acquisitionEventScale",
+      "Name": "获取 - 显示比例",
+      "Description": "游戏中似乎未使用（每行原版为1）。"
+    },
+    {
+      "Field": "acquisitionEventCenterX",
+      "Name": "获取 - 中心X坐标",
+      "Description": "游戏中似乎未使用（每行原版为0）。"
+    },
+    {
+      "Field": "acquisitionEventCenterY",
+      "Name": "获取 - 中心 Y 坐标",
+      "Description": "游戏中似乎未使用（每行原版为0）。"
+    },
+    {
+      "Field": "acquisitionEventResScale",
+      "Name": "获取 - 显示资源比例",
+      "Description": "游戏中似乎未使用（每行原版为1）。"
+    },
+    {
+      "Field": "acquisitionEventResOffsetX",
+      "Name": "获取 - 资源偏移X",
+      "Description": "游戏中似乎未使用（每行原版为0）。"
+    },
+    {
+      "Field": "acquisitionEventResOffsetY",
+      "Name": "获取 - 资源偏移Y",
+      "Description": "游戏中似乎未使用（每行原版为0）。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

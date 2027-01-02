@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "GRAPHICS_CONFIG_CS_GCONFIG_FOG_VOLUME_UPSCALE_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "图形配置_CS_GCONFIG_雾体积放大类型"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Standard"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "标准"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Behaves the same as 1."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "行为与1相同。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Standard (Same as 0)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "标准（与0相同）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Behaves the same as 0."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "表现与0相同。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Alternative"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替代方案"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The other upscale method (name unverified)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "另一种高端方法（名称未确认）。"
         }
       ]
     }

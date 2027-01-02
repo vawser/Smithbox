@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ASSET_RAY_TRACING_CULLING_TYPE_ENUM"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "ASSET_RAY_TRACING_CULLING_TYPE_ENUM"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Default"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "默认"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Type 2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型2"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Type 3"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型3"
         }
       ]
     }

@@ -1,0 +1,644 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_MassEdit_Tab_Structured",
+      "Text": "结构化"
+    },
+    {
+      "Key": "PARAM_MassEdit_Tab_Structured_TT",
+      "Text": "通过选择字段和值来查找行并一次性全部更改，无需编写脚本。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Hint",
+      "Text": "在“查找”选项卡中找到需要修改的行，然后在“编辑”选项卡中选择对它们进行何种操作。每次修改在应用之前都会显示出来，并且可以撤销。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Tab_Find",
+      "Text": "查找"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Tab_Find_TT",
+      "Text": "选择要更改的行。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Tab_Edit",
+      "Text": "编辑"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Tab_Edit_TT",
+      "Text": "选择要对找到的行执行的操作，查看更改并应用。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Scope_Header",
+      "Text": "查看"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Scope_Header_TT",
+      "Text": "哪些行被“Find”查看。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Scope_Selected_Rows",
+      "Text": "选中的行"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Scope_Selected_Rows_TT",
+      "Text": "仅当前参数中选择的行。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Scope_Active_Param",
+      "Text": "当前参数"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Scope_Active_Param_TT",
+      "Text": "编辑器中打开的参数的所有行。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Scope_Chosen_Params",
+      "Text": "选择的参数"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Scope_Chosen_Params_TT",
+      "Text": "列表下方勾选的每个参数行。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Scope_All_Params",
+      "Text": "所有参数"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Scope_All_Params_TT",
+      "Text": "每个参数的每一行。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Scope_Active",
+      "Text": "参数：{0}"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Scope_No_Param",
+      "Text": "首先在编辑器中打开参数。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Scope_No_Rows",
+      "Text": "首先选择当前参数中的一些行。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Scope_No_Chosen",
+      "Text": "至少勾选列表中的一个参数。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Params_None",
+      "Text": "选择参数..."
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Params_Count",
+      "Text": "{0} 参数"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Params_Filter_Hint",
+      "Text": "过滤参数"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Params_Clear",
+      "Text": "取消勾选所有"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Params_TT",
+      "Text": "要查找的参数。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_IDs",
+      "Text": "行 ID"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_IDs_TT",
+      "Text": "仅包含这些ID的行。用逗号分隔ID，并用破折号表示范围，例如1000, 2000-2999。对于其他ID留空。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_IDs_Hint",
+      "Text": "任何ID"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Name",
+      "Text": "行名称"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Name_TT",
+      "Text": "仅名称包含此文本的行。对于任何名称，请留空。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Name_Hint",
+      "Text": "任意名称"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Conditions_Header",
+      "Text": "条件"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Conditions_Header_TT",
+      "Text": "行必须满足所有条件。没有条件的参数字段没有匹配项。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Condition_Field_TT",
+      "Text": "要检查的字段。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Condition_Value_Hint",
+      "Text": "值"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Condition_Value_TT",
+      "Text": "要比较的值。数字按数值比较，因此 1 和 1.0 相等。文本不区分大小写。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Condition_Remove_TT",
+      "Text": "移除此条件。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Condition_Add",
+      "Text": "添加条件"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Condition_Add_TT",
+      "Text": "在字段上添加条件。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Value_Low_Hint",
+      "Text": "从"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Value_High_Hint",
+      "Text": "到"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Value_Between_TT",
+      "Text": "最低值和最高值，两者都包含在内。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Comparison_Equals",
+      "Text": "是"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Comparison_Equals_TT",
+      "Text": "字段恰好具有此值。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Comparison_Not_Equals",
+      "Text": "并非"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Comparison_Not_Equals_TT",
+      "Text": "该字段有其他值。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Comparison_Contains",
+      "Text": "包含"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Comparison_Contains_TT",
+      "Text": "字段值的文本形式包含此文本。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Comparison_At_Least",
+      "Text": "至少"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Comparison_At_Least_TT",
+      "Text": "该字段为这个数字或更高。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Comparison_At_Most",
+      "Text": "最多"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Comparison_At_Most_TT",
+      "Text": "字段小于或等于此数字。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Comparison_Between",
+      "Text": "介于"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Comparison_Between_TT",
+      "Text": "该字段位于两个数字之间，包括两者在内。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Options_Header_TT",
+      "Text": "进一步缩小行范围的办法。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Exact_Name",
+      "Text": "精确名称"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Exact_Name_TT",
+      "Text": "匹配整行名称，而不是包含该文本的任何名称。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Modified_Only",
+      "Text": "仅更改行"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Modified_Only_TT",
+      "Text": "仅与原始游戏不同的行。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Pick_Field",
+      "Text": "选择字段..."
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Field_Filter_Hint",
+      "Text": "筛选字段"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Field_Type_TT",
+      "Text": "类型：{0}"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Field_Count",
+      "Text": "在 {0} 中的 {1}"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Actions_Header_TT",
+      "Text": "找到这些行，或者清除输入。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Find",
+      "Text": "查找"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Find_TT",
+      "Text": "找到匹配的行。它们列在下面，编辑选项卡可以作用于这些行。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Clear_TT",
+      "Text": "清除输入和找到的行。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Problem_IDs",
+      "Text": "行ID无法读取：{0}"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Problem_Number",
+      "Text": "{0} 的条件需要数字，而不是：{1}"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Problem_Find",
+      "Text": "找到失败项：{0}"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Matches_Header",
+      "Text": "找到行"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Matches_Header_TT",
+      "Text": "编辑选项卡作用的行。点击一行以在编辑器中显示它。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Matches",
+      "Text": "在 {1} 个参数中找到 {0} 行。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Matches_Filtered",
+      "Text": "（显示 {0} 个）"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Matches_Stale",
+      "Text": "自“查找”以来，输入或参数已发生变化。请再次点击“查找”。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Jump_TT",
+      "Text": "在编辑器中显示这一行。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Edit_No_Matches",
+      "Text": "请先在“查找”选项卡中查找一些行。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Action_Header",
+      "Text": "动作"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Action_Header_TT",
+      "Text": "更改找到的行，或删除它们。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Action_Edit_Name",
+      "Text": "更改字段"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Action_Delete_Name",
+      "Text": "删除行"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Steps_Header",
+      "Text": "需要进行的更改"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Steps_Header_TT",
+      "Text": "每行更改一个字段。行从上到下排列，因此一行可以看到上面行所做的操作。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Step_Field_TT",
+      "Text": "要修改的字段。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Step_Remove_TT",
+      "Text": "移除此行。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Step_Add",
+      "Text": "添加 更改"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Step_Add_TT",
+      "Text": "添加一条更改另一个字段的语句。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Step_Value_Hint",
+      "Text": "值"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Step_Value_TT",
+      "Text": "要使用的数值。当你离开盒子时，预览会更新。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Step_Factor_Hint",
+      "Text": "数字，例如 1.5"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Step_Digits_Hint",
+      "Text": "小数位数（整数为0）"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Step_Text_Hint",
+      "Text": "文本"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Step_Find_Hint",
+      "Text": "查找"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Step_Replace_Hint",
+      "Text": "替换为"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Step_Replace_TT",
+      "Text": "第一段文本出现的所有位置都会替换为第二段文本。大小写必须匹配。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Step_Random_TT",
+      "Text": "最低值和最高值，两者都包含在内。每行获得一个随机值。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Step_Source_TT",
+      "Text": "要复制值的字段，位于同一行。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_Set",
+      "Text": "设置为"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_Set_TT",
+      "Text": "替换该值。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_Add",
+      "Text": "添加"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_Add_TT",
+      "Text": "将此数字添加到数值中。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_Subtract",
+      "Text": "减去"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_Subtract_TT",
+      "Text": "从数值中减去这个数字。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_Multiply",
+      "Text": "乘以"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_Multiply_TT",
+      "Text": "将数值乘以这个数字。整数字段会进行四舍五入。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_Divide",
+      "Text": "除以"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_Divide_TT",
+      "Text": "将该值除以这个数字。整数字段会进行四舍五入。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_At_Least",
+      "Text": "提高到至少"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_At_Least_TT",
+      "Text": "低于此数值的值会被乘以它。其他值保持不变。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_At_Most",
+      "Text": "降至最多"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_At_Most_TT",
+      "Text": "高于此数值的值将被降低至该数值。其他值保持不变。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_Round",
+      "Text": "舍入"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_Round_TT",
+      "Text": "将数值四舍五入到这么多位小数。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_Set_Random",
+      "Text": "设置为随机"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_Set_Random_TT",
+      "Text": "给每一行一个介于这两个值之间的随机数字。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_Set_Random_Integer",
+      "Text": "设置为随机整数"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_Set_Random_Integer_TT",
+      "Text": "给每一行一个介于这两个值之间的随机整数，包括这两个值。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_Copy_Field",
+      "Text": "从字段复制"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_Copy_Field_TT",
+      "Text": "复制同一行中另一个字段的值。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_Prefix",
+      "Text": "添加到开头"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_Prefix_TT",
+      "Text": "将这段文本放在数值之前。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_Suffix",
+      "Text": "添加到末尾"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_Suffix_TT",
+      "Text": "将此文本放在数值之后。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_Replace",
+      "Text": "替换文本"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Operator_Replace_TT",
+      "Text": "将一段文本替换为另一段文本。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Changes_Header",
+      "Text": "预览"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Changes_Header_TT",
+      "Text": "每个将要更改的字段，都附有其旧值和新值。点击一行即可在编辑器中显示其行。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Changes_No_Steps",
+      "Text": "选择字段并填写其值以查看更改。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Changes_Summary",
+      "Text": "{0} 个字段将会改变，涉及 {1} 行 {2} 个参数。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Changes_Unchanged",
+      "Text": "{0} 个字段已经具有新值，保持不变。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Changes_Skipped",
+      "Text": "{0} 无法进行更改，将被跳过："
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Changes_Skipped_More",
+      "Text": "...以及另外 {0} 项"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Changes_Stale",
+      "Text": "找到的行已过时。返回到“查找”选项卡，然后再次点击“查找”。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Skip_No_Field",
+      "Text": "该行的参数没有字段 {0}"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Skip_No_Source_Field",
+      "Text": "该行的参数没有要复制的字段 {0}"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Skip_Failed",
+      "Text": "{0} 无法接受新值：{1}"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Skip_No_Value",
+      "Text": "未计算出任何值"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Skip_Random_Range",
+      "Text": "随机范围需要两个数字"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Apply_TT",
+      "Text": "进行预览中显示的更改。这些更改可以一步撤销。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Applied",
+      "Text": "已更改 {0} 个字段。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Deleted",
+      "Text": "已删除 {0} 行。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Applied_Refused",
+      "Text": "没有发生变化：编辑器正在忙碌（例如保存文件）。稍后尝试再次。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Applied_Find_Again",
+      "Text": "在“查找”选项卡中再次点击“查找”以进行更多修改。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Action_Edit",
+      "Text": "结构化批量编辑：{1} 行中的 {0} 个字段"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Action_Delete",
+      "Text": "结构化批量编辑：删除 {0} 行"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Deletions_Header",
+      "Text": "删除"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Deletions_Header_TT",
+      "Text": "删除所有找到的行。此操作可以撤销。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Delete_Nothing",
+      "Text": "未找到行，因此无需删除。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Delete_Summary",
+      "Text": "将删除 {1} 个参数中的 {0} 行。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Delete_TT",
+      "Text": "删除找到的行。请先确认。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Delete_Confirm_Title",
+      "Text": "删除行"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Delete_Confirm",
+      "Text": "删除{1}参数中的{0}行？指向这些行的任何内容都将指向空值。你可以撤销此操作。"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "PARAM_StructuredMassEdit_Cancel_TT",
+      "Text": "关闭而不删除任何内容。"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "Param": "MAP_GD_REGION_DRAW_PARAM",
+  "Type": "MAP_GD_REGION_DRAW_PARAM",
+  "Name": "MAP_GD_REGION_DRAW_PARAM",
+  "Description": "每区域辐照度体积烘焙设置；行ID是MapGdRegionInfoParam区域ID。游戏中似乎未使用。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "overrideIVLocalLightScale",
+      "Name": "辐照度体积局部光照比例覆盖",
+      "Description": "当辐照度体积被烘焙时，用于本地（SFX）灯光的缩放值；0或更低：无覆盖。游戏中似乎未使用。原版：每行为-1。"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "Param": "CS_REFLECTION_QUALITY_DETAIL",
+  "Type": "CS_REFLECTION_QUALITY_DETAIL",
+  "Name": "CS_REFLECTION_QUALITY_DETAIL",
+  "Description": "反射质量的每个级别的反射设置。从系统参数加载，而非regulation.bin。文件顺序的前5行分别是关闭、低、中、高和最高级别；行ID被忽略，后续行不会读取。如果参数版本不是1，则整个参数将被忽略。",
+  "Fields": [
+    {
+      "Field": "enabled",
+      "Name": "反射已启用。",
+      "Description": "为这个关卡开启反射效果。原版：仅在“关闭”行开启。"
+    },
+    {
+      "Field": "localLightEnabled",
+      "Name": "反射中的局部灯光",
+      "Description": "让本地（点和点）灯光在反射中显示。原版：关闭、开启和低亮度。"
+    },
+    {
+      "Field": "localLightForceEnabled",
+      "Name": "强制将本地灯光应用于反射中。",
+      "Description": "开启：反射中始终包含局部灯光，无论“反射中的局部灯光”设置为什么。原版：仅对最大模式开启。"
+    },
+    {
+      "Field": "dmy",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "resolutionDivider",
+      "Name": "分辨率 divider",
+      "Description": "游戏中似乎未使用。原版：关闭和降低模式下为4，其他情况下为2。"
+    },
+    {
+      "Field": "ssrEnabled",
+      "Name": "已启用SSR等级。",
+      "Description": "游戏中似乎未使用。原版：仅在外置行中关闭。"
+    },
+    {
+      "Field": "ssrGaussianBlurEnabled",
+      "Name": "启用了SSR高斯模糊效果。",
+      "Description": "允许在屏幕空间反射上执行高斯模糊处理。原版：关闭、开启和低。"
+    },
+    {
+      "Field": "dmy2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "ssrDepthRejectThresholdScale",
+      "Name": "SSR深度拒绝比例",
+      "Description": "屏幕空间反射深度拒绝阈值的多倍因子。原版：低为0.5，中等为0.75，高和最高为1。"
+    },
+    {
+      "Field": "ssrRayTraceStepScale",
+      "Name": "SSR 射线步缩放",
+      "Description": "屏幕空间反射射线步长的倍增因子；步长越大成本越低，但效果越粗糙。原版：低2、中1.5、高1、最大0.5。"
+    },
+    {
+      "Field": "ssrFadeToViewerBias",
+      "Name": "SSR褪色角度偏差",
+      "Description": "基于面向摄像机的反射效果的减弱程度；数值越小，质量越高。原版：0.1 低，0 中等，高，-0.2 最高。"
+    },
+    {
+      "Field": "ssrFresnelRejectBias",
+      "Name": "SSR 菲涅尔拒绝偏差",
+      "Description": "基于Fresnel反射剔除的偏见；数值越小，质量越高。原版：0.1低、0中等和高、-0.2最高。"
+    }
+  ]
+}

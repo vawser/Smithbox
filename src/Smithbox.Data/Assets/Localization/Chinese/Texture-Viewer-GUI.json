@@ -1,0 +1,44 @@
+{
+  "Entries": [
+    {
+      "Key": "TEXVIEW_Texture_Viewer_Stub",
+      "Text": "纹理编辑器"
+    },
+    {
+      "Key": "TEXVIEW_Window_Container_List",
+      "Text": "容器列表"
+    },
+    {
+      "Key": "TEXVIEW_Window_File_List",
+      "Text": "文件列表"
+    },
+    {
+      "Key": "TEXVIEW_Window_Texture_List",
+      "Text": "纹理列表"
+    },
+    {
+      "Key": "TEXVIEW_Window_Viewer",
+      "Text": "查看器"
+    },
+    {
+      "Key": "TEXVIEW_Window_Properties",
+      "Text": "属性"
+    },
+    {
+      "Key": "TEXVIEW_Window_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "TEXVIEW_Modal_Texture_Export",
+      "Text": "纹理导出"
+    },
+    {
+      "Key": "TEXVIEW_FileList_Modified_TT",
+      "Text": "此文件有未保存的更改。保存（默认 Ctrl+S）会将其写入项目。"
+    },
+    {
+      "Key": "TEXVIEW_FileList_Project_File_TT",
+      "Text": "此文件在您的项目中。默认颜色的文件来自游戏数据。"
+    }
+  ]
+}

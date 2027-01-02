@@ -2,7 +2,7 @@
   "Entries": [
     {
       "Key": "TEXT_TextMerge_Hint",
-      "Text": "使用此功能将目标项目的文本文件合并到当前项目。\n\n合并将把目标项目的所有独有文本带入您的项目。\n启用后包含修改的文本。"
+      "Text": "将另一个项目的文本合并到当前项目。\n\n每个条目都会与原版比较：\n- 仅另一个项目拥有的条目会被添加。\n- 仅另一个项目修改过的条目会被更新。\n- 另一个项目保持原版的条目会保留你的文本。\n- 两个项目都修改过的条目属于冲突。\n\n先分析以查看更改，再应用。整个合并在撤销历史中计为一步。"
     },
     {
       "Key": "TEXT_TextMerge_Header_Target_Project",
@@ -13,28 +13,124 @@
       "Text": "您想要从中合并文本的项目。"
     },
     {
+      "Key": "TEXT_TextMerge_No_Projects",
+      "Text": "该游戏没有其他项目。要合并下载的模组，请选择模组文件夹。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Source_Project",
+      "Text": "项目"
+    },
+    {
+      "Key": "TEXT_TextMerge_Source_Project_TT",
+      "Text": "同一游戏的另一个 Smithbox 项目。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Source_Folder",
+      "Text": "模组文件夹"
+    },
+    {
+      "Key": "TEXT_TextMerge_Source_Folder_TT",
+      "Text": "一个模组的文件夹，布局与游戏相同（例如 msg/engus/item.msgbnd.dcx）。你可以选择模组的根文件夹、其 msg 文件夹或某个语言文件夹。不需要特定的项目。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Source_Json",
+      "Text": "文本导出"
+    },
+    {
+      "Key": "TEXT_TextMerge_Source_Json_TT",
+      "Text": "使用文本编辑器的导出功能生成的JSON文件。它会被合并到其导出来源容器中，或者对于旧版本的导出，则合并到选定的容器中。如果导出中缺少某些条目，并不被视为已移除，因为一次导出只能包含部分条目。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Browse_Folder",
+      "Text": "选择 Mod 文件夹..."
+    },
+    {
+      "Key": "TEXT_TextMerge_Browse_Folder_TT",
+      "Text": "选择要合并的模组文件夹。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Browse_Json",
+      "Text": "选择文本导出..."
+    },
+    {
+      "Key": "TEXT_TextMerge_Browse_Json_TT",
+      "Text": "选择要合并的JSON文本导出文件。"
+    },
+    {
+      "Key": "TEXT_TextMerge_No_Path",
+      "Text": "未选择任何内容。"
+    },
+    {
       "Key": "TEXT_TextMerge_Header_Options",
       "Text": "选项"
     },
     {
       "Key": "TEXT_TextMerge_Header_Options_TT",
-      "Text": ""
+      "Text": "选项已保存。更改语言会清除当前的分析。"
     },
     {
-      "Key": "TEXT_TextMerge_Checkbox_Merge_Primary_Lang",
-      "Text": "仅合并主要语言"
+      "Key": "TEXT_TextMerge_Languages_Label",
+      "Text": "要合并的语言："
     },
     {
-      "Key": "TEXT_TextMerge_Checkbox_Merge_Primary_Lang_TT",
-      "Text": "启用后，仅合并主要语言的FMG。"
+      "Key": "TEXT_TextMerge_Languages_Label_TT",
+      "Text": "仅选中语言中的文本会被合并。未选中时，主要语言会被合并。更改此设置可以清除当前分析。"
     },
     {
-      "Key": "TEXT_TextMerge_Checkbox_Replace_Modified",
-      "Text": "替换修改条目"
+      "Key": "TEXT_TextMerge_Languages_Json",
+      "Text": "文本导出被合并到了其导出语言中。"
     },
     {
-      "Key": "TEXT_TextMerge_Checkbox_Replace_Modified_TT",
-      "Text": "启用后，目标中的修改行将覆盖当前项目中的现有行。否则，它们将被忽略，仅合并独有的行。"
+      "Key": "TEXT_TextMerge_Language_Primary",
+      "Text": "{0}（主要）"
+    },
+    {
+      "Key": "TEXT_TextMerge_Languages_All",
+      "Text": "全部"
+    },
+    {
+      "Key": "TEXT_TextMerge_Languages_All_TT",
+      "Text": "每种语言都会更新。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Languages_Primary",
+      "Text": "仅限主要用途"
+    },
+    {
+      "Key": "TEXT_TextMerge_Languages_Primary_TT",
+      "Text": "仅选择主要语言。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Conflict_Label",
+      "Text": "当两个项目都更改了条目时："
+    },
+    {
+      "Key": "TEXT_TextMerge_Conflict_Label_TT",
+      "Text": "冲突是指两个项目从原始版本修改了不同的文本，或者你删除的原始版本被另一个项目修改了。\n\n这设置了每次冲突的起始选择。你可以在应用之前更改其中任何一个。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Conflict_Keep_Mine",
+      "Text": "保留当前"
+    },
+    {
+      "Key": "TEXT_TextMerge_Conflict_Keep_Mine_TT",
+      "Text": "冲突设置为您的文本。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Conflict_Take_Theirs",
+      "Text": "采用对方的"
+    },
+    {
+      "Key": "TEXT_TextMerge_Conflict_Take_Theirs_TT",
+      "Text": "冲突设置为另一个项目的文本。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Conflict_Ask_Each",
+      "Text": "逐个询问"
+    },
+    {
+      "Key": "TEXT_TextMerge_Conflict_Ask_Each_TT",
+      "Text": "冲突开始未解决。选择每个冲突后，将启用应用。"
     },
     {
       "Key": "TEXT_TextMerge_Header_Actions",
@@ -45,12 +141,200 @@
       "Text": ""
     },
     {
-      "Key": "TEXT_TextMerge_Action_Merge",
-      "Text": "合并"
+      "Key": "TEXT_TextMerge_Action_Analyse",
+      "Text": "分析"
     },
     {
-      "Key": "TEXT_TextMerge_Action_Merge_TT",
-      "Text": "将所选项目的文本合并到此项目。"
+      "Key": "TEXT_TextMerge_Action_Analyse_TT",
+      "Text": "将选定的项目与你的项目和原版项目进行比较，并列出变更内容。目前还没有任何变更。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Action_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "TEXT_TextMerge_Action_Apply_TT",
+      "Text": "将勾选的更改和冲突选项应用到你的项目中，作为一个撤销步骤。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Action_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "TEXT_TextMerge_Action_Clear_TT",
+      "Text": "放弃分析。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Analysing",
+      "Text": "正在分析..."
+    },
+    {
+      "Key": "TEXT_TextMerge_Unresolved_Hint",
+      "Text": "{0} 冲突目前没有选择。请为每个冲突选择“我的”或“他们的”（筛选：未解决的冲突），或者取消勾选它们的 FMG。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Header_Plan",
+      "Text": "更改"
+    },
+    {
+      "Key": "TEXT_TextMerge_Header_Plan_TT",
+      "Text": "勾选或取消勾选FMG和条目，并为每个冲突选择选项。点击ID以在编辑器中显示条目。将鼠标悬停在行上以查看原始文本、你的文本和他们的文本。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Plan_Summary",
+      "Text": "来自 {0}：新增 {1} 个，更新 {2} 个，冲突 {3} 个，对方删除 {4} 个（未勾选）。对方保留原版的 {5} 个条目将保留你的文本。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Plan_No_Vanilla",
+      "Text": "{0} FMG没有原版版本，因此其中的每个不同条目都是冲突。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Plan_Unmatched",
+      "Text": "源代码中{0}个文件或功能模块在你的项目中没有匹配项，因此未被合并（悬停查看列表）。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Plan_Unmatched_TT",
+      "Text": "游戏仅读取自己的文本文件和FMG ID，因此这些无法合并。\n\n{0}"
+    },
+    {
+      "Key": "TEXT_TextMerge_Plan_Unmatched_More",
+      "Text": "...另有 {0} 个（详见日志）。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Header_Fill",
+      "Text": "其他语言"
+    },
+    {
+      "Key": "TEXT_TextMerge_Header_Fill_TT",
+      "Text": "合并后添加的条目在你的其他语言中缺失。在游戏中，缺失的条目在这些语言中不会显示文本。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Fill_Hint",
+      "Text": "合并增加了{0}个条目。在您其他语言版本中，相同的FMGs缺少{1}个副本。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Action_Fill",
+      "Text": "添加到其他语言"
+    },
+    {
+      "Key": "TEXT_TextMerge_Action_Fill_TT",
+      "Text": "将每个添加的内容添加到其他缺乏该内容的语言中，合并后的文本作为占位符（当选项开启时，使用Language Sync前缀）。现有内容不会更改。一次撤销操作。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Action_Fill_Dismiss",
+      "Text": "关闭"
+    },
+    {
+      "Key": "TEXT_TextMerge_Action_Fill_Dismiss_TT",
+      "Text": "保留其他语言的原样。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Plan_Empty",
+      "Text": "没有可合并的内容：另一个项目没有你的项目尚未包含的文本更改。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Action_Keep_All_Mine",
+      "Text": "全部保留我的版本"
+    },
+    {
+      "Key": "TEXT_TextMerge_Action_Keep_All_Mine_TT",
+      "Text": "将每次碰撞设置为你的文本。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Action_Take_All_Theirs",
+      "Text": "夺取他们的所有东西"
+    },
+    {
+      "Key": "TEXT_TextMerge_Action_Take_All_Theirs_TT",
+      "Text": "将所有冲突设为另一个项目的文本。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Filter_TT",
+      "Text": "仅显示一种变更。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Filter_All",
+      "Text": "所有更改"
+    },
+    {
+      "Key": "TEXT_TextMerge_Filter_Unresolved",
+      "Text": "未解决的冲突"
+    },
+    {
+      "Key": "TEXT_TextMerge_Group_Include_TT",
+      "Text": "合并此 FMG。未勾选的 FMG 将保持原样。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Group_Label",
+      "Text": "{0}（+{1} ~{2} !{3} -{4}）"
+    },
+    {
+      "Key": "TEXT_TextMerge_Select_Group",
+      "Text": "选择上述FMG以查看其条目。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Column_Use",
+      "Text": "使用"
+    },
+    {
+      "Key": "TEXT_TextMerge_Column_ID",
+      "Text": "ID"
+    },
+    {
+      "Key": "TEXT_TextMerge_Column_Kind",
+      "Text": "更改"
+    },
+    {
+      "Key": "TEXT_TextMerge_Column_Text",
+      "Text": "文本"
+    },
+    {
+      "Key": "TEXT_TextMerge_Choice_Mine",
+      "Text": "我的"
+    },
+    {
+      "Key": "TEXT_TextMerge_Choice_Mine_TT",
+      "Text": "保留文本。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Choice_Theirs",
+      "Text": "对方的"
+    },
+    {
+      "Key": "TEXT_TextMerge_Choice_Theirs_TT",
+      "Text": "使用另一个项目的文本。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Row_Include_TT",
+      "Text": "应用此更改。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Row_Jump_TT",
+      "Text": "在编辑器中显示此条目。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Row_Versions_TT",
+      "Text": "原版：\n{0}\n\n我的：\n{1}\n\n对方的：\n{2}"
+    },
+    {
+      "Key": "TEXT_TextMerge_Row_Missing",
+      "Text": "<不存在>"
+    },
+    {
+      "Key": "TEXT_TextMerge_Kind_Add",
+      "Text": "已添加"
+    },
+    {
+      "Key": "TEXT_TextMerge_Kind_Change",
+      "Text": "已更新"
+    },
+    {
+      "Key": "TEXT_TextMerge_Kind_Conflict",
+      "Text": "冲突"
+    },
+    {
+      "Key": "TEXT_TextMerge_Kind_Removed",
+      "Text": "对方已删除"
     },
     {
       "Key": "TEXT_TextMerge_Log_No_Target_Project",
@@ -61,12 +345,52 @@
       "Text": "合并已在进行中。"
     },
     {
+      "Key": "TEXT_TextMerge_Log_Analysed",
+      "Text": "文本合并：分析了{0}：{1}已添加，{2}已更新，{3}有冲突，{4}已被它们移除。"
+    },
+    {
       "Key": "TEXT_TextMerge_Log_Merged_Text_PASS",
       "Text": "已将 {0} 的文本合并到此项目。"
     },
     {
       "Key": "TEXT_TextMerge_Log_Merged_Text_FAIL",
       "Text": "从 {0} 合并文本失败"
+    },
+    {
+      "Key": "TEXT_TextMerge_Log_Summary",
+      "Text": "文本合并：{0} 已添加，{1} 已更新，{2} 冲突取了它们的内容，{3} 冲突保留了你的内容，{4} 已移除，{5} 由另一个项目保留为原始状态（你的保留了下来），在 {6} FMGs中。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Log_Folder_Root",
+      "Text": "文本合并：正在从 {0} 读取 Mod 的文本。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Log_Folder_No_Text",
+      "Text": "在 {0}（或其上面的两个文件夹）中未找到该游戏的文本文件。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Log_Json_Invalid",
+      "Text": "文本合并：{0} 不是文本导出。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Log_Json_No_Container",
+      "Text": "文本合并：{0}未说明它来自哪个容器。请选择要合并到的容器，然后再次分析。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Log_Json_Selected_Container",
+      "Text": "文本合并：导出内容未注明来源容器，因此将合并到所选容器（{0}）。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Log_Unmatched",
+      "Text": "文本合并：源代码中{0}个文件或FMG在您的项目中没有匹配项，未被合并：{1}"
+    },
+    {
+      "Key": "TEXT_TextMerge_Log_Filled",
+      "Text": "文本合并：将{0}条条目添加到其他语言。"
+    },
+    {
+      "Key": "TEXT_TextMerge_Log_Stale",
+      "Text": "文本合并：由于条目在分析之后被编辑、添加或删除，{0} 项发生了变化。"
     }
   ]
 }

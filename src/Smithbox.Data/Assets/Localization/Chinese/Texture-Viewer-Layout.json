@@ -1,0 +1,500 @@
+{
+  "Entries": [
+    {
+      "Key": "TEXVIEW_Window_Layout",
+      "Text": "布局"
+    },
+    {
+      "Key": "TEXVIEW_Menubar_Toggle_View_Layout",
+      "Text": "布局"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Header",
+      "Text": "布局"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Header_TT",
+      "Text": "所选工作表的鞋盒式布局：游戏菜单从中提取的命名单元格以及图标和图片。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_No_Texture",
+      "Text": "选择一种纹理以查看其布局。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Source_Header",
+      "Text": "来源"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Source_Header_TT",
+      "Text": "描述此工作表的布局文件。布局与TPF一起存储在各自的文件夹中（menu/hi/01_common.sblytbnd与menu/hi/01_common.tpf）。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_None",
+      "Text": "没有描述 {0} 的布局。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_None_No_Binder",
+      "Text": "没有布局绑定器与这个TPF配对以添加布局。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Create",
+      "Text": "创建布局"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Create_TT",
+      "Text": "在配对布局活页夹中添加此纸张的空布局，格式应与活页夹的其他布局相同。使用“添加下一个插槽”、“绘制模式”或网格生成器为其添加单元格。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Source_Binder",
+      "Text": "{0} 中的 {1}"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Source_Bundled",
+      "Text": "{0}（Smithbox的捆绑布局；保存会将你的副本写入项目的图标布局文件夹）"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Source_Project_Folder",
+      "Text": "{0}（项目的图标布局文件夹）"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Source_Counts",
+      "Text": "{0} 个单元格，表格 {1} x {2}"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Modified",
+      "Text": "未保存的更改。保存会将布局写入项目。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Read_Only_Parse",
+      "Text": "只读：该文件无法无损读取（{0}）。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Read_Only_Generated",
+      "Text": "只读：Smithbox生成此布局。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Display_Header",
+      "Text": "显示"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Display_Header_TT",
+      "Text": "视口在图纸上绘制的内容。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Show_Cells",
+      "Text": "显示单元格"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Show_Cells_TT",
+      "Text": "列出每个单元格。悬停和选中的单元格始终会被列出。半分辨率单元格使用它们自己的颜色。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Show_Names",
+      "Text": "显示名称"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Show_Names_TT",
+      "Text": "在合适的位置写出每个单元格的名称。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Editing_Header",
+      "Text": "编辑"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Editing_Header_TT",
+      "Text": "点击单元格进行选择（使用Shift键可添加），拖动移动单元格，拖动角落调整大小，使用箭头键微调（使用Shift键时移动10像素），按Delete键删除单元格，按Escape键清除选择。具有相同矩形形状的单元格（别名）会被选中并一起移动。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Draw_Mode",
+      "Text": "绘制模式"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Draw_Mode_TT",
+      "Text": "在表格上拖动以绘制新单元格。其名称来源于所选的（或最后一个）具有下一个空闲数字的单元格。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Snap",
+      "Text": "吸附（像素）"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Snap_TT",
+      "Text": "快照移动、调整大小以及绘制的单元格将按此数值的倍数进行缩放。1 = 每个像素。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Selected_Header",
+      "Text": "选定的单元格"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Selected_Header_TT",
+      "Text": "第一个被选中的单元格。矩形变换适用于所有被选中的单元格；名称变化仅适用于这个单元格。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Selected_None",
+      "Text": "单击视口或列表中的单元格以查看。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Selected_None_Editable",
+      "Text": "点击视口或列表中的单元格以进行编辑。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Selected_Count",
+      "Text": "选择了{0}个单元格。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Aliases",
+      "Text": "相同的矩形：{0}"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Half_Cell",
+      "Text": "半分辨率（half = 1）"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Field_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Field_Name_TT",
+      "Text": "单元格的名称。图标单元格通过编号来识别（MENU_ItemIcon_00123.png是图标123），因此重命名一个会改变它对应的图标。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Field_X",
+      "Text": "X"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Field_Y",
+      "Text": "Y"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Field_Width",
+      "Text": "宽度"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Field_Height",
+      "Text": "高度"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Field_Rect_TT",
+      "Text": "在纸张像素中。当你离开该字段时，应用于每个选定的单元格。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Field_Half",
+      "Text": "一半"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Field_Half_TT",
+      "Text": "单元格以半分辨率存储，并以两倍尺寸绘制（低分辨率图集，Nightreign）。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Field_Original_Width",
+      "Text": "原始宽度"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Field_Original_Height",
+      "Text": "原始高度"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Actions_Header_TT",
+      "Text": "你可以撤销每一个操作。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Add_Next",
+      "Text": "添加下一个槽位"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Add_Next_TT",
+      "Text": "在网格的下一个空闲位置添加一个与所选（或最后一个）单元格大小相同的单元格，并在其名称中添加下一个数字。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Status_No_Slot",
+      "Text": "该尺寸的空闲位置在表格网格上已无剩余。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Delete",
+      "Text": "删除所选内容"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Delete_TT",
+      "Text": "从布局中移除所选单元格。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Export",
+      "Text": "将所选内容导出为PNG格式"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Export_TT",
+      "Text": "将每个选中的单元格从图纸中剪除，并将其保存为<name>.png文件，放在导出文件夹({0})中。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Status_Exported",
+      "Text": "已将{0}个单元格导出到{1}。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Grid_Header",
+      "Text": "网格生成器"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Grid_Header_TT",
+      "Text": "添加一块单元格，大小为列数 x 行数，从起始ID开始编号。同时填充使用“创建布局”制作的布局。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Grid_Origin_X",
+      "Text": "原点 X"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Grid_Origin_Y",
+      "Text": "起源Y"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Grid_Origin_TT",
+      "Text": "第一个单元格的左上角，以图集像素为单位。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Grid_Columns",
+      "Text": "列"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Grid_Rows",
+      "Text": "行"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Grid_Count_TT",
+      "Text": "横向和纵向有多少单元格。单元格按行编号。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Grid_Cell_Width",
+      "Text": "单元格宽度"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Grid_Cell_Height",
+      "Text": "单元格高度"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Grid_Cell_TT",
+      "Text": "表格中每个单元格的大小以像素表示。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Grid_Spacing",
+      "Text": "间距"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Grid_Spacing_TT",
+      "Text": "相邻单元格之间的像素。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Grid_Prefix",
+      "Text": "名称前缀"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Grid_Suffix",
+      "Text": "名称后缀"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Grid_Digits",
+      "Text": "数字"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Grid_Start_Id",
+      "Text": "开始ID"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Grid_Name_TT",
+      "Text": "单元格按前缀 + 数字 + 后缀命名，数字会按位数补零（MENU_ItemIcon_ + 00123 + .png）。已使用的数字会被跳过。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Grid_Skip_Occupied",
+      "Text": "跳过被占用的位置"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Grid_Skip_Occupied_TT",
+      "Text": "排除与现有单元格重叠的网格位置。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Grid_From_Selected",
+      "Text": "从选定单元格填充"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Grid_From_Selected_TT",
+      "Text": "从所选（或上一个）单元格获取尺寸、位置和命名模式，以下一个可用数字作为起始 ID。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Grid_Generate",
+      "Text": "生成"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Grid_Generate_TT",
+      "Text": "将这些单元格作为一步可撤销的操作添加，格式与所选（或最后）单元格相同。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Status_Generated",
+      "Text": "添加了{0}个单元格。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Checks_Header",
+      "Text": "检查 ({0})"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Checks_Header_TT",
+      "Text": "此布局中的问题。具有相同矩形的单元格（别名）和包含在其他单元格内的单元格属于正常情况，不会列出。单击问题可选中相关单元格。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Checks_None",
+      "Text": "未发现问题。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Check_AtlasSize",
+      "Text": "地图集的大小与图纸的大小不匹配"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Check_Empty",
+      "Text": "空单元格"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Check_OutOfBounds",
+      "Text": "超出图集范围"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Check_DuplicateName",
+      "Text": "名称被使用了两次"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Check_Overlap",
+      "Text": "部分重叠"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Used_By_Header",
+      "Text": "被游戏使用"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Used_By_Header_TT",
+      "Text": "参数行，其图标字段在参数编辑器中显示所选单元格，读取方式与图标预览相同。橙色行具有该单元格的 ID，但显示另一个单元格（同 ID 的靠前图集）。单击行可在参数编辑器中打开。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Used_By_Low",
+      "Text": "图标在hi sheet上被查找。请查看hi sheet中的单元格，了解使用它的行。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Used_By_No_Params",
+      "Text": "参数未加载。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Used_By_Waiting",
+      "Text": "图标索引仍在构建中。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Used_By_None",
+      "Text": "没有参数字段将 {0} 显示为图标。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Used_By_Count",
+      "Text": "{0} 行显示此单元格，{1} 行显示另一个单元格及其ID。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Used_By_Row_TT",
+      "Text": "字段 {0}（图标组 {1}，ID {2}）。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Used_By_Row_Hidden_TT",
+      "Text": "字段 {0}（图标组 {1}，ID {2}）在 {4} ({5}) 上显示的是 {3}，因为ID对应的第一个单元格获胜。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Used_By_Refresh",
+      "Text": "刷新"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Used_By_Refresh_TT",
+      "Text": "重新阅读参数。自上次阅读以来所做的参数修改只有在你重新阅读时才会显示。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Twin_Header",
+      "Text": "低页"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Twin_Header_TT",
+      "Text": "该图纸的低分辨率副本（菜单/低分辨率，或在《夜之统治》中称为_l）。它是单独包装的，部分单元格大小减半，因此它不是缩放后的副本。这些操作将单元格复制到其中。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Twin_Info",
+      "Text": "{0}：图集 {1} x {2}，{3} 个单元格，单元格尺寸为 {4}"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Twin_None_Missing",
+      "Text": "此张纸的每个单元格都在低层纸张中。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Twin_Missing",
+      "Text": "{0} 个单元格不在低层-sheet中：{1}"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Twin_Sync_Selected",
+      "Text": "将选中的单元格复制到低层工作表"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Twin_Sync_Selected_TT",
+      "Text": "将所选单元格的像素复制到低分辨率图集。已有的单元格（按名称）会将像素缩放到其尺寸；缺少的单元格会按低分辨率图集的比例添加到其空白区域。作为一个可撤销步骤，仅更改低分辨率图集中这些单元格下的块。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Twin_Sync_Missing",
+      "Text": "将缺失单元格添加到低层图纸中"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Twin_Sync_Missing_TT",
+      "Text": "将低版本表格中不存在的该表格的每个单元格按低版本表格的缩放比例添加其像素值。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Twin_Select_Missing",
+      "Text": "选择缺失单元格"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Twin_Select_Missing_TT",
+      "Text": "选择此图集中低分辨率图集所缺少的单元格。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Twin_Scale_Guess",
+      "Text": "新的低单元格：大小如其名称所示"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Twin_Scale_Full",
+      "Text": "新的低分辨率单元格：全尺寸"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Twin_Scale_Half",
+      "Text": "新的低分辨率单元格：半尺寸"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Twin_Scale_TT",
+      "Text": "单元格添加到低分辨率图集时采用的尺寸。游戏会将部分单元格减半，其他则不变。推测会参照具有相同名称前缀（MENU_ItemIcon_）的单元格，否则参照图集，对游戏中约 94-98% 的单元格是正确的。半尺寸单元格的 half = 1。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Twin_No_Binder",
+      "Text": "在 {0} 处没有低布局绑定器。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Twin_No_Atlas",
+      "Text": "低布局({1})没有用于{0}的布局。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Twin_No_TPF",
+      "Text": "{0} 旁边没有 TPF。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Twin_No_Texture",
+      "Text": "{1} 没有可编辑的 PC 纹理 {0}。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Twin_Read_Only",
+      "Text": "低布局仅限只读。"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Cells_Header",
+      "Text": "细胞"
+    },
+    {
+      "Key": "TEXVIEW_Layout_Cells_Header_TT",
+      "Text": "布局中的每个单元格。点击选择它并在视口显示（使用Shift键则添加）。"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_MassCreate_Tab_Create",
+      "Text": "创建"
+    },
+    {
+      "Key": "MAP_MassCreate_Tab_Mass_Create",
+      "Text": "批量创建"
+    },
+    {
+      "Key": "MAP_MassCreate_Hint",
+      "Text": "在目标地图上为每个角色或每个类别中的资产添加部分。这些部分从放置球开始以网格形式排列。"
+    },
+    {
+      "Key": "MAP_MassCreate_Target_Map_Header",
+      "Text": "目标地图"
+    },
+    {
+      "Key": "MAP_MassCreate_Target_Map_Header_TT",
+      "Text": "要在其中创建部件的地图。"
+    },
+    {
+      "Key": "MAP_MassCreate_No_Map",
+      "Text": "加载一张地图，或者选择已加载的地图，以创建部件。"
+    },
+    {
+      "Key": "MAP_MassCreate_Source_Header",
+      "Text": "来源"
+    },
+    {
+      "Key": "MAP_MassCreate_Source_Header_TT",
+      "Text": "为创建哪个部分。"
+    },
+    {
+      "Key": "MAP_MassCreate_Source_Characters",
+      "Text": "所有角色"
+    },
+    {
+      "Key": "MAP_MassCreate_Source_Characters_TT",
+      "Text": "为项目文件中的每个角色创建一个敌人部件。"
+    },
+    {
+      "Key": "MAP_MassCreate_Source_Assets",
+      "Text": "资产类别"
+    },
+    {
+      "Key": "MAP_MassCreate_Source_Assets_TT",
+      "Text": "为某一类别的每个资产创建一个资产部分。"
+    },
+    {
+      "Key": "MAP_MassCreate_No_Enemy_Part",
+      "Text": "这款游戏的MSB没有“Enemy”部分，因此无法以这种方式创建角色。"
+    },
+    {
+      "Key": "MAP_MassCreate_No_Asset_Part",
+      "Text": "此游戏的 MSB 没有资产或对象部件，因此无法以此方式创建资产。"
+    },
+    {
+      "Key": "MAP_MassCreate_Category_Header",
+      "Text": "资产类别"
+    },
+    {
+      "Key": "MAP_MassCreate_Category_Header_TT",
+      "Text": "要创建的资源类别。对于AEG资源，这是AEG编号（例如AEG099对于AEG099_001）；对于对象，这是前两位数字（例如o00对于o000100）。"
+    },
+    {
+      "Key": "MAP_MassCreate_Category_TT",
+      "Text": "要创建的类别，以及其中的资产数量。"
+    },
+    {
+      "Key": "MAP_MassCreate_No_Assets",
+      "Text": "项目文件中未找到资产。"
+    },
+    {
+      "Key": "MAP_MassCreate_Filter_Header",
+      "Text": "筛选器"
+    },
+    {
+      "Key": "MAP_MassCreate_Filter_Header_TT",
+      "Text": "仅创建与过滤器匹配的模型。留空则创建所有模型。"
+    },
+    {
+      "Key": "MAP_MassCreate_Layout_Header",
+      "Text": "布局"
+    },
+    {
+      "Key": "MAP_MassCreate_Layout_Header_TT",
+      "Text": "部件的排列方式。每一行都沿着放置球体的+X方向延伸，并且沿-Z方向添加行。当网格填满时，下一行将从其旁边开始。"
+    },
+    {
+      "Key": "MAP_MassCreate_Row_Length",
+      "Text": "每行数量"
+    },
+    {
+      "Key": "MAP_MassCreate_Row_Length_TT",
+      "Text": "每行中的部件数量。"
+    },
+    {
+      "Key": "MAP_MassCreate_Max_Rows",
+      "Text": "最大行数"
+    },
+    {
+      "Key": "MAP_MassCreate_Max_Rows_TT",
+      "Text": "网格中的行数。后续部分在最后一个部分旁边开始新的网格。"
+    },
+    {
+      "Key": "MAP_MassCreate_Layout_Summary",
+      "Text": "{0} 个部件，每行 {1} 个，每个网格最多 {2} 行：{3} 个网格。"
+    },
+    {
+      "Key": "MAP_MassCreate_Spacing_Header",
+      "Text": "间距"
+    },
+    {
+      "Key": "MAP_MassCreate_Spacing_Header_TT",
+      "Text": "各部件之间的距离，以米为单位。"
+    },
+    {
+      "Key": "MAP_MassCreate_Column_Spacing",
+      "Text": "列间距"
+    },
+    {
+      "Key": "MAP_MassCreate_Column_Spacing_TT",
+      "Text": "一行内部件之间的距离。"
+    },
+    {
+      "Key": "MAP_MassCreate_Row_Spacing",
+      "Text": "行间距"
+    },
+    {
+      "Key": "MAP_MassCreate_Row_Spacing_TT",
+      "Text": "行与行之间的距离。"
+    },
+    {
+      "Key": "MAP_MassCreate_Grid_Gap",
+      "Text": "网格间隙"
+    },
+    {
+      "Key": "MAP_MassCreate_Grid_Gap_TT",
+      "Text": "一个网格与下一个网格之间的距离。"
+    },
+    {
+      "Key": "MAP_MassCreate_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_MassCreate_Actions_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "MAP_MassCreate_Create",
+      "Text": "创建{0}个部件"
+    },
+    {
+      "Key": "MAP_MassCreate_Create_TT",
+      "Text": "在目标地图中创建这些部分。这是一个动作，因此一次撤销会删除它们全部。"
+    },
+    {
+      "Key": "MAP_MassCreate_Progress",
+      "Text": "创建 {0} / {1}"
+    },
+    {
+      "Key": "MAP_MassCreate_Progress_Name",
+      "Text": "批量创建的部件"
+    },
+    {
+      "Key": "MAP_MassCreate_Done",
+      "Text": "在{1}中创建了{0}个部分。"
+    },
+    {
+      "Key": "MAP_MassCreate_Models_Header",
+      "Text": "模型 ({0})"
+    },
+    {
+      "Key": "MAP_MassCreate_Models_Header_TT",
+      "Text": "用于创建零件的模型，按放置顺序。"
+    },
+    {
+      "Key": "MAP_MassCreate_No_Models",
+      "Text": "没有匹配的模型。"
+    }
+  ]
+}

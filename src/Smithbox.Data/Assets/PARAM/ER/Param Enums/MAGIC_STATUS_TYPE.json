@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "MAGIC_STATUS_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "魔法状态类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Strength"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "力气"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Dexterity"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "灵巧"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Faith"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "信仰"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Intelligence"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "智力"
         }
       ]
     }

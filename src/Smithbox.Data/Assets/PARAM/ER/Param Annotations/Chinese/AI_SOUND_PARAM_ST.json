@@ -1,0 +1,83 @@
+{
+  "Param": "AI_SOUND_PARAM_ST",
+  "Type": "AI_SOUND_PARAM_ST",
+  "Name": "AI_SOUND_PARAM_ST",
+  "Description": "AI声音：NPC可以听到的隐形声音事件，由脚步声、攻击、击中、物品以及SpEffects（通常与真实声音同时出现）发出。设置声音的传播距离、持续时间、谁可以听到，以及NPC如何反应和记住这些声音。",
+  "Fields": [
+    {
+      "Field": "radius",
+      "Name": "半径",
+      "Description": "声音传播的距离，以米为单位。根据半径率类型和半径修改器进行缩放，如果设置了“使用SpEffect半径修改器”，则还根据发射器和听众的SpEffect修改器进行缩放。当NPC与声音的距离在半径范围内且其自身听觉范围内时，NPC会听到声音（NpcThinkParam耳部距离和切割距离）。0：不创建声音。"
+    },
+    {
+      "Field": "lifeFrame",
+      "Name": "生命周期",
+      "Description": "声音在世界上持续的时间，以秒为单位；在此期间进入范围内的NPC仍然能听到它。来自同一来源、位于大致相同位置和半径的相同声音会刷新现有的声音，而不是添加另一个。0：不创建声音。"
+    },
+    {
+      "Field": "bSpEffectEnable",
+      "Name": "使用SpEffect半径修改器。",
+      "Description": "如果设置，半径会乘以并偏移发射器和听众的SpEffect声音半径修饰因子（例如更安静的脚步声）。如果未设置，这些修饰因子将被忽略。"
+    },
+    {
+      "Field": "type",
+      "Name": "半径速率类型",
+      "Description": "应用于半径的速率。0 直接：无。1 移动：×1（原版无变化）。2 攻击：×1.5 或 ×1，取决于发出该速率的攻击类型。"
+    },
+    {
+      "Field": "opposeTarget",
+      "Name": "目标：敌对方",
+      "Description": "如果设置，对发射器有敌意的角色可以听到声音。"
+    },
+    {
+      "Field": "friendlyTarget",
+      "Name": "目标：友好的",
+      "Description": "如果设置，对发射器友好的角色可以听到声音。"
+    },
+    {
+      "Field": "selfTarget",
+      "Name": "目标：自我",
+      "Description": "如果设置，发射角色本身可以听到声音。"
+    },
+    {
+      "Field": "disableOnTargetPCompany",
+      "Name": "禁用针对玩家。",
+      "Description": "如果设置，当对NPC当前目标的检查通过时，该NPC的声音将被忽略（参数定义：当它正在瞄准玩家的侧面时；该检查未被识别）。原版：7行，主要是99999优先级的声音。"
+    },
+    {
+      "Field": "rank",
+      "Name": "音阶等级",
+      "Description": "NPC以固定顺序检查等级（0、1、7、2、4、5、8、9、6；等级3从不检查），并且每个NPC可以关闭等级2、4、5、8和9。0表示普通，1表示重要：NPC会根据其NpcThinkParam警告目标做出反应（普通/重要）。7：仅由Sound Behavior ID列出的NPC听到。不同等级的新声音可以使NPC重新计划（重新计划状态）。"
+    },
+    {
+      "Field": "forgetTime",
+      "Name": "遗忘时间",
+      "Description": "NPC听到声音后将其作为目标保留的时间长度。低于0表示NPC的NpcThinkParam声音目标遗忘时间。等级为0和1的声音在NPC的匹配警告目标动作为14时持续1秒。低于1的值则视为1秒。"
+    },
+    {
+      "Field": "priority",
+      "Name": "优先级",
+      "Description": "NPC遵循哪种声音：它只需要一个优先级至少高于其已经遵循的声音的声音，在优先级相等的情况下，优先级更近的声音会优先。优先级高的声音会胜出。"
+    },
+    {
+      "Field": "soundBehaviorId",
+      "Name": "声音行为ID",
+      "Description": "等级7：仅由NPC听到，其NpcThinkParam Sound Behavior ID 1-8包含此值（-1表示NPC有未使用的槽位）。听到的ID也会传递给NPC的AI脚本，脚本会选择相应的反应。不同的ID则被视为新的声音用于重新规划。"
+    },
+    {
+      "Field": "aiSoundLevel",
+      "Name": "AI 声音水平",
+      "Description": "声音的清晰度：只有听觉等级（NpcThinkParam Ear Listen Level，或SpEffect覆盖值）至少达到此值的NPC才能听到。1：几乎所有人都能听到。128：只有听觉等级为128或更高值的NPC才能听到（也适用于NPC没有think param的情况）。"
+    },
+    {
+      "Field": "replaningState",
+      "Name": "重新规划状态",
+      "Description": "听到这个声音后，NPC是否会放弃当前计划并重新计划。0：仅当NPC不在两种AI状态中时。1：在第一种状态下也会。2：总是（这两种状态未被识别）。在短促提示下，原版设置为2，在第7000/8000行时设置为1。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

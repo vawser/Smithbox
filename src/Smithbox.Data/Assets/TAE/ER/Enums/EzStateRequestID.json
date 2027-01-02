@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "EzStateRequestID"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "简单状态请求ID"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "0: OnEvent4004"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "0: 事件4004触发时"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "1: OnEvent4005"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "1: 在事件4005发生时"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "10: OnEvent4081"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "10:事件4081"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "20: OnEvent4082"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "20:在事件4082发生时"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "30: OnEvent4080_LostGraceDiscovered"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "30: 事件4080被发现时的赐福记忆"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "40: OnEvent4085_Lua_Warp_1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "40: 事件4085触发_Lua_扭曲_1"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "100: Unknown"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "100:未知"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "1000: Unknown"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "1000:未知"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "10000: OnEvent4001"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "10000:事件4001触发时"
         }
       ]
     }

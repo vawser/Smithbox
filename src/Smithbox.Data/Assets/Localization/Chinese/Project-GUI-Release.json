@@ -1,0 +1,276 @@
+{
+  "Entries": [
+    {
+      "Key": "PROJECT_Tab_Release",
+      "Text": "发布"
+    },
+    {
+      "Key": "PROJECT_Release_No_Folder_Title",
+      "Text": "项目文件夹无法找到"
+    },
+    {
+      "Key": "PROJECT_Release_No_Folder_Body",
+      "Text": "在“概览”选项卡上设置项目文件夹以创建其发布版本。"
+    },
+    {
+      "Key": "PROJECT_Release_Intro",
+      "Text": "将项目文件夹打包为可分享的 ZIP，仅包含游戏读取的文件。不包含 Smithbox 自身的数据、备份、解包文件夹和工具写入的文本副本。"
+    },
+    {
+      "Key": "PROJECT_Release_Unsaved_Warning",
+      "Text": "未保存的更改位于：{0}。发布是基于磁盘上的文件进行的，因此请先保存以包含它们。"
+    },
+    {
+      "Key": "PROJECT_Release_Header_Archive",
+      "Text": "存档"
+    },
+    {
+      "Key": "PROJECT_Release_Header_Archive_TT",
+      "Text": "ZIP文件的写入位置及其布局方式。与项目一起保存。"
+    },
+    {
+      "Key": "PROJECT_Release_Output_Folder",
+      "Text": "输出文件夹"
+    },
+    {
+      "Key": "PROJECT_Release_Output_Folder_TT",
+      "Text": "ZIP 的写入文件夹。留空则使用项目文件夹所在的文件夹。"
+    },
+    {
+      "Key": "PROJECT_Release_Select_Output_Folder",
+      "Text": "选择文件夹"
+    },
+    {
+      "Key": "PROJECT_Release_Select_Output_Folder_TT",
+      "Text": "选择ZIP文件写入的文件夹。"
+    },
+    {
+      "Key": "PROJECT_Release_Open_Output_Folder",
+      "Text": "打开文件夹"
+    },
+    {
+      "Key": "PROJECT_Release_Open_Output_Folder_TT",
+      "Text": "在文件浏览器中打开输出文件夹。"
+    },
+    {
+      "Key": "PROJECT_Release_Dialog_Select_Output_Folder",
+      "Text": "选择发布输出文件夹"
+    },
+    {
+      "Key": "PROJECT_Release_Archive_Name",
+      "Text": "归档名称"
+    },
+    {
+      "Key": "PROJECT_Release_Archive_Name_TT",
+      "Text": "ZIP文件的名称，不包括“.zip”。留空即可使用项目的名称。添加版本号，例如MyMod 1.2，以记录每个发布版本。"
+    },
+    {
+      "Key": "PROJECT_Release_Root_Folder",
+      "Text": "ZIP压缩包中的文件夹"
+    },
+    {
+      "Key": "PROJECT_Release_Root_Folder_Hint",
+      "Text": "无：文件位于ZIP文件的根目录"
+    },
+    {
+      "Key": "PROJECT_Release_Root_Folder_TT",
+      "Text": "ZIP 中用于存放 mod 文件的文件夹，例如 mod。留空则将文件放在 ZIP 根目录。"
+    },
+    {
+      "Key": "PROJECT_Release_Header_Exclusions",
+      "Text": "排除项"
+    },
+    {
+      "Key": "PROJECT_Release_Header_Exclusions_TT",
+      "Text": "未包含在发布版本中的文件和文件夹。"
+    },
+    {
+      "Key": "PROJECT_Release_Builtin_Rules",
+      "Text": "总是被排除在外：以点（.smithbox, .backup, .git）开头的文件和文件夹，备份文件（.bak, .prev, .temp, .tmp, .old），由WitchyBND或Yabber解压的文件夹，游戏文件的文本副本（item.fmg.xml, common.emevd.dcx.js），压缩文件（.zip, .7z, .rar），日志文件，Thumbs.db和desktop.ini。"
+    },
+    {
+      "Key": "PROJECT_Release_Patterns",
+      "Text": "额外排除项"
+    },
+    {
+      "Key": "PROJECT_Release_Patterns_TT",
+      "Text": "每行一个模式。在您离开该字段时应用。"
+    },
+    {
+      "Key": "PROJECT_Release_Patterns_Help_1",
+      "Text": "每行一个模式。以#开头的行是注释。*匹配名称内的任何文本，**匹配文件夹间的任何文本，?匹配单个字符。"
+    },
+    {
+      "Key": "PROJECT_Release_Patterns_Help_2",
+      "Text": "一个没有“/”的模式会匹配任何文件或文件夹名称：*.psd会遗漏所有.psd文件，而notes则会遗漏所有名为notes的文件或文件夹。"
+    },
+    {
+      "Key": "PROJECT_Release_Patterns_Help_3",
+      "Text": "包含 / 的模式匹配相对于项目文件夹的路径：map/m10_00_00_00 会排除该文件夹。以 / 结尾的模式仅匹配文件夹。"
+    },
+    {
+      "Key": "PROJECT_Release_Header_Contents",
+      "Text": "内容"
+    },
+    {
+      "Key": "PROJECT_Release_Header_Contents_TT",
+      "Text": "从最近查看项目文件夹的情况来看，此次发布包含的内容。"
+    },
+    {
+      "Key": "PROJECT_Release_Scanning",
+      "Text": "查看项目文件夹..."
+    },
+    {
+      "Key": "PROJECT_Release_Not_Scanned",
+      "Text": "项目文件夹尚未被查看。"
+    },
+    {
+      "Key": "PROJECT_Release_Summary",
+      "Text": "已包含 {0} 个文件（{1}），已排除 {2} 个文件（{3}）。"
+    },
+    {
+      "Key": "PROJECT_Release_Refresh",
+      "Text": "刷新"
+    },
+    {
+      "Key": "PROJECT_Release_Refresh_TT",
+      "Text": "再次查看项目文件夹，查找自那时以来保存或添加的文件。"
+    },
+    {
+      "Key": "PROJECT_Release_Excluded_List",
+      "Text": "被游戏排除在外 ({0})"
+    },
+    {
+      "Key": "PROJECT_Release_Included_List",
+      "Text": "已包含（{0}）"
+    },
+    {
+      "Key": "PROJECT_Release_List_Empty",
+      "Text": "无。"
+    },
+    {
+      "Key": "PROJECT_Release_Column_Path",
+      "Text": "路径"
+    },
+    {
+      "Key": "PROJECT_Release_Column_Size",
+      "Text": "大小"
+    },
+    {
+      "Key": "PROJECT_Release_Column_Reason",
+      "Text": "原因"
+    },
+    {
+      "Key": "PROJECT_Release_Folder_Size",
+      "Text": "{0}（{1}个文件）"
+    },
+    {
+      "Key": "PROJECT_Release_Reason_Hidden",
+      "Text": "Smithbox 或工具数据"
+    },
+    {
+      "Key": "PROJECT_Release_Reason_Backup",
+      "Text": "备份"
+    },
+    {
+      "Key": "PROJECT_Release_Reason_Unpacked",
+      "Text": "被WitchyBND或Yabber解压后"
+    },
+    {
+      "Key": "PROJECT_Release_Reason_Serialized",
+      "Text": "游戏文件的文本副本"
+    },
+    {
+      "Key": "PROJECT_Release_Reason_Archive",
+      "Text": "存档"
+    },
+    {
+      "Key": "PROJECT_Release_Reason_System",
+      "Text": "系统或日志文件"
+    },
+    {
+      "Key": "PROJECT_Release_Reason_Project_File",
+      "Text": "Smithbox 项目文件"
+    },
+    {
+      "Key": "PROJECT_Release_Reason_Pattern",
+      "Text": "匹配 {0}"
+    },
+    {
+      "Key": "PROJECT_Release_Header_Create",
+      "Text": "创建"
+    },
+    {
+      "Key": "PROJECT_Release_Target",
+      "Text": "写入 {0}"
+    },
+    {
+      "Key": "PROJECT_Release_Create",
+      "Text": "创建发布 ZIP"
+    },
+    {
+      "Key": "PROJECT_Release_Create_TT",
+      "Text": "将包含的文件打包到ZIP文件中。"
+    },
+    {
+      "Key": "PROJECT_Release_Create_Disabled_TT",
+      "Text": "在项目文件夹被查看后可用，并包含要包括的文件。"
+    },
+    {
+      "Key": "PROJECT_Release_Progress",
+      "Text": "{0} / {1} 个文件"
+    },
+    {
+      "Key": "PROJECT_Release_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "PROJECT_Release_Cancel_TT",
+      "Text": "停止写入 ZIP。该路径已有的 ZIP 将保持原样。"
+    },
+    {
+      "Key": "PROJECT_Release_Created",
+      "Text": "创建了 {0} 个文件版本（共 {1} 个）：{2}"
+    },
+    {
+      "Key": "PROJECT_Release_Cancelled",
+      "Text": "发布被取消了。"
+    },
+    {
+      "Key": "PROJECT_Release_Failed",
+      "Text": "无法创建 {0}：{1}"
+    },
+    {
+      "Key": "PROJECT_Release_Show_Zip",
+      "Text": "打开所在文件夹"
+    },
+    {
+      "Key": "PROJECT_Release_Show_Zip_TT",
+      "Text": "在文件浏览器中打开包含ZIP文件的文件夹。"
+    },
+    {
+      "Key": "PROJECT_Release_Dialog_Inside_Project",
+      "Text": "ZIP文件将被写入项目文件夹内。\n{0}\n\n它被排除在后续版本之外，但存在于模组的文件之中。继续吗？"
+    },
+    {
+      "Key": "PROJECT_Release_Dialog_Overwrite",
+      "Text": "文件已存在于：\n{0}\n\n更换它吗？"
+    },
+    {
+      "Key": "PROJECT_Release_Scan_Failed",
+      "Text": "无法浏览 {0}：{1}"
+    },
+    {
+      "Key": "PROJECT_Release_Scan_Folder_Skipped",
+      "Text": "跳过了无法读取的文件夹：{0} ({1})"
+    },
+    {
+      "Key": "PROJECT_Release_Settings_Load_Failed",
+      "Text": "无法读取 {0} 处的发布设置。"
+    },
+    {
+      "Key": "PROJECT_Release_Settings_Save_Failed",
+      "Text": "无法在 {0} 处保存发布设置。"
+    }
+  ]
+}

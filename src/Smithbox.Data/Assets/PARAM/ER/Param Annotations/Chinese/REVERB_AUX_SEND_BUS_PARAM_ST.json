@@ -1,0 +1,13 @@
+{
+  "Param": "REVERB_AUX_SEND_BUS_PARAM_ST",
+  "Type": "REVERB_AUX_SEND_BUS_PARAM_ST",
+  "Name": "REVERB_AUX_SEND_BUS_PARAM_ST",
+  "Description": "混响类型：行ID由SoundAutoReverbSelectParam、SoundCutsceneParam以及地图默认混响设置决定。声音完全发送到当前类型的辅助总线，而不发送到其他行的总线；标记为室内或室外的发射器可以使用SoundCommonSystemParam行100/101中指定的总线。只能选择0-8类型的混响（更高类型将被忽略），最多读取16行。在声音启动时读取一次。存储在systemparam.parambnd中，而不是regulation.bin中。\n原版：0 无，1 户外，2 户外狭窄，3 房间，4 大房间，5 大厅，6 大大厅，7 地下隧道/洞穴，8 大地下空间。",
+  "Fields": [
+    {
+      "Field": "ReverbAuxSendBusName",
+      "Name": "混响辅助发送总线名称",
+      "Description": "该混响类型的Wwise辅助（混响）总线名称，例如_003_Room。必须与声音库中的总线匹配。SoundCommonSystemParam的第100/101行引用了这些名称。"
+    }
+  ]
+}

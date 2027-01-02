@@ -1,0 +1,556 @@
+{
+  "Entries": [
+    {
+      "Key": "EVENTFLAG_Log_Missing_Alloc_List",
+      "Text": "事件标志检查不可用：{0} 无法读取。"
+    },
+    {
+      "Key": "EVENTFLAG_Log_Build_Failed",
+      "Text": "事件标志检查不可用：事件标志分配无法构建。"
+    },
+    {
+      "Key": "EVENTFLAG_Summary_Unallocated",
+      "Text": "游戏未存储：{0}"
+    },
+    {
+      "Key": "EVENTFLAG_Tooltip_Valid",
+      "Text": "游戏会存储此标志。"
+    },
+    {
+      "Key": "EVENTFLAG_Tooltip_Unallocated",
+      "Text": "游戏不存储此标志：它始终被读取为关闭状态，设置它也没有任何效果。"
+    },
+    {
+      "Key": "EVENTFLAG_Tooltip_Range",
+      "Text": "范围：{0}"
+    },
+    {
+      "Key": "EVENTFLAG_Tooltip_Usage",
+      "Text": "通常用于：{0}"
+    },
+    {
+      "Key": "EVENTFLAG_Range_Global",
+      "Text": "全局"
+    },
+    {
+      "Key": "EVENTFLAG_Range_Seven_Digit",
+      "Text": "7位ID"
+    },
+    {
+      "Key": "EVENTFLAG_Range_Legacy",
+      "Text": "地图 {0}（传统地图）"
+    },
+    {
+      "Key": "EVENTFLAG_Range_Tile",
+      "Text": "地图 {0}（开放世界瓦片）"
+    },
+    {
+      "Key": "EVENTFLAG_Range_Tile_Extra",
+      "Text": "地图 {0}（开放世界区块，{1}xxxxxxxx 范围）"
+    },
+    {
+      "Key": "EVENTFLAG_Range_Other",
+      "Text": "未知范围"
+    },
+    {
+      "Key": "EVENTFLAG_Reason_Zero",
+      "Text": "0表示没有标志：游戏会跳过它。"
+    },
+    {
+      "Key": "EVENTFLAG_Reason_Global_Gap",
+      "Text": "全局标志10000-59999未分配。"
+    },
+    {
+      "Key": "EVENTFLAG_Reason_Global_Thousands",
+      "Text": "在 100000 到 999999 之间，每 10000 个标志仅分配前 1000 个（此处为 {0}-{1}）。"
+    },
+    {
+      "Key": "EVENTFLAG_Reason_Seven_Digit",
+      "Text": "7位标志ID未分配。"
+    },
+    {
+      "Key": "EVENTFLAG_Reason_Area_9x",
+      "Text": "90-99区域中的地图从未有标志。"
+    },
+    {
+      "Key": "EVENTFLAG_Reason_Legacy_No_Alloc",
+      "Text": "{0} 在事件标志分配列表文件（event/eventflag）中没有行，因此它的任何标志都没有被分配。"
+    },
+    {
+      "Key": "EVENTFLAG_Reason_Legacy_Digit",
+      "Text": "旧版地图未分配千位数字 {0}（仅分配 0-5 和 7-9）。"
+    },
+    {
+      "Key": "EVENTFLAG_Reason_Tile_Digit",
+      "Text": "在开放世界区域中，千位数字{0}未被分配（只有0、2、4、5、7、8和9被分配）。"
+    },
+    {
+      "Key": "EVENTFLAG_Reason_Tile_Unused",
+      "Text": "{0} 是一个未使用的瓦片。游戏将其标志给予了一个DLC瓦片，或者什么也没有给予。"
+    },
+    {
+      "Key": "EVENTFLAG_Reason_Tile_Outside",
+      "Text": "{0} 不是带有标志的瓦片。"
+    },
+    {
+      "Key": "EVENTFLAG_Reason_Tile_No_Alloc",
+      "Text": "{0} 的 openmap eventflagalloclist 中没有第三列为 {1} 的行，因此此范围未分配。"
+    },
+    {
+      "Key": "EVENTFLAG_Reason_Other",
+      "Text": "该ID没有分配规则。"
+    },
+    {
+      "Key": "EVENTFLAG_Usage_Global_Story",
+      "Text": "游戏和故事状态（结局、进展）"
+    },
+    {
+      "Key": "EVENTFLAG_Usage_Global_System",
+      "Text": "系统标志"
+    },
+    {
+      "Key": "EVENTFLAG_Usage_Global_Quests",
+      "Text": "NPC 任务进度"
+    },
+    {
+      "Key": "EVENTFLAG_Usage_Global_Constants",
+      "Text": "常量（6000始终关闭，6001始终开启）以及多人游戏限制"
+    },
+    {
+      "Key": "EVENTFLAG_Usage_Global_World",
+      "Text": "世界状态"
+    },
+    {
+      "Key": "EVENTFLAG_Usage_Global_Bosses",
+      "Text": "主要头目被击败，剧情进展"
+    },
+    {
+      "Key": "EVENTFLAG_Usage_Global_Key_Items",
+      "Text": "关键道具和升级"
+    },
+    {
+      "Key": "EVENTFLAG_Usage_Global_Emevd",
+      "Text": "事件脚本状态"
+    },
+    {
+      "Key": "EVENTFLAG_Usage_Global_Map_Display",
+      "Text": "世界地图显示和标记"
+    },
+    {
+      "Key": "EVENTFLAG_Usage_Global_Map_Fragments",
+      "Text": "获取的地图碎片"
+    },
+    {
+      "Key": "EVENTFLAG_Usage_Global_Tears",
+      "Text": "结晶露滴"
+    },
+    {
+      "Key": "EVENTFLAG_Usage_Global_Pots",
+      "Text": "解锁"
+    },
+    {
+      "Key": "EVENTFLAG_Usage_Global_Cookbooks",
+      "Text": "食谱"
+    },
+    {
+      "Key": "EVENTFLAG_Usage_Global_Shop_Stock",
+      "Text": "商店库存"
+    },
+    {
+      "Key": "EVENTFLAG_Usage_Global_Graces",
+      "Text": "赐福点"
+    },
+    {
+      "Key": "EVENTFLAG_Usage_Global_Map_Points",
+      "Text": "世界地图点"
+    },
+    {
+      "Key": "EVENTFLAG_Usage_Global_Map_Layers",
+      "Text": "世界地图区域和层"
+    },
+    {
+      "Key": "EVENTFLAG_Usage_Global_Items",
+      "Text": "首次拾取物品和商店库存"
+    },
+    {
+      "Key": "EVENTFLAG_Usage_Open_World_Common",
+      "Text": "开放世界通用事件"
+    },
+    {
+      "Key": "EVENTFLAG_Usage_Map_0",
+      "Text": "地图状态（x800 头目被击败，门、拉杆、梯子、赐福点）"
+    },
+    {
+      "Key": "EVENTFLAG_Usage_Map_2",
+      "Text": "敌人、NPC和召唤物"
+    },
+    {
+      "Key": "EVENTFLAG_Usage_Map_7",
+      "Text": "物品拾取"
+    },
+    {
+      "Key": "EVENTFLAG_Usage_Map_8",
+      "Text": "其他地图状态"
+    },
+    {
+      "Key": "EVENTFLAG_Usage_Map_9",
+      "Text": "NPC对白和商店"
+    },
+    {
+      "Key": "EVENTFLAG_Usage_Map_Rare",
+      "Text": "在原始版本中很少使用"
+    },
+    {
+      "Key": "EVENTFLAG_Monitor_State_Watching",
+      "Text": "查看游戏的事件标志。"
+    },
+    {
+      "Key": "EVENTFLAG_Monitor_State_No_Character",
+      "Text": "未加载角色：请加载存档以查看其标志。"
+    },
+    {
+      "Key": "EVENTFLAG_Monitor_State_No_Manager",
+      "Text": "游戏的事件标志尚未设置（游戏仍在启动中）。"
+    },
+    {
+      "Key": "EVENTFLAG_Monitor_State_Not_Found",
+      "Text": "此游戏版本中未找到事件标志管理器({0})。"
+    },
+    {
+      "Key": "EVENTFLAG_Monitor_State_Layout_Mismatch",
+      "Text": "游戏的标志存储结构不符合预期（槽位 {0}，每块字节数 {1}，每块标志数 {2}）。此游戏版本不受支持。"
+    },
+    {
+      "Key": "EVENTFLAG_Monitor_State_Buffer_Read_Failed",
+      "Text": "无法读取 {0} 处的标志存储区。"
+    },
+    {
+      "Key": "EVENTFLAG_Monitor_State_Read_Failed",
+      "Text": "阅读游戏失败：{0}"
+    },
+    {
+      "Key": "EVENTFLAG_Write_Done",
+      "Text": "标志 {0} 在游戏中已设置 {1}。"
+    },
+    {
+      "Key": "EVENTFLAG_Write_Already",
+      "Text": "标志 {0} 已经处于 {1} 状态。"
+    },
+    {
+      "Key": "EVENTFLAG_Write_Not_Stored",
+      "Text": "游戏不会存储标志 {0}，因此无法更改它。"
+    },
+    {
+      "Key": "EVENTFLAG_Write_Not_Watching",
+      "Text": "标志只能在角色正常加载时更改。"
+    },
+    {
+      "Key": "EVENTFLAG_Write_Failed",
+      "Text": "更改标志 {0} 失败：{1}"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Header",
+      "Text": "事件标志"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Not_Supported",
+      "Text": "此游戏无法使用事件标志：需要游戏的事件标志偏移值（Elden Ring、Nightreign、Armored Core VI、Sekiro、Dark Souls III、Dark Souls II: Scholar of the First Sin 和 Dark Souls Remastered 都有这些标志）。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Hint",
+      "Text": "显示正在运行游戏的事件标志，状态为 ON 或 OFF。此工具显示期间会记录更改，最新更改在前。双击标志可在此编辑器的数据中搜索；右键单击可复制标志或将其设为 ON 或 OFF。此列表由 EMEVD、ESD 和参数编辑器共享。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Hint_Toggle",
+      "Text": "显示游戏运行中的事件标志，开启或关闭状态。此工具显示时会有更改记录，最新的记录会优先显示。点击某个标志可以在游戏中将其开启或关闭；右键点击可以复制该标志，或在参数中搜索它。该列表由EMEVD、ESD和参数编辑器共享。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Game_Header",
+      "Text": "游戏"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Game_Header_TT",
+      "Text": "与运行游戏的连接。只有在你设置标志时，游戏才会改变。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Paused",
+      "Text": "已暂停：未读取游戏。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Watching_Since",
+      "Text": "自 {0} 以来发生的更改（当首次读取标志或加载存档时）。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Unknown_Slots",
+      "Text": "{0} 更改的字节或位不属于任何已知标志范围（未使用的存储范围之间的数据）。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Layout",
+      "Text": "游戏存储了{0}个标志。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Skipped_Chunks",
+      "Text": "{0} 个包含 1000 个标志的范围没有已知标志 ID（Smithbox 无法定位的世界块），因此未显示。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Interval",
+      "Text": "间隔"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Interval_Value",
+      "Text": "{0} 项"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Interval_TT",
+      "Text": "游戏被读取的频率。在两次读取之间被设置和清除的标记不会被看到。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Pause",
+      "Text": "暂停"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Pause_TT",
+      "Text": "停止阅读游戏。列表保持不变。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Resume",
+      "Text": "恢复"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Resume_TT",
+      "Text": "重新阅读游戏。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Reset_Baseline",
+      "Text": "重置基线"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Reset_Baseline_TT",
+      "Text": "以当前标志作为新的起点。变更历史将被保留。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Clear",
+      "Text": "清除历史记录"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Clear_TT",
+      "Text": "忘记所有记录过的更改。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Detach",
+      "Text": "分离"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Detach_TT",
+      "Text": "关闭与游戏的连接（与其他游戏工具共享），然后暂停。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Flags_Header",
+      "Text": "标志"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Flags_Header_TT",
+      "Text": "所选视图的标志。名称来自项目的事件标志别名。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_View_Changed",
+      "Text": "已更改"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_View_Changed_TT",
+      "Text": "自历史记录清除以来更改的每个标志，最近那个优先显示。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_View_Log",
+      "Text": "日志"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_View_Log_TT",
+      "Text": "每次顺序变化，最新优先，包括标志多次变化（过去20,000次）。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_View_On",
+      "Text": "全部开启"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_View_On_TT",
+      "Text": "按ID列出当前开启的所有标志。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_View_Named",
+      "Text": "命名"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_View_Named_TT",
+      "Text": "每个带有别名名称的标志，都可以是开启或关闭状态。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_View_Range",
+      "Text": "范围"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_View_Range_TT",
+      "Text": "过滤器中输入的范围内每个存储的标记，都是开启或关闭状态。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Filter_Hint",
+      "Text": "筛选条件：ID，范围（1000-1999）或名称"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Filter_TT",
+      "Text": "一个数字显示包含该数字的ID（范围：其1000个标志块）。像1043360000-1043369999这样的范围可以限制ID。其他文本与名称或范围描述相匹配。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Range_Needed",
+      "Text": "在筛选器中输入范围（例如 1043360000-1043369999）或标志 ID。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Not_Watching",
+      "Text": "标志尚未被读取。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Changed_Empty",
+      "Text": "自 {0} 以来没有标志发生变化。标志在这里显示是因为游戏设置了或清除了它们（打开门、拾取物品、休息）。所有“ON”列表显示了当前为开启的标志。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Count",
+      "Text": "{0} 标志"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Count_Truncated",
+      "Text": "前 {0} 个标志：缩小筛选范围以查看其余标志。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Column_Changed",
+      "Text": "已更改"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Column_Flag",
+      "Text": "标志"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Column_State",
+      "Text": "状态"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Column_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Column_Range",
+      "Text": "范围"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Marker_Baseline",
+      "Text": "标志显示：从这里开始记录变更"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Marker_Load",
+      "Text": "已加载保存：更改从此处记录"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Changed_TT",
+      "Text": "最后修改于 {0}。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Changed_TT_Count",
+      "Text": "最后更改于 {0}（{1} 次更改）。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Copy_Id",
+      "Text": "复制 ID"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Find_Emevd",
+      "Text": "在 EMEVD 中搜索"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Find_Esd",
+      "Text": "在 ESD 中进行搜索"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Find_Params",
+      "Text": "在参数中搜索（字段值）"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_On",
+      "Text": "开启"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Off",
+      "Text": "关闭"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Ago_Seconds",
+      "Text": "{0} 之前"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Ago_Minutes",
+      "Text": "{0} 分钟前"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Written",
+      "Text": "{0}（Smithbox）"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Write_Header",
+      "Text": "更改标志"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Write_Header_TT",
+      "Text": "在游戏中设置标志为开启或关闭。此更改会在下次游戏保存时保留在角色的存档中。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Write_Id_Hint",
+      "Text": "标志ID"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Write_Id_TT",
+      "Text": "要更改的标志。在按“设为开启”或“设为关闭”之前不会执行任何操作。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Write_Current",
+      "Text": "当前：{0}"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Set_On",
+      "Text": "设置为开启状态"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Set_On_TT",
+      "Text": "在运行游戏中打开标志。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Set_Off",
+      "Text": "设为关闭"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Set_Off_TT",
+      "Text": "在运行游戏中关闭标志。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Confirm_Title",
+      "Text": "更改事件标志"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Confirm_Text",
+      "Text": "在正在进行的游戏中设置标志 {0} {1} 吗？\n\n这会改变加载的字符：游戏保留新值并将其与字符一起保存。等待旗帜的事件会对此作出反应。本次游戏将不再询问你。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Confirm_Change",
+      "Text": "更改"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Confirm_Change_TT",
+      "Text": "更改标志，此轮次不再询问。"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Confirm_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "EVENTFLAG_Tool_Confirm_Cancel_TT",
+      "Text": "保持标志原样。"
+    }
+  ]
+}

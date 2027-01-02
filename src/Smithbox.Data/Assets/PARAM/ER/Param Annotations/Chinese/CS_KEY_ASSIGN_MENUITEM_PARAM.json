@@ -1,0 +1,58 @@
+{
+  "Param": "CS_KEY_ASSIGN_MENUITEM_PARAM",
+  "Type": "CS_KEY_ASSIGN_MENUITEM_PARAM",
+  "Name": "CS_KEY_ASSIGN_MENUITEM_PARAM",
+  "Description": "关键配置菜单的条目，按行顺序排列，以及控制概览。包含“Key”的行是可重新绑定的动作；“Key -1”的行是类别标题。填充列表和键盘/鼠标列表分别显示它们所支持的行。",
+  "Fields": [
+    {
+      "Field": "textID",
+      "Name": "文本ID",
+      "Description": "条目名称，来自菜单文本（动作名称，或当Key为-1时的类别名称）。0：该条目既未出现在关键配置列表中，也未出现在控制概览中。"
+    },
+    {
+      "Field": "key",
+      "Name": "动作（关键）",
+      "Description": "该条目对应的游戏动作重新绑定：一个KeyAssignParam行ID（其默认绑定）。-1：该条目是类别标题。"
+    },
+    {
+      "Field": "enableUnassign",
+      "Name": "允许取消分配。",
+      "Description": "可以在关键配置中清除绑定。关闭：清除命令被拒绝。原版：仅在事件动作下为关闭。"
+    },
+    {
+      "Field": "enablePadConfig",
+      "Name": "允许重新绑定填充。",
+      "Description": "控制器绑定可以更改。关闭：该条目会在垫子列表中显示锁定，无法清除。"
+    },
+    {
+      "Field": "enableMouseConfig",
+      "Name": "允许鼠标绑定。",
+      "Description": "鼠标绑定可以更改。关闭：鼠标列显示为锁定状态，无法清除。键盘列始终可更改。"
+    },
+    {
+      "Field": "group",
+      "Name": "冲突组",
+      "Description": "只有与同一组的条目存在冲突：两个相同的输入被标记为冲突。第2组与所有组都存在冲突。第1组和第2组在键盘 rebound 时也会与固定菜单键（KeyAssignParam_TypeA 行26-53）进行比对。原版：0，两个隐藏条目为1，键盘地图条目为2。"
+    },
+    {
+      "Field": "mappingTextID",
+      "Name": "控制概览文本ID",
+      "Description": "在控制面板概览中，按钮旁边的菜单文本显示的该动作名称；一个按钮上的多个动作用“/”连接。0或以下：在概览中不显示。"
+    },
+    {
+      "Field": "viewPad",
+      "Name": "在填充列表中显示。",
+      "Description": "该条目显示在控制器键配置列表中。"
+    },
+    {
+      "Field": "viewKeyboardMouse",
+      "Name": "在键盘/鼠标列表中显示",
+      "Description": "该条目显示在键盘和鼠标键配置列表中。"
+    },
+    {
+      "Field": "padding",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

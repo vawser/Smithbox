@@ -1,0 +1,464 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_MapInfo_Window_Title",
+      "Text": "地图信息"
+    },
+    {
+      "Key": "MAP_MapInfo_Open_TT",
+      "Text": "显示或隐藏地图信息窗口：包含地图瓦片的世界地图以及地图信息编辑器。它的停靠位置与其他地图编辑器窗口相同，例如位于视口旁边。\n快捷方式：{0}"
+    },
+    {
+      "Key": "MAP_MapInfo_Mode_World_Map",
+      "Text": "世界地图"
+    },
+    {
+      "Key": "MAP_MapInfo_Mode_World_Map_TT",
+      "Text": "显示带有地图瓦片的世界地图。右键点击地图选择地图，然后从侧边面板加载它们。"
+    },
+    {
+      "Key": "MAP_MapInfo_Mode_Editor",
+      "Text": "地图信息编辑器"
+    },
+    {
+      "Key": "MAP_MapInfo_Mode_Editor_TT",
+      "Text": "在世界地图上绘制地图信息层（地图片段、地图名称、天气和模仿效果）。"
+    },
+    {
+      "Key": "MAP_MapInfo_Controls",
+      "Text": "控制"
+    },
+    {
+      "Key": "MAP_MapInfo_Controls_Drag",
+      "Text": "{0}：拖动地图。"
+    },
+    {
+      "Key": "MAP_MapInfo_Controls_Select",
+      "Text": "{0}：选择光标下的地图（小、中、大尺寸地图），这些地图显示在已选地图下方，用于加载。"
+    },
+    {
+      "Key": "MAP_MapInfo_Controls_Paint",
+      "Text": "{0}：使用当前工具（刷涂、填充或拾取）。"
+    },
+    {
+      "Key": "MAP_MapInfo_Controls_Pick",
+      "Text": "{0}：选择光标下的数值。"
+    },
+    {
+      "Key": "MAP_MapInfo_Controls_Undo",
+      "Text": "{0} / {1}：撤销 / 重做。{2}：保存地图信息。"
+    },
+    {
+      "Key": "MAP_MapInfo_Controls_Zoom",
+      "Text": "鼠标滚轮：在光标处放大和缩小。"
+    },
+    {
+      "Key": "MAP_MapInfo_Controls_Reset_Zoom",
+      "Text": "{0}：重置缩放。"
+    },
+    {
+      "Key": "MAP_MapInfo_Map_Source",
+      "Text": "地图来源"
+    },
+    {
+      "Key": "MAP_MapInfo_Source_TT",
+      "Text": "将地图图像切换为此图像。"
+    },
+    {
+      "Key": "MAP_MapInfo_Source_Lands_Between",
+      "Text": "交界地"
+    },
+    {
+      "Key": "MAP_MapInfo_Source_SotE",
+      "Text": "黄金树之影"
+    },
+    {
+      "Key": "MAP_MapInfo_Source_Limveld",
+      "Text": "林维尔德"
+    },
+    {
+      "Key": "MAP_MapInfo_Source_Limveld_Mountaintops",
+      "Text": "宁姆韦德：山顶"
+    },
+    {
+      "Key": "MAP_MapInfo_Source_Limveld_Crater",
+      "Text": "利姆韦尔德：陨石坑"
+    },
+    {
+      "Key": "MAP_MapInfo_Source_Limveld_Rotted_Woods",
+      "Text": "林维德：腐烂的树林"
+    },
+    {
+      "Key": "MAP_MapInfo_Source_Limveld_Noklateo",
+      "Text": "林维尔德：诺克拉特奥"
+    },
+    {
+      "Key": "MAP_MapInfo_Source_Forsaken_Hollows",
+      "Text": "遗弃幽谷"
+    },
+    {
+      "Key": "MAP_MapInfo_WorldMap_Description",
+      "Text": "叠加了地图图块的世界地图。在地图上{0}，即可选中该处的地图，并通过“已选图块”加载它们。"
+    },
+    {
+      "Key": "MAP_MapInfo_Filter_Restrict",
+      "Text": "按地图来源限制"
+    },
+    {
+      "Key": "MAP_MapInfo_Filter_Restrict_TT",
+      "Text": "将瓷砖限制在当前地图源上。"
+    },
+    {
+      "Key": "MAP_MapInfo_Map_Display_Header",
+      "Text": "地图显示"
+    },
+    {
+      "Key": "MAP_MapInfo_Map_Display_Header_TT",
+      "Text": "游戏地图的绘制方式。"
+    },
+    {
+      "Key": "MAP_MapInfo_Display_Underground",
+      "Text": "显示地下世界"
+    },
+    {
+      "Key": "MAP_MapInfo_Display_Underground_TT",
+      "Text": "绘制地图的地下层，即玩家在地下时地图所具有的地下层。"
+    },
+    {
+      "Key": "MAP_MapInfo_Tile_Display_Header",
+      "Text": "图块显示"
+    },
+    {
+      "Key": "MAP_MapInfo_Tile_Display_Header_TT",
+      "Text": "绘制在地图上的地图瓦片形状。"
+    },
+    {
+      "Key": "MAP_MapInfo_Selected_Tiles_Header",
+      "Text": "选定的瓷砖"
+    },
+    {
+      "Key": "MAP_MapInfo_Selected_Tiles_Header_TT",
+      "Text": "光标在地图最后{0}下的地图：其小、中、大尺寸的瓦片。"
+    },
+    {
+      "Key": "MAP_MapInfo_Selected_Tiles_None",
+      "Text": "{0}地图以选择该处的地图。"
+    },
+    {
+      "Key": "MAP_MapInfo_Selected_Tiles_Load",
+      "Text": "加载"
+    },
+    {
+      "Key": "MAP_MapInfo_Selected_Tiles_Loaded",
+      "Text": "已加载"
+    },
+    {
+      "Key": "MAP_MapInfo_Selected_Tiles_Load_TT",
+      "Text": "在地图编辑器中加载 {0} 并选择它。"
+    },
+    {
+      "Key": "MAP_MapInfo_Display_Tiles",
+      "Text": "显示瓷砖"
+    },
+    {
+      "Key": "MAP_MapInfo_Display_Tiles_TT",
+      "Text": "启用时，瓦片形状会覆盖地图。"
+    },
+    {
+      "Key": "MAP_MapInfo_Display_Small",
+      "Text": "显示小图块"
+    },
+    {
+      "Key": "MAP_MapInfo_Display_Small_TT",
+      "Text": "启用时，小型瓦片形状会覆盖地图。"
+    },
+    {
+      "Key": "MAP_MapInfo_Display_Medium",
+      "Text": "显示中等大小的tiles"
+    },
+    {
+      "Key": "MAP_MapInfo_Display_Medium_TT",
+      "Text": "启用时，介质瓦片形状会覆盖地图。"
+    },
+    {
+      "Key": "MAP_MapInfo_Display_Large",
+      "Text": "显示大图块"
+    },
+    {
+      "Key": "MAP_MapInfo_Display_Large_TT",
+      "Text": "启用时，大型瓦片形状会覆盖地图。"
+    },
+    {
+      "Key": "MAP_MapInfo_Description",
+      "Text": "每个大型地图瓦片都有一个地图信息文件（other/mapinfotex），包含四个层，每层大小为4米像素。每个像素是该层参数中行的ID，决定了游戏在该位置使用什么内容。"
+    },
+    {
+      "Key": "MAP_MapInfo_Not_Supported",
+      "Text": "地图信息文件仅被《艾尔登法环》使用。"
+    },
+    {
+      "Key": "MAP_MapInfo_Loading",
+      "Text": "正在加载地图信息文件..."
+    },
+    {
+      "Key": "MAP_MapInfo_No_Area",
+      "Text": "此地图来源没有地图信息。将地图来源切换到交界地或黄金树之影。"
+    },
+    {
+      "Key": "MAP_MapInfo_Status_Header",
+      "Text": "状态"
+    },
+    {
+      "Key": "MAP_MapInfo_Status_Header_TT",
+      "Text": "所示地图的地图信息文件。"
+    },
+    {
+      "Key": "MAP_MapInfo_Status_Tiles",
+      "Text": "{1} 中有 {0} 个图块。"
+    },
+    {
+      "Key": "MAP_MapInfo_Status_Modified",
+      "Text": "{0} 块有未保存的更改。"
+    },
+    {
+      "Key": "MAP_MapInfo_Status_Load_Errors",
+      "Text": "{0} 个文件无法读取。请查看日志。"
+    },
+    {
+      "Key": "MAP_MapInfo_Status_Bad_Slots",
+      "Text": "{0}个图块有游戏无法加载的图像，因此无法在那里编辑层。将鼠标悬停在图块上即可查看具体是哪些。"
+    },
+    {
+      "Key": "MAP_MapInfo_Layer_Header",
+      "Text": "层"
+    },
+    {
+      "Key": "MAP_MapInfo_Layer_Header_TT",
+      "Text": "要显示和绘制的层。绘制一层会使其他层保持不变。"
+    },
+    {
+      "Key": "MAP_MapInfo_Layer_MapPiece",
+      "Text": "地图部件"
+    },
+    {
+      "Key": "MAP_MapInfo_Layer_MapPiece_TT",
+      "Text": "第一张图片的红色通道：一行{0}，用于显示存档地图名称和多人区域。"
+    },
+    {
+      "Key": "MAP_MapInfo_Layer_MapName",
+      "Text": "地图名称"
+    },
+    {
+      "Key": "MAP_MapInfo_Layer_MapName_TT",
+      "Text": "第一张图像的绿色通道：{0} 中的一行，指定屏幕上显示的地名（以及 DLC 中的 BGM 和环境地点）。"
+    },
+    {
+      "Key": "MAP_MapInfo_Layer_Weather",
+      "Text": "天气"
+    },
+    {
+      "Key": "MAP_MapInfo_Layer_Weather_TT",
+      "Text": "第一张图片的蓝色通道：一行{0}，表示默认使用的天气信息。"
+    },
+    {
+      "Key": "MAP_MapInfo_Layer_Mimicry",
+      "Text": "拟态"
+    },
+    {
+      "Key": "MAP_MapInfo_Layer_Mimicry_TT",
+      "Text": "第二张图像（_01）的红色通道：{0} 中的一行，指定拟态建立参数。"
+    },
+    {
+      "Key": "MAP_MapInfo_Tool_Header",
+      "Text": "工具"
+    },
+    {
+      "Key": "MAP_MapInfo_Tool_Header_TT",
+      "Text": "点击地图会做什么。"
+    },
+    {
+      "Key": "MAP_MapInfo_Tool_Brush",
+      "Text": "笔刷"
+    },
+    {
+      "Key": "MAP_MapInfo_Tool_Brush_TT",
+      "Text": "在圆形区域内绘制所选值。笔画可跨越图块边缘。"
+    },
+    {
+      "Key": "MAP_MapInfo_Tool_Fill",
+      "Text": "填充"
+    },
+    {
+      "Key": "MAP_MapInfo_Tool_Fill_TT",
+      "Text": "将点击值的连接区域替换为所选值，跨越瓷砖边缘。"
+    },
+    {
+      "Key": "MAP_MapInfo_Tool_Pick",
+      "Text": "选择"
+    },
+    {
+      "Key": "MAP_MapInfo_Tool_Pick_TT",
+      "Text": "单击以选择光标下的值。使用任何工具时均可通过 {0} 取值。"
+    },
+    {
+      "Key": "MAP_MapInfo_Brush_Size_Format",
+      "Text": "画笔：{0} 像素（{1} 米）"
+    },
+    {
+      "Key": "MAP_MapInfo_Brush_Size_TT",
+      "Text": "画笔的直径以像素为单位。一像素是4毫米。"
+    },
+    {
+      "Key": "MAP_MapInfo_Value_Header",
+      "Text": "值"
+    },
+    {
+      "Key": "MAP_MapInfo_Value_Header_TT",
+      "Text": "要绘制的数值：一行{0}，其ID介于0到255之间。行以它们的srcR/G/B颜色显示，但游戏无法读取这些颜色。"
+    },
+    {
+      "Key": "MAP_MapInfo_Value_None_Name",
+      "Text": "无"
+    },
+    {
+      "Key": "MAP_MapInfo_Value_None",
+      "Text": "{0} 无"
+    },
+    {
+      "Key": "MAP_MapInfo_Value_No_Row",
+      "Text": "{0}（无行）"
+    },
+    {
+      "Key": "MAP_MapInfo_No_Param",
+      "Text": "{0} 未加载，或者没有从 0 到 255 的行。"
+    },
+    {
+      "Key": "MAP_MapInfo_Selected",
+      "Text": "已选择：{0}"
+    },
+    {
+      "Key": "MAP_MapInfo_Display_Header",
+      "Text": "显示"
+    },
+    {
+      "Key": "MAP_MapInfo_Display_Header_TT",
+      "Text": "层在地图上的绘制方式。没有对应行的值以洋红色绘制。"
+    },
+    {
+      "Key": "MAP_MapInfo_Opacity_Format",
+      "Text": "不透明度：%.2f"
+    },
+    {
+      "Key": "MAP_MapInfo_Opacity_TT",
+      "Text": "该层覆盖地图图像的强度。"
+    },
+    {
+      "Key": "MAP_MapInfo_Highlight_Selected",
+      "Text": "突出显示所选值"
+    },
+    {
+      "Key": "MAP_MapInfo_Highlight_Selected_TT",
+      "Text": "淡化除所选值以外的所有值，以查看其绘制位置。选择“无”时，“无”以白色绘制。"
+    },
+    {
+      "Key": "MAP_MapInfo_Show_Outlines",
+      "Text": "显示瓷砖轮廓"
+    },
+    {
+      "Key": "MAP_MapInfo_Show_Outlines_TT",
+      "Text": "列出每个地图信息瓦片。未保存更改的瓦片用琥珀色列出。"
+    },
+    {
+      "Key": "MAP_MapInfo_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_MapInfo_Actions_Header_TT",
+      "Text": "编辑内容会保留到您在此处或地图编辑器的保存中保存为止。"
+    },
+    {
+      "Key": "MAP_MapInfo_Save",
+      "Text": "保存"
+    },
+    {
+      "Key": "MAP_MapInfo_Save_TT",
+      "Text": "将有未保存更改的图块写入项目。地图编辑器的保存（{0}）也会保存这些图块。"
+    },
+    {
+      "Key": "MAP_MapInfo_Undo",
+      "Text": "撤销"
+    },
+    {
+      "Key": "MAP_MapInfo_Undo_TT",
+      "Text": "撤销上一步操作或在窗口处于焦点状态时填充({0})。"
+    },
+    {
+      "Key": "MAP_MapInfo_Redo",
+      "Text": "重做"
+    },
+    {
+      "Key": "MAP_MapInfo_Redo_TT",
+      "Text": "在窗口处于焦点状态时重新绘制最后未完成的笔画或填充({0})。"
+    },
+    {
+      "Key": "MAP_MapInfo_Reload",
+      "Text": "重新加载"
+    },
+    {
+      "Key": "MAP_MapInfo_Reload_TT",
+      "Text": "再次读取文件，丢弃未保存的更改和撤销历史记录。"
+    },
+    {
+      "Key": "MAP_MapInfo_Tooltip_Tile",
+      "Text": "{0}，像素（{1}，{2}）"
+    },
+    {
+      "Key": "MAP_MapInfo_Tooltip_No_Tile",
+      "Text": "{0}：没有地图信息文件"
+    },
+    {
+      "Key": "MAP_MapInfo_Tooltip_No_Layer",
+      "Text": "不在该文件中"
+    },
+    {
+      "Key": "MAP_MapInfo_Error_No_Slot",
+      "Text": "该文件没有该层的图像"
+    },
+    {
+      "Key": "MAP_MapInfo_Error_Bad_Bmp",
+      "Text": "图像不是 256x256 的 24 位自底向上 BMP，因此游戏会跳过它"
+    },
+    {
+      "Key": "MAP_MapInfo_Saved",
+      "Text": "已保存 {0}"
+    },
+    {
+      "Key": "MAP_MapInfo_Failed_Read",
+      "Text": "无法读取地图信息文件{0}"
+    },
+    {
+      "Key": "MAP_MapInfo_Failed_Write",
+      "Text": "无法写入地图信息文件 {0}"
+    },
+    {
+      "Key": "MAP_WorldMapTiles_Loading",
+      "Text": "正在读取游戏的地图图块..."
+    },
+    {
+      "Key": "MAP_WorldMapTiles_Load_Error",
+      "Text": "游戏的地图瓦片无法读取：{0}"
+    },
+    {
+      "Key": "MAP_WorldMapTiles_Failed_Load",
+      "Text": "无法读取世界地图瓦片（菜单/71_maptile）"
+    },
+    {
+      "Key": "MAP_WorldMapTiles_Failed_Tile",
+      "Text": "无法读取世界地图瓦片 {0}"
+    },
+    {
+      "Key": "MAP_MapInfo_Mode",
+      "Text": "模式"
+    }
+  ]
+}

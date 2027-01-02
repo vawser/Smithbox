@@ -1,0 +1,128 @@
+{
+  "Entries": [
+    {
+      "Key": "FILE_ItemViewer_Header",
+      "Text": "项目"
+    },
+    {
+      "Key": "FILE_ItemViewer_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "FILE_ItemViewer_Loading",
+      "Text": "正在加载内容..."
+    },
+    {
+      "Key": "FILE_ItemViewer_Preview_Header",
+      "Text": "预览"
+    },
+    {
+      "Key": "FILE_ItemViewer_Preview_Header_TT",
+      "Text": "将所选纹理显示为图像、文本文件显示为文本，其他文件的开头显示为十六进制。"
+    },
+    {
+      "Key": "FILE_ItemViewer_Preview_Texture_Info",
+      "Text": "{0}（格式{1}，{2}）"
+    },
+    {
+      "Key": "FILE_ItemViewer_Preview_Texture_Failed",
+      "Text": "此纹理无法显示。"
+    },
+    {
+      "Key": "FILE_ItemViewer_Preview_Too_Large",
+      "Text": "太大，无法预览。"
+    },
+    {
+      "Key": "FILE_ItemViewer_Preview_Unavailable",
+      "Text": "没有可预览的内容。"
+    },
+    {
+      "Key": "FILE_ItemViewer_Preview_Failed",
+      "Text": "预览失败：{0}"
+    },
+    {
+      "Key": "FILE_ItemViewer_Preview_Truncated",
+      "Text": "仅显示前 {0} KB"
+    },
+    {
+      "Key": "FILE_ItemViewer_Preview_Hex_Truncated",
+      "Text": "（前 {0} 字节，共 {1} 字节。）"
+    },
+    {
+      "Key": "FILE_ItemViewer_Main_File_Header",
+      "Text": "容器文件"
+    },
+    {
+      "Key": "FILE_ItemViewer_Main_File_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "FILE_ItemViewer_MainFile_Name",
+      "Text": "名称：{0}"
+    },
+    {
+      "Key": "FILE_ItemViewer_MainFile_Path",
+      "Text": "路径：{0}"
+    },
+    {
+      "Key": "FILE_ItemViewer_Source_Vanilla",
+      "Text": "来源：游戏"
+    },
+    {
+      "Key": "FILE_ItemViewer_Source_Override",
+      "Text": "来源：项目（替代游戏的文件）"
+    },
+    {
+      "Key": "FILE_ItemViewer_Source_Project_Only",
+      "Text": "来源：仅限项目使用（不在游戏中）"
+    },
+    {
+      "Key": "FILE_ItemViewer_Stored_In",
+      "Text": "从 {0} 读取"
+    },
+    {
+      "Key": "FILE_ItemViewer_Stored_Project",
+      "Text": "项目文件夹"
+    },
+    {
+      "Key": "FILE_ItemViewer_Stored_Archive",
+      "Text": "游戏存档 {0}"
+    },
+    {
+      "Key": "FILE_ItemViewer_Stored_Loose",
+      "Text": "游戏文件夹（松散文件）"
+    },
+    {
+      "Key": "FILE_ItemViewer_Size",
+      "Text": "大小：{0}（{1}字节）"
+    },
+    {
+      "Key": "FILE_ItemViewer_Format",
+      "Text": "格式：{0}，{1}"
+    },
+    {
+      "Key": "FILE_ItemViewer_Uncompressed",
+      "Text": "未压缩"
+    },
+    {
+      "Key": "FILE_ItemViewer_Entry_Count",
+      "Text": "条目：{0}"
+    },
+    {
+      "Key": "FILE_ItemViewer_Binder_File_Header",
+      "Text": "内部文件"
+    },
+    {
+      "Key": "FILE_ItemViewer_Binder_File_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "FILE_ItemViewer_Texture_File_Header",
+      "Text": "纹理文件"
+    },
+    {
+      "Key": "FILE_ItemViewer_Texture_File_Header_TT",
+      "Text": ""
+    }
+  ]
+}

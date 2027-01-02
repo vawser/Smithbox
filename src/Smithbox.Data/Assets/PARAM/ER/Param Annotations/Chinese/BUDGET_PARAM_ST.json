@@ -1,0 +1,148 @@
+{
+  "Param": "BUDGET_PARAM_ST",
+  "Type": "BUDGET_PARAM_ST",
+  "Name": "BUDGET_PARAM_ST",
+  "Description": "开发者预算监控限制（一个屏幕上的内存计量器）。这一行由玩家进入当前地图块时选择（−1：无）。每个数值是一个计量器类别的完整条形限制；超过90%的使用会被标记。没有任何限制，也没有发现任何游戏玩法效果。单位可能是MB（原版：总共3000个）。",
+  "Fields": [
+    {
+      "Field": "vram_all",
+      "Name": "VRAM：全部",
+      "Description": "预算监控限制：全部显存。大概为MB。"
+    },
+    {
+      "Field": "vram_mapobj_tex",
+      "Name": "VRAM：地图/物体纹理",
+      "Description": "预算监控限制：地图和资产纹理。推测为MB。"
+    },
+    {
+      "Field": "vram_mapobj_mdl",
+      "Name": "VRAM：地图/对象模型",
+      "Description": "预算监控限制：地图和资产模型。推测为MB。"
+    },
+    {
+      "Field": "vram_map",
+      "Name": "VRAM：地图",
+      "Description": "预算监控限制：地图。大概为MB。第1行的数值也始终显示为第二个地图计量器。"
+    },
+    {
+      "Field": "vram_chr",
+      "Name": "VRAM：角色",
+      "Description": "游戏中似乎未使用（没有预算监控仪表显示它）。"
+    },
+    {
+      "Field": "vram_parts",
+      "Name": "VRAM：部件",
+      "Description": "游戏中似乎未使用（没有预算监控仪表显示它）。"
+    },
+    {
+      "Field": "vram_sfx",
+      "Name": "VRAM：音效",
+      "Description": "预算监控限制：音效。大概为内存。"
+    },
+    {
+      "Field": "vram_chr_tex",
+      "Name": "VRAM：角色纹理",
+      "Description": "预算监控限制：角色纹理。推测为MB。"
+    },
+    {
+      "Field": "vram_chr_mdl",
+      "Name": "VRAM：角色模型",
+      "Description": "预算监控限制：角色模型。可能是MB。"
+    },
+    {
+      "Field": "vram_parts_tex",
+      "Name": "VRAM：部件纹理",
+      "Description": "预算监控限制：设备纹理。可能是MB。"
+    },
+    {
+      "Field": "vram_parts_mdl",
+      "Name": "VRAM：部件模型",
+      "Description": "预算监控限制：设备型号。推测为MB。"
+    },
+    {
+      "Field": "vram_sfx_tex",
+      "Name": "VRAM：音效纹理",
+      "Description": "预算监控限制：音效纹理。可能是MB。"
+    },
+    {
+      "Field": "vram_sfx_mdl",
+      "Name": "VRAM：音效模型",
+      "Description": "预算监控限制：音效模型。推测为MB。"
+    },
+    {
+      "Field": "vram_gi",
+      "Name": "VRAM：GI",
+      "Description": "预算监控限制：全局照明。推测为MB。第1行的数值也始终显示为第二个全局照明计量器。"
+    },
+    {
+      "Field": "vram_menu_tex",
+      "Name": "VRAM：菜单",
+      "Description": "预算监控限制：菜单纹理。可能是内存带宽。"
+    },
+    {
+      "Field": "vram_decal_rt",
+      "Name": "VRAM：DECAL_RT",
+      "Description": "预算监控限制：贴花渲染目标。大概为MB。"
+    },
+    {
+      "Field": "vram_decal",
+      "Name": "VRAM：DECAL",
+      "Description": "预算监控限制：贴花。可能是内存带宽。"
+    },
+    {
+      "Field": "reserve_0",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "vram_other_tex",
+      "Name": "VRAM：其他纹理",
+      "Description": "预算监控限制：其他纹理。可能是MB。"
+    },
+    {
+      "Field": "vram_other_mdl",
+      "Name": "VRAM：其他型号",
+      "Description": "预算监控限制：其他型号。可能是MB。"
+    },
+    {
+      "Field": "havok_anim",
+      "Name": "HAVOK：动画",
+      "Description": "游戏中似乎未使用（没有预算监控仪表显示它）。"
+    },
+    {
+      "Field": "havok_ins",
+      "Name": "HAVOK：放置",
+      "Description": "预算监控限制：Havok 放置。可能是 MB。"
+    },
+    {
+      "Field": "havok_hit",
+      "Name": "HAVOK：命中",
+      "Description": "预算监控限制：Havok碰撞。可能是MB。"
+    },
+    {
+      "Field": "vram_other",
+      "Name": "VRAM：其他",
+      "Description": "预算监控限制：其他显存。大概为MB。"
+    },
+    {
+      "Field": "vram_detail_all",
+      "Name": "VRAM：总价值",
+      "Description": "预算监控限制：总显存（详细计量表）。大概为MB。"
+    },
+    {
+      "Field": "vram_chr_and_parts",
+      "Name": "VRAM：角色与部件",
+      "Description": "预算监控限制：角色和装备合计。推测为MB。"
+    },
+    {
+      "Field": "havok_navimesh",
+      "Name": "HAVOK：导航网格",
+      "Description": "预算监控限制：Havok导航网格。可能是MB。"
+    },
+    {
+      "Field": "reserve_1",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

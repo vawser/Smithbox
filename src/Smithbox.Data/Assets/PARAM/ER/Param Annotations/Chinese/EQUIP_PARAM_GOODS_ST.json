@@ -1,0 +1,613 @@
+{
+  "Param": "EQUIP_PARAM_GOODS_ST",
+  "Type": "EQUIP_PARAM_GOODS_ST",
+  "Name": "EQUIP_PARAM_GOODS_ST",
+  "Description": "定义商品：消耗品、关键物品、制作材料、骨灰、法术库存条目以及其他非装备物品。大多数使用限制（多人游戏、骑乘、梯子、大卢恩、SpEffect状态）都在此处标记为标志。许多关键物品本身没有效果：它们的效果来自事件脚本，仅持有物品产生的被动效果在此处未定义。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "网络测试版本的开发标志。原版游戏未读取此标志。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "保留。游戏中似乎未使用。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "保留。游戏中似乎未使用。"
+    },
+    {
+      "Field": "refId_default",
+      "Name": "参考ID",
+      "Description": "子弹或该物品触发时使用的SpEffect，由参考类型决定。Greases和Shield Grease使用此ID作为它们通常瞄准的武器，而参考ID - Left Hand用于另一种情况。如果设置了替换类别，则替换级别（0–4）会被添加到ID中。"
+    },
+    {
+      "Field": "sfxVariationId",
+      "Name": "特效变化ID",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "weight",
+      "Name": "重量",
+      "Description": "道具重量。原版：每个有名称的道具均为 0。"
+    },
+    {
+      "Field": "basicPrice",
+      "Name": "基础价格",
+      "Description": "游戏中似乎未使用。原版：始终为0。"
+    },
+    {
+      "Field": "sellValue",
+      "Name": "出售价值",
+      "Description": "出售物品给商人时获得的卢恩。−1（大多数物品的原版默认值）：无法出售。"
+    },
+    {
+      "Field": "behaviorId",
+      "Name": "行为ID",
+      "Description": "游戏中似乎未使用。原版：始终为0。"
+    },
+    {
+      "Field": "replaceItemId",
+      "Name": "空/满对应道具 ID",
+      "Description": "可补充物品的另一种状态：满瓶的行指向其空行再返回。在补充（静止）时，空物品（为空的可补充物品）会变成这种状态。−1：无。"
+    },
+    {
+      "Field": "sortId",
+      "Name": "排序ID",
+      "Description": "物品分类组内的库存排序顺序。"
+    },
+    {
+      "Field": "appearanceReplaceItemId",
+      "Name": "替代外观商品ID",
+      "Description": "道具效果生效期间，改为显示此 Goods 行的图标和名称，例如已放置的召唤记号（褪色者勾指、秘文戒指、小雕像）或托雷特在外时的灵马哨笛。只有游戏检查的多人道具和灵马哨笛会切换；真实道具 ID 不变。−1：无。"
+    },
+    {
+      "Field": "yesNoDialogMessageId",
+      "Name": "确认对话框消息ID",
+      "Description": "用于物品使用前显示的是“是/否”确认对话框文本。−1：无确认。原版：所有骨灰的编号20000610。"
+    },
+    {
+      "Field": "useEnableSpEffectType",
+      "Name": "必需的SpEffect状态类型",
+      "Description": "只有具有此状态类型的 SpEffect 生效时才能使用道具。0：无要求。原版：仅米凯拉的针（468）。"
+    },
+    {
+      "Field": "potGroupId",
+      "Name": "壶组ID",
+      "Description": "将壶和香料连接到它们的容器中。对于普通物品（商品类型0），是指该物品使用的容器组：你能拥有的容器数量就是该组容器数量。对于容器（商品类型11：破裂壶、仪式壶子、香水瓶、大破裂壶），是指该容器添加的组。−1：无。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "iconId",
+      "Name": "图标ID",
+      "Description": "菜单图标ID。完整的深红和天蓝色药剂也使用接下来的两个图标ID：剩余能量较低时的基础图标，填充到一半时+1，接近满时+2（阈值来自菜单的estus图标设置）。"
+    },
+    {
+      "Field": "modelId",
+      "Name": "模型ID",
+      "Description": "游戏中似乎未使用。原版：始终为 0。"
+    },
+    {
+      "Field": "shopLv",
+      "Name": "商店等级",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "compTrophySedId",
+      "Name": "完成成就 ID",
+      "Description": "游戏中似乎未使用：成就由事件脚本授予。"
+    },
+    {
+      "Field": "trophySeqId",
+      "Name": "成就 ID",
+      "Description": "游戏中似乎未使用。原版：始终为 −1。"
+    },
+    {
+      "Field": "maxNum",
+      "Name": "最大数量",
+      "Description": "可携带的最大数量。0或以下：99。壶和香料则由其容器限制（参见壶组 ID）。"
+    },
+    {
+      "Field": "consumeHeroPoint",
+      "Name": "《艾尔登法环》中的“Humanity Cost”",
+      "Description": "早期游戏的遗留内容：除非玩家计数器（《黑暗之魂》中的人性）至少达到此值，否则无法使用道具，使用时会减去此值。《艾尔登法环》没有此类资源。原版：始终为 0。"
+    },
+    {
+      "Field": "overDexterity",
+      "Name": "超出灵巧",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "goodsType",
+      "Name": "道具类型",
+      "Description": "物品类别。设置库存分类并切换对应的类型规则：重要物品（1）、制作材料（2）、魔法（5）、祷告（16）和容器（11）无法从物品栏使用。类型 0 的壶与香料受其容器（11）限制。骨灰（7、8）遵循骨灰召唤规则。灵药圣杯瓶（9）及其结晶露滴（10）与大卢恩（15）各有单独的处理方式。"
+    },
+    {
+      "Field": "refCategory",
+      "Name": "参考类型",
+      "Description": "参考ID指向的内容：1 子弹（投掷物品、壶），2 SpEffect（消耗品、增益效果）。原版中的行如果为0，则表示没有参考。"
+    },
+    {
+      "Field": "spEffectCategory",
+      "Name": "攻击行为类别",
+      "Description": "该物品创建的攻击类别，用于决定哪些SpEffect攻击修饰符适用于它们（与魔法和装饰品字段相同的类别）。0：无。原版：5（无武器和投掷物品）适用于如毁灭碎片这样的可投掷物品。"
+    },
+    {
+      "Field": "pad3",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "quickMatchUseRestriction",
+      "Name": "快速匹配使用限制",
+      "Description": "无法使用道具的斗技场模式；在斗技场外没有效果。0：无限制；1：决斗；2：联合战斗；3：战斗考验；4：决斗和战斗考验；5：决斗和联合战斗；6：联合战斗和战斗考验；7：所有模式。原版：红露滴圣杯瓶和灵药圣杯瓶为 1，多人勾指、小雕像、大卢恩及类似道具为 7。"
+    },
+    {
+      "Field": "goodsUseAnim",
+      "Name": "使用动画",
+      "Description": "使用该道具时播放的动画类别。部分值有额外要求：12 和 24（岩石心脏、女巫心脏、喟叹者面具）需要四个防具槽全部为空；11 和 23 需要头部槽为空。"
+    },
+    {
+      "Field": "opmeMenuType",
+      "Name": "使用时打开菜单",
+      "Description": "使用道具时打开的菜单（多人菜单、骨灰召唤、讯息书写）。0：无。有菜单的道具在该菜单无法打开时会被禁用。"
+    },
+    {
+      "Field": "useLimitCategory",
+      "Name": "阻止 SpEffect 类别",
+      "Description": "当玩家拥有该值所代表的类别的SpEffect处于激活状态时，该物品无法使用（一些值涵盖多个类别，如选项名称所示）。0：无限制。原版：仅第99行（2）。"
+    },
+    {
+      "Field": "replaceCategory",
+      "Name": "替换类别",
+      "Description": "在某些SpEffect状态激活时，为参考ID添加替换等级：使用替换等级1/2时，使用1次（+1/+2），使用2次时，使用项目替换等级1–4一次（+1到+4）。0：无。原版：始终为0。"
+    },
+    {
+      "Field": "reserve4",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "enable_live",
+      "Name": "作为Host时可用",
+      "Description": "该物品可以作为普通玩家在自己的世界中使用。"
+    },
+    {
+      "Field": "enable_gray",
+      "Name": "可用作灰色幻影",
+      "Description": "道具可在灰灵（离线幻影）状态下使用。"
+    },
+    {
+      "Field": "enable_friendly",
+      "Name": "作为协助者时可用",
+      "Description": "该物品可用作协作幻影（召唤或猎人）。"
+    },
+    {
+      "Field": "enable_hostile",
+      "Name": "可用作入侵者",
+      "Description": "敌对幻影（入侵者或决斗者）可以使用此道具。"
+    },
+    {
+      "Field": "enable_multi",
+      "Name": "多人游戏期间可用",
+      "Description": "该物品在多人游戏会话期间可以使用。关闭时，在多人游戏中将被阻止。"
+    },
+    {
+      "Field": "disable_offline",
+      "Name": "仅在线版",
+      "Description": "离线游玩时禁用此道具。"
+    },
+    {
+      "Field": "isEquip",
+      "Name": "可以装备到物品插槽",
+      "Description": "该物品可以设置在快速物品和背包插槽中。"
+    },
+    {
+      "Field": "isConsume",
+      "Name": "使用时消耗",
+      "Description": "使用道具会使持有数量减少一件。"
+    },
+    {
+      "Field": "isAutoEquip",
+      "Name": "自动装备在拾取时",
+      "Description": "该物品在获得后会自动装备到自由物品槽位。"
+    },
+    {
+      "Field": "isEstablishment",
+      "Name": "放置的对象",
+      "Description": "标记会在世界中放置物体的道具。原版：彩虹石、照明石、拟态赐福、驱灵石。"
+    },
+    {
+      "Field": "isOnlyOne",
+      "Name": "是独一无二的",
+      "Description": "只能持有一个：拾取更多不会增加计数。"
+    },
+    {
+      "Field": "isDiscard",
+      "Name": "可丢弃",
+      "Description": "该物品可以从库存中丢弃。"
+    },
+    {
+      "Field": "isDeposit",
+      "Name": "可存入收纳箱",
+      "Description": "道具可存入收纳箱。"
+    },
+    {
+      "Field": "isDisableHand",
+      "Name": "如果目标手没有武器，则被阻止",
+      "Description": "当其瞄准的武器为无武器状态时（右手，或双手使用时为左手），该物品无法使用。原版：油脂。"
+    },
+    {
+      "Field": "isRemoveItem_forGameClear",
+      "Name": "进入新周目时移除",
+      "Description": "在开始下一次游戏时，该物品会被移除。"
+    },
+    {
+      "Field": "isSuppleItem",
+      "Name": "是可填充的空物品",
+      "Description": "可重复填充物品的空状态：补充（静置）会用空/满对应物品替换它。适用于补充类型。"
+    },
+    {
+      "Field": "isFullSuppleItem",
+      "Name": "是可完全补充的道具",
+      "Description": "可补充物品的完整状态：补充（休止）使其计数重新上升。适用于补充类型。"
+    },
+    {
+      "Field": "isEnhance",
+      "Name": "武器增益效果吗？",
+      "Description": "增强所持武器（涂抹油脂）。该物品仅在目标武器允许增强时才能使用（其增强标志为Is Enhance）。右手武器被指定为目标，或者在使用双手时选择左手武器（使用参考ID - 左手）。"
+    },
+    {
+      "Field": "isFixItem",
+      "Name": "是修理道具",
+      "Description": "维修物品：当目标武器无法维修时会被阻塞（其Disable Repair标志）。原版：始终为0。"
+    },
+    {
+      "Field": "disableMultiDropShare",
+      "Name": "无法为他人丢弃",
+      "Description": "掉落的副本无法与其他玩家在多人游戏中共享。"
+    },
+    {
+      "Field": "disableUseAtColiseum",
+      "Name": "斗技场中禁用",
+      "Description": "游戏中似乎未使用。竞技场限制来自快速匹配使用限制。"
+    },
+    {
+      "Field": "disableUseAtOutOfColiseum",
+      "Name": "仅在竞技场中使用",
+      "Description": "该物品仅在斗兽场区域SpEffect状态（232）激活时可以使用。原版：始终0。"
+    },
+    {
+      "Field": "isEnableFastUseItem",
+      "Name": "可提前取消使用",
+      "Description": "使用动画可以提前取消。原版：拉绳油脂和投掷物品。"
+    },
+    {
+      "Field": "isApplySpecialEffect",
+      "Name": "应用用户的SpEffect修饰器",
+      "Description": "该物品的子弹会赋予用户当前的SpEffect攻击修正（增益）。原版：大多数壶和投掷物品。"
+    },
+    {
+      "Field": "syncNumVaryId",
+      "Name": "共享数量组",
+      "Description": "当此组中某个物品的计数发生变化时，所有具有相同价值的持有物品也会随之变化（因此瓶子的所有升级等级共享费用）。0：不共享。原版：1 血泪，2 蔚蓝泪。"
+    },
+    {
+      "Field": "refId_1",
+      "Name": "参考ID - 左手",
+      "Description": "当物品瞄准左手武器时，使用子弹或SpEffect代替参考ID：双手持左手武器时涂抹油脂，左手护盾上涂抹护盾油脂。−1：无。"
+    },
+    {
+      "Field": "refVirtualWepId",
+      "Name": "虚拟武器ID",
+      "Description": "道具攻击采用其属性的武器装备（例如壶的伤害），菜单也会显示该武器。−1：无。"
+    },
+    {
+      "Field": "vagrantItemLotId",
+      "Name": "流浪道具掉落ID",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "vagrantBonusEneDropItemLotId",
+      "Name": "Vagrant 额外敌人掉落编号ID",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "vagrantItemEneDropItemLotId",
+      "Name": "流浪敌人掉落抽选 ID",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "castSfxId",
+      "Name": "使用音效 - 配音",
+      "Description": "在物品使用过程中播放音效，在效果生效之前。一些多人游戏中的物品在效果激活时会覆盖此音效。−1：无。"
+    },
+    {
+      "Field": "fireSfxId",
+      "Name": "使用 SFX - 激活",
+      "Description": "当物品生效时播放音效。−1：无。"
+    },
+    {
+      "Field": "effectSfxId",
+      "Name": "使用音效效果",
+      "Description": "在物品生效后播放音效。−1：无。"
+    },
+    {
+      "Field": "enable_ActiveBigRune",
+      "Name": "大卢恩激活时可用",
+      "Description": "大卢恩激活时可以使用道具。关闭：大卢恩激活时禁用（原版：卢恩弯弧、大卢恩和结晶露滴）。"
+    },
+    {
+      "Field": "isBonfireWarpItem",
+      "Name": "检查区域扭曲许可恩惠",
+      "Description": "根据当前游戏区域的Warp物品使用许可Bonfire ID进行Warp物品检查（PlayRegionParam）：如果检查失败，则物品将被阻止使用。原版：始终为0。"
+    },
+    {
+      "Field": "enable_Ladder",
+      "Name": "可在梯子上使用",
+      "Description": "在梯子上时可以使用道具。"
+    },
+    {
+      "Field": "isUseMultiPlayPreparation",
+      "Name": "在多人游戏开始时可使用",
+      "Description": "在多人游戏会话正在设置时（加入或等待会话）可以使用该物品。关闭：在此期间被阻止使用。"
+    },
+    {
+      "Field": "canMultiUse",
+      "Name": "可以同时使用多个",
+      "Description": "物品栏菜单允许一次使用多个。原版：卢恩道具。"
+    },
+    {
+      "Field": "isShieldEnchant",
+      "Name": "是否使用护盾增益",
+      "Description": "增强护盾（护盾油脂）。目标武器必须能够防御。左臂武器为目标武器（使用参考ID - 左手），或者右手武器在双手使用时作为目标武器。"
+    },
+    {
+      "Field": "isWarpProhibited",
+      "Name": "被Warp禁令阻止",
+      "Description": "当“禁止传送”SpEffect 状态（278）生效时，以及当前游玩区域的“禁止传送道具”事件标志（PlayRegionParam）禁止时，此道具会被禁用。原版：纯血骑士勋章。"
+    },
+    {
+      "Field": "isUseMultiPenaltyOnly",
+      "Name": "仅可在断开连接处罚下使用",
+      "Description": "该物品仅在多人游戏断开连接惩罚生效时可以使用。原版：始终为0。"
+    },
+    {
+      "Field": "suppleType",
+      "Name": "补充类型",
+      "Description": "补充（休息）时道具所属的补充类型：1 红露滴，2 蓝露滴，3 灵药。0：不补充。与空/满可补充标志配合使用。"
+    },
+    {
+      "Field": "autoReplenishType",
+      "Name": "自动补充类型",
+      "Description": "用于自动从存储中补充携带物品的集合。0：无。原版：在卢恩和材质上为1，在消耗品上为2。"
+    },
+    {
+      "Field": "isDrop",
+      "Name": "可以丢弃",
+      "Description": "道具可掉落在地上。"
+    },
+    {
+      "Field": "showLogCondType",
+      "Name": "显示在获得日志中",
+      "Description": "该物品在获取时会出现在物品获取日志中。原版：开启，但第6行隐藏行除外，例如9006 Warm Welcome。"
+    },
+    {
+      "Field": "isSummonHorse",
+      "Name": "马匹召唤",
+      "Description": "召唤出马匹。在马匹无法被召唤的地方会被阻挡，并且当马匹死亡时会有额外的条件适用（将其复活）。在马匹外出时，其菜单外观会发生变化（参见替代外观物品ID）。"
+    },
+    {
+      "Field": "showDialogCondType",
+      "Name": "获得对话框条件",
+      "Description": "控制获取物品时显示的弹出窗口。原版：几乎每个物品上都有2，而在跳过日志的相同隐藏行上则为0。"
+    },
+    {
+      "Field": "isSleepCollectionItem",
+      "Name": "睡眠收集道具",
+      "Description": "剩余收藏项标志：游戏可以检查是否持有此类项目，并且除非相关游戏状态处于激活状态，否则将阻止其使用。原版：始终为0。"
+    },
+    {
+      "Field": "enableRiding",
+      "Name": "骑行时可用",
+      "Description": "骑乘时可以使用道具。关闭：骑乘时禁用。"
+    },
+    {
+      "Field": "disableRiding",
+      "Name": "仅在骑行时可用",
+      "Description": "该物品在未安装时被阻挡。原版：Rowa Raisin马饲料物品。"
+    },
+    {
+      "Field": "maxRepositoryNum",
+      "Name": "存储中的最大数量",
+      "Description": "收纳箱可持有的最大数量。0 或更小：99。"
+    },
+    {
+      "Field": "sortGroupId",
+      "Name": "排序组ID",
+      "Description": "排序组：按物品类型排序时，具有相同组的物品会列在一起。255：无。"
+    },
+    {
+      "Field": "isUseNoAttackRegion",
+      "Name": "可在无攻击区域使用",
+      "Description": "该物品在“无攻击区域SpEffect状态（457）”激活时可以使用（例如在大厅中）。关闭：在那里被阻止。"
+    },
+    {
+      "Field": "pad1_old",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "isDisableGet",
+      "Name": "无法获得",
+      "Description": "该物品无法获得，已持有的副本会被库存检查移除。原版：始终为0。"
+    },
+    {
+      "Field": "quickMatchReplenish",
+      "Name": "快速匹配后恢复计数",
+      "Description": "快速匹配开始时保存持有数量，结束后恢复。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "saleValue",
+      "Name": "出售价值",
+      "Description": "通过商店菜单检查的价格类似值：−1 表示该物品从该菜单列表中排除。原版：每个命名物品均为0；其他值仅出现在未命名的测试行上。"
+    },
+    {
+      "Field": "rarity",
+      "Name": "稀有度",
+      "Description": "道具稀有度，显示在菜单和获得道具时的弹出窗口中。"
+    },
+    {
+      "Field": "useLimitSummonBuddy",
+      "Name": "要求位于骨灰召唤区域",
+      "Description": "1：该物品只能在可以召唤骨灰的地方使用（靠近重生纪念碑）。原版：所有骨灰上均为1。"
+    },
+    {
+      "Field": "useLimitSpEffectType",
+      "Name": "阻止 SpEffect 状态类型",
+      "Description": "当具有此状态类型的SpEffect处于激活状态时，该物品无法使用。0：无限制。原版：马哨（433）、赐福的记忆（465）以及变形物品（477–479）。"
+    },
+    {
+      "Field": "aiUseJudgeId",
+      "Name": "AI使用判定ID",
+      "Description": "NPC AI 用于决定何时使用此道具的 ID。−1：无。"
+    },
+    {
+      "Field": "consumeMP",
+      "Name": "FP消耗",
+      "Description": "使用该物品时消耗的FP，乘以用户的SpEffect FP成本修正值。如果没有足够的FP，则无法使用该物品。在某些召唤状态下，骨灰可以跳过成本。"
+    },
+    {
+      "Field": "consumeHP",
+      "Name": "HP消耗",
+      "Description": "使用该物品时消耗的生命值。除非当前生命值高于成本，否则该物品无法使用。−1：无。在某些召唤状态下，骨灰可以跳过成本。"
+    },
+    {
+      "Field": "reinforceGoodsId",
+      "Name": "升级商品ID",
+      "Description": "此道具强化后变成的 Goods 行（骨灰强化）。−1：无法强化。"
+    },
+    {
+      "Field": "reinforceMaterialId",
+      "Name": "升级材料集ID",
+      "Description": "升级所需的材质（EquipMtrlSetParam）。-1：无。"
+    },
+    {
+      "Field": "reinforcePrice",
+      "Name": "升级成本",
+      "Description": "强化所需的卢恩。"
+    },
+    {
+      "Field": "useLevel_vowType0",
+      "Name": "需要契约等级 - 誓言类型0",
+      "Description": "剩余的契约检查：当玩家的契约类型为0时，该物品至少需要此契约等级，且负值会阻止其使用。艾尔登法环没有契约。原版：始终为0。"
+    },
+    {
+      "Field": "useLevel_vowType1",
+      "Name": "需要契约等级 - 誓言类型1",
+      "Description": "遗留誓约检查：当玩家的誓约（vow）类型为 1 时，道具要求誓约等级至少达到此值，负值则禁止使用。《艾尔登法环》没有誓约。原版：始终为 0。"
+    },
+    {
+      "Field": "useLevel_vowType2",
+      "Name": "需要契约等级 - 誓言类型2",
+      "Description": "剩余的契约检查：当玩家的契约类型为2时，该物品至少需要此契约等级，且负值会阻止其使用。艾尔登法环没有契约。原版：始终为0。"
+    },
+    {
+      "Field": "useLevel_vowType3",
+      "Name": "需要契约等级 - 誓言类型3",
+      "Description": "遗留誓约检查：当玩家的誓约（vow）类型为 3 时，道具要求誓约等级至少达到此值，负值则禁止使用。《艾尔登法环》没有誓约。原版：始终为 0。"
+    },
+    {
+      "Field": "useLevel_vowType4",
+      "Name": "需要契约等级 - 誓言类型4",
+      "Description": "剩余的契约检查：当玩家的契约类型为4时，该物品至少需要达到此契约等级，且负值会阻止其使用。艾尔登法环没有契约。原版：始终为0。"
+    },
+    {
+      "Field": "useLevel_vowType5",
+      "Name": "需要契约等级 - 誓言类型5",
+      "Description": "遗留誓约检查：当玩家的誓约（vow）类型为 5 时，道具要求誓约等级至少达到此值，负值则禁止使用。《艾尔登法环》没有誓约。原版：始终为 0。"
+    },
+    {
+      "Field": "useLevel_vowType6",
+      "Name": "需要契约等级 - 誓言类型6",
+      "Description": "剩余的契约检查：当玩家的契约类型为6时，该物品至少需要达到此契约等级，且负值会阻止其使用。艾尔登法环没有契约。原版：始终为0。"
+    },
+    {
+      "Field": "useLevel_vowType7",
+      "Name": "需要契约等级 - 誓言类型7",
+      "Description": "遗留誓约检查：当玩家的誓约（vow）类型为 7 时，道具要求誓约等级至少达到此值，负值则禁止使用。《艾尔登法环》没有誓约。原版：始终为 0。"
+    },
+    {
+      "Field": "useLevel_vowType8",
+      "Name": "需要契约等级 - 誓言类型8",
+      "Description": "剩余的契约检查：当玩家的契约类型为8时，该物品至少需要达到此契约等级，且负值会阻止其使用。艾尔登法环没有契约。原版：始终为0。"
+    },
+    {
+      "Field": "useLevel_vowType9",
+      "Name": "需要契约等级 - 誓言类型9",
+      "Description": "遗留誓约检查：当玩家的誓约（vow）类型为 9 时，道具要求誓约等级至少达到此值，负值则禁止使用。《艾尔登法环》没有誓约。原版：始终为 0。"
+    },
+    {
+      "Field": "useLevel_vowType10",
+      "Name": "需要契约等级 - 誓言类型10",
+      "Description": "剩余的契约检查：当玩家的契约类型为10时，该物品至少需要达到此契约等级，且负值会阻止其使用。艾尔登法环没有契约。原版：始终为0。"
+    },
+    {
+      "Field": "useLevel_vowType11",
+      "Name": "需要契约等级 - 誓言类型11",
+      "Description": "遗留誓约检查：当玩家的誓约（vow）类型为 11 时，道具要求誓约等级至少达到此值，负值则禁止使用。《艾尔登法环》没有誓约。原版：始终为 0。"
+    },
+    {
+      "Field": "useLevel_vowType12",
+      "Name": "需要契约等级 - 誓言类型12",
+      "Description": "剩余的契约检查：当玩家的契约类型为12时，该物品至少需要达到此契约等级，且负值会阻止其使用。艾尔登法环没有契约。原版：始终为0。"
+    },
+    {
+      "Field": "useLevel_vowType13",
+      "Name": "需要契约等级 - 誓言类型13",
+      "Description": "遗留誓约检查：当玩家的誓约（vow）类型为 13 时，道具要求誓约等级至少达到此值，负值则禁止使用。《艾尔登法环》没有誓约。原版：始终为 0。"
+    },
+    {
+      "Field": "useLevel_vowType14",
+      "Name": "需要契约等级 - 誓言类型14",
+      "Description": "剩余的契约检查：当玩家的契约类型为14时，该物品至少需要达到此契约等级，且负值会阻止其使用。艾尔登法环没有契约。原版：始终为0。"
+    },
+    {
+      "Field": "useLevel_vowType15",
+      "Name": "需要契约等级 - 誓言类型15",
+      "Description": "遗留誓约检查：当玩家的誓约（vow）类型为 15 时，道具要求誓约等级至少达到此值，负值则禁止使用。《艾尔登法环》没有誓约。原版：始终为 0。"
+    },
+    {
+      "Field": "useLevel",
+      "Name": "所需的角色等级",
+      "Description": "使用该物品所需的最低角色等级。在某些召唤状态下，可以跳过骨灰。原版：始终为0。"
+    },
+    {
+      "Field": "reserve5",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "itemGetTutorialFlagId",
+      "Name": "道具获得教程标志ID",
+      "Description": "获得道具时置为 ON 的事件标志，用于触发教程。0 或 −1：无。"
+    },
+    {
+      "Field": "reserve3",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

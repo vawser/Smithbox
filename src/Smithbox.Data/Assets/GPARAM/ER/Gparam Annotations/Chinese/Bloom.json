@@ -1,0 +1,79 @@
+{
+  "ID": "Bloom[Yebis]",
+  "Name": "绽放",
+  "Description": "控制光晕（眩光）后处理效果，模拟光线从明亮区域溢出到周围像素的效果。使用多分辨率模糊和可选的时间反馈来产生柔和的高光和电影般的光泽。",
+  "Fields": [
+    {
+      "ID": "Gs Presents【Bloom】 Enable",
+      "Name": "启用Bloom效果。",
+      "Description": "启用或禁用闪耀效果。当禁用时，明亮区域不会产生光晕。",
+      "Type": "IntField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "Gs Presents-GlareNumLevels",
+      "Name": "眩光：关卡数量",
+      "Description": "在 bloom 金字塔中使用的下采样模糊级别数量。较高的值会在增加性能成本的同时产生更宽、更柔和的模糊效果。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Gs Presents-Glare Luminance",
+      "Name": "眩光：亮度",
+      "Description": "绽放效果的整体强度乘数。控制明亮区域对眩光的贡献程度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Gs Presents-Glare Threshold",
+      "Name": "眩光：阈值",
+      "Description": "亮度的阈值用于提取光晕效果。只有高于此值的像素才会对光晕效果产生贡献。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Gs Presents-GlareBloom Alpha",
+      "Name": "眩光：泛光阿尔法",
+      "Description": "混合因子控制模糊光晕有多少会被重新合成到最终图像上。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Gs Presents-GlareBloom GaussianRadiusScale",
+      "Name": "眩光：绽放高斯半径缩放",
+      "Description": "应用于高斯模糊半径的缩放因子。值越高，模糊扩散越宽且越柔和。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Gs Presents-GlareBloom Sturate Ctrl",
+      "Name": "眩光：绽放饱和度控制",
+      "Description": "控制光晕效果的色彩饱和度。较低的值会使光晕向白色淡化，而较高的值则保持原始颜色。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Gs Presents-GlareBloom Smooth",
+      "Name": "眩光：平滑绽放",
+      "Description": "控制不同层级之间模糊混合的平滑度。较高的值可以减少模糊层之间的生硬过渡。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Gs Presents-GlareBloom FeedbackWeight",
+      "Name": "眩光：绽放反馈权重",
+      "Description": "应用于帧间 bloom累积的时间反馈权重。较高的值可以稳定 bloom，但可能会引入拖尾伪影。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    }
+  ]
+}

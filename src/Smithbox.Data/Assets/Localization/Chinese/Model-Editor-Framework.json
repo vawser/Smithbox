@@ -1,0 +1,60 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_Framework_Filters_Header",
+      "Text": "筛选器"
+    },
+    {
+      "Key": "MODEL_Framework_Filter_Mesh",
+      "Text": "网格"
+    },
+    {
+      "Key": "MODEL_Framework_Filter_Mesh_TT",
+      "Text": "显示或隐藏网格。"
+    },
+    {
+      "Key": "MODEL_Framework_Filter_DummyPoly",
+      "Text": "虚拟多边形"
+    },
+    {
+      "Key": "MODEL_Framework_Filter_DummyPoly_TT",
+      "Text": "显示或隐藏虚拟多边形。"
+    },
+    {
+      "Key": "MODEL_Framework_Filter_DummyPoly_Labels",
+      "Text": "虚拟点多边形 ID"
+    },
+    {
+      "Key": "MODEL_Framework_Filter_DummyPoly_Labels_TT",
+      "Text": "在视口中显示或隐藏每个虚拟多边形引用ID。"
+    },
+    {
+      "Key": "MODEL_Framework_Filter_Bone",
+      "Text": "骨骼"
+    },
+    {
+      "Key": "MODEL_Framework_Filter_Bone_TT",
+      "Text": "显示或隐藏骨骼。"
+    },
+    {
+      "Key": "MODEL_Framework_Filter_Bone_Labels",
+      "Text": "骨骼名称"
+    },
+    {
+      "Key": "MODEL_Framework_Filter_Bone_Labels_TT",
+      "Text": "在视口中显示或隐藏每根骨骼的名称。"
+    },
+    {
+      "Key": "MODEL_Framework_Filter_Collision",
+      "Text": "碰撞"
+    },
+    {
+      "Key": "MODEL_Framework_Filter_Collision_TT",
+      "Text": "显示或隐藏碰撞。"
+    },
+    {
+      "Key": "MODEL_Command_Invalid_Select_Index",
+      "Text": "模型选择命令被忽略：‘{0}’不是索引。"
+    }
+  ]
+}

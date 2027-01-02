@@ -1,0 +1,43 @@
+{
+  "Param": "MENUPROPERTY_SPEC",
+  "Type": "MENUPROPERTY_SPEC",
+  "Name": "MENUPROPERTY_SPEC",
+  "Description": "在物品、装备和状态面板中显示的属性。行ID是游戏填充值的属性ID（MenuPropertyLayoutParam将其放置）；行设置其标题、图标、比较方式和数字格式。",
+  "Fields": [
+    {
+      "Field": "CaptionTextID",
+      "Name": "标题文本ID",
+      "Description": "显示为属性标签的菜单文本。小于或等于0：无标签。布局行自身的Caption Text ID会覆盖此值。"
+    },
+    {
+      "Field": "IconID",
+      "Name": "图标ID",
+      "Description": "属性旁边显示图标。-1：无图标。"
+    },
+    {
+      "Field": "RequiredPropertyID",
+      "Name": "要求属性ID",
+      "Description": "将此值设为要求：当大于该属性的值时，显示为未满足（原版：属性要求检查玩家的属性，例如360–364与10103–10109）。此时类型比较将被忽略。0：非要求。"
+    },
+    {
+      "Field": "CompareType",
+      "Name": "比较类型",
+      "Description": "在比较两个项目时如何判断价值。1：价值越高越好。2：价值越低越好。0：不进行比较。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "FormatType",
+      "Name": "格式类型",
+      "Description": "该值如何表示。如果MenuValueTableParam具有此ID的行，则该行以及具有以下ID的行会将值转换为文本（原版表格：50装备负载，90消耗品，100缩放字母，110，120武器类型，300容器类型，400亲和力）。否则：0为纯数字；1为当数值为0或更大时的整数加号；2为纯数字，当数值为0或更小时的减号；3为（1−值）×100的整数形式；4为值×1000，四舍五入；10/11/12为1/2/3位小数；20/21/22为（1−值）×100，带1/2/3位小数；100为缩放字母（从141开始的S，101为A，81为B，51为C，21为D，1为E，其他为“-”）；任何其他值为纯数字。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

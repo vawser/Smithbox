@@ -1,0 +1,11 @@
+{
+  "Entries": [
+    { "Key": "POPOUT_Menu_Pop_Out", "Text": "弹出窗口" },
+    { "Key": "POPOUT_Menu_Pop_Out_TT", "Text": "在独立窗口中显示此编辑器，可将其移至其他显示器并调整大小。主窗口随后显示此前打开的编辑器。" },
+    { "Key": "POPOUT_Menu_Dock_Back", "Text": "停靠回主窗口" },
+    { "Key": "POPOUT_Menu_Dock_Back_TT", "Text": "将此编辑器放回主窗口。关闭其独立窗口也会达到同样效果。" },
+    { "Key": "POPOUT_Menu_Focus_Window", "Text": "聚焦窗口" },
+    { "Key": "POPOUT_Menu_Focus_Window_TT", "Text": "将此编辑器的窗口置于最前。单击其按钮也会达到同样效果。" },
+    { "Key": "POPOUT_Rail_Popped_Out", "Text": "已在独立窗口中：单击将其置于最前，右键单击停靠回主窗口。" }
+  ]
+}

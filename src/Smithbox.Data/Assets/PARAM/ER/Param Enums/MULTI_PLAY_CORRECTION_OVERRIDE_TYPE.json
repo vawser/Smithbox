@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "MULTI_PLAY_CORRECTION_OVERRIDE_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "多人游戏修正覆盖类型"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Event Only"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅限活动使用"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Applied only by an event command, using the stored player count (retail bosses)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅由事件命令使用，使用存储的玩家数量（原版Boss）。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Follow Player Count"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "跟踪玩家数量"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Re-applied whenever the number of other players changes."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "其他玩家数量发生变化时重新应用。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Increase Only"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅增加"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Re-applied only when the player count rises above the last applied count."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅在玩家数量超过上次应用的数量时重新应用。"
         }
       ]
     }

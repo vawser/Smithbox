@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ATKPARAM_SE_ATK_POW"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "攻击参数音效攻击强度"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Normal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "普通"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Small"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "小型"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Big"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大的"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     }

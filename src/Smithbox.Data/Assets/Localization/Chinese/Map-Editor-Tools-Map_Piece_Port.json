@@ -1,0 +1,224 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_MapPiecePort_Option_Show_Other_Maps",
+      "Text": "列出其他地图的地图块"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Option_Show_Other_Maps_TT",
+      "Text": "在地图列表上方显示地图选择器，也可选择其他地图的地图部件。当“移植前提示”开启时，来自其他地图的地图部件会被复制到所选地图中，并赋予新ID（作为项目中的新地图部件文件），同时复制部分会被分配。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Option_Prompt",
+      "Text": "移植前提示"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Option_Prompt_TT",
+      "Text": "选中其他地图的地图块时，显示移植提示。它会把地图块以新 ID 复制到所选地图中（包含纹理），并切换到副本。关闭时不执行任何移植：选中的地图块只会按原样切换模型名称，就像它本来就属于所选地图一样。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Option_Textures",
+      "Text": "移植时复制纹理"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Option_Textures_TT",
+      "Text": "复制被移植的地图组件使用的任何地图纹理，这些纹理未被选定地图的区域纹理绑定器包含，从包含这些纹理的绑定器中获取。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Source_Header",
+      "Text": "源地图"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Source_Header_TT",
+      "Text": "列出地图的地图部件。所选地图自身的部件保持不变；其他地图的部件会先被移植到所选地图中。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Source_TT",
+      "Text": "选择要列出其地图块的地图。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Source_Own",
+      "Text": "{0}（这张地图）"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Source_Filter",
+      "Text": "过滤地图..."
+    },
+    {
+      "Key": "MAP_MapPiecePort_Source_Other",
+      "Text": "双击地图块将其导入到{0}中。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Source_Other_Swap",
+      "Text": "Prompt Port 已关闭。选择地图块只会切换到其模型名称而不进行移植，因此 {0} 必须具有该名称的地图块。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Prompt_Title",
+      "Text": "移植地图块"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Prompt",
+      "Text": "{0} 属于 {1}。要将其移植到 {2} 吗？会把副本作为 {2} 的地图部件写入项目，并将选中的地图部件切换到它。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Prompt_Note",
+      "Text": "你可以取消模型切换，但写入的文件仍保留在项目中。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_ID_Header",
+      "Text": "新 ID"
+    },
+    {
+      "Key": "MAP_MapPiecePort_ID_Header_TT",
+      "Text": "目标地图中副本的编号。它从源编号开始，或者如果目标地图已经使用了某个编号，则使用下一个空闲编号。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_ID_TT",
+      "Text": "新名称的数字部分：{0}位。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_New_Name",
+      "Text": "新文件：{0}（模型名称{1}）"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Invalid_Number",
+      "Text": "输入一个 {0} 位数字。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Number_Used",
+      "Text": "{0} 已存在于目标地图中。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Textures_Header",
+      "Text": "纹理"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Textures_Header_TT",
+      "Text": "该地图纹理用于该地图块，并与目标地图区域的纹理绑定器进行比对。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Textures_Global",
+      "Text": "这款游戏的地图部件使用共享的资产纹理，因此无需复制纹理。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Textures_Unsupported",
+      "Text": "此游戏不会复制地图纹理。请手动复制地图块所需的纹理。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Copy_Textures",
+      "Text": "复制缺失的纹理"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Copy_Textures_TT",
+      "Text": "复制那些目标区域绑定器未持有的纹理，从那些有这些纹理的绑定器中提取（纹理路径中第一个命名的区域）。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Scanning",
+      "Text": "正在检查纹理..."
+    },
+    {
+      "Key": "MAP_MapPiecePort_Scan_Failed",
+      "Text": "无法检查纹理。移植时会再次检查。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_No_Target_Binders",
+      "Text": "目标区域（{0}）没有地图贴图绑定包，因此无法复制贴图。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Texture_Summary",
+      "Text": "使用了{0}纹理：{1}已存在于目标绑定器中，将{2}复制到{3}中。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Texture_Not_Found",
+      "Text": "{0} 纹理未出现在任何地图纹理绑定器中（光贴图、系统纹理），因此不会被复制。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Confirm",
+      "Text": "移植"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Confirm_TT",
+      "Text": "编写副本，将选定的地图部件切换至该副本，并复制纹理。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Cancel_TT",
+      "Text": "关闭而不写入任何内容。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_No_Project_FS",
+      "Text": "项目没有可写入的文件夹。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Status_Header",
+      "Text": "地图块移植"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Working",
+      "Text": "正在使用：{0}"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Busy",
+      "Text": "上一次移植仍在复制纹理，请等它完成后再试。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Unknown_Name",
+      "Text": "{0} 的名称与这款游戏的地图部件不符，因此无法为其分配新的ID。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_No_Free_Number",
+      "Text": "{0} 已无空闲的地图块 ID。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Multiple_Maps",
+      "Text": "只有位于{0}中的地图部件可以切换为移植地图部件。请选择一个地图的部件。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Done",
+      "Text": "将 {0} 转换为 {1} ({2})。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_No_Texture_Bank",
+      "Text": "纹理未被复制：纹理编辑器的数据未加载。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Textures_None_Missing",
+      "Text": "无需复制纹理（{0} 不在任何地图纹理绑定器中）。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Textures_Added",
+      "Text": "已复制 {0} 个纹理和 {1} 个低细节双胞胎纹理到 {2} 个绑定器中（{3} 个未出现在任何地图纹理绑定器中）。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Textures_Errors",
+      "Text": "无法复制 {0} 张贴图。请参阅日志。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Failed",
+      "Text": "纹理复制失败：{0}"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Error_Path",
+      "Text": "不知道此游戏中 {0} 的文件路径。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Error_Exists",
+      "Text": "{0} 已存在。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Error_Read",
+      "Text": "{0} 无法读取。"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Error_Write",
+      "Text": "{0} 无法写入：{1}"
+    },
+    {
+      "Key": "MAP_MapPiecePort_Log_Written",
+      "Text": "已将地图块 {0} 移植到 {1}。"
+    }
+  ]
+}

@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "NPC_MOVE_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "NPC移动类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Immobile"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "固定"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "All Directions"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "全方向"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Forward and Backwards Only"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅前后"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Biped"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "双足"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Quadruped"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "四足"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Flight"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "飞行"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Hover"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "悬浮"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Hover + Biped"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "悬浮+双足"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Flight + Biped"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "飞行+双足"
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "Boss Biped"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "Boss双足"
         }
       ]
     },
@@ -103,6 +147,10 @@
         {
           "Language": "English",
           "Text": "Attach"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "附着"
         }
       ]
     },
@@ -112,6 +160,10 @@
         {
           "Language": "English",
           "Text": "Unknown (Putrid Corpse)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知 (腐尸)"
         }
       ]
     },
@@ -121,6 +173,10 @@
         {
           "Language": "English",
           "Text": "Unknown (Caravan Dummy)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知（Caravan Dummy）"
         }
       ]
     }

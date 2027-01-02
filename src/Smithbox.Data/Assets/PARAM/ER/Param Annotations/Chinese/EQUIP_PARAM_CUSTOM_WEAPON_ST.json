@@ -1,0 +1,28 @@
+{
+  "Param": "EQUIP_PARAM_CUSTOM_WEAPON_ST",
+  "Type": "EQUIP_PARAM_CUSTOM_WEAPON_ST",
+  "Name": "EQUIP_PARAM_CUSTOM_WEAPON_ST",
+  "Description": "预设了具有固定升级级别的武器以及“灰烬之战”效果。当武器槽或物品条目标记为自定义武器时，会使用此设置：CharaInitParam武器槽（武器类型=自定义武器）、ItemLotParam类别为自定义武器的物品以及ShopLineupParam装备类型为自定义武器的条目。所赋予的武器是基础武器ID+升级级别，并附加了“灰烬之战”效果。",
+  "Fields": [
+    {
+      "Field": "baseWepId",
+      "Name": "基础武器ID",
+      "Description": "将武器参数行设置为+0，包括其亲和力（例如2000300质量长剑）。最终的武器ID是此数值加上升级等级。"
+    },
+    {
+      "Field": "gemId",
+      "Name": "战争灰ID",
+      "Description": "武器附加的EquipParamGem行。低于0：无（原版也使用0，表示没有宝石行）。"
+    },
+    {
+      "Field": "reinforceLv",
+      "Name": "升级等级",
+      "Description": "升级等级，添加到基础武器ID以获得武器行（+25 = 基础ID + 25）。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

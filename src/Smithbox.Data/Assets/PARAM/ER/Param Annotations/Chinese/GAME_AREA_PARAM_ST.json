@@ -1,0 +1,168 @@
+{
+  "Param": "GAME_AREA_PARAM_ST",
+  "Type": "GAME_AREA_PARAM_ST",
+  "Name": "GAME_AREA_PARAM_ST",
+  "Description": "多人游戏的头目奖励和头目状态。行ID是头目败北事件命令传入的头目ID（游戏原版：头目的实体ID，同时也与其败北标志一致）；−1使用行0。PlayRegionParam Boss IDs 1–16也指向此处。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "网络测试构建的开发标志。未被原版游戏读取。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "bonusSoul_single",
+      "Name": "额外卢恩 - 单人模式",
+      "Description": "击败首领时授予卢恩。如果首领的NpcParam设置了“首领卢恩奖励”，则将其基础卢恩相加；然后按常规卢恩倍率进行缩放。适用于单人游戏和多人游戏。"
+    },
+    {
+      "Field": "bonusSoul_multi",
+      "Name": "额外卢恩 - 多人游戏",
+      "Description": "游戏中似乎未使用：首领奖励总是使用奖励卢恩 - 单人玩家。原版将其设置为207行。"
+    },
+    {
+      "Field": "humanityPointCountFlagIdTop",
+      "Name": "人类点数标志ID",
+      "Description": "游戏中似乎未使用（每行原版为0）。"
+    },
+    {
+      "Field": "humanityDropPoint1",
+      "Name": "人类掉落阈值 [1]",
+      "Description": "游戏中似乎未使用（每行原版为0）。"
+    },
+    {
+      "Field": "humanityDropPoint2",
+      "Name": "人类掉落阈值 [2]",
+      "Description": "游戏中似乎未使用（每行原版为0）。"
+    },
+    {
+      "Field": "humanityDropPoint3",
+      "Name": "人类掉落阈值 [3]",
+      "Description": "游戏中似乎未使用（每行原版为0）。"
+    },
+    {
+      "Field": "humanityDropPoint4",
+      "Name": "人类掉落阈值 [4]",
+      "Description": "游戏中似乎未使用（每行原版为0）。"
+    },
+    {
+      "Field": "humanityDropPoint5",
+      "Name": "人类掉落阈值 [5]",
+      "Description": "游戏中似乎未使用（每行原版为0）。"
+    },
+    {
+      "Field": "humanityDropPoint6",
+      "Name": "人类掉落阈值 [6]",
+      "Description": "游戏中似乎未使用（每行原版为0）。"
+    },
+    {
+      "Field": "humanityDropPoint7",
+      "Name": "人类掉落阈值 [7]",
+      "Description": "游戏中似乎未使用（每行原版为0）。"
+    },
+    {
+      "Field": "humanityDropPoint8",
+      "Name": "人类掉落阈值 [8]",
+      "Description": "游戏中似乎未使用（每行原版为0）。"
+    },
+    {
+      "Field": "humanityDropPoint9",
+      "Name": "人类掉落阈值 [9]",
+      "Description": "游戏中似乎未使用（每行原版为0）。"
+    },
+    {
+      "Field": "humanityDropPoint10",
+      "Name": "人类掉落阈值 [10]",
+      "Description": "游戏中似乎未使用（每行原版为0）。"
+    },
+    {
+      "Field": "soloBreakInPoint_Min",
+      "Name": "单独入侵获得的积分 - 最小值",
+      "Description": "当在多人游戏模式外击败首领时，会随机增加Min和Max之间（包括两端）的单人入侵点数，但上限由GameSystemCommonParam的最大单人入侵点数决定。"
+    },
+    {
+      "Field": "soloBreakInPoint_Max",
+      "Name": "单独入侵获得的积分 - 最大值",
+      "Description": "击败时随机增加的单人入侵点数上限（参见Min）。原版：在首领行上为0，因此不会增加。"
+    },
+    {
+      "Field": "defeatBossFlagId_forSignAimList",
+      "Name": "击败首领标志 - 用途列表",
+      "Description": "游戏中似乎未使用：多人游戏目的列表中的首领文本查找始终返回无文本。"
+    },
+    {
+      "Field": "displayAimFlagId",
+      "Name": "显示目的标志ID",
+      "Description": "似乎未被游戏使用（参见Boss Defeat Flag - For Purpose List）。"
+    },
+    {
+      "Field": "foundBossFlagId",
+      "Name": "发现的首领标志ID",
+      "Description": "似乎未被游戏使用（参见Boss Defeat Flag - For Purpose List）。"
+    },
+    {
+      "Field": "foundBossTextId",
+      "Name": "发现的Boss文本ID",
+      "Description": "似乎未被游戏使用（参见Boss Defeat Flag - For Purpose List）。"
+    },
+    {
+      "Field": "notFindBossTextId",
+      "Name": "未发现的首领文本ID",
+      "Description": "似乎未被游戏使用（参见Boss Defeat Flag - For Purpose List）。"
+    },
+    {
+      "Field": "bossChallengeFlagId",
+      "Name": "首领挑战标志ID",
+      "Description": "当此标志开启时，首领仅算作可召唤和入侵。0：始终。"
+    },
+    {
+      "Field": "defeatBossFlagId",
+      "Name": "击败首领标志ID",
+      "Description": "当此标志关闭时，首领角色可用于召唤和入侵。具有首领角色ID的游戏区域允许多人游戏，只要至少有一个首领角色处于开放状态；入侵点会在最近的开放首领附近自动生成。"
+    },
+    {
+      "Field": "bossPosX",
+      "Name": "首领坐标X",
+      "Description": "相对于下方 boss 地图的 X 位置。用于在入侵点自动生成时找到最近的开放 boss。"
+    },
+    {
+      "Field": "bossPosY",
+      "Name": "首领坐标Y",
+      "Description": "相对于下方 boss 地图的 boss Y 位置。用于在入侵点自动生成时找到最近的开放 boss。"
+    },
+    {
+      "Field": "bossPosZ",
+      "Name": "首领坐标Z",
+      "Description": "相对于下方 boss 地图的 boss Z 位置。用于在入侵点自动生成时找到最近的开放 boss。"
+    },
+    {
+      "Field": "bossMapAreaNo",
+      "Name": "首领地图 - 区域",
+      "Description": "首领位置相对于地图的第一个编号（mXX_00_00_00）。"
+    },
+    {
+      "Field": "bossMapBlockNo",
+      "Name": "首领地图 - 块",
+      "Description": "首领位置相对于地图的第二个数字（m00_XX_00_00；开放世界地图的网格X）。"
+    },
+    {
+      "Field": "bossMapMapNo",
+      "Name": "首领地图 - 地区",
+      "Description": "地图的第三个数字表示首领位置相对于的位置（m00_00_XX_00；开放世界地图的Z轴坐标）。第四个数字始终为00。"
+    },
+    {
+      "Field": "reserve",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

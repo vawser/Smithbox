@@ -1,5 +1,6 @@
 ﻿using Andre.Formats;
 using StudioCore.Application;
+using StudioCore.Editors.Common;
 using StudioCore.Utilities;
 using System;
 using System.Collections.Generic;
@@ -72,74 +73,42 @@ public static class RowNameHelper
     {
         await Task.Yield();
 
-        var sourceDirectory = filepath;
-        var folder = @$"{AppContext.BaseDirectory}/Assets/PARAM/{ProjectUtils.GetGameDirectory(project)}";
-
-        sourceDirectory = Path.Combine(folder, "Param Row Names", language);
+        RowNameStore store = new RowNameStore();
+        store.Params = new();
 
         if (language == "External")
         {
             // For user-explicit imports
-            if (filepath != "")
+            if (!Directory.Exists(filepath))
             {
-                sourceDirectory = filepath;
+                Smithbox.LogError(typeof(RowNameHelper), LOC.Get("PARAM_RowNames_Failed_To_Find_Row_Name_Dir", filepath));
+                return false;
             }
-        }
 
-        if (!Directory.Exists(sourceDirectory))
-        {
-            Smithbox.LogError(typeof(RowNameHelper), LOC.Get("PARAM_RowNames_Failed_To_Find_Row_Name_Dir", sourceDirectory));
-            return false;
-        }
-
-        RowNameStore store = new RowNameStore();
-        store.Params = new();
-
-        if (targetParam != "")
-        {
-            var sourceFile = Path.Combine(sourceDirectory, $"{targetParam}.json");
-
-            if (File.Exists(sourceFile))
-            {
-                try
-                {
-                    var filestring = await File.ReadAllTextAsync(sourceFile);
-
-                    RowNameParam item = JsonSerializer.Deserialize(filestring, ParamEditorJsonSerializerContext.Default.RowNameParam);
-
-                    if (item != null)
-                    {
-                        store.Params.Add(item);
-                    }
-                }
-                catch (Exception e)
-                {
-                    Smithbox.LogError(typeof(RowNameHelper), 
-                        LOC.Get("PARAM_RowNames_Failed_to_Load_Row_Name_Import", sourceFile), e);
-                }
-            }
+            await ReadRowNameDirectory(filepath, store, targetParam);
         }
         else
         {
-            foreach (var file in Directory.EnumerateFiles(sourceDirectory))
+            var resolver = LocalizedAssets.CreateForProjectPath(project.Descriptor.ProjectPath);
+            var game = ProjectUtils.GetGameDirectory(project.Descriptor.ProjectType);
+            var current = $"PARAM/{game}/Param Row Names/{language}";
+            var english = $"PARAM/{game}/Param Row Names/{LocalizedAssetResolver.EnglishFolder}";
+            var directories = resolver.GetCandidates(current, current, english, english);
+
+            // Low priority first: base English → project English → base language → project language
+            var existing = LocalizedAssetResolver.MergeOrder(directories)
+                .Where(c => Directory.Exists(c.Path))
+                .ToList();
+
+            if (existing.Count == 0)
             {
-                try
-                {
-                    var filestring = await File.ReadAllTextAsync(file);
-
-                    RowNameParam item = JsonSerializer.Deserialize(filestring, ParamEditorJsonSerializerContext.Default.RowNameParam);
-
-                    if (item != null)
-                    {
-                        store.Params.Add(item);
-                    }
-                }
-                catch (Exception e)
-                {
-                    Smithbox.LogError(typeof(RowNameHelper), 
-                        LOC.Get("PARAM_RowNames_Failed_to_Load_Row_Name_Import", file), e);
-                }
+                Smithbox.LogError(typeof(RowNameHelper),
+                    LOC.Get("PARAM_RowNames_Failed_To_Find_Row_Name_Dir", Path.Combine(AppContext.BaseDirectory, "Assets", current)));
+                return false;
             }
+
+            foreach (var directory in existing)
+                await ReadRowNameDirectory(directory.Path, store, targetParam);
         }
 
         if (store == null)
@@ -165,6 +134,50 @@ public static class RowNameHelper
         }
 
         return true;
+    }
+
+    private static async Task ReadRowNameDirectory(string sourceDirectory, RowNameStore store, string targetParam)
+    {
+        if (targetParam != "")
+        {
+            var sourceFile = Path.Combine(sourceDirectory, $"{targetParam}.json");
+
+            if (File.Exists(sourceFile))
+            {
+                try
+                {
+                    var filestring = await File.ReadAllTextAsync(sourceFile);
+                    var item = JsonSerializer.Deserialize(filestring, ParamEditorJsonSerializerContext.Default.RowNameParam);
+
+                    if (item != null)
+                        LocalizedDataMerge.MergeRowNameParams(store.Params, new[] { item });
+                }
+                catch (Exception e)
+                {
+                    Smithbox.LogError(typeof(RowNameHelper),
+                        LOC.Get("PARAM_RowNames_Failed_to_Load_Row_Name_Import", sourceFile), e);
+                }
+            }
+
+            return;
+        }
+
+        foreach (var file in Directory.EnumerateFiles(sourceDirectory, "*.json"))
+        {
+            try
+            {
+                var filestring = await File.ReadAllTextAsync(file);
+                var item = JsonSerializer.Deserialize(filestring, ParamEditorJsonSerializerContext.Default.RowNameParam);
+
+                if (item != null)
+                    LocalizedDataMerge.MergeRowNameParams(store.Params, new[] { item });
+            }
+            catch (Exception e)
+            {
+                Smithbox.LogError(typeof(RowNameHelper),
+                    LOC.Get("PARAM_RowNames_Failed_to_Load_Row_Name_Import", file), e);
+            }
+        }
     }
 
     private static void SetParamNames(Param param, RowNameParam rowNames, bool markDirty = true)

@@ -1,0 +1,108 @@
+{
+  "Param": "WORLD_MAP_LEGACY_CONV_PARAM_ST",
+  "Type": "WORLD_MAP_LEGACY_CONV_PARAM_ST",
+  "Name": "WORLD_MAP_LEGACY_CONV_PARAM_ST",
+  "Description": "将那些不是主世界的地图（如旧式地下城、地窖、地下地图）放置在世界地图上。每个基础点行通过匹配的点将源地图与目标地图连接起来；在绘制之前，源地图中的位置会被移动（目标点减去源点），这样地图标记（如恩惠）和地名就能位于正确的位置。链接是双向的，如果目标不是主世界地图（例如区域50-88，如m60/m61），则通过该地图自身的链接进行连接，因此旧式地图可以相互链接。此操作在世界地图设置时执行。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "在网络测试构建中遗漏了行。游戏中似乎未使用（原版在大多数行上设置为未使用，这些行正常工作）。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "srcAreaNo",
+      "Name": "源地图区域",
+      "Description": "AA部分源地图mAA_BB_CC_00：位置已转换的地图。"
+    },
+    {
+      "Field": "srcGridXNo",
+      "Name": "源地图块X",
+      "Description": "BB是源地图的一部分mAA_BB_CC_00。"
+    },
+    {
+      "Field": "srcGridZNo",
+      "Name": "源地图块Z",
+      "Description": "源地图的CC部分mAA_BB_CC_00。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "srcPosX",
+      "Name": "源地图坐标：X",
+      "Description": "匹配点的X值，以源地图坐标表示。转换偏移量为目标X减去此值。"
+    },
+    {
+      "Field": "srcPosY",
+      "Name": "源地图坐标：Y",
+      "Description": "匹配点的Y（高度），以源地图坐标表示。已带入偏移量，但由于世界地图是自上而下的，因此没有可见效果。"
+    },
+    {
+      "Field": "srcPosZ",
+      "Name": "源地图坐标：Z",
+      "Description": "匹配点的Z坐标，以源地图坐标表示。转换偏移量为目标Z坐标减去此值。"
+    },
+    {
+      "Field": "dstAreaNo",
+      "Name": "目的地地图区域",
+      "Description": "AA是目的地地图的一部分，mAA_BB_CC_00。50–88（例如，在Lands Between为60，在Land of Shadow为61）是一个主世界地块；任何其他地图必须自身有一个基础点行，然后才能到达主世界地块。"
+    },
+    {
+      "Field": "dstGridXNo",
+      "Name": "目的地地图块X",
+      "Description": "BB是目的地地图的一部分。mAA_BB_CC_00。"
+    },
+    {
+      "Field": "dstGridZNo",
+      "Name": "目的地地图块Z",
+      "Description": "目的地地图的CC部分 mAA_BB_CC_00。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "dstPosX",
+      "Name": "目的地地图坐标：X",
+      "Description": "在目标地图坐标中相同点的X。"
+    },
+    {
+      "Field": "dstPosY",
+      "Name": "目的地地图坐标：Y",
+      "Description": "同一点的高度，以目标地图坐标表示。对俯视地图没有可见影响。"
+    },
+    {
+      "Field": "dstPosZ",
+      "Name": "目的地地图坐标：Z",
+      "Description": "在目标地图坐标的同一点处。"
+    },
+    {
+      "Field": "isBasePoint",
+      "Name": "是基础点数吗？",
+      "Description": "仅基础点行被使用。地图保留到达世界地形的第一个链接（按行顺序直接链接，然后是链式链接）；同一地图之后的基础点行将被忽略。此设置关闭的行在游戏中将显示为未使用。"
+    },
+    {
+      "Field": "pad3",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "pad4",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

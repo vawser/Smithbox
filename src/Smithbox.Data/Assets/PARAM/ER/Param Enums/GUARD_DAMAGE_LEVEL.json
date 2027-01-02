@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "GUARD_DAMAGE_LEVEL"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "GUARD_DAMAGE_LEVEL"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Light"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "轻"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Medium"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "中"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Heavy"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "厚重"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Shield"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "盾牌"
         }
       ]
     }

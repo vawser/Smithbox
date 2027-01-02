@@ -52,7 +52,8 @@ public class SystemPrefs
                             if (ImGui.Selectable(displayName))
                             {
                                 Startup.Current.Program_Language = entry.Name;
-                                LOC.Load(); // Refresh the localization
+                                LocalizedAssets.OnLanguageChanged(); // Refresh the localization and caches
+                                SyncAnnotationLanguages(entry.Name);
                             }
                         }
                         ImGui.EndCombo();
@@ -60,6 +61,44 @@ public class SystemPrefs
                 }
             }
         };
+    }
+
+    /// <summary>
+    /// When the user picks a program language in the preferences, also select the matching annotation
+    /// language for PARAM/TAE and GPARAM when that language is registered. Users can still override
+    /// each annotation language independently in its editor's preferences.
+    /// </summary>
+    private static void SyncAnnotationLanguages(string programLanguage)
+    {
+        if (string.IsNullOrWhiteSpace(programLanguage))
+            return;
+
+        var handler = Smithbox.Orchestrator?.SelectedProject?.Handler;
+        if (handler == null)
+            return;
+
+        var changed = false;
+
+        var paramLanguages = handler.ParamData?.ParamAnnotationLanguages?.Languages;
+        if (paramLanguages != null &&
+            paramLanguages.Any(e => string.Equals(e.Name, programLanguage, StringComparison.OrdinalIgnoreCase)) &&
+            !string.Equals(CFG.Current.ParamEditor.ParamEditor_Annotation_Language, programLanguage, StringComparison.OrdinalIgnoreCase))
+        {
+            CFG.Current.ParamEditor.ParamEditor_Annotation_Language = programLanguage;
+            changed = true;
+        }
+
+        var gparamLanguages = handler.GparamData?.GparamAnnotationLanguages?.Languages;
+        if (gparamLanguages != null &&
+            gparamLanguages.Any(e => string.Equals(e.Name, programLanguage, StringComparison.OrdinalIgnoreCase)) &&
+            !string.Equals(CFG.Current.GparamEditor.GparamEditor_Annotation_Language, programLanguage, StringComparison.OrdinalIgnoreCase))
+        {
+            CFG.Current.GparamEditor.GparamEditor_Annotation_Language = programLanguage;
+            changed = true;
+        }
+
+        if (changed)
+            LocalizedAssets.OnAnnotationLanguageChanged();
     }
 
     public static PreferenceItem System_Ignore_Read_Asserts()

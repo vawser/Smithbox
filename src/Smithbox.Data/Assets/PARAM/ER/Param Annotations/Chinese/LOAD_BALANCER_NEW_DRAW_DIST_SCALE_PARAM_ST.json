@@ -1,0 +1,63 @@
+{
+  "Param": "LOAD_BALANCER_NEW_DRAW_DIST_SCALE_PARAM_ST",
+  "Type": "LOAD_BALANCER_NEW_DRAW_DIST_SCALE_PARAM_ST",
+  "Name": "LOAD_BALANCER_NEW_DRAW_DIST_SCALE_PARAM_ST",
+  "Description": "绘制距离和阴影距离的比例会根据负载级别进行调整，该级别由PartsDrawParam的Load Balancer比例ID决定（第0–47行；较高的ID或缺失的行表示1）。在级别开始以下，比例为比例开始；从级别开始到级别结束，比例线性变化到比例结束；从级别结束向上，也是比例结束。比例的调整会在0.5秒以上进行平滑过渡。负载级别（0–20）是游戏自身的绘制距离负载级别，当帧率保持较低时自动提高；这不是LoadBalancerParam级别。仅在PC上读取LoadBalancerNewDrawDistScaleParam_win64；控制台版本（_ps4, _ps5, _xb1, _xb1x, _xss, _xsx）不使用。",
+  "Fields": [
+    {
+      "Field": "DrawDist_LvBegin",
+      "Name": "绘制距离 - 起始等级",
+      "Description": "加载等级（0–20），其中绘制距离比例从比例起始点向比例终点移动。21表示从未移动（比例保持为比例起始点）。原版：以缩放行数为1，其他情况为21。"
+    },
+    {
+      "Field": "DrawDist_LvEnd",
+      "Name": "绘制距离 - 关卡结束",
+      "Description": "加载关卡时，绘制距离比例达到最大比例并保持在该位置。如果等于起始关卡，该比例将在该关卡时跳至最大比例。原版：20。"
+    },
+    {
+      "Field": "reserve0",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "DrawDist_ScaleBegin",
+      "Name": "绘制距离 - 起始缩放比例",
+      "Description": "在加载级别低于起始级别时，PartsDrawParam的绘制距离倍数为1。原版：1。"
+    },
+    {
+      "Field": "DrawDist_ScaleEnd",
+      "Name": "绘制距离 - 缩放结束",
+      "Description": "在等级结束及以上时，PartsDrawParam的绘制距离乘数。原版：0.25–1。"
+    },
+    {
+      "Field": "ShadwDrawDist_LvBegin",
+      "Name": "阴影绘制距离 - 起始等级",
+      "Description": "加载等级（0–20），其中阴影绘制距离比例从比例起点向比例终点变化。21表示从未变化。原版：以缩放行数为1，其他情况为21。"
+    },
+    {
+      "Field": "ShadwDrawDist_LvEnd",
+      "Name": "阴影绘制距离 - 关卡结束",
+      "Description": "加载关卡时，阴影绘制距离比例达到最大比例并保持在该位置。如果等于起始关卡，该比例将在该关卡时跳至最大比例。原版：20。"
+    },
+    {
+      "Field": "reserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "ShadwDrawDist_ScaleBegin",
+      "Name": "阴影绘制距离 - 起始比例",
+      "Description": "在加载级别低于起始级别时，PartsDrawParam的阴影绘制距离倍数为1。原版：1。"
+    },
+    {
+      "Field": "ShadwDrawDist_ScaleEnd",
+      "Name": "阴影绘制距离 - 缩放结束",
+      "Description": "在等级结束及以上时，PartsDrawParam的阴影绘制距离倍数为0.25–1。"
+    },
+    {
+      "Field": "reserve2",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

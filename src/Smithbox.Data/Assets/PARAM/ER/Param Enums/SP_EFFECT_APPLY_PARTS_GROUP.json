@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "Apply Parts Group"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "应用零件组"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "All Parts"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "所有部件"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "No restriction: the effect's defensive fields apply to hits on any body part."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无限制：该效果的保护领域适用于任何身体部位的攻击。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Part Group 6"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "第6部分组"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Only the effect's defensive fields (damage cut rates, poise damage cut, SA receive damage rate, damage correct rates) only count for hits on body parts of group 6. Vanilla: Highroad Guardian left hand, Land Octopus beak, Lake crayfish weak point."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "只有效果的防御字段（伤害削减率、韧性伤害削减、SA受到的伤害率、伤害修正率）适用于第六组身体部位的攻击。原版：公路守护者左手、陆地章鱼喙、湖小龙的弱点。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Part Group 7"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部件组 7"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Only the effect's defensive fields (damage cut rates, poise damage cut, SA receive damage rate, damage correct rates) only count for hits on body parts of group 7. Vanilla: Highroad Guardian right hand."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "只有效果的防御字段（伤害削减率、韧性伤害削减、SA受到的伤害率、伤害修正率）适用于第7组的身体部位。原版：公路守护者右手。"
         }
       ]
     },
@@ -58,12 +86,20 @@
         {
           "Language": "English",
           "Text": "Part Group 8"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "第8部分组"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Only the effect's defensive fields (damage cut rates, poise damage cut, SA receive damage rate, damage correct rates) only count for hits on body parts of group 8. Vanilla: Highroad Guardian left leg."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "只有效果的防御字段（伤害削减率、韧性伤害削减、SA受到的伤害率、伤害修正率）适用于第8组的身体部位。原版：高速公路守护者左腿。"
         }
       ]
     },
@@ -73,12 +109,20 @@
         {
           "Language": "English",
           "Text": "Part Group 9"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "第9部分组"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Only the effect's defensive fields (damage cut rates, poise damage cut, SA receive damage rate, damage correct rates) only count for hits on body parts of group 9. Vanilla: Highroad Guardian right leg."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "只有效果的防御字段（伤害削减率、韧性伤害削减、SA受到的伤害率、伤害修正率）适用于第9组的身体部位。原版：公路守护者右腿。"
         }
       ]
     }

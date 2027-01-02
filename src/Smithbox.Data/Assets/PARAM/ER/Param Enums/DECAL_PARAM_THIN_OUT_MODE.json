@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "DECAL_PARAM_THIN_OUT_MODE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "贴花参数稀疏模式"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Fade Out Old Decal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "淡出旧贴花"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "An existing nearby decal fades out over its own fade-out time."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "现有的附近贴纸会在其自身的褪色时间结束后逐渐消失。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Skip New Decal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "跳过新贴花"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The new decal is not placed."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "新的贴纸未被放置。"
         }
       ]
     }

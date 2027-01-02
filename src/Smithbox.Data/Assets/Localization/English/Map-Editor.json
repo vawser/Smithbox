@@ -565,6 +565,26 @@
       "Text": "No tile of the same size to load there: it doesn't exist, or is already loaded."
     },
     {
+      "Key": "MAP_List_Load_Map",
+      "Text": "Load Map"
+    },
+    {
+      "Key": "MAP_List_Load_Related_Maps",
+      "Text": "Load Related Maps"
+    },
+    {
+      "Key": "MAP_List_Copy_Map_ID",
+      "Text": "Copy Map ID"
+    },
+    {
+      "Key": "MAP_List_Copy_Map_Name",
+      "Text": "Copy Map Name"
+    },
+    {
+      "Key": "MAP_List_Add_To_Map_Filter",
+      "Text": "Add to Map Filter"
+    },
+    {
       "Key": "MAP_List_Load_Maps",
       "Text": "Load Maps ({0})"
     },

@@ -1,0 +1,68 @@
+{
+  "Param": "BEHAVIOR_PARAM_ST",
+  "Type": "BEHAVIOR_PARAM_ST",
+  "Name": "BEHAVIOR_PARAM_ST",
+  "Description": "动画的行为事件包含以下内容：它引发的攻击、子弹类型或启动的SpEffect效果，其精力、姿态及其他成本，以及适用于它的增益效果。玩家使用BehaviorParam_PC（带有AtkParam_Pc），其他角色则使用BehaviorParam（带有AtkParam_Npc）。行ID是从事件的行为判断ID中查得的：基础值乘以100,000,000加上变化值乘以1,000再加上判断ID（玩家行的基础值为1，NPC行为2；判断ID为1000或更高时，会提供其自身的基础数值）。玩家从武器的行为变化ID中获取变化值（拳击动作为110000无武器）；如果该行缺失，则向下取整到100的倍数尝试，然后为0。",
+  "Fields": [
+    {
+      "Field": "variationId",
+      "Name": "行为变体ID",
+      "Description": "记录行ID中变化部分的记账副本（武器或NPC的行为变化ID）。游戏不会读取它：只有行ID重要。原版行与其ID相匹配（ID = 基础值 × 100,000,000 + 此值 × 1,000 + 行为判断器ID）。"
+    },
+    {
+      "Field": "behaviorJudgeId",
+      "Name": "行为评判器ID",
+      "Description": "记录行ID最后三位数的记账副本：动画行为事件中输入的行为判断器ID。游戏不会读取它：只有行ID重要。"
+    },
+    {
+      "Field": "ezStateBehaviorType_old",
+      "Name": "行为表类型（旧版）",
+      "Description": "游戏中似乎未使用。原版：每个BehaviorParam_PC行为0，每个BehaviorParam行为1（有一行为3），这是留给玩家和NPC表的剩余标签。"
+    },
+    {
+      "Field": "refType",
+      "Name": "参考类型",
+      "Description": "哪些参考ID指向：0 攻击（BehaviorParam_PC的AtkParam_Pc，BehaviorParam_PC的AtkParam_Npc），1 子弹，2 SpEffect。攻击和子弹行为还会将类别传递给攻击。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "refId",
+      "Name": "参考ID",
+      "Description": "此行为使用的AtkParam、Bullet或SpEffectParam行，通过引用类型选择。-1：无。"
+    },
+    {
+      "Field": "consumeSA",
+      "Name": "姿态成本",
+      "Description": "当行为运行时，角色的姿态会丢失，其姿态值会取当前值。0：无。原版：只有一些骨架敌人的攻击（20）。"
+    },
+    {
+      "Field": "stamina",
+      "Name": "精力成本",
+      "Description": "当该行为运行时消耗的精力。乘以角色的SpEffect精力成本率、武器攻击的精力消耗率以及玩家不符合武器要求时的低属性惩罚率；结果向下取整。对于守卫行为，还将其作为固定金额加到阻挡时失去的精力上。原版：NPC行中为0；大多数玩家攻击为8-30。"
+    },
+    {
+      "Field": "consumeDurability",
+      "Name": "耐用性成本",
+      "Description": "当行为运行时，武器耐久度被消耗。如果这个值不为0且玩家的武器没有剩余的耐久度，则行为不会运行。每行的原版值：0。"
+    },
+    {
+      "Field": "category",
+      "Name": "类别",
+      "Description": "哪些增益和SpEffect攻击率变化适用于此行为的攻击和子弹（与 Goods和Magic SpEffect类别相同）。1号右手武器和2号左手武器仅受该手增益限制；12号主动武器受右手增益影响，而左手武器为双手武器时受左手增益影响；9号踢击受踢击增益影响；3号和4号魔法及咒语受魔法或咒语增益影响；0号、5-8号仅受无限制增益影响。原版：1/2/12号玩家武器攻击，6/7号NPC攻击。"
+    },
+    {
+      "Field": "heroPoint",
+      "Name": "英雄点数成本",
+      "Description": "传承成本（早期游戏中的“人类”）：当玩家的英雄点数低于此值时，该行为不会运行。原版：每行均为0；保持为0。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

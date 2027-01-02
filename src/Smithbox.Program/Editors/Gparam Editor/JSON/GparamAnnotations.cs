@@ -46,6 +46,8 @@ public class GparamAnnotationLanguages
 
 public class GparamAnnotationLanguageEntry
 {
+    /// <summary>Optional localization key used to display the language name in the preferences UI.</summary>
+    public string Key { get; set; }
     public string Name { get; set; }
     public string Folder { get; set; }
 }

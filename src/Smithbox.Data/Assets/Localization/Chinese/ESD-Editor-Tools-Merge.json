@@ -1,0 +1,584 @@
+{
+  "Entries": [
+    {
+      "Key": "ESD_Merge_Header",
+      "Text": "合并"
+    },
+    {
+      "Key": "ESD_Merge_Hint",
+      "Text": "将另一个模组的对话、角色和菜单脚本更改引入此项目，同时保留你的更改。将每个 ESD 与游戏副本比较：仅对方更改的内容会被采用，仅你更改的内容会保留；双方更改同一状态时，其命令和转换会合并。双方新增的状态分配各自编号。双方以不同方式更改的部分由你选择。应用可一步撤销。"
+    },
+    {
+      "Key": "ESD_Merge_From_File_Action",
+      "Text": "从文件合并..."
+    },
+    {
+      "Key": "ESD_Merge_From_File_Action_TT",
+      "Text": "将另一个模组的对话、角色或菜单绑定文件（或单独的.esd文件）合并到该项目的同名文件中，同时保留你的修改。系统会打开合并工具来分析文件，直到你应用修改之前，一切都不会改变。"
+    },
+    {
+      "Key": "ESD_Merge_Source_Header",
+      "Text": "目标项目"
+    },
+    {
+      "Key": "ESD_Merge_Source_Header_TT",
+      "Text": "合并的另一方来自何处。"
+    },
+    {
+      "Key": "ESD_Merge_Source_Project",
+      "Text": "项目"
+    },
+    {
+      "Key": "ESD_Merge_Source_Project_TT",
+      "Text": "同一游戏的另一个 Smithbox 项目。只读取其自身文件夹中的 ESD 文件。"
+    },
+    {
+      "Key": "ESD_Merge_Source_Folder",
+      "Text": "模组文件夹"
+    },
+    {
+      "Key": "ESD_Merge_Source_Folder_TT",
+      "Text": "模组的文件夹：存放脚本、字符集、菜单或状态信息的文件夹（或其中的一个文件夹）。每个ESD文件都会被合并到该项目的相同路径下。"
+    },
+    {
+      "Key": "ESD_Merge_Source_File",
+      "Text": "文件"
+    },
+    {
+      "Key": "ESD_Merge_Source_File_TT",
+      "Text": "一个对话、角色或菜单绑定文件，或者一个单独的.esd文件，都合并到了这个同名项目文件中。"
+    },
+    {
+      "Key": "ESD_Merge_Browse_Folder",
+      "Text": "选择文件夹"
+    },
+    {
+      "Key": "ESD_Merge_Browse_Folder_TT",
+      "Text": "选择模组文件夹。"
+    },
+    {
+      "Key": "ESD_Merge_Browse_File",
+      "Text": "选择文件"
+    },
+    {
+      "Key": "ESD_Merge_Browse_File_TT",
+      "Text": "选择绑定文件或 .esd 文件。"
+    },
+    {
+      "Key": "ESD_Merge_No_Path",
+      "Text": "（未选择）"
+    },
+    {
+      "Key": "ESD_Merge_No_Projects",
+      "Text": "该游戏未列出其他项目。请先在项目编辑器中添加一个。"
+    },
+    {
+      "Key": "ESD_Merge_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "ESD_Merge_Options_Header_TT",
+      "Text": "更改选项会清除分析结果；再次进行分析以查看其效果。"
+    },
+    {
+      "Key": "ESD_Merge_Conflict_Label",
+      "Text": "当你们两人改变了同一件事时，从以下开始："
+    },
+    {
+      "Key": "ESD_Merge_Conflict_Label_TT",
+      "Text": "每个冲突的初始选择。应用前仍可更改其中任何一项。"
+    },
+    {
+      "Key": "ESD_Merge_Conflict_Keep_Mine",
+      "Text": "我的"
+    },
+    {
+      "Key": "ESD_Merge_Conflict_Keep_Mine_TT",
+      "Text": "冲突初始采用你的版本。"
+    },
+    {
+      "Key": "ESD_Merge_Conflict_Take_Theirs",
+      "Text": "它们的"
+    },
+    {
+      "Key": "ESD_Merge_Conflict_Take_Theirs_TT",
+      "Text": "冲突初始采用对方版本。"
+    },
+    {
+      "Key": "ESD_Merge_Conflict_Ask_Each",
+      "Text": "逐个询问"
+    },
+    {
+      "Key": "ESD_Merge_Conflict_Ask_Each_TT",
+      "Text": "冲突开始未确定：应用选项保持关闭，直到您选择每一个。"
+    },
+    {
+      "Key": "ESD_Merge_Include_Removals",
+      "Text": "检查他们删除了什么"
+    },
+    {
+      "Key": "ESD_Merge_Include_Removals_TT",
+      "Text": "游戏中存在但对方文件中没有的状态机、状态和绑定文件内 ESD 会默认勾选，因此应用也会从你的文件中移除它们。你已更改的项目绝不默认勾选。你保留的内容仍指向的状态绝不会被移除。"
+    },
+    {
+      "Key": "ESD_Merge_Lists",
+      "Text": "合并内部状态"
+    },
+    {
+      "Key": "ESD_Merge_Lists_TT",
+      "Text": "当你们两人改变了相同的状态时，逐一合并其命令和转换（你们两人向一个NPC添加菜单选项时，可以无冲突地合并）。关闭：这样的状态就是冲突，无论是你的还是他们的整体状态。"
+    },
+    {
+      "Key": "ESD_Merge_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "ESD_Merge_Analyse",
+      "Text": "分析"
+    },
+    {
+      "Key": "ESD_Merge_Analyse_TT",
+      "Text": "将对方与此项目的文件及游戏文件进行比较。目前不会更改任何内容。"
+    },
+    {
+      "Key": "ESD_Merge_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "ESD_Merge_Apply_TT",
+      "Text": "进行标记后的更改后，所选的双方视为一个撤销步骤。在保存之前，没有任何内容被保存。"
+    },
+    {
+      "Key": "ESD_Merge_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "ESD_Merge_Clear_TT",
+      "Text": "放弃调查。"
+    },
+    {
+      "Key": "ESD_Merge_Analysing",
+      "Text": "正在分析..."
+    },
+    {
+      "Key": "ESD_Merge_Analysis_Failed",
+      "Text": "分析失败：{0}"
+    },
+    {
+      "Key": "ESD_Merge_Unresolved_Hint",
+      "Text": "{0} 冲突目前没有选择。请分别为它们选择“我的”或“他们的”以应用。"
+    },
+    {
+      "Key": "ESD_Merge_Undo_Hint",
+      "Text": "应用操作会作为一步记录在这个视图的撤销历史中。"
+    },
+    {
+      "Key": "ESD_Merge_Report_Applied",
+      "Text": "对{1}文件应用了{0}个更改。"
+    },
+    {
+      "Key": "ESD_Merge_Report_Added",
+      "Text": "已向项目添加 {0} 个文件。"
+    },
+    {
+      "Key": "ESD_Merge_Report_Stale",
+      "Text": "{0} 已跳过：自分析以来已更改（悬停查看列表）。"
+    },
+    {
+      "Key": "ESD_Merge_Report_Failed",
+      "Text": "{0} 保留了你的：无法进入（悬停查看原因）。"
+    },
+    {
+      "Key": "ESD_Merge_Report_Warnings",
+      "Text": "{0} 个警告（悬停查看列表）。"
+    },
+    {
+      "Key": "ESD_Merge_Report_Problems",
+      "Text": "{0} 个问题（悬停查看列表）。"
+    },
+    {
+      "Key": "ESD_Merge_More",
+      "Text": "...以及{0}更多"
+    },
+    {
+      "Key": "ESD_Merge_Applied",
+      "Text": "从{0}进行的ESD合并：{1}个更改应用于{2}文件；由于自分析以来已发生更改，{3}被跳过，{4}保留所作更改。"
+    },
+    {
+      "Key": "ESD_Merge_Stale",
+      "Text": "ESD合并：跳过，分析后更改：{0}"
+    },
+    {
+      "Key": "ESD_Merge_Failed",
+      "Text": "ESD 合并：保留当前版本：{0}"
+    },
+    {
+      "Key": "ESD_Merge_Warning",
+      "Text": "ESD合并：{0}"
+    },
+    {
+      "Key": "ESD_Merge_File_Added",
+      "Text": "ESD合并：将{0}添加到项目中。"
+    },
+    {
+      "Key": "ESD_Merge_Plan_Header",
+      "Text": "审阅"
+    },
+    {
+      "Key": "ESD_Merge_Plan_Header_TT",
+      "Text": "逐文件显示应用后的结果。可勾选或取消勾选更改，并为每个冲突选择一方。"
+    },
+    {
+      "Key": "ESD_Merge_Plan_Summary",
+      "Text": "来自 {0}：有 {1} 个文件需要合并。{2} 已添加，{3} 已修改，{4} 已合并，{5} 有冲突，{6} 已被他们移除。{7} 文件没有新内容。"
+    },
+    {
+      "Key": "ESD_Merge_Plan_Empty",
+      "Text": "没有需要合并的文件：他们拥有的每个文件都与你的或游戏的相符。"
+    },
+    {
+      "Key": "ESD_Merge_Problems_Header",
+      "Text": "问题 ({0})"
+    },
+    {
+      "Key": "ESD_Merge_Problems_Header_TT",
+      "Text": "未纳入合并的文件或 ESD 及原因。"
+    },
+    {
+      "Key": "ESD_Merge_Unmatched",
+      "Text": "仅有的文件：{0}"
+    },
+    {
+      "Key": "ESD_Merge_Unmatched_TT",
+      "Text": "将此项目中的文件添加到游戏中，游戏中尚未包含这些文件。勾选它们，然后使用“添加文件”将文件复制到项目中，就像它们存在一样。"
+    },
+    {
+      "Key": "ESD_Merge_Add_Files",
+      "Text": "添加文件 ({0})"
+    },
+    {
+      "Key": "ESD_Merge_Add_Files_TT",
+      "Text": "将勾选的文件复制到此项目的文件夹。此操作无法撤销。"
+    },
+    {
+      "Key": "ESD_Merge_Add_Confirm_Title",
+      "Text": "添加文件"
+    },
+    {
+      "Key": "ESD_Merge_Add_Confirm_Text",
+      "Text": "将 {0} 个文件复制到该项目的文件夹中？这无法撤销。"
+    },
+    {
+      "Key": "ESD_Merge_Add_Confirm_Yes",
+      "Text": "添加"
+    },
+    {
+      "Key": "ESD_Merge_Add_Confirm_No",
+      "Text": "取消"
+    },
+    {
+      "Key": "ESD_Merge_Keep_All_Mine",
+      "Text": "全部保留我的版本"
+    },
+    {
+      "Key": "ESD_Merge_Keep_All_Mine_TT",
+      "Text": "所有冲突均选择当前版本。"
+    },
+    {
+      "Key": "ESD_Merge_Take_All_Theirs",
+      "Text": "夺取他们的所有东西"
+    },
+    {
+      "Key": "ESD_Merge_Take_All_Theirs_TT",
+      "Text": "为每次冲突选择它们的版本。你们两个在一个ID下添加的机器，通过这种方式永远不会获得新的ID：必须为每台机器单独选择。"
+    },
+    {
+      "Key": "ESD_Merge_Filter_TT",
+      "Text": "哪些更改了列表显示的内容。"
+    },
+    {
+      "Key": "ESD_Merge_Filter_All",
+      "Text": "全部"
+    },
+    {
+      "Key": "ESD_Merge_Filter_Added",
+      "Text": "已添加"
+    },
+    {
+      "Key": "ESD_Merge_Filter_Changed",
+      "Text": "已更改"
+    },
+    {
+      "Key": "ESD_Merge_Filter_Merged",
+      "Text": "合并"
+    },
+    {
+      "Key": "ESD_Merge_Filter_Conflicts",
+      "Text": "冲突"
+    },
+    {
+      "Key": "ESD_Merge_Filter_Unresolved",
+      "Text": "未决定"
+    },
+    {
+      "Key": "ESD_Merge_Filter_Removed",
+      "Text": "已被对方移除"
+    },
+    {
+      "Key": "ESD_Merge_Container_Row",
+      "Text": "{0}：添加了{1}，修改了{2}，合并了{3}，存在{4}冲突，移除了{5}"
+    },
+    {
+      "Key": "ESD_Merge_Select_Container",
+      "Text": "选择高于此版本的文件以查看其更改。"
+    },
+    {
+      "Key": "ESD_Merge_No_Items",
+      "Text": "没有变化符合过滤条件。"
+    },
+    {
+      "Key": "ESD_Merge_Column_Take",
+      "Text": "采用"
+    },
+    {
+      "Key": "ESD_Merge_Column_Entry",
+      "Text": "在哪里"
+    },
+    {
+      "Key": "ESD_Merge_Column_Kind",
+      "Text": "更改"
+    },
+    {
+      "Key": "ESD_Merge_Column_Notes",
+      "Text": "备注"
+    },
+    {
+      "Key": "ESD_Merge_Column_Vanilla",
+      "Text": "游戏"
+    },
+    {
+      "Key": "ESD_Merge_Column_Mine",
+      "Text": "我的"
+    },
+    {
+      "Key": "ESD_Merge_Column_Theirs",
+      "Text": "它们的"
+    },
+    {
+      "Key": "ESD_Merge_Choice_Mine",
+      "Text": "我的"
+    },
+    {
+      "Key": "ESD_Merge_Choice_Mine_TT",
+      "Text": "保留当前版本。"
+    },
+    {
+      "Key": "ESD_Merge_Choice_Theirs",
+      "Text": "它们的"
+    },
+    {
+      "Key": "ESD_Merge_Choice_Theirs_TT",
+      "Text": "采用他们的版本而不是你的。"
+    },
+    {
+      "Key": "ESD_Merge_Choice_New_ID",
+      "Text": "新 ID"
+    },
+    {
+      "Key": "ESD_Merge_Choice_New_ID_TT",
+      "Text": "保留当前状态机，并以新 ID 添加对方的状态机。仅适用于 ID 为 1000 及以上、且对方文件中没有任何内容调用的状态机；文件外引用旧 ID 的内容仍会指向当前状态机。"
+    },
+    {
+      "Key": "ESD_Merge_New_ID_TT",
+      "Text": "该机器在下面使用的ID。当你离开该字段时应用；当其他机器拥有该ID时则拒绝。"
+    },
+    {
+      "Key": "ESD_Merge_New_ID_Refused",
+      "Text": "{0} 无法用于 {1}：它已被占用或不是有效的机器ID（1000 或以上）。"
+    },
+    {
+      "Key": "ESD_Merge_Fix_Slots",
+      "Text": "修复插槽"
+    },
+    {
+      "Key": "ESD_Merge_Fix_Slots_TT",
+      "Text": "双方在同一对话列表槽位放置了菜单项。将对方的菜单项移到空闲槽位，并一并移动此状态中对该槽位结果的检查。当前版本保持不变。"
+    },
+    {
+      "Key": "ESD_Merge_Removed_Mine_Changed_TT",
+      "Text": "此内容已修改，因此它没有标记：删除它将丢失您的更改。"
+    },
+    {
+      "Key": "ESD_Merge_Needed_Unticked_TT",
+      "Text": "其他被取用的内容会归属于或调用这个。如果不包含它，那么那个就会指向无物。"
+    },
+    {
+      "Key": "ESD_Merge_Entry_Esd",
+      "Text": "ESD {0}"
+    },
+    {
+      "Key": "ESD_Merge_Entry_Properties",
+      "Text": "{0}：文件属性"
+    },
+    {
+      "Key": "ESD_Merge_Entry_Machine",
+      "Text": "{0}：机器{1}"
+    },
+    {
+      "Key": "ESD_Merge_Entry_State",
+      "Text": "{0}：机器{1}，状态{2}"
+    },
+    {
+      "Key": "ESD_Merge_Entry_Lists",
+      "Text": "{0}：机器{1}，状态{2}，部件{3}"
+    },
+    {
+      "Key": "ESD_Merge_Entry_TT",
+      "Text": "{0}\n单击在编辑器中显示，并在下方比较双方。"
+    },
+    {
+      "Key": "ESD_Merge_Kind_Added",
+      "Text": "已添加"
+    },
+    {
+      "Key": "ESD_Merge_Kind_Changed",
+      "Text": "已更改"
+    },
+    {
+      "Key": "ESD_Merge_Kind_Merged",
+      "Text": "合并"
+    },
+    {
+      "Key": "ESD_Merge_Kind_Conflict",
+      "Text": "冲突"
+    },
+    {
+      "Key": "ESD_Merge_Kind_RemovedByThem",
+      "Text": "已被对方移除"
+    },
+    {
+      "Key": "ESD_Merge_Reason_Both_Changed",
+      "Text": "你们两人修改的方式不同。"
+    },
+    {
+      "Key": "ESD_Merge_Reason_Both_Added",
+      "Text": "你们两个在同一个ID下添加了这个，但方式不同。"
+    },
+    {
+      "Key": "ESD_Merge_Reason_Deleted_Changed",
+      "Text": "你删除了此项，而对方修改了它。"
+    },
+    {
+      "Key": "ESD_Merge_Reason_Adds_Problem",
+      "Text": "逐部分合并此状态会留下双方都没有的问题（例如转变为你已删除的状态），因此它是你的还是他们的，取决于整体情况。"
+    },
+    {
+      "Key": "ESD_Merge_Note_Hunk",
+      "Text": "部分 {0} 的 {1} ({2})"
+    },
+    {
+      "Key": "ESD_Merge_Note_Renumbered",
+      "Text": "作为 {0} 进入（你们两个都添加了这个数字）"
+    },
+    {
+      "Key": "ESD_Merge_Note_Needs",
+      "Text": "需要 {0}"
+    },
+    {
+      "Key": "ESD_Merge_Note_Needed_By",
+      "Text": "由 {0} 需要"
+    },
+    {
+      "Key": "ESD_Merge_Note_No_Free_ID",
+      "Text": "无免费ID"
+    },
+    {
+      "Key": "ESD_Merge_Note_Warning",
+      "Text": "警告：{0}"
+    },
+    {
+      "Key": "ESD_Merge_Detail_Header",
+      "Text": "{0}"
+    },
+    {
+      "Key": "ESD_Merge_Detail_Header_TT",
+      "Text": "游戏、你的版本和他们的版本并排对比。A+标记了游戏版本没有的线条。"
+    },
+    {
+      "Key": "ESD_Merge_Absent",
+      "Text": "（不在那里）"
+    },
+    {
+      "Key": "ESD_Merge_State_Line",
+      "Text": "状态 {0}"
+    },
+    {
+      "Key": "ESD_Merge_List_Entry",
+      "Text": "进入时"
+    },
+    {
+      "Key": "ESD_Merge_List_While",
+      "Text": "while"
+    },
+    {
+      "Key": "ESD_Merge_List_Exit",
+      "Text": "退出时"
+    },
+    {
+      "Key": "ESD_Merge_Result_Header",
+      "Text": "结果"
+    },
+    {
+      "Key": "ESD_Merge_Result_Header_TT",
+      "Text": "根据当前选择的情况，状态将会如何。"
+    },
+    {
+      "Key": "ESD_Merge_Problem_Read_Failed",
+      "Text": "{0}：无法读取。{1}"
+    },
+    {
+      "Key": "ESD_Merge_Problem_Mine_Missing",
+      "Text": "{0}：你删除了这个ESD，而他们仍然拥有它，所以它被遗忘了。"
+    },
+    {
+      "Key": "ESD_Merge_Problem_Format_Mismatch",
+      "Text": "{0}：他们的文件格式不同（{1}），因此被排除在外。"
+    },
+    {
+      "Key": "ESD_Merge_Problem_Vanilla_Unreadable",
+      "Text": "{0}：游戏的副本无法读取，因此仅与你的进行比较（表明你们两者存在差异即为冲突）。{1}"
+    },
+    {
+      "Key": "ESD_Merge_Problem_No_Files",
+      "Text": "{0}：未找到 ESD 文件（script、chr、menu 或 ezstate）。"
+    },
+    {
+      "Key": "ESD_Merge_Problem_Not_Found",
+      "Text": "{0}：该文件不存在。"
+    },
+    {
+      "Key": "ESD_Merge_Problem_Not_Esd",
+      "Text": "{0}：不是对话、角色或菜单绑定器，也不是.esd文件。"
+    },
+    {
+      "Key": "ESD_Merge_Problem_Other_Game",
+      "Text": "{0}：那个项目是用于另一款游戏({1})的。"
+    },
+    {
+      "Key": "ESD_Merge_Problem_Project_Not_Loaded",
+      "Text": "{0}：无法加载项目。"
+    },
+    {
+      "Key": "ESD_Merge_Problem_No_Project_Folder",
+      "Text": "{0}：没有项目文件夹可供读取或写入。{1}"
+    },
+    {
+      "Key": "ESD_Merge_Problem_Exists",
+      "Text": "{0}：此项目或游戏中已经存在该文件，因此未被添加。"
+    },
+    {
+      "Key": "ESD_Merge_Problem_Write_Failed",
+      "Text": "{0}：无法写入。{1}"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_PasteMenu_",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_PasteMenu_Checkbox_Select_New_Rows",
+      "Text": "粘贴后选择新行"
+    },
+    {
+      "Key": "PARAM_PasteMenu_Checkbox_Paste_After_Selection",
+      "Text": "在选中项后粘贴"
+    },
+    {
+      "Key": "PARAM_PasteMenu_Row_Title",
+      "Text": "行"
+    },
+    {
+      "Key": "PARAM_PasteMenu_Offset_Title",
+      "Text": "偏移"
+    },
+    {
+      "Key": "PARAM_PasteMenu_No_Selection_Exists",
+      "Text": "未选择任何内容。"
+    },
+    {
+      "Key": "PARAM_PasteMenu_Action_Submit",
+      "Text": "提交"
+    },
+    {
+      "Key": "PARAM_PasteMenu_Clipboard_Empty",
+      "Text": "没有行被复制。"
+    },
+    {
+      "Key": "PARAM_PasteMenu_Target",
+      "Text": "将 {0} 行粘贴到 {1} 中"
+    },
+    {
+      "Key": "PARAM_PasteMenu_Different_Param",
+      "Text": "这些行是从{0}复制的，但是选择了{1}。行只能粘贴到它们复制的来源中。"
+    },
+    {
+      "Key": "PARAM_PasteMenu_Action_Go_To_Param",
+      "Text": "转到 {0}"
+    },
+    {
+      "Key": "PARAM_PasteMenu_Invalid_Number",
+      "Text": "“行”和“偏移”必须为整数。"
+    },
+    {
+      "Key": "PARAM_PasteMenu_ID_Out_Of_Range",
+      "Text": "生成的行ID将超出有效的ID范围。"
+    },
+    {
+      "Key": "PARAM_PasteMenu_Resulting_ID",
+      "Text": "新行ID：{0}（如果已被占用，则使用下一个空闲ID）"
+    },
+    {
+      "Key": "PARAM_PasteMenu_Resulting_IDs",
+      "Text": "新行ID：{0} 到 {1}（已使用的ID将移动到下一个空闲ID）"
+    },
+    {
+      "Key": "PARAM_StatisticsMenu_Occurences",
+      "Text": "{0} 的出现次数"
+    },
+    {
+      "Key": "PARAM_StatisticsMenu_Action_Sort_Value",
+      "Text": "排序（值）"
+    },
+    {
+      "Key": "PARAM_StatisticsMenu_Action_Sort_Count",
+      "Text": "排序（计数）"
+    },
+    {
+      "Key": "PARAM_StatisticsMenu_Times",
+      "Text": " 次"
+    },
+    {
+      "Key": "PARAM_StatisticsMenu_Failed",
+      "Text": "统计弹窗按钮执行失败。"
+    },
+    {
+      "Key": "PARAM_StatisticsMenu_Value_Count",
+      "Text": "值"
+    },
+    {
+      "Key": "PARAM_StatisticsMenu_Count",
+      "Text": "   计数"
+    }
+  ]
+}

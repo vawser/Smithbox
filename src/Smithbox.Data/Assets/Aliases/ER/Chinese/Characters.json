@@ -1,0 +1,3297 @@
+[
+  {
+    "ID": "c0000",
+    "Name": "玩家",
+    "Tags": [
+      "player",
+      "human",
+      "character_placeholder"
+    ]
+  },
+  {
+    "ID": "c0100",
+    "Name": "Dummy",
+    "Tags": [
+      "interactable_placeholder"
+    ]
+  },
+  {
+    "ID": "c1000",
+    "Name": "Dummy",
+    "Tags": [
+      "interactable_placeholder"
+    ]
+  },
+  {
+    "ID": "c2010",
+    "Name": "布莱泽",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2030",
+    "Name": "蕾娜菈",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2031",
+    "Name": "蕾娜菈",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2040",
+    "Name": "少年学者",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2041",
+    "Name": "腐败幼虫",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2050",
+    "Name": "魔女菈妮",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2051",
+    "Name": "魔女菈妮",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2060",
+    "Name": "双指",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2070",
+    "Name": "三指",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2100",
+    "Name": "黑刀刺客",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2110",
+    "Name": "野兽祭司",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2120",
+    "Name": "“米凯拉的锋刃”玛莲妮亚",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2130",
+    "Name": "蒙葛特",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c2131",
+    "Name": "蒙葛特（已死亡）",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2140",
+    "Name": "恶兆之子",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2150",
+    "Name": "闪电球（希芙拉河）",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2160",
+    "Name": "解指老妪",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2170",
+    "Name": "解指老妪",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2180",
+    "Name": "梅琳娜",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2190",
+    "Name": "拉达冈",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c2191",
+    "Name": "拉达冈（被钉死在十字架上）",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2200",
+    "Name": "艾尔登之兽",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c2270",
+    "Name": "巨型螃蟹",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2271",
+    "Name": "螃蟹",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2272",
+    "Name": "巨型黑螃蟹",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2273",
+    "Name": "黑色螃蟹",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2274",
+    "Name": "巨型白金之子螃蟹",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2275",
+    "Name": "白金之子螃蟹",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2276",
+    "Name": "巨型死亡螃蟹",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2277",
+    "Name": "死亡螃蟹",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c2500",
+    "Name": "熔炉骑士",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3000",
+    "Name": "流刑士兵",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3010",
+    "Name": "失乡骑士",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3020",
+    "Name": "流刑士兵（大型）",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3050",
+    "Name": "老将尼奥/奥尼尔",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c3060",
+    "Name": "巨型骷髅",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3061",
+    "Name": "巨型野兽骨架",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3070",
+    "Name": "多明努拉庆典者",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3080",
+    "Name": "小恶魔",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3100",
+    "Name": "铃珠猎人 / “铁棘”艾隆梅尔",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c3150",
+    "Name": "黑夜骑兵",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3160",
+    "Name": "葬礼骏马",
+    "Tags": [
+      "creature",
+      "horse"
+    ]
+  },
+  {
+    "ID": "c3170",
+    "Name": "白金之子弓箭手",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3171",
+    "Name": "“庞大妹妹”菲莉亚",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3180",
+    "Name": "白金之子弓箭手的狼",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3181",
+    "Name": "拉达冈的红狼",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c3200",
+    "Name": "流浪民族的商人",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3201",
+    "Name": "发狂的游牧民",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3202",
+    "Name": "流浪民族的商人",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3210",
+    "Name": "流浪民族商人的驴",
+    "Tags": [
+      "creature",
+      "horse"
+    ]
+  },
+  {
+    "ID": "c3250",
+    "Name": "龙装大树守卫",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c3251",
+    "Name": "大树守卫",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c3252",
+    "Name": "洛雷塔",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c3300",
+    "Name": "诺克斯剑士/修士/黑夜女巫",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c3320",
+    "Name": "银色泪滴",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3330",
+    "Name": "巨型银色泪滴",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3350",
+    "Name": "结晶人",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c3360",
+    "Name": "祖灵之民",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3361",
+    "Name": "腐败祖灵之民",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3370",
+    "Name": "祖灵之民萨满（希芙拉河）",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3371",
+    "Name": "腐败祖灵之民萨满",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3400",
+    "Name": "守墓斗士",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3450",
+    "Name": "混种",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3451",
+    "Name": "片鳞混种",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3460",
+    "Name": "狮子混种",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c3470",
+    "Name": "白金之子",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3471",
+    "Name": "大型白金之子",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3500",
+    "Name": "骷髅民兵/土匪/骑士/守墓人",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3510",
+    "Name": "地下墓地骷髅",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3550",
+    "Name": "鲜血贵族",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3560",
+    "Name": "神皮使徒",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3570",
+    "Name": "神皮贵族",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3600",
+    "Name": "白王",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3610",
+    "Name": "神谕众使者",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3620",
+    "Name": "神谕使者（大型）",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3630",
+    "Name": "神谕使者（巨型）",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3650",
+    "Name": "黄金树守护者",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3660",
+    "Name": "居民",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3661",
+    "Name": "腐烂长生者",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3662",
+    "Name": "腐烂长生者（大型）",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3664",
+    "Name": "墓地影子",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3665",
+    "Name": "葛托克",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3666",
+    "Name": "金面具",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3670",
+    "Name": "年长白金之子",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3700",
+    "Name": "堕落调香师",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3701",
+    "Name": "调香师",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3702",
+    "Name": "辉石魔法师",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3703",
+    "Name": "随从",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3704",
+    "Name": "战场魔法师",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3710",
+    "Name": "阿祖尔",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3720",
+    "Name": "卢萨特",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3730",
+    "Name": "魔法师球",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3750",
+    "Name": "泥人",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3800",
+    "Name": "玛莲妮亚的尊腐骑士",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3810",
+    "Name": "腐败眷属",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3850",
+    "Name": "人偶士兵",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3860",
+    "Name": "鸟身人偶士兵",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3900",
+    "Name": "火焰习武修士",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3901",
+    "Name": "黑焰习武修士",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3910",
+    "Name": "火之主教",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3950",
+    "Name": "蛇人",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c3970",
+    "Name": "亚兹拉的兽人",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4000",
+    "Name": "幽魂追随者",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4020",
+    "Name": "王室幽魂",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4040",
+    "Name": "鼻涕虫",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4050",
+    "Name": "凯丹佣兵",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4060",
+    "Name": "凯丹佣兵之马",
+    "Tags": [
+      "creature",
+      "horse"
+    ]
+  },
+  {
+    "ID": "c4070",
+    "Name": "狼",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4071",
+    "Name": "白狼",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4080",
+    "Name": "老鼠",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4090",
+    "Name": "巨型老鼠",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4100",
+    "Name": "亚人",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4101",
+    "Name": "亚人（大型）",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4110",
+    "Name": "亚人萨满",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4120",
+    "Name": "亚人首领",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4130",
+    "Name": "亚人女王",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4140",
+    "Name": "蜗牛",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4150",
+    "Name": "蛇怪",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4160",
+    "Name": "野狗（大型）",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4161",
+    "Name": "野狗",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4162",
+    "Name": "法姆·亚兹拉野狗（大型）",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4163",
+    "Name": "法姆·亚兹拉野狗",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4164",
+    "Name": "血之野狗（大型）",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4165",
+    "Name": "血之野狗",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4166",
+    "Name": "腐败野狗（大型）",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4167",
+    "Name": "腐败野狗",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4170",
+    "Name": "腐肉",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4171",
+    "Name": "腐肉（大型）",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4180",
+    "Name": "灵魂水母",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4190",
+    "Name": "大型粪金龟",
+    "Tags": [
+      "creature",
+      "scarab"
+    ]
+  },
+  {
+    "ID": "c4191",
+    "Name": "粪金龟",
+    "Tags": [
+      "creature",
+      "scarab"
+    ]
+  },
+  {
+    "ID": "c4192",
+    "Name": "巨型粪金龟",
+    "Tags": [
+      "creature",
+      "scarab"
+    ]
+  },
+  {
+    "ID": "c4200",
+    "Name": "人-蝙蝠",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4201",
+    "Name": "歌剧蝙蝠",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4210",
+    "Name": "战鹰",
+    "Tags": [
+      "creature",
+      "bird"
+    ]
+  },
+  {
+    "ID": "c4220",
+    "Name": "陆地章鱼（大型）",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4230",
+    "Name": "陆地章鱼（小型）",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4240",
+    "Name": "指虫",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4241",
+    "Name": "指虫（大型）",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4250",
+    "Name": "指虫（小型）",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4260",
+    "Name": "归树看门犬",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4270",
+    "Name": "老狮王",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4280",
+    "Name": "巨蚁（毒刺，大腹部）（安瑟尔河）",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4281",
+    "Name": "巨蚁（颅骨板）",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4290",
+    "Name": "猎犬骑士",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4300",
+    "Name": "徘徊权贵",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4310",
+    "Name": "君王军士兵",
+    "Tags": [
+      "creature",
+      "knight"
+    ]
+  },
+  {
+    "ID": "c4311",
+    "Name": "葛瑞克士兵（史东薇尔城）",
+    "Tags": [
+      "creature",
+      "godrick"
+    ]
+  },
+  {
+    "ID": "c4312",
+    "Name": "雷亚卢卡利亚士兵",
+    "Tags": [
+      "creature",
+      "cuckoo"
+    ]
+  },
+  {
+    "ID": "c4313",
+    "Name": "罗德尔士兵",
+    "Tags": [
+      "creature",
+      "leyndell"
+    ]
+  },
+  {
+    "ID": "c4314",
+    "Name": "拉塔恩士兵",
+    "Tags": [
+      "creature",
+      "redmane"
+    ]
+  },
+  {
+    "ID": "c4315",
+    "Name": "灵庙士兵",
+    "Tags": [
+      "creature",
+      "mausoleum"
+    ]
+  },
+  {
+    "ID": "c4316",
+    "Name": "圣树士兵",
+    "Tags": [
+      "creature",
+      "haligtree"
+    ]
+  },
+  {
+    "ID": "c4321",
+    "Name": "恶兵",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4340",
+    "Name": "发狂南瓜头士兵",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4341",
+    "Name": "发狂南瓜头士兵（瘦）",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4350",
+    "Name": "君王军骑士",
+    "Tags": [
+      "creature",
+      "knight"
+    ]
+  },
+  {
+    "ID": "c4351",
+    "Name": "葛瑞克骑士",
+    "Tags": [
+      "creature",
+      "godrick"
+    ]
+  },
+  {
+    "ID": "c4352",
+    "Name": "杜鹃骑士",
+    "Tags": [
+      "creature",
+      "cuckoo"
+    ]
+  },
+  {
+    "ID": "c4353",
+    "Name": "罗德尔骑士",
+    "Tags": [
+      "creature",
+      "leyndell"
+    ]
+  },
+  {
+    "ID": "c4354",
+    "Name": "红狮子骑士",
+    "Tags": [
+      "creature",
+      "redmane"
+    ]
+  },
+  {
+    "ID": "c4355",
+    "Name": "灵庙骑士",
+    "Tags": [
+      "creature",
+      "mausoleum"
+    ]
+  },
+  {
+    "ID": "c4356",
+    "Name": "圣树骑士",
+    "Tags": [
+      "creature",
+      "haligtree"
+    ]
+  },
+  {
+    "ID": "c4360",
+    "Name": "君王军骑士的马",
+    "Tags": [
+      "creature",
+      "knight"
+    ]
+  },
+  {
+    "ID": "c4361",
+    "Name": "葛瑞克骑士的马",
+    "Tags": [
+      "creature",
+      "horse",
+      "godrick"
+    ]
+  },
+  {
+    "ID": "c4362",
+    "Name": "杜鹃骑士的马",
+    "Tags": [
+      "creature",
+      "horse",
+      "cuckoo"
+    ]
+  },
+  {
+    "ID": "c4363",
+    "Name": "罗德尔骑士的马",
+    "Tags": [
+      "creature",
+      "horse",
+      "leyndell"
+    ]
+  },
+  {
+    "ID": "c4364",
+    "Name": "红狮子骑士的马",
+    "Tags": [
+      "creature",
+      "horse",
+      "redmane"
+    ]
+  },
+  {
+    "ID": "c4365",
+    "Name": "灵庙骑士之马",
+    "Tags": [
+      "creature",
+      "horse",
+      "mausoleum"
+    ]
+  },
+  {
+    "ID": "c4370",
+    "Name": "步兵",
+    "Tags": [
+      "creature",
+      "knight"
+    ]
+  },
+  {
+    "ID": "c4371",
+    "Name": "葛瑞克步兵",
+    "Tags": [
+      "creature",
+      "godrick"
+    ]
+  },
+  {
+    "ID": "c4372",
+    "Name": "雷亚卢卡利亚步兵",
+    "Tags": [
+      "creature",
+      "cuckoo"
+    ]
+  },
+  {
+    "ID": "c4373",
+    "Name": "罗德尔步兵",
+    "Tags": [
+      "creature",
+      "leyndell"
+    ]
+  },
+  {
+    "ID": "c4374",
+    "Name": "拉塔恩步兵",
+    "Tags": [
+      "creature",
+      "redmane"
+    ]
+  },
+  {
+    "ID": "c4375",
+    "Name": "灵庙步兵",
+    "Tags": [
+      "creature",
+      "mausoleum"
+    ]
+  },
+  {
+    "ID": "c4376",
+    "Name": "圣树步兵",
+    "Tags": [
+      "creature",
+      "haligtree"
+    ]
+  },
+  {
+    "ID": "c4377",
+    "Name": "强盗",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4380",
+    "Name": "唤星者",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4381",
+    "Name": "罪人",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4382",
+    "Name": "挖石工",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4383",
+    "Name": "辉石挖掘者",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4384",
+    "Name": "辉石挖掘者（小袋）",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4385",
+    "Name": "腐败信徒",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4420",
+    "Name": "巨型螯虾",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4421",
+    "Name": "巨型螯虾",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4430",
+    "Name": "守望者石",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4440",
+    "Name": "陆生海鞘",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4441",
+    "Name": "巨型陆生海鞘",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4442",
+    "Name": "巨型腐败陆生海鞘",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4450",
+    "Name": "行走灵庙",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4460",
+    "Name": "火焰战车",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4470",
+    "Name": "掳人少女人偶",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4480",
+    "Name": "米兰达之花",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4481",
+    "Name": "米兰达芽",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4482",
+    "Name": "腐败米兰达之花",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4483",
+    "Name": "腐败米兰达芽",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4490",
+    "Name": "活壶战士",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4491",
+    "Name": "活壶",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4492",
+    "Name": "大壶头罩",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4500",
+    "Name": "飞龙",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4501",
+    "Name": "“步入腐败”艾格基斯",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4502",
+    "Name": "辉石龙",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4503",
+    "Name": "“冻结冰雾”玻列琉斯",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4504",
+    "Name": "老龙桂奥尔",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4505",
+    "Name": "飞龙（小型）",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4510",
+    "Name": "古龙",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4511",
+    "Name": "“死龙”弗尔桑克斯",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4520",
+    "Name": "“龙王”普拉顿桑克斯",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4550",
+    "Name": "巨型狗",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4560",
+    "Name": "巨鸦",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4561",
+    "Name": "巨鸦（腐烂）",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4570",
+    "Name": "蚯蚓脸",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4580",
+    "Name": "大型蚯蚓脸",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4600",
+    "Name": "山妖",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4601",
+    "Name": "山妖骑士（卡利亚之刃）",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4602",
+    "Name": "雪原山妖",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4603",
+    "Name": "挖石山妖",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4604",
+    "Name": "军师伊吉",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4620",
+    "Name": "“黑暗弃子”艾丝缇",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4630",
+    "Name": "卢恩熊",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4640",
+    "Name": "腐烂树灵",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4650",
+    "Name": "龙人士兵",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4660",
+    "Name": "魔像守卫",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4670",
+    "Name": "祖灵",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4680",
+    "Name": "坠星兽",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4690",
+    "Name": "“接肢”贵族后裔",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4710",
+    "Name": "噬神大蛇 / “亵渎君王”拉卡德",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4711",
+    "Name": "拉卡德的尸体",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4720",
+    "Name": "“初始之王”葛孚雷",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4721",
+    "Name": "战士荷莱·露",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4730",
+    "Name": "“碎星”拉塔恩",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4750",
+    "Name": "“接肢”葛瑞克",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4751",
+    "Name": "葛瑞克的尸体",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4760",
+    "Name": "火焰巨人",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4770",
+    "Name": "英雄石像鬼",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4800",
+    "Name": "“鲜血君王”蒙格",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4801",
+    "Name": "“鲜血君王”蒙格（未知）",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4810",
+    "Name": "黄金树的化身",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4811",
+    "Name": "腐败化身",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4820",
+    "Name": "恶兆猎人",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4910",
+    "Name": "熔岩土龙",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4911",
+    "Name": "“大土龙”席欧朵利克",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4950",
+    "Name": "提比亚的唤声船",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c4960",
+    "Name": "巨型骷髅躯干",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c4980",
+    "Name": "死亡仪式鸟",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c5000",
+    "Name": "老将盖乌斯",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5010",
+    "Name": "黄金河马",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5011",
+    "Name": "黄金河马（黄金之翼）",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5020",
+    "Name": "融泥骑士",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5030",
+    "Name": "“花蕾圣女”萝蜜娜",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5040",
+    "Name": "咒剑士拉比利士",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5050",
+    "Name": "“癫火之王”米德拉",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5051",
+    "Name": "“癫火之王”米德拉",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5060",
+    "Name": "八目鳗",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5061",
+    "Name": "八目鳗（大型）",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5070",
+    "Name": "死骑士",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5080",
+    "Name": "血怪",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5081",
+    "Name": "血怪之首",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5090",
+    "Name": "守墓鸟",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5110",
+    "Name": "灵鳗",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5120",
+    "Name": "“狂龙”贝勒",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5130",
+    "Name": "“穿刺者”梅瑟莫",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5131",
+    "Name": "“穿刺者”梅瑟莫",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5132",
+    "Name": "“穿刺者”梅瑟莫",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5140",
+    "Name": "“恶之蛇”梅瑟莫",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5141",
+    "Name": "“恶之蛇”梅瑟莫",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5160",
+    "Name": "火骑士",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5170",
+    "Name": "燃炉魔像",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5180",
+    "Name": "Dummy Entity (TEMP NAME)",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5181",
+    "Name": "Dummy Entity (TEMP NAME)",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5190",
+    "Name": "蜘蛛蝎",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5192",
+    "Name": "蜘蛛蝎",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5193",
+    "Name": "蜘蛛蝎（小型）",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5194",
+    "Name": "蜘蛛蝎（小型）",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5200",
+    "Name": "“指头之母”梅蒂尔",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5210",
+    "Name": "神兽舞狮",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5220",
+    "Name": "“约定之王”拉塔恩",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5221",
+    "Name": "米凯拉之臂",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5230",
+    "Name": "幽影树的化身",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5240",
+    "Name": "居民（壶）",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5241",
+    "Name": "居民",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5250",
+    "Name": "角战士",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5251",
+    "Name": "角人萨满",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5260",
+    "Name": "锻造魔像",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5261",
+    "Name": "锻造魔像",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5270",
+    "Name": "壶内容物",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5271",
+    "Name": "壶内容物",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5280",
+    "Name": "冬灯",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5300",
+    "Name": "“双月骑士”蕾菈娜",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5311",
+    "Name": "拷问官（蜡烛）",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5312",
+    "Name": "“拷问老者”约里",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5320",
+    "Name": "肥胖拷问官",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5330",
+    "Name": "圣女托莉娜",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5340",
+    "Name": "Dummy Entity (TEMP NAME)",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5350",
+    "Name": "蛇眼",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5360",
+    "Name": "巨型野兽骨架",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5370",
+    "Name": "“古龙”瑟涅桑克斯",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5380",
+    "Name": "米兰达之花",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5381",
+    "Name": "米兰达芽",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5390",
+    "Name": "山妖",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5391",
+    "Name": "山妖骑士",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5401",
+    "Name": "鹰",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5410",
+    "Name": "鹿",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5421",
+    "Name": "红熊",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5430",
+    "Name": "猫头鹰",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5440",
+    "Name": "野猪",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5450",
+    "Name": "公羊",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5460",
+    "Name": "默尔",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5470",
+    "Name": "蜻蜓",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5471",
+    "Name": "黄色蜻蜓",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5472",
+    "Name": "大蜻蜓",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5480",
+    "Name": "乌龟",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5490",
+    "Name": "野兔",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5500",
+    "Name": "活岩浆",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5511",
+    "Name": "阴影",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5512",
+    "Name": "阴影",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5513",
+    "Name": "墓地影子",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5520",
+    "Name": "野狗",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5521",
+    "Name": "野狗",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5522",
+    "Name": "野狗",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5523",
+    "Name": "野狗",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5524",
+    "Name": "编辫野狗",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5525",
+    "Name": "编辫野狗",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5526",
+    "Name": "血之野狗",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5527",
+    "Name": "血之野狗",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5530",
+    "Name": "人-蝙蝠",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5540",
+    "Name": "狼",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5541",
+    "Name": "狼",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5550",
+    "Name": "指虫",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5551",
+    "Name": "指虫（大型）",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5560",
+    "Name": "指虫（小型）",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5570",
+    "Name": "人偶士兵",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5580",
+    "Name": "尖刺山的飞龙",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5590",
+    "Name": "腐肉",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5591",
+    "Name": "腐肉（大型）",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5600",
+    "Name": "地下墓地骷髅",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5620",
+    "Name": "提比亚的唤声船",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5630",
+    "Name": "巨型螯虾",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5640",
+    "Name": "巨型螃蟹",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5641",
+    "Name": "螃蟹",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5650",
+    "Name": "梅瑟莫步兵",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5651",
+    "Name": "梅瑟莫步兵",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5660",
+    "Name": "幽影恶兵",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5661",
+    "Name": "幽影恶兵",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5680",
+    "Name": "轮式弩炮",
+    "Tags": [
+      "trap",
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5690",
+    "Name": "龙脸喷火器（史东薇尔城）",
+    "Tags": [
+      "trap",
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5700",
+    "Name": "亚人",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5701",
+    "Name": "亚人（大型）",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5710",
+    "Name": "亚人萨满",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5720",
+    "Name": "亚人首领",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5730",
+    "Name": "亚人女王",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5740",
+    "Name": "腐败眷属",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5750",
+    "Name": "活壶战士",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5751",
+    "Name": "活壶",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5760",
+    "Name": "老鼠",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5761",
+    "Name": "巨型老鼠",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5780",
+    "Name": "卢恩熊",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5790",
+    "Name": "魔像守卫",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5800",
+    "Name": "熔炉骑士泥盆亚",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5810",
+    "Name": "“亚人剑圣”翁吉",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5820",
+    "Name": "大红熊",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5830",
+    "Name": "梅瑟莫士兵",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5840",
+    "Name": "黑骑士",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5850",
+    "Name": "巨型公羊",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5860",
+    "Name": "灵火龙",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5870",
+    "Name": "小恶魔（狮头）",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5871",
+    "Name": "小恶魔（龙头）",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5872",
+    "Name": "小恶魔（龙头）",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5880",
+    "Name": "墓地法师",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5890",
+    "Name": "黑色骑士马",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5900",
+    "Name": "人形苍蝇",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5910",
+    "Name": "角人老妪",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5920",
+    "Name": "熔岩土龙",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5930",
+    "Name": "巨型骷髅",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5931",
+    "Name": "巨型野兽骨架",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5940",
+    "Name": "守望者石",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5950",
+    "Name": "狮子混种",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5960",
+    "Name": "腐烂树灵",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5970",
+    "Name": "掳人少女人偶",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5980",
+    "Name": "恶兆猎人",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c5990",
+    "Name": "蛇怪",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c6001",
+    "Name": "鹰",
+    "Tags": [
+      "fauna",
+      "bird"
+    ]
+  },
+  {
+    "ID": "c6010",
+    "Name": "鹿",
+    "Tags": [
+      "fauna"
+    ]
+  },
+  {
+    "ID": "c6031",
+    "Name": "熊",
+    "Tags": [
+      "fauna"
+    ]
+  },
+  {
+    "ID": "c6040",
+    "Name": "猫头鹰",
+    "Tags": [
+      "fauna"
+    ]
+  },
+  {
+    "ID": "c6050",
+    "Name": "野猪",
+    "Tags": [
+      "fauna"
+    ]
+  },
+  {
+    "ID": "c6060",
+    "Name": "山羊",
+    "Tags": [
+      "fauna"
+    ]
+  },
+  {
+    "ID": "c6070",
+    "Name": "默尔",
+    "Tags": [
+      "fauna",
+      "bird"
+    ]
+  },
+  {
+    "ID": "c6072",
+    "Name": "信鸽",
+    "Tags": [
+      "fauna",
+      "bird"
+    ]
+  },
+  {
+    "ID": "c6080",
+    "Name": "蜻蜓",
+    "Tags": [
+      "fauna"
+    ]
+  },
+  {
+    "ID": "c6081",
+    "Name": "黄色蜻蜓",
+    "Tags": [
+      "fauna"
+    ]
+  },
+  {
+    "ID": "c6082",
+    "Name": "大蜻蜓",
+    "Tags": [
+      "fauna"
+    ]
+  },
+  {
+    "ID": "c6090",
+    "Name": "乌龟",
+    "Tags": [
+      "fauna"
+    ]
+  },
+  {
+    "ID": "c6091",
+    "Name": "“结缘牧师”米利耶",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c6100",
+    "Name": "野兔",
+    "Tags": [
+      "fauna"
+    ]
+  },
+  {
+    "ID": "c6200",
+    "Name": "粪金龟",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c6201",
+    "Name": "粪金龟",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c6202",
+    "Name": "粪金龟",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c6210",
+    "Name": "白金之子弓箭手",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c6220",
+    "Name": "狼",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c6221",
+    "Name": "狼",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c6223",
+    "Name": "狼",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c6230",
+    "Name": "调香师",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c6231",
+    "Name": "调香师",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c6232",
+    "Name": "辉石魔法师",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c6233",
+    "Name": "随从",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c6240",
+    "Name": "Dummy",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c6251",
+    "Name": "大树守卫",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c6260",
+    "Name": "死亡仪式鸟",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c6270",
+    "Name": "王室幽魂",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c6290",
+    "Name": "混种",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c6291",
+    "Name": "片鳞混种",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c6300",
+    "Name": "蜗牛",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c6310",
+    "Name": "坠星兽物",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c6320",
+    "Name": "徘徊权贵",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c7000",
+    "Name": "坠鹰军团士兵",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c7100",
+    "Name": "古英雄",
+    "Tags": [
+      "creature"
+    ]
+  },
+  {
+    "ID": "c8000",
+    "Name": "托雷特",
+    "Tags": [
+      "horse"
+    ]
+  },
+  {
+    "ID": "c8100",
+    "Name": "弩炮（米凯拉的圣树）",
+    "Tags": [
+      "trap"
+    ]
+  },
+  {
+    "ID": "c8101",
+    "Name": "轮式弩炮",
+    "Tags": [
+      "trap"
+    ]
+  },
+  {
+    "ID": "c8110",
+    "Name": "龙脸喷火器（史东薇尔城）",
+    "Tags": [
+      "trap"
+    ]
+  },
+  {
+    "ID": "c8120",
+    "Name": "无情战车",
+    "Tags": [
+      "trap"
+    ]
+  },
+  {
+    "ID": "c8900",
+    "Name": "“米凯拉的锋刃”玛莲妮亚",
+    "Tags": [
+      "humanoid",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c8901",
+    "Name": "野兽祭司",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c8902",
+    "Name": "米凯拉",
+    "Tags": [
+      "shadow of the erdtree",
+      "sote"
+    ]
+  },
+  {
+    "ID": "c8903",
+    "Name": "“满月女王”蕾娜菈",
+    "Tags": [
+      "humanoid",
+      "boss",
+      "spellcaster"
+    ]
+  },
+  {
+    "ID": "c8904",
+    "Name": "蒙葛特",
+    "Tags": [
+      "creature",
+      "humanoid"
+    ]
+  },
+  {
+    "ID": "c8905",
+    "Name": "“鲜血君王”蒙格",
+    "Tags": [
+      "creature",
+      "boss"
+    ]
+  },
+  {
+    "ID": "c8906",
+    "Name": "梅琳娜",
+    "Tags": [
+      "humanoid"
+    ]
+  },
+  {
+    "ID": "c8907",
+    "Name": "菈妮娃娃",
+    "Tags": [
+      "humanoid"
+    ]
+  },
+  {
+    "ID": "c9001",
+    "Name": "FLVER Test",
+    "Tags": [
+      "debug"
+    ]
+  }
+]

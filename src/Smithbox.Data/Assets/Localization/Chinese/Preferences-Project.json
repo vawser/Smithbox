@@ -41,6 +41,14 @@
       "Text": "启用后，保存事件期间会创建备份文件（即 .bak 和 .prev 文件）。"
     },
     {
+      "Key": "PREF_Project_Enable_Timestamp_Backup_Saves",
+      "Text": "为规则启用时间戳备份"
+    },
+    {
+      "Key": "PREF_Project_Enable_Timestamp_Backup_Saves_TT",
+      "Text": "在保存时创建有时间戳的规章文件备份。"
+    },
+    {
       "Key": "PREF_Project_Scan_Directory_For_Additions",
       "Text": "启用项目目录新增检测"
     },
@@ -55,6 +63,14 @@
     {
       "Key": "PREF_Project_Scan_Directory_Strict_Mode_TT",
       "Text": "启用后，在将文件添加到项目文件列表之前将执行额外验证。"
+    },
+    {
+      "Key": "PREF_Project_VFS_Prefer_Loose_Files",
+      "Text": "在VFS中更倾向于使用松散文件而非归档文件"
+    },
+    {
+      "Key": "PREF_Project_VFS_Prefer_Loose_Files_TT",
+      "Text": "使 VFS 优先使用松散文件，而不是归档内的文件。"
     },
     {
       "Key": "PREF_Project_Enable_Automatic_Save",
@@ -102,7 +118,7 @@
     },
     {
       "Key": "PREF_Project_Automatic_Save_Include_Gparam_Editor_TT",
-      "Text": "启用后，Graphics Param 编辑器将自动保存。"
+      "Text": "将图形参数编辑器包含在自动保存中。"
     },
     {
       "Key": "PREF_Project_Automatic_Save_Include_Material_Editor",
@@ -119,6 +135,22 @@
     {
       "Key": "PREF_Project_ME3_Profile_Directory_TT",
       "Text": "选择要放置生成的 ME3 配置文件的目录。"
+    },
+    {
+      "Key": "PREF_Project_Check_Files_On_Save",
+      "Text": "检查保存的文件是否存在游戏问题"
+    },
+    {
+      "Key": "PREF_Project_Check_Files_On_Save_TT",
+      "Text": "当文件保存时，请确保游戏能够读取它。游戏无法加载的文件会被保留，直到您决定如何处理；其他问题会被保存并在游戏文件检查窗口中列出。目前仅限于《黑暗之魂：重制版》、《黑暗之魂III》、《黑夜君临》、《艾尔登法环》、《塞基罗》、《圣杯露滴》和《装甲核心VI》。"
+    },
+    {
+      "Key": "PREF_Project_ME3_Executable_Path",
+      "Text": "ME3 可执行文件"
+    },
+    {
+      "Key": "PREF_Project_ME3_Executable_Path_TT",
+      "Text": "运行启动 Mod 的 me3 可执行文件 (me3.exe)。若为空，则从 PATH 或 me3 的默认安装文件夹中查找。"
     }
   ]
 }

@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "WetConditionDepth"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "湿度条件深度"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "0: Default"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "0:默认"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "1: Lower Body"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "1:下半身"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "2: Full Body"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "2:全身"
         }
       ]
     }

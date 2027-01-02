@@ -1,0 +1,138 @@
+{
+  "Param": "MAP_DEFAULT_INFO_PARAM_ST",
+  "Type": "MAP_DEFAULT_INFO_PARAM_ST",
+  "Name": "MAP_DEFAULT_INFO_PARAM_ST",
+  "Description": "每张地图的默认设置：快速旅行、AI视野、天气、声音、玩家灯光和碰撞切换。行ID是地图ID的数字形式（m10_00_00_00 → 10000000，m60_40_56_00 → 60405600）。对于世界地图的瓦片，首先尝试尝试该瓦片的活动世界状态变体，然后尝试基础瓦片。玩家所在地图区域可以覆盖多个值。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "在网络测试构建中遗漏了行。游戏中似乎未使用（原版在大多数行上设置为未使用，这些行正常工作）。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "EnableFastTravelEventFlagId",
+      "Name": "启用快速旅行事件标志ID。",
+      "Description": "仅当此事件标志开启时，才允许从此地图进行快速旅行。0：始终允许。地图区域自身的标志具有优先权。原版：设置在地下墓穴、洞穴和其他地下城（通常是击败地下城首领的标志）。"
+    },
+    {
+      "Field": "WeatherLotTimeOffsetIngameSeconds",
+      "Name": "天气批次时间偏移",
+      "Description": "该地图天气抽奖时间的偏移，以游戏内秒为单位。原版：0，除了两个啜泣半岛的瓷砖（2400，3600）。"
+    },
+    {
+      "Field": "WeatherCreateAssetLimitId",
+      "Name": "天气创建资源限制ID",
+      "Description": "限制该地图中由天气条件生成的资产的生成组，该限制信息传递给天气资产生成器。-1：无。地图区域的值（0或更高）具有优先权。"
+    },
+    {
+      "Field": "MapAiSightType",
+      "Name": "AI 视野类型",
+      "Description": "哪个GameSystemCommonParam乘数会影响此地图上的敌人视野：0表示按时间乘数（早晨……午夜），1/2/3表示无阳光的Light/Dark/Very Dark乘数。角色级别的覆盖优先生效。原版：在旧版地下城为1，在墓穴中为2，在隧道中为3。"
+    },
+    {
+      "Field": "SoundIndoorType",
+      "Name": "室内声音类型",
+      "Description": "1：地图为室内，适用于声音效果。0：室外。原版：地下地图（Ainsel River等）为1。"
+    },
+    {
+      "Field": "ReverbDefaultType",
+      "Name": "混响默认类型",
+      "Description": "地图声音的默认混响类型。-1：无。"
+    },
+    {
+      "Field": "BgmPlaceInfo",
+      "Name": "背景音乐场所",
+      "Description": "地图的默认背景音乐位置。999：保持当前背景音乐位置（在m61地图中，999变为50）。"
+    },
+    {
+      "Field": "EnvPlaceInfo",
+      "Name": "环境音效位置",
+      "Description": "地图的默认环境音效位置。在m61地图中，999变为50。"
+    },
+    {
+      "Field": "MapAdditionalSoundBankId",
+      "Name": "地图附加声音库ID",
+      "Description": "加载了与地图相关的额外声音库。-1：无。"
+    },
+    {
+      "Field": "MapHeightForSound",
+      "Name": "声音地图高度信息",
+      "Description": "地图用于声音的参考高度，单位为米。原版：0，除了风暴之盾城堡（-273）。"
+    },
+    {
+      "Field": "IsEnableBlendTimezoneEnvmap",
+      "Name": "混合按时间划分的环境地图",
+      "Description": "开启时：地图的环境地图会在不同时区之间融合。关闭时：仅使用第一个时区的环境地图（减少GPU负载和内存占用）。仅使用传统地图（m00–m49）；主世界瓦片始终会融合。无行时：开启。"
+    },
+    {
+      "Field": "OverrideGIResolution_XSS",
+      "Name": "覆盖GI分辨率 - XSS",
+      "Description": "适用于Xbox Series S的全局光照分辨率覆盖。游戏中似乎未使用（PC）。"
+    },
+    {
+      "Field": "MapLoHiChangeBorderDist_XZ",
+      "Name": "高/低碰撞切换 - 盒子宽度",
+      "Description": "用于切换地图高低碰撞的盒子的宽度（X和Z），单位为米。无行：40。"
+    },
+    {
+      "Field": "MapLoHiChangeBorderDist_Y",
+      "Name": "高矮碰撞开关 - 盒子高度",
+      "Description": "用于切换地图高低碰撞的盒子的高度（Y），单位为米。无行：40。"
+    },
+    {
+      "Field": "MapLoHiChangePlayDist",
+      "Name": "高/低碰撞切换 - 间距",
+      "Description": "碰撞开关盒的边缘距离，单位为米：游戏使用内部盒体（尺寸减去两侧边缘距离）和外部盒体（尺寸加上边缘距离），这样开关在边缘就不会闪烁。边缘距离应小于盒体尺寸的一半。无行：5。"
+    },
+    {
+      "Field": "MapAutoDrawGroupBackFacePixelNum",
+      "Name": "自动抽取组 - 背面像素计数",
+      "Description": "自动绘制组计算中用于背向测试的像素数量。游戏中似乎未使用（原版：32400，比四个旧版地下城多四倍）。"
+    },
+    {
+      "Field": "PlayerLigntScale",
+      "Name": "玩家灯光比例",
+      "Description": "玩家携带的光明倍数以及此地图上的洪流倍数。某个地图区域的值（0或更高）具有优先权。无行：1。原版：地牢中为1.2，某些洞穴中为1.6。"
+    },
+    {
+      "Field": "IsEnableTimezonnePlayerLigntScale",
+      "Name": "时间-日玩家光照比例",
+      "Description": "开启：此地图上的玩家灯光比例也会随一天中的时间而变化。某个地图区域可以强制开启或关闭它。无行：关闭。原版： everywhere 都开启。"
+    },
+    {
+      "Field": "isDisableAutoCliffWind",
+      "Name": "禁用自动悬崖风。",
+      "Description": "开启：此地图没有自动的悬崖风声。"
+    },
+    {
+      "Field": "OpenChrActivateThreshold",
+      "Name": "开放角色激活阈值",
+      "Description": "开放区域特性激活限制的评估阈值，当范围内没有区域设定时适用。-1：无（原版）。"
+    },
+    {
+      "Field": "MapMimicryEstablishmentParamId",
+      "Name": "地图模拟建立参数ID",
+      "Description": "游戏中似乎未使用：模仿者的面纱从当前区域的首领区域ID中选取其地图模仿建立参数行。原版： -1。"
+    },
+    {
+      "Field": "OverrideGIResolution_XSX",
+      "Name": "覆盖GI分辨率 - XSX",
+      "Description": "适用于Xbox Series X的全局光照分辨率覆盖。游戏中似乎未使用（PC）。"
+    },
+    {
+      "Field": "Reserve",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

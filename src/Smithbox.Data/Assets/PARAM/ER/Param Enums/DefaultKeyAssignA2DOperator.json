@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "DefaultKeyAssignA2DOperator"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "默认按键分配A2D操作员"
     }
   ],
   "Options": []

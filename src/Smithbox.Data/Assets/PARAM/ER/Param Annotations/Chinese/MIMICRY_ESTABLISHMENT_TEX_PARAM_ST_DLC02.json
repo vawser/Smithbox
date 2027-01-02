@@ -1,0 +1,113 @@
+{
+  "Param": "MIMICRY_ESTABLISHMENT_TEX_PARAM_ST_DLC02",
+  "Type": "MIMICRY_ESTABLISHMENT_TEX_PARAM_ST_DLC02",
+  "Name": "MIMICRY_ESTABLISHMENT_TEX_PARAM_ST_DLC02",
+  "Description": "幽影之地各部分（m61）的拟态面纱伪装限制，来自第二张地图信息纹理的红色通道（行ID 0–255 = 通道值）。每行指定此处禁用三个伪装槽中的哪些；被禁用的槽会向玩家应用对应的GameSystemCommonParam禁止变身SpEffect，离开该区域（或任何非m61地图）会将其移除。行可以按玩家高度将区域分为低处和高处（Separate by High and Low Altitudes）。无行：不禁用任何槽。除非数据版本为3或更高，否则游戏会忽略此Param（游戏原版：3）。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "srcR",
+      "Name": "源图像颜色：红色",
+      "Description": "在绘制的源地图图像中，该区域的颜色为红色；转换后的纹理保留了行ID本身。游戏中似乎未使用。"
+    },
+    {
+      "Field": "srcG",
+      "Name": "源图像颜色：绿色",
+      "Description": "在绘制的源地图图像中，该区域的颜色为绿色；转换后的纹理中保留了行ID本身。游戏中似乎未使用。"
+    },
+    {
+      "Field": "srcB",
+      "Name": "源图像颜色：蓝色",
+      "Description": "在绘制的源地图图像中，该区域的颜色为蓝色；转换后的纹理保留了行ID本身。游戏中似乎未使用。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "mimicryEstablishmentParamId",
+      "Name": "地图模拟建立参数ID",
+      "Description": "游戏中似乎未使用。伪装槽权重来自当前游戏区域的MapMimicryEstablishmentParam行。原版：每行为-1。"
+    },
+    {
+      "Field": "mimicryEstablishmentParamIdLowPlace",
+      "Name": "低海拔：地图拟态设置Param ID",
+      "Description": "游戏中似乎未使用。原版：每行为-1。"
+    },
+    {
+      "Field": "mimicryEstablishmentParamIdHighPlace",
+      "Name": "高海拔：地图模拟建立参数ID",
+      "Description": "游戏中似乎未使用。原版：每行为-1。"
+    },
+    {
+      "Field": "borderHeight",
+      "Name": "高/低海拔边界高度",
+      "Description": "当高海拔和低海拔分开时，所分割的面积的高度以整米为单位。玩家的身高是他们在暗影领域地图自身坐标中的垂直位置：高于此值适用高海拔标志，等于或低于此值适用低海拔标志。可以是负数（在分割行上，原版为-200到530）。"
+    },
+    {
+      "Field": "isUseHeightInfo",
+      "Name": "按高低海拔区分",
+      "Description": "开启时：该行根据其高度与高/低海拔边界高度对应的低海拔和高海拔块标志来选择，而普通的块伪装槽标志则被忽略。关闭时：普通标志生效，低/高标志被忽略。"
+    },
+    {
+      "Field": "isApplyMimicryLotLimitSpEffect0",
+      "Name": "禁用伪装槽0",
+      "Description": "当玩家处于该区域时，游戏会启用此状态。Retail: 0。在“高海拔与低海拔分离”状态关闭时才会使用。GameSystemCommonParam Block Chameleon Transform: 类型为0的SpEffect（原版20004270），这会阻止Mimic的Veil占用伪装槽0；关闭此状态则移除该效果。0或-1的SpEffect ID：不会触发任何操作。游戏可以设置每个槽位的状态来替代此标志。仅在“高海拔与低海拔分离”状态关闭时使用。"
+    },
+    {
+      "Field": "isApplyMimicryLotLimitSpEffect1",
+      "Name": "Block Disguise 槽 1",
+      "Description": "当玩家处于该区域时，游戏会启用此功能。原版：0。在“高海拔与低海拔分离”关闭的情况下，仅在此状态下使用。游戏中的GameSystemCommonParam Block Chameleon Transform: Type 1 SpEffect (retail 20004271)会阻止Mimic的Veil占用伪装槽1（除非所有三个槽位都被阻挡）；关闭此功能则会移除它。SpEffect ID为0或-1时，不会发生任何变化。游戏可以设置每个槽位的状态来替代此标志。仅在“高海拔与低海拔分离”关闭的情况下使用。"
+    },
+    {
+      "Field": "isApplyMimicryLotLimitSpEffect2",
+      "Name": "禁用伪装槽2",
+      "Description": "当玩家处于该区域时，游戏会启用此功能。原版：0。在“高海拔与低海拔分离”关闭的情况下，游戏使用GameSystemCommonParam Block Chameleon Transform: Type 2 SpEffect (retail 20004272)，该效果会阻止Mimic的Veil占用伪装槽2（除非所有三个槽位都被阻挡）；关闭该效果则会移除它。SpEffect ID为0或-1时，不会发生任何变化。游戏可以设置每个槽位的状态来替代此标志。仅在“高海拔与低海拔分离”关闭时使用。"
+    },
+    {
+      "Field": "isApplyMimicryLotLimitSpEffect0Low",
+      "Name": "低空：伪装阻挡槽位 0",
+      "Description": "当玩家处于或低于边界高度时，Block Disguise Slot 0被使用（以高和低高度分开显示）。"
+    },
+    {
+      "Field": "isApplyMimicryLotLimitSpEffect1Low",
+      "Name": "低海拔：禁用伪装槽1",
+      "Description": "当玩家处于或低于边界高度时，Block Disguise Slot 1 被使用（用高和低高度分开标注）。"
+    },
+    {
+      "Field": "isApplyMimicryLotLimitSpEffect2Low",
+      "Name": "低空：伪装槽位2",
+      "Description": "当玩家处于或低于边界高度时，使用Block Disguise Slot 2（通过High和Low Altitudes分开显示）。"
+    },
+    {
+      "Field": "isApplyMimicryLotLimitSpEffect0High",
+      "Name": "高海拔：禁用伪装槽0",
+      "Description": "当玩家位于边界高度以上时，Block Disguise Slot 0 被使用（以高海拔和低海拔分开显示）。"
+    },
+    {
+      "Field": "isApplyMimicryLotLimitSpEffect1High",
+      "Name": "高海拔：伪装装置槽位1",
+      "Description": "当玩家位于边界高度以上时，Block Disguise Slot 1 被使用（通过High和Low Altitudes分开显示）。"
+    },
+    {
+      "Field": "isApplyMimicryLotLimitSpEffect2High",
+      "Name": "高海拔：禁用伪装槽2",
+      "Description": "当玩家位于边界高度以上时，使用Block Disguise Slot 2（由High和Low Altitudes分隔）。"
+    }
+  ]
+}

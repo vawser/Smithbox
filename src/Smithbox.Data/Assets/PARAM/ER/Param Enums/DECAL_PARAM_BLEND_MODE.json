@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "DECAL_PARAM_BLEND_MODE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "贴花参数混合模式"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Mode 1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "模式1"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Mode 2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "模式2"
         }
       ]
     }

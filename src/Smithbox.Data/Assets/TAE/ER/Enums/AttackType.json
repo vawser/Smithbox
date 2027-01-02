@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "AttackType"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "攻击类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Standard"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "标准"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Unknown_InfestedGhoulJumpSlashDS1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": ""
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "ForwardR1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "前进R1"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Thrust?"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "刺？"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "PlungingAttack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "俯冲攻击"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Backstab?"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "背刺？"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Parry"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "格挡"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Throw?"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "投掷？"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Unknown66"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知66"
         }
       ]
     }

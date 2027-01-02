@@ -1,0 +1,168 @@
+{
+  "Param": "ROLE_PARAM_ST",
+  "Type": "ROLE_PARAM_ST",
+  "Name": "ROLE_PARAM_ST",
+  "Description": "多人游戏角色：主持人、合作者、入侵者、幽灵和NPC幻影。角色的行ID为vow x 10000 + 角色类型（角色类型0-22，vow 0-15来自玩家的多人游戏状态；原版‘Vow 1’-‘Vow 9’行），再加上1000000用于群体密码标志和幽灵（原版1000001+）。脚本角色可以直接赋予行ID（原版1000000001+）。一行中的四项“vow rank”列表总是从等级0开始读取，因此只有幽灵参数ID和SpEffect ID：Vow Rank 0会使用它们。",
+  "Fields": [
+    {
+      "Field": "teamType",
+      "Name": "队伍类型",
+      "Description": "具有此角色的角色团队，负责决定谁是朋友还是敌人。"
+    },
+    {
+      "Field": "pad10",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "phantomParamId",
+      "Name": "幻影参数ID",
+      "Description": "此角色行为赋予其幻影外观，除非有其他内容覆盖（脚本覆盖、SpEffect幻影覆盖、NpcParam Wander Ghost幻影ID）。也用于血迹和其他重玩幻影。-1：无幻影外观。"
+    },
+    {
+      "Field": "spEffectID0",
+      "Name": "角色 SpEffect 1",
+      "Description": "当该角色担任此角色时，以及其他九种角色效果时，会应用SpEffect。-1：无。入侵者角色的原版为4700，猎人角色为8800。"
+    },
+    {
+      "Field": "spEffectID1",
+      "Name": "角色SpEffect 2",
+      "Description": "请参阅关于 Bloody Finger 角色的角色 SpEffect 1. Retail 9721。"
+    },
+    {
+      "Field": "spEffectID2",
+      "Name": "角色SpEffect 3",
+      "Description": "查看角色SpEffect 1。在原版中设置为未设置（-1）。"
+    },
+    {
+      "Field": "spEffectID3",
+      "Name": "角色SpEffect 4",
+      "Description": "查看角色SpEffect 1。在原版中设置为未设置（-1）。"
+    },
+    {
+      "Field": "spEffectID4",
+      "Name": "角色影响效果5",
+      "Description": "查看角色SpEffect 1。在原版中设置为未设置（-1）。"
+    },
+    {
+      "Field": "spEffectID5",
+      "Name": "角色SpEffect 6",
+      "Description": "查看角色SpEffect 1。在原版中设置为未设置（-1）。"
+    },
+    {
+      "Field": "spEffectID6",
+      "Name": "角色SpEffect 7",
+      "Description": "查看角色SpEffect 1。在原版中设置为未设置（-1）。"
+    },
+    {
+      "Field": "spEffectID7",
+      "Name": "角色SpEffect 8",
+      "Description": "查看角色SpEffect 1。在原版中设置为未设置（-1）。"
+    },
+    {
+      "Field": "spEffectID8",
+      "Name": "角色SpEffect 9",
+      "Description": "查看角色SpEffect 1。在原版中设置为未设置（-1）。"
+    },
+    {
+      "Field": "spEffectID9",
+      "Name": "角色影响效果为10。",
+      "Description": "查看角色SpEffect 1。在原版中设置为未设置（-1）。"
+    },
+    {
+      "Field": "sosSignSfxId",
+      "Name": "召唤记号音效ID",
+      "Description": "此角色召唤记号的效果在其它玩家眼中体现；组密码标志使用其组密码行的此字段。0：无。原版30001（合作），30011（决斗），30003/30013（组密码）。"
+    },
+    {
+      "Field": "mySosSignSfxId",
+      "Name": "自召唤记号音效ID",
+      "Description": "此角色召唤记号的效果（FXR）为0：无。比召唤记号的SFX ID少1个（30000，30010）。"
+    },
+    {
+      "Field": "summonStartAnimId",
+      "Name": "召唤到达动画ID",
+      "Description": "动画展示该角色在抵达另一个世界时的表现（原版编号63010，或“誓言2”行中的63020）。0：无。"
+    },
+    {
+      "Field": "itemlotParamId",
+      "Name": "奖励物品批次",
+      "Description": "在多人游戏会话结束时，给具有此角色的玩家分配的ItemLotParam_map行（合作者和入侵者的原版Rune Arc批次）。-1：无。"
+    },
+    {
+      "Field": "voiceChatGroup",
+      "Name": "语音聊天组",
+      "Description": "位掩码：只有当两位玩家的角色所属组具有相同的位时，他们才能进行语音聊天（且语音聊天在选项中被启用）。原版中，主持人和一些合作者为1，其他情况为0。"
+    },
+    {
+      "Field": "roleNameColor",
+      "Name": "角色名称颜色",
+      "Description": "具有此角色的角色名称显示的颜色：1 友好，2 敌对。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "roleNameId",
+      "Name": "角色名称文本ID",
+      "Description": "菜单文本显示为具有此角色名称的角色名（原版 331100+）。0：无。"
+    },
+    {
+      "Field": "threatLv",
+      "Name": "威胁等级",
+      "Description": "威胁等级槽位（0-31）在具有此角色的角色出现在世界时设置；其效果尚未确定。对于入侵者角色，原版值为2-4，其他情况为0。"
+    },
+    {
+      "Field": "phantomParamId_vowRank1",
+      "Name": "幽影树参数ID：誓言等级1",
+      "Description": "游戏中似乎未使用：誓约等级始终为0，因此使用幻影参数ID代替。原版副本使用幻影参数ID。"
+    },
+    {
+      "Field": "phantomParamId_vowRank2",
+      "Name": "幽影树参数ID：誓言等级2",
+      "Description": "游戏中似乎未使用：誓约等级始终为0，因此使用幻影参数ID代替。原版副本使用幻影参数ID。"
+    },
+    {
+      "Field": "phantomParamId_vowRank3",
+      "Name": "幽影树参数ID：誓言等级3",
+      "Description": "游戏中似乎未使用：誓约等级始终为0，因此使用幻影参数ID代替。原版副本使用幻影参数ID。"
+    },
+    {
+      "Field": "spEffectID_vowRank0",
+      "Name": "SpEffect ID：誓言等级0",
+      "Description": "当角色承担此角色时，额外的SpEffect被应用到你的玩家角色上（誓约等级始终为0）。-1：无。原版在合作者行上为8801。"
+    },
+    {
+      "Field": "spEffectID_vowRank1",
+      "Name": "SpEffect ID：誓言等级1",
+      "Description": "游戏中似乎未使用：誓约等级始终为0。原版中设置为-1。"
+    },
+    {
+      "Field": "spEffectID_vowRank2",
+      "Name": "SpEffect ID：誓言等级2",
+      "Description": "游戏中似乎未使用：誓约等级始终为0。原版中设置为-1。"
+    },
+    {
+      "Field": "spEffectID_vowRank3",
+      "Name": "SpEffect ID：誓言等级3",
+      "Description": "游戏中似乎未使用：誓约等级始终为0。原版中设置为-1。"
+    },
+    {
+      "Field": "signPhantomId",
+      "Name": "签署幽影幻影身份。",
+      "Description": "在召唤记号处显示的幽灵参数行（重现角色类型11的幽灵），使用标志所有者的角色。-1：无幽灵外观。"
+    },
+    {
+      "Field": "nonPlayerSummonStartAnimId",
+      "Name": "NPC召唤到达动画ID",
+      "Description": "如同召唤到达动画ID，适用于非玩家角色（NPC幻影）的召唤角色。合作者行中的原版编号20039。0：无。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

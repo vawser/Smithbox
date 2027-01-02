@@ -1,0 +1,98 @@
+{
+  "Param": "SHOP_LINEUP_PARAM",
+  "Type": "SHOP_LINEUP_PARAM",
+  "Name": "SHOP_LINEUP_PARAM",
+  "Description": "商店列表（ShopLineupParam）和制作列表（ShopLineupParam_Recipe）。商店列表显示了其对话脚本通过的ID范围内的行数；只有当其可见性标志允许时，一行才会被列出。菜单标题和图标来自该范围内第一个存在的行。",
+  "Fields": [
+    {
+      "Field": "equipId",
+      "Name": "参考ID",
+      "Description": "根据装备类型选择的参数，该物品已售出。对于自定义武器，请查看EquipParamCustomWeapon行（其武器和战灰）。"
+    },
+    {
+      "Field": "value",
+      "Name": "价格覆盖",
+      "Description": "价格，以货币类型支付。−1：物品的销售价值 × 价格乘数 + 价格加成（自定义武器没有销售价值，因此设置价格）。0：免费。"
+    },
+    {
+      "Field": "mtrlId",
+      "Name": "所需材料ID",
+      "Description": "交易所需的材料集（EquipMtrlSetParam），已显示价格。制作行在配方中使用它。−1：无。"
+    },
+    {
+      "Field": "eventFlag_forStock",
+      "Name": "库存计数器 - 事件标志ID",
+      "Description": "连续8个活动标志中的第一个显示已购买的数量，以二进制形式表示（该标志为第0位）。剩余库存=待售数量−该计数。0：无限库存。"
+    },
+    {
+      "Field": "eventFlag_forRelease",
+      "Name": "可见性 - 事件标志ID",
+      "Description": "该行仅在此事件标志开启时列出。0：始终列出。"
+    },
+    {
+      "Field": "sellQuantity",
+      "Name": "待售数量",
+      "Description": "可购买的总量，计数在库存计数器标志中。−1：无限。如果没有库存计数器标志，则库存是无限的。"
+    },
+    {
+      "Field": "pad3",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "equipType",
+      "Name": "装备类型",
+      "Description": "参考ID参数：0表示武器，1表示保护者，2表示配件，3表示物品，4表示战灰，5表示自定义武器。同时选择由名称-文本ID使用的文本文件。"
+    },
+    {
+      "Field": "costType",
+      "Name": "货币类型",
+      "Description": "价格的货币单位：0 卢恩，1 龙之心，2 星光碎片，3 商品22000（非原版有售），4 战争之灰，5 巴伊尔之心。适用于覆盖的价格和计算出的价格。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "setNum",
+      "Name": "购买金额",
+      "Description": "每次购买获得的物品数量；超过1时，菜单会显示套装大小。原版制作使用5和10用于飞镖和箭矢。"
+    },
+    {
+      "Field": "value_Add",
+      "Name": "价格添加",
+      "Description": "当价格覆盖值为-1时，添加到物品的销售价值（经过价格乘数后）。否则将被忽略。"
+    },
+    {
+      "Field": "value_Magnification",
+      "Name": "价格乘数",
+      "Description": "当价格覆盖值为-1时，会乘以物品的销售价值。否则将被忽略。"
+    },
+    {
+      "Field": "iconId",
+      "Name": "图标ID",
+      "Description": "图标显示代替物品自身的图标。−1：物品的图标。"
+    },
+    {
+      "Field": "nameMsgId",
+      "Name": "名称 - 文本ID",
+      "Description": "文本ID用于替代设备类型的文本文件中的物品名称、摘要和描述。−1：物品自身的文本。原版使用它来显示地图说明。"
+    },
+    {
+      "Field": "menuTitleMsgId",
+      "Name": "菜单标题 - 文本ID",
+      "Description": "商店菜单标题文本。仅读取商店ID范围中第一行存在的文本。−1：未设置。"
+    },
+    {
+      "Field": "menuIconId",
+      "Name": "菜单图标ID",
+      "Description": "商店菜单图标。仅从商店的ID范围的第一行现有行中读取。−1：未设置。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

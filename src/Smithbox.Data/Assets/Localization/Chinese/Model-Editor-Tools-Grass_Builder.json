@@ -1,0 +1,208 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_GrassBuilder_Header",
+      "Text": "草"
+    },
+    {
+      "Key": "MODEL_ToolWindow_View_Toggle_Grass_Builder",
+      "Text": "GRASS 构建器"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Unsupported_Game",
+      "Text": "GRASS文件被《只狼》、《艾尔登法环》、《装甲核心VI》和《夜想曲》使用。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Hint",
+      "Text": "为已加载的地图部件或资源生成一个基于其网格构建的GRASS文件。游戏会在GRASS网格上动态生成草，使用每个顶点的密度在六个槽位中分配。MSB部分为每个槽位选择草的类型（其六个GrassTypeParam ID）。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_File_Header",
+      "Text": "文件"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_File_Header_TT",
+      "Text": "此视图中已加载模型的 GRASS 文件。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_No_Model",
+      "Text": "加载一个地图片段或资源以构建其GRASS文件。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Not_Holder",
+      "Text": "{0} 不是地图碎片或资产。只有这些使用GRASS文件，因为只有地图碎片和资产部分名称为草类型。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Not_Holder_SDT",
+      "Text": "{0} 不是地图碎片。在《只狼》中，只有地图碎片（mapbnd）使用GRASS文件：没有任何物体拥有该文件，且只有地图碎片的部件名称表示草类。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Not_Holder_AC6",
+      "Text": "{0} 不是资产。在《装甲核心 VI》中，只有资产（geombnd）使用 GRASS 文件：地图块部件名称不会指定草类型。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Open_World_Tile",
+      "Text": "这是一块开放世界地图碎片。它们的部件名称为草类，但没有一种有GRASS文件，因为开放世界中的草来自其他地方。游戏是否在这里读取GRASS文件尚未测试。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_No_File",
+      "Text": "{0} 没有 GRASS 文件。选择要生长草的网格以及起始密度，然后创建一个。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_File_Info",
+      "Text": "{0}：{1}个顶点，{2}个面，{3}个体积"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_New_File",
+      "Text": "在此构建。保存模型时将其添加到模型的 binder。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Meshes_Header",
+      "Text": "网格"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Meshes_Header_TT",
+      "Text": "构成GRASS网格的FLVER网格的三角形（LOD 0）。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Meshes_Selected",
+      "Text": "选择了{0}个{1}网格。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Select_All",
+      "Text": "全选"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Select_All_TT",
+      "Text": "选择模型的每个网格。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Select_None",
+      "Text": "选择无"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Select_None_TT",
+      "Text": "清除所选的网格。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Mesh_Entry",
+      "Text": "网格 {0}：{1}（{2} 个三角形）"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Mesh_Entry_TT",
+      "Text": "此网格的三角形是否进入GRASS网格。地面网格通常是首选。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Faces_Header",
+      "Text": "面"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Faces_Header_TT",
+      "Text": "根据它们所面向的方向，保留所选网格中的哪些三角形。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Max_Angle_Format",
+      "Text": "最陡：与向上方向夹角 %.0f 度"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Max_Angle_TT",
+      "Text": "距离垂直方向更远的三角形会被排除在外。90度保持墙壁；180度保持所有三角形。原版GRASS文件也涵盖墙壁和悬挑部分。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Faces_Kept",
+      "Text": "保留了{1}个三角形中的{0}个。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Densities_Header",
+      "Text": "密度"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Densities_Header_TT",
+      "Text": "每个顶点在各槽位的初始密度。0 表示不生成该槽位的草；1 表示完整密度。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Density_Format",
+      "Text": "槽位 {0}：%.2f"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Density_TT",
+      "Text": "槽位 {0} 的密度，其草类型是该部分的草 ID {0}，在《只狼》中为 MSB（GrassTypeParamID{0}），在《艾尔登法环》中为 GrassParamId{0}。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_No_Density",
+      "Text": "每个槽位都是0，因此文件不会生成任何内容。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Actions_Header_TT",
+      "Text": "根据上述设置构建 GRASS 文件。构建操作可撤销。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Rebuild_Note",
+      "Text": "这块地图已经有一个GRASS文件。重建会将其网格和绘制的密度替换为上述设置。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Build",
+      "Text": "构建GRASS文件"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Build_TT",
+      "Text": "从选定的网格中构建{0}。当模型保存时，它会被添加到模型的绑定器中，位于其FLVER旁边。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Rebuild",
+      "Text": "重新构建 GRASS 文件"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Rebuild_TT",
+      "Text": "将 {0} 的内容替换为从所选网格构建的网格。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Progress_Header",
+      "Text": "进展"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Progress_Header_TT",
+      "Text": "正在进行的构建。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Building",
+      "Text": "正在构建..."
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Cancel_TT",
+      "Text": "停止构建。没有任何变化。"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Built_Log",
+      "Text": "为 {0} 构建了 GRASS 文件：{1} 个顶点，{2} 个面，{3} 个体积"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Build_Failed",
+      "Text": "无法构建 {0} 的GRASS文件"
+    },
+    {
+      "Key": "MODEL_GrassBuilder_Check_Failed",
+      "Text": "为 {0} 构建的 GRASS 文件未通过检查，未被使用：{1}"
+    },
+    {
+      "Key": "MODEL_History_Grass_Build",
+      "Text": "为 {0} 构建 GRASS 文件"
+    },
+    {
+      "Key": "MODEL_History_Grass_Rebuild",
+      "Text": "为 {0} 重建 GRASS 文件"
+    },
+    {
+      "Key": "MODEL_Data_Grass_Already_In_Binder",
+      "Text": "未添加内置的GRASS文件：{0}已经存在。"
+    }
+  ]
+}

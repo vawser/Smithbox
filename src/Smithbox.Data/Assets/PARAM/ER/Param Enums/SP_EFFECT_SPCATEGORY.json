@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "SpEffect Category"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "特殊效果类别"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Different effects stack. Re-applying the same row while it is active is refused: the running effect is not refreshed."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "不同的效果可以叠加。在效果处于激活状态时重新应用同一行效果将被拒绝：运行中的效果不会刷新。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Suspend 10002"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "暂停 10002"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Stacks like None. While any effect of this category is active, every category 10002 effect is suspended; they resume when the last one ends. Unused in vanilla."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "像“无”一样堆叠。当此类别的任何效果处于激活状态时，所有类别编号为10002的效果都会暂停；当最后一个效果结束时，这些效果会恢复。在原始版本中未使用。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Stack Self"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "自身叠加"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The same row can be applied again and again: each application adds another instance."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "同一行可以反复应用：每次应用都会增加另一个实例。"
         }
       ]
     },
@@ -58,12 +86,20 @@
         {
           "Language": "English",
           "Text": "Reset on Apply"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "应用时重置"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Re-applying the same row replaces the running instance and restarts its timer. Different rows stack."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "重新应用同一行会替换正在运行的实例并重新启动其计时器。不同的行会堆叠。"
         }
       ]
     },
@@ -73,12 +109,20 @@
         {
           "Language": "English",
           "Text": "Replace (Same Priority)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换 (相同优先级)"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "A new effect replaces an existing one of this category with the same Category Priority. Different priorities coexist."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "一个新的效果以相同的类别优先级替换该类别中现有的效果。不同的优先级可以共存。"
         }
       ]
     },
@@ -88,12 +132,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -103,12 +155,20 @@
         {
           "Language": "English",
           "Text": "None (No Rule)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无 (无规则)"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "No stacking rule: behaves like None (different effects stack, re-applying the same row is refused)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无堆叠规则：表现为无（不同效果堆叠，重复应用同一行被拒绝）。"
         }
       ]
     },
@@ -118,12 +178,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -133,12 +201,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -148,12 +224,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -163,12 +247,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -178,12 +270,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -193,12 +293,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -208,12 +316,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -223,12 +339,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -238,12 +362,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -253,12 +385,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -268,12 +408,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -283,12 +431,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -298,12 +454,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -313,12 +477,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -328,12 +500,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -343,12 +523,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -358,12 +546,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -373,12 +569,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -388,12 +592,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -403,12 +615,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -418,12 +638,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -433,12 +661,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -448,12 +684,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -463,12 +707,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -478,12 +730,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -493,12 +753,20 @@
         {
           "Language": "English",
           "Text": "Replace Previous"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换先前效果"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category: a new effect replaces the existing effect of this category in place (it takes the new row and its timer restarts)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个：新效果会替换该类别现有效果的位置（它占据新行，计时器重新开始）。"
         }
       ]
     },
@@ -508,12 +776,20 @@
         {
           "Language": "English",
           "Text": "Replace (Same Priority)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换 (相同优先级)"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "A new effect replaces an existing one of this category with the same Category Priority. Different priorities coexist."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "一个新的效果以相同的类别优先级替换该类别中现有的效果。不同的优先级可以共存。"
         }
       ]
     },
@@ -523,12 +799,20 @@
         {
           "Language": "English",
           "Text": "Replace (Same Priority)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "替换 (相同优先级)"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "A new effect replaces an existing one of this category with the same Category Priority. Different priorities coexist."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "一个新的效果以相同的类别优先级替换该类别中现有的效果。不同的优先级可以共存。"
         }
       ]
     },
@@ -538,12 +822,20 @@
         {
           "Language": "English",
           "Text": "Only Highest Priority Active"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅最高优先级活动"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Effects stack, but each frame only the one with the lowest Category Priority number is active; the others are suspended until it ends. Blocks items/spells with use limit 5."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "效果堆叠，但每帧只有类别优先级最低的那个效果生效；其他效果会暂停，直到该效果结束。阻挡使用限制为5的物品/法术。"
         }
       ]
     },
@@ -553,12 +845,20 @@
         {
           "Language": "English",
           "Text": "Damage Level Override (Highest Priority)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "伤害等级覆盖（最高优先级）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Effects stack. The active one with the lowest Category Priority number supplies the damage level remap (dmgLv fields). Blocks items/spells with use limit 6."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "效果堆叠。类别优先级最低的激活效果提供伤害等级重新映射（dmgLv字段）。阻挡使用限制为6的物品/法术。"
         }
       ]
     },
@@ -568,12 +868,20 @@
         {
           "Language": "English",
           "Text": "Only Highest Priority Active"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅最高优先级活动"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Effects stack, but each frame only the one with the lowest Category Priority number is active; the others are suspended until it ends."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "效果堆叠，但每个帧只有类别优先级最低的那个效果处于激活状态；其他效果会暂停直到该效果结束。"
         }
       ]
     },
@@ -583,12 +891,20 @@
         {
           "Language": "English",
           "Text": "Replace If Higher Priority"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先级更高时替换"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category. A new effect replaces the existing one if its Category Priority number is lower or equal; otherwise the new effect is refused."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个。如果新效果的类别优先级数值更低或相等，则替换现有效果；否则，新效果将被拒绝。"
         }
       ]
     },
@@ -598,12 +914,20 @@
         {
           "Language": "English",
           "Text": "Replace If Higher Priority"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先级更高时替换"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category. A new effect replaces the existing one if its Category Priority number is lower or equal; otherwise the new effect is refused."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个。如果新效果的类别优先级数值更低或相等，则替换现有效果；否则，新效果将被拒绝。"
         }
       ]
     },
@@ -613,12 +937,20 @@
         {
           "Language": "English",
           "Text": "Replace If Higher Priority"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先级更高时替换"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category. A new effect replaces the existing one if its Category Priority number is lower or equal; otherwise the new effect is refused."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个。如果新效果的类别优先级数值更低或相等，则替换现有效果；否则，新效果将被拒绝。"
         }
       ]
     },
@@ -628,12 +960,20 @@
         {
           "Language": "English",
           "Text": "Replace If Higher Priority"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先级更高时替换"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "One per category. A new effect replaces the existing one if its Category Priority number is lower or equal; otherwise the new effect is refused."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个类别一个。如果新效果的类别优先级数值更低或相等，则替换现有效果；否则，新效果将被拒绝。"
         }
       ]
     },
@@ -643,12 +983,20 @@
         {
           "Language": "English",
           "Text": "Apply First"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先应用"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Apply First: while an effect of this category is active, any new effect of the same category is refused. Blocks items/spells with use limit 1."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "首先应用：当此类效果处于激活状态时，任何新的同类效果将被拒绝。使用限制为1的物品/法术将被阻挡。"
         }
       ]
     },
@@ -658,12 +1006,20 @@
         {
           "Language": "English",
           "Text": "Apply First (Damage Level Change)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先应用（伤害等级变化）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Apply First: while an effect of this category is active, any new effect of the same category is refused. Blocks items/spells with use limit 2, 11, 12 or 13."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "应用优先：当此类效果处于激活状态时，任何新的同类效果将被拒绝。阻挡使用限制为2、11、12或13的物品/法术。"
         }
       ]
     },
@@ -673,12 +1029,20 @@
         {
           "Language": "English",
           "Text": "Apply First"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先应用"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Apply First: while an effect of this category is active, any new effect of the same category is refused. Suspended while a category 1 effect is active. Blocks items/spells with use limit 4, 12 or 13. Unused in vanilla."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "应用优先：当此类效果处于激活状态时，任何新的同类效果将被拒绝。在第一类效果激活期间暂停。阻挡使用限制为4、12或13的物品/法术。在原始版本中未使用。"
         }
       ]
     },
@@ -688,12 +1052,20 @@
         {
           "Language": "English",
           "Text": "Apply First (Blood Loss)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先应用（出血）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Apply First: while an effect of this category is active, any new effect of the same category is refused. Vanilla blood loss build-up. Blocks items/spells with use limit 7."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "首先应用：当此类效果处于激活状态时，任何新的同类效果将被拒绝。原版的血量损失累积机制。阻挡使用限制为7的物品/法术。"
         }
       ]
     },
@@ -703,12 +1075,20 @@
         {
           "Language": "English",
           "Text": "Apply First (Poison)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先应用（中毒）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Apply First: while an effect of this category is active, any new effect of the same category is refused. Vanilla poison build-up. Blocks items/spells with use limit 8."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "首先应用：当此类效果处于激活状态时，任何新的同类效果将被拒绝。类似普通毒药的效果积累。阻挡使用期限为8秒的物品/法术。"
         }
       ]
     },
@@ -718,12 +1098,20 @@
         {
           "Language": "English",
           "Text": "Apply First (Scarlet Rot)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先应用（猩红腐败）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Apply First: while an effect of this category is active, any new effect of the same category is refused. Vanilla scarlet rot build-up. Blocks items/spells with use limit 9."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "首先应用：当此类效果处于激活状态时，任何新的同类效果将被拒绝。原版猩红腐烂构建效果。阻挡使用限制为9的物品/法术。"
         }
       ]
     },
@@ -733,12 +1121,20 @@
         {
           "Language": "English",
           "Text": "Apply First"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先应用"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Apply First: while an effect of this category is active, any new effect of the same category is refused. Vanilla left-hand enchant check rows. Blocks items/spells with use limit 14."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "首先应用：当此类效果处于激活状态时，拒绝任何新的同类效果。使用限制为14的左手魔法行。阻挡物品/法术。"
         }
       ]
     },
@@ -748,12 +1144,20 @@
         {
           "Language": "English",
           "Text": "Apply First (Frostbite)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先应用（冻伤）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Apply First: while an effect of this category is active, any new effect of the same category is refused. Vanilla frostbite build-up. Blocks items/spells with use limit 10."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "首先应用：当此类效果处于激活状态时，任何新的同类效果将被拒绝。模拟霜冻的积累效果。阻挡使用限制为10的物品/法术。"
         }
       ]
     },
@@ -763,12 +1167,20 @@
         {
           "Language": "English",
           "Text": "Apply First (Death Blight)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先应用（死亡咒死）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Apply First: while an effect of this category is active, any new effect of the same category is refused. Vanilla death blight build-up. Blocks items/spells with use limit 15."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "首先应用：当此类效果处于激活状态时，任何新的同类效果将被拒绝。类似于原版死亡枯萎病的积累效果。阻挡使用限制为15的物品/法术。"
         }
       ]
     },
@@ -778,12 +1190,20 @@
         {
           "Language": "English",
           "Text": "Apply First (Sleep)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先应用（睡眠）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Apply First: while an effect of this category is active, any new effect of the same category is refused. Vanilla sleep build-up. Blocks items/spells with use limit 16."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "首先应用：当此类效果处于激活状态时，任何新的同类效果将被拒绝。模拟睡眠效果累积。阻止使用限制为16的物品/法术。"
         }
       ]
     },
@@ -793,12 +1213,20 @@
         {
           "Language": "English",
           "Text": "Apply First (Madness)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先应用（发狂）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Apply First: while an effect of this category is active, any new effect of the same category is refused. Vanilla madness build-up. Blocks items/spells with use limit 17."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "首先应用：当此类效果处于激活状态时，任何新的同类效果将被拒绝。这是传统的疯狂构建机制。阻挡使用限制为17的物品/法术。"
         }
       ]
     }

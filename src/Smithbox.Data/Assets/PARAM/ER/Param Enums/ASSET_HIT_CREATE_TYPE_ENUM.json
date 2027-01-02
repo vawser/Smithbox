@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ASSET_HIT_CREATE_TYPE_ENUM"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "资产命中生成类型枚举"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "LO Only"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅LO"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "HI Only"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅HI"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     }

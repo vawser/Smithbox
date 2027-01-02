@@ -1,0 +1,33 @@
+{
+  "Param": "MENUPROPERTY_LAYOUT",
+  "Type": "MENUPROPERTY_LAYOUT",
+  "Name": "MENUPROPERTY_LAYOUT",
+  "Description": "物品、装备和状态面板显示每个属性所在的位置。一个面板从固定的行ID开始，取该行以及文件顺序中的后续行，直到第一个布局路径为空的行为止。",
+  "Fields": [
+    {
+      "Field": "LayoutPath",
+      "Name": "布局路径",
+      "Description": "显示此条目的菜单元素（位于面板的布局中）名称，例如“TopItem_0”。为空：结束面板的行列表。"
+    },
+    {
+      "Field": "PropertyID",
+      "Name": "属性 ID",
+      "Description": "菜单属性规格参数中的行（属性），其值显示在此元素中。当该属性没有文本且Caption Text ID为0或更小时，该元素将被隐藏。"
+    },
+    {
+      "Field": "CaptionTextID",
+      "Name": "标题文本ID",
+      "Description": "菜单文本作为标签显示，用于替代属性自身的标题。0或以下：使用属性的标题。"
+    },
+    {
+      "Field": "HelpTextID",
+      "Name": "帮助文本ID",
+      "Description": "当光标位于此元素上时，在字段帮助中显示菜单文本。0或更低：该元素没有帮助条目。"
+    },
+    {
+      "Field": "reserved",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

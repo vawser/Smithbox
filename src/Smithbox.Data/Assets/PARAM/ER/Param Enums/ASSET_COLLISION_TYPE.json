@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ASSET_COLLISION_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "资产碰撞类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Default"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "默认"
         }
       ]
     },
@@ -22,12 +30,20 @@
         {
           "Language": "English",
           "Text": "Ignore Large Enemy Hit (No Effect)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "忽略大型敌人攻击（无效果）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Not handled in Elden Ring: behaves like Default."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在《艾尔登法环》中未处理：表现为默认状态。"
         }
       ]
     },
@@ -37,12 +53,20 @@
         {
           "Language": "English",
           "Text": "Ignore Boss Hit (No Effect)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "忽略头目攻击（无效果）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Not handled in Elden Ring: behaves like Default."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在《艾尔登法环》中未处理：表现为默认状态。"
         }
       ]
     },
@@ -52,6 +76,10 @@
         {
           "Language": "English",
           "Text": "Type 11"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型11"
         }
       ]
     },
@@ -61,6 +89,10 @@
         {
           "Language": "English",
           "Text": "Type 12"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型12"
         }
       ]
     },
@@ -70,6 +102,10 @@
         {
           "Language": "English",
           "Text": "Type 13"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型13"
         }
       ]
     },
@@ -79,6 +115,10 @@
         {
           "Language": "English",
           "Text": "Type 14"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型14"
         }
       ]
     },
@@ -88,6 +128,10 @@
         {
           "Language": "English",
           "Text": "Type 15"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型15"
         }
       ]
     },
@@ -97,6 +141,10 @@
         {
           "Language": "English",
           "Text": "Type 16"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型16"
         }
       ]
     },
@@ -106,6 +154,10 @@
         {
           "Language": "English",
           "Text": "Ignore Camera Hit"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "忽略相机命中"
         }
       ]
     },
@@ -115,6 +167,10 @@
         {
           "Language": "English",
           "Text": "Ignore Camera and Damage Hit"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "忽略相机和伤害命中"
         }
       ]
     },
@@ -124,6 +180,10 @@
         {
           "Language": "English",
           "Text": "Only Camera Hit"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅相机命中"
         }
       ]
     },
@@ -133,6 +193,10 @@
         {
           "Language": "English",
           "Text": "Only Damage Hit"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅伤害命中"
         }
       ]
     },
@@ -142,6 +206,10 @@
         {
           "Language": "English",
           "Text": "Only Boss Hit"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅Boss命中"
         }
       ]
     },
@@ -151,6 +219,10 @@
         {
           "Language": "English",
           "Text": "Only Character Hit"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅角色命中"
         }
       ]
     },
@@ -160,6 +232,10 @@
         {
           "Language": "English",
           "Text": "Ignore Player and Camera Hit"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "忽略玩家和相机命中"
         }
       ]
     }

@@ -1,6 +1,14 @@
 {
   "Entries": [
     {
+      "Key": "PREF_GparamEditor_Annotation_Language",
+      "Text": "Annotation Language"
+    },
+    {
+      "Key": "PREF_GparamEditor_Annotation_Language_TT",
+      "Text": "The language for meta annotations (such as community group and field names)."
+    },
+    {
       "Key": "PREF_GparamEditor_File_List_Display_Aliases",
       "Text": "Display Aliases"
     },

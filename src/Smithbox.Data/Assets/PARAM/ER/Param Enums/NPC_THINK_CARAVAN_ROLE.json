@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "NPC_THINK_CARAVAN_ROLE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "NPC思考_商队角色"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Attack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "攻击"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Guard"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "守卫"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Master"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "主人"
         }
       ]
     }

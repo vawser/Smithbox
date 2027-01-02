@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ASSET_PENETRATION_BULLET_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "资产穿透子弹类型"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Automatic"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "自动"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Static assets act as map, dynamic assets as objects."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "静态资源充当地图，动态资源充当对象。"
         }
       ]
     },
@@ -28,6 +40,10 @@
         {
           "Language": "English",
           "Text": "Treat as Map"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "视为地图"
         }
       ]
     },
@@ -37,6 +53,10 @@
         {
           "Language": "English",
           "Text": "Treat as Object"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "视为对象处理"
         }
       ]
     },
@@ -46,6 +66,10 @@
         {
           "Language": "English",
           "Text": "Treat as Character"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "视为角色"
         }
       ]
     },
@@ -55,6 +79,10 @@
         {
           "Language": "English",
           "Text": "Always Pass Through"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "始终穿透"
         }
       ]
     }

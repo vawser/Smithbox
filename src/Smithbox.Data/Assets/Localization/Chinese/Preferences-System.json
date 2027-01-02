@@ -97,6 +97,14 @@
       "Text": "启用后，发送日志消息的作用域将包含在日志消息中。"
     },
     {
+      "Key": "PREF_Logger_Hide_File_Dictionary_Warnings",
+      "Text": "隐藏文件字典警告"
+    },
+    {
+      "Key": "PREF_Logger_Hide_File_Dictionary_Warnings_TT",
+      "Text": "隐藏游戏存档文件字典中的警告信息（未命名的文件哈希值、重复的文件名和未缓存的查找），在警告日志中。"
+    },
+    {
       "Key": "PREF_Developer_Enable_Tools",
       "Text": "启用开发者工具"
     },
@@ -111,6 +119,182 @@
     {
       "Key": "PREF_Developer_Smithbox_Build_Folder_TT",
       "Text": "选择 Smithbox 的构建目录（Smithbox.sln 所在位置）。"
+    },
+    {
+      "Key": "PREF_Mcp_Enable_Server",
+      "Text": "启用MCP服务器"
+    },
+    {
+      "Key": "PREF_Mcp_Enable_Server_TT",
+      "Text": "让此计算机上的 AI 助手（如 Claude，或 VS Code 中的工具及 Cursor）阅读和编辑 Smithbox 中的打开项目。仅此计算机上的程序可以连接。"
+    },
+    {
+      "Key": "PREF_Mcp_Port",
+      "Text": "移植"
+    },
+    {
+      "Key": "PREF_Mcp_Port_TT",
+      "Text": "服务器监听的端口。如果已有其他程序使用该端口，请更改。助手的设置必须使用相同的端口。"
+    },
+    {
+      "Key": "PREF_Mcp_Allow_Edits",
+      "Text": "允许编辑"
+    },
+    {
+      "Key": "PREF_Mcp_Allow_Edits_TT",
+      "Text": "让助手更改项目数据。他们的更改将显示为未保存的更改，并且可以像您自己的更改一样被撤销。关闭此选项后，助手只能读取。"
+    },
+    {
+      "Key": "PREF_Mcp_Allow_Saving",
+      "Text": "允许保存"
+    },
+    {
+      "Key": "PREF_Mcp_Allow_Saving_TT",
+      "Text": "让助手保存项目。当关闭时，他们的更改将保持未保存状态，直到您手动保存它们。"
+    },
+    {
+      "Key": "PREF_Mcp_Status",
+      "Text": "状态"
+    },
+    {
+      "Key": "PREF_Mcp_Status_TT",
+      "Text": "服务器是否正在运行，以及要提供给助手的地址。“复制命令设置”会复制适用于启动程序而非使用地址的助手设置。"
+    },
+    {
+      "Key": "PREF_Mcp_Status_Running",
+      "Text": "运行在 {0} 处"
+    },
+    {
+      "Key": "PREF_Mcp_Status_Stopped",
+      "Text": "停止了。"
+    },
+    {
+      "Key": "PREF_Mcp_Copy_Url",
+      "Text": "复制地址"
+    },
+    {
+      "Key": "PREF_Mcp_Copy_Stdio_Config",
+      "Text": "复制命令设置"
+    },
+    {
+      "Key": "PREF_Logger_Enable_Project_Load_Log",
+      "Text": "项目加载日志"
+    },
+    {
+      "Key": "PREF_Logger_Enable_Project_Load_Log_TT",
+      "Text": "将加载项目时的每一步以及它使用的内存量写入 Smithbox 文件夹中的 project_load_log.txt 文件中。如果 Smithbox 在加载项目时关闭，请启用此功能，然后在报告时包含该文件。"
+    },
+    {
+      "Key": "PREF_Mcp_Allow_File_Access",
+      "Text": "允许文件访问"
+    },
+    {
+      "Key": "PREF_Mcp_Allow_File_Access_TT",
+      "Text": "允许助手在项目的外部这台计算机上读取和写入文件，例如从文件导入纹理或将图片保存到文件夹。除非需要，否则关闭此功能：这台计算机上的任何程序都可以连接到服务器。"
+    },
+    {
+      "Key": "PREF_Mcp_Tool_Groups",
+      "Text": "工具组"
+    },
+    {
+      "Key": "PREF_Mcp_Tool_Groups_TT",
+      "Text": "提供哪些编辑工具助手。当打开的项目有该编辑时，自动提供编辑工具。较少的工具会让助手有更多空间，使其能做出更好的选择。"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Mode_Auto",
+      "Text": "自动"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Mode_On",
+      "Text": "在"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Mode_Off",
+      "Text": "关闭"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Params",
+      "Text": "参数"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Text",
+      "Text": "文本"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Maps",
+      "Text": "地图"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Gparams",
+      "Text": "图形参数"
+    },
+    {
+      "Key": "PREF_Mcp_Group_TimeActs",
+      "Text": "时间动作"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Emevd",
+      "Text": "事件脚本（EMEVD）"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Esd",
+      "Text": "状态机（电子系统设计）"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Lua",
+      "Text": "Lua 脚本"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Materials",
+      "Text": "材质"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Behaviors",
+      "Text": "行为"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Textures",
+      "Text": "纹理"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Models",
+      "Text": "模型"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Views",
+      "Text": "编辑器视图（FX、过场动画、动画、面部生成、投射物）"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Cutscenes",
+      "Text": "过场动画"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Fx",
+      "Text": "效果"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Projectiles",
+      "Text": "投射物"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Havok",
+      "Text": "Havok 文件"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Sounds",
+      "Text": "听起来"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Animations",
+      "Text": "动画"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Faces",
+      "Text": "面"
+    },
+    {
+      "Key": "PREF_Mcp_Group_Bhv",
+      "Text": "AC6 行为模式"
     }
   ]
 }

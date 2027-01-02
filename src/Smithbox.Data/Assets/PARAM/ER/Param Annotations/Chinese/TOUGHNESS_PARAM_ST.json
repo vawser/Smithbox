@@ -1,0 +1,53 @@
+{
+  "Param": "TOUGHNESS_PARAM_ST",
+  "Type": "TOUGHNESS_PARAM_ST",
+  "Name": "TOUGHNESS_PARAM_ST",
+  "Description": "动画韧性窗口期间的韧性（toughness）。TAE 韧性事件指定所使用的行（0-255，因此只有不超过 255 的行可达）以及采用哪把武器的韧性倍率；无窗口激活时始终使用第 0 行。窗口开始时，根据该行重新计算角色的最大和当前韧性。玩家：最大值 = 100 x（武器韧性倍率 x 武器的 EquipParamWeapon 韧性率 + 防具韧性倍率 x 所有 EquipParamProtector 韧性率之和）。敌人：最大值 = 下方的最小值（NpcParam 韧性的百分比）。",
+  "Fields": [
+    {
+      "Field": "correctionRate",
+      "Name": "武器平衡倍率",
+      "Description": "将事件名称“TAE”指定的武器韧性率（装备参数武器的硬度校正率）进行乘法计算；结果将加到玩家最大韧性的护甲部分中。不适用于敌人。原版中的第0行（无窗口）使用0，因此仅在有窗口的情况下护甲才计入。"
+    },
+    {
+      "Field": "minToughness",
+      "Name": "最低力量值",
+      "Description": "在窗口开始时应用楼层：最大力量至少提高到此值，如果当前力量较低，则提高到该值。当“最小忽略乘数”关闭时，这是窗口计算出的最大值的百分比（原版80 = 80%）。当“最小忽略乘数”开启时，这是基于100的力量等级的固定值（玩家）或NpcParam坚韧度的百分比（敌人）；原版160-251行将其设置为武器力量乘数的100倍。0 = 无楼层。"
+    },
+    {
+      "Field": "isNonEffectiveCorrectionForMin",
+      "Name": "最小忽略乘数。",
+      "Description": "如果启用，最小韧性将基于基础韧性等级来计算（玩家为100，NpcParam Toughness为敌人），而不是视窗乘以的最大值。启用此选项时，敌人仅从具有此设置的行中获得韧性下限。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "spEffectId",
+      "Name": "stagger Override SpEffect",
+      "Description": "仅限玩家使用。当姿态保持时，来袭攻击的伤害等级通过此SpEffect的Damage Level替换字段进行替换（dmgLv_）。-1：从当前姿态中选择：SpEffect 6354时取100或更高，6353时取70，6352时取50，6351时取30，否则取6350。原版数据使用6352或6353。"
+    },
+    {
+      "Field": "proCorrectionRate",
+      "Name": "护甲恢复值乘数",
+      "Description": "仅限玩家使用。将穿戴的护甲的总重量率（EquipParamProtector Toughness Correct Rate，四个槽位）乘以窗口内的最大重量。原版为1，或在设置重量下限的多数行中为0.5。"
+    },
+    {
+      "Field": "pvpToughnessDamageRate",
+      "Name": "PvP 韧性承受伤害倍数",
+      "Description": "当韧性窗口激活时，该角色从玩家角色攻击中受到的韧性伤害会增加。1 = 无变化。"
+    },
+    {
+      "Field": "pvpHpDamageRate",
+      "Name": "PvP 承受 HP 伤害倍率",
+      "Description": "当韧性窗口处于激活状态且韧性未损坏时，该角色从玩家角色攻击中受到的伤害（五种伤害类型）会乘以韧性值。1 = 无变化。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

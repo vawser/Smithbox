@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "DefaultKeyAssignTraits"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "默认按键分配特性"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Held"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "按住"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Press"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "按下"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Hold"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "长按"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Repeat"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "重复"
         }
       ]
     }

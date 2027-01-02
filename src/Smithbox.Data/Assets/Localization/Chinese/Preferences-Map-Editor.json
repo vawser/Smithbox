@@ -22,7 +22,7 @@
     },
     {
       "Key": "PREF_MapEditor_Map_List_Enable_Load_on_Double_Click_TT",
-      "Text": "启用后，双击地图列表中的地图将加载该地图。"
+      "Text": "双击地图列表中的地图即可加载；若已加载，则在视口中框选该地图。可从右键菜单卸载地图。"
     },
     {
       "Key": "PREF_MapEditor_Map_List_Display_Map_Aliases",
@@ -90,7 +90,7 @@
     },
     {
       "Key": "PREF_MapEditor_Properties_Display_Property_Attributes",
-      "Text": "显示属性属性"
+      "Text": "显示属性"
     },
     {
       "Key": "PREF_MapEditor_Properties_Display_Property_Attributes_TT",
@@ -143,6 +143,22 @@
     {
       "Key": "PREF_MapEditor_Properties_Display_Reference_Alias_TT",
       "Text": "启用后，地图对象引用将显示地图对象的别名。"
+    },
+    {
+      "Key": "PREF_MapEditor_Enable_Character_Composition",
+      "Text": "显示类似玩家的角色"
+    },
+    {
+      "Key": "PREF_MapEditor_Enable_Character_Composition_TT",
+      "Text": "显示具有CharaInitParam行中的身体和护甲的血族敌人，而不是角色标记。包含这些角色较多的地图加载时间会更长。"
+    },
+    {
+      "Key": "PREF_MapEditor_Hold_Idle_Poses_On_Load",
+      "Text": "在地图加载时保持闲置姿势"
+    },
+    {
+      "Key": "PREF_MapEditor_Hold_Idle_Poses_On_Load_TT",
+      "Text": "地图加载后，将带姿势的资产置于其动画的第一帧，避免持续播放动画的开销。"
     },
     {
       "Key": "PREF_MapEditor_Enable_Character_Substitution",

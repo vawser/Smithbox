@@ -1,0 +1,16 @@
+{
+  "Entries": [
+    {
+      "Key": "MAPDAT_FileList_Toggle_Map_Cache_ON",
+      "Text": "从缓存加载"
+    },
+    {
+      "Key": "MAPDAT_FileList_Toggle_Map_Cache_OFF",
+      "Text": "从文件加载"
+    },
+    {
+      "Key": "MAPDAT_FileList_Toggle_Map_Cache_TT",
+      "Text": "选择是每次选择条目时重新加载地图，还是缓存加载并稍后重用。\n\n当前模式：\n{0}"
+    }
+  ]
+}

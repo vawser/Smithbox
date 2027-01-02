@@ -1,0 +1,404 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Universe_Save_Map_PASS",
+      "Text": "已保存地图：{0}"
+    },
+    {
+      "Key": "MAP_Universe_Save_Navmesh_PASS",
+      "Text": "保存的导航网格：{0}"
+    },
+    {
+      "Key": "MAP_Universe_Save_Collision_PASS",
+      "Text": "保存的碰撞：{0}"
+    },
+    {
+      "Key": "MAP_Universe_Save_Map_FAIL",
+      "Text": "保存地图失败：{0}"
+    },
+    {
+      "Key": "MAP_Universe_Save_BTL_PASS",
+      "Text": "已保存地图 BTL 文件：{0}"
+    },
+    {
+      "Key": "MAP_Universe_Save_BTL_FAIL",
+      "Text": "保存地图 BTL 文件失败：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Read_AIP",
+      "Text": "无法将 {0} 读取为 AIP"
+    },
+    {
+      "Key": "MAP_Data_Failed_Read_AIPBND",
+      "Text": "无法将 {0} 读取为 AIPBND"
+    },
+    {
+      "Key": "MAP_Data_Failed_Read_VPS",
+      "Text": "无法从 VFS 读取 {0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Find_VPS",
+      "Text": "无法在 VFS 中找到 {0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Write_AIPBND",
+      "Text": "无法将 {0} 写入为 AIPBND"
+    },
+    {
+      "Key": "MAP_Data_Failed_Write_VFS",
+      "Text": "无法将 {0} 写入 VFS"
+    },
+    {
+      "Key": "MAP_Data_Failed_Read_HKX",
+      "Text": "无法读取碰撞 HKX 文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Serialize_HKX",
+      "Text": "写入碰撞HKX文件失败：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Find_HKXBND",
+      "Text": "无法找到碰撞 HKXBND：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Read_HKXBND",
+      "Text": "无法加载碰撞 HKXBND：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Read_NVA_HKX",
+      "Text": "无法读取导航网格 HKX 文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Serialize_NVA_HKX",
+      "Text": "无法写入navmesh HKX文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Find_NVA_HKXBND",
+      "Text": "无法找到导航网格 HKXBND：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Read_NVA_HKXBND",
+      "Text": "无法加载导航网格 HKXBND：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Write_NVA_HKXBND",
+      "Text": "无法写入导航网格 HKXBND：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Read_NVA",
+      "Text": "无法读取 NVA 文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Write_NVA",
+      "Text": "无法写入 NVA 文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Find_GI_File",
+      "Text": "无法找到 GI 文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Find_MAPBND",
+      "Text": "无法找到 MAPBND 文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Read_MAPBND",
+      "Text": "无法读取 MAPBND 文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Write_MAPBND",
+      "Text": "无法写入 MAPBND 文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Read_GI",
+      "Text": "无法读取 GI 文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Read_GI_Binder",
+      "Text": "无法读取 GI binder 文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Find_GI_Light_BTL_File",
+      "Text": "无法找到 light.btl.dcx 文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Read_BTL",
+      "Text": "无法读取 BTL 文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Find_BTAB",
+      "Text": "无法找到 BTAB 文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Read_BTAB",
+      "Text": "无法读取 BTAB 文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Write_GI",
+      "Text": "无法写入 GI 文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Write_BTAB",
+      "Text": "无法写入 BTAB 文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Find_BTPB",
+      "Text": "无法找到 BTPB 文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Read_BTPB",
+      "Text": "无法读取 BTPB 文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Write_BTPB",
+      "Text": "无法写入 BTPB 文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Read_MSB",
+      "Text": "无法读取 MSB 文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_BTL_Seralize_FAIL",
+      "Text": "WrappedObject {0} 不是 BTL Light。"
+    },
+    {
+      "Key": "MAP_Data_Failed_Read_ACB",
+      "Text": "无法读取 ACB 文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Failed_Write_ACB",
+      "Text": "无法写入 ACB 文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_DS2_Generator_ID_Collision",
+      "Text": "{0}:{1} 的 ID 已被使用。请更改为唯一值。"
+    },
+    {
+      "Key": "MAP_Universe_Map_Load_No_MSB",
+      "Text": "{0} 未加载：其MSB无法找到或读取（参见上面的日志）。"
+    },
+    {
+      "Key": "MAP_Universe_DS2_Generator_Params_Missing",
+      "Text": "{0}：生成器、事件和对象实例未加载，因为这些参数缺失：{1}。它们将不会为此地图保存。"
+    },
+    {
+      "Key": "MAP_Universe_DS2_Generator_No_Param_Data",
+      "Text": "{0}：生成器、事件和对象实例未加载，因为该项目的参数编辑器已关闭。它们将不会为这张地图保存。"
+    },
+    {
+      "Key": "MAP_Universe_DS2_Generator_Duplicate_IDs",
+      "Text": "{0}：以下参数行与前面的行共用 ID：{1}。每一行都显示为单独对象。请在保存前使 ID 唯一。"
+    },
+    {
+      "Key": "MAP_Universe_DS2_Generator_Save_Failed",
+      "Text": "无法编写{0}的生成器、事件或对象实例参数（参见上面的日志）。此地图没有编写任何内容。"
+    },
+    {
+      "Key": "MAP_Data_Setup_Primary_Bank_PASS",
+      "Text": "设置主库。"
+    },
+    {
+      "Key": "MAP_Data_Setup_Primary_Bank_FAIL",
+      "Text": "设置主库失败。"
+    },
+    {
+      "Key": "MAP_Data_Setup_Vanilla_Bank_PASS",
+      "Text": "已设置原版库。"
+    },
+    {
+      "Key": "MAP_Data_Setup_Vanilla_Bank_FAIL",
+      "Text": "设置原版库失败。"
+    },
+    {
+      "Key": "MAP_Data_Setup_MSB_Meta_PASS",
+      "Text": "设置MSB元数据。"
+    },
+    {
+      "Key": "MAP_Data_Setup_MSB_Meta_FAIL",
+      "Text": "未能设置MSB元数据。"
+    },
+    {
+      "Key": "MAP_Data_Setup_MSB_Map_Object_Names_PASS",
+      "Text": "已设置地图对象名称列表。"
+    },
+    {
+      "Key": "MAP_Data_Setup_MSB_Map_Object_Names_FAIL",
+      "Text": "未能设置地图对象名称列表。"
+    },
+    {
+      "Key": "MAP_Data_Setup_MSB_Map_Object_Selections_PASS",
+      "Text": "设置地图对象选择列表。"
+    },
+    {
+      "Key": "MAP_Data_Setup_MSB_Map_Object_Selections_FAIL",
+      "Text": "未能设置地图对象选择列表。"
+    },
+    {
+      "Key": "MAP_Data_Setup_MSB_Asset_Masks_PASS",
+      "Text": "已设置 MSB 资源掩码。"
+    },
+    {
+      "Key": "MAP_Data_Setup_MSB_Asset_Masks_FAIL",
+      "Text": "未能设置MSB资产掩码。"
+    },
+    {
+      "Key": "MAP_Data_Setup_MSB_Spawn_States_PASS",
+      "Text": "设置生成状态注释。"
+    },
+    {
+      "Key": "MAP_Data_Setup_MSB_Spawn_States_FAIL",
+      "Text": "无法设置生成状态注释。"
+    },
+    {
+      "Key": "MAP_Data_Setup_MSB_Speed_Tree_List_PASS",
+      "Text": "已设置 SpeedTree 列表。"
+    },
+    {
+      "Key": "MAP_Data_Setup_MSB_Speed_Tree_List_FAIL",
+      "Text": "无法设置SpeedTree列表。"
+    },
+    {
+      "Key": "MAP_Data_Setup_MSB_Grass_List_PASS",
+      "Text": "设置草丛列表。"
+    },
+    {
+      "Key": "MAP_Data_Setup_MSB_Grass_List_FAIL",
+      "Text": "未能设置草丛列表。"
+    },
+    {
+      "Key": "MAP_Grass_Failed_To_Read",
+      "Text": "无法读取 {0} 的草地。"
+    },
+    {
+      "Key": "MAP_Prefab_Failed_To_Read",
+      "Text": "无法读取{0}的预构建MSB。"
+    },
+    {
+      "Key": "MAP_Edge_Failed_To_Read",
+      "Text": "无法读取{0}的EDGE数据。"
+    },
+    {
+      "Key": "MAP_Edge_Failed_To_Write",
+      "Text": "未能写入{0}的EDGE文件。"
+    },
+    {
+      "Key": "MAP_Edge_Saved",
+      "Text": "已在 {0} 中保存 {1} 个 EDGE 文件。"
+    },
+    {
+      "Key": "MAP_Wall_Failed_To_Read",
+      "Text": "无法读取{0}的WALL数据。"
+    },
+    {
+      "Key": "MAP_Wall_Failed_To_Write",
+      "Text": "无法写入{0}的WALL数据。"
+    },
+    {
+      "Key": "MAP_Wall_Save_PASS",
+      "Text": "已保存了{0}的WALL数据。"
+    },
+    {
+      "Key": "MAP_Data_Failed_Read_MPW",
+      "Text": "无法将 {0} 读取为 MPW"
+    },
+    {
+      "Key": "MAP_Data_Failed_Write_MPW",
+      "Text": "无法将 {0} 写入 MPW"
+    },
+    {
+      "Key": "MAP_Data_Save_MPW_PASS",
+      "Text": "已保存了{0}的MPW数据。"
+    },
+    {
+      "Key": "MAP_Data_Failed_Read_FVB",
+      "Text": "无法将 {0} 读取为 FVB"
+    },
+    {
+      "Key": "MAP_Data_Failed_Write_FVB",
+      "Text": "无法将 {0} 写入为 FVB"
+    },
+    {
+      "Key": "MAP_Data_Save_FVB_PASS",
+      "Text": "已保存了{0}的FVB数据。"
+    },
+    {
+      "Key": "MAP_Data_Failed_Read_Fog_GPARAM",
+      "Text": "无法读取{0}中的雾气音量设置"
+    },
+    {
+      "Key": "MAP_Data_Failed_Read_MSLD",
+      "Text": "无法将 {0} 读取为 MSLD"
+    },
+    {
+      "Key": "MAP_Data_Failed_Write_MSLD",
+      "Text": "无法将 {0} 写入为 MSLD"
+    },
+    {
+      "Key": "MAP_Data_Save_MSLD_PASS",
+      "Text": "已保存了{0}的MSLD数据。"
+    },
+    {
+      "Key": "MAP_Data_Setup_Aux_Bank_FAIL",
+      "Text": "未能为 {0} 设置辅助 MSB 银行。"
+    },
+    {
+      "Key": "MAP_Data_Setup_Aux_Bank_PASS",
+      "Text": "设置辅助MSB银行用于{0}。"
+    },
+    {
+      "Key": "MAP_Data_Setup_Map_Object_Name_Lists_FAIL",
+      "Text": "无法加载地图对象名称列表文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Setup_Failed_Deserialize_Map_Object_Selections",
+      "Text": "无法读取地图对象选择列表文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Setup_Failed_Read_Map_Object_Selections",
+      "Text": "无法读取地图对象选择列表文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Setup_Failed_Write_Map_Object_Selections",
+      "Text": "无法写入地图对象选择列表文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Setup_Failed_Deserialize_Spawn_States",
+      "Text": "无法读取生成状态条目：{0}"
+    },
+    {
+      "Key": "MAP_Data_Setup_Failed_Deserialize_Asset_Entry",
+      "Text": "无法读取资产掩码条目：{0}"
+    },
+    {
+      "Key": "MAP_Data_Setup_Failed_Deserialize_Speed_Tree_List",
+      "Text": "无法读取SpeedTree列表：{0}"
+    },
+    {
+      "Key": "MAP_Data_Setup_Failed_Deserialize_Grass_Tree_List",
+      "Text": "无法读取草地列表：{0}"
+    },
+    {
+      "Key": "MAP_Data_Setup_MSB_Map_Groups_PASS",
+      "Text": "已设置地图组列表。"
+    },
+    {
+      "Key": "MAP_Data_Setup_MSB_Map_Groups_FAIL",
+      "Text": "未能设置地图组列表。"
+    },
+    {
+      "Key": "MAP_Data_Setup_Failed_Deserialize_Map_Groups",
+      "Text": "无法读取地图组列表文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Setup_Failed_Read_Map_Groups",
+      "Text": "无法读取地图组列表文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Setup_Failed_Write_Map_Groups",
+      "Text": "无法写入地图组列表文件：{0}"
+    },
+    {
+      "Key": "MAP_Data_Write_ACB_Log",
+      "Text": "已在 binder 中写入 ACB 文件：{0}"
+    }
+  ]
+}

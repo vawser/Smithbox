@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "NPC_THINK_REPLY_BEHAVIOR_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "NPC思考_回复行为类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Walk"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "行走"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Run"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "运行"
         }
       ]
     }

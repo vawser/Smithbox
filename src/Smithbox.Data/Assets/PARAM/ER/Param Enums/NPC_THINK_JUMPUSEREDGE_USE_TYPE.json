@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "NPC_THINK_JUMPUSEREDGE_USE_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "NPC思考_跳跃用户边缘使用类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Never"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "永不"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Avoid (High Cost)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "避免（高成本）"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Allowed"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "允许"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Allowed (Small Cost)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "允许（小成本）"
         }
       ]
     }

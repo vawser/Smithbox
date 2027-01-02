@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "OBJACT_EVENT_KICK_TIMING"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "物体动作事件踢出时机"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "After animation playback"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "动画播放后"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Before animation playback"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "动画播放前"
         }
       ]
     }

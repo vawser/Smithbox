@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "SWORD_ARTS_SHIELD_ICON_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "战技盾牌图标类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Type 1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型1"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Type 3: Shield Bash"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型3：盾击"
         }
       ]
     }

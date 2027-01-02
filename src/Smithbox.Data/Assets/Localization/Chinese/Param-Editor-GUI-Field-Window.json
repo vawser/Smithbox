@@ -1,0 +1,584 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_FieldWindow_SelectRow_Hint",
+      "Text": "选择一行以查看其属性。"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Title",
+      "Text": "字段列表"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Title_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_FieldWindow_Col_Project",
+      "Text": "项目"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Col_Vanilla",
+      "Text": "原版"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Search_Hint",
+      "Text": "搜索..."
+    },
+    {
+      "Key": "PARAM_FieldWindow_Search_TT",
+      "Text": "搜索 <{0}>"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Search_Match_Count",
+      "Text": "{0} / {1} 个字段"
+    },
+    {
+      "Key": "PARAM_FieldWindow_FieldNameMode_Hint",
+      "Text": "在内部名称和社区名称之间切换字段名称。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "PARAM_FieldWindow_VanillaCol_Hidden",
+      "Text": "隐藏"
+    },
+    {
+      "Key": "PARAM_FieldWindow_VanillaCol_Visible",
+      "Text": "可见"
+    },
+    {
+      "Key": "PARAM_FieldWindow_VanillaCol_Hint",
+      "Text": "切换原始版本列。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "PARAM_FieldWindow_AuxCol_Hidden",
+      "Text": "隐藏"
+    },
+    {
+      "Key": "PARAM_FieldWindow_AuxCol_Visible",
+      "Text": "可见"
+    },
+    {
+      "Key": "PARAM_FieldWindow_AuxCol_Hint",
+      "Text": "切换辅助列。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "PARAM_FieldWindow_FieldLayout_Hidden",
+      "Text": "隐藏"
+    },
+    {
+      "Key": "PARAM_FieldWindow_FieldLayout_Visible",
+      "Text": "可见"
+    },
+    {
+      "Key": "PARAM_FieldWindow_FieldLayout_Hint",
+      "Text": "切换字段布局。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "PARAM_FieldWindow_FieldOffset_Hidden",
+      "Text": "隐藏"
+    },
+    {
+      "Key": "PARAM_FieldWindow_FieldOffset_Visible",
+      "Text": "可见"
+    },
+    {
+      "Key": "PARAM_FieldWindow_FieldOffset_Hint",
+      "Text": "切换字段偏移列。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "PARAM_FieldWindow_FieldPadding_Hidden",
+      "Text": "隐藏"
+    },
+    {
+      "Key": "PARAM_FieldWindow_FieldPadding_Visible",
+      "Text": "可见"
+    },
+    {
+      "Key": "PARAM_FieldWindow_FieldPadding_Hint",
+      "Text": "切换填充字段。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "PARAM_FieldWindow_ModifiedBg_Visible",
+      "Text": "可见"
+    },
+    {
+      "Key": "PARAM_FieldWindow_ModifiedBg_Hidden",
+      "Text": "隐藏"
+    },
+    {
+      "Key": "PARAM_FieldWindow_ModifiedBg_Hint",
+      "Text": "切换已修改字段的背景色。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Name_Prop",
+      "Text": "名称"
+    },
+    {
+      "Key": "PARAM_FieldWindow_ID_Prop",
+      "Text": "ID"
+    },
+    {
+      "Key": "PARAM_FieldWindow_LotChance_Always",
+      "Text": "这种情况总是发生。"
+    },
+    {
+      "Key": "PARAM_FieldWindow_LotChance_Never",
+      "Text": "这种情况从未发生。"
+    },
+    {
+      "Key": "PARAM_FieldWindow_LotChance_Percent",
+      "Text": "此批次有 {0}%% 的概率发生。"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Header_Unsorted",
+      "Text": "未排序"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Info_Header",
+      "Text": "信息"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_No_Desc",
+      "Text": "该字段尚未编写描述。"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Action_Copy_Field_Name",
+      "Text": "复制字段名称"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Search_Header",
+      "Text": "搜索"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Action_Add_to_Searchbar",
+      "Text": "添加到搜索栏"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Action_Search_NonDefault_Vals",
+      "Text": "搜索非默认值"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Value_Header",
+      "Text": "值"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Action_Reset_to_Vanilla",
+      "Text": "重置为原版"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Action_Reset_to_Vanilla_Count",
+      "Text": "重置为原版（{0} 行）"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Action_View_Value_Distribution",
+      "Text": "查看值分布"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_MassEdit_Header",
+      "Text": "批量编辑"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Action_Add_to_Palette",
+      "Text": "添加到面板"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Action_Add_to_Palette_TT",
+      "Text": "将此字段添加到批量编辑命令面板。"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Action_View_Command_Palette",
+      "Text": "命令面板"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Action_View_Command_Palette_TT",
+      "Text": "打开浮动命令面板。"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_AutoFill_Header",
+      "Text": "自动填充"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_AutoFill_TT",
+      "Text": "打开自动填充菜单。"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Pin_Header",
+      "Text": "固定"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Action_Pin",
+      "Text": "固定"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Action_Unpin",
+      "Text": "取消固定"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Action_Unpin_All",
+      "Text": "全部取消固定"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Action_Unpin_All_TT",
+      "Text": "取消当前参数中所有已固定的字段。"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Action_Unpin_All_Params",
+      "Text": "取消所有参数的固定"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Action_Unpin_All_Params_TT",
+      "Text": "取消所有已固定的字段的固定。"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Comparison_Header",
+      "Text": "比较"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Action_Set_Compare_Field",
+      "Text": "设置比较字段"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Action_Clear_Compare_Field",
+      "Text": "清除比较字段"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Comparison_Name_Manipulation",
+      "Text": "名称操作"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Action_Set_Target_Field",
+      "Text": "设置目标字段"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Context_Action_Set_Target_Field_TT",
+      "Text": "将行上下文菜单中“名称操作继承”操作的目标字段设置为此字段的内部名称。"
+    },
+    {
+      "Key": "PARAM_Notice_Offline_Lottery_Input",
+      "Text": "游戏不读取此参数。这是FromSoftware在发布前进行的地图模式抽奖的输入，其结果以LotResultSmallBaseAndSpot、LotResultMapPatternFlag和LotResultPlayArea的形式提供。编辑这些参数以更改地图模式。"
+    },
+    {
+      "Key": "PARAM_Notice_Offline_Lottery_Partial",
+      "Text": "此参数的许多字段是FromSoftware在发布前进行的地图模式抽奖的输入，游戏不会读取它们（它们的描述中说明了这一点）。除非将LotResult参数更改以匹配，否则更改这些字段不会产生效果。"
+    },
+    {
+      "Key": "PARAM_FieldWindow_Section_TT",
+      "Text": "双击以显示或隐藏此部分。"
+    },
+    {
+      "Key": "PARAM_RandomAppear_Header",
+      "Text": "随机出现槽位"
+    },
+    {
+      "Key": "PARAM_RandomAppear_Header_TT",
+      "Text": "这行中哪个随机100个槽位被设置了，持有其他槽位的行，以及使用它的地图对象。"
+    },
+    {
+      "Key": "PARAM_RandomAppear_Count",
+      "Text": "{0} 个 {1} 个槽位已设置：此行上的地图对象在 {2}% 的会话中被使用。"
+    },
+    {
+      "Key": "PARAM_RandomAppear_Count_TT",
+      "Text": "每次会话从0到99中抽取一个槽位。只有当抽取的槽位被设置在这里时，随机出现参数ID对应的地图对象才会被放置。同一行上的地图对象总是同时出现。"
+    },
+    {
+      "Key": "PARAM_RandomAppear_Slot_TT",
+      "Text": "槽位 {0}"
+    },
+    {
+      "Key": "PARAM_RandomAppear_Edit_Slot",
+      "Text": "编辑随机出现位置 {0}"
+    },
+    {
+      "Key": "PARAM_RandomAppear_All",
+      "Text": "全部"
+    },
+    {
+      "Key": "PARAM_RandomAppear_All_TT",
+      "Text": "设置每个插槽：在每次会话中放置。"
+    },
+    {
+      "Key": "PARAM_RandomAppear_None",
+      "Text": "无"
+    },
+    {
+      "Key": "PARAM_RandomAppear_None_TT",
+      "Text": "清除每个插槽：从未放置。"
+    },
+    {
+      "Key": "PARAM_RandomAppear_Invert",
+      "Text": "反转"
+    },
+    {
+      "Key": "PARAM_RandomAppear_Invert_TT",
+      "Text": "交换集合并清除槽位，这样这一行就会恰好放置到那些它没有放置的会话中。"
+    },
+    {
+      "Key": "PARAM_RandomAppear_Duplicate_ID",
+      "Text": "{0} 行具有 ID {1}。游戏使用其中的第一行。"
+    },
+    {
+      "Key": "PARAM_RandomAppear_Complement",
+      "Text": "另一半："
+    },
+    {
+      "Key": "PARAM_RandomAppear_Complement_TT",
+      "Text": "该行与当前行的槽位完全互补。使用这两行的两个地图对象在每次会话中恰好出现一个。单击以转到该行。"
+    },
+    {
+      "Key": "PARAM_RandomAppear_No_Complement",
+      "Text": "没有一行完全匹配其他槽位。"
+    },
+    {
+      "Key": "PARAM_RandomAppear_Complement_ID",
+      "Text": "行 ID"
+    },
+    {
+      "Key": "PARAM_RandomAppear_Complement_ID_TT",
+      "Text": "创建补充行时生成的行的ID。原版配对使用相邻的ID，例如100和101。"
+    },
+    {
+      "Key": "PARAM_RandomAppear_Make_Complement",
+      "Text": "制作补充行"
+    },
+    {
+      "Key": "PARAM_RandomAppear_Make_Complement_TT",
+      "Text": "添加一行，其槽位与当前行完全互补，使使用这两行的两个地图对象绝不同时出现，且始终有一个会出现。"
+    },
+    {
+      "Key": "PARAM_RandomAppear_Make_Complement_Taken_TT",
+      "Text": "ID {0} 的行已存在。请选择一个空闲的ID。"
+    },
+    {
+      "Key": "PARAM_RandomAppear_Complement_Name",
+      "Text": "{0} 的另一半"
+    },
+    {
+      "Key": "PARAM_RandomAppear_Used_By",
+      "Text": "被使用："
+    },
+    {
+      "Key": "PARAM_RandomAppear_Used_By_TT",
+      "Text": "项目所有地图中 Random Appear Param ID 为此行的地图对象。已加载地图按地图编辑器中的状态读取，其余地图从项目文件读取。"
+    },
+    {
+      "Key": "PARAM_RandomAppear_Scan",
+      "Text": "扫描地图"
+    },
+    {
+      "Key": "PARAM_RandomAppear_Rescan",
+      "Text": "重新扫描"
+    },
+    {
+      "Key": "PARAM_RandomAppear_Scan_TT",
+      "Text": "阅读项目的每一张地图，以找出哪些地图对象使用哪些行。结果不会随着你编辑地图而更新：更改后需要重新扫描。"
+    },
+    {
+      "Key": "PARAM_RandomAppear_Scanning",
+      "Text": "正在扫描地图（{0} / {1}）..."
+    },
+    {
+      "Key": "PARAM_RandomAppear_Scanned_At",
+      "Text": "在 {0} 处扫描"
+    },
+    {
+      "Key": "PARAM_RandomAppear_Unused",
+      "Text": "没有地图对象使用这一行。"
+    },
+    {
+      "Key": "PARAM_RandomAppear_User_TT",
+      "Text": "{0}。点击在地图编辑器中显示它。"
+    },
+    {
+      "Key": "PARAM_MapPlacement_Header",
+      "Text": "地图放置"
+    },
+    {
+      "Key": "PARAM_MapPlacement_Header_TT",
+      "Text": "这一行在地图中放置了什么：连接点以及放置在其上的小基座，或者这一行更改的地图对象。"
+    },
+    {
+      "Key": "PARAM_MapPlacement_Attach",
+      "Text": "附加点：{0}"
+    },
+    {
+      "Key": "PARAM_MapPlacement_No_Attach_Row",
+      "Text": "SmallBaseAndSpotAttachPoint没有行{0}，因此该地点在地图中没有任何位置。"
+    },
+    {
+      "Key": "PARAM_MapPlacement_Region",
+      "Text": "图块 {0}，区域实体 ID {1}"
+    },
+    {
+      "Key": "PARAM_MapPlacement_Region_Found",
+      "Text": "区域 {0} 在 {1} 中"
+    },
+    {
+      "Key": "PARAM_MapPlacement_Region_Missing",
+      "Text": "在{0}中，No SmallBaseAttach区域没有此实体ID。该行的放置位置和旋转是以小瓦片为单位测量的。"
+    },
+    {
+      "Key": "PARAM_MapPlacement_No_Region_Log",
+      "Text": "在 tile {1} 或其更大覆盖的 tile 中，没有区域拥有实体 ID {0}。"
+    },
+    {
+      "Key": "PARAM_MapPlacement_No_Tile",
+      "Text": "项目没有此附着点可能所在的任何地图：小图块 {0} 或覆盖它的较大图块。"
+    },
+    {
+      "Key": "PARAM_MapPlacement_View_Attach_TT",
+      "Text": "找到小基地放置的小基地附加区域，然后在地图编辑器中加载其地图并选择它。按照以下顺序在{0}中搜索：大多数区域位于覆盖小瓦片的大瓦片中，行名也是如此。"
+    },
+    {
+      "Key": "PARAM_MapPlacement_Base",
+      "Text": "小型基地：{0}{1}，变体{2}"
+    },
+    {
+      "Key": "PARAM_MapPlacement_No_Base_Map",
+      "Text": "该项目没有地图 {0}。"
+    },
+    {
+      "Key": "PARAM_MapPlacement_Open_Base",
+      "Text": "打开基础"
+    },
+    {
+      "Key": "PARAM_MapPlacement_Preview_In_Place",
+      "Text": "在指定位置预览"
+    },
+    {
+      "Key": "PARAM_MapPlacement_Preview_In_Place_TT",
+      "Text": "在地图编辑器中找到附着区域，然后加载其瓦片和小基础，并在该区域显示基础，使用变体{0}进行会话预览。仅更改视图：不保存任何内容。"
+    },
+    {
+      "Key": "PARAM_MapPlacement_Open_Base_TT",
+      "Text": "在地图编辑器中加载小型基地，同时显示会话预览中的变化{0}：地图对象与此次会话的结果位置。"
+    },
+    {
+      "Key": "PARAM_MapPlacement_Variation_Empty",
+      "Text": "没有地图对象具有 Variation {0}"
+    },
+    {
+      "Key": "PARAM_MapPlacement_Variation_Count",
+      "Text": "此变体下有 {0} 个地图对象"
+    },
+    {
+      "Key": "PARAM_MapPlacement_Variation_Count_TT",
+      "Text": "此变体中放置的小基地中的资产和敌人，除了那些没有变体的情况。根据在{0}进行的地图扫描：编辑地图后重新扫描。"
+    },
+    {
+      "Key": "PARAM_MapPlacement_Scan_TT",
+      "Text": "阅读项目的每一张地图，以检查在这种变体中小基地是否有地图对象。"
+    },
+    {
+      "Key": "PARAM_MapPlacement_Scenario_Keys",
+      "Text": "匹配 Scenario Placement 键为 {0}、{1}、{2} 的地图对象"
+    },
+    {
+      "Key": "PARAM_MapPlacement_Scenario_Keys_TT",
+      "Text": "将地图对象的场景放置键1、键2和步骤与这一行的放置场景、条件场景和条件阶段进行比较。对于敌人，使用匹配行中的角色初始化参数ID。"
+    },
+    {
+      "Key": "PARAM_MapPlacement_Scenario_Used_By_TT",
+      "Text": "在项目的每个地图中，那些场景放置键与这一行匹配的地图对象。"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Name_Display",
+      "Text": "名称显示"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Name_Display_Internal",
+      "Text": "内部"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Name_Display_Internal_TT",
+      "Text": "显示字段名称及其内部名称。"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Name_Display_Community",
+      "Text": "社区"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Name_Display_Community_TT",
+      "Text": "显示带有社区提供名称的字段名称。"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Name_Display_Internal_Community",
+      "Text": "内部名称（社区）"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Name_Display_Internal_Community_TT",
+      "Text": "显示字段名称及其内部名称，以及括号中的社区提供的名称。"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Name_Display_Community_Internal",
+      "Text": "社区（内部）"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Name_Display_Community_Internal_TT",
+      "Text": "显示字段名称及其社区提供的名称，并用花括号表示内部名称。"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Column_Display",
+      "Text": "列显示"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Column_Display_Vanilla",
+      "Text": "显示原版对比"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Column_Display_Vanilla_TT",
+      "Text": "如果启用，将显示原版对比列，其中包含来自原版行的字段值。"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Column_Display_Aux",
+      "Text": "显示辅助比较"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Column_Display_Aux_TT",
+      "Text": "如果启用，将显示辅助比较列，其中包含从已加载的辅助参数库中的字段值。"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Presentation",
+      "Text": "演示"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Display_Field_Layouts",
+      "Text": "显示分类字段"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Display_Field_Layouts_TT",
+      "Text": "如果启用，字段将以分组方式显示，放置在功能类别内。"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Display_Offset",
+      "Text": "显示字段偏移量"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Display_Offset_TT",
+      "Text": "如果启用，字段的偏移量将作为单独列显示。"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Display_Padding",
+      "Text": "显示填充字段"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Display_Padding_TT",
+      "Text": "如果启用，标记为填充的字段将显示出来。"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Display_Modified_Background",
+      "Text": "显示已修改的背景"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Display_Modified_Background_TT",
+      "Text": "如果启用，已修改的状态将以绿色背景而不是绿色文本表示。"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Filter_By_Modified",
+      "Text": "按修改时间筛选"
+    },
+    {
+      "Key": "PARAM_FieldWindow_CogMenu_Filter_By_Modified_TT",
+      "Text": "将已修改的筛选器添加到搜索栏，如果已存在则清除它。"
+    }
+  ]
+}

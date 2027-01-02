@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "HIT_CARVER_CANCEL_AREA_FLAG"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "命中雕刻取消区域标志"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Flag 0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "标志0"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Flag 1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "标志1"
         }
       ]
     }

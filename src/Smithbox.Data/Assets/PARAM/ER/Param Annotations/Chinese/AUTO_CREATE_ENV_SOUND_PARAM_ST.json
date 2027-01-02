@@ -1,0 +1,48 @@
+{
+  "Param": "AUTO_CREATE_ENV_SOUND_PARAM_ST",
+  "Type": "AUTO_CREATE_ENV_SOUND_PARAM_ST",
+  "Name": "AUTO_CREATE_ENV_SOUND_PARAM_ST",
+  "Description": "游戏会自动在玩家周围放置环境音效（例如鸟鸣或水声）。每隔一段时间，它会随机选择一个玩家周围的地点，找到其下方的地面，然后查询行ID = (95000 + EnvPlaceType) × 10000 + (地面材质 % 100) × 100 + 常见地点类型。EnvPlaceType是该区域的地点类型（例如10 Lake），地面材质是碰撞或资产撞击的SE材质（例如5 Grass, 21 Water），常见地点类型是当前常见的地点类型。示例：950002100 = 地点类型0，水，常见类型0。行的限制决定了是否在该处创建音效；播放的音效是环境音效（a），其音效ID为行ID。没有行：则不创建任何音效。",
+  "Fields": [
+    {
+      "Field": "RangeMin",
+      "Name": "生成距离 - 最小值",
+      "Description": "距离玩家最近的水平距离，以米为单位，在该距离处可以生成声音。比此距离更近的随机点将被跳过。"
+    },
+    {
+      "Field": "RangeMax",
+      "Name": "生成距离 - 最大值",
+      "Description": "距离玩家最远的水平距离，以米为单位，在此距离之外的声音将无法生成。超过此距离的随机点将被跳过。"
+    },
+    {
+      "Field": "LifeTimeMin",
+      "Name": "终身 - 最小值",
+      "Description": "最短的持续时间以秒为单位。每个声音都有一个在最小值和最大值之间的随机持续时间，当持续时间结束时（或者如果声音自行结束的话，更早）就会停止。"
+    },
+    {
+      "Field": "LifeTimeMax",
+      "Name": "终身 - 最大值",
+      "Description": "最长寿命以秒为单位。每个声音的寿命在最小值和最大值之间随机确定。"
+    },
+    {
+      "Field": "DeleteDist",
+      "Name": "删除距离",
+      "Description": "当玩家距离该声音源达到或超过这个距离时，声音会被停止并移除。"
+    },
+    {
+      "Field": "NearDist",
+      "Name": "最小间距",
+      "Description": "在自动生成的仍在播放的声音周围几米范围内，不会创建新的声音。"
+    },
+    {
+      "Field": "LimiteRotateMin",
+      "Name": "生成角度 - 最小值",
+      "Description": "声音可以产生的、位于相机朝向方向两侧的最小水平角度，以度为单位。角度较小的点将被跳过。"
+    },
+    {
+      "Field": "LimiteRotateMax",
+      "Name": "生成角度 - 最大值",
+      "Description": "声音可以产生的水平最大角度，以度为单位，位于相机正面方向的两侧。180度：任何方向。"
+    }
+  ]
+}

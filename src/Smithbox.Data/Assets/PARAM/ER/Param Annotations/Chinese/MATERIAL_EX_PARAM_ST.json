@@ -1,0 +1,48 @@
+{
+  "Param": "MATERIAL_EX_PARAM_ST",
+  "Type": "MATERIAL_EX_PARAM_ST",
+  "Name": "MATERIAL_EX_PARAM_ST",
+  "Description": "角色材质的具名着色器参数覆盖值。由NpcParam的常驻材质ID使用（应用全部五个值），也由SpEffectVfxParam中大于99的材质ID使用（仅采用参数名称；SpEffectVfx的起始/结束值驱动第一个分量，覆盖值应用于每个材质）。",
+  "Fields": [
+    {
+      "Field": "paramName",
+      "Name": "材料参数名称",
+      "Description": "要覆盖的着色器材质参数名称，需与名称匹配（例如“[Albedo]_1_[Tint]”）。最多31个字符。"
+    },
+    {
+      "Field": "materialId",
+      "Name": "目标材料ID",
+      "Description": "模型中哪些材质会接受覆盖？-1：模型上的所有材质。仅由NpcParam驻留对象进行覆盖；SpEffect覆盖总是覆盖所有材质。"
+    },
+    {
+      "Field": "materialParamValue0",
+      "Name": "材料参数值 - R",
+      "Description": "写入参数的值的第一个组成部分（R代表颜色）。仅由驻留的NpcParam覆盖使用。"
+    },
+    {
+      "Field": "materialParamValue1",
+      "Name": "材料参数值 - G",
+      "Description": "写入参数的第二个组成部分（G代表颜色）。仅由驻留的NpcParam覆盖使用。"
+    },
+    {
+      "Field": "materialParamValue2",
+      "Name": "材料参数值 - B",
+      "Description": "写入参数的第三个组件（B代表颜色）。仅由驻留的NpcParam覆盖使用。"
+    },
+    {
+      "Field": "materialParamValue3",
+      "Name": "材料参数值 - A",
+      "Description": "写入参数的第四个组件（颜色用A表示）。仅由驻留的NpcParam覆盖使用。"
+    },
+    {
+      "Field": "materialParamValue4",
+      "Name": "材料参数值 - I",
+      "Description": "写入参数的第五个组成部分（通常是强度）。仅由驻留的NpcParam覆盖使用。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

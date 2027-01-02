@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "GRASS_DISTRIBUTION_TYPE_ENUM"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "草分布类型枚举"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Random (Density)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "随机（密度）"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Grid (Spacing)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "网格（间距）"
         }
       ]
     }

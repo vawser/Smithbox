@@ -1,0 +1,568 @@
+{
+  "Param": "MAGIC_PARAM_ST",
+  "Type": "MAGIC_PARAM_ST",
+  "Name": "MAGIC_PARAM_ST",
+  "Description": "定义法术（祷告和咒语）：成本、属性要求、催化剂类型、使用限制、基于属性和SpEffect的替换，以及最多十个攻击、子弹或SpEffect引用，这些引用在施法动画中会被触发。法术的库存条目（图标、排序顺序）是与EquipParamGoods行具有相同ID的条目。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "网络测试版本的开发标志。游戏原版不会读取。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "保留。游戏中似乎未使用。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "保留。游戏中似乎未使用。"
+    },
+    {
+      "Field": "yesNoDialogMessageId",
+      "Name": "确认对话框消息ID",
+      "Description": "法术打开的菜单（使用时打开菜单）所使用的是/否确认文本。游戏原版：始终为0。"
+    },
+    {
+      "Field": "limitCancelSpEffectId",
+      "Name": "类别块旁路 SpEffect ID",
+      "Description": "当施法者拥有此SpEffect激活时，忽略阻挡SpEffect类别的限制。其他限制仍然适用。−1：无。原版：始终−1。"
+    },
+    {
+      "Field": "sortId",
+      "Name": "排序ID",
+      "Description": "游戏中似乎未使用。该法术的库存排序顺序与其EquipParamGoods行（相同ID）相同。"
+    },
+    {
+      "Field": "requirementLuck",
+      "Name": "需求：感应",
+      "Description": "施放法术所需的感应：低于此值便无法施放。也会显示在法术的菜单详情中。"
+    },
+    {
+      "Field": "aiNotifyType",
+      "Name": "AI 通知类型",
+      "Description": "当法术激活时，向AI系统发送通知：1和2发送两种不同的通知（每种通知的AI反应未被追踪）。0：无。原版：始终为0。"
+    },
+    {
+      "Field": "mp",
+      "Name": "FP成本",
+      "Description": "Consumption Type为Default的引用槽触发时消耗的FP。乘以施法者对应Spell Type（魔法、祷告或祷告FP消耗%）的SpEffect FP消耗倍率并取整。FP不足时无法施放魔法，此值也是菜单中显示的FP消耗。"
+    },
+    {
+      "Field": "stamina",
+      "Name": "精力成本",
+      "Description": "当消耗类型为默认的参考槽触发时， stamina被消耗，通过施法者的 stamina成本计算。"
+    },
+    {
+      "Field": "iconId",
+      "Name": "图标ID",
+      "Description": "游戏中似乎未使用。菜单图标来自法术的EquipParamGoods行（相同ID）；这里的原版数值与显示的图标不符。"
+    },
+    {
+      "Field": "behaviorId",
+      "Name": "行为ID",
+      "Description": "似乎未被游戏使用。游戏原版：始终为0。"
+    },
+    {
+      "Field": "mtrlItemId",
+      "Name": "材料道具ID",
+      "Description": "游戏中似乎未使用。原版：始终为 −1。"
+    },
+    {
+      "Field": "replaceMagicId",
+      "Name": "替换法术ID - 法术效果状态",
+      "Description": "在施法者拥有替换效果状态的活跃SpEffect时，用魔法ID替换此法术。在基于状态的替换之后进行检查，检查的是由此产生的法术。−1或0：无。原版：始终为−1。"
+    },
+    {
+      "Field": "maxQuantity",
+      "Name": "每份已记忆法术的施放次数",
+      "Description": "来自早期游戏的剩余有限施放系统。0或更多：每个记忆的副本可容纳三倍的施放单位，且一次施放消耗3（在某些SpEffect状态下为2或6），因此该值是施放次数。−1：无限。原版：始终为−1。"
+    },
+    {
+      "Field": "refCategory1",
+      "Name": "引用类型 [1]",
+      "Description": "哪个参考ID [1] 指向：0 攻击（AtkParam_Pc），1 子弹，2 效果。"
+    },
+    {
+      "Field": "overDexterity",
+      "Name": "灵巧超出起始值",
+      "Description": "似乎未被游戏使用。游戏原版：始终为99。"
+    },
+    {
+      "Field": "refCategory2",
+      "Name": "引用类型 [2]",
+      "Description": "哪个参考ID [2] 指向：0 攻击（AtkParam_Pc），1 子弹，2 效果。"
+    },
+    {
+      "Field": "slotLength",
+      "Name": "已使用的内存插槽数量",
+      "Description": "记忆法术时占用的记忆空格数；游戏会将所有已记忆法术的此值相加。也会显示在菜单中。"
+    },
+    {
+      "Field": "requirementIntellect",
+      "Name": "需求：智力",
+      "Description": "施放法术所需的智力：低于此值无法施放。同时也会显示在法术的菜单详情中。"
+    },
+    {
+      "Field": "requirementFaith",
+      "Name": "需求：信仰",
+      "Description": "需要信仰来施放法术：其施放等级不得低于此值。此信息也显示在法术的菜单详情中。"
+    },
+    {
+      "Field": "analogDexterityMin",
+      "Name": "施法速度 - 敏捷起始",
+      "Description": "施法速度开始提升的DEX。施法动画的取消点会从此DEX及以下无加速，线性变化至Casting Speed - DEX End及以上完全加速。所用DEX包含SpEffect Cast Speed +加成。游戏原版：玩家法术为10，NPC法术为1。"
+    },
+    {
+      "Field": "analogDexterityMax",
+      "Name": "施法速度 - 敏捷值",
+      "Description": "施法速度达到最大提升的DEX值（参见施法速度 - DEX起始值）。低于起始值的值会被提升；相同的值在任何DEX下都会提供最大提升。原版：玩家法术为70，NPC法术为20。"
+    },
+    {
+      "Field": "ezStateBehaviorType",
+      "Name": "法术类型",
+      "Description": "0魔法，1祷告，2祷告，3誓约魔法（2和3为遗留内容）。决定哪些触媒可以施放（武器标志Enables Sorcery / Incantations / Pyromancy / Vow Magic）、应用哪种SpEffect FP消耗倍率、菜单中的类型文本，以及部分攻击补正使用的攻击类别。3还要求施法者的誓约被Covenant标志允许。"
+    },
+    {
+      "Field": "refCategory3",
+      "Name": "引用类型 [3]",
+      "Description": "哪个参考ID [3] 指向：0 攻击（AtkParam_Pc），1 子弹，2 效果。"
+    },
+    {
+      "Field": "spEffectCategory",
+      "Name": "攻击行为类别",
+      "Description": "魔法攻击的类别，用于决定哪些SpEffect攻击补正适用于它们（与物品和护符字段使用相同类别）。游戏原版：3魔法或4祷告。"
+    },
+    {
+      "Field": "refType",
+      "Name": "施放动画类型",
+      "Description": "施法动画设置了法术的使用，由角色的动画状态机（EzState）读取以选择施法动画。"
+    },
+    {
+      "Field": "opmeMenuType",
+      "Name": "使用时打开菜单",
+      "Description": "使用法术时打开的菜单（选项与物品相同）。0：无。带菜单的法术在该菜单无法打开时会被阻止施放。游戏原版：始终为0。"
+    },
+    {
+      "Field": "refCategory4",
+      "Name": "引用类型 [4]",
+      "Description": "哪个参考ID [4] 指向：0 攻击（AtkParam_Pc），1 子弹，2 效果。"
+    },
+    {
+      "Field": "hasSpEffectType",
+      "Name": "替换的SpEffect状态",
+      "Description": "触发Replacement Spell ID - SpEffect State的SpEffect状态类型。0：无。游戏原版：始终为0。"
+    },
+    {
+      "Field": "replaceCategory",
+      "Name": "替换类别",
+      "Description": "在某些SpEffect状态激活时，为参考ID添加替换等级：使用替换等级1/2时，增加1/+2；使用物品替换等级1–4时，增加1到+4。0：无。原版：始终为0。"
+    },
+    {
+      "Field": "useLimitCategory",
+      "Name": "阻止 SpEffect 类别",
+      "Description": "当施法者拥有该值所代表的类别的SpEffect处于激活状态时，无法施放此法术（某些值涵盖多个类别，如选项名称所示），除非Category Block Bypass SpEffect处于激活状态。0：无限制。原版：始终为0。"
+    },
+    {
+      "Field": "vowType0",
+      "Name": "允许誓约0",
+      "Description": "剩余的契约过滤器：该法术只能在施法者的契约类型标志处于开启状态时施放；此标志对应类型0。艾尔登法环没有契约。原版：始终开启。"
+    },
+    {
+      "Field": "vowType1",
+      "Name": "誓约1允许",
+      "Description": "剩余的契约过滤器：该法术只能在施法者的契约类型标志处于开启状态时施放；这是类型1的标志。艾尔登法环没有契约。原版：始终开启。"
+    },
+    {
+      "Field": "vowType2",
+      "Name": "允许誓约2",
+      "Description": "剩余的契约过滤器：该法术只能在施法者的契约类型标志处于开启状态时施放；这是类型2的标志。艾尔登法环没有契约。原版：始终开启。"
+    },
+    {
+      "Field": "vowType3",
+      "Name": "《圣歌3》允许",
+      "Description": "剩余的契约过滤器：该法术只能在施法者的契约类型标志处于开启状态时施放；这是类型3的标志。艾尔登法环没有契约。原版：始终开启。"
+    },
+    {
+      "Field": "vowType4",
+      "Name": "允许誓约4",
+      "Description": "剩余的契约过滤器：该法术只能在施法者的契约类型标志处于开启状态时施放；这是类型4的标志。艾尔登法环没有契约。原版：始终开启。"
+    },
+    {
+      "Field": "vowType5",
+      "Name": "Covenant 5 被允许",
+      "Description": "剩余的契约过滤器：该法术只能在施法者的契约类型标志处于开启状态时施放；这是类型5的标志。艾尔登法环没有契约。原版：始终开启。"
+    },
+    {
+      "Field": "vowType6",
+      "Name": "允许誓约6",
+      "Description": "剩余的契约过滤器：该法术只能在施法者的契约类型标志处于开启状态时施放；这是类型6的标志。艾尔登法环没有契约。原版：始终开启。"
+    },
+    {
+      "Field": "vowType7",
+      "Name": "Covenant 7 被允许",
+      "Description": "剩余的契约过滤器：该法术只能在施法者的契约类型标志处于开启状态时施放；这是类型7的标志。艾尔登法环没有契约。原版：始终开启。"
+    },
+    {
+      "Field": "enable_multi",
+      "Name": "多人游戏期间可用",
+      "Description": "该法术可以在多人游戏会话期间施放。关闭：在多人游戏中被阻止（以及另一种未被识别的角色状态中）。原版：始终开启。"
+    },
+    {
+      "Field": "enable_multi_only",
+      "Name": "仅在多人游戏期间可用",
+      "Description": "除非在线多人游戏会话处于激活状态，否则该法术将被阻止。原版：始终关闭。"
+    },
+    {
+      "Field": "isEnchant",
+      "Name": "武器增益法术",
+      "Description": "该法术只能在它增强的武器可增强时施放（在EquipParamWeapon中标记为可增强）。原版：如学者武器这样的武器增强。"
+    },
+    {
+      "Field": "isShieldEnchant",
+      "Name": "护盾增益法术",
+      "Description": "该法术只能在它增强的护盾能够防护时施放（在EquipParamWeapon中启用防护）。原版：学者的护盾。"
+    },
+    {
+      "Field": "enable_live",
+      "Name": "作为Host时可用",
+      "Description": "该法术可以作为普通玩家在自己的世界中使用。"
+    },
+    {
+      "Field": "enable_gray",
+      "Name": "可用作灰色幻影",
+      "Description": "该法术可以在灰色（离线幻影）状态下施放。"
+    },
+    {
+      "Field": "enable_friendly",
+      "Name": "作为协助者时可用",
+      "Description": "这个法术可以作为合作幻影来施放（召唤或猎人方式）。"
+    },
+    {
+      "Field": "enable_hostile",
+      "Name": "可用作入侵者",
+      "Description": "这个法术可以作为敌对幻影（入侵者或决斗者）来施放。"
+    },
+    {
+      "Field": "disableOffline",
+      "Name": "离线时禁用",
+      "Description": "当游戏未在线连接时，法术被阻止。原版：始终关闭。"
+    },
+    {
+      "Field": "castResonanceMagic",
+      "Name": "施放共鸣魔法",
+      "Description": "似乎未被游戏使用。游戏原版：始终关闭。"
+    },
+    {
+      "Field": "isValidTough_ProtSADmg",
+      "Name": "基础韧性检查",
+      "Description": "似乎未被游戏使用。游戏原版：始终关闭。"
+    },
+    {
+      "Field": "isWarpMagic",
+      "Name": "被Warp禁令阻止",
+      "Description": "当Warp Ban SpEffect状态（278）激活时，该法术被阻止。原版：始终关闭。"
+    },
+    {
+      "Field": "enableRiding",
+      "Name": "骑行时可用",
+      "Description": "骑乘时可以施放此法术。关闭：骑乘时禁止施放。"
+    },
+    {
+      "Field": "disableRiding",
+      "Name": "仅在骑行时可用",
+      "Description": "该法术在未安装时会被阻止。原版：始终关闭。"
+    },
+    {
+      "Field": "isUseNoAttackRegion",
+      "Name": "可在无攻击区域使用",
+      "Description": "禁止攻击区域SpEffect状态（457）生效时（例如圆桌厅堂），可以施放此法术。关闭：在该状态下禁止施放。"
+    },
+    {
+      "Field": "pad_1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "vowType8",
+      "Name": "Covenant 8 被允许",
+      "Description": "剩余的契约过滤器：此法术只能在施法者的契约类型标志处于开启状态时施放；这是类型8的标志。艾尔登法环没有契约。原版：始终开启。"
+    },
+    {
+      "Field": "vowType9",
+      "Name": "允许誓约9",
+      "Description": "剩余的契约过滤器：该法术只能在施法者的契约类型标志处于开启状态时施放；这是类型9的标志。艾尔登法环没有契约。原版：始终开启。"
+    },
+    {
+      "Field": "vowType10",
+      "Name": "Covenant 10 被允许",
+      "Description": "剩余的契约过滤器：该法术只能在施法者的契约类型标志处于开启状态时施放；这是类型10的标志。艾尔登法环没有契约。原版：始终开启。"
+    },
+    {
+      "Field": "vowType11",
+      "Name": "允许誓约11",
+      "Description": "剩余的契约过滤器：该法术只能在施法者的契约类型标志处于开启状态时施放；这是类型11的标志。艾尔登法环没有契约。原版：始终开启。"
+    },
+    {
+      "Field": "vowType12",
+      "Name": "Covenant 12 被允许",
+      "Description": "剩余的契约过滤器：该法术只能在施法者的契约类型标志处于开启状态时施放；这是类型12的标志。艾尔登法环没有契约。原版：始终开启。"
+    },
+    {
+      "Field": "vowType13",
+      "Name": "允许誓约13",
+      "Description": "剩余的契约过滤器：该法术只能在施法者的契约类型标志处于开启状态时施放；这是类型13的标志。艾尔登法环没有契约。原版：始终开启。"
+    },
+    {
+      "Field": "vowType14",
+      "Name": "Covenant 14 被允许",
+      "Description": "剩余的契约过滤器：该法术只能在施法者的契约类型标志处于开启状态时施放；这是类型14的标志。艾尔登法环没有契约。原版：始终开启。"
+    },
+    {
+      "Field": "vowType15",
+      "Name": "允许誓约15",
+      "Description": "剩余的契约过滤器：该法术只能在施法者的契约类型标志处于开启状态时施放；这是类型15的标志。艾尔登法环没有契约。原版：始终开启。"
+    },
+    {
+      "Field": "castSfxId",
+      "Name": "特效ID - 施放",
+      "Description": "由施法动画的施法特效事件产生的音效。−1：无。"
+    },
+    {
+      "Field": "fireSfxId",
+      "Name": "特效ID - 发射",
+      "Description": "由施法动画的魔法效果产生的音效——要求火（释放）效果。−1：无。"
+    },
+    {
+      "Field": "effectSfxId",
+      "Name": "特效ID - 效果",
+      "Description": "施法动画中请求持续效果的法术SFX事件所生成的SFX。−1：无。"
+    },
+    {
+      "Field": "toughnessCorrectRate",
+      "Name": "韧性修正",
+      "Description": "游戏中似乎未使用。原版：始终为0。"
+    },
+    {
+      "Field": "ReplacementStatusType",
+      "Name": "属性替换 - 属性",
+      "Description": "已检查基于属性的替换情况：力量为0，DEX为1，FTH为2，INT为3。插槽检查从4开始向下进行：当施法者的属性高于该插槽的替换法术ID时，开始替换；如果该ID为-1，则不会进行替换。原版：Carian Retaliation变为高于34 INT的4641，以及高于51 INT的4642。"
+    },
+    {
+      "Field": "ReplacementStatus1",
+      "Name": "替换阈值 [1]",
+      "Description": "对于Replacement Spell ID [1]，施法者的Stat Replacement属性必须高于此值（不能相等）。从槽位4向下检查至1，采用首个匹配项；−1始终匹配，因此阈值为−1且法术为−1时，会结束检查而不替换。"
+    },
+    {
+      "Field": "ReplacementStatus2",
+      "Name": "替换阈值 [2]",
+      "Description": "施法者的统计替换值必须高于此值（不等于）才能替换法术ID [2]。从第4个槽位开始检查到第1个，先匹配到第一个；−1始终匹配，因此−1阈值且使用−1法术会结束检查而不进行替换。"
+    },
+    {
+      "Field": "ReplacementStatus3",
+      "Name": "替换阈值 [3]",
+      "Description": "施法者的统计替换值必须高于此值（不等于）才能替换法术ID [3]。从第4个槽位开始检查到第1个，首先匹配成功的则替换；−1始终匹配，因此−1阈值且为−1的法术会在不替换的情况下结束检查。"
+    },
+    {
+      "Field": "ReplacementStatus4",
+      "Name": "替换阈值 [4]",
+      "Description": "施法者的统计替换值必须高于此值（不等于）才能替换法术ID [4]。从第4个槽位开始向下检查，直到第1个槽位，先匹配到第一个匹配项；−1始终匹配，因此−1阈值加上−1法术会结束检查而不进行替换。"
+    },
+    {
+      "Field": "refCategory5",
+      "Name": "引用类型 [5]",
+      "Description": "哪个参考ID [5] 指向：0 攻击（AtkParam_Pc），1 子弹，2 效果。"
+    },
+    {
+      "Field": "consumeSA",
+      "Name": "韧性消耗",
+      "Description": "当具有默认消耗类型或充电型（None时为0）的参考槽点燃时，存储的超级护甲（韧性）值；之后使用该值的物品未被追踪。原版：17个法术中有1个使用（例如Dragonclaw），否则为0。"
+    },
+    {
+      "Field": "ReplacementMagic1",
+      "Name": "替换法术ID [1]",
+      "Description": "属性高于Replacement Threshold [1]时，代替此法术施放的Magic ID（从槽位4向下检查至1，采用首个匹配项）。−1：不替换。"
+    },
+    {
+      "Field": "ReplacementMagic2",
+      "Name": "替换法术ID [2]",
+      "Description": "当该属性高于替换阈值时，魔法ID会替代此法术使用[2]（从槽位4开始向下到1的第一次匹配）。-1：无替换。"
+    },
+    {
+      "Field": "ReplacementMagic3",
+      "Name": "替换法术ID [3]",
+      "Description": "属性高于Replacement Threshold [3]时，代替此法术施放的Magic ID（从槽位4向下检查至1，采用首个匹配项）。−1：不替换。"
+    },
+    {
+      "Field": "ReplacementMagic4",
+      "Name": "替换法术ID [4]",
+      "Description": "当该属性高于替换阈值时，魔法ID会替代此法术使用[4]（从槽位4开始向下到1的第一次匹配）。-1：无替换。"
+    },
+    {
+      "Field": "mp_charge",
+      "Name": "FP成本 - 已收取",
+      "Description": "Consumption Type为Charged的引用槽触发时消耗的FP（法术的蓄力或后续部分）。采用与FP Cost相同的SpEffect FP消耗倍率和取整方式。"
+    },
+    {
+      "Field": "stamina_charge",
+      "Name": "精力成本 - 已充电",
+      "Description": "当消耗类型为充电的参考槽点燃时，通过施法者的精力成本计算，消耗精力。"
+    },
+    {
+      "Field": "createLimitGroupId",
+      "Name": "子弹创建限制组",
+      "Description": "当具有此ID的BulletCreateLimitParam组达到上限时，禁止施放。0：无。游戏原版：始终为0。"
+    },
+    {
+      "Field": "refCategory6",
+      "Name": "引用类型 [6]",
+      "Description": "参考 ID [6] 指向的内容：0 攻击（AtkParam_Pc），1 子弹，2 SpEffect。"
+    },
+    {
+      "Field": "subCategory1",
+      "Name": "法术子类别 [1]",
+      "Description": "魔法组标签（例如辉石剑魔法或龙飨祷告），会与攻击类别一起收集到攻击来源信息中，供SpEffect攻击补正进行匹配。0：无。"
+    },
+    {
+      "Field": "subCategory2",
+      "Name": "法术子类别 [2]",
+      "Description": "第二个魔法组标签，用法与魔法子类别相同[1]。原版中，岩浆魔法的标签为123。0：无。"
+    },
+    {
+      "Field": "refCategory7",
+      "Name": "引用类型 [7]",
+      "Description": "Reference ID [7]指向的内容：0攻击（AtkParam_Pc），1 Bullet，2 SpEffect。"
+    },
+    {
+      "Field": "refCategory8",
+      "Name": "引用类型 [8]",
+      "Description": "哪个参考ID [8] 指向：0 攻击（AtkParam_Pc），1 子弹，2 效果。"
+    },
+    {
+      "Field": "refCategory9",
+      "Name": "引用类型 [9]",
+      "Description": "Reference ID [9]指向的内容：0攻击（AtkParam_Pc），1 Bullet，2 SpEffect。"
+    },
+    {
+      "Field": "refCategory10",
+      "Name": "引用类型 [10]",
+      "Description": "哪个参考ID [10] 指向：0 攻击（AtkParam_Pc），1 子弹，2 效果。"
+    },
+    {
+      "Field": "refId1",
+      "Name": "参考ID [1]",
+      "Description": "当施法动画触发时，发射攻击、子弹或SpEffect（按参考类型[1]）；该槽位还会根据消耗类型[1]选择的成本进行计费。如果设置了替换类别，则替换等级将添加到ID中。−1：无。"
+    },
+    {
+      "Field": "refId2",
+      "Name": "参考ID [2]",
+      "Description": "施法动画触发槽位2时，发出的攻击、Bullet或SpEffect（取决于Reference Type [2]）；该槽位还会收取Consumption Type [2]选择的消耗。设置Replace Category后，替换等级会加到ID上。−1：无。"
+    },
+    {
+      "Field": "refId3",
+      "Name": "参考ID [3]",
+      "Description": "当施法动画触发时，攻击、子弹或SpEffect（按参考类型[3]）被发射；该槽位还会根据消耗类型[3]选择的成本进行计费。如果设置了替换类别，则替换等级会被添加到ID中。−1：无。"
+    },
+    {
+      "Field": "aiUseJudgeId",
+      "Name": "AI使用判定ID",
+      "Description": "识别该NPC AI用于决定何时施放此法术的ID。−1：无。"
+    },
+    {
+      "Field": "refId4",
+      "Name": "参考ID [4]",
+      "Description": "当施法动画触发时，攻击、子弹或SpEffect（按参考类型[4]）被发射；该槽位还会根据消耗类型[4]选择的成本进行计费。如果设置了替换类别，则替换等级会被添加到ID中。−1：无。"
+    },
+    {
+      "Field": "refId5",
+      "Name": "参考ID [5]",
+      "Description": "施法动画触发槽位5时，发出的攻击、Bullet或SpEffect（取决于Reference Type [5]）；该槽位还会收取Consumption Type [5]选择的消耗。设置Replace Category后，替换等级会加到ID上。−1：无。"
+    },
+    {
+      "Field": "refId6",
+      "Name": "参考ID [6]",
+      "Description": "当施法动画触发时，攻击、子弹或SpEffect（按参考类型[6]）被发射；该槽位还会根据消耗类型[6]选择的成本进行计费。如果设置了替换类别，则替换等级会被添加到ID中。−1：无。"
+    },
+    {
+      "Field": "refId7",
+      "Name": "参考ID [7]",
+      "Description": "当施法动画触发时，攻击、子弹或SpEffect（按参考类型[7]）被发射；该槽位还会根据消耗类型[7]选择的成本进行计费。如果设置了替换类别，则替换等级会被添加到ID中。−1：无。"
+    },
+    {
+      "Field": "refId8",
+      "Name": "参考ID [8]",
+      "Description": "当施法动画触发时，会发射攻击、子弹或SpEffect（按参考类型[8]）；该槽位还会根据消耗类型[8]选择的成本进行计费。如果设置了替换类别，则替换等级会添加到ID中。−1：无。"
+    },
+    {
+      "Field": "refId9",
+      "Name": "参考ID [9]",
+      "Description": "施法动画触发槽位9时，发出的攻击、Bullet或SpEffect（取决于Reference Type [9]）；该槽位还会收取Consumption Type [9]选择的消耗。设置Replace Category后，替换等级会加到ID上。−1：无。"
+    },
+    {
+      "Field": "refId10",
+      "Name": "参考ID [10]",
+      "Description": "当施法动画触发时，攻击、子弹或SpEffect（按参考类型[10]）被发射；该槽位还会根据消耗类型[10]选择的成本进行计费。如果设置了替换类别，则替换等级会被添加到ID中。−1：无。"
+    },
+    {
+      "Field": "consumeType1",
+      "Name": "消耗类型 [1]",
+      "Description": "当槽1发射时收取的代价：0 默认（FP代价，精力代价），1 已收取（FP代价 - 已收取，精力代价 - 已收取），2 无。对于0和1，会消耗韧性。"
+    },
+    {
+      "Field": "consumeType2",
+      "Name": "消耗类型 [2]",
+      "Description": "当第2个槽位发射时收取的代价：0 默认（FP代价，精力代价），1 已收取（FP代价 - 已收取，精力代价 - 已收取），2 无。对于0和1，会消耗韧性。"
+    },
+    {
+      "Field": "consumeType3",
+      "Name": "消耗类型 [3]",
+      "Description": "槽位3触发时收取的消耗：0 Default（FP Cost、Stamina Cost），1 Charged（FP Cost - Charged、Stamina Cost - Charged），2 None。Poise Consumption在0和1时均适用。"
+    },
+    {
+      "Field": "consumeType4",
+      "Name": "消耗类型 [4]",
+      "Description": "当第4个槽位发射时收取的代价：0 默认（FP代价，精力代价），1 已收取（FP代价 - 已收取，精力代价 - 已收取），2 无。对于0和1，适用精力消耗。"
+    },
+    {
+      "Field": "consumeType5",
+      "Name": "消耗类型 [5]",
+      "Description": "当第5个插槽发射时收取的代价：0 默认（FP代价，精力代价），1 已收取（FP代价 - 已收取，精力代价 - 已收取），2 无。对于0和1，适用精力消耗。"
+    },
+    {
+      "Field": "consumeType6",
+      "Name": "消耗类型 [6]",
+      "Description": "当第6个槽位发射时收取的代价：0 默认（FP代价，精力代价），1 已收取（FP代价 - 已收取，精力代价 - 已收取），2 无。对于0和1，适用精力消耗。"
+    },
+    {
+      "Field": "consumeType7",
+      "Name": "消耗类型 [7]",
+      "Description": "槽位7触发时收取的消耗：0 Default（FP Cost、Stamina Cost），1 Charged（FP Cost - Charged、Stamina Cost - Charged），2 None。Poise Consumption在0和1时均适用。"
+    },
+    {
+      "Field": "consumeType8",
+      "Name": "消耗类型 [8]",
+      "Description": "当第8个插槽触发时收取的代价：0 默认（FP代价，精力代价），1 已收取（FP代价 - 已收取，精力代价 - 已收取），2 无。对于0和1，适用精力消耗。"
+    },
+    {
+      "Field": "consumeType9",
+      "Name": "消耗类型 [9]",
+      "Description": "当第9个槽位发射时收取的代价：0 默认（FP代价，精力代价），1 已收取（FP代价 - 已收取，精力代价 - 已收取），2 无。对于0和1，适用精力消耗。"
+    },
+    {
+      "Field": "consumeType10",
+      "Name": "消耗类型 [10]",
+      "Description": "当第10个插槽触发时收取的代价：0 默认（FP代价，精力代价），1 已收取（FP代价 - 已收取，精力代价 - 已收取），2 无。对于0和1，适用精力消耗。"
+    },
+    {
+      "Field": "consumeLoopMP_forMenu",
+      "Name": "FP消耗 - 持续（仅菜单）",
+      "Description": "在法术菜单详情中显示的第二FP值，适用于具有持续成本的法术；乘以SpEffect FP成本率，如FP成本。仅显示：它不会改变施法成本。−1：无。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

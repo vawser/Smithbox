@@ -1,0 +1,93 @@
+{
+  "Param": "WEATHER_PARAM_ST",
+  "Type": "WEATHER_PARAM_ST",
+  "Name": "WEATHER_PARAM_ST",
+  "Description": "每种天气对应一行。行ID是WeatherLotParam指定的天气类型（0为默认，1为无云，20为雨，40为雪，50为雾等）。当当前地图有区域变体编号N时，如果存在，则使用行N × 100 + 天气编号（原版编号为1020、5030等）。",
+  "Fields": [
+    {
+      "Field": "SfxId",
+      "Name": "天气音效 ID",
+      "Description": "在天气生效时，声音效果会在相机周围播放，适用于室内和室外环境。天气变化时将更换。-1：无。"
+    },
+    {
+      "Field": "WindSfxId",
+      "Name": "风音效果 ID",
+      "Description": "在这种天气条件下产生的风声效果，仅在玩家在户外时生成。其他位置设置的风声覆盖效果会替代它。-1：无。"
+    },
+    {
+      "Field": "GroundHitSfxId",
+      "Name": "地面撞击音效ID",
+      "Description": "游戏中似乎未使用（在雨行中原版编号为1004010）。"
+    },
+    {
+      "Field": "SoundId",
+      "Name": "声音ID",
+      "Description": "在此天气状态下播放的声音（SFX类型声音ID，例如806100）。-1：无。"
+    },
+    {
+      "Field": "WetTime",
+      "Name": "完全湿润的时间",
+      "Description": "天气湿度从0上升到1所需的秒数（速率=每秒值）。超过0时，这将使天气变为雨天：地面材料会转换为其HitMtrlParam雨替换，效果也会获得雨标志。0或-1：无湿度。"
+    },
+    {
+      "Field": "GparamId",
+      "Name": "GPARAM ID",
+      "Description": "天气GPARAM：m00_00_WWWW_WeatherOutdoor的WWWW（以及该区域的CCWW文件）。天气变化时，其淡出时间超过15秒。值超过9999的未预加载。行可以共享一个。"
+    },
+    {
+      "Field": "NextLotIngameSecondsMin",
+      "Name": "下一天气批次 - 最短持续时间",
+      "Description": "当这种天气开始时，下一次天气变化将在游戏内秒数范围内的随机时间之后发生。最小值大于最大值时，会被限制为最大值。"
+    },
+    {
+      "Field": "NextLotIngameSecondsMax",
+      "Name": "下一天气批次 - 最长持续时间",
+      "Description": "下一次天气随机时间的上限，以游戏内秒为单位。如果该行缺失，则使用3600。"
+    },
+    {
+      "Field": "WetSpEffectId00",
+      "Name": "SpEffect 为 0 表示湿润状态。",
+      "Description": "在天气生效时，角色上保留了SpEffect效果（在雨行中为原版4650-4652）。-1：无。"
+    },
+    {
+      "Field": "WetSpEffectId01",
+      "Name": "SpEffect 被湿润了 [1]",
+      "Description": "在天气生效时，角色仍然保留着SpEffect效果。-1：无。"
+    },
+    {
+      "Field": "WetSpEffectId02",
+      "Name": "SpEffect 为湿状态 [2]",
+      "Description": "在天气生效时，角色仍然保留着SpEffect效果。-1：无。"
+    },
+    {
+      "Field": "WetSpEffectId03",
+      "Name": "SpEffect 为湿状态 [3]",
+      "Description": "在天气生效时，角色仍然保留着SpEffect效果。-1：无。"
+    },
+    {
+      "Field": "WetSpEffectId04",
+      "Name": "SpEffect 被湿润了 [4]",
+      "Description": "在天气生效时，角色仍然保留着SpEffect效果。-1：无。"
+    },
+    {
+      "Field": "SfxIdInoor",
+      "Name": "室内天气音效标识符",
+      "Description": "仅在玩家在室内时生成的额外天气音效。-1：无。"
+    },
+    {
+      "Field": "SfxIdOutdoor",
+      "Name": "户外天气音效标识",
+      "Description": "仅在玩家在户外时创建的额外天气音效（原版806132在风雨天气中）。-1：无。"
+    },
+    {
+      "Field": "aiSightRate",
+      "Name": "AI 视野率",
+      "Description": "在开阔天空下增加敌人视野范围（加上GameSystemCommonParam中的时区AI视野率）。1：无变化。"
+    },
+    {
+      "Field": "DistViewWeatherGparamOverrideWeight",
+      "Name": "远距离视图GPARAM覆盖权重",
+      "Description": "天气变化时存储（未设置则值为-1）；未找到其用途。降雨、降雪和雾天气时原版值为0.3，风雾天气时为0.05，晴朗天气时值为-1。"
+    }
+  ]
+}

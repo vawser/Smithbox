@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "SHOP_LINEUP_EQUIPTYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "商店阵容装备类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Weapon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "武器"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Protector"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "防具"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Accessory"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "护符"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Good"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "道具"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Ash of War"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "战灰"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Custom Weapon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "自定义武器"
         }
       ]
     }

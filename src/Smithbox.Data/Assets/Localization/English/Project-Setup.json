@@ -1,6 +1,10 @@
 {
   "Entries": [
     {
+      "Key": "PROJECT_Setup_Progress_Title",
+      "Text": "Loading Project"
+    },
+    {
       "Key": "PROJECT_Setup_Failed_Init_Undefined_Type",
       "Text": "Project initialization failed: the project type isn't defined."
     },

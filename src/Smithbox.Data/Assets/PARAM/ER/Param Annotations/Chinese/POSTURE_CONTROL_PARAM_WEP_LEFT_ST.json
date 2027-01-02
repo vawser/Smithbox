@@ -1,0 +1,78 @@
+{
+  "Param": "POSTURE_CONTROL_PARAM_WEP_LEFT_ST",
+  "Type": "POSTURE_CONTROL_PARAM_WEP_LEFT_ST",
+  "Name": "POSTURE_CONTROL_PARAM_WEP_LEFT_ST",
+  "Description": "在不开双持模式时，左手持武器姿态有变化（在开双持模式时，每个值都计为0；PostureControlParam_WepRight then控制左臂的姿态）。行ID = 姿态类型 × 100 + 左武器姿态控制ID（左）；姿态类型通常为0，骑乘灵马时为1，处于隐身状态时为2（蹲伏）。每个aNNN组由右手持武器的一手动作类别决定（0、2或3；其他类别没有变化），缺失的行值为0。值是最大变化幅度：行为脚本根据当前动画的TimeAct事件设置权重来缩放这些值，并逐步接近结果（每秒最多90%）。原版行在所有三个组中使用相同的值。",
+  "Fields": [
+    {
+      "Field": "a000_leftArmFB",
+      "Name": "左臂 - 正面/背面",
+      "Description": "左臂前后扭转。结合胸甲的价值（PostureControlParam_Pro）：数值较大的那个会被使用。当右手武器的单手动作类别为0时使用。扭转幅度；原版使用整数。0表示无扭转。"
+    },
+    {
+      "Field": "a000_leftWristFB",
+      "Name": "左腕 - 正面/背面",
+      "Description": "左腕向前/向后弯曲。当右手武器的一手动作类别为0时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a000_leftWristIO",
+      "Name": "左腕 - 内侧/外侧",
+      "Description": "左腕内侧/外侧扭转。当右手武器的单手动作类别为0时使用。扭转程度；原版使用整数。0表示无扭转。"
+    },
+    {
+      "Field": "a000_leftWeaponRotation",
+      "Name": "[a000] 左侧武器旋转",
+      "Description": "左武器扭转。当右武器的一手动作类别为0时使用。扭转量；原版使用整数。0表示无扭转。"
+    },
+    {
+      "Field": "a002_leftArmFB",
+      "Name": "左臂 - 正面/背面",
+      "Description": "左臂前后扭转。结合胸甲的价值（PostureControlParam_Pro）：数值较大的那个会被使用。当右手武器的单手动作类别为2时使用。扭转幅度；原版使用整数。0表示无扭转。"
+    },
+    {
+      "Field": "a002_leftWristFB",
+      "Name": "左腕 - 正面/背面",
+      "Description": "左腕向前/向后弯曲。当右手武器的一手动作类别为2时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a002_leftWristIO",
+      "Name": "左腕 - 内侧/外侧",
+      "Description": "左腕内侧/外侧扭转。当右手武器的单手动作类别为2时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a002_leftWeaponRotation",
+      "Name": "[a002] 左侧武器旋转",
+      "Description": "左武器扭转。当右武器的一手动作类别为2时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a003_leftArmFB",
+      "Name": "左臂 - 正面/背面",
+      "Description": "左臂前后扭转。结合胸甲的价值（PostureControlParam_Pro）：数值较大的那个会被使用。当右手武器的单手动作类别为3时使用。扭转幅度；原版使用整数。0表示无扭转。"
+    },
+    {
+      "Field": "pad_old",
+      "Name": "",
+      "Description": "填充（旧布局）。"
+    },
+    {
+      "Field": "a003_leftWristFB",
+      "Name": "左腕 - 正面/背面",
+      "Description": "左腕前/后弯曲。当右手武器的一手动作类别为3时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a003_leftWristIO",
+      "Name": "左腕 - 内侧/外侧",
+      "Description": "左腕内侧/外侧扭转。当右手武器的单手动作类别为3时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a003_leftWeaponRotation",
+      "Name": "[a003] 左侧武器旋转",
+      "Description": "左武器扭转。当右武器的一手动作类别为3时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

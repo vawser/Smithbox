@@ -6,7 +6,7 @@
     },
     {
       "Key": "TEXT_Exporter_Header_Filename",
-      "Text": "Filename"
+      "Text": "文件名"
     },
     {
       "Key": "TEXT_Exporter_Header_Filename_TT",
@@ -31,6 +31,70 @@
     {
       "Key": "TEXT_Exporter_Log_Filename_Empty",
       "Text": "文件名为空。"
+    },
+    {
+      "Key": "TEXT_Exporter_Header_Export_Text",
+      "Text": "导出文本"
+    },
+    {
+      "Key": "TEXT_Exporter_Action_Export_Container",
+      "Text": "导出所选容器"
+    },
+    {
+      "Key": "TEXT_Exporter_Action_Export_Container_TT",
+      "Text": "导出此容器中的所有文本文件和文本条目。"
+    },
+    {
+      "Key": "TEXT_Exporter_Action_Export_Text_File",
+      "Text": "导出所选文本文件"
+    },
+    {
+      "Key": "TEXT_Exporter_Action_Export_Text_File_TT",
+      "Text": "导出此文本文件中的所有条目。"
+    },
+    {
+      "Key": "TEXT_Exporter_Action_Export_Text_Entry",
+      "Text": "导出所选文本条目"
+    },
+    {
+      "Key": "TEXT_Exporter_Action_Export_Text_Entry_TT",
+      "Text": "导出所有选定的文本条目。"
+    },
+    {
+      "Key": "TEXT_Exporter_Action_Export_Modified",
+      "Text": "导出修改过的文本"
+    },
+    {
+      "Key": "TEXT_Exporter_Action_Export_Modified_TT",
+      "Text": "仅包含修改过的文本条目（及其文本文件）。"
+    },
+    {
+      "Key": "TEXT_Exporter_Action_Export_Modified_TextEntry_TT",
+      "Text": "仅包含已修改的文本条目。"
+    },
+    {
+      "Key": "TEXT_Exporter_Action_Export_Unique",
+      "Text": "导出唯一文本"
+    },
+    {
+      "Key": "TEXT_Exporter_Action_Export_Unique_TT",
+      "Text": "仅包含唯一的文本条目（及其文本文件）。"
+    },
+    {
+      "Key": "TEXT_Exporter_Action_Export_Unique_TextEntry_TT",
+      "Text": "仅包含独特的文本条目。"
+    },
+    {
+      "Key": "TEXT_Exporter_Export_Text_Exists_Overwrite",
+      "Text": "已存在同名的导出文本。要覆盖它吗？"
+    },
+    {
+      "Key": "TEXT_Exporter_Exported_Text_PASS",
+      "Text": "exported文本 {0} 在 {1}。"
+    },
+    {
+      "Key": "TEXT_Exporter_Exported_Text_FAIL",
+      "Text": "无法导出文本 {0} 在 {1}。"
     }
   ]
 }

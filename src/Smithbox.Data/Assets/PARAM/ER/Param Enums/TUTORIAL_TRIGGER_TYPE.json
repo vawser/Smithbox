@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "TUTORIAL_TRIGGER_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "教程触发类型"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "No menu triggers it."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "没有菜单触发它。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Equipment"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "装备"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Item Crafting"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "物品制作"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -58,12 +86,20 @@
         {
           "Language": "English",
           "Text": "Inventory"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "库存"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -73,12 +109,20 @@
         {
           "Language": "English",
           "Text": "Status"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "状态"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -88,12 +132,20 @@
         {
           "Language": "English",
           "Text": "Message"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "消息"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -103,12 +155,20 @@
         {
           "Language": "English",
           "Text": "Multiplayer"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "多人游戏"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -118,12 +178,20 @@
         {
           "Language": "English",
           "Text": "Map"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "地图"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -133,12 +201,20 @@
         {
           "Language": "English",
           "Text": "Level Up"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "升级"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -148,12 +224,20 @@
         {
           "Language": "English",
           "Text": "Flask Allocation"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "圣杯瓶分配"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -163,12 +247,20 @@
         {
           "Language": "English",
           "Text": "Memorize Spells"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "记忆法术"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -178,12 +270,20 @@
         {
           "Language": "English",
           "Text": "Chest"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "胸部"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -193,12 +293,20 @@
         {
           "Language": "English",
           "Text": "Shop"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "商店"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -208,12 +316,20 @@
         {
           "Language": "English",
           "Text": "Remembrance Duplication"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "追忆复制"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -223,12 +339,20 @@
         {
           "Language": "English",
           "Text": "Remnant Crafting"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "残骸制作"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -238,12 +362,20 @@
         {
           "Language": "English",
           "Text": "Ashes of War"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "《战灰》"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -253,12 +385,20 @@
         {
           "Language": "English",
           "Text": "Spirit Tuning"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "调灵"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -268,12 +408,20 @@
         {
           "Language": "English",
           "Text": "Smithing"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "锻造"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -283,12 +431,20 @@
         {
           "Language": "English",
           "Text": "Great Rune"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "伟大的卢恩"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -298,12 +454,20 @@
         {
           "Language": "English",
           "Text": "Physick Mixing"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "物理混合"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -313,12 +477,20 @@
         {
           "Language": "English",
           "Text": "Rebirth"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "重新诞生"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -328,12 +500,20 @@
         {
           "Language": "English",
           "Text": "Colosseum"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "竞技场"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     }

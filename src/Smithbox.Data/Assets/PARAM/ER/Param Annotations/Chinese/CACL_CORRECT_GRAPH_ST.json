@@ -1,0 +1,108 @@
+{
+  "Param": "CACL_CORRECT_GRAPH_ST",
+  "Type": "CACL_CORRECT_GRAPH_ST",
+  "Name": "CACL_CORRECT_GRAPH_ST",
+  "Description": "将输入（状态、等级或其他值）转换为输出的分段曲线。输入被限制在阈值点[4]；找到包含该值的阶段（阶段n从阈值点[n]到[n+1]）；输出为阈值输出[n]加上(阈值输出[n+1] - 阈值输出[n]) × t^e，其中t是输入在阶段中的位置（0–1），e是调整因子[n]。负e则遵循曲线：1 - (1 - t)^|e|。结果被限制在两个阶段输出之间。输入为0或更低时，输出为阈值输出[0]。第200行则保存了四个升级成本字段中的升级成本公式。",
+  "Fields": [
+    {
+      "Field": "stageMaxVal0",
+      "Name": "阈值点 [0]",
+      "Description": "输入阶段0从哪个点开始。保持它在最小实际输入值或以下：在0到该值之间的输入会落在曲线之外。原版使用0或1。"
+    },
+    {
+      "Field": "stageMaxVal1",
+      "Name": "阈值点 [1]",
+      "Description": "在阶段0结束且阶段1开始时的输入点（此处达到阈值输出[1]）。不得低于前一个点。"
+    },
+    {
+      "Field": "stageMaxVal2",
+      "Name": "阈值点 [2]",
+      "Description": "在阶段1结束且阶段2开始时的输入点（此处达到阈值输出[2]）。不得低于之前的点。"
+    },
+    {
+      "Field": "stageMaxVal3",
+      "Name": "阈值点 [3]",
+      "Description": "在阶段2结束且阶段3开始时的输入点（此处达到阈值输出[3]）。不得低于前一个点。"
+    },
+    {
+      "Field": "stageMaxVal4",
+      "Name": "阈值点 [4]",
+      "Description": "3阶段结束时的输入。高于此值的输入将被视为该值，因此曲线在阈值输出[4]处保持平坦。"
+    },
+    {
+      "Field": "stageMaxGrowVal0",
+      "Name": "阈值输出 [0]",
+      "Description": "在阈值点[0]输出，对于任何输入为0或更低的情况。单位取决于使用该行的系统。"
+    },
+    {
+      "Field": "stageMaxGrowVal1",
+      "Name": "阈值输出 [1]",
+      "Description": "在阈值点[1]输出（第0阶段结束，第1阶段开始）。"
+    },
+    {
+      "Field": "stageMaxGrowVal2",
+      "Name": "阈值输出 [2]",
+      "Description": "在阈值点[2]输出（第1阶段结束，第2阶段开始）。"
+    },
+    {
+      "Field": "stageMaxGrowVal3",
+      "Name": "阈值输出 [3]",
+      "Description": "在阈值点[3]输出（第2阶段结束，第3阶段开始）。"
+    },
+    {
+      "Field": "stageMaxGrowVal4",
+      "Name": "阈值输出 [4]",
+      "Description": "在阈值点[4]及以上时输出（第三阶段结束）。"
+    },
+    {
+      "Field": "adjPt_maxGrowVal0",
+      "Name": "调整因子 [0]",
+      "Description": "阶段0的曲线指数。其中t为输入在阶段中的位置（0–1）：1表示线性，大于1时开始缓慢然后加速（t^e），在0到1之间时开始快速然后减速。负值则模拟曲线（1 − (1 − t)^|e|），因此-2表示快速然后趋于平稳。0则直接跳到阶段的结束输出。"
+    },
+    {
+      "Field": "adjPt_maxGrowVal1",
+      "Name": "调整因子 [1]",
+      "Description": "第一阶段曲线指数（从阈值点[1]到[2]）。作为调整因子[0]起作用。"
+    },
+    {
+      "Field": "adjPt_maxGrowVal2",
+      "Name": "调整因子 [2]",
+      "Description": "第二阶段曲线指数（从阈值点[2]到[3]）。作为调整因子[0]起作用。"
+    },
+    {
+      "Field": "adjPt_maxGrowVal3",
+      "Name": "调整因子 [3]",
+      "Description": "第3阶段的曲线指数（从阈值点[3]到[4]）。作为调整因子[0]起作用。"
+    },
+    {
+      "Field": "adjPt_maxGrowVal4",
+      "Name": "调整因子 [4]",
+      "Description": "游戏中似乎未使用：在阈值点之后没有阶段[4]。"
+    },
+    {
+      "Field": "init_inclination_soul",
+      "Name": "升级成本 - 基础乘数",
+      "Description": "仅适用于第200行。升级成本：当x为购买等级加80时，成本= x² × (基础乘数+增长乘数×max(0, x−增长阈值))+固定偏移量，向下取整。原版：0.1。"
+    },
+    {
+      "Field": "adjustment_value",
+      "Name": "升级成本 - 固定偏移",
+      "Description": "仅适用于第200行。每升级后，随着乘数增加，会添加卢恩（参见基础乘数）。原版：1。"
+    },
+    {
+      "Field": "boundry_inclination_soul",
+      "Name": "升级成本 - 倍增增长",
+      "Description": "仅适用于第200行。对于高于增长阈值的所有x值，都会增加基础倍率（x = 购买等级+80）。原版：0.02。"
+    },
+    {
+      "Field": "boundry_value",
+      "Name": "升级成本 - 成长阈值",
+      "Description": "仅适用于第200行。x的值（购买的等级+80）是开始应用倍数增长的标准。原版：92，因此成本从第13级开始增长更快。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

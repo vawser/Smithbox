@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "DefaultKeyAssignPadKey"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "默认按键分配手柄按键"
     }
   ],
   "Options": []

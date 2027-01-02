@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "SP_EFE_WEP_CHANGE_PARAM"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "特殊效果武器变更参数"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "All Attacks"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "所有攻击"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Right Weapon (Ends on Change)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "正确武器（更改时结束）"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Left Weapon (Ends on Change)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "左手武器 (更换时结束)"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "No Weapon Attacks"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无武器攻击"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Kick Only"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅允许踢击"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "All Attacks (Ends on Right Change)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "所有攻击（在右侧更改时结束）"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "All Attacks (Ends on Left Change)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "所有攻击 (更换左手武器时结束)"
         }
       ]
     }

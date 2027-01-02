@@ -1,0 +1,458 @@
+{
+  "Param": "DECAL_PARAM_ST",
+  "Type": "DECAL_PARAM_ST",
+  "Name": "DECAL_PARAM_ST",
+  "Description": "贴花：通过攻击命中、动画（TAE）贴花事件和SpEffects投射到表面上的纹理。每一行设置投影框、其随机旋转和缩放、纹理集、颜色、发射动画、生命周期以及限制贴花堆积数量的稀释规则。",
+  "Fields": [
+    {
+      "Field": "textureId",
+      "Name": "纹理 ID",
+      "Description": "默认贴图纹理ID，用于所有自身ID为-1的纹理槽位。纹理格式为dp<9位ID>_a（阿尔bedo）、_m（遮罩）、_r（反射率）、_n（法线）和_e（发射）。"
+    },
+    {
+      "Field": "dmypolyId",
+      "Name": "虚拟多边形ID",
+      "Description": "当生成器没有提供时，贴花会生成虚拟多边形（动画贴花事件或SpEffect会先提供自己的虚拟多边形）。-1表示没有。原版始终为-1。"
+    },
+    {
+      "Field": "pitchAngle",
+      "Name": "基础角度 - 俯仰",
+      "Description": "投影的上下旋转角度，以度为单位，应用于在随机角度设定之前由外观方向类型选择的朝向。"
+    },
+    {
+      "Field": "yawAngle",
+      "Name": "基础角度 - 偏航",
+      "Description": "投影的左右基础旋转角度，以度为单位，应用于随机角度设定之前由外观方向类型选择的 orientation。"
+    },
+    {
+      "Field": "nearDistance",
+      "Name": "投影起始距离",
+      "Description": "沿投影方向的距离，以米为单位，投影框从起始点开始，从起始点计算。负值表示位于该点后方（原版通常为负0.5）。框的深度等于结束距离减去起始距离。"
+    },
+    {
+      "Field": "farDistance",
+      "Name": "投影结束距离",
+      "Description": "沿投影方向的距离，以米为单位，投影框在此处结束。其后的表面未被绘制，外观音效射线也在此处停止。"
+    },
+    {
+      "Field": "nearSize",
+      "Name": "起始距离时的尺寸",
+      "Description": "投影盒开始时的贴纸尺寸（以米为单位），乘以随机比例。0或更小表示使用默认单位尺寸的盒子。"
+    },
+    {
+      "Field": "farSize",
+      "Name": "末端距离大小",
+      "Description": "投影箱末端贴纸的尺寸以米为单位，乘以相同的随机比例。仅使用与初始尺寸的比例，小于初始尺寸的值视为等于初始尺寸。"
+    },
+    {
+      "Field": "maskSpeffectId",
+      "Name": "必需的SpEffect ID",
+      "Description": "如果设置，则仅当该贴花来自的角色具有此SpEffect激活时才会放置。-1表示不需要。"
+    },
+    {
+      "Field": "pad_10",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "replaceTextureId_byMaterial",
+      "Name": "用命中材质替换纹理。",
+      "Description": "如果启用，每个纹理 ID 的从一千万开始的数字将被生成器提供的材质 ID 替换（即攻击命中贴花的碰撞表面材质）：ID = 材质 × 10000000 + 后七位数字。原版从不使用它。"
+    },
+    {
+      "Field": "dmypolyCategory",
+      "Name": "虚拟多边形源",
+      "Description": "搜索哪个模型的假体多边形，用于假体多边形ID：0 = 角色身体，1和2 = 两个手武器模型之一。原版始终为0。"
+    },
+    {
+      "Field": "pad_05",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "useDeferredDecal",
+      "Name": "使用延迟贴图。",
+      "Description": "将贴花设置为延迟贴花。仅跟踪延迟贴花：生命周期、淡入/淡出、发射动画、优先级，以及薄化规则仅适用于它们。"
+    },
+    {
+      "Field": "usePaintDecal",
+      "Name": "使用贴花贴纸",
+      "Description": "当生成器允许绘画贴纸时（攻击命中、动画事件和SpEffects都是如此），该贴纸会被放置为绘画贴纸（绘制到表面）。绘画贴纸不会被追踪，因此它们的生命周期、褪色和变薄现象不会发生。"
+    },
+    {
+      "Field": "bloodTypeEnable",
+      "Name": "遵循血腥选项。",
+      "Description": "使贴花遵循游戏的血液选项。血液关闭：不放置。轻度血液：使用ID为+100000000的行代替（那些百万位已经是1、4或7的行保持不变）；如果那一行不存在，则不放置贴花。"
+    },
+    {
+      "Field": "bUseNormal",
+      "Name": "使用正常组件。",
+      "Description": "使贴花的正常地图组件（正常纹理_n）生效。"
+    },
+    {
+      "Field": "pad_08",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "pad_09",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "usePom",
+      "Name": "启用POM。",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "useEmissive",
+      "Name": "启用发射动画。",
+      "Description": "在发射更新时间内，将发射强度从发射值起始点动画化到结束点。仅适用于延迟贴图。"
+    },
+    {
+      "Field": "putVertical",
+      "Name": "垂直投影",
+      "Description": "忽略源方向的倾斜：仅保留其水平面，并将投影方向改为垂直方向，从而使贴花平贴在地面上。之后仍适用基础角度和随机角度。"
+    },
+    {
+      "Field": "randomSizeMin",
+      "Name": "随机缩放百分比 - 最小值",
+      "Description": "随机缩放比例的最小值，以百分比表示，适用于两种尺寸。该缩放比例在最小值和最大值之间均匀选取（100表示不变）。"
+    },
+    {
+      "Field": "randomSizeMax",
+      "Name": "随机缩放百分比 - 最大值",
+      "Description": "随机缩放比例的最大值，以百分比表示，适用于两种尺寸。"
+    },
+    {
+      "Field": "randomRollMin",
+      "Name": "随机角度滚动 - 最小值",
+      "Description": "投影方向的最小随机偏移量，以度为单位。在最小值和最大值之间均匀选取。"
+    },
+    {
+      "Field": "randomRollMax",
+      "Name": "随机角度滚动 - 最大",
+      "Description": "投影方向的最大随机扭曲角度，以度为单位。"
+    },
+    {
+      "Field": "randomPitchMin",
+      "Name": "随机角度俯仰 - 最小值",
+      "Description": "最小随机上下旋转角度，以度为单位，在基础角度之后添加。在最小值和最大值之间均匀选取。"
+    },
+    {
+      "Field": "randomPitchMax",
+      "Name": "随机角度俯仰 - 最大值",
+      "Description": "最大随机上下旋转幅度，以度为单位。"
+    },
+    {
+      "Field": "randomYawMin",
+      "Name": "随机角度偏航 - 最小值",
+      "Description": "最小随机左右旋转角度，以度为单位，在基础角度之后添加。在最小值和最大值之间均匀选取。"
+    },
+    {
+      "Field": "randomYawMax",
+      "Name": "随机角度偏航 - 最大值",
+      "Description": "最大随机左/右旋转范围，以度为单位。"
+    },
+    {
+      "Field": "pomHightScale",
+      "Name": "POM高度比例",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "pomSampleMin",
+      "Name": "POM样本 - 最小计数",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "pomSampleMax",
+      "Name": "POM样本 - 最大计数",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "blendMode",
+      "Name": "混合模式",
+      "Description": "混合模式传递给贴花渲染器。几乎每一行都为原版1，少数发光行（裂隙、闪光石）为原版2。"
+    },
+    {
+      "Field": "appearDirType",
+      "Name": "外观方向类型",
+      "Description": "投影起始的朝向。0：生成点（虚拟多边形，或攻击击中的命中点）。1：生成点的世界轴。2：对于攻击击中的情况，攻击角色的击中点朝向；对于动画和SpEffect贴花，与0相同。"
+    },
+    {
+      "Field": "emissiveValueBegin",
+      "Name": "发射值起始",
+      "Description": "贴膜出现时的发射强度。仅与启用发射动画一起使用。"
+    },
+    {
+      "Field": "emissiveValueEnd",
+      "Name": "发射值结束",
+      "Description": "在发射更新时间后达到发射强度。仅与启用发射动画一起使用。"
+    },
+    {
+      "Field": "emissiveTime",
+      "Name": "发射更新时间",
+      "Description": "从起始到结束，发射强度线性变化的秒数。0表示立即达到结束值。"
+    },
+    {
+      "Field": "bIntpEnable",
+      "Name": "启用插值。",
+      "Description": "对于动画（TAE）贴花事件：在事件持续期间持续放置贴花，用插值间隔距离将虚拟多边形每帧移动的路径填充上贴花。如果没有这个功能，事件仅在开始时放置一个贴花。"
+    },
+    {
+      "Field": "pad_01",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "intpIntervalDist",
+      "Name": "插值间隔距离",
+      "Description": "当启用插值时，沿虚拟多边形路径放置的过渡贴花的间距（以米为单位），最小值为0.01。"
+    },
+    {
+      "Field": "beginIntpTextureId",
+      "Name": "插值开始 - 纹理ID",
+      "Description": "用于放置于插值动画事件第一帧的贴图的每个纹理槽的纹理ID。-1表示正常纹理ID。原版始终为-1。"
+    },
+    {
+      "Field": "endIntpTextureId",
+      "Name": "插值结束 - 纹理ID",
+      "Description": "用于放置于插值动画事件最后帧的贴图的每个纹理槽的纹理ID。-1表示正常纹理ID。原版始终为-1。"
+    },
+    {
+      "Field": "appearSfxId",
+      "Name": "外观音效ID",
+      "Description": "音效在贴图着陆处播放：一束光线沿着投影箱发射，音效在首次击中表面处产生。如果光线没有击中任何物体，则无音效。-1表示无音效。"
+    },
+    {
+      "Field": "appearSfxOffsetPos",
+      "Name": "外观音效偏移",
+      "Description": "将碰撞表面的外观音效移回贴花起源方向若干米（负数表示向表面内部移动）。"
+    },
+    {
+      "Field": "maskTextureId",
+      "Name": "面具纹理ID",
+      "Description": "面具纹理ID（文件dp<ID>_m）。-1表示使用纹理ID。"
+    },
+    {
+      "Field": "diffuseTextureId",
+      "Name": "阿尔bedo纹理ID",
+      "Description": "阿尔bedo纹理ID（文件dp<ID>_a）。-1 = 使用纹理ID。"
+    },
+    {
+      "Field": "reflecTextureId",
+      "Name": "反射纹理ID",
+      "Description": "反射纹理ID（文件dp<ID>_r）。-1表示使用纹理ID。"
+    },
+    {
+      "Field": "maskScale",
+      "Name": "面具强度比例",
+      "Description": "面具强度的倍增系数（1表示不变）。仅当贴花系统或生成器为贴花提供面具设置时适用。"
+    },
+    {
+      "Field": "normalTextureId",
+      "Name": "普通纹理ID",
+      "Description": "普通纹理ID（文件dp<ID>_n）。-1 = 使用纹理ID。"
+    },
+    {
+      "Field": "heightTextureId",
+      "Name": "高度纹理ID",
+      "Description": "游戏中似乎未使用：高度纹理槽从未被填充。原版始终为-1。"
+    },
+    {
+      "Field": "emissiveTextureId",
+      "Name": "发射纹理ID",
+      "Description": "发射纹理ID（文件dp<ID>_e）。-1 = 使用纹理ID。"
+    },
+    {
+      "Field": "diffuseColorR",
+      "Name": "阿尔bedo颜色R",
+      "Description": "反照率颜色为红色，范围0–255（255表示完全）。"
+    },
+    {
+      "Field": "diffuseColorG",
+      "Name": "阿尔bedo颜色G",
+      "Description": "反照率颜色为绿色，范围0–255（255表示完全）。"
+    },
+    {
+      "Field": "diffuseColorB",
+      "Name": "阿尔bedo颜色B",
+      "Description": "反照率颜色为蓝色，范围0–255（255表示完全）。"
+    },
+    {
+      "Field": "pad_03",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "reflecColorR",
+      "Name": "反射颜色R",
+      "Description": "反射率的红色值，0–255（255表示完全）。"
+    },
+    {
+      "Field": "reflecColorG",
+      "Name": "反射颜色G",
+      "Description": "反射率的绿色范围，0–255（255表示完全）。"
+    },
+    {
+      "Field": "reflecColorB",
+      "Name": "反射颜色B",
+      "Description": "反射率的蓝色范围，0–255（255表示完全）。"
+    },
+    {
+      "Field": "bLifeEnable",
+      "Name": "启用生命周期",
+      "Description": "使贴花失效：在贴花持续时间结束后，会在贴花褪色时间内逐渐消失并被移除。没有它，贴花会一直存在，直到被稀释或超出贴花限制为止。仅适用于延迟贴花。"
+    },
+    {
+      "Field": "siniScale",
+      "Name": "光泽度等级",
+      "Description": "光泽度强度传递给了贴图渲染器（原版0-1）。"
+    },
+    {
+      "Field": "lifeTimeSec",
+      "Name": "贴花持续时间",
+      "Description": "距离贴纸开始褪色还有几秒。仅在使用“启用生命周期”功能时使用。"
+    },
+    {
+      "Field": "fadeOutTimeSec",
+      "Name": "贴花褪色时间",
+      "Description": "渐隐时间以秒为单位，用于生命周期结束时以及当新的贴花逐渐覆盖此贴花时。"
+    },
+    {
+      "Field": "priority",
+      "Name": "贴花优先级",
+      "Description": "当存在512个延迟贴花时，新的贴花会移除旧的贴花：优先级最低的优先移除（平局时：距离远的优先移除）。-1仅在所有跟踪的贴花都为-1时才会被移除。"
+    },
+    {
+      "Field": "bDistThinOutEnable",
+      "Name": "缩小 - 启用",
+      "Description": "使贴花参与重叠/邻近清除规则（清除字段和清除模式）。仅适用于延迟贴花。"
+    },
+    {
+      "Field": "bAlignedTexRandomVariationEnable",
+      "Name": "对齐纹理随机变化",
+      "Description": "每个纹理槽使用一个随机变异数，以确保反射率、遮罩、法线等变体相匹配。只有当所有非零随机变异计数相等时才有效；否则每个槽会选择自己的变异数。"
+    },
+    {
+      "Field": "distThinOutCheckDist",
+      "Name": "去除贴花 - 检查距离",
+      "Description": "游戏中似乎未使用（原版设置在大多数行上；稀疏化则使用“薄化”半径字段代替）。"
+    },
+    {
+      "Field": "distThinOutCheckAngleDeg",
+      "Name": "去除贴花 - 检查角度",
+      "Description": "游戏中似乎未使用（原版设置在大多数行上）。"
+    },
+    {
+      "Field": "distThinOutMaxNum",
+      "Name": "贴花薄化 - 最大数量",
+      "Description": "游戏中似乎未使用（原版设置在大多数行上）。"
+    },
+    {
+      "Field": "distThinOutCheckNum",
+      "Name": "贴花薄化 - 检查数量",
+      "Description": "游戏中似乎未使用（原版设置在大多数行上）。"
+    },
+    {
+      "Field": "delayAppearFrame",
+      "Name": "贴花生成延迟",
+      "Description": "贴图实际放置前的延迟，以30帧每秒的时间单位计算（3 = 0.1秒）。"
+    },
+    {
+      "Field": "randVaria_Diffuse",
+      "Name": "随机变化 - 反射率",
+      "Description": "反照率纹理变体数量，计算基础值（2=两种纹理）。纹理ID的最后一个数字被随机替换为0到1之间的变体。0=无变体（1始终对应变体0）。"
+    },
+    {
+      "Field": "randVaria_Mask",
+      "Name": "随机变异 - 面具",
+      "Description": "掩码纹理变体数量，计算基础数量。纹理ID的最后一个数字被随机替换为0到-1之间的变体。0表示无变化（1总是对应变体0）。"
+    },
+    {
+      "Field": "randVaria_Reflec",
+      "Name": "随机变化 - 反射率",
+      "Description": "反射纹理变体数量，计算基础数量。纹理ID的最后一个数字被随机替换为0到-1之间的变体。0表示无变化（1总是对应变体0）。"
+    },
+    {
+      "Field": "pad_12",
+      "Name": "填充",
+      "Description": "填充。"
+    },
+    {
+      "Field": "randVaria_Normal",
+      "Name": "随机变异 - 正常",
+      "Description": "正常纹理变体的数量，按基数计算。纹理ID的最后一个数字被随机替换为0到-1之间的变体。0表示无变化（1总是对应变体0）。"
+    },
+    {
+      "Field": "randVaria_Height",
+      "Name": "随机变化 - 高度",
+      "Description": "游戏中似乎未使用，除了一个非零值与其他值不同，会使对齐纹理随机变化功能失效。"
+    },
+    {
+      "Field": "randVaria_Emissive",
+      "Name": "随机变异 - 发射性",
+      "Description": "发射纹理变体数量，计算基础数量。纹理ID的最后一个数字被随机替换为0到-1之间的变体。0表示无变化（1总是对应变体0）。"
+    },
+    {
+      "Field": "pad_11",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "fadeInTimeSec",
+      "Name": "时间渐隐",
+      "Description": "放置后时间逐渐淡入，持续时间为秒。仅当启用生命周期或发射动画时生效。"
+    },
+    {
+      "Field": "thinOutOverlapMultiRadius",
+      "Name": "缩小 - 重叠半径乘数",
+      "Description": "贴花的重叠区域：其大小（宽度、高度、半深度）乘以此值。中心位于其内部的现有薄贴花视为重叠。"
+    },
+    {
+      "Field": "thinOutNeighborAddRadius",
+      "Name": "缩小 - 增加邻居半径",
+      "Description": "贴花的邻近区域：其大小（宽度、高度、半深度）加上这么多米。该区域内的现有薄型贴花，但不在重叠区域内，也算作邻近贴花。"
+    },
+    {
+      "Field": "thinOutOverlapLimitNum",
+      "Name": "缩小 - 重叠限制",
+      "Description": "当如此多的现有薄涂贴纸与新的贴纸重叠时，薄涂模式就会生效。"
+    },
+    {
+      "Field": "thinOutNeighborLimitNum",
+      "Name": "缩小 - 邻居限制",
+      "Description": "当这么多现有的薄涂贴纸与新贴纸相邻时，就会启用薄涂模式。"
+    },
+    {
+      "Field": "thinOutMode",
+      "Name": "精简模式",
+      "Description": "当达到重叠或邻近限制时会发生什么。0：新的贴花被放置，而旧的贴花之一（首先是重叠的那个）会在其自身的淡出时间内淡出。1：新的贴花不会被放置。"
+    },
+    {
+      "Field": "emissiveColorR",
+      "Name": "发射色R",
+      "Description": "发射颜色的红色，0–255（255 = 完全）。"
+    },
+    {
+      "Field": "emissiveColorG",
+      "Name": "发射色G",
+      "Description": "发射颜色的绿色，0-255（255 = 完全）。"
+    },
+    {
+      "Field": "emissiveColorB",
+      "Name": "发射色B",
+      "Description": "发射颜色的蓝色，0–255（255 = 完全）。"
+    },
+    {
+      "Field": "maxDecalSfxCreatableSlopeAngleDeg",
+      "Name": "外观音效 - 最大坡度角度",
+      "Description": "最陡峭的表面，与平坦地面的角度以度为单位，在该表面上外观特效仍然会生成。-1表示无限制。"
+    },
+    {
+      "Field": "pad_02",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

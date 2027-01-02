@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "MAGIC_AI_NOTIFY_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "魔法AI通知类型"
     }
   ],
   "Options": [
@@ -12,7 +16,11 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "None"
+          "Text": "Type 0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     }

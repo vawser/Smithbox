@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ACTION_BUTTON_TEXT_BOX_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "动作按钮文本框类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Action Button"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "动作按钮"
         }
       ]
     }

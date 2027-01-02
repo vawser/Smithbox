@@ -1,0 +1,64 @@
+{
+  "Entries": [
+    {
+      "Key": "TEXVIEW_ContainerList_Header_Containers",
+      "Text": "容器"
+    },
+    {
+      "Key": "TEXVIEW_ContainerList_Header_Containers_TT",
+      "Text": ""
+    },
+    {
+      "Key": "TEXVIEW_ContainerList_Context_Copy_to_Project",
+      "Text": "复制到项目"
+    },
+    {
+      "Key": "TEXVIEW_ContainerList_Context_Copy_to_Project_TT",
+      "Text": "将此文件原样复制到项目中（如果有未保存的编辑，则改为保存）。编辑前无需执行此操作：保存始终会将编辑过的文件写入项目。"
+    },
+    {
+      "Key": "TEXVIEW_ContainerList_Context_Header_Export",
+      "Text": "导出"
+    },
+    {
+      "Key": "TEXVIEW_ContainerList_Context_All_TPFs",
+      "Text": "所有 TPF"
+    },
+    {
+      "Key": "TEXVIEW_ContainerList_Context_All_TPFs_TT",
+      "Text": "将此容器中的所有TPF导出到你的导出文件夹：{0}"
+    },
+    {
+      "Key": "TEXVIEW_ContainerList_Context_All_Textures",
+      "Text": "所有纹理"
+    },
+    {
+      "Key": "TEXVIEW_ContainerList_Context_All_Textures_TT",
+      "Text": "将此容器中的所有纹理文件的TPF文件导出到你的导出文件夹：{0}"
+    },
+    {
+      "Key": "TEXVIEW_ContainerList_Context_Copy_Path",
+      "Text": "复制路径"
+    },
+    {
+      "Key": "TEXVIEW_ContainerList_Context_Copy_Path_TT",
+      "Text": "将文件路径复制到剪贴板。"
+    },
+    {
+      "Key": "TEXVIEW_ContainerList_Context_Copy_Filename",
+      "Text": "复制文件名"
+    },
+    {
+      "Key": "TEXVIEW_ContainerList_Context_Copy_Filename_TT",
+      "Text": "将文件名复制到剪贴板。"
+    },
+    {
+      "Key": "TEXVIEW_ContainerList_Context_Copy_Alias",
+      "Text": "复制别名"
+    },
+    {
+      "Key": "TEXVIEW_ContainerList_Context_Copy_Alias_TT",
+      "Text": "将别名复制到剪贴板。"
+    }
+  ]
+}

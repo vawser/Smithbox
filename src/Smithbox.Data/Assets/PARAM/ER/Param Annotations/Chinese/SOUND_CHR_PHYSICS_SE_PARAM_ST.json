@@ -1,0 +1,153 @@
+{
+  "Param": "SOUND_CHR_PHYSICS_SE_PARAM_ST",
+  "Type": "SOUND_CHR_PHYSICS_SE_PARAM_ST",
+  "Name": "SOUND_CHR_PHYSICS_SE_PARAM_ST",
+  "Description": "角色布娃娃（尸体）的接触音效。行 ID = 角色模型编号（c4200 对应 4200）。不用于玩家角色。若一行中“地面接触”和“玩家接触”SE ID 均为 -1，则忽略该行。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "网络测试构建的开发标志。未被原版游戏读取。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "ContactLandSeId",
+      "Name": "地面接触 - 东南亚ID",
+      "Description": "角色声音（c）在列出的布娃娃身体撞击地面或其他非角色碰撞点时在接触点播放；地面的材质会被传递给声音。仅在身体首次接触地面后0.5秒内播放（按每个角色计算），最多每0.25秒一次。-1：无地面声音。"
+    },
+    {
+      "Field": "ContactLandAddSeId",
+      "Name": "地面接触 - 额外的SE ID",
+      "Description": "第二个角色声音（c）与地面接触声音在同一发射器上播放。-1：无。原版：大多数行上的99903000。"
+    },
+    {
+      "Field": "ContactLandPlayNum",
+      "Name": "地面接触次数 - 播放次数",
+      "Description": "地面接触音效可以播放的次数：每个列出的身体，或者整个角色（最多16个），详见“每个身体播放次数”。原版：1–3次。"
+    },
+    {
+      "Field": "IsEnablePlayCountPerRigid",
+      "Name": "每个身体可计数次数。",
+      "Description": "开启时：每个列出的身体可以播放地面声音最多Play Count次，每个身体有0.5秒的窗口时间。关闭时：Play Count和0.5秒的窗口时间由整个角色共享。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "ContactLandMinImpuse",
+      "Name": "地面接触 - 最小脉冲",
+      "Description": "产生地面声音的最小接触脉冲（在接触点中最大的脉冲与之对比）。原版：0–90，大多为10。"
+    },
+    {
+      "Field": "ContactLandMinSpeed",
+      "Name": "地面接触 - 最小速度",
+      "Description": "产生地面声音的接触点处的最小身体速度（米/秒）。原版：0或1。"
+    },
+    {
+      "Field": "ContactPlayerSeId",
+      "Name": "玩家接触 - 东南亚地区ID",
+      "Description": "当列出的布娃娃身体接触到本地玩家角色时，在接触点播放角色声音。每个身体最多每0.25秒播放一次，没有播放次数限制。-1：无。"
+    },
+    {
+      "Field": "ContactPlayerMinImpuse",
+      "Name": "玩家接触 - 最小脉冲",
+      "Description": "播放玩家接触声音的最小接触脉冲（在接触点中最大的脉冲进行比较）。原版：5–20。"
+    },
+    {
+      "Field": "ContactPlayerMinSpeed",
+      "Name": "玩家接触 - 最小速度",
+      "Description": "产生玩家接触声音的最小身体速度（米/秒）。原版：所有行均为0。"
+    },
+    {
+      "Field": "ContactCheckRigidIdx0",
+      "Name": "接触身体指数 [0]",
+      "Description": "获得接触声的Ragdoll身体指数。-1：未使用槽位。最多可配置16个身体，每个都单独检查和计数。"
+    },
+    {
+      "Field": "ContactCheckRigidIdx1",
+      "Name": "接触身体指数 [1]",
+      "Description": "作为接触身体指数[0]。"
+    },
+    {
+      "Field": "ContactCheckRigidIdx2",
+      "Name": "接触身体指数 [2]",
+      "Description": "作为接触身体指数[0]。"
+    },
+    {
+      "Field": "ContactCheckRigidIdx3",
+      "Name": "接触身体指数 [3]",
+      "Description": "作为接触身体指数[0]。"
+    },
+    {
+      "Field": "ContactCheckRigidIdx4",
+      "Name": "接触身体指数 [4]",
+      "Description": "作为接触身体指数[0]。"
+    },
+    {
+      "Field": "ContactCheckRigidIdx5",
+      "Name": "接触身体指数 [5]",
+      "Description": "作为接触身体指数[0]。"
+    },
+    {
+      "Field": "ContactCheckRigidIdx6",
+      "Name": "接触身体指数 [6]",
+      "Description": "作为接触身体指数[0]。"
+    },
+    {
+      "Field": "ContactCheckRigidIdx7",
+      "Name": "接触身体指数 [7]",
+      "Description": "作为接触身体指数[0]。"
+    },
+    {
+      "Field": "ContactCheckRigidIdx8",
+      "Name": "接触身体指数 [8]",
+      "Description": "作为接触身体指数[0]。"
+    },
+    {
+      "Field": "ContactCheckRigidIdx9",
+      "Name": "接触身体指数 [9]",
+      "Description": "作为接触身体指数[0]。"
+    },
+    {
+      "Field": "ContactCheckRigidIdx10",
+      "Name": "接触身体指数 [10]",
+      "Description": "作为接触身体指数[0]。"
+    },
+    {
+      "Field": "ContactCheckRigidIdx11",
+      "Name": "接触身体指数 [11]",
+      "Description": "作为接触身体指数[0]。"
+    },
+    {
+      "Field": "ContactCheckRigidIdx12",
+      "Name": "接触身体指数 [12]",
+      "Description": "作为接触身体指数[0]。"
+    },
+    {
+      "Field": "ContactCheckRigidIdx13",
+      "Name": "接触身体指数 [13]",
+      "Description": "作为接触身体指数[0]。"
+    },
+    {
+      "Field": "ContactCheckRigidIdx14",
+      "Name": "接触身体指数 [14]",
+      "Description": "作为接触身体指数[0]。"
+    },
+    {
+      "Field": "ContactCheckRigidIdx15",
+      "Name": "接触身体指数 [15]",
+      "Description": "作为接触身体指数[0]。"
+    }
+  ]
+}

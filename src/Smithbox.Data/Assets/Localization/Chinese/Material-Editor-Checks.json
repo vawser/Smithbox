@@ -1,0 +1,132 @@
+{
+  "Entries": [
+    {
+      "Key": "MAT_Check_Empty_Shader_Path",
+      "Text": "着色器路径为空。"
+    },
+    {
+      "Key": "MAT_Check_Empty_Source_Path",
+      "Text": "源路径为空。"
+    },
+    {
+      "Key": "MAT_Check_Stale_Key",
+      "Text": "{0}：键 {1} 与其文本不符，文本给出的键为 {2}。"
+    },
+    {
+      "Key": "MAT_Check_Param_Type_None",
+      "Text": "参数 {0} 的类型为 None，无法保存。"
+    },
+    {
+      "Key": "MAT_Check_Param_Value_Mismatch",
+      "Text": "参数 {0} 的值为 {1}，但其实际值为 {2}，这将无法正确保存。"
+    },
+    {
+      "Key": "MAT_Check_Param_Empty_Name",
+      "Text": "某个参数没有名称。"
+    },
+    {
+      "Key": "MAT_Check_Param_Duplicate",
+      "Text": "多个参数名为 {0}。"
+    },
+    {
+      "Key": "MAT_Check_Texture_Empty_Type",
+      "Text": "纹理没有类型。"
+    },
+    {
+      "Key": "MAT_Check_Texture_Duplicate",
+      "Text": "有超过一种纹理的类型为{0}。"
+    },
+    {
+      "Key": "MAT_Check_Sampler_Empty_Type",
+      "Text": "采样器没有类型。"
+    },
+    {
+      "Key": "MAT_Check_Sampler_Duplicate",
+      "Text": "多个采样器的类型为 {0}。"
+    },
+    {
+      "Key": "MAT_Check_Shared_Name",
+      "Text": "另一个绑定器有名为此的材质，编辑器使用{0}。模型按名称查找材质，因此只使用了一种。"
+    },
+    {
+      "Key": "MAT_Check_Finding_TT",
+      "Text": "点击搜索其属性。"
+    },
+    {
+      "Key": "MAT_Check_Save_Blocked",
+      "Text": "未保存：{0} 有包含错误的材质({1})。请修复它们，或查看工具窗口中的问题。"
+    },
+    {
+      "Key": "MAT_Check_Save_Warnings",
+      "Text": "在修改过的材质中保存时出现了{0}个警告。请参阅工具窗口中的问题。"
+    },
+    {
+      "Key": "MAT_CheckTool_Header",
+      "Text": "问题"
+    },
+    {
+      "Key": "MAT_CheckTool_Hint",
+      "Text": "找到无法保存的材质，或者与所有原版材质制作方式不同的材质：空或重复的名称、过时的MATBIN键，以及大小不正确的值。"
+    },
+    {
+      "Key": "MAT_CheckTool_Scope_Header",
+      "Text": "范围"
+    },
+    {
+      "Key": "MAT_CheckTool_Scope_Header_TT",
+      "Text": "要检查哪些材质。"
+    },
+    {
+      "Key": "MAT_CheckTool_Scope_Modified",
+      "Text": "修改过的材质"
+    },
+    {
+      "Key": "MAT_CheckTool_Scope_Binder",
+      "Text": "所选绑定包"
+    },
+    {
+      "Key": "MAT_CheckTool_Scope_All",
+      "Text": "所有材质"
+    },
+    {
+      "Key": "MAT_CheckTool_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAT_CheckTool_Actions_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "MAT_CheckTool_Run",
+      "Text": "检查"
+    },
+    {
+      "Key": "MAT_CheckTool_Run_TT",
+      "Text": "检查范围内的材质。"
+    },
+    {
+      "Key": "MAT_CheckTool_Results_Header",
+      "Text": "结果"
+    },
+    {
+      "Key": "MAT_CheckTool_Results_Header_TT",
+      "Text": "点击一个结果以打开材质，并搜索其属性中的该字段。"
+    },
+    {
+      "Key": "MAT_CheckTool_Results_Summary",
+      "Text": "{0} 种材质已检查：{1} 个错误，{2} 个警告。"
+    },
+    {
+      "Key": "MAT_CheckTool_Not_Run",
+      "Text": "尚未运行。"
+    },
+    {
+      "Key": "MAT_CheckTool_No_Binder",
+      "Text": "先选择一个文件夹。"
+    },
+    {
+      "Key": "MAT_ToolWindow_View_Toggle_Material_Check",
+      "Text": "材质检查"
+    }
+  ]
+}

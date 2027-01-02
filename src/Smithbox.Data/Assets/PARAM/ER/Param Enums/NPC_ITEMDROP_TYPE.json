@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "NPC_ITEMDROP_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "NPC道具掉落类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Corpse Emission"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "尸体发射"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Item Display"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "道具显示"
         }
       ]
     }

@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ASSET_NAVIMESH_FLAG"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "资产导航网格标志"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Obstacle"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "障碍"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Impassable"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "不可通行"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "High Cost"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "高成本"
         }
       ]
     }

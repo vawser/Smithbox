@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "RideState"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "骑乘状态"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "0: Reins"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "0:缰绳"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "1: L_Stirrup"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "1:L_马镫"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "2: R_Stirrup"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "2:R_马镫"
         }
       ]
     }

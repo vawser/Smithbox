@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "NPC_AI_ACTION_KEY"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "NPC_AI动作键"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Jump"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "跳跃"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Cross"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "叉"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Square"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "方块"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Triangle"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "三角"
         }
       ]
     },
@@ -57,6 +81,10 @@
       "Names": [
         {
           "Language": "English",
+          "Text": "L1"
+        },
+        {
+          "Language": "Chinese",
           "Text": "L1"
         }
       ]
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "L2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "L2"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "L3 (Crouch)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "L3（蹲伏）"
         }
       ]
     },
@@ -84,6 +120,10 @@
       "Names": [
         {
           "Language": "English",
+          "Text": "R1"
+        },
+        {
+          "Language": "Chinese",
           "Text": "R1"
         }
       ]
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "R2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "R2"
         }
       ]
     },
@@ -103,6 +147,10 @@
         {
           "Language": "English",
           "Text": "R3 (No Effect)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "R3（无效果）"
         }
       ]
     },
@@ -112,6 +160,10 @@
         {
           "Language": "English",
           "Text": "Change Style (Hold: Left Weapon)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "更改风格（按住：左武器）"
         }
       ]
     },
@@ -121,6 +173,10 @@
         {
           "Language": "English",
           "Text": "D-PAD Left"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "方向键左"
         }
       ]
     },
@@ -130,6 +186,10 @@
         {
           "Language": "English",
           "Text": "D-PAD Right"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "方向键右"
         }
       ]
     },
@@ -139,6 +199,10 @@
         {
           "Language": "English",
           "Text": "D-PAD Down"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "方向键下"
         }
       ]
     },
@@ -148,6 +212,10 @@
         {
           "Language": "English",
           "Text": "Dash"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "冲刺"
         }
       ]
     },
@@ -157,6 +225,10 @@
         {
           "Language": "English",
           "Text": "Backstep"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "后撤步"
         }
       ]
     },
@@ -166,6 +238,10 @@
         {
           "Language": "English",
           "Text": "Roll"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "翻滚"
         }
       ]
     },
@@ -175,6 +251,10 @@
         {
           "Language": "English",
           "Text": "Kick (with R1)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "踢（配合R1）"
         }
       ]
     },
@@ -184,6 +264,10 @@
         {
           "Language": "English",
           "Text": "Jump Attack (with R2)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "跳跃攻击（配合R2）"
         }
       ]
     },
@@ -193,6 +277,10 @@
         {
           "Language": "English",
           "Text": "Ladder Ascend"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "爬梯上"
         }
       ]
     },
@@ -202,6 +290,10 @@
         {
           "Language": "English",
           "Text": "Ladder Descend"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "爬梯下"
         }
       ]
     },
@@ -211,6 +303,10 @@
         {
           "Language": "English",
           "Text": "Gesture"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "肢体动作"
         }
       ]
     },
@@ -220,6 +316,10 @@
         {
           "Language": "English",
           "Text": "Buddy Return"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "同伴返回"
         }
       ]
     }

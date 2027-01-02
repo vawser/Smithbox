@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "GX_QUALITY_LEVEL_ENUM"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "GX质量等级枚举"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Off"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "关"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Low"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "低"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Medium"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "中等"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "High"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "高"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Maximum"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "最大"
         }
       ]
     }

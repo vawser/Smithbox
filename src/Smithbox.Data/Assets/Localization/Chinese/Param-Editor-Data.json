@@ -1,0 +1,332 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_Data_Failed_Regulation_Load",
+      "Text": "无法获取正式版本。参数可能已损坏。"
+    },
+    {
+      "Key": "PARAM_Data_Missing_ParamDef",
+      "Text": "无法找到参数 {0} 的ParamDef，且不存在暂定的ParamType。"
+    },
+    {
+      "Key": "PARAM_Data_Missing_ParamType",
+      "Text": "无法读取 {0} 的 ParamType，且不存在临时的 ParamType。"
+    },
+    {
+      "Key": "PARAM_Data_Missing_ParamDef_ParamType",
+      "Text": "无法找到类型为‘{1}’的参数{0}的ParamDef。"
+    },
+    {
+      "Key": "PARAM_Data_Fixed_Up_Param",
+      "Text": "{0} 已修复。"
+    },
+    {
+      "Key": "PARAM_Data_Param_Type_Null",
+      "Text": "参数类型为null。"
+    },
+    {
+      "Key": "PARAM_Data_Skipped_Param",
+      "Text": "已跳过此参数：{0}"
+    },
+    {
+      "Key": "PARAM_Data_Failed_to_Apply_ParamDef",
+      "Text": "无法应用 {0} 的参数定义。"
+    },
+    {
+      "Key": "PARAM_Data_Failed_to_Apply_ParamDef_Bank",
+      "Text": "无法在 {1} 中应用 {0} 的 ParamDef。"
+    },
+    {
+      "Key": "PARAM_Data_Failed_to_Find_Param_Path",
+      "Text": "无法为 {1} 找到 {0}"
+    },
+    {
+      "Key": "PARAM_Data_Failed_to_Load_GameParam",
+      "Text": "在 {0} 处加载游戏参数 {1} 失败。"
+    },
+    {
+      "Key": "PARAM_Data_Failed_to_Load_DrawParam",
+      "Text": "无法加载 {0} 处的 {1} 绘制参数。"
+    },
+    {
+      "Key": "PARAM_Data_Failed_to_Locate_Param_Path",
+      "Text": "无法找到{0}的参数文件。保存失败。"
+    },
+    {
+      "Key": "PARAM_Data_Failed_to_Load_Encrypted_GameParam",
+      "Text": "无法为 {1} 加载位于 {0} 的加密游戏参数。"
+    },
+    {
+      "Key": "PARAM_Data_Failed_to_Load_SystemParam",
+      "Text": "无法加载 {0} 处的系统参数用于 {1}。"
+    },
+    {
+      "Key": "PARAM_Data_Failed_to_Load_EventParam",
+      "Text": "无法加载 {0} 处的 {1} 事件参数。"
+    },
+    {
+      "Key": "PARAM_Data_Failed_to_Load_GraphicsParam",
+      "Text": "在 {0} 处加载图形参数时失败，用于 {1}。"
+    },
+    {
+      "Key": "PARAM_Data_Failed_to_Locate_Game_Param_Path",
+      "Text": "找不到 {0} 的游戏参数文件。保存失败。"
+    },
+    {
+      "Key": "PARAM_Data_Failed_to_Locate_System_Param_Path",
+      "Text": "无法找到{0}的系统参数文件。保存失败。"
+    },
+    {
+      "Key": "PARAM_Data_Failed_to_Locate_Event_Param_Path",
+      "Text": "无法找到{0}的事件参数文件。保存失败。"
+    },
+    {
+      "Key": "PARAM_Data_Failed_to_Locate_Graphics_Param_Path",
+      "Text": "无法找到{0}的图形参数文件。保存失败。"
+    },
+    {
+      "Key": "PARAM_Data_GetParamDiff_Missing_Vanilla_Param",
+      "Text": "缺少原版参数 {0}"
+    },
+    {
+      "Key": "PARAM_Data_Failed_to_Load_StayParam",
+      "Text": "无法加载停留参数：{0}"
+    },
+    {
+      "Key": "PARAM_Data_Failed_to_Load_FarModelParam",
+      "Text": "在 {0} 处加载 {1} 的模型参数失败。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_ParamDefs_PASS",
+      "Text": "设置PARAM定义。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_ParamDefs_FAIL",
+      "Text": "未能设置PARAM定义。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_ParamMeta_PASS",
+      "Text": "已设置 PARAM 元数据。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_ParamMeta_FAIL",
+      "Text": "未能设置PARAM元数据。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_ParamAnnotations_PASS",
+      "Text": "设置PARAM注释。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_ParamAnnotations_FAIL",
+      "Text": "无法设置PARAM注释。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_ParamEnums_PASS",
+      "Text": "已设置 PARAM 枚举。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_ParamEnums_FAIL",
+      "Text": "无法设置PARAM枚举。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_RowImportLanguage_PASS",
+      "Text": "设置行导入语言选项。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_RowImportLanguage_FAIL",
+      "Text": "设置行导入语言选项失败。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_GraphAnnotations_PASS",
+      "Text": "已设置图表注释。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_GraphAnnotations_FAIL",
+      "Text": "未能设置图表注释。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_RowFmgAnnotations_PASS",
+      "Text": "设置行FMG注释。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_RowFmgAnnotations_FAIL",
+      "Text": "无法设置行FMG注释。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_IconConfiguration_PASS",
+      "Text": "已设置图标配置数据。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_IconConfiguration_FAIL",
+      "Text": "无法设置图标配置数据。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_TableParamList_PASS",
+      "Text": "设置表格参数列表。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_TableGroupNames_PASS",
+      "Text": "设置表格组名称数据。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_ParamReloaderOffsets_PASS",
+      "Text": "已设置参数重载器偏移。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_ParamReloaderOffsets_FAIL",
+      "Text": "无法设置Param Reloader偏移量。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_ParamCategories_PASS",
+      "Text": "设置参数类别。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_ParamCategories_FAIL",
+      "Text": "设置参数分类"
+    },
+    {
+      "Key": "PARAM_Data_Setup_CommutativeParamGroups_PASS",
+      "Text": "设置交换参数组。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_CommutativeParamGroups_FAIL",
+      "Text": "设置可交换参数组失败。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_FieldReferenceGroups_PASS",
+      "Text": "设置字段引用组。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_FieldReferenceGroups_FAIL",
+      "Text": "未能设置字段引用组。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_FieldLayouts_PASS",
+      "Text": "设置字段布局。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_FieldLayouts_FAIL",
+      "Text": "设置字段布局失败。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_PrimaryBank_PASS",
+      "Text": "设置主要参数库。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_PrimaryBank_FAIL",
+      "Text": "无法设置主要参数库。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_VanillaBank_PASS",
+      "Text": "设置原版参数库。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_VanillaBank_FAIL",
+      "Text": "设置原版参数库失败。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_AuxBank_PASS",
+      "Text": "为 {0} 设置辅助参数库。"
+    },
+    {
+      "Key": "PARAM_Data_Setup_AuxBank_FAIL",
+      "Text": "未能设置 {0} 的辅助参数库。"
+    },
+    {
+      "Key": "PARAM_Data_Log_Failed_Deseralize_ParamDef",
+      "Text": "无法将 {0} 识别为 PARAMDEF。"
+    },
+    {
+      "Key": "PARAM_Data_Log_Failed_Deseralize_ParamTypeInfo",
+      "Text": "无法将 {0} 读取为参数类型信息。"
+    },
+    {
+      "Key": "PARAM_Data_Log_Failed_Read_ParamTypeInfo",
+      "Text": "无法读取参数类型信息文件：{0}"
+    },
+    {
+      "Key": "PARAM_Data_Reload_Param_Meta_PASS",
+      "Text": "重新加载了参数元数据。"
+    },
+    {
+      "Key": "PARAM_Data_Reload_Param_Meta_FAIL",
+      "Text": "无法重新加载参数元数据。"
+    },
+    {
+      "Key": "PARAM_Data_Task_Refresh_Diff_Cache_PASS",
+      "Text": "已刷新参数库之间的差异缓存。"
+    },
+    {
+      "Key": "PARAM_Data_Task_Refresh_Diff_Cache_FAIL",
+      "Text": "无法刷新差异缓存。"
+    },
+    {
+      "Key": "PARAM_Data_Log_Failed_Deseralize_PARAM_META",
+      "Text": "无法将 {0} 读取为 PARAMMETA。"
+    },
+    {
+      "Key": "PARAM_Data_Log_Failed_Deseralize_Param_Annotation_Languages",
+      "Text": "无法读取参数注释语言：{0}"
+    },
+    {
+      "Key": "PARAM_Data_Log_Failed_Deseralize_Param_Annotation_Entry",
+      "Text": "无法读取参数注释条目：{0}"
+    },
+    {
+      "Key": "PARAM_Data_Log_Failed_Deseralize_Row_Name_Import_Languages",
+      "Text": "无法读取行名称导入语言：{0}"
+    },
+    {
+      "Key": "PARAM_Data_Log_Failed_Deseralize_Param_Enum_Entry",
+      "Text": "无法读取参数枚举项：{0}"
+    },
+    {
+      "Key": "PARAM_Data_Log_Failed_Deseralize_Graph_Annotation",
+      "Text": "无法读取图表注释组：{0}"
+    },
+    {
+      "Key": "PARAM_Data_Log_Failed_Deseralize_Row_FMG_Annotation",
+      "Text": "无法读取行 FMG 注释：{0}"
+    },
+    {
+      "Key": "PARAM_Data_Log_Failed_Deseralize_Icon_Configuration",
+      "Text": "无法读取图标配置组：{0}"
+    },
+    {
+      "Key": "PARAM_Data_Log_Failed_Deseralize_Param_Reloader_Offsets",
+      "Text": "无法读取参数加载器偏移数据：{0}"
+    },
+    {
+      "Key": "PARAM_Data_Log_Failed_Deseralize_Param_Categories",
+      "Text": "无法读取参数类别组：{0}"
+    },
+    {
+      "Key": "PARAM_Data_Log_Failed_Deseralize_Param_Commutative_Groups",
+      "Text": "无法读取参数可交换组：{0}"
+    },
+    {
+      "Key": "PARAM_Data_Log_Failed_Deseralize_Param_Field_Reference_Group",
+      "Text": "无法读取字段引用组：{0}"
+    },
+    {
+      "Key": "PARAM_Data_Log_Failed_Deseralize_Param_Field_Layouts",
+      "Text": "无法读取字段布局：{0}"
+    },
+    {
+      "Key": "PARAM_Data_Log_Failed_Table_Group_Load",
+      "Text": "在基础商店步骤中，导入表组名称时未能加载{0}。"
+    },
+    {
+      "Key": "PARAM_Data_Log_Failed_Table_Group_Load_Project",
+      "Text": "在 Project Store 步骤中，无法为表格组名称导入加载 {0}。"
+    },
+    {
+      "Key": "PARAM_Data_Log_Failed_Table_Param_List",
+      "Text": "无法加载表格参数列表。"
+    },
+    {
+      "Key": "PARAM_Data_Failed_Read_Param",
+      "Text": "无法读取{1}中的参数{0}。它被跳过了，保存时其文件保持不变。"
+    }
+  ]
+}

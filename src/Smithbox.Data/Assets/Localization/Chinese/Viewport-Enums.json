@@ -29,6 +29,10 @@
       "Text": "导航网格"
     },
     {
+      "Key": "VIEWPORT_ENUM_RenderFilter_NavVolume",
+      "Text": "导航体积"
+    },
+    {
       "Key": "VIEWPORT_ENUM_RenderFilter_Region",
       "Text": "区域"
     },
@@ -54,7 +58,7 @@
     },
     {
       "Key": "VIEWPORT_ENUM_RenderFilter_Nodes",
-      "Text": "Node"
+      "Text": "节点"
     },
     {
       "Key": "VIEWPORT_ENUM_RenderFilter_LightProbe",
@@ -69,20 +73,76 @@
       "Text": "对象碰撞"
     },
     {
+      "Key": "VIEWPORT_ENUM_RenderFilter_Grass",
+      "Text": "草"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_RenderFilter_EdgePoint",
+      "Text": "边缘点"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_RenderFilter_Wall",
+      "Text": "墙"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_RenderFilter_MultiPlayerWall",
+      "Text": "多人游戏墙"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_RenderFilter_MapLimit",
+      "Text": "任务区域限制"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_RenderFilter_FogVolume",
+      "Text": "体积雾"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_RenderFilter_DummyEnemy",
+      "Text": "虚拟敌人"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_RenderFilter_DummyAsset",
+      "Text": "虚拟资产"
+    },
+    {
       "Key": "VIEWPORT_ENUM_RenderFilter_All",
       "Text": "全部"
     },
     {
       "Key": "VIEWPORT_ENUM_ViewMode_Perspective",
-      "Text": "Perspective"
+      "Text": "视角"
     },
     {
       "Key": "VIEWPORT_ENUM_ViewMode_Orthographic",
-      "Text": "Orthographic"
+      "Text": "正字法"
     },
     {
       "Key": "VIEWPORT_ENUM_ViewMode_Oblique",
-      "Text": "Oblique"
+      "Text": "斜的"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_PresetView_Top",
+      "Text": "俯视（向下看）"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_PresetView_Bottom",
+      "Text": "向下（向上看）"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_PresetView_Front",
+      "Text": "正面（沿+Z方向看）"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_PresetView_Back",
+      "Text": "背面（沿 -Z 方向观察）"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_PresetView_Right",
+      "Text": "右侧（沿-X方向看）"
+    },
+    {
+      "Key": "VIEWPORT_ENUM_PresetView_Left",
+      "Text": "左侧（沿+X方向查看）"
     }
   ]
 }

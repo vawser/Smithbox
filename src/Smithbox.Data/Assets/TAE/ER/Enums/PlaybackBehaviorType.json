@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "PlaybackBehaviorType"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "播放行为类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "0: Play Until Sound Ends"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "0:播放至声音结束"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "1: Play Until Event Ends Then Cutoff"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "1:播放至事件结束然后停止。"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "2: Unknown - Used on Torrent Double Jump"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "2: 未知 - 用于双跳种子中"
         }
       ]
     }

@@ -1,0 +1,616 @@
+{
+  "Entries": [
+    {
+      "Key": "EMEVD_Merge_Header",
+      "Text": "合并"
+    },
+    {
+      "Key": "EMEVD_Merge_Hint",
+      "Text": "将另一个模组的事件脚本更改引入到这个项目中，而不丢失你的更改。每个文件都会与游戏的副本进行比较：只有它们更改的部分会被提取，只有你更改的部分会被保留，而你们双方都更改的相同事件，这些行会被合并。你们双方更改方式不同的行由你来决定保留或移除。应用更改相当于撤销一步。"
+    },
+    {
+      "Key": "EMEVD_Merge_From_File_Action",
+      "Text": "从文件合并..."
+    },
+    {
+      "Key": "EMEVD_Merge_From_File_Action_TT",
+      "Text": "将另一个模组的.emevd文件合并到该项目同名文件中，同时保留你的修改。打开合并工具处理该文件并进行分析；在应用修改之前，一切保持不变。"
+    },
+    {
+      "Key": "EMEVD_Merge_Source_Header",
+      "Text": "目标项目"
+    },
+    {
+      "Key": "EMEVD_Merge_Source_Header_TT",
+      "Text": "合并的另一方来自何处。"
+    },
+    {
+      "Key": "EMEVD_Merge_Source_Project",
+      "Text": "项目"
+    },
+    {
+      "Key": "EMEVD_Merge_Source_Project_TT",
+      "Text": "另一个用于同一游戏的Smithbox项目。仅其自身的文件夹中的事件文件被读取。"
+    },
+    {
+      "Key": "EMEVD_Merge_Source_Folder",
+      "Text": "模组文件夹"
+    },
+    {
+      "Key": "EMEVD_Merge_Source_Folder_TT",
+      "Text": "模组的文件夹：存放事件（或事件本身，或其中的文件夹）。对于《黑暗之魂2》，存放enc_regulation.bnd.dcx的文件夹。每个事件文件都会被合并到该项目的同名文件中；该项目没有的文件可以添加进去。"
+    },
+    {
+      "Key": "EMEVD_Merge_Source_File",
+      "Text": "文件"
+    },
+    {
+      "Key": "EMEVD_Merge_Source_File_TT",
+      "Text": "一个 .emevd 或 .emevd.dcx 文件，合并到了该项目同名文件中。"
+    },
+    {
+      "Key": "EMEVD_Merge_Browse_Folder",
+      "Text": "浏览文件夹"
+    },
+    {
+      "Key": "EMEVD_Merge_Browse_Folder_TT",
+      "Text": "选择模组文件夹。"
+    },
+    {
+      "Key": "EMEVD_Merge_Browse_File",
+      "Text": "浏览文件"
+    },
+    {
+      "Key": "EMEVD_Merge_Browse_File_TT",
+      "Text": "选择一个 .emevd 或 .emevd.dcx 文件。"
+    },
+    {
+      "Key": "EMEVD_Merge_No_Path",
+      "Text": "尚未选择任何内容。"
+    },
+    {
+      "Key": "EMEVD_Merge_No_Projects",
+      "Text": "未列出此游戏的其他项目。"
+    },
+    {
+      "Key": "EMEVD_Merge_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "EMEVD_Merge_Options_Header_TT",
+      "Text": "更改选项会清除分析。"
+    },
+    {
+      "Key": "EMEVD_Merge_Conflict_Label",
+      "Text": "当两者改变了相同的内容时，请从以下开始："
+    },
+    {
+      "Key": "EMEVD_Merge_Conflict_Label_TT",
+      "Text": "每个冲突开始的选项。在应用之前可以更改其中任何一个。"
+    },
+    {
+      "Key": "EMEVD_Merge_Conflict_Keep_Mine",
+      "Text": "保留当前"
+    },
+    {
+      "Key": "EMEVD_Merge_Conflict_Keep_Mine_TT",
+      "Text": "冲突从你的开始。"
+    },
+    {
+      "Key": "EMEVD_Merge_Conflict_Take_Theirs",
+      "Text": "拿上他们的"
+    },
+    {
+      "Key": "EMEVD_Merge_Conflict_Take_Theirs_TT",
+      "Text": "冲突始于他们的行为。"
+    },
+    {
+      "Key": "EMEVD_Merge_Conflict_Ask_Each",
+      "Text": "逐个询问"
+    },
+    {
+      "Key": "EMEVD_Merge_Conflict_Ask_Each_TT",
+      "Text": "冲突开始未确定：应用前需逐一选择。"
+    },
+    {
+      "Key": "EMEVD_Merge_Include_Removals",
+      "Text": "他们移除了那些事件"
+    },
+    {
+      "Key": "EMEVD_Merge_Include_Removals_TT",
+      "Text": "他们删除的游戏事件仍然被标记，因此在这里也应用删除操作。你更改过的事件永远不会为你标记。"
+    },
+    {
+      "Key": "EMEVD_Merge_Lines",
+      "Text": "逐行合并事件"
+    },
+    {
+      "Key": "EMEVD_Merge_Lines_TT",
+      "Text": "当你们两人都修改了一个事件时，合并这些行：他们添加的行放在你的行旁边，跳过和标签仍然指向正确的行，只有你们两人修改方式不同的行才会产生冲突。关闭：整个事件就是冲突。"
+    },
+    {
+      "Key": "EMEVD_Merge_Actions_Header",
+      "Text": "合并"
+    },
+    {
+      "Key": "EMEVD_Merge_Analyse",
+      "Text": "分析"
+    },
+    {
+      "Key": "EMEVD_Merge_Analyse_TT",
+      "Text": "将源代码与本项目及游戏的文件进行比较。目前没有任何变化。"
+    },
+    {
+      "Key": "EMEVD_Merge_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "EMEVD_Merge_Apply_TT",
+      "Text": "应用勾选的更改。可一步撤销；保存前不会写入任何内容。"
+    },
+    {
+      "Key": "EMEVD_Merge_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "EMEVD_Merge_Clear_TT",
+      "Text": "放弃调查。"
+    },
+    {
+      "Key": "EMEVD_Merge_Analysing",
+      "Text": "正在分析..."
+    },
+    {
+      "Key": "EMEVD_Merge_Analysis_Failed",
+      "Text": "EMEVD合并：分析失败：{0}"
+    },
+    {
+      "Key": "EMEVD_Merge_Unresolved_Hint",
+      "Text": "还有 {0} 个冲突需要选择，才能应用。"
+    },
+    {
+      "Key": "EMEVD_Merge_Undo_Hint",
+      "Text": "应用是此视图撤销历史中的一步操作，无论它修改了哪些文件。"
+    },
+    {
+      "Key": "EMEVD_Merge_Report_Applied",
+      "Text": "对{1}文件应用了{0}个更改。"
+    },
+    {
+      "Key": "EMEVD_Merge_Report_Added",
+      "Text": "已将{0}个文件添加到项目中。再次分析以将其合并。"
+    },
+    {
+      "Key": "EMEVD_Merge_Report_Stale",
+      "Text": "已跳过 {0} 处更改：事件在分析后发生了变化。"
+    },
+    {
+      "Key": "EMEVD_Merge_Report_Failed",
+      "Text": "{0} 合并的事件保留了你的：选定的线条无法组合在一起。"
+    },
+    {
+      "Key": "EMEVD_Merge_Report_Warnings",
+      "Text": "{0} 项需要检查（悬停查看列表）。"
+    },
+    {
+      "Key": "EMEVD_Merge_Report_Problems",
+      "Text": "{0} 个问题（悬停查看列表）。"
+    },
+    {
+      "Key": "EMEVD_Merge_Applied",
+      "Text": "从 {0} 合并 EMEVD：已将 {1} 处更改应用到 {2} 个文件（{3} 处因分析后发生变化而跳过，{4} 个合并事件保留当前版本）。"
+    },
+    {
+      "Key": "EMEVD_Merge_Stale",
+      "Text": "EMEVD合并：跳过，分析后更改：{0}"
+    },
+    {
+      "Key": "EMEVD_Merge_Failed",
+      "Text": "EMEVD合并：保留你的，选定的线条无法组合在一起：{0}"
+    },
+    {
+      "Key": "EMEVD_Merge_Warning",
+      "Text": "EMEVD合并：检查{0}"
+    },
+    {
+      "Key": "EMEVD_Merge_File_Added",
+      "Text": "EMEVD 合并：已将 {0} 添加到项目。"
+    },
+    {
+      "Key": "EMEVD_Merge_More",
+      "Text": "……以及{0}更多。"
+    },
+    {
+      "Key": "EMEVD_Merge_Plan_Header",
+      "Text": "审阅"
+    },
+    {
+      "Key": "EMEVD_Merge_Plan_Header_TT",
+      "Text": "应用将会做什么。取消选中一个选项以将其移除，并选择每个冲突。"
+    },
+    {
+      "Key": "EMEVD_Merge_Plan_Summary",
+      "Text": "来自 {0}：{1} 个文件有更改。新增 {2}，更改 {3}，合并 {4}，冲突 {5}，移除 {6}。{7} 个文件与当前项目或游戏文件相同。"
+    },
+    {
+      "Key": "EMEVD_Merge_Plan_Empty",
+      "Text": "没有需要合并的文件：每个文件都与你的或游戏的相同。"
+    },
+    {
+      "Key": "EMEVD_Merge_Problems_Header",
+      "Text": "问题 ({0})"
+    },
+    {
+      "Key": "EMEVD_Merge_Problems_Header_TT",
+      "Text": "在合并过程中遗漏的文件或事件，以及原因。"
+    },
+    {
+      "Key": "EMEVD_Merge_Unmatched",
+      "Text": "{0} 个仅对方拥有的文件："
+    },
+    {
+      "Key": "EMEVD_Merge_Unmatched_TT",
+      "Text": "该源文件包含的事件，而该项目不包含。勾选它们，然后选择“添加文件”以按原样复制它们。"
+    },
+    {
+      "Key": "EMEVD_Merge_Cannot_Add_TT",
+      "Text": "无法在此添加《黑暗之魂2》规则的条目。"
+    },
+    {
+      "Key": "EMEVD_Merge_Add_Files",
+      "Text": "添加文件 ({0})"
+    },
+    {
+      "Key": "EMEVD_Merge_Add_Files_TT",
+      "Text": "将勾选的文件复制到此项目的事件文件夹。这会立即写入，且无法撤销。"
+    },
+    {
+      "Key": "EMEVD_Merge_Add_Confirm_Title",
+      "Text": "添加文件"
+    },
+    {
+      "Key": "EMEVD_Merge_Add_Confirm_Text",
+      "Text": "将这些{0}文件复制到项目的事件文件夹中？现在就写入，无法撤销。"
+    },
+    {
+      "Key": "EMEVD_Merge_Add_Confirm_Yes",
+      "Text": "添加"
+    },
+    {
+      "Key": "EMEVD_Merge_Add_Confirm_No",
+      "Text": "取消"
+    },
+    {
+      "Key": "EMEVD_Merge_Keep_All_Mine",
+      "Text": "全部保留我的版本"
+    },
+    {
+      "Key": "EMEVD_Merge_Keep_All_Mine_TT",
+      "Text": "所有冲突均保留当前版本。"
+    },
+    {
+      "Key": "EMEVD_Merge_Take_All_Theirs",
+      "Text": "夺取他们的所有东西"
+    },
+    {
+      "Key": "EMEVD_Merge_Take_All_Theirs_TT",
+      "Text": "每次冲突都属于他们。你们共同添加的事件仍是我或他们的选择；将新ID逐一设置为一个新的ID。"
+    },
+    {
+      "Key": "EMEVD_Merge_Filter_TT",
+      "Text": "哪些更改了列表显示的内容。"
+    },
+    {
+      "Key": "EMEVD_Merge_Filter_All",
+      "Text": "全部"
+    },
+    {
+      "Key": "EMEVD_Merge_Filter_Added",
+      "Text": "已添加"
+    },
+    {
+      "Key": "EMEVD_Merge_Filter_Changed",
+      "Text": "已更改"
+    },
+    {
+      "Key": "EMEVD_Merge_Filter_Merged",
+      "Text": "合并"
+    },
+    {
+      "Key": "EMEVD_Merge_Filter_Conflicts",
+      "Text": "冲突"
+    },
+    {
+      "Key": "EMEVD_Merge_Filter_Unresolved",
+      "Text": "未决定"
+    },
+    {
+      "Key": "EMEVD_Merge_Filter_Removed",
+      "Text": "已移除"
+    },
+    {
+      "Key": "EMEVD_Merge_File_Row",
+      "Text": "{0}：添加了 {1}，修改了 {2}，合并了 {3}，存在冲突 {4}，移除了 {5}"
+    },
+    {
+      "Key": "EMEVD_Merge_Select_File",
+      "Text": "选择文件以查看其更改。"
+    },
+    {
+      "Key": "EMEVD_Merge_No_Items",
+      "Text": "没有变化符合过滤条件。"
+    },
+    {
+      "Key": "EMEVD_Merge_Column_Take",
+      "Text": "采用"
+    },
+    {
+      "Key": "EMEVD_Merge_Column_Entry",
+      "Text": "事件"
+    },
+    {
+      "Key": "EMEVD_Merge_Column_Kind",
+      "Text": "更改"
+    },
+    {
+      "Key": "EMEVD_Merge_Column_Notes",
+      "Text": "备注"
+    },
+    {
+      "Key": "EMEVD_Merge_Column_Vanilla",
+      "Text": "游戏"
+    },
+    {
+      "Key": "EMEVD_Merge_Column_Mine",
+      "Text": "当前"
+    },
+    {
+      "Key": "EMEVD_Merge_Column_Theirs",
+      "Text": "它们的"
+    },
+    {
+      "Key": "EMEVD_Merge_Choice_Mine",
+      "Text": "我的"
+    },
+    {
+      "Key": "EMEVD_Merge_Choice_Mine_TT",
+      "Text": "保留你的。"
+    },
+    {
+      "Key": "EMEVD_Merge_Choice_Theirs",
+      "Text": "对方"
+    },
+    {
+      "Key": "EMEVD_Merge_Choice_Theirs_TT",
+      "Text": "拿走他们的。"
+    },
+    {
+      "Key": "EMEVD_Merge_Choice_New_ID",
+      "Text": "新 ID"
+    },
+    {
+      "Key": "EMEVD_Merge_Choice_New_ID_TT",
+      "Text": "保留你的，并将他们的也添加到一个新的ID下。他们的初始化事件调用会在开始时被合并到新ID下；你的则继续启动你的事件。"
+    },
+    {
+      "Key": "EMEVD_Merge_New_ID_TT",
+      "Text": "对方事件使用的新 ID。离开字段时应用；如果此文件或公共文件中的另一个事件已使用该 ID，则拒绝。"
+    },
+    {
+      "Key": "EMEVD_Merge_New_ID_Refused",
+      "Text": "{0} 不能成为 {1} 的新ID：要么已有其他事件使用它，要么它不是一个数字。"
+    },
+    {
+      "Key": "EMEVD_Merge_Removed_Mine_Changed_TT",
+      "Text": "你改变了这个事件，所以它不再开始计时。"
+    },
+    {
+      "Key": "EMEVD_Merge_Needed_Unticked_TT",
+      "Text": "你正在进行的更改会启动此事件：如果没有它，初始化事件将不会启动。"
+    },
+    {
+      "Key": "EMEVD_Merge_Entry_TT",
+      "Text": "{0}。单击在编辑器中显示，并在下方显示其各行。"
+    },
+    {
+      "Key": "EMEVD_Merge_Entry_Properties",
+      "Text": "文件属性"
+    },
+    {
+      "Key": "EMEVD_Merge_Entry_Header",
+      "Text": "{0}（恢复行为）"
+    },
+    {
+      "Key": "EMEVD_Merge_Entry_Body",
+      "Text": "{0} 行"
+    },
+    {
+      "Key": "EMEVD_Merge_Entry_Lines",
+      "Text": "{0}（行，第 {1} 部分）"
+    },
+    {
+      "Key": "EMEVD_Merge_Kind_Added",
+      "Text": "已添加"
+    },
+    {
+      "Key": "EMEVD_Merge_Kind_Changed",
+      "Text": "已更改"
+    },
+    {
+      "Key": "EMEVD_Merge_Kind_Merged",
+      "Text": "合并"
+    },
+    {
+      "Key": "EMEVD_Merge_Kind_Conflict",
+      "Text": "冲突"
+    },
+    {
+      "Key": "EMEVD_Merge_Kind_RemovedByThem",
+      "Text": "已移除"
+    },
+    {
+      "Key": "EMEVD_Merge_Reason_Both_Changed",
+      "Text": "你们两个修改的方式不同。"
+    },
+    {
+      "Key": "EMEVD_Merge_Reason_Both_Added",
+      "Text": "你们都添加了这个ID的事件，但使用了不同的行。"
+    },
+    {
+      "Key": "EMEVD_Merge_Reason_Deleted_Changed",
+      "Text": "你删除了此事件，而对方修改了它。"
+    },
+    {
+      "Key": "EMEVD_Merge_Reason_No_Layouts",
+      "Text": "游戏的指令布局未加载，因此无法合并行。"
+    },
+    {
+      "Key": "EMEVD_Merge_Reason_Bad_Parameters",
+      "Text": "一个参数指向没有线条的位置，因此线条无法合并。"
+    },
+    {
+      "Key": "EMEVD_Merge_Reason_Undecoded_Flow",
+      "Text": "使用布局无法读取跳过或跳转，因此无法合并这些行。"
+    },
+    {
+      "Key": "EMEVD_Merge_Reason_Parameter_Skip",
+      "Text": "跳转的行数来自参数，因此添加或删除行会改变其跳转范围。"
+    },
+    {
+      "Key": "EMEVD_Merge_Reason_Parameters_Changed",
+      "Text": "你们两个对事件的参数（Initialize Event传递的内容）进行了不同的修改。"
+    },
+    {
+      "Key": "EMEVD_Merge_Reason_Too_Large",
+      "Text": "事件变更的部分太大，无法对齐。"
+    },
+    {
+      "Key": "EMEVD_Merge_Reason_Skip_Target",
+      "Text": "跳过操作将不再落在你们任何一方想要的位置上。"
+    },
+    {
+      "Key": "EMEVD_Merge_Reason_Skip_Overflow",
+      "Text": "跳转覆盖的行数将超出其计数所能表示的范围。"
+    },
+    {
+      "Key": "EMEVD_Merge_Reason_Label_Clash",
+      "Text": "一个goto会落在另一个模块的标签上。"
+    },
+    {
+      "Key": "EMEVD_Merge_Reason_Adds_Problem",
+      "Text": "合并后的线条不会有你们双方都没有的问题（参见问题工具的检查）。"
+    },
+    {
+      "Key": "EMEVD_Merge_Reason_Not_Merged",
+      "Text": "此事件没有行合并。"
+    },
+    {
+      "Key": "EMEVD_Merge_Note_Hunk",
+      "Text": "合并事件的第 {0}/{1} 部分"
+    },
+    {
+      "Key": "EMEVD_Merge_Note_Needs",
+      "Text": "开始 {0}"
+    },
+    {
+      "Key": "EMEVD_Merge_Note_Needed_By",
+      "Text": "由 {0} 启动"
+    },
+    {
+      "Key": "EMEVD_Merge_Note_No_Free_ID",
+      "Text": "未找到免费ID：输入一个"
+    },
+    {
+      "Key": "EMEVD_Merge_Note_Warning",
+      "Text": "检查：{0}"
+    },
+    {
+      "Key": "EMEVD_Merge_Detail_Header",
+      "Text": "行：{0}"
+    },
+    {
+      "Key": "EMEVD_Merge_Detail_Header_TT",
+      "Text": "作为游戏中的事件，你和他们都有它。A+标记了游戏中没有的事件线。"
+    },
+    {
+      "Key": "EMEVD_Merge_Absent",
+      "Text": "（无）"
+    },
+    {
+      "Key": "EMEVD_Merge_Rest",
+      "Text": "Rest 行为：{0}"
+    },
+    {
+      "Key": "EMEVD_Merge_Result_Header",
+      "Text": "结果"
+    },
+    {
+      "Key": "EMEVD_Merge_Result_Header_TT",
+      "Text": "根据当前选项，该事件将会发生。"
+    },
+    {
+      "Key": "EMEVD_Merge_Result_Failed",
+      "Text": "这些选项无法组合在一起，所以你的选项将被保留：{0}"
+    },
+    {
+      "Key": "EMEVD_Merge_Problem_Read_Failed",
+      "Text": "无法读取 {0}。{1}"
+    },
+    {
+      "Key": "EMEVD_Merge_Problem_Mine_Missing",
+      "Text": "{0}：找不到此项目中的副本。"
+    },
+    {
+      "Key": "EMEVD_Merge_Problem_Format_Mismatch",
+      "Text": "{0} 处于另一种格式 ({1})，因此无法合并。"
+    },
+    {
+      "Key": "EMEVD_Merge_Problem_Vanilla_Unreadable",
+      "Text": "{0}：游戏的副本无法读取，因此没有它就合并了：所有不同的内容都是冲突。{1}"
+    },
+    {
+      "Key": "EMEVD_Merge_Problem_Duplicate_Event",
+      "Text": "{0} 在文件中出现了两次（{1}），因此该事件被遗漏了。"
+    },
+    {
+      "Key": "EMEVD_Merge_Problem_No_Files",
+      "Text": "{0} 不包含事件文件。"
+    },
+    {
+      "Key": "EMEVD_Merge_Problem_No_Regulation",
+      "Text": "{0} 不包含 enc_regulation.bnd.dcx。"
+    },
+    {
+      "Key": "EMEVD_Merge_Problem_Not_Found",
+      "Text": "未找到{0}。"
+    },
+    {
+      "Key": "EMEVD_Merge_Problem_Not_Emevd",
+      "Text": "{0} 不是 .emevd 文件。"
+    },
+    {
+      "Key": "EMEVD_Merge_Problem_Other_Game",
+      "Text": "{0} 是另一个游戏（{1}）的项目。"
+    },
+    {
+      "Key": "EMEVD_Merge_Problem_Project_Not_Loaded",
+      "Text": "项目 {0} 无法加载。"
+    },
+    {
+      "Key": "EMEVD_Merge_Problem_No_Project_Folder",
+      "Text": "{0} 没有项目文件夹。{1}"
+    },
+    {
+      "Key": "EMEVD_Merge_Problem_Cannot_Add_Regulation",
+      "Text": "{0} 是一个规则条目，无法添加。"
+    },
+    {
+      "Key": "EMEVD_Merge_Problem_Exists",
+      "Text": "{0} 已在项目中。"
+    },
+    {
+      "Key": "EMEVD_Merge_Problem_Write_Failed",
+      "Text": "无法写入 {0}。{1}"
+    }
+  ]
+}

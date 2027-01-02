@@ -1,0 +1,72 @@
+{
+  "Entries": [
+    {
+      "Key": "HAVOK_Window_Havok_Editor",
+      "Text": "Havok 编辑器"
+    },
+    {
+      "Key": "HAVOK_Window_Category_List",
+      "Text": "Havok 分类"
+    },
+    {
+      "Key": "HAVOK_Window_Binder_List",
+      "Text": "源列表"
+    },
+    {
+      "Key": "HAVOK_Window_File_List",
+      "Text": "文件列表"
+    },
+    {
+      "Key": "HAVOK_Window_Properties",
+      "Text": "属性"
+    },
+    {
+      "Key": "HAVOK_Window_Behavior_Categories",
+      "Text": "行为类别"
+    },
+    {
+      "Key": "HAVOK_Window_Categories",
+      "Text": "分类"
+    },
+    {
+      "Key": "HAVOK_Window_Contents",
+      "Text": "内容"
+    },
+    {
+      "Key": "HAVOK_Window_Graph",
+      "Text": "图表"
+    },
+    {
+      "Key": "HAVOK_Window_Script",
+      "Text": "脚本"
+    },
+    {
+      "Key": "HAVOK_Window_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "HAVOK_Window_View_Toggle_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "HAVOK_Undo_Showing_File",
+      "Text": "正在 {1} 中显示 {0}，撤消或重做会更改它。"
+    },
+    {
+      "Key": "HAVOK_Undo_Showing_Binder",
+      "Text": "显示 {0}，其文件列表可以撤销或重做更改。"
+    },
+    {
+      "Key": "HAVOK_FileOutline_No_File",
+      "Text": "选择文件以在此处浏览。"
+    },
+    {
+      "Key": "HAVOK_FileOutline_Category_Outline",
+      "Text": "大纲"
+    },
+    {
+      "Key": "HAVOK_FileOutline_Category_Outline_TT",
+      "Text": "以对象树显示文件（骨骼、动画、形状、物理系统等）。选择对象可在“属性”窗口中编辑；再次单击可编辑整个文件。"
+    }
+  ]
+}

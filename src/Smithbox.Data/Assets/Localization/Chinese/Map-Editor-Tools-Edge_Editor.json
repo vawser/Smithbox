@@ -1,0 +1,604 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_EdgeEditor_Header",
+      "Text": "边缘"
+    },
+    {
+      "Key": "MAP_ToolWindow_View_Toggle_Edge_Editor",
+      "Text": "EDGE编辑器"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Unsupported_Game",
+      "Text": "EDGE文件仅被《只狼》使用。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Hint",
+      "Text": "编辑碰撞的抓钩点、可悬挂边缘和可贴附墙面。每个碰撞的 EDGE 文件位于其地图的 edgebhd 中，其点相对于碰撞部件。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Visibility_Header",
+      "Text": "可见性"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Visibility_Header_TT",
+      "Text": "EDGE点数是否在视口中绘制。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Points_Hidden",
+      "Text": "EDGE点数被隐藏，因此编辑内容不会显示在视口中。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Show_Points",
+      "Text": "显示 EDGE 点"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Show_Points_TT",
+      "Text": "开启EDGE Points过滤器，该过滤器会绘制碰撞和资产部分的点。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Display_Header",
+      "Text": "显示"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Display_Header_TT",
+      "Text": "点的颜色和大小按类型区分。下面选择的条目将以所选颜色在几何图形上放大显示。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Color_Grapple",
+      "Text": "抓钩点"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Color_Grapple_TT",
+      "Text": "抓钩可到达的点。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Color_Pull",
+      "Text": "拉动点"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Color_Pull_TT",
+      "Text": "抓钩拉玩家向内的较小球体，以及连接它和抓钩点的线。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Color_Hang",
+      "Text": "边缘（悬挂）"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Color_Hang_TT",
+      "Text": "可悬挂的边缘段。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Color_Hug",
+      "Text": "墙壁（拥抱）"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Color_Hug_TT",
+      "Text": "一段可以拥抱的墙壁。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Color_Selected",
+      "Text": "已选条目"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Color_Selected_TT",
+      "Text": "此工具中选中的条目。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Color_Hover",
+      "Text": "在光标下方"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Color_Hover_TT",
+      "Text": "在视口编辑时，光标下的把手。下次光标移动到把手时生效。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Point_Size_Format",
+      "Text": "点大小 %.2f"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Point_Size_TT",
+      "Text": "抓钩点球体的半径，以米为单位。牵引点按其 60% 绘制。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Segment_Radius_Format",
+      "Text": "段半径 %.2f"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Segment_Radius_TT",
+      "Text": "壁架和墙体的圆柱体半径，单位为米。拉杆的绘制距离为其的40%。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Collision_Header",
+      "Text": "碰撞"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Collision_Header_TT",
+      "Text": "正在编辑的碰撞部分其EDGE文件：在视口编辑时最后被点击的点，或者在视口或地图内容中最后选定的碰撞部分。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Select_Collision",
+      "Text": "打开“在视口中编辑”并单击显示的 EDGE 点，或选择一个碰撞部件，以编辑其 EDGE 文件。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Click_Point",
+      "Text": "在视口中点击显示的EDGE点或岩脊以编辑其碰撞文件。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_No_Binder",
+      "Text": "{0} 没有 EDGE 文件，或者无法读取。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Collision_Info",
+      "Text": "{0} ({1}), 文件 {2}.edge.dcx"
+    },
+    {
+      "Key": "MAP_EdgeEditor_No_File",
+      "Text": "{0} 没有 EDGE 文件。可在此创建空文件，或在视口中为其添加抓钩点或绘制边缘来创建文件。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Create_File",
+      "Text": "创建EDGE文件"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Create_File_TT",
+      "Text": "为这个碰撞在地图的edgebhd中添加一个空的EDGE文件，并将碰撞的编号作为其ID（就像每个游戏文件一样）。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_File_Info",
+      "Text": "{0} 条条目：{1} 个壁架/墙链，{2} 个抓钩点。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Modified",
+      "Text": "已修改：随地图保存。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Viewport_Header",
+      "Text": "视口"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Viewport_Header_TT",
+      "Text": "在视口中选择并移动任何显示的碰撞的EDGE点。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Start_Editing",
+      "Text": "在视口中编辑"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Stop_Editing",
+      "Text": "停止在视口中进行编辑"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Editing_TT",
+      "Text": "开启时，视口中的单击会拾取所有显示碰撞的 EDGE 点，而非选择部件。关闭后可重新选择部件。此工具隐藏时也会停止。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Mode_TT",
+      "Text": "在视口中单击所执行的操作。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Mode_Select",
+      "Text": "选择并移动"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Mode_Select_TT",
+      "Text": "点击任何显示的点来选中它。其碰撞点将成为此处编辑的对象，该工具会自由移动该点。拖动一个点以在光标下的碰撞点处滑动它。链条的共享点会移动所有在其上相交的段，而抓钩的方向点也会随之移动。点击岩架或墙壁来选择其入口。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Mode_AddGrapple",
+      "Text": "添加抓钩点"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Mode_AddGrapple_TT",
+      "Text": "点击一个碰撞点以在那里添加抓钩点，其方向点位于其上方4厘米处，且没有拉力点，就像游戏中的地图抓钩一样。该抓钩点会显示在光标下的碰撞点上，如果光标下没有抓钩点，则会生成一个EDGE文件。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Mode_DrawHang",
+      "Text": "绘制棱角（悬挂）"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Mode_DrawHang_TT",
+      "Text": "点击碰撞点以绘制一个岩壁，每次点击生成一个片段。从岩壁的一端开始继续绘制；在岩壁的另一端结束以连接两者。新的岩壁将获得下一个空闲的链ID和变体0。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Mode_DrawHug",
+      "Text": "绘制墙壁（贴附）"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Mode_DrawHug_TT",
+      "Text": "点击碰撞点以绘制可拥抱的墙壁，每次点击一个片段。从墙壁的一端开始继续绘制；在另一墙壁的对端结束以连接两者。新生成的墙壁将获得下一个空闲的链条ID和变体1。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Drawing_Start",
+      "Text": "点击碰撞点开始链条，或点击链条的末端继续它。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Drawing_First",
+      "Text": "点击第一个片段结束的位置。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Drawing_Next",
+      "Text": "单击以添加一段，或单击同类型另一条链的另一端以连接它们。按 Escape 或 Enter 停止。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Drawing_Lost",
+      "Text": "链条被拖动的位置发生了变化（例如通过撤销操作），因此拖动停止了。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Finish_Drawing",
+      "Text": "完成链条"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Finish_Drawing_TT",
+      "Text": "停止绘制。迄今为止放置的片段将被保留。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_No_Target",
+      "Text": "光标下没有可放置的目标。点可放在已显示且三角形已加载的碰撞部件上（加载地图时包含碰撞），或已显示的 EDGE 点上。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Target",
+      "Text": "在光标下方：{0}"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Editing_Needs_Points",
+      "Text": "EDGE点数被隐藏了，所以没有可选择的。在上方显示它们。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_No_Surface",
+      "Text": "此碰撞的三角形未加载，因此拖动点保持在被拾取时的距离。加载包含碰撞功能的地图，以便可以拖动。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Hovered",
+      "Text": "光标下：{1} 的 {0}"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Hovered_None",
+      "Text": "光标下：无"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Hovered_Segment",
+      "Text": "在光标下方：条目{0}的{1}部分"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Picked",
+      "Text": "已选择：{0}"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Handle_Grapple",
+      "Text": "条目 {0} 的抓钩点"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Handle_Pull",
+      "Text": "进入点 {0}"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Handle_Vertex",
+      "Text": "链点入口 {0}"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Entries_Header",
+      "Text": "条目"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Entries_Header_TT",
+      "Text": "EDGE文件的条目，按文件顺序排列。边缘和墙壁是片段；具有相同链ID的片段彼此相连。双击一个条目将其框在视口中。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Group_By_Chain",
+      "Text": "按链分组"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Group_By_Chain_TT",
+      "Text": "按类型和链ID将条目列出在链下，抓钩点合并在一起，而不是按文件顺序排列。所选条目的链会自动展开。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Group_Grapples",
+      "Text": "抓钩点({0})"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Group_Chain",
+      "Text": "{0} 链 {1} ({2} 个片段)"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Flag",
+      "Text": " （！）"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Entry_Grapple",
+      "Text": "{0}：抓钩，变体{1}"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Entry_Segment",
+      "Text": "{0}：{1}，链条{2}，变体{3}"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Entry_Header",
+      "Text": "条目 {0}"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Entry_Header_TT",
+      "Text": "所选条目的字段。当你离开输入时，会应用更改，并且你可以撤销它。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Type_Grapple",
+      "Text": "抓钩"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Type_Hang",
+      "Text": "悬挂（门框）"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Type_Hug",
+      "Text": "拥抱（墙壁）"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Field_Type",
+      "Text": "类型"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Field_Type_TT",
+      "Text": "抓钩可以触及的点。悬挂点：可以从上挂下的岩架。拥抱：可以拥抱的墙壁。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Field_Start",
+      "Text": "开始"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Field_Start_TT",
+      "Text": "线段起点，相对于碰撞部件。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Field_End",
+      "Text": "终点"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Field_End_TT",
+      "Text": "相对于碰撞部分，该片段的末端。链条的下一个片段通常从这里开始。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Field_Grapple_Start",
+      "Text": "位置"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Field_Grapple_Start_TT",
+      "Text": "抓钩点，相对于碰撞部件。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Field_Grapple_End",
+      "Text": "方向点"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Field_Grapple_End_TT",
+      "Text": "在距离该位置几厘米处的第二个点（在游戏的文件中通常为3.5厘米），以确定抓钩点的方向。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Field_Pull",
+      "Text": "拉动点"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Field_Pull_TT",
+      "Text": "玩家被牵引向的点，相对于碰撞部件。抓钩点没有此点时为零。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Field_HasPull",
+      "Text": "有拉点"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Field_HasPull_TT",
+      "Text": "当抓钩点有拉力点时为1，没有拉力点时为0（在游戏文件中始终为0）。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Field_Chain",
+      "Text": "链ID"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Field_Chain_TT",
+      "Text": "线段所属的链。同一条链的线段共享此值并首尾相接（Unk30）。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Field_Group",
+      "Text": "组ID"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Field_Group_TT",
+      "Text": "未使用。数字从1开始，如岩架和墙壁上的编号，它是链条的ID。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Field_Variation",
+      "Text": "变体ID"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Field_Variation_TT",
+      "Text": "对于抓钩点，这是 WireVariationParam 中的相对 ID。边缘使用 0 或 1，墙壁使用 0 到 3 或 10。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Variation_Row",
+      "Text": "导线变化参数：{0}"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Variation_Missing",
+      "Text": "WireVariationParam 没有行 {0}。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Variation_No_Params",
+      "Text": "加载参数以查看WireVariationParam行。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Field_Unk36",
+      "Text": "未知 36"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Field_Unk36_TT",
+      "Text": "未知。通常为0。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Actions_Header_TT",
+      "Text": "对文件条目进行了更改。您可以撤销每一个更改。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Duplicate",
+      "Text": "重复输入"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Duplicate_TT",
+      "Text": "在所选条目后插入其副本。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Delete",
+      "Text": "删除条目"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Delete_TT",
+      "Text": "从文件中移除所选条目。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Split",
+      "Text": "分割片段"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Split_TT",
+      "Text": "将选中的边缘或墙壁段从中点拆成两段，并用一个新的链点连接。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Delete_Chain",
+      "Text": "删除链"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Delete_Chain_TT",
+      "Text": "移除所选片段链中的每个片段（相同类型和链ID）。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Delete_Point",
+      "Text": "删除点"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Delete_Point_TT",
+      "Text": "移除视口中拾取的点。移除抓钩点会移除其条目；牵引点会从其抓钩点中移除；链端点会使链缩短一段；链内部的点会将其两段合并为一段。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Add_Pull",
+      "Text": "添加拉杆点"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Add_Pull_TT",
+      "Text": "将所选的抓钩的拉力点设定在其上方0.5米，并设置是否有拉力点，如同边缘文件那样。游戏中的任何地图抓钩都没有这个特性。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Remove_Pull",
+      "Text": "移除拉杆点"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Remove_Pull_TT",
+      "Text": "移除所选抓钩点的牵引点，并清除 Has Pull Point。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Checks_Header",
+      "Text": "检查"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Checks_Header_TT",
+      "Text": "此文件中可能存在错误。这些是警告：游戏自身的文件有一些问题（2个退化片段和31个循环部分未填充超过1厘米，涉及689个地图文件）。点击一个以选中其条目，或双击以框选它。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Checks_None",
+      "Text": "未发现问题。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Checks_Count",
+      "Text": "发现 {0} 个问题。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Fix",
+      "Text": "修复"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Fix_All",
+      "Text": "修复所有问题"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Fix_All_TT",
+      "Text": "将列出的每个问题作为一项操作来解决。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Issue_DegenerateSegment",
+      "Text": "条目 {0}：线段长度为零"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Issue_DegenerateSegment_TT",
+      "Text": "起始和结束点相同的壁架或墙段。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Fix_DegenerateSegment_TT",
+      "Text": "移除该片段。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Issue_Duplicate",
+      "Text": "条目 {0}：与条目 {1} 相同"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Issue_Duplicate_TT",
+      "Text": "与较早条目完全相同的条目。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Fix_Duplicate_TT",
+      "Text": "移除副本。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Issue_PullOnSegment",
+      "Text": "条目 {0}：带有拉杆点的壁架或墙壁"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Issue_PullOnSegment_TT",
+      "Text": "只有抓钩点使用拉杆点或具有拉杆点；游戏中没有岩架或墙壁具有拉杆点。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Fix_PullOnSegment_TT",
+      "Text": "清除牵引点和 Has Pull Point。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Issue_PullFlag",
+      "Text": "条目 {0}：有拉杆点与实际拉杆点不匹配"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Issue_PullFlag_TT",
+      "Text": "在每個游戏文件中，如果抓钩有拉点，则Has Pull Point为1；如果没有拉点，则为0。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Fix_PullFlag_TT",
+      "Text": "是否抓钩有拉点会设置其是否有拉点。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Issue_GrappleNoDirection",
+      "Text": "条目 {0}：抓钩没有方向"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Issue_GrappleNoDirection_TT",
+      "Text": "抓钩的方向点就是抓钩点本身。在游戏的文件中，它位于抓钩点上方几厘米处。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Fix_GrappleNoDirection_TT",
+      "Text": "将方向点放置在抓钩点上方4厘米处。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Issue_ChainGap",
+      "Text": "条目 {0}：从起点开始，链条末端距离不足 {1} 毫米，不符合要求"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Issue_ChainGap_TT",
+      "Text": "同一链中几乎与另一起点相接的链终点（相距 5 cm 以内）。游戏会为分离的部分复用链 ID，但绝不会让它们如此接近，仅有少数环的开口小于 1 cm。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Fix_ChainGap_TT",
+      "Text": "将末端移动到起始端，将它们连接在一起。"
+    },
+    {
+      "Key": "MAP_EdgeEditor_Save_Note",
+      "Text": "当地图保存时，编辑内容会被写入地图的edgebhd。"
+    }
+  ]
+}

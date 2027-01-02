@@ -1,6 +1,7 @@
 ﻿using Hexa.NET.ImGui;
 using StudioCore.Application;
 using StudioCore.Editors.GparamEditor;
+using StudioCore.Interface;
 using StudioCore.Utilities;
 using System;
 using System.Collections.Generic;
@@ -16,6 +17,64 @@ public class GparamEditorPrefs
     {
         return typeof(GparamEditorPrefs);
     }
+
+    #region General
+    public static PreferenceItem GparamEditor_Annotation_Language()
+    {
+        return new PreferenceItem
+        {
+            OrderID = 0,
+            Category = PreferenceCategory.GparamEditor,
+            Spacer = true,
+            InlineName = false,
+
+            Section = SectionCategory.General,
+
+            Title = "PREF_GparamEditor_Annotation_Language",
+            Description = "PREF_GparamEditor_Annotation_Language_TT",
+
+            Draw = () => {
+                var curProject = Smithbox.Orchestrator.SelectedProject;
+
+                if (curProject?.Handler?.GparamData == null)
+                    return;
+
+                var languages = curProject.Handler.GparamData.GparamAnnotationLanguages?.Languages;
+
+                if (languages == null || languages.Count == 0)
+                    return;
+
+                var curLanguage = languages.FirstOrDefault(e =>
+                    string.Equals(e.Name, CFG.Current.GparamEditor.GparamEditor_Annotation_Language, StringComparison.OrdinalIgnoreCase))
+                    ?? languages.First();
+
+                var previewName = GetLanguageDisplayName(curLanguage);
+
+                DPI.ApplyInputWidth();
+                if (ImGui.BeginCombo("##inputValue", previewName))
+                {
+                    foreach (var entry in languages)
+                    {
+                        if (ImGui.Selectable(GetLanguageDisplayName(entry), entry == curLanguage))
+                        {
+                            CFG.Current.GparamEditor.GparamEditor_Annotation_Language = entry.Name;
+                        }
+                    }
+
+                    ImGui.EndCombo();
+                }
+            }
+        };
+    }
+
+    private static string GetLanguageDisplayName(GparamAnnotationLanguageEntry entry)
+    {
+        if (entry == null)
+            return "";
+
+        return !string.IsNullOrEmpty(entry.Key) ? LOC.Get(entry.Key) : entry.Name;
+    }
+    #endregion
 
     #region Group List
     public static PreferenceItem GparamEditor_Group_List_Display_Descriptions()

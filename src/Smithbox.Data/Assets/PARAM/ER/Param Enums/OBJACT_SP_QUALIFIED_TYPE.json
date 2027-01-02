@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "OBJACT_SP_QUALIFIED_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "物体动作特殊效果合格类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Goods"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "道具"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "SpEffect"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "特殊效果"
         }
       ]
     }

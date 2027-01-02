@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "DISPLAY_CATEGORY_ID"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "显示类别ID"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Dagger - Torch - Shortbow - Arrow"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "匕首 - 火把 - 短弓 - 箭"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Throwing Blade"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "投掷刀"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Straight Sword - Small Shield - Longbow - Great Arrow"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "直剑 - 小盾 - 长弓 - 大箭"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Light Greatsword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "轻大剑"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Greatswrod - Medium Shield - Greatbow - Bolt"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大剑 - 中盾 - 大弓 - 弩箭"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Ultra Greatsword - Greatshield - Crossbow - Greatbolt"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "特大剑 - 大盾 - 弩 - 大弩箭"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Thrusting Sword - Ballista"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "刺剑 - 弩炮"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Heavy Thrusting Sword - Staff"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "重刺剑 - 法杖"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Curved Sword - Seal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "曲剑 - 圣印记"
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "Curved Greatsword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大曲剑"
         }
       ]
     },
@@ -103,6 +147,10 @@
         {
           "Language": "English",
           "Text": "Reverse-hand Blade"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "反手剑"
         }
       ]
     },
@@ -112,6 +160,10 @@
         {
           "Language": "English",
           "Text": "Katana"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "刀"
         }
       ]
     },
@@ -121,6 +173,10 @@
         {
           "Language": "English",
           "Text": "Great Katana"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大刀"
         }
       ]
     },
@@ -130,6 +186,10 @@
         {
           "Language": "English",
           "Text": "Twinblade"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "双头剑"
         }
       ]
     },
@@ -139,6 +199,10 @@
         {
           "Language": "English",
           "Text": "Axe"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "斧"
         }
       ]
     },
@@ -148,6 +212,10 @@
         {
           "Language": "English",
           "Text": "Greataxe"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "巨斧"
         }
       ]
     },
@@ -157,6 +225,10 @@
         {
           "Language": "English",
           "Text": "Hammer"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "石槌"
         }
       ]
     },
@@ -166,6 +238,10 @@
         {
           "Language": "English",
           "Text": "Flail"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "连枷"
         }
       ]
     },
@@ -175,6 +251,10 @@
         {
           "Language": "English",
           "Text": "Great Hammer"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大锤"
         }
       ]
     },
@@ -184,6 +264,10 @@
         {
           "Language": "English",
           "Text": "Colossal Weapon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "特大武器"
         }
       ]
     },
@@ -193,6 +277,10 @@
         {
           "Language": "English",
           "Text": "Spear"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "矛"
         }
       ]
     },
@@ -202,6 +290,10 @@
         {
           "Language": "English",
           "Text": "Heavy Spear"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "厚重矛"
         }
       ]
     },
@@ -211,6 +303,10 @@
         {
           "Language": "English",
           "Text": "Halberd"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "戟"
         }
       ]
     },
@@ -220,6 +316,10 @@
         {
           "Language": "English",
           "Text": "Scythe"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大镰刀"
         }
       ]
     },
@@ -229,6 +329,10 @@
         {
           "Language": "English",
           "Text": "Whip"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "鞭"
         }
       ]
     },
@@ -238,6 +342,10 @@
         {
           "Language": "English",
           "Text": "Fist Weapon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "拳武器"
         }
       ]
     },
@@ -247,6 +355,10 @@
         {
           "Language": "English",
           "Text": "Hand-to-Hand"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "手甲"
         }
       ]
     },
@@ -256,6 +368,10 @@
         {
           "Language": "English",
           "Text": "Claw Weapon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "爪武器"
         }
       ]
     },
@@ -265,6 +381,10 @@
         {
           "Language": "English",
           "Text": "Beast Claw"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "兽爪"
         }
       ]
     },
@@ -274,6 +394,10 @@
         {
           "Language": "English",
           "Text": "Perfume Bottle"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "调香瓶"
         }
       ]
     },
@@ -283,6 +407,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     }

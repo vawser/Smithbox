@@ -1,0 +1,128 @@
+{
+  "Param": "WEATHER_ASSET_CREATE_PARAM_ST",
+  "Type": "WEATHER_ASSET_CREATE_PARAM_ST",
+  "Name": "WEATHER_ASSET_CREATE_PARAM_ST",
+  "Description": "天气生成的临时资产（彩虹、极光、...）。天气变化时（创建条件类型 0）或天气持续指定时间后（类型 1）检查每行，然后在玩家地图的 WeatherCreateAssetPoint 区域生成其资产。",
+  "Fields": [
+    {
+      "Field": "AssetId",
+      "Name": "资产 ID",
+      "Description": "需要创建的资产（AEG999_999 -> 999999）。必须存在于AssetEnvironmentGeometryParam中，且不是静态资产（行为类型1），并且在此处或资产自身的运行时生命周期中需要有一个大于0的生命周期。"
+    },
+    {
+      "Field": "SlotNo",
+      "Name": "插槽编号",
+      "Description": "每次只有一个资源占用一个槽位：当某个槽位正在使用（包括其延迟时间）时，该槽位的行不会被检查，其经过的计时器会重新开始。"
+    },
+    {
+      "Field": "CreateConditionType",
+      "Name": "创建条件类型",
+      "Description": "0：在与过渡源/目标天气相匹配的天气变化时。1：在经过的天气持续了经过时间秒之后。"
+    },
+    {
+      "Field": "padding0",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "TransitionSrcWeather",
+      "Name": "过渡源天气",
+      "Description": "类型0：天气被保留。-2：任何天气。-1使该行无效。"
+    },
+    {
+      "Field": "TransitionDstWeather",
+      "Name": "过渡目的地天气",
+      "Description": "类型0：新的天气。-2：任何天气。-1使该行无效。当天气改变且不再适用该资源时，该资源将被移除。"
+    },
+    {
+      "Field": "ElapsedTimeCheckweather",
+      "Name": "经过时间天气",
+      "Description": "类型1：必须激活的天气。-1会使该行无效。当此天气结束时，该资源将被移除。"
+    },
+    {
+      "Field": "padding1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "ElapsedTime",
+      "Name": "经过时间",
+      "Description": "类型1：秒数（实时），天气必须持续一段时间才能进行滚动。计时器在每次滚动后以及天气变化时都会重新开始。"
+    },
+    {
+      "Field": "CreateDelayTime",
+      "Name": "创建延迟时间",
+      "Description": "成功滚动与资源出现之间的秒数；在此期间，槽位被占用。0或以下：立即创建。"
+    },
+    {
+      "Field": "CreateProbability",
+      "Name": "创建机会",
+      "Description": "条件满足时创建的概率，以百分比减去1：100为99%，1或0则 never（原版 Aurora 行使用0）。"
+    },
+    {
+      "Field": "LifeTime",
+      "Name": "生命周期",
+      "Description": "该资源会保留几秒钟。当天气结束或时间超出创建窗口时，它也会被提前移除，当地图的资源限制ID不再匹配时，它也会被缩短。"
+    },
+    {
+      "Field": "FadeTime",
+      "Name": "褪色时间",
+      "Description": "该资源资产的淡入淡出时间，以秒为单位。"
+    },
+    {
+      "Field": "EnableCreateTimeMin",
+      "Name": "创建窗口开始时间",
+      "Description": "游戏内时间（0.0-24.0），在此时间内可以创建并保留该资源。起始时间需在午夜过后（原版 Aurora 21点到3点）之后。若任一值低于0，则表示任何时间。"
+    },
+    {
+      "Field": "EnableCreateTimeMax",
+      "Name": "创建窗口结束时间",
+      "Description": "游戏内时间（0.0-24.0），在此时间内可以创建并保留资源（包含时间）。任何低于0的值：任意时间。"
+    },
+    {
+      "Field": "CreatePoint0",
+      "Name": "创建点[0]",
+      "Description": "生成点：玩家地图中名为WeatherCreateAssetPoint_NNN的MSB区域的NNN位置。从一组设定点（0个或更多）中随机选择一个。-1：无。"
+    },
+    {
+      "Field": "CreatePoint1",
+      "Name": "创建点 [1]",
+      "Description": "生成点：名为WeatherCreateAssetPoint_NNN的MSB区域的NNN位置。-1：无。"
+    },
+    {
+      "Field": "CreatePoint2",
+      "Name": "创建点 [2]",
+      "Description": "生成点：名为WeatherCreateAssetPoint_NNN的MSB区域的NNN位置。-1：无。"
+    },
+    {
+      "Field": "CreatePoint3",
+      "Name": "创建点 [3]",
+      "Description": "生成点：名为WeatherCreateAssetPoint_NNN的MSB区域的NNN位置。-1：无。"
+    },
+    {
+      "Field": "CreateAssetLimitId0",
+      "Name": "资产限制ID [0]",
+      "Description": "仅在地图的天气资源限制ID（MapDefaultInfoParam WeatherCreateAssetLimitId，碰撞覆盖）等于以下四个中的任何一个时创建。没有限制ID的地图允许任意行。-1：不匹配任何内容。"
+    },
+    {
+      "Field": "CreateAssetLimitId1",
+      "Name": "资产限制ID [1]",
+      "Description": "允许的第二个地图资源限制ID。-1：无。"
+    },
+    {
+      "Field": "CreateAssetLimitId2",
+      "Name": "资产限制ID [2]",
+      "Description": "允许的第三张地图资源限制ID。-1：无。"
+    },
+    {
+      "Field": "CreateAssetLimitId3",
+      "Name": "资产限制ID [3]",
+      "Description": "第四允许的地图资源限制ID。-1：无。"
+    },
+    {
+      "Field": "Reserved2",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

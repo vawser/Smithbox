@@ -1,0 +1,73 @@
+{
+  "Param": "NETWORK_AREA_PARAM_ST",
+  "Type": "NETWORK_AREA_PARAM_ST",
+  "Name": "NETWORK_AREA_PARAM_ST",
+  "Description": "每个区域的在线单元格大小和从早期游戏中继承的在线功能开关。艾尔登法环加载了这个参数，但没有代码对其进行读取。",
+  "Fields": [
+    {
+      "Field": "cellSizeX",
+      "Name": "单元格大小 - X",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "cellSizeY",
+      "Name": "单元格大小 - Y",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "cellSizeZ",
+      "Name": "单元格大小 - Z",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "cellOffsetX",
+      "Name": "单元格偏移 - X",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "cellOffsetY",
+      "Name": "单元格偏移 - Y",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "cellOffsetZ",
+      "Name": "细胞偏移 - Z",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "enableBloodstain",
+      "Name": "启用血迹效果。",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "enableBloodMessage",
+      "Name": "启用血液信息显示。",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "enableGhost",
+      "Name": "启用幽灵模式。",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "enableMultiPlay",
+      "Name": "启用多人游戏模式。",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "enableRingSearch",
+      "Name": "启用环搜索。",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "enableBreakInSearch",
+      "Name": "启用入侵搜索。",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "dummy",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

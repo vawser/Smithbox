@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "Mask"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "面具"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "-1: No Change"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "-1:无变化"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "0: Off"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "0:关闭"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "1: On"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "1: 开启"
         }
       ]
     }

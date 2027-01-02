@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "WORLD_MAP_ENTRY_FE_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "世界地图入口FE类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Priority 0 (Highest)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先级0（最高）"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Priority 1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先级 1"
         }
       ]
     }

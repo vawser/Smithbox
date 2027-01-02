@@ -1,0 +1,224 @@
+{
+  "Entries": [
+    {
+      "Key": "MAT_FileList_Header_File_List",
+      "Text": "文件列表"
+    },
+    {
+      "Key": "MAT_FileList_Header_File_List_TT",
+      "Text": ""
+    },
+    {
+      "Key": "MAT_FileList_DisplayFullPath_Toggle_Hide",
+      "Text": "隐藏完整路径"
+    },
+    {
+      "Key": "MAT_FileList_DisplayFullPath_Toggle_Show",
+      "Text": "显示完整路径"
+    },
+    {
+      "Key": "MAT_FileList_DisplayFullPath_Toggle_Hint",
+      "Text": "切换完整路径。\n当前模式：{0}"
+    },
+    {
+      "Key": "MAT_FileList_Action_Duplicate",
+      "Text": "复制"
+    },
+    {
+      "Key": "MAT_FileList_Action_Duplicate_TT",
+      "Text": "将此材质副本添加到其文件夹中，使用新的名称，以便您自己使用。"
+    },
+    {
+      "Key": "MAT_FileList_Action_Rename",
+      "Text": "重命名"
+    },
+    {
+      "Key": "MAT_FileList_Action_Rename_TT",
+      "Text": "重新命名此材质。模型通过名称来引用其材质，因此任何使用旧名称的模型将无法找到它。"
+    },
+    {
+      "Key": "MAT_FileList_Action_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "MAT_FileList_Action_Delete_TT",
+      "Text": "将这种材质从文件夹中移除。撤销操作会恢复它。"
+    },
+    {
+      "Key": "MAT_FileList_Duplicate_Title",
+      "Text": "复制材质"
+    },
+    {
+      "Key": "MAT_FileList_Duplicate_Hint",
+      "Text": "将 {0} 的副本添加到 {1} 中，在原始副本之后。将 MATBIN 的源路径和密钥更新为新的名称。"
+    },
+    {
+      "Key": "MAT_FileList_Rename_Title",
+      "Text": "重命名材质"
+    },
+    {
+      "Key": "MAT_FileList_Rename_Hint",
+      "Text": "在{1}中的{0}在同一个文件夹中得到新名称。MATBIN的源路径和密钥被更新为新的名称。"
+    },
+    {
+      "Key": "MAT_FileList_Name_Header",
+      "Text": "名称"
+    },
+    {
+      "Key": "MAT_FileList_Name_Header_TT",
+      "Text": "材质名称，不含文件夹或扩展名。这是模型材质所引用的名称。"
+    },
+    {
+      "Key": "MAT_FileList_Name_Empty",
+      "Text": "请输入名称。"
+    },
+    {
+      "Key": "MAT_FileList_Name_Invalid",
+      "Text": "名称不能包含文件夹分隔符或文件名中不允许的字符。"
+    },
+    {
+      "Key": "MAT_FileList_Name_Taken",
+      "Text": "名为{0}的材质已存在。模型按名称查找材质，因此只能使用其中一个。"
+    },
+    {
+      "Key": "MAT_FileList_Name_Result",
+      "Text": "文件：{0}"
+    },
+    {
+      "Key": "MAT_FileList_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "MAT_FileList_Delete_Title",
+      "Text": "删除材质"
+    },
+    {
+      "Key": "MAT_FileList_Delete_Confirm",
+      "Text": "将 {0} 从 {1} 中移除？"
+    },
+    {
+      "Key": "MAT_FileList_Delete_Warning",
+      "Text": "使用此材质的模型将不再能找到它。撤销操作会将其恢复，直到编辑器关闭。"
+    },
+    {
+      "Key": "MAT_FileList_Unreadable_File_TT",
+      "Text": "无法读取此文件，因此无法编辑。有关错误请参阅日志。\n保存此绑定包会保持该文件不变。"
+    },
+    {
+      "Key": "MAT_FileList_Kind_Filter_Off_TT",
+      "Text": "仅显示所选类型的材质，如发射型、金属型或滚动型。"
+    },
+    {
+      "Key": "MAT_FileList_Kind_Filter_On_TT",
+      "Text": "仅显示满足以下条件之一的材质：{0}。"
+    },
+    {
+      "Key": "MAT_FileList_Kind_Filter_Header",
+      "Text": "材质种类"
+    },
+    {
+      "Key": "MAT_FileList_Kind_Filter_Header_TT",
+      "Text": "材质只有同时属于所有已勾选的类型才会列出。类型从材质和着色器名称、贴图类型及参数中读取，因此少数类型可能漏读或误读。"
+    },
+    {
+      "Key": "MAT_FileList_Kind_Filter_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "MAT_Kind_AlbedoOnly",
+      "Text": "仅阿尔bedo版本"
+    },
+    {
+      "Key": "MAT_Kind_AlbedoOnly_TT",
+      "Text": "只有颜色纹理：[A]或[D]材质，或者每个纹理都是反照率的材质。"
+    },
+    {
+      "Key": "MAT_Kind_Metallic",
+      "Text": "金属光泽"
+    },
+    {
+      "Key": "MAT_Kind_Metallic_TT",
+      "Text": "具有金属度贴图。"
+    },
+    {
+      "Key": "MAT_Kind_Emissive",
+      "Text": "发射性"
+    },
+    {
+      "Key": "MAT_Kind_Emissive_TT",
+      "Text": "发出光线：发射或发光着色器（旧游戏中用_em表示），发射贴图或发射参数。"
+    },
+    {
+      "Key": "MAT_Kind_Scrolling",
+      "Text": "滚动"
+    },
+    {
+      "Key": "MAT_Kind_Scrolling_TT",
+      "Text": "移动其贴图：使用滚动着色器，或滚动参数不为零。"
+    },
+    {
+      "Key": "MAT_Kind_Transparent",
+      "Text": "透明"
+    },
+    {
+      "Key": "MAT_Kind_Transparent_TT",
+      "Text": "与背后的内容融合：混合模式（如混合、添加、减去等），或 alpha 或半透明着色器。"
+    },
+    {
+      "Key": "MAT_Kind_Cutout",
+      "Text": "阿尔法剪裁"
+    },
+    {
+      "Key": "MAT_Kind_Cutout_TT",
+      "Text": "通过透明度剪切孔洞：使用 TexEdge 混合模式，或边缘着色器（_e、_Edge）。"
+    },
+    {
+      "Key": "MAT_Kind_Layered",
+      "Text": "分层"
+    },
+    {
+      "Key": "MAT_Kind_Layered_TT",
+      "Text": "混合了多个纹理层：[Mb2]、[Multiple]、[DetailBlend]、_2m或_m，或者超过一个的反照率。"
+    },
+    {
+      "Key": "MAT_Kind_Overlay",
+      "Text": "叠加/细节"
+    },
+    {
+      "Key": "MAT_Kind_Overlay_TT",
+      "Text": "在顶部添加叠加或细节贴图：[Ov_N]、[Ov_AN] 或细节贴图。"
+    },
+    {
+      "Key": "MAT_Kind_Unlit",
+      "Text": "未点亮"
+    },
+    {
+      "Key": "MAT_Kind_Unlit_TT",
+      "Text": "该场景未照明：无光照着色器。"
+    },
+    {
+      "Key": "MAT_Kind_FurHair",
+      "Text": "毛皮/毛发"
+    },
+    {
+      "Key": "MAT_Kind_FurHair_TT",
+      "Text": "皮毛和头发着色器。"
+    },
+    {
+      "Key": "MAT_Kind_Water",
+      "Text": "水"
+    },
+    {
+      "Key": "MAT_Kind_Water_TT",
+      "Text": "水和海洋着色器，或水混合模式。"
+    },
+    {
+      "Key": "MAT_Kind_Snow",
+      "Text": "雪"
+    },
+    {
+      "Key": "MAT_Kind_Snow_TT",
+      "Text": "雪着色器。"
+    }
+  ]
+}

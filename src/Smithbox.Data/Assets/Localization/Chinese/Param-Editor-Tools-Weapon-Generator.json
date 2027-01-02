@@ -1,0 +1,452 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_WeaponGenerator_Header",
+      "Text": "武器生成器"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Hint",
+      "Text": "生成注入集：选择基础武器行，每个启用的注入会在基础ID加上其偏移量后添加一行，该偏移量是从基础武器复制并应用了注入规则后的结果。使用“项目学习”来从项目现有的注入武器中构建这些注入集。设置会随项目一起保存。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Header_Target",
+      "Text": "目标参数"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Header_Target_TT",
+      "Text": "用于选择基础行并将新行添加到其中的参数。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Param_TT",
+      "Text": "用于生成行的参数。通常为EquipParamWeapon。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Param_Missing",
+      "Text": "该项目没有{0}参数。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Filter_Hint",
+      "Text": "筛选..."
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Header_Options",
+      "Text": "选项"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Header_Options_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Id_Block",
+      "Text": "ID 块"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Id_Block_TT",
+      "Text": "一种武器行使用的ID范围（其强化和升级行）：在《艾尔登法环》和《黑暗之魂3》中为10000，在《黑暗之魂》中为1000。只有ID是此数的倍数时，选定的行才会被用作基础，因此已经强化的行不会再被强化。项目组从数据中得出这一结论。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Upgrade_Rows",
+      "Text": "包含升级行"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Upgrade_Rows_TT",
+      "Text": "还以相同规则生成基础 +1 至 +99 的所有现有行（如《黑暗之魂》中的逐级强化行）。在没有此类行的游戏中无效。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Existing",
+      "Text": "现有行"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Existing_TT",
+      "Text": "当已有新ID的行时该怎么办。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Existing_Skip",
+      "Text": "跳过"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Existing_Overwrite",
+      "Text": "覆盖"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Generate_Fmg",
+      "Text": "生成文本条目"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Generate_Fmg_TT",
+      "Text": "为原始文本语言中的新行添加FMG条目：来自注入的FMG标题模板的标题，位于包含源标题的FMG中。只有当其源标题存在时，一行才会包含文本。在文本编辑器中撤销文本，单独处理这些行。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Generate_Fmg_Unavailable_TT",
+      "Text": "该项目未加载文本编辑器。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Copy_Slots",
+      "Text": "复制摘要和描述"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Copy_Slots_TT",
+      "Text": "将来源文本条目组中的其他条目（概要、描述等）复制到新 ID。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Overwrite_Fmg",
+      "Text": "覆盖现有文本"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Overwrite_Fmg_TT",
+      "Text": "为新的ID替换现有条目的文本。关闭此选项时，现有条目保持不变。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Header_Infusions",
+      "Text": "注入"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Header_Infusions_TT",
+      "Text": "每种质变都会基于每个基础行生成一个新行，并有其 ID 偏移、名称模板和规则。没有规则的字段从基础行复制。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Learn",
+      "Text": "从项目中学习"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Learn_TT",
+      "Text": "根据项目中现有的注入行构建注入效果：在足够数量的武器上找到的每个ID偏移都对应一个注入行。当大多数注入行的值相同时，设置一个设置规则；当大多数行相差相同数量时，设置一个添加规则；或者当某种武器类型的注入行明显更适合时，根据“组字段”设置相应的值，就像“寒冷”、“中毒”和“血”的状态效果那样。只有当设置某个规则能明显增加行数而不是保持字段不变时，才会保留该规则。名称模板是从行名称和标题中学习的。伤害和缩放效果只有在“学习伤害和缩放规则”开启时才会被学习。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Learn_Confirm",
+      "Text": "学习取代了当前的{0}注入内容。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Learn_Replace",
+      "Text": "替换"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Learn_Replace_TT",
+      "Text": "用学习到的质变替换当前质变。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Learn_None",
+      "Text": "在{0}中未找到注入的行。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Learn_Result",
+      "Text": "从武器{1}（ID块{2}）中学习了{0}种注入方式，共有{3}条规则。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Learn_Ignored",
+      "Text": "在太少件武器上找到偏移量，因此未将其纳入融合效果：{0}"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Add_Infusion",
+      "Text": "添加质变"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Add_Infusion_TT",
+      "Text": "添加一个空的注入。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_New_Infusion",
+      "Text": "新注入"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Clear_Infusions",
+      "Text": "清除灌注"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Clear_Infusions_TT",
+      "Text": "移除所有质变。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_No_Infusions",
+      "Text": "没有注入。从项目中学习它们，或者手动添加。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Infusion_Label",
+      "Text": "{0} (+{1}) - {2} 规则"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Infusion_Enabled_TT",
+      "Text": "生成此注入。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Infusion_Remove_TT",
+      "Text": "移除此质变。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Move_Up_TT",
+      "Text": "向上移动。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Move_Down_TT",
+      "Text": "向下移动。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Infusion_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Infusion_Name_TT",
+      "Text": "该注入的名称，由{infusion}在模板中使用。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Infusion_Offset",
+      "Text": "ID 偏移"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Infusion_Offset_TT",
+      "Text": "将添加到基础行的ID（以及每个升级行的ID），以获取新行的ID。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Infusion_Row_Name",
+      "Text": "行名称"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Infusion_Fmg_Title",
+      "Text": "FMG 标题"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Infusion_Template_TT",
+      "Text": "{name} 是来源的名称（其行名或标题文本），{infusion} 是赋予属性的名称。例如“{infusion} {name}”或“{name} [{infusion}]”。没有名称的来源会得到空名称。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Rules",
+      "Text": "规则"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Rules_TT",
+      "Text": "每条规则都读取基础行的数值，因此它们的顺序无关紧要。加法和乘法操作会使值为-1（无参考）保持不变。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_No_Rules",
+      "Text": "没有规则：这些行是带有新ID的基础行的副本。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Rule_Enabled_TT",
+      "Text": "应用此规则。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Rule_Field_None",
+      "Text": "<字段>"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Rule_Field_TT",
+      "Text": "规则更改的字段。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Rule_Field_Unknown_TT",
+      "Text": "该参数没有名为{0}的字段，因此此规则被跳过。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Rule_Op_TT",
+      "Text": "设置：该字段变为该值。添加：该值被加到基础值上。乘法：基础值被该值乘以。从比例计算：基础值的源字段之和（通过齿轮按钮设置）被该值乘以，例如物理伤害产生的火焰伤害。整数字段会被四舍五入。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Rule_Value_TT",
+      "Text": "一个数字（小数使用 .）。文本字段仅支持“设置”。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Rule_Remove_TT",
+      "Text": "移除此规则。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Add_Rule",
+      "Text": "添加规则"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Add_Rule_TT",
+      "Text": "为这种注入添加一条规则。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Op_Set",
+      "Text": "设置"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Op_Add",
+      "Text": "添加"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Op_Multiply",
+      "Text": "乘以"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Rule_Error",
+      "Text": "[参数编辑器] 武器生成器规则未应用（{1}行）：{0}"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Header_Generate",
+      "Text": "生成"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Header_Generate_TT",
+      "Text": "选择目标参数中的基础武器行，然后生成。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Select_Param",
+      "Text": "打开 {0} 并选择基础武器行。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Select_Rows",
+      "Text": "选择基础武器行。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Plan",
+      "Text": "为{1}种基础武器和{2}种融合武器新增了{0}行。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Plan_Skip",
+      "Text": "已有{0}行，将被跳过。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Plan_Overwrite",
+      "Text": "将覆盖 {0} 个现有行。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Plan_Not_Base",
+      "Text": "{0} 行被选中并非基础武器（它们的 ID 不是 {1} 的倍数），因此被排除在外。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Generate",
+      "Text": "生成"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Generate_TT",
+      "Text": "添加行（撤销一步），如果该选项可用，则添加文本条目（在文本编辑器中撤销一步）。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Clear_Result",
+      "Text": "清除结果"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Result_Nothing",
+      "Text": "没有可生成的内容。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Result_Refused",
+      "Text": "由于正在运行保存操作，这些行未被添加。保存完成后再尝试。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Result_Rows",
+      "Text": "添加了{0}行并覆盖了{1}，用于{2}种基础武器。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Result_Text",
+      "Text": "添加了 {0} 个文本条目并修改了 {1}。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Result_Text_Unavailable",
+      "Text": "未添加文本条目：该参数在主文本语言中没有标题 FMG。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Result_Rule_Errors",
+      "Text": "{0} 条规则应用失败。请查看日志。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Learn_Stats",
+      "Text": "学习伤害和缩放规则"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Learn_Stats_TT",
+      "Text": "同时尝试了解各武器统计字段的规则：固定值、基础自身值乘以因子、另一个统计字段（或字段统计组的总和）乘以因子，以及每种武器类型对应的每个因子。如果某个规则能够再现足够多的现有行，则保留该规则，并且每个规则都会显示其匹配程度。预期的是近似值，而非精确值。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Stat_Fields",
+      "Text": "属性字段"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Stat_Fields_TT",
+      "Text": "需要学习统计规则的字段，用逗号分隔。* 匹配任何文本，前导的 ! 会排除这些匹配项。相同输入形式的字段构成一个可以求和的组（例如所有缩放统计）。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Group_Fields",
+      "Text": "按字段分组"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Group_Fields_TT",
+      "Text": "用于定义规则中每组可单独取值的字段（例如武器类型），用逗号分隔。适用于所有规则（例如状态效果，取决于武器大小），以及当该选项启用时适用于伤害和缩放规则。没有该参数的字段将被忽略。只有当分组规则明显优于未分组规则时，才会保留该规则。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Op_Scale_From",
+      "Text": "按比例取源"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Field_None",
+      "Text": "无"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Rule_Value_Grouped_TT",
+      "Text": "那些组不在规则组值中列出的基础行的值（通过齿轮按钮设置）。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Rule_Details_TT",
+      "Text": "显示规则的源字段（缩放来源）及其每组的值。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Rule_Sources",
+      "Text": "来源字段"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Rule_Sources_TT",
+      "Text": "要相加并乘以该值的基础行字段，以 + 分隔。例如 \"attackBasePhysics\" 或 \"correctStrength + correctAgility\"。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Rule_Group",
+      "Text": "按组划分"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Rule_Group_TT",
+      "Text": "可选：一个基础行字段，其值从以下列表中选择规则的值（例如，每种武器类型的一个值）。未列出组的行使用规则自身的默认值。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Group_Key_TT",
+      "Text": "此条目适用于基础行的{0}值。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Group_Value_TT",
+      "Text": "此组中基础行的规则值。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Group_Remove_TT",
+      "Text": "移除此组值。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Add_Group",
+      "Text": "添加组值"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Add_Group_TT",
+      "Text": "为一组添加值。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Rule_Round",
+      "Text": "四舍五入为整数"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Rule_Round_TT",
+      "Text": "将结果四舍五入到最接近的整数，对于包含整数的小数字段，例如缩放属性。整数字段总是会被四舍五入。了解当字段现有的注入值为整数时如何启用此功能。"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Summary_Round",
+      "Text": "四舍五入"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Summary_From",
+      "Text": "来自 {0}"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Summary_Group",
+      "Text": "按 {0}（{1} 个值）"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Summary_Fit",
+      "Text": "符合 {0}%"
+    },
+    {
+      "Key": "PARAM_WeaponGenerator_Summary_Fit_TT",
+      "Text": "当了解到时，该规则复制了项目现有注入行的比例（在1%以内或1%）。在编辑规则时不会更新。"
+    }
+  ]
+}

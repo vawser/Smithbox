@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ATK_PARAM_PARTSDMGTYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "攻击参数部位伤害类型"
     }
   ],
   "Options": [
@@ -12,7 +16,11 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Part Hits Only"
+          "Text": "Arrows"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅部件命中"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "All attacks"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "所有攻击"
         }
       ]
     }

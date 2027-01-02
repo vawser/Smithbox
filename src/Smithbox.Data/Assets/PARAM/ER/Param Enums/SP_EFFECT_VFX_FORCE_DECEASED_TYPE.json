@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "SP_EFFECT_VFX_FORCE_DECEASED_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "特殊效果特效强制死亡类型"
     }
   ],
   "Options": [
@@ -12,7 +16,11 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "No Change"
+          "Text": "Type 0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无变化"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Type 1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型1"
         }
       ]
     }

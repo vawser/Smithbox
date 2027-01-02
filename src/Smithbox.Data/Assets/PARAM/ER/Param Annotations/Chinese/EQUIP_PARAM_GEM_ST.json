@@ -1,0 +1,553 @@
+{
+  "Param": "EQUIP_PARAM_GEM_ST",
+  "Type": "EQUIP_PARAM_GEM_ST",
+  "Name": "EQUIP_PARAM_GEM_ST",
+  "Description": "定义了《战灰》：每种武器适合哪种武器类型和亲和性，以及它提供的技能。当武器的《战灰类型》为1或2时，该武器适合《战灰》；这一行允许武器的类型、允许的亲和性（仅限禁用亲和性的标准武器）、武器的升级行允许此《战灰等级》，并且当“禁用投掷武器”设置为1时，该武器不是投掷武器。一旦安装，其技能将取代武器本身的技能，并添加其被动和攻击时的SpEffects。独特的技能设置在武器上，而不是这里。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "网络测试版本的开发标志。原版游戏不会读取。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "iconId",
+      "Name": "图标ID",
+      "Description": "菜单图标ID。"
+    },
+    {
+      "Field": "rank",
+      "Name": "战灰等级",
+      "Description": "战灰仅适用于那些升级行（ReinforceParamWeapon）中的战灰等级最大值至少达到此值的武器。原版：始终为0。"
+    },
+    {
+      "Field": "sortGroupId",
+      "Name": "排序组ID",
+      "Description": "排序组：按物品类型排序时，具有相同组的物品会列在一起。255：无。"
+    },
+    {
+      "Field": "spEffectId0",
+      "Name": "被动 SpEffect ID [0]",
+      "Description": "当带有此战灰的武器处于当前启用的右手或左手栏位时，与武器自身的被动 SpEffect 一起施加的 SpEffect。−1：无。原版：仅在未使用的测试行上设置。"
+    },
+    {
+      "Field": "spEffectId1",
+      "Name": "被动 SpEffect ID [1]",
+      "Description": "第二个被动效果，应用方式如同被动效果ID [0]。-1：无。"
+    },
+    {
+      "Field": "spEffectId2",
+      "Name": "被动 SpEffect ID [2]",
+      "Description": "第三个被动 SpEffect，施加方式与“被动 SpEffect ID [0]”相同。−1：无。"
+    },
+    {
+      "Field": "itemGetTutorialFlagId",
+      "Name": "道具获得教程标志ID",
+      "Description": "当物品获得时，事件标志设置为开启，用于触发教程。0或−1：无。原版：战灰上的710600。"
+    },
+    {
+      "Field": "swordArtsParamId",
+      "Name": "技能ID",
+      "Description": "这个“战灰”赋予的技能（SwordArtsParam）。当装备时，它会替代武器本身的技能。−1：无技能。"
+    },
+    {
+      "Field": "mountValue",
+      "Name": "应用消耗",
+      "Description": "游戏中似乎未使用。原版：始终为 0。"
+    },
+    {
+      "Field": "sellValue",
+      "Name": "出售价值",
+      "Description": "出售《战灰》获得的卢恩。原版：可玩版《战灰》为300。"
+    },
+    {
+      "Field": "saleValue",
+      "Name": "商店价格",
+      "Description": "默认商店价格：当某商店行自身的价格为负数时，将使用此值代替（仍然按该行价格乘数进行缩放和偏移）。-1还会使一个商店菜单检查拒绝该物品。原版：0。"
+    },
+    {
+      "Field": "sortId",
+      "Name": "排序ID",
+      "Description": "排序组内的物品栏排序顺序。"
+    },
+    {
+      "Field": "compTrophySedId",
+      "Name": "完成成就 ID",
+      "Description": "游戏中似乎未使用。原版：始终为 −1。"
+    },
+    {
+      "Field": "trophySeqId",
+      "Name": "战绩序列ID",
+      "Description": "游戏中似乎未使用。原版：始终为 −1。"
+    },
+    {
+      "Field": "configurableWepAttr00",
+      "Name": "质变：标准",
+      "Description": "《战灰》可以赋予标准亲和力（亲和力0：武器的基础行）。"
+    },
+    {
+      "Field": "configurableWepAttr01",
+      "Name": "质变：厚重",
+      "Description": "《战灰》可以赋予重型武器属性（属性1：武器行+100）。在菜单中，除非这是该行的默认属性，否则也必须解锁该属性。"
+    },
+    {
+      "Field": "configurableWepAttr02",
+      "Name": "质变：锋利",
+      "Description": "《战灰》可以赋予敏锐亲和力（亲和力2：武器行+200）。在菜单中，除非这是该行的默认亲和力，否则也必须解锁该亲和力。"
+    },
+    {
+      "Field": "configurableWepAttr03",
+      "Name": "质变：优质",
+      "Description": "此战灰可赋予优质质变（质变 3：武器行 + 300）。在菜单中，该质变还必须已解锁，除非它是此行的默认质变。"
+    },
+    {
+      "Field": "configurableWepAttr04",
+      "Name": "质变：火焰",
+      "Description": "《战灰》可以赋予火属性（属性4：武器行+400）。在菜单中，除非这是该行的默认属性，否则必须解锁该属性。"
+    },
+    {
+      "Field": "configurableWepAttr05",
+      "Name": "质变：火焰艺术",
+      "Description": "《战灰》可以赋予火焰艺术亲和力（亲和力5：武器行+500）。在菜单中，除非这是该行的默认亲和力，否则必须解锁该亲和力。"
+    },
+    {
+      "Field": "configurableWepAttr06",
+      "Name": "质变：雷电",
+      "Description": "《战灰》可以赋予雷属性（属性值6：武器行+600）。在菜单中，除非这是该行的默认属性，否则必须解锁该属性。"
+    },
+    {
+      "Field": "configurableWepAttr07",
+      "Name": "质变：神圣",
+      "Description": "此战灰可赋予神圣质变（质变 7：武器行 + 700）。在菜单中，该质变还必须已解锁，除非它是此行的默认质变。"
+    },
+    {
+      "Field": "configurableWepAttr08",
+      "Name": "质变：魔力",
+      "Description": "《战灰》可以赋予魔法亲和力（亲和力8：武器行+800）。在菜单中，除非这是该行的默认亲和力，否则也必须解锁该亲和力。"
+    },
+    {
+      "Field": "configurableWepAttr09",
+      "Name": "质变：寒冷",
+      "Description": "《战灰》可以赋予“寒冷属性”（属性9：武器行+900）。在菜单中，除非这是该行的默认属性，否则必须解锁该属性。"
+    },
+    {
+      "Field": "configurableWepAttr10",
+      "Name": "质变：中毒",
+      "Description": "《战灰》可以赋予中毒亲和力（亲和力10：武器行+1000）。在菜单中，除非这是该行的默认亲和力，否则也必须解锁该亲和力。"
+    },
+    {
+      "Field": "configurableWepAttr11",
+      "Name": "质变：出血",
+      "Description": "此战灰可赋予血质变（质变 11：武器行 + 1100）。在菜单中，该质变还必须已解锁，除非它是此行的默认质变。"
+    },
+    {
+      "Field": "configurableWepAttr12",
+      "Name": "质变：神秘",
+      "Description": "《战灰》可以赋予神秘亲和力（亲和力12：武器行+1200）。在菜单中，除非这是该行的默认亲和力，否则必须解锁该亲和力。"
+    },
+    {
+      "Field": "configurableWepAttr13",
+      "Name": "亲和力：13",
+      "Description": "《战灰》可以给予13的亲和力（武器行+1300）。原版没有13的武器行，也从未设置过这个数值。"
+    },
+    {
+      "Field": "configurableWepAttr14",
+      "Name": "质变：14",
+      "Description": "《战灰》可以给予14点亲和力（武器行+1400）。原版没有14点亲和力的武器行，也从未设置此属性。"
+    },
+    {
+      "Field": "configurableWepAttr15",
+      "Name": "亲和力：15",
+      "Description": "《战灰》可以给予15的亲和力（武器行+1500）。原版没有15的亲和力武器行，也从未设置过这个数值。"
+    },
+    {
+      "Field": "rarity",
+      "Name": "稀有度",
+      "Description": "道具稀有度，显示在菜单和获得道具时的弹出窗口中。"
+    },
+    {
+      "Field": "configurableWepAttr16",
+      "Name": "亲和力：16",
+      "Description": "《战灰》可以给予16的亲和力（武器行+1600）。原版没有16的武器行，也从未设置过这个数值。"
+    },
+    {
+      "Field": "configurableWepAttr17",
+      "Name": "亲和力：17",
+      "Description": "此战灰可赋予质变 17（武器行 + 1700）。原版没有质变 17 的武器行，也从未设置此值。"
+    },
+    {
+      "Field": "configurableWepAttr18",
+      "Name": "亲和力：18",
+      "Description": "《战灰》可以给予18的亲和力（武器行+1800）。原版没有18的武器行，也从未设置过这个数值。"
+    },
+    {
+      "Field": "configurableWepAttr19",
+      "Name": "亲和力：19",
+      "Description": "此战灰可赋予质变 19（武器行 + 1900）。原版没有质变 19 的武器行，也从未设置此值。"
+    },
+    {
+      "Field": "configurableWepAttr20",
+      "Name": "亲和力：20",
+      "Description": "《战灰》可以给予20的亲和力（武器行+2000）。原版没有20的亲和力武器行，也从未设置过这个数值。"
+    },
+    {
+      "Field": "configurableWepAttr21",
+      "Name": "亲和力：21",
+      "Description": "此战灰可赋予质变 21（武器行 + 2100）。原版没有质变 21 的武器行，也从未设置此值。"
+    },
+    {
+      "Field": "configurableWepAttr22",
+      "Name": "亲和力：22",
+      "Description": "《战灰》可以给予22的亲和力（武器行+2200）。原版没有22的武器行，也从未设置过这个数值。"
+    },
+    {
+      "Field": "configurableWepAttr23",
+      "Name": "亲和力：23",
+      "Description": "此战灰可赋予质变 23（武器行 + 2300）。原版没有质变 23 的武器行，也从未设置此值。"
+    },
+    {
+      "Field": "isDiscard",
+      "Name": "可丢弃",
+      "Description": "该物品可以从库存中丢弃。"
+    },
+    {
+      "Field": "isDrop",
+      "Name": "可以丢弃",
+      "Description": "道具可掉落在地上。原版：可供玩家使用的战灰均开启。"
+    },
+    {
+      "Field": "isDeposit",
+      "Name": "可存入收纳箱",
+      "Description": "道具可存入收纳箱。"
+    },
+    {
+      "Field": "disableMultiDropShare",
+      "Name": "无法为他人丢弃",
+      "Description": "掉落的副本无法在多人游戏中与其他玩家共享。原版：始终关闭。"
+    },
+    {
+      "Field": "showDialogCondType",
+      "Name": "获得对话框条件",
+      "Description": "控制获取物品时显示的弹出窗口。原版：始终为2。"
+    },
+    {
+      "Field": "showLogCondType",
+      "Name": "显示在获得日志中",
+      "Description": "获得道具时，该道具会显示在道具获得日志中。原版：始终开启。"
+    },
+    {
+      "Field": "isDisableGet",
+      "Name": "无法获得",
+      "Description": "该物品无法获得，已持有的副本会被库存检查移除。原版：始终为0。"
+    },
+    {
+      "Field": "defaultWepAttr",
+      "Name": "默认亲和力",
+      "Description": "战灰初始具有并在菜单中显示的质变。该质变始终允许使用，即使对应的质变标志关闭，或（在菜单中）该质变尚未解锁。数值与质变标志一致：0 普通，1 厚重 … 12 神秘。"
+    },
+    {
+      "Field": "pad2_old",
+      "Name": "",
+      "Description": "填充（旧版 regulation 布局）。"
+    },
+    {
+      "Field": "disableMount_ThrowingWep",
+      "Name": "禁用投掷武器",
+      "Description": "“战灰”无法适配标记为“正在投掷武器”的武器，无论其武器类型如何。原版：设置为13个战灰（主要是法术类及增益技能）。"
+    },
+    {
+      "Field": "pad3",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "canMountWep_Dagger",
+      "Name": "可用：匕首",
+      "Description": "适合匕首（武器类型1）。"
+    },
+    {
+      "Field": "canMountWep_SwordNormal",
+      "Name": "可用：直剑",
+      "Description": "适用于直剑（武器类型3）。"
+    },
+    {
+      "Field": "canMountWep_SwordLarge",
+      "Name": "可用：大剑",
+      "Description": "适用于大剑（武器类型 5）。"
+    },
+    {
+      "Field": "canMountWep_SwordGigantic",
+      "Name": "可用：特大剑",
+      "Description": "适用于巨型剑（武器类型7）。"
+    },
+    {
+      "Field": "canMountWep_SaberNormal",
+      "Name": "可用：曲剑",
+      "Description": "适用于弯曲剑（武器类型9）。"
+    },
+    {
+      "Field": "canMountWep_SaberLarge",
+      "Name": "可用：大曲剑",
+      "Description": "适用于弯曲的大剑（武器类型11）。"
+    },
+    {
+      "Field": "canMountWep_katana",
+      "Name": "可用：刀",
+      "Description": "适用于刀（武器类型 13）。"
+    },
+    {
+      "Field": "canMountWep_SwordDoubleEdge",
+      "Name": "可用：双刃剑",
+      "Description": "适用于双刃剑（武器类型14）。"
+    },
+    {
+      "Field": "canMountWep_SwordPierce",
+      "Name": "可用：刺剑",
+      "Description": "适用于刺击剑（武器类型15）。"
+    },
+    {
+      "Field": "canMountWep_RapierHeavy",
+      "Name": "可用：重刺剑",
+      "Description": "适用于重型推剑武器（武器类型16）。"
+    },
+    {
+      "Field": "canMountWep_AxeNormal",
+      "Name": "可用：斧",
+      "Description": "适用于斧（武器类型 17）。"
+    },
+    {
+      "Field": "canMountWep_AxeLarge",
+      "Name": "可用：大斧",
+      "Description": "适用于大型武器（武器类型19）。"
+    },
+    {
+      "Field": "canMountWep_HammerNormal",
+      "Name": "可用：锤",
+      "Description": "适合锤子（武器类型21）。"
+    },
+    {
+      "Field": "canMountWep_HammerLarge",
+      "Name": "可用：大锤",
+      "Description": "适合大型锤子（武器类型23）。"
+    },
+    {
+      "Field": "canMountWep_Flail",
+      "Name": "可用：连枷",
+      "Description": "适用于连枷（武器类型 24）。"
+    },
+    {
+      "Field": "canMountWep_SpearNormal",
+      "Name": "可用：矛",
+      "Description": "适合长矛（武器类型25）。"
+    },
+    {
+      "Field": "canMountWep_SpearLarge",
+      "Name": "可用：大矛",
+      "Description": "适用于武器类型27。原版：从未设置。"
+    },
+    {
+      "Field": "canMountWep_SpearHeavy",
+      "Name": "可用：重矛",
+      "Description": "适合大矛（武器类型28）。"
+    },
+    {
+      "Field": "canMountWep_SpearAxe",
+      "Name": "可用：戟",
+      "Description": "适用于戟（武器类型 29）。"
+    },
+    {
+      "Field": "canMountWep_Sickle",
+      "Name": "可用：镰刀",
+      "Description": "适用于收割者（武器类型31）。"
+    },
+    {
+      "Field": "canMountWep_Knuckle",
+      "Name": "可用：拳",
+      "Description": "适合拳套（武器类型35）。"
+    },
+    {
+      "Field": "canMountWep_Claw",
+      "Name": "可用：爪",
+      "Description": "适合爪子（武器类型37）。"
+    },
+    {
+      "Field": "canMountWep_Whip",
+      "Name": "可用：鞭",
+      "Description": "适用于鞭（武器类型 39）。"
+    },
+    {
+      "Field": "canMountWep_AxhammerLarge",
+      "Name": "可用：特大武器",
+      "Description": "适用于特大武器（武器类型 41）。"
+    },
+    {
+      "Field": "canMountWep_BowSmall",
+      "Name": "可用：轻弓",
+      "Description": "适用于光弓（武器类型50）。"
+    },
+    {
+      "Field": "canMountWep_BowNormal",
+      "Name": "可用：弓",
+      "Description": "适用于弓（武器类型51）。"
+    },
+    {
+      "Field": "canMountWep_BowLarge",
+      "Name": "可用：大弓",
+      "Description": "适用于大弓（武器类型 53）。"
+    },
+    {
+      "Field": "canMountWep_ClossBow",
+      "Name": "可用：弩",
+      "Description": "适用于弩（武器类型55）。"
+    },
+    {
+      "Field": "canMountWep_Ballista",
+      "Name": "可用：弩炮",
+      "Description": "适用于巴拉西斯特武器（武器类型56）。"
+    },
+    {
+      "Field": "canMountWep_Staff",
+      "Name": "可用：杖",
+      "Description": "适用于闪光石法杖（武器类型57）。"
+    },
+    {
+      "Field": "canMountWep_Sorcery",
+      "Name": "可用：未使用触媒",
+      "Description": "适用于武器类型 59（原版没有此类武器）。"
+    },
+    {
+      "Field": "canMountWep_Talisman",
+      "Name": "可用：圣印记",
+      "Description": "适用于神圣印章（武器类型61）。"
+    },
+    {
+      "Field": "canMountWep_ShieldSmall",
+      "Name": "可用：小盾",
+      "Description": "适用于小型护盾（武器类型65）。"
+    },
+    {
+      "Field": "canMountWep_ShieldNormal",
+      "Name": "可用：中盾",
+      "Description": "适用于中型护盾（武器类型67）。"
+    },
+    {
+      "Field": "canMountWep_ShieldLarge",
+      "Name": "可用：大盾",
+      "Description": "适用于大盾（武器类型 69）。"
+    },
+    {
+      "Field": "canMountWep_Torch",
+      "Name": "可用：火把",
+      "Description": "适用于火炬（武器类型87）。"
+    },
+    {
+      "Field": "reserved_canMountWep",
+      "Name": "",
+      "Description": "填充（旧版规则布局；这些位现在存储手对手投掷武器标志）。"
+    },
+    {
+      "Field": "canMountWep_HandToHand",
+      "Name": "可用：手甲",
+      "Description": "适用于近身战斗（武器类型88）。"
+    },
+    {
+      "Field": "canMountWep_PerfumeBottle",
+      "Name": "可用：香水瓶",
+      "Description": "适用于调香瓶（武器类型 89）。"
+    },
+    {
+      "Field": "canMountWep_ThrustingShield",
+      "Name": "可用：刺盾",
+      "Description": "适用于推进护盾（武器类型90）。"
+    },
+    {
+      "Field": "canMountWep_ThrowingWeapon",
+      "Name": "可用：投掷武器",
+      "Description": "适用于投掷刀剑（武器类型91）。与“禁止投掷武器”分开，后者检查武器是否处于投掷武器状态。"
+    },
+    {
+      "Field": "reserved2_canMountWep_old",
+      "Name": "",
+      "Description": "填充（旧版 regulation 布局）。"
+    },
+    {
+      "Field": "canMountWep_ReverseHandSword",
+      "Name": "可用：反手剑",
+      "Description": "适用于反手剑（武器类型 92）。"
+    },
+    {
+      "Field": "canMountWep_LightGreatsword",
+      "Name": "可用：轻大剑",
+      "Description": "适用于光剑（武器类型93）。"
+    },
+    {
+      "Field": "canMountWep_GreatKatana",
+      "Name": "可用：大太刀",
+      "Description": "适合大太刀（武器类型94）。"
+    },
+    {
+      "Field": "canMountWep_BeastClaw",
+      "Name": "可用：兽爪",
+      "Description": "适合野兽爪（武器类型95）。"
+    },
+    {
+      "Field": "reserved_canMountWep_0x3d_4",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "reserved2_canMountWep",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "spEffectMsgId0",
+      "Name": "效果文本ID [0]",
+      "Description": "“战灰”状态中显示的效果线。−1：无。"
+    },
+    {
+      "Field": "spEffectMsgId1",
+      "Name": "效果文本 ID [1]",
+      "Description": "“战灰”状态中显示的第二个效果线。−1：无。"
+    },
+    {
+      "Field": "spEffectId_forAtk0",
+      "Name": "击中时SpEffect ID [0]",
+      "Description": "该武器在击中玩家攻击的目标时，会应用此“艾尔登法环”灰烬效果，同时还会应用武器自身的击中效果。−1：无。原版：仅设置在未使用的测试行上。"
+    },
+    {
+      "Field": "spEffectId_forAtk1",
+      "Name": "命中时 SpEffect ID [1]",
+      "Description": "第二次命中时生效的SpEffect，应用方式如同On-Hit SpEffect ID [0]。-1：无。"
+    },
+    {
+      "Field": "spEffectId_forAtk2",
+      "Name": "击中时SpEffect ID [2]",
+      "Description": "第三次命中时生效的SpEffect，应用方式如同On-Hit SpEffect ID [0]。-1：无。"
+    },
+    {
+      "Field": "mountWepTextId",
+      "Name": "适用武器文本 ID",
+      "Description": "菜单文本（GR_MenuText）显示为准赛尔之灰的兼容武器类型。−1：菜单自行生成文本：当所有武器类型标志都被设置时，显示“所有武器”一行，否则显示允许的类型列表。"
+    },
+    {
+      "Field": "pad6",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

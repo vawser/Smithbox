@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "TONE_MAP_MODE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": ""
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "No Color Shift"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无颜色变化"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "No Color Shift"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无颜色变化"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "No Color Shift"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无颜色变化"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Enable Color Shift Parameter and Basic Contrast"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "启用颜色偏移参数和基本对比度"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Dark"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "黑暗"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Dark"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "黑暗"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Enable Color Shift Parameter"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "启用颜色偏移参数"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Enable Color Shift Parameter and Filmic Contrast"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "启用颜色偏移参数和胶片对比度"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Enable Color Shift Parameter, Reinhard Contrast and White Balance"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "启用颜色偏移参数、莱因哈德对比度和白平衡"
         }
       ]
     }

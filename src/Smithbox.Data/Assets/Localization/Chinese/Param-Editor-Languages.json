@@ -5,6 +5,10 @@
       "Text": "英文"
     },
     {
+      "Key": "PARAM_Language_English_MT",
+      "Text": "英文（机器翻译）"
+    },
+    {
       "Key": "PARAM_Language_French",
       "Text": "法文"
     },

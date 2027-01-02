@@ -1,0 +1,372 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_DeltaPatcher_Import_Modal_Name",
+      "Text": "增量导入"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Export_Modal_Name",
+      "Text": "增量导出"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Header_Patcher",
+      "Text": "补丁"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Tab_Import",
+      "Text": "导入"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Tab_Export",
+      "Text": "导出"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Import_Hint",
+      "Text": "导入参数差异文件。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Header_Import_Mode",
+      "Text": "导入模式"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Header_Import_Mode_TT",
+      "Text": "导入是如何处理的。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Header_Options",
+      "Text": "选项"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Header_Options_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Checkbox_Display_All",
+      "Text": "显示全部"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Checkbox_Display_All_TT",
+      "Text": "启用时，显示所有项目类型的增量条目。否则，仅显示当前项目类型的条目。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Checkbox_Include_Modified",
+      "Text": "包含修改的行"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Checkbox_Include_Modified_TT",
+      "Text": "启用后，将应用增量中标记为“已修改”的行：导入会按照增量中相同的行 ID 和索引修改主库中的对应行。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Checkbx_Include_Added",
+      "Text": "包含添加的行"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Checkbx_Include_Added_TT",
+      "Text": "启用后，delta 中标记为“added”的行将被应用：导入会将这些行添加到主银行中。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Checkbox_Include_Deleted",
+      "Text": "包含删除的行"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Checkbox_Include_Deleted_TT",
+      "Text": "启用后，delta 中标记为“已删除”的行将被应用：导入操作将从主数据库删除这些行。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Checkbox_Restrict_Modify",
+      "Text": "限制行修改"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Checkbox_Restrict_Modify_TT",
+      "Text": "启用时，只有那些尚未被修改的行才会被修改。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Checkbox_Restrict_Addition",
+      "Text": "限制行添加"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Checkbox_Restrict_Addition_TT",
+      "Text": "启用后，仅当主库中不存在该行 ID 时才添加行。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Checkbox_Allow_Overwrite",
+      "Text": "允许行覆盖"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Checkbox_Allow_Overwrite_TT",
+      "Text": "启用时，与现有行ID发生碰撞的行会覆盖该行，而不是与其一起插入。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Header_Actions",
+      "Text": "操作"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Header_Actions_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Action_Import_Delta",
+      "Text": "导入增量"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Action_Import_Delta_TT",
+      "Text": "导入所选条目。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Action_Refresh_List",
+      "Text": "刷新列表"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Action_Refresh_List_TT",
+      "Text": "刷新增量导入列表以包含新添加的增量。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Header_Entries",
+      "Text": "条目"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Header_Entries_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_General_Folder",
+      "Text": "常规"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_ImportContext_Header_Edit",
+      "Text": "编辑"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_ImportContext_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_ImportContext_Tag",
+      "Text": "标签"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_ImportContext_Action_Update",
+      "Text": "更新"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_ImportContext_Action_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_ImportContext_Action_Delete_TT",
+      "Text": "删除此增量文件。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Export_Hint",
+      "Text": "导出参数差异文件。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Header_Filename",
+      "Text": "文件名"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Header_Filename_TT",
+      "Text": "增量文件的名称。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Header_Tags",
+      "Text": "标签"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Header_Tags_TT",
+      "Text": "delta 文件的标签。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Filename_Input_Hint",
+      "Text": "输入导出文件的名称..."
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Tags_Input_Hint",
+      "Text": "输入导出文件的标签..."
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Header_Param_Type",
+      "Text": "参数选择类型"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Header_Param_Type_TT",
+      "Text": "哪些参数要导出。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Header_Selection_Type",
+      "Text": "行选择类型"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Header_Selection_Type_TT",
+      "Text": "要导出哪些行。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Checkbox_Ignore_Indexed",
+      "Text": "忽略索引参数"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Checkbox_Ignore_Indexed_TT",
+      "Text": "启用时，生成差异时忽略索引化的参数（其行依赖于行索引以及ID）。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Action_Export_Delta",
+      "Text": "导出增量"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Action_Export_Delta_TT",
+      "Text": "将参数增量导出到导出文件夹。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Action_Open_Delta_Folder",
+      "Text": "打开导出目录"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Action_Open_Delta_Folder_TT",
+      "Text": "打开存储了导出差异的文件夹。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Deserialize_Patch_FAIL",
+      "Text": "无法读取增量补丁：{0}"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Read_Patch_FAIL",
+      "Text": "无法读取增量补丁：{0}"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Find_Patch_FAIL",
+      "Text": "找不到增量补丁：{0}"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Write_Missing_Filename",
+      "Text": "无法为{0}写入增量补丁：文件名为空。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Write_Patch_FAIL",
+      "Text": "写入增量补丁失败：{0}"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Import_Preview_Modal",
+      "Text": "导入预览"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Export_Preview_Modal",
+      "Text": "导出预览"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Preview_Project_Type",
+      "Text": "项目类型：{0}"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Preview_Param_Version",
+      "Text": "参数版本：{0}"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Preview_Param_Change_Count",
+      "Text": "已更改参数：{0}"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Preview_Action_Enable_All",
+      "Text": "全部启用"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Preview_Action_Disable_All",
+      "Text": "全部禁用"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Preview_Row_State_Mixed",
+      "Text": "（混合）"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Preview_Row_State_Added",
+      "Text": "[已添加]"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Preview_Row_State_Modified",
+      "Text": "[已修改]"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Preview_Row_State_Deleted",
+      "Text": "[已删除]"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Preview_Row_State_Unknown",
+      "Text": "[未知]"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Preview_Row_Display_Name",
+      "Text": "{0} ID={1} ({2})"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Preview_Group_Display_Name",
+      "Text": "{0} 组 ID={1} ({2} 行)"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Preview_Group_Row_Display_Name",
+      "Text": "行 {0}（{1}）"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Preview_Group_Toggle_TT",
+      "Text": "整行表格组作为一个整体应用：要么所有行都替换具有相同ID的组，要么没有行进行替换。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Preview_Action_Import",
+      "Text": "导入"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Log_Import_PASS",
+      "Text": "导入了选定的参数差异补丁：{0}"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Preview_Action_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Preview_Export_Param_Toggle_TT",
+      "Text": "此元素是否包含在增量导出中。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Preview_Export_Row_Toggle_TT",
+      "Text": "此元素是否包含在增量导出中。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Preview_Export_Field_Toggle_TT",
+      "Text": "此元素是否包含在增量导出中。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Preview_Action_Export",
+      "Text": "导出"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Log_Export_PASS",
+      "Text": "已保存参数增量：{0}.json"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Importer_Finished_Import",
+      "Text": "已完成“{0}”参数差异导入。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Importer_Merge_Action_Name",
+      "Text": "导入合并的更改：{0}"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Importer_Failed_Import",
+      "Text": "“{0}”参数增量导入失败。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Phase_Processing",
+      "Text": "处理中"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Exporter_Filename_Empty",
+      "Text": "文件名称不能为空。"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Exporter_Overwrite_Patch",
+      "Text": "覆盖这个增量补丁文件吗？{0}"
+    },
+    {
+      "Key": "PARAM_DeltaPatcher_Exporter_Delta_Failed",
+      "Text": "增量构建失败"
+    }
+  ]
+}

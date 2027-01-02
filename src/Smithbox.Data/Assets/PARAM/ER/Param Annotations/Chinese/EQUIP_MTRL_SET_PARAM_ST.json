@@ -1,0 +1,148 @@
+{
+  "Param": "EQUIP_MTRL_SET_PARAM_ST",
+  "Type": "EQUIP_MTRL_SET_PARAM_ST",
+  "Name": "EQUIP_MTRL_SET_PARAM_ST",
+  "Description": "材料成本：最多包含六个项目的金额。用于武器升级（武器的强化材料集ID + 等级对应的强化参数武器偏移），商品升级如骨灰（装备商品升级材料集ID）以及商店或制作交易（商店布局参数所需材料ID）。一个插槽只有在其ID被设置，类别不为15且金额高于0时才有效。",
+  "Fields": [
+    {
+      "Field": "materialId01",
+      "Name": "材料ID [1]",
+      "Description": "材料1的物品ID，由材料类别设置表中的[1]确定。-1：插槽为空。"
+    },
+    {
+      "Field": "materialId02",
+      "Name": "材料ID [2]",
+      "Description": "材料2的物品ID，在按材料类别设置的表中。-1：插槽为空。"
+    },
+    {
+      "Field": "materialId03",
+      "Name": "材料ID [3]",
+      "Description": "材料3的物品ID，在按材料类别设置的表中。-1：插槽为空。"
+    },
+    {
+      "Field": "materialId04",
+      "Name": "材料ID [4]",
+      "Description": "材料4的物品ID，在按材料类别设置的表中。-1：插槽为空。"
+    },
+    {
+      "Field": "materialId05",
+      "Name": "材料ID [5]",
+      "Description": "材料5的物品ID，在按材料类别设置的表中。-1：插槽为空。"
+    },
+    {
+      "Field": "materialId06",
+      "Name": "材料ID [6]",
+      "Description": "材料6的物品ID，在按材料类别设置的表中。-1：插槽为空。"
+    },
+    {
+      "Field": "pad_id",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "itemNum01",
+      "Name": "材料数量 [1]",
+      "Description": "需要多少个材料1？0或以下：跳过该槽位。"
+    },
+    {
+      "Field": "itemNum02",
+      "Name": "材料数量 [2]",
+      "Description": "需要多少个材料2？0或更少：跳过该槽位。"
+    },
+    {
+      "Field": "itemNum03",
+      "Name": "材料数量 [3]",
+      "Description": "需要多少材料3？0或以下：跳过该槽位。"
+    },
+    {
+      "Field": "itemNum04",
+      "Name": "材料数量 [4]",
+      "Description": "需要多少材料4？0或以下：跳过该槽位。"
+    },
+    {
+      "Field": "itemNum05",
+      "Name": "材料数量 [5]",
+      "Description": "需要多少个材料5？0或更少：跳过该槽位。"
+    },
+    {
+      "Field": "itemNum06",
+      "Name": "材料数量 [6]",
+      "Description": "需要多少材料6？0或以下：跳过该槽位。"
+    },
+    {
+      "Field": "pad_num",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "materialCate01",
+      "Name": "材料类别 [1]",
+      "Description": "材料1的物品类型，即物品ID：0为武器，1为护甲，2为护符，4为商品，8为战灰。15：插槽为空。原版使用1和4。"
+    },
+    {
+      "Field": "materialCate02",
+      "Name": "材料类别 [2]",
+      "Description": "材料2的物品类型，即物品ID：0为武器，1为护甲，2为护符，4为商品，8为战灰。15：插槽为空。原版使用1和4。"
+    },
+    {
+      "Field": "materialCate03",
+      "Name": "材料类别 [3]",
+      "Description": "材料3的物品类型，即物品ID：0为武器，1为护甲，2为护符，4为商品，8为战灰。15：插槽为空。原版使用1和4。"
+    },
+    {
+      "Field": "materialCate04",
+      "Name": "材料类别 [4]",
+      "Description": "材料4的物品类型，即物品ID：0为武器，1为护甲，2为护符，4为商品，8为战灰。15：插槽为空。原版使用1和4。"
+    },
+    {
+      "Field": "materialCate05",
+      "Name": "材料类别 [5]",
+      "Description": "材料5的物品类型，即物品ID：0为武器，1为护甲，2为护符，4为商品，8为战灰。15：插槽为空。原版使用1和4。"
+    },
+    {
+      "Field": "materialCate06",
+      "Name": "材料类别 [6]",
+      "Description": "材料6的物品类型，即物品ID：0为武器，1为护甲，2为护符，4为商品，8为战灰。15：插槽为空。原版使用1和4。"
+    },
+    {
+      "Field": "pad_cate",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "isDisableDispNum01",
+      "Name": "禁用显示数字 [1]",
+      "Description": "游戏中似乎未使用。原版中的数量为0。"
+    },
+    {
+      "Field": "isDisableDispNum02",
+      "Name": "禁用显示数字 [2]",
+      "Description": "游戏中似乎未使用。原版中的数量为0。"
+    },
+    {
+      "Field": "isDisableDispNum03",
+      "Name": "禁用显示数字 [3]",
+      "Description": "游戏中似乎未使用。原版中的数量为0。"
+    },
+    {
+      "Field": "isDisableDispNum04",
+      "Name": "禁用显示数字 [4]",
+      "Description": "游戏中似乎未使用。原版中的数量为0。"
+    },
+    {
+      "Field": "isDisableDispNum05",
+      "Name": "禁用显示数字 [5]",
+      "Description": "游戏中似乎未使用。原版中的数量为0。"
+    },
+    {
+      "Field": "isDisableDispNum06",
+      "Name": "禁用显示数字 [6]",
+      "Description": "游戏中似乎未使用。原版中的数量为0。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

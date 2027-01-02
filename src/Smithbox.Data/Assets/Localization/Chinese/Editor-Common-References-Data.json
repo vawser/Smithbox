@@ -1,0 +1,13 @@
+{
+  "Entries": [
+    { "Key": "REF_DAT_Source_Icons", "Text": "图标" },
+    { "Key": "REF_DAT_Usage_Icon", "Text": "{0} 显示图标 {1}" },
+    { "Key": "REF_DAT_Usage_Icon_Hidden", "Text": "{0} 本应显示图标 {1}，但改而显示了另一个相同 ID 的图标" },
+    { "Key": "REF_DAT_Source_Cutscenes", "Text": "过场动画" },
+    { "Key": "REF_DAT_Usage_Cutscene", "Text": "过场动画 {0}" },
+    { "Key": "REF_DAT_Usage_Gparam_Own", "Text": "其自身的图形参数（库 0）" },
+    { "Key": "REF_DAT_Source_Models", "Text": "模型" },
+    { "Key": "REF_DAT_Usage_Model", "Text": "{0}：{1}" },
+    { "Key": "REF_DAT_Usage_Model_Stale", "Text": "“使用方”扫描结果可能已过时" }
+  ]
+}

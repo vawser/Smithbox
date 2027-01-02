@@ -1,0 +1,39 @@
+{
+  "ID": "Wet ParamEditor",
+  "Name": "潮潮潮潮潮潮潮湿效果",
+  "Description": "涵盖与潮潮潮潮潮潮潮湿效果相关的参数。",
+  "Fields": [
+    {
+      "ID": "Wet-OverrideAlbedo",
+      "Name": "覆盖阿尔bedo",
+      "Description": "当应用湿润效果时，覆盖基础表面颜色，模拟更暗或饱和的材料。",
+      "Type": "Vector4Field",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Wet-OverrideShininess",
+      "Name": "覆盖光泽度",
+      "Description": "覆盖表面光泽度，以模拟在潮湿表面上的增强镜面反射效果。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Wet-AlbedoRate",
+      "Name": "阿尔贝多比率",
+      "Description": "控制湿度随时间或暴露对表面反照率影响的强度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Wet-ShininessRate",
+      "Name": "光泽度",
+      "Description": "控制湿润增加表面光泽的速度，以模拟水分积累。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    }
+  ]
+}

@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "CUTSCENE_TIMEZONE_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "过场动画时区类型"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Morning"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "早晨"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "CutsceneTimezoneConvertParam row 0 (retail cutscene hour 6:30)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "过场动画时间区转换参数第0行（原版过场动画时间6:30）。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Noon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "中午"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "CutsceneTimezoneConvertParam row 1 (retail 10:30)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "过场动画时间转换参数第1行（原版为10:30）。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Afternoon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "下午"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "CutsceneTimezoneConvertParam row 2 (retail 14:30)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "过场动画时间转换参数第2行（原版14:30）。"
         }
       ]
     },
@@ -58,12 +86,20 @@
         {
           "Language": "English",
           "Text": "Evening"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "傍晚"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "CutsceneTimezoneConvertParam row 3 (retail 18:00)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "过场动画时间转换参数第3行（原版18:00）。"
         }
       ]
     },
@@ -73,12 +109,20 @@
         {
           "Language": "English",
           "Text": "Night"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "夜晚"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "CutsceneTimezoneConvertParam row 4 (retail 22:30)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "过场动画时间转换参数第4行（原版22:30）。"
         }
       ]
     },
@@ -88,12 +132,20 @@
         {
           "Language": "English",
           "Text": "Deep Night A"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "深夜A"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "CutsceneTimezoneConvertParam row 5 (retail 2:15)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "过场动画时间转换参数第5行（原版2:15）。"
         }
       ]
     },
@@ -103,12 +155,20 @@
         {
           "Language": "English",
           "Text": "Deep Night B"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "深夜B"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "CutsceneTimezoneConvertParam row 6 (retail 3:45)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "过场动画时间转换参数第6行（原版3:45）。"
         }
       ]
     }

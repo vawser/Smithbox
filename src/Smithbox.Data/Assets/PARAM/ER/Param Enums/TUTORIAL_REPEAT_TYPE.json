@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "TUTORIAL_REPEAT_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "教程重复类型"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Once"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "一旦"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Saved as seen and never shown again."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅显示过且再未展示。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Every Time"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每次"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Not saved as seen."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未保存为已查看。"
         }
       ]
     }

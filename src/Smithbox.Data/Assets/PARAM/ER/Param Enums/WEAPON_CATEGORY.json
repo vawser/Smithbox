@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "WEAPON_CATEGORY"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "武器类别"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Dagger/Throwable"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "匕首/投掷物"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Straight Sword/Greatsword/Whip"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "直剑/大剑/鞭子"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Thrusting Sword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "刺剑"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Sword"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "剑"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Axe"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "斧"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Hammer"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "石槌"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Spear"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "长矛"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Halberd"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "戟"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Staff/Seal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "员工/印章"
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "Fist"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "拳"
         }
       ]
     },
@@ -103,6 +147,10 @@
         {
           "Language": "English",
           "Text": "Bow/Greatbow"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "弓/大弓"
         }
       ]
     },
@@ -112,6 +160,10 @@
         {
           "Language": "English",
           "Text": "Crossbow/Ballista"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "弩/弩炮"
         }
       ]
     },
@@ -121,6 +173,10 @@
         {
           "Language": "English",
           "Text": "Shield/Torch"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "盾/火把"
         }
       ]
     },
@@ -130,6 +186,10 @@
         {
           "Language": "English",
           "Text": "Arrow"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "箭头"
         }
       ]
     },
@@ -139,6 +199,10 @@
         {
           "Language": "English",
           "Text": "Bolt"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "弩箭"
         }
       ]
     }

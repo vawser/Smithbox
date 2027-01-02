@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "EQUIP_MODEL_GENDER"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "装备模型性别"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Body Type A Only"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅限A体型"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Body Type B Only"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅限体型 B"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Per Body Type"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据体型"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Shared Model"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "共用模型"
         }
       ]
     }

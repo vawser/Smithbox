@@ -1,0 +1,532 @@
+{
+  "Entries": [
+    {
+      "Key": "GPARAM_Merge_Header",
+      "Text": "合并"
+    },
+    {
+      "Key": "GPARAM_Merge_From_File_Action",
+      "Text": "从文件合并..."
+    },
+    {
+      "Key": "GPARAM_Merge_From_File_Action_TT",
+      "Text": "将数据传输导出（.json）或 GPARAM 文件合并到此项目中，而不会丢失你的更改。使用文件打开合并工具并进行分析；应用前不会更改任何内容。"
+    },
+    {
+      "Key": "GPARAM_Merge_Hint",
+      "Text": "将另一个模组的GPARAM更改引入到这个项目中，而不丢失你的更改。每个文件都会与游戏的副本进行比较：只有它们更改的部分会被取走，只有你更改的部分会被保留，而你们双方都更改了相同部分的部分则由你选择。应用更改时，可以撤销一步。"
+    },
+    {
+      "Key": "GPARAM_Merge_Source_Header",
+      "Text": "目标项目"
+    },
+    {
+      "Key": "GPARAM_Merge_Source_Header_TT",
+      "Text": "合并的另一方来自何处。"
+    },
+    {
+      "Key": "GPARAM_Merge_Source_Project",
+      "Text": "项目"
+    },
+    {
+      "Key": "GPARAM_Merge_Source_Project_TT",
+      "Text": "另一个用于同一游戏的Smithbox项目。仅其自身的文件夹中的GPARAMs被读取。"
+    },
+    {
+      "Key": "GPARAM_Merge_Source_Folder",
+      "Text": "Mod 文件夹"
+    },
+    {
+      "Key": "GPARAM_Merge_Source_Folder_TT",
+      "Text": "模组的文件夹。其根目录、参数文件夹或绘制参数文件夹均正常工作。"
+    },
+    {
+      "Key": "GPARAM_Merge_Source_File",
+      "Text": "文件"
+    },
+    {
+      "Key": "GPARAM_Merge_Source_File_TT",
+      "Text": "一个.gparam、.gparambnd或.fltparam文件，与该项目同名文件匹配。"
+    },
+    {
+      "Key": "GPARAM_Merge_Source_Transfer",
+      "Text": "导出"
+    },
+    {
+      "Key": "GPARAM_Merge_Source_Transfer_TT",
+      "Text": "一个数据转移导出文件（.json）。整个GPARAM数据会导入到其来源文件中；组、字段或值会保留在原处，或者进入选择区域。对文件的部分内容进行导出并不会删除任何内容。"
+    },
+    {
+      "Key": "GPARAM_Merge_Browse_Folder",
+      "Text": "浏览文件夹"
+    },
+    {
+      "Key": "GPARAM_Merge_Browse_Folder_TT",
+      "Text": "选择要合并的模组文件夹。"
+    },
+    {
+      "Key": "GPARAM_Merge_Browse_File",
+      "Text": "浏览文件"
+    },
+    {
+      "Key": "GPARAM_Merge_Browse_File_TT",
+      "Text": "选择要合并的文件。"
+    },
+    {
+      "Key": "GPARAM_Merge_Browse_Transfer",
+      "Text": "浏览导出文件"
+    },
+    {
+      "Key": "GPARAM_Merge_Browse_Transfer_TT",
+      "Text": "选择要合并的数据传输导出文件。"
+    },
+    {
+      "Key": "GPARAM_Merge_No_Path",
+      "Text": "没有选中任何内容。"
+    },
+    {
+      "Key": "GPARAM_Merge_No_Projects",
+      "Text": "该游戏没有其他项目。"
+    },
+    {
+      "Key": "GPARAM_Merge_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "GPARAM_Merge_Options_Header_TT",
+      "Text": "审阅的初始方式。更改选项会清除当前分析。"
+    },
+    {
+      "Key": "GPARAM_Merge_Conflict_Label",
+      "Text": "两者改变了相同的内容："
+    },
+    {
+      "Key": "GPARAM_Merge_Conflict_Label_TT",
+      "Text": "每次冲突的起始选择。你可以在审查中更改其中任何一个。"
+    },
+    {
+      "Key": "GPARAM_Merge_Conflict_Keep_Mine",
+      "Text": "保留当前"
+    },
+    {
+      "Key": "GPARAM_Merge_Conflict_Keep_Mine_TT",
+      "Text": "冲突初始采用你的版本。"
+    },
+    {
+      "Key": "GPARAM_Merge_Conflict_Take_Theirs",
+      "Text": "拿上他们的"
+    },
+    {
+      "Key": "GPARAM_Merge_Conflict_Take_Theirs_TT",
+      "Text": "冲突初始采用对方版本。"
+    },
+    {
+      "Key": "GPARAM_Merge_Conflict_Ask_Each",
+      "Text": "逐个询问"
+    },
+    {
+      "Key": "GPARAM_Merge_Conflict_Ask_Each_TT",
+      "Text": "冲突初始处于未解决状态。在全部做出选择之前，“应用”保持禁用。"
+    },
+    {
+      "Key": "GPARAM_Merge_Include_Removals",
+      "Text": "勾选“对方已删除”"
+    },
+    {
+      "Key": "GPARAM_Merge_Include_Removals_TT",
+      "Text": "他们删除的游戏文件条目会被标记，因此在这里应用删除操作也会标记这些条目。你修改的条目则不会被标记。"
+    },
+    {
+      "Key": "GPARAM_Merge_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "GPARAM_Merge_Analyse",
+      "Text": "分析"
+    },
+    {
+      "Key": "GPARAM_Merge_Analyse_TT",
+      "Text": "将源与此项目进行比较。应用前不会更改任何内容。"
+    },
+    {
+      "Key": "GPARAM_Merge_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "GPARAM_Merge_Apply_TT",
+      "Text": "将勾选的更改应用到勾选的文件中，相当于撤销一步操作。未打开的文件将被打开。"
+    },
+    {
+      "Key": "GPARAM_Merge_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "GPARAM_Merge_Clear_TT",
+      "Text": "放弃当前的分析。"
+    },
+    {
+      "Key": "GPARAM_Merge_Analysing",
+      "Text": "正在分析..."
+    },
+    {
+      "Key": "GPARAM_Merge_Unresolved_Hint",
+      "Text": "仍有 {0} 个冲突需要选择。"
+    },
+    {
+      "Key": "GPARAM_Merge_Report_Applied",
+      "Text": "对{1}文件应用了{0}个更改。"
+    },
+    {
+      "Key": "GPARAM_Merge_Report_Added",
+      "Text": "已向项目添加 {0} 个文件。"
+    },
+    {
+      "Key": "GPARAM_Merge_Report_Stale",
+      "Text": "{0} 项更改未被修改，因为该条目在分析之后被编辑了。"
+    },
+    {
+      "Key": "GPARAM_Merge_Report_Problems",
+      "Text": "{0} 个问题（悬停查看列表）。"
+    },
+    {
+      "Key": "GPARAM_Merge_Plan_Header",
+      "Text": "审阅"
+    },
+    {
+      "Key": "GPARAM_Merge_Plan_Header_TT",
+      "Text": "每次应用对每文件和每条记录会产生什么影响。"
+    },
+    {
+      "Key": "GPARAM_Merge_Plan_Summary",
+      "Text": "来自 {0}：{1}个文件有更改（{2}已添加，{3}已更改，{4}有冲突，{5}已被它们删除）；{6}个文件保持不变。"
+    },
+    {
+      "Key": "GPARAM_Merge_Plan_Empty",
+      "Text": "没有可合并的内容。"
+    },
+    {
+      "Key": "GPARAM_Merge_Problems_Header",
+      "Text": "问题和警告 ({0})"
+    },
+    {
+      "Key": "GPARAM_Merge_Problems_Header_TT",
+      "Text": "无法读取或匹配的文件，以及其他值得注意的信息。也记录在日志中。"
+    },
+    {
+      "Key": "GPARAM_Merge_More",
+      "Text": "...以及另外 {0} 项"
+    },
+    {
+      "Key": "GPARAM_Merge_Unmatched",
+      "Text": "仅源中存在的 {0} 个文件："
+    },
+    {
+      "Key": "GPARAM_Merge_Unmatched_TT",
+      "Text": "这些不在本项目内，因此没有需要合并的内容。勾选它们并将它们添加到复制中，以整体复制它们。"
+    },
+    {
+      "Key": "GPARAM_Merge_Cannot_Add_TT",
+      "Text": "来源没有说明这个文件属于哪个文件夹。"
+    },
+    {
+      "Key": "GPARAM_Merge_Add_Files",
+      "Text": "将 {0} 个文件添加到项目"
+    },
+    {
+      "Key": "GPARAM_Merge_Add_Files_TT",
+      "Text": "将勾选的文件按其在源中的相同路径复制到此项目。此操作无法撤销。"
+    },
+    {
+      "Key": "GPARAM_Merge_Add_Confirm_Title",
+      "Text": "添加文件"
+    },
+    {
+      "Key": "GPARAM_Merge_Add_Confirm_Text",
+      "Text": "将 {0} 个文件复制到项目中？这无法撤销；要从文件列表中删除一个文件，然后再重新添加。"
+    },
+    {
+      "Key": "GPARAM_Merge_Add_Confirm_Yes",
+      "Text": "添加"
+    },
+    {
+      "Key": "GPARAM_Merge_Add_Confirm_No",
+      "Text": "取消"
+    },
+    {
+      "Key": "GPARAM_Merge_Keep_All_Mine",
+      "Text": "全部保留我的版本"
+    },
+    {
+      "Key": "GPARAM_Merge_Keep_All_Mine_TT",
+      "Text": "为每个冲突选择你的版本。"
+    },
+    {
+      "Key": "GPARAM_Merge_Take_All_Theirs",
+      "Text": "夺取他们的所有东西"
+    },
+    {
+      "Key": "GPARAM_Merge_Take_All_Theirs_TT",
+      "Text": "为每次冲突选择他们的版本。"
+    },
+    {
+      "Key": "GPARAM_Merge_Filter_TT",
+      "Text": "列表显示了哪些条目。"
+    },
+    {
+      "Key": "GPARAM_Merge_Filter_All",
+      "Text": "全部"
+    },
+    {
+      "Key": "GPARAM_Merge_Filter_Added",
+      "Text": "已添加"
+    },
+    {
+      "Key": "GPARAM_Merge_Filter_Changed",
+      "Text": "已更改"
+    },
+    {
+      "Key": "GPARAM_Merge_Filter_Conflicts",
+      "Text": "冲突"
+    },
+    {
+      "Key": "GPARAM_Merge_Filter_Unresolved",
+      "Text": "未解决的冲突"
+    },
+    {
+      "Key": "GPARAM_Merge_Filter_Removed",
+      "Text": "对方已删除"
+    },
+    {
+      "Key": "GPARAM_Merge_File_Row",
+      "Text": "{0}（+{1} ~{2} !{3} -{4}）"
+    },
+    {
+      "Key": "GPARAM_Merge_File_Tick_TT",
+      "Text": "取消勾选以将此文件排除在应用之外。"
+    },
+    {
+      "Key": "GPARAM_Merge_Select_File",
+      "Text": "选择文件以查看其更改。"
+    },
+    {
+      "Key": "GPARAM_Merge_No_Items",
+      "Text": "没有条目符合筛选条件。"
+    },
+    {
+      "Key": "GPARAM_Merge_Column_Take",
+      "Text": "采用"
+    },
+    {
+      "Key": "GPARAM_Merge_Column_Entry",
+      "Text": "条目"
+    },
+    {
+      "Key": "GPARAM_Merge_Column_Kind",
+      "Text": "更改"
+    },
+    {
+      "Key": "GPARAM_Merge_Column_Vanilla",
+      "Text": "游戏"
+    },
+    {
+      "Key": "GPARAM_Merge_Column_Mine",
+      "Text": "我的"
+    },
+    {
+      "Key": "GPARAM_Merge_Column_Theirs",
+      "Text": "对方"
+    },
+    {
+      "Key": "GPARAM_Merge_Choice_Mine",
+      "Text": "我的"
+    },
+    {
+      "Key": "GPARAM_Merge_Choice_Theirs",
+      "Text": "它们的"
+    },
+    {
+      "Key": "GPARAM_Merge_Removed_Mine_Changed_TT",
+      "Text": "你修改了此条目，因此默认情况下它未被勾选。"
+    },
+    {
+      "Key": "GPARAM_Merge_Entry_TT",
+      "Text": "{0}\n单击以在编辑器中显示。"
+    },
+    {
+      "Key": "GPARAM_Merge_Entry_Header",
+      "Text": "文件头"
+    },
+    {
+      "Key": "GPARAM_Merge_Entry_Properties",
+      "Text": "{0}（名称）"
+    },
+    {
+      "Key": "GPARAM_Merge_Entry_Value",
+      "Text": "{0} > {1} > ID {2}"
+    },
+    {
+      "Key": "GPARAM_Merge_Absent",
+      "Text": "-"
+    },
+    {
+      "Key": "GPARAM_Merge_Group_Fields",
+      "Text": "{0} 个字段"
+    },
+    {
+      "Key": "GPARAM_Merge_Field_Values",
+      "Text": "{0}, {1} 值"
+    },
+    {
+      "Key": "GPARAM_Merge_Kind_Added",
+      "Text": "已添加"
+    },
+    {
+      "Key": "GPARAM_Merge_Kind_Changed",
+      "Text": "已更改"
+    },
+    {
+      "Key": "GPARAM_Merge_Kind_Conflict",
+      "Text": "冲突"
+    },
+    {
+      "Key": "GPARAM_Merge_Kind_RemovedByThem",
+      "Text": "对方已删除"
+    },
+    {
+      "Key": "GPARAM_Merge_Reason_Both_Changed",
+      "Text": "你们两个都进行了不同的修改。"
+    },
+    {
+      "Key": "GPARAM_Merge_Reason_Both_Added",
+      "Text": "双方都有此项而游戏中没有，且内容不同。"
+    },
+    {
+      "Key": "GPARAM_Merge_Reason_Deleted_Changed",
+      "Text": "你删除了它，他们又改了。他们把它改回去了。"
+    },
+    {
+      "Key": "GPARAM_Merge_Reason_Type_Mismatch",
+      "Text": "该字段在每一侧都有另一种值类型。它们替换了整个字段。"
+    },
+    {
+      "Key": "GPARAM_Merge_Log_Analysed",
+      "Text": "从{0}合并Gparam：{1}个文件有{2}个更改，{3}个文件相同，{4}个文件只有源版本有更改，{5}个存在问题。"
+    },
+    {
+      "Key": "GPARAM_Merge_Log_Analysis_Failed",
+      "Text": "GPARAM 合并：分析 {0} 失败。"
+    },
+    {
+      "Key": "GPARAM_Merge_Undo_Name",
+      "Text": "从 {0} 合并 Gparam"
+    },
+    {
+      "Key": "GPARAM_Merge_Applied",
+      "Text": "从{2}合并Gparam：对{1}文件应用了{0}个更改。"
+    },
+    {
+      "Key": "GPARAM_Merge_Applied_Stale",
+      "Text": "Gparam合并：仅左侧的{0}发生了变化，因为这些变化是在分析之后编辑的：{1}"
+    },
+    {
+      "Key": "GPARAM_Merge_Applied_Unresolved",
+      "Text": "GPARAM 合并：{0} 个冲突未解决，已保留你的版本。"
+    },
+    {
+      "Key": "GPARAM_Merge_File_Added",
+      "Text": "Gparam合并：将{0}添加到项目中。"
+    },
+    {
+      "Key": "GPARAM_Merge_Problem_Ambiguous_File",
+      "Text": "{0} 与本项目中的多个文件匹配，因此被跳过。"
+    },
+    {
+      "Key": "GPARAM_Merge_Problem_Cannot_Add",
+      "Text": "{0} 无法添加：来源未说明它属于哪个文件夹。"
+    },
+    {
+      "Key": "GPARAM_Merge_Problem_Duplicate_File",
+      "Text": "{0} 是源中已有文件的第二个副本，因此已跳过。"
+    },
+    {
+      "Key": "GPARAM_Merge_Problem_Exists",
+      "Text": "{0} 未被添加：该项目已经存在该文件。"
+    },
+    {
+      "Key": "GPARAM_Merge_Problem_Field_Missing",
+      "Text": "字段 {0} 不存在于此文件中。"
+    },
+    {
+      "Key": "GPARAM_Merge_Problem_File_Gone",
+      "Text": "{0} 不再在文件列表中，因此被跳过。"
+    },
+    {
+      "Key": "GPARAM_Merge_Problem_Group_Missing",
+      "Text": "此文件中没有组 {0}。"
+    },
+    {
+      "Key": "GPARAM_Merge_Problem_Load_Failed",
+      "Text": "{0} 无法打开，因此被跳过。"
+    },
+    {
+      "Key": "GPARAM_Merge_Problem_Merge_Failed",
+      "Text": "{0}无法进行比较：{1}"
+    },
+    {
+      "Key": "GPARAM_Merge_Problem_No_Gparams",
+      "Text": "在 {0} 中未找到 GPARAM 文件。"
+    },
+    {
+      "Key": "GPARAM_Merge_Problem_No_Project_Folder",
+      "Text": "{0} 没有项目文件夹。"
+    },
+    {
+      "Key": "GPARAM_Merge_Problem_No_Target_File",
+      "Text": "{0} 未说明文件来源。请选择一个文件进行合并。"
+    },
+    {
+      "Key": "GPARAM_Merge_Problem_Not_Found",
+      "Text": "未找到{0}。"
+    },
+    {
+      "Key": "GPARAM_Merge_Problem_Not_Gparam",
+      "Text": "{0} 不是 .gparam、.gparambnd 或 .fltparam 文件。"
+    },
+    {
+      "Key": "GPARAM_Merge_Problem_Not_In_Binder",
+      "Text": "{0} 不包含 {1}。"
+    },
+    {
+      "Key": "GPARAM_Merge_Problem_Not_Transfer",
+      "Text": "{0} 不是图形参数编辑器导出文件。{1}"
+    },
+    {
+      "Key": "GPARAM_Merge_Problem_Other_Game",
+      "Text": "{0} 来自另一款游戏 ({1})。"
+    },
+    {
+      "Key": "GPARAM_Merge_Problem_Project_Not_Loaded",
+      "Text": "{0} 无法加载。"
+    },
+    {
+      "Key": "GPARAM_Merge_Problem_Read_Failed",
+      "Text": "无法读取 {0}。{1}"
+    },
+    {
+      "Key": "GPARAM_Merge_Problem_Using_Selected_Entry",
+      "Text": "该导出组或字段不在此文件中，因此使用了选定的一个({0})。"
+    },
+    {
+      "Key": "GPARAM_Merge_Problem_Using_Selected_File",
+      "Text": "导出文件不在此项目中，因此使用了选定的文件({0})。"
+    },
+    {
+      "Key": "GPARAM_Merge_Problem_Value_Type_Mismatch",
+      "Text": "导出的数值与 {0} 的类型不匹配。"
+    },
+    {
+      "Key": "GPARAM_Merge_Problem_Write_Failed",
+      "Text": "无法写入 {0}。{1}"
+    }
+  ]
+}

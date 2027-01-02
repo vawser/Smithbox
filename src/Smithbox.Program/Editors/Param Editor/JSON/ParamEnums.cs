@@ -1,4 +1,5 @@
 ﻿using StudioCore.Application;
+using StudioCore.Editors.Common;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -38,14 +39,8 @@ public class ParamEnumEntry
     {
         var curLang = CFG.Current.ParamEditor.ParamEditor_Annotation_Language;
 
-        if (Names.Any(e => e.Language == curLang))
-        {
-            var name = Names.FirstOrDefault(e => e.Language == curLang);
-
-            return name.Text;
-        }
-
-        return "";
+        // Current language, then English (a project may only carry some of the language nodes)
+        return LocalizedDataMerge.GetLocalizedText(Names, curLang);
     }
 
     public ParamEnumEntry Clone(ParamEnumEntry entry)
@@ -84,24 +79,18 @@ public class ParamEnumOption : IComparable
     {
         var curLang = CFG.Current.ParamEditor.ParamEditor_Annotation_Language;
 
-        if (Names.Any(e => e.Language == curLang))
-        {
-            var name = Names.FirstOrDefault(e => e.Language == curLang);
-
-            return name.Text;
-        }
-
-        return "";
+        // Current language, then English
+        return LocalizedDataMerge.GetLocalizedText(Names, curLang);
     }
 
     /// <summary>
-    /// The description in the annotation language, or "" if the option has none in it
+    /// The description in the annotation language, falling back to English, or "" if the option has none
     /// </summary>
     public string GetDescription()
     {
         var curLang = CFG.Current.ParamEditor.ParamEditor_Annotation_Language;
 
-        return Descriptions?.FirstOrDefault(e => e.Language == curLang)?.Text ?? "";
+        return LocalizedDataMerge.GetLocalizedText(Descriptions, curLang);
     }
 
     /// <summary>

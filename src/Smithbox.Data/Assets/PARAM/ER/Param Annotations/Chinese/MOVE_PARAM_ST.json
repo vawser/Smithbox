@@ -1,0 +1,203 @@
+{
+  "Param": "MOVE_PARAM_ST",
+  "Type": "MOVE_PARAM_ST",
+  "Name": "MOVE_PARAM_ST",
+  "Description": "移动动画设置（空闲、行走、冲刺、闪避、转向和飞行动画的ID每行），这是从早期游戏中继承来的布局。在《艾尔登法环》中找不到该参数的读取器：更改它似乎没有任何效果。",
+  "Fields": [
+    {
+      "Field": "stayId",
+      "Name": "保持ID不变。",
+      "Description": "游戏中似乎未使用。原版在此设置了空闲动画ID（大多数行中为0）。"
+    },
+    {
+      "Field": "walkF",
+      "Name": "行走 - 前进",
+      "Description": "游戏中似乎未使用。原版在此设置了动画ID（大多数行中为200）。"
+    },
+    {
+      "Field": "walkB",
+      "Name": "后退行走。",
+      "Description": "游戏中似乎未使用。原版在此设置了动画ID（大多数行中为201）。"
+    },
+    {
+      "Field": "walkL",
+      "Name": "行走 - 左侧",
+      "Description": "游戏中似乎未使用。原版在此设置了动画ID（大多数行中为202）。"
+    },
+    {
+      "Field": "walkR",
+      "Name": "行走 - 右侧",
+      "Description": "游戏中似乎未使用。原版在此设置了动画ID（大多数行中为203）。"
+    },
+    {
+      "Field": "dashF",
+      "Name": "冲刺 - 前进",
+      "Description": "游戏中似乎未使用。原版设置大多数行中的动画ID为500，其余行为-1。"
+    },
+    {
+      "Field": "dashB",
+      "Name": "冲刺 - 向后",
+      "Description": "游戏中似乎未使用。原版设置大多数行中的动画ID为501，其余行为-1。"
+    },
+    {
+      "Field": "dashL",
+      "Name": "冲刺 - 左侧",
+      "Description": "游戏中似乎未使用。原版设置大多数行中的动画ID为502，其余行为-1。"
+    },
+    {
+      "Field": "dashR",
+      "Name": "冲刺 - 右侧",
+      "Description": "游戏中似乎未使用。原版设置大多数行中的动画ID为503，其余行为-1。"
+    },
+    {
+      "Field": "superDash",
+      "Name": "冲刺",
+      "Description": "游戏中似乎未使用。原版在大约一半的行中设置了动画ID（例如420、550），其余行为-1。"
+    },
+    {
+      "Field": "escapeF",
+      "Name": "闪避 - 前方",
+      "Description": "游戏中似乎未使用。原版在此处第1-76行（700-735行）设置动画ID，其他行大多设置为-1。"
+    },
+    {
+      "Field": "escapeB",
+      "Name": "闪避 - 向后",
+      "Description": "游戏中似乎未使用。原版在此处第1-76行（701-736行）设置动画ID，其他行大多设置为-1。"
+    },
+    {
+      "Field": "escapeL",
+      "Name": "闪避 - 左侧",
+      "Description": "游戏中似乎未使用。原版在此处第1-76行（702-737行）设置动画ID，其他行大多设置为-1。"
+    },
+    {
+      "Field": "escapeR",
+      "Name": "闪避 - 右侧",
+      "Description": "游戏中似乎未使用。原版在此处第1-76行设置动画ID为703-738，其他行大多设置为-1。"
+    },
+    {
+      "Field": "turnL",
+      "Name": "向左转90度。",
+      "Description": "游戏中似乎未使用。原版在此设置了动画ID（大多数行中为602）。"
+    },
+    {
+      "Field": "trunR",
+      "Name": "向右转90度",
+      "Description": "游戏中似乎未使用。原版在此设置了动画ID（大多数行中为603）。"
+    },
+    {
+      "Field": "largeTurnL",
+      "Name": "旋转 - 向左180度",
+      "Description": "游戏中似乎未使用。原版在此设置了动画ID（大多数行中为604）。"
+    },
+    {
+      "Field": "largeTurnR",
+      "Name": "旋转 - 向右180度",
+      "Description": "游戏中似乎未使用。原版在此设置了动画ID（大多数行中为605）。"
+    },
+    {
+      "Field": "stepMove",
+      "Name": "步骤移动",
+      "Description": "游戏中似乎未使用。原版设置动画ID位于第1至76行（680–697），其余位置为-1。"
+    },
+    {
+      "Field": "flyStay",
+      "Name": "飞行 停留",
+      "Description": "游戏中似乎未使用。原版仅设置了几行（-1在大多数情况下）。"
+    },
+    {
+      "Field": "flyWalkF",
+      "Name": "飞行行走 - 前进",
+      "Description": "游戏中似乎未使用。原版仅设置了几行（-1在大多数情况下）。"
+    },
+    {
+      "Field": "flyWalkFL",
+      "Name": "飞行行走 - 向前左转",
+      "Description": "游戏中似乎未使用。原版仅设置了几行（-1在大多数情况下）。"
+    },
+    {
+      "Field": "flyWalkFR",
+      "Name": "飞行行走 - 向前右转",
+      "Description": "游戏中似乎未使用。原版仅设置了几行（-1在大多数情况下）。"
+    },
+    {
+      "Field": "flyWalkFL2",
+      "Name": "飞行行走 - 向前左转2",
+      "Description": "游戏中似乎未使用。原版仅设置了几行（-1在大多数情况下）。"
+    },
+    {
+      "Field": "flyWalkFR2",
+      "Name": "飞行行走 - 向前右转2度",
+      "Description": "游戏中似乎未使用。原版仅设置了几行（-1在大多数情况下）。"
+    },
+    {
+      "Field": "flyDashF",
+      "Name": "飞行冲刺 - 向前",
+      "Description": "游戏中似乎未使用。原版仅设置了几行（-1在大多数情况下）。"
+    },
+    {
+      "Field": "flyDashFL",
+      "Name": "飞行冲刺 - 向前左方向",
+      "Description": "游戏中似乎未使用。原版仅设置了几行（-1在大多数情况下）。"
+    },
+    {
+      "Field": "flyDashFR",
+      "Name": "飞行冲刺 - 向右前进",
+      "Description": "游戏中似乎未使用。原版仅设置了几行（-1在大多数情况下）。"
+    },
+    {
+      "Field": "flyDashFL2",
+      "Name": "飞行冲刺 - 向前左方向2",
+      "Description": "游戏中似乎未使用。原版仅设置了几行（-1在大多数情况下）。"
+    },
+    {
+      "Field": "flyDashFR2",
+      "Name": "飞行冲刺 - 向右前方2步",
+      "Description": "游戏中似乎未使用。原版仅设置了几行（-1在大多数情况下）。"
+    },
+    {
+      "Field": "dashEscapeF",
+      "Name": "闪避 - 前方",
+      "Description": "游戏中似乎未使用。原版设置为20行中每行900，其余部分为-1。"
+    },
+    {
+      "Field": "dashEscapeB",
+      "Name": "闪避 - 向后",
+      "Description": "游戏中似乎未使用。原版保留值为-1（仅在第0行为999999）。"
+    },
+    {
+      "Field": "dashEscapeL",
+      "Name": "闪避 - 左侧",
+      "Description": "游戏中似乎未使用。原版保留值为-1（仅在第0行为999999）。"
+    },
+    {
+      "Field": "dashEscapeR",
+      "Name": "闪避 - 右侧",
+      "Description": "游戏中似乎未使用。原版保留值为-1（仅在第0行为999999）。"
+    },
+    {
+      "Field": "analogMoveParamId",
+      "Name": "模拟移动参数ID",
+      "Description": "游戏中似乎未使用。原版保留值为-1（仅在第0行为999999）。"
+    },
+    {
+      "Field": "turnNoAnimAngle",
+      "Name": "没有动画转向角度。",
+      "Description": "游戏中似乎未使用。原版数值保持为0（仅在第0行为180）。"
+    },
+    {
+      "Field": "turn45Angle",
+      "Name": "45度转向角度",
+      "Description": "游戏中似乎未使用。原版数值保持为0（仅在第0行为180）。"
+    },
+    {
+      "Field": "turn90Angle",
+      "Name": "90度转弯角度。",
+      "Description": "游戏中似乎未使用。原版数值保持为0（仅在第0行为180）。"
+    },
+    {
+      "Field": "turnWaitNoAnimAngle",
+      "Name": "等待，没有动画转向角度。",
+      "Description": "游戏中似乎未使用。原版数值保持为0（仅在第0行为180）。"
+    }
+  ]
+}

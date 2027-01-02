@@ -1,0 +1,2004 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_CollisionEditor_Header",
+      "Text": "碰撞"
+    },
+    {
+      "Key": "MAP_ToolWindow_View_Toggle_Collision_Editor",
+      "Text": "碰撞编辑器"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Unsupported_Game",
+      "Text": "此工具不支持该游戏。暗黑之魂2（原始版本）不支持，因为其Havok 2012碰撞系统无法编写；请使用《第一罪者》。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Hkp_Edit_Only",
+      "Text": "“查找未使用项”不可用于《恶魔之魂》《黑暗之魂》《黑暗之魂 重制版》和《黑暗之魂 II》。其碰撞文件按模型和区域命名，而未使用检查不会读取这些名称。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Tool_Description",
+      "Text": "重新塑造、创建并添加墙壁到地图碰撞部分。编辑会移动显示碰撞部分的顶点；创建会将新的碰撞添加到活动地图中，同时包含其高、低和坠落保护文件；清理会移除未被任何部分使用的碰撞文件。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Help_Edit",
+      "Text": "1. 选择要编辑的层（如果隐藏了则显示出来），然后点击开始碰撞编辑。\n选择一种画笔模式（提升、降低、拖动或平滑）及其半径。将鼠标移动到碰撞点上：球体显示画笔的覆盖范围，光标部分显示它覆盖了多少个顶点。\n3. 按住左键进行刷涂。按住期间，分别按下上升、下降和平滑按钮，可以在刷涂位置再次执行操作；拖动按钮则会将鼠标下的顶点沿着鼠标高度滑动。当“上升”和“下降”功能开启时，其他层也会跟随操作。\n4. 提交（位于标签页上方）会重新构建编辑过的文件并将它们写入项目；丢弃则恢复顶点。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Help_Create",
+      "Text": "1. 检查地图：碰撞检测是针对当前激活的地图进行的。\n2. 选择碰撞类型以启用：高、低和防坠落保护中的任意或全部。防坠落保护会在网格的外边缘建造墙壁，选项如下所示（仅适用于《艾尔登法环》、《黑夜君临》、《装甲核心VI》和《黑暗之魂（网络测试）》）。\n3. 选择一种形状：基本形状（在放置球上创建），所选地图部件和资产的FLVER值，或放置在视口中的用户定义点。设置其朝向、材质和大小。\n4. 保留建议的模型ID，或者输入一个。当你确认后，地图已经使用的ID会覆盖那个碰撞体。\n5. 创建将新文件放入项目中，并添加一个放置它们的部分（使用地图保存）。结果下方的按钮可以选择它。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_Header",
+      "Text": "术语表"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_TT",
+      "Text": "该工具使用的碰撞项。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_Layers",
+      "Text": "层（高、低、坠落防护）"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_Layers_Text",
+      "Text": "碰撞模型最多包含三层，每层分别保存在独立的文件中。高细节级别（h）和低细节级别（l）是同一地面在两种细节程度上的表现，其中h的细节更多。防坠落保护（f）是沿边缘设置的薄墙。每层都分别绘制和编辑。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_Files",
+      "Text": "碰撞文件"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_Files_Text",
+      "Text": "以该层、地图和模型命名：h10_00_00_00_002400.hkx.dcx 是模型 h002400 在 m10_00_00_00 中的高碰撞层，而 l... 和 f... 是它的其他层。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_Binder",
+      "Text": "绑定器"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_Binder_Text",
+      "Text": "存储地图某一层的所有文件的存档（其h、l或f文件）。提交、创建或生成操作会将整个文件夹写入项目中。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_Body",
+      "Text": "碰撞体"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_Body_Text",
+      "Text": "碰撞文件中的形状。h 或 l 文件包含一个实体，即三角形的压缩网格；f 文件在每一圈墙面包含一个实体。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_Model",
+      "Text": "模型与碰撞部分"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_Model_Text",
+      "Text": "模型是碰撞的网格，由h和六个数字（h002400）标识。碰撞部分是指放置模型的地图条目。多个部分可以放置同一个模型，并且所有部分都会显示其网格，因此编辑会更改每一个部分。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_Linked",
+      "Text": "关联层"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_Linked_Text",
+      "Text": "高和低顶点不共享。当链接高和低开启时，编辑其中一个会移动另一个的顶点到编辑附近：完全在链接距离内，超过该距离则逐渐远离。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_Radius",
+      "Text": "半径"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_Radius_Text",
+      "Text": "笔刷中心周围 strokes 所能覆盖的距离，由笔刷球体显示。靠近中心的顶点移动更多；超出半径范围的顶点不会移动。如果没有顶点在笔刷内，只有其下方三角形的最近角会移动。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_Facing",
+      "Text": "朝向"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_Facing_Text",
+      "Text": "三角形的哪一面为实体。地面朝上。如果游戏中会从新碰撞上掉落或穿过它，请尝试相反朝向。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_Material",
+      "Text": "碰撞材质"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_Material_Text",
+      "Text": "每个三角形的材质都可以按名称选择。一个FLVER网格如果其材质被命名为hkm_Name_Property，那么该材质就会被保留。材质选项卡以不同的颜色显示每个面的材质，并可以为新材质进行着色。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_PlacementOrb",
+      "Text": "放置球"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_PlacementOrb_Text",
+      "Text": "新对象放置在镜头前方的标记处（视口“设置”>“放置球”）。基本形状在此创建，第一个 Gizmo 点也在此生成。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_FallProtection",
+      "Text": "防坠落保护"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_FallProtection_Text",
+      "Text": "垂直薄墙防止物体从碰撞边缘掉落。游戏不会保护每一个落地点，其墙壁遵循可行走边缘而非碰撞边缘，因此生成的墙壁只是一个起点。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_DropEdges",
+      "Text": "掉落边缘"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_DropEdges_Text",
+      "Text": "可站立地面的外缘，其外侧为空，或远在下方才有地面。“仅陡降边缘”只为这些边缘添加墙体，不处理地板之间的开放接缝。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_Filter",
+      "Text": "碰撞过滤器"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_Filter_Text",
+      "Text": "每个坠落保护装置上的一个值。游戏的墙壁使用0或1。复制地图其他墙壁的值。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_Commit",
+      "Text": "提交和保存"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Glossary_Commit_Text",
+      "Text": "移动的顶点在提交前仅为预览。“提交”“创建”和“生成”会立即将其文件写入项目。它们的撤销和重做会立即显示在视口中，并在保存地图时写入文件；创建的部件随地图保存。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Viewport_Header",
+      "Text": "视口"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Viewport_Header_TT",
+      "Text": "是否发生碰撞，视口中的点击、按键和手势操作，以及任何未提交的编辑内容。在每个标签页上显示。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Show_Collision",
+      "Text": "显示碰撞"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Show_Collision_TT",
+      "Text": "视口碰撞过滤器，位于过滤器菜单中。要编辑它并查看预览，必须显示碰撞。哪些层（高、低、防坠落）会被绘制是单独设置的；编辑选项卡提供显示它编辑的层的功能。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Mode_None",
+      "Text": "在视口中单击会照常选择地图对象。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Mode_Edit",
+      "Text": "编辑{0}碰撞：按住{1}到{2}（半径{3}）。在视口刷子中点击而不是选择。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Mode_Placing",
+      "Text": "放置用户定义的点：在视口中的点击会添加点。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Mode_Point_Gizmo",
+      "Text": "这个小工具移动的是用户定义的点{0}，而不是选择区域。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Mode_Stop_TT",
+      "Text": "隐藏编辑光标，停止放置点并释放所选点，使单击和 Gizmo 重新作用于地图对象。保留未提交的编辑和已放置的点。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Mode_Collision_Hidden",
+      "Text": "碰撞功能被隐藏，因此无法放置光标。请上调“显示碰撞”选项。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Result",
+      "Text": "{0} {1}"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Result_Clear_TT",
+      "Text": "隐藏此结果。它也记录在日志中。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Save_Note",
+      "Text": "这些文件现已写入项目。撤销和重做会立即更改视口，并在保存地图时写入文件。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_HandOff_Select",
+      "Text": "选择 {0}"
+    },
+    {
+      "Key": "MAP_CollisionEditor_HandOff_Select_TT",
+      "Text": "选择放置新碰撞的碰撞部分，并在视口中进行帧化处理。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Pending_Status",
+      "Text": "{0}个碰撞文件中有{1}个移动了顶点，以及{2}个未重新绘制的面，这些未被提交。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Description",
+      "Text": "通过在视口中移动顶点来重塑地图碰撞。编辑在提交前仅为预览；提交会重建编辑过的碰撞并写入项目。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Collision_Not_Loaded",
+      "Text": "碰撞效果未加载，因此无需编辑。在视口设置中的“模型加载”菜单中开启碰撞效果，在地图编辑器偏好设置中关闭“跳过Havok碰撞/导航网格加载”，然后重新加载地图。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Actions_Header_TT",
+      "Text": "开始或停止编辑。当存在编辑时，提交和丢弃选项会显示在标签页上方。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Start",
+      "Text": "开始碰撞编辑"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Start_TT",
+      "Text": "在鼠标下的碰撞上显示笔刷，以便按住鼠标左键移动其顶点。编辑时，视口中的单击会绘制而非选择。这会关闭使用相同按键的导航工具顶点编辑功能。离开此选项卡或关闭碰撞编辑器时停止编辑；保留未提交的编辑，选项卡上方会显示“提交”和“放弃”。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Stop",
+      "Text": "停止碰撞编辑"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Stop_TT",
+      "Text": "隐藏光标。未提交的编辑会保留，之后仍可提交或放弃。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Commit",
+      "Text": "提交更改"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Commit_TT",
+      "Text": "根据移动的顶点重建编辑过的碰撞，并立即将其碰撞绑定器写入项目。可撤销此操作：撤销会立即显示在视口中，并在保存地图时写入项目文件。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Discard",
+      "Text": "放弃更改"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Discard_TT",
+      "Text": "将所有移动的顶点恢复到原始位置。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Layer_Header",
+      "Text": "层"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Layer_Header_TT",
+      "Text": "光标编辑的碰撞层。由于各层重叠，仅命中此层。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Layer_Input_TT",
+      "Text": "高低碰撞在两种细节级别上是相同的地面。坠落保护是独立的屏障。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Layer_Hidden",
+      "Text": "{0} 碰撞未被显示，因此无法将光标放置在其上。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Layer_Display",
+      "Text": "显示 {0} 碰撞"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Layer_Display_TT",
+      "Text": "显示每个碰撞部件的此碰撞层。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Link_Header",
+      "Text": "链接层"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Link_Header_TT",
+      "Text": "某个部分的另一层是否跟随编辑，以便高碰撞和低碰撞保持在同一水平。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Link_Toggle",
+      "Text": "连接高低"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Link_Toggle_TT",
+      "Text": "将另一层在笔刷下的顶点随编辑层一起移动（“平滑”会将每层分别向其自身平面压平），并提交两个文件。各层不共享顶点，也未必始终覆盖相同地面，因此只有关联距离内的顶点会跟随。无论另一层是否显示均有效。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Link_None",
+      "Text": "{0} 碰撞没有与另一层关联。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Link_Follows",
+      "Text": "{0} 碰撞会根据对 {1} 碰撞的编辑而变化。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Link_Distance_Header",
+      "Text": "链接距离"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Link_Distance_Header_TT",
+      "Text": "另一层的顶点须距笔刷中心多近才能完全跟随。超出此距离后，影响随半径渐弱。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Link_Distance_Input_TT",
+      "Text": "以世界单位表示的距离。大多数低顶点距离高碰撞点都在0.5以内；较大的距离可能会吸引附近的表面，而这些表面并非同一地面。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cursor_Linked",
+      "Text": "链接：其顶点中的{0}、{1}已跟随。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cursor_Linked_Far",
+      "Text": "链接：{0}，但其所有顶点均不在链接距离内，因此不在此处显示。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cursor_Moves",
+      "Text": "此处一笔会移动 {1} 个文件中的 {0} 个顶点（半径 {2}）。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cursor_Point",
+      "Text": "刷笔中心：{0}"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cursor_Display_Header",
+      "Text": "光标显示"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cursor_Display_Header_TT",
+      "Text": "画笔球的不透明度（其大小即为半径）。很少更改，因此默认隐藏。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Brush_Header",
+      "Text": "笔刷"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Brush_Header_TT",
+      "Text": "按住左键对画笔下的顶点产生的影响。模式键会在不同笔触之间切换。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Brush_Mode_Input_TT",
+      "Text": "笔刷模式。按住按钮时，“抬高”“降低”和“平滑”会在每个间隔应用一次；“拖动”则跟随鼠标。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Brush_Mode_Raise",
+      "Text": "提升"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Brush_Mode_Raise_TT",
+      "Text": "抬高：按住按钮时，每隔一个间隔按步长抬升笔刷下的顶点，中心处幅度最大。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Brush_Mode_Lower",
+      "Text": "较低"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Brush_Mode_Lower_TT",
+      "Text": "在按钮保持按下的情况下，每个间隔阶段将顶点向下推至刷子下方，主要集中在中心位置。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Brush_Mode_Drag",
+      "Text": "拖动"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Brush_Mode_Drag_TT",
+      "Text": "拖动：按下按钮时抓取笔刷下的顶点，并随鼠标在其原高度滑动，直到松开按钮。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Brush_Mode_Smooth",
+      "Text": "平滑"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Brush_Mode_Smooth_TT",
+      "Text": "平滑处理：在按钮保持按下的情况下，将画笔下的顶点在每个间隔处拉向它们的最佳拟合平面。凸起部分会变平；斜坡、陡坡和墙壁保持其角度不变。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Smooth_Strength_Header",
+      "Text": "强度"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Smooth_Strength_Header_TT",
+      "Text": "每个间隔内，笔刷中心的顶点向平面移动的距离。越外围的顶点移动越少。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Smooth_Strength_Input_TT",
+      "Text": "100%将中心顶点放置在一个区间内的平面上。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Brush_Interval_Header",
+      "Text": "间隔"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Brush_Interval_Header_TT",
+      "Text": "在按钮被按住时，画笔再次应用的频率。当按钮被按下时，也会应用一次。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Brush_Interval_Input_TT",
+      "Text": "两次应用之间的秒数。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cursor_Linked_None",
+      "Text": "链接：无（此部分没有其他可编辑的层）"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Step_Header",
+      "Text": "步长"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Step_Header_TT",
+      "Text": "笔刷中心处的顶点在每个间隔移动的距离。越靠外的顶点移动越少。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Step_Input_TT",
+      "Text": "向上或向下移动的距离，以世界单位计。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Radius_Header",
+      "Text": "半径"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Radius_Header_TT",
+      "Text": "画笔的大小由画笔球体显示。其内的每个顶点都会移动，距离中心越远的顶点移动幅度越小。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Radius_Input_TT",
+      "Text": "以世界单位表示的距离。如果刷子内没有顶点，则只有其下方三角形的最近角会移动。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cursor_Opacity_Header",
+      "Text": "光标不透明度"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cursor_Opacity_Header_TT",
+      "Text": "光标线框内部填充的硬度如何。较低的值会让大光标下的碰撞效果显现出来。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cursor_Opacity_Input_TT",
+      "Text": "0% 仅显示线框图；100% 使光标完全填充。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Controls_Header",
+      "Text": "控制"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Controls_Header_TT",
+      "Text": "鼠标位于视口上时笔刷生效；按住右键或中键会改为飞行相机。未按住鼠标按钮时，模式快捷键生效。可在按键绑定和鼠标绑定设置中更改。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Control_Brush",
+      "Text": "按住 {0}：绘制光标下的碰撞。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Control_Modes",
+      "Text": "{0} 抬高、{1} 降低、{2} 拖动、{3} 平滑：切换笔刷模式。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cursor_Header",
+      "Text": "光标"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cursor_Header_TT",
+      "Text": "灌木丛下的碰撞情况，以及一笔笔画动了多少个顶点。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Collision_Hidden",
+      "Text": "碰撞已隐藏。勾选选项卡上方的“显示碰撞”以进行编辑。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cursor_Inactive",
+      "Text": "开始编辑以显示光标。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cursor_File",
+      "Text": "碰撞：{0} ({1})"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cursor_None",
+      "Text": "将鼠标移到碰撞点上以放置光标。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Pending_Header",
+      "Text": "待处理编辑"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Pending_Header_TT",
+      "Text": "与已移动但未被提交的顶点相关的碰撞文件。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Pending_None",
+      "Text": "没有编辑。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Pending_File",
+      "Text": "{0}：{1}个顶点被移动，{2}个面被重新绘制"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Discarded",
+      "Text": "已放弃碰撞编辑。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Decode_Failed",
+      "Text": "无法读取{0}的碰撞网格。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Commit_No_Triangles",
+      "Text": "{0} 将没有剩余的三角形，因此没有进行任何提交。编辑仍然待处理。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Commit_Build_Failed",
+      "Text": "无法重建{0}的碰撞网格，因此没有进行提交。编辑仍待处理。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Commit_Rebuilt",
+      "Text": "已重建 {0} 的一个网格：解码 {1} 个三角形，保留 {2} 个，{3} 个顶点，{4} 种材质。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Committed",
+      "Text": "已执行了 {0} 的碰撞编辑。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Commit_Save_Failed",
+      "Text": "已执行了{0}的碰撞编辑，但未能写入碰撞绑定文件。请保存地图再试一次。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Refresh_Failed",
+      "Text": "视口无法重新绘制 {0}。当地图重新加载时，新的形状会显示出来。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Tab_Edit",
+      "Text": "编辑"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Tab_Create",
+      "Text": "创建"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Fall_Unsupported_Game",
+      "Text": "仅可为《艾尔登法环》《黑夜君临》《装甲核心 VI》和《The Duskbloods》（网络测试）生成坠落防护。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Fall_Direction_Header",
+      "Text": "方向"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Fall_Direction_Header_TT",
+      "Text": "根据它们在世界中的朝向确定哪些外部边缘将被用作墙壁。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Fall_Direction_Input_TT",
+      "Text": "所有边缘，或者只有面向一个方向的边缘。北是+Z，东是+X，与开放世界地图数字增加的方向一致。边缘远离其碰撞点，并计算其最近的方向。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Fall_Direction_All",
+      "Text": "全部"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Fall_Direction_North",
+      "Text": "北（+Z）"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Fall_Direction_East",
+      "Text": "东（+X）"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Fall_Direction_South",
+      "Text": "南 (-Z)"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Fall_Direction_West",
+      "Text": "西 (-X)"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Fall_Drop_Only",
+      "Text": "仅陡降边缘"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Fall_Drop_Only_TT",
+      "Text": "当启用时，只有当外缘毗邻可站立的地面（向上朝向，坡度约为60度）时才会生成墙壁，并且该部分的地面以及周围被加载的碰撞部分低于最低落差。如果地面之间有开口的缝隙，以及墙壁和天花板的边缘，则不会生成墙壁。当禁用时，每个外缘都会生成墙壁。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Fall_Min_Drop_TT",
+      "Text": "地面距离边缘有多低才能将其视为一个落差，以世界单位计算。距离边缘高达0.5的地面也算作地面。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Fall_Height_Header",
+      "Text": "墙的高度"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Fall_Height_Header_TT",
+      "Text": "墙体高出其所立边缘的距离。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Fall_Height_Input_TT",
+      "Text": "以世界单位计算。在《艾尔登法环》、《黑夜君临》和《黑暗之魂》中，每道防撞墙的高度为1.8，而在《装甲核心VI》中则为10。每款游戏都保持自己独特的高度标准。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Fall_Filter_Header",
+      "Text": "碰撞过滤器"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Fall_Filter_Header_TT",
+      "Text": "墙体物体的碰撞过滤器信息。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Fall_Filter_Input_TT",
+      "Text": "游戏中的墙体使用 0 或 1。《艾尔登法环》的传统地下城仅使用 1，《装甲核心 VI》的文件通常各包含一个这两种墙体的碰撞体。复制地图其他墙体的值。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Fall_No_Template",
+      "Text": "{0} 没有文件可以基于生成新的坠落保护文件。没有生成任何内容。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Fall_Unsupported_File",
+      "Text": "{0} 不是墙壁可以添加的防坠落保护文件。没有生成任何内容。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Fall_Build_Failed",
+      "Text": "{0} 的墙壁无法建造。没有生成任何内容。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Fall_Save_Failed",
+      "Text": "已生成 {0} 的墙体，但写入坠落防护绑定器失败。保存地图以重试。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Fall_Min_Drop",
+      "Text": "最低掉落值"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Description",
+      "Text": "为当前地图创建新的碰撞体：将其写入项目中，并创建用于放置它们的碰撞部件，这些部件适用于所选类型的高度、低度和坠落保护碰撞绑定。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Map_Header",
+      "Text": "地图"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Map_Header_TT",
+      "Text": "碰撞发生的地图：显示在内容树中的地图，它跟随最后选定的对象。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Types_Header",
+      "Text": "碰撞类型"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Types_Header_TT",
+      "Text": "一次性制作哪些碰撞文件。高碰撞和低碰撞会保持网格；坠落保护会保持网格外缘的墙壁。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Type_h_TT",
+      "Text": "将地图中高碰撞绑定器内的高碰撞文件（网格）制作出来。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Type_l_TT",
+      "Text": "将地图的低碰撞绑定器中的低碰撞文件（相同的网格）制作出来。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Type_f_TT",
+      "Text": "在地图的坠落防护绑定器中创建坠落防护文件：沿网格外缘创建平坦的竖直墙体，位置由部件放置到世界中的位置决定。替换模型的所有现有墙体。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Type_No_Binder",
+      "Text": "{0} 没有要添加文件的 {1} 绑定器。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Types_None",
+      "Text": "选择至少一种碰撞类型来创建。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Types_No_High",
+      "Text": "高碰撞等级未被选择，因此模型没有获得新的高碰撞文件。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Fall_Header",
+      "Text": "坠落保护"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Fall_Header_TT",
+      "Text": "沿网格外缘生成的墙体：哪些边缘需要墙体，以及墙体高度。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Fall_No_Walls",
+      "Text": "使用这些选项后，网格的外边缘没有获得防坠落墙，因此什么都没有创建。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Fall_None",
+      "Text": "没有在外缘设置防坠落墙，因此没有创建防坠落文件。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Fall_Failed",
+      "Text": "防坠落保护没有制作：{0}"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Fall_Generated",
+      "Text": "在 {0} 中的 {2} 个碰撞体内生成了 {1} 面坠落防护墙。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Overwrite_Fall_Replaced",
+      "Text": "{0}：其墙壁由新网格的外边缘墙壁替代。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_No_Map",
+      "Text": "没有地图处于活动状态。加载一张地图，或者选择一个对象。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_No_Binder",
+      "Text": "{0} 没有可用于添加碰撞的高优先级碰撞绑定器。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Shape_Header",
+      "Text": "形状"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Shape_Header_TT",
+      "Text": "碰撞网格的形状。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Shape_Input_TT",
+      "Text": "一个基本形状，放置在放置球上；所选地图部件和资产的FLVER组合放置（新部分放在地图顺序中的第一个位置）；或者用户定义：由视口中的点构成的线、平面或框（新部分放在第一个点上）。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Orb_Position",
+      "Text": "在放置球处创建，位于相机前方 {0} 处，当前为 {1}。移动相机即可移动它。可在视口的“设置 > 放置球”中设置距离。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Overwrite_Header",
+      "Text": "覆盖 {0}"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Shape_Square",
+      "Text": "方形"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Shape_Triangle",
+      "Text": "三角形"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Shape_Circle",
+      "Text": "圆形"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Shape_SemiCircle",
+      "Text": "半圆形"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Shape_Selected_Flver",
+      "Text": "选中的 FLVER"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Shape_User_Defined",
+      "Text": "用户定义的"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Mode_Line",
+      "Text": "行"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Mode_Line_TT",
+      "Text": "沿着点的一条垂直墙，从每个点向上到高度。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Mode_Plane",
+      "Text": "平面"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Mode_Plane_TT",
+      "Text": "点的填充轮廓。每个角点都位于其高度位置，因此放置在平坦地面上的点会形成一个平面。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Mode_Box",
+      "Text": "盒体"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Mode_Box_TT",
+      "Text": "这些点被勾勒成一个封闭的实体，地面位于最低点，屋顶则位于最高点上方设定的高度。两个点沿着世界轴构成一个矩形，这两个点分别作为对角。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Mode_Input_TT",
+      "Text": "已放置的点如何构成碰撞的三角形。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Height",
+      "Text": "高度"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Height_Line_TT",
+      "Text": "墙壁在每个点上方延伸的距离。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Height_Box_TT",
+      "Text": "屋顶距离最高点有多高。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Closed",
+      "Text": "闭合环"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Closed_TT",
+      "Text": "也把最后一点和第一个点连接起来，这样墙就会一直环绕一周。需要3个点。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Flip",
+      "Text": "翻转朝向"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Flip_TT",
+      "Text": "将墙壁转向另一个方向。如果没有这样做，从上方看，墙壁会朝向放置点的左侧。如果你能在游戏中穿过墙壁，尝试另一边。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Facing_Box_TT",
+      "Text": "“上”使面朝向盒体外（地板朝下、顶面朝上、墙壁朝外）。如果游戏中能走进盒体，请尝试相反朝向。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Points_Header",
+      "Text": "分数"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Points_Header_TT",
+      "Text": "形状由射线检测（点击视口绘制的对象）生成或生成并移动，以及通过小工具移动。点击已放置点的球体即可使用小工具移动它。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Placement_Raycast",
+      "Text": "射线投射"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Placement_Raycast_TT",
+      "Text": "在视口中单击以放置每个点。点会落在单击与地图相交的位置。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Placement_Gizmo",
+      "Text": "操控器"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Placement_Gizmo_TT",
+      "Text": "使用“添加点”功能生成点，然后用工具移动每个点。这些点可以出现在任何地方，包括空中或地图内部。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Placement_Input_TT",
+      "Text": "点数如何放置。在任一模式下，你都可以通过点击它们的球体使用工具来移动已放置的点。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Spawn_Spacing_TT",
+      "Text": "新点生成时距离所选点（或最后一个点）的世界X距离有多远。第一个点是在放置球处生成的。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Add_Point",
+      "Text": "添加点"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Add_Point_TT",
+      "Text": "在选中的点之后（或最后一个点之后）生成一个点，并选择该点，以便小工具移动它。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Placing",
+      "Text": "在视口中点击在最后一个点之后添加一个点。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Place",
+      "Text": "放置点数"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Place_TT",
+      "Text": "每次在视口中单击，都会在地图上的落点添加一个点，直到停止放置。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Stop_Placing",
+      "Text": "停止放置"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Stop_Placing_TT",
+      "Text": "停止添加分数，因此需要再次选择点击。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Remove_Last",
+      "Text": "移除最后一点"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Remove_Last_TT",
+      "Text": "移除最后放置的点。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Clear",
+      "Text": "清除点数"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Clear_TT",
+      "Text": "移除每个点。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Point_Count",
+      "Text": "点数：{0}（至少需要{1}个）"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Point_List_Header",
+      "Text": "点列表"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Point_List_Header_TT",
+      "Text": "每个点的世界位置，按照它们加入的顺序。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Point_Gizmo_TT",
+      "Text": "用操纵杆移动这个点。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Point_Release_TT",
+      "Text": "释放这个点，这样小装置会再次移动选择范围。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Point_Remove_TT",
+      "Text": "移除此点。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Point_Position_TT",
+      "Text": "点 {0} 的世界位置。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Display_Header",
+      "Text": "显示"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Display_Header_TT",
+      "Text": "在视口中如何绘制点和形状。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Point_Size_TT",
+      "Text": "每个点的球体半径。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Show_Preview",
+      "Text": "在视口中显示形状"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Show_Preview_TT",
+      "Text": "在视口中使用碰撞功能绘制点的三角形（在选项卡上方显示碰撞）。放置时隐藏，因此点击会落在地图上而不是形状上。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Nothing_Hit",
+      "Text": "点击处没有东西，因此没有放置任何物品。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Too_Few_Points",
+      "Text": "至少放置 {0} 点。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_No_Wall",
+      "Text": "这些点无法构成墙壁：它们全部位于彼此正上方。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Outline_Invalid",
+      "Text": "从上方看，这些点的轮廓相互交叉或没有面积。移动或移除这些点，使其边缘不交叉。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Box_Flat",
+      "Text": "只有当两点在X轴和Z轴方向上都相距一定距离时，才形成一个盒子。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Flver_Unavailable",
+      "Text": "选择一个或多个当前地图的地图元素或资产来使用它们的FLVER。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Facing_Header",
+      "Text": "朝向"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Facing_Header_TT",
+      "Text": "碰撞面的朝向。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Facing_Input_TT",
+      "Text": "准备在稳固的地面上站立。如果游戏中可以穿透碰撞，尝试另一个朝向。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Material_Header",
+      "Text": "碰撞材质"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Material_Header_TT",
+      "Text": "三角形的碰撞材质。一个名为hkm_Name_Property的FLVER网格保留了该材质。材质选项卡以不同的颜色显示每个面的材质，并可以为新材质上色。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Parameters_Header",
+      "Text": "参数"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Parameters_Header_TT",
+      "Text": "形状的大小，以世界单位计。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Width",
+      "Text": "宽度"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Width_TT",
+      "Text": "X轴方向上的正方形尺寸。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Length",
+      "Text": "长度"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Length_TT",
+      "Text": "正方形沿 Z 轴的尺寸。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Size",
+      "Text": "大小"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Size_TT",
+      "Text": "三角形各边的长度。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Radius",
+      "Text": "半径"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Radius_TT",
+      "Text": "从中心到边缘的距离。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Segments",
+      "Text": "分段"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Segments_TT",
+      "Text": "多少个三角形构成了曲线。更多的三角形会使它更平滑。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Flver_Source",
+      "Text": "来源：{0} ({1})"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Flver_Sources",
+      "Text": "来源：{0} 部分。碰撞点位于 {1} 处。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Flver_None_Readable",
+      "Text": "无法读取任何选中部件的 FLVER。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Flver_Read_Failed",
+      "Text": "无法读取{0}的FLVER（版本号）({1})，因此将其排除在外。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Flver_Read_Failed_Log",
+      "Text": "无法读取{0}的FLVER。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Flver_Meshes_Header",
+      "Text": "网格"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Flver_Meshes_Header_TT",
+      "Text": "每个 FLVER 的哪些网格纳入碰撞。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Flver_All",
+      "Text": "全部"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Flver_All_TT",
+      "Text": "使用每个FLVER版本的所有网格。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Flver_None",
+      "Text": "无"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Flver_None_TT",
+      "Text": "不使用任何网格，仅选几个。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Flver_Simplify_Header",
+      "Text": "简化"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Flver_Simplify_Header_TT",
+      "Text": "对合并后的 FLVER 网格执行一次简化，在保持整体形状的同时减少细节，使碰撞的三角形远少于渲染网格。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Flver_Simplify_Applying",
+      "Text": "网格被简化了。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Flver_Simplify",
+      "Text": "简化网格"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Flver_Simplify_TT",
+      "Text": "折叠网格的边缘，从最便宜的开始，直到达到目标或进一步的折叠会使表面移动超过最大误差。平坦区域减少最多；斜坡、台阶和褶皱保持其形状。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Flver_Simplify_Target",
+      "Text": "目标"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Flver_Simplify_Target_TT",
+      "Text": "保留的三角形比例。如果最大误差首先阻止传递，则可能会保留更少的三角形。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Flver_Simplify_Max_Error",
+      "Text": "最大误差"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Flver_Simplify_Max_Error_TT",
+      "Text": "简化后的表面可以偏离原始位置多远，以米为单位。数值越低，保留更多细节；数值越高，细节减少越多。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Flver_Simplify_Lock_Borders",
+      "Text": "保留边界"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Flver_Simplify_Lock_Borders_TT",
+      "Text": "不要移动网格开放边缘上的顶点或碰撞材质之间的边界，以确保它仍然与邻近的碰撞对象完全匹配，并且每种材质保持其面积。当此选项关闭时，顶点可以移动，但代价很大。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Flver_Simplify_Result",
+      "Text": "从{0}三角形简化为{1}三角形，减少了{2}%。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Flver_Mesh",
+      "Text": "网格 {0}：{1}"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Model_Header",
+      "Text": "模型 ID"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Model_Header_TT",
+      "Text": "新碰撞模型的编号。该部分的模型以“h”开头，后面跟着这个编号，其文件也以此编号命名。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Model_Input_TT",
+      "Text": "六个数字。建议是在地图中高于900000的最大数字之后的第一个未使用数字。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Model_Invalid",
+      "Text": "模型ID必须是六位数字。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Model_Invalid_Hkp",
+      "Text": "模型 ID 必须采用此游戏的格式，例如 {0}。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Model_Input_Hkp_TT",
+      "Text": "在这种游戏的格式中，如{0}。《恶魔之魂》和《黑暗之魂》使用四位数字，加上一个块数字（h1234B1，文件h1234B1A10.hkx）；《黑暗之魂2》使用两位数字，加上四位数字（h01_0200）。建议选择地图最常用的块中的下一个空闲数字。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Model_Used",
+      "Text": "地图已经有一个碰撞点 {0}。在您确认后，其网格将被覆盖。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Preview_Header",
+      "Text": "预览"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Preview_Header_TT",
+      "Text": "碰撞将包含的三角形。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Preview_Triangles",
+      "Text": "三角形：{0}"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Actions_Header_TT",
+      "Text": "创建碰撞。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Action",
+      "Text": "创建碰撞"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Action_TT",
+      "Text": "为所选碰撞类型将碰撞文件添加到地图的绑定器，立即将绑定器写入项目，并添加用于放置该碰撞的碰撞部件（随地图保存）。撤销会移除部件；文件仍保留在绑定器中。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_No_Template_Part",
+      "Text": "{0} 没有碰撞部分可以作为新部分的基准。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_No_Template_File",
+      "Text": "{0} 绑定器没有与单个压缩网格的碰撞文件作为新文件的基准。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Build_Failed",
+      "Text": "构建 {0} 失败，因此没有创建任何内容。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Save_Failed",
+      "Text": "写入碰撞 {0} 的碰撞绑定器失败，因此未添加部件。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Created",
+      "Text": "创建了 {0} 个 ({1} 个三角形)。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Overwrite_Action",
+      "Text": "覆盖碰撞"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Overwrite_Action_TT",
+      "Text": "地图已经包含此模型。确认后，其现有文件将获得新的网格，绑定器中缺失的任何文件将被创建，并且绑定器将被写入项目中。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Overwrite_Title",
+      "Text": "覆盖碰撞"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Overwrite_Text",
+      "Text": "覆盖碰撞网格 {0}？"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Overwrite_File_Replaced",
+      "Text": "{0}：其网格已被替换。实体保留其名称和位置。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Overwrite_File_Created",
+      "Text": "{0}：不在绑定文件中，因此将被创建。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Overwrite_Parts_Kept",
+      "Text": "保留放置该碰撞的 {0} 个碰撞部件，并显示新网格。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Overwrite_Part_Added",
+      "Text": "没有碰撞部分放置它，所以添加了一个。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Overwrite_Undo",
+      "Text": "撤销操作会立即恢复视口中的旧网格，并在保存地图时恢复项目文件中的旧网格。创建的文件会保留在绑定器中。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Overwrite_Confirm",
+      "Text": "覆盖"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Overwrite_Confirm_TT",
+      "Text": "替换碰撞的网格并将绑定文件写入项目。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Overwrite_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Overwrite_Cancel_TT",
+      "Text": "保持碰撞不变。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Overwrite_Pending_Edits",
+      "Text": "{0} 在编辑标签页中有未提交的编辑。请先在这些标签页上方提交或丢弃它们。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Overwrite_Unsupported",
+      "Text": "{0} 无法被覆盖：它没有带有压缩网格的单个身体。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Overwrite_Walls_Unread",
+      "Text": "{0} 地图的 WALL 文件无法读取，因此其墙标记无法清除。没有内容被覆盖。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Overwritten",
+      "Text": "已覆盖 {0}（{1} 个三角形）。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Commit_Walls_Unread",
+      "Text": "无法读取{0}地图的WALL文件，因此其墙壁无法进行重建。没有任何内容被提交；编辑仍然待处理。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Commit_Walls_Remapped",
+      "Text": "将{0}的墙标记移动到其重建的三角形中：{2}个墙三角形的{1}，以及{4}个无跳跃墙三角形的{3}。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Tab_Cleanup",
+      "Text": "清理"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Tab_Material",
+      "Text": "材质"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Description",
+      "Text": "查看并绘制碰撞材质的碰撞材质（碰撞面：脚步声、效果、滑动等）。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Help_Material",
+      "Text": "1. 选择层（如果隐藏了则显示）。当此标签页打开时，该层的每个面都会以其材质的颜色在碰撞区域上被绘制出来，而图例会列出显示的材质以及每种材质对应的面数。\n2. 选择模式会显示被点击面的材质，你可以为其输入任何命中材质ID。要绘制，可以通过表面（一个HitMtrlParam行）和属性来选择材质，从图例中选择，或者使用Pick，它会获取被点击面的材质。\n3. 点击“开始材质绘制”，然后将左键悬停在碰撞点上。当半径为0时，只有光标下方的面被绘制。当半径较大时，该层内的所有面都会被绘制，但受“面朝向限制”的影响，只有朝向被碰撞面的面会被绘制。\n4. 提交（位于标签页上方）会重新构建已重绘的文件并将它们写入项目；丢弃则恢复材质。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Start",
+      "Text": "开始材质绘画"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Start_TT",
+      "Text": "绘制时，在视口中单击或拖动会将所选材质赋予碰撞面，而非选择对象。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Stop",
+      "Text": "停止材质绘制"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Stop_TT",
+      "Text": "停止绘制。重新绘制的面部图像会保留，直到您提交或丢弃它们。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Mode_Material",
+      "Text": "绘制 {0} 碰撞：按住 {1} 到 {2} 与 {3}。在视口中的点击会进行绘制而不是选择。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Mode_Paint",
+      "Text": "绘制"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Mode_Paint_TT",
+      "Text": "将选定的材质给予光标下的面部以及半径内的面部。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Mode_Pick",
+      "Text": "选择"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Mode_Pick_TT",
+      "Text": "点击一个角色以使用其材质进行绘画。点击后，画笔会返回到绘画状态。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Mode_Select",
+      "Text": "选择"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Mode_Select_TT",
+      "Text": "单击面以将其选中。“选中的面”部分会显示其材质，并可输入其命中材质 ID。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Mode_Material_Select",
+      "Text": "选择{0}碰撞面的方式：使用{1}点击来选择一个。在视口中的点击操作会选择面，而不是地图对象。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Selected_Header",
+      "Text": "选定的脸"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Selected_Header_TT",
+      "Text": "该面部在选择模式下被点击，以选择颜色绘制，并且其碰撞材质也被选中。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Selected_None",
+      "Text": "单击碰撞的一个面以将其选中。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Selected_Inactive",
+      "Text": "启动材质绘制，然后点击碰撞面进行选择。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Selected_ID",
+      "Text": "撞击材质ID"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Selected_ID_TT",
+      "Text": "角色的碰撞面撞击材质ID：一个HitMtrlParam行，再加上数百个属性（Safe1-3为100-300，Slide1-2为400-500）。你可以输入任何ID。当你离开该字段时，该ID会被应用；按Escape键可以恢复它。Commit命令会将它写入项目中。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Selected_Revert",
+      "Text": "还原"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Selected_Revert_TT",
+      "Text": "恢复面部的原始材质。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Selected_Use",
+      "Text": "使用此工具绘画"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Selected_Use_TT",
+      "Text": "用角色的材质进行绘制。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Selected_Clear",
+      "Text": "清除选择"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Selected_Clear_TT",
+      "Text": "取消选择该面部。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Mode_Input_TT",
+      "Text": "点击碰撞会发生什么。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Control_Brush",
+      "Text": "在碰撞点上按住 {0} 以进行绘制。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Control_Modes",
+      "Text": "绘制：{0}   拾取：{1}   选择：{2}"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Cursor_Header_TT",
+      "Text": "光标下的面部及其材质。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Cursor_Inactive",
+      "Text": "启动材质绘制以查看光标下的表面。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Cursor_Face",
+      "Text": "身体 {1} 的 {0} 面"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Cursor_Material",
+      "Text": "材质：{0}"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Cursor_Repainted",
+      "Text": "重新绘制了，尚未提交。它是{0}。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Paint_Header",
+      "Text": "绘画材质"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Paint_Header_TT",
+      "Text": "绘制在面上的材质。其表面是项目HitMtrlParam的一行；其属性，以数百为单位，为安全或滑动。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Paint_Colour",
+      "Text": "其在叠加层中的颜色"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Brush_Header_TT",
+      "Text": "点击碰撞会发生什么，以及一次笔画会绘制多少个面。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Radius_Header_TT",
+      "Text": "光标周围要绘制的面数，以米为单位。0表示只绘制光标下方的面。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Radius_Input_TT",
+      "Text": "如果某个角或其中心在半径内，则绘制该面。0 仅绘制光标下的面。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Facing_Header",
+      "Text": "朝向限制"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Facing_Header_TT",
+      "Text": "只有光标下方的面在这个角度内会被绘制，因此绘制地板会使旁边的墙壁保持不变。180度可以绘制所有面。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Facing_Input_TT",
+      "Text": "绘制面与光标下的面之间的最大角度，以度为单位。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Overlay_Header",
+      "Text": "叠加"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Overlay_Header_TT",
+      "Text": "当此标签页打开时，图层的每个面都会以其材质的颜色在碰撞区域上被绘制出来。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Overlay_Toggle",
+      "Text": "显示材质叠加层"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Overlay_Toggle_TT",
+      "Text": "以该材质的颜色绘制每一层的每个面。相同的材质在所有地方都呈现相同的颜色。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Overlay_Alpha_TT",
+      "Text": "覆盖层的不透明度如何。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Legend_Header",
+      "Text": "传说"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Legend_Header_TT",
+      "Text": "该层所显示碰撞的材质，及其颜色和具有各材质的面数。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Legend_Layer_Hidden",
+      "Text": "该层未显示，因此没有覆盖层。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Legend_None",
+      "Text": "该层的碰撞尚未显示。文件会一次读取几个用于叠加。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Legend_Show_All",
+      "Text": "全部显示"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Legend_Show_All_TT",
+      "Text": "在叠加层中重新显示所有材质。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Legend_Shown_TT",
+      "Text": "该材质的表面是否会在覆盖层中被绘制。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Legend_Entry",
+      "Text": "{0}（{1}面）"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Material_Legend_Entry_TT",
+      "Text": "点击即可使用这种材质进行绘画。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Help_Cleanup",
+      "Text": "1. “查找未使用项”列出活动地图中未被其 MSB 任何部件使用的碰撞文件。使用模型 h001234 的部件会使用以 _001234 结尾的 h、l 和 f 文件，无论部件是否启用。\n2. 列出的每个文件默认勾选；取消勾选要保留的文件。再次扫描同一地图时会保留你的选择。\n3. “清理”会从地图的碰撞绑定器中移除已勾选的文件，并立即将绑定器写入项目。此操作无法撤销。\n4. 以编辑器中的 MSB 为准：如果删除部件后未保存地图，游戏中仍保留该部件，但不再有其碰撞。清理后请保存地图。\n有未提交编辑的文件、名称不符合通常模式的文件，以及绑定器中的最后一个碰撞文件始终会保留。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Description",
+      "Text": "移除活跃地图中未被任何部分使用的碰撞文件。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Map_Header",
+      "Text": "地图"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Map_Header_TT",
+      "Text": "已清理活动的地图，其碰撞绑定已清除。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_No_Map",
+      "Text": "加载一张地图并将其设为活动地图以清理其碰撞点。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Actions_Header_TT",
+      "Text": "查找未使用的碰撞文件，然后将其移除。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Find",
+      "Text": "查找未使用的部分"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Find_TT",
+      "Text": "列出当前活跃地图的碰撞文件（h、l和f），这些文件的模型编号未被该地图的任何部分使用。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Remove",
+      "Text": "清理"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Remove_TT",
+      "Text": "从地图的碰撞绑定器中移除已勾选的未使用碰撞文件，并将绑定器写入项目。操作前会询问。此操作无法撤销。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Not_Scanned",
+      "Text": "点击“查找未使用”以列出未被任何部分使用的碰撞文件。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_List_Header",
+      "Text": "未使用的文件"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_List_Header_TT",
+      "Text": "清理程序将移除的碰撞文件。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_None",
+      "Text": "{0} 的每个碰撞文件都被部件使用。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Count",
+      "Text": "{0} 个未使用的碰撞文件，{1} 个已标记为删除。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Tick_All",
+      "Text": "全选"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Tick_All_TT",
+      "Text": "每列出一个文件都进行检查，这样清理操作就会移除所有文件。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Tick_None",
+      "Text": "全部取消勾选"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Tick_None_TT",
+      "Text": "取消勾选列出的每个文件，这样你只能勾选要删除的文件。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Tick_TT",
+      "Text": "清理操作会移除已勾选的文件，并保留未勾选的文件。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Confirm_Title",
+      "Text": "清理碰撞"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Confirm_Text",
+      "Text": "从 {1} 的碰撞绑定器中移除 {0} 个已勾选的未使用碰撞文件？绑定器会立即写入项目，且此操作无法撤销。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Confirm_Remove",
+      "Text": "移除"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Confirm_Remove_TT",
+      "Text": "移除文件并编写绑定文件。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Confirm_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Confirm_Cancel_TT",
+      "Text": "关闭但不移除任何内容。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Removed",
+      "Text": "已从 {1} 的绑定器中移除 {0} 个未使用的碰撞文件。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Removed_File",
+      "Text": "已从{1}中移除{0}。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Kept_Last",
+      "Text": "保留了{0}，即{1}的最后一个碰撞文件，这样绑定器仍然可以容纳新的碰撞数据。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Failed",
+      "Text": "无法编写某些碰撞绑定文件。{0}。请参阅日志以获取详细信息。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_High_Header",
+      "Text": "选中的部件"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_High_Header_TT",
+      "Text": "删除所选碰撞部分的高碰撞等级。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_High_Loose",
+      "Text": "在《恶魔之魂》和《黑暗之魂》中，高碰撞值无法删除。游戏中的每个碰撞都作为游戏文件夹中的单独文件，即使项目没有副本，游戏仍然会读取这些文件。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_High_No_Part",
+      "Text": "选择其中一个碰撞部分以删除其高碰撞值。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_High_Part",
+      "Text": "{0}（模型 {1}）"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_High_None",
+      "Text": "这部分没有高碰撞文件。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_High_File",
+      "Text": "高碰撞：{0}"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_High_Shared",
+      "Text": "{0}个碰撞部件使用此模型，因此它们都失去了此高碰撞等级。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_High_Pending",
+      "Text": "此高碰撞有未提交的编辑。请先提交或放弃这些编辑。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_High_Delete",
+      "Text": "删除高碰撞"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_High_Delete_TT",
+      "Text": "从地图的高碰撞绑定器中移除所选部分的高碰撞文件，并将其写入项目。请优先处理。这不可撤销。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_High_Confirm_Title",
+      "Text": "删除高碰撞"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_High_Confirm_Text",
+      "Text": "从 {1} 的高碰撞绑定器中移除 {0}？绑定器会立即写入项目，且此操作无法撤销。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_High_Confirm_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_High_Confirm_Delete_TT",
+      "Text": "移除文件并写入绑定文件。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_High_Confirm_Cancel_TT",
+      "Text": "关闭而不删除任何内容。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_High_Deleted",
+      "Text": "已从{1}的高碰撞绑定器中删除{0}。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_High_Kept",
+      "Text": "已保留 {0}：它是其绑定器中的最后一个文件，必须保留一个才能接收新碰撞。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Tab_Subtract",
+      "Text": "减去"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Description",
+      "Text": "从碰撞体中切割出一个盒子：里面的内容会被移除，穿过它的三角形也会沿着其面被切割。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Help_Subtract",
+      "Text": "1. 放置盒子：放置在碰撞点上，然后点击它应该放置的碰撞点，或者选择“放置于选择处”将其放置在选定的对象上。\n2. 使用小工具来移动、旋转和调整大小（其缩放手柄设置箱的大小），或者使用位置、旋转和大小字段。旋转以X、Y和Z轴的角度为单位。\n勾选要切割的层。当某个层被勾选时，即使它未显示，其其他层也会被切割。\n4. 受影响的碰撞列表显示了盒子到达的文件，以及它整体移除了多少个三角形和切割了多少个。\n5. 减去它们，重建碰撞，并将绑定文件写入项目。这可以撤销。\n只有可见的碰撞部分被切割。包含未提交编辑或材质更改的文件必须先提交或丢弃。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Box_Header",
+      "Text": "盒体"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Box_Header_TT",
+      "Text": "从碰撞中切出的盒子。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Place",
+      "Text": "放置于碰撞处"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Place_Stop",
+      "Text": "停止放置"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Place_TT",
+      "Text": "下一次单击已勾选层的碰撞时，会将盒体中心置于该处。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Place_Selection",
+      "Text": "放置在选择位置"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Place_Selection_TT",
+      "Text": "将盒子定位在第一个选定的地图对象上。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Clear",
+      "Text": "清除箱"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Clear_TT",
+      "Text": "移除盒体。不切割任何内容。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Placing",
+      "Text": "{0} 在碰撞时放置盒子。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_No_Box",
+      "Text": "目前还没有盒子。将其放置在碰撞区域或选择位置。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Gizmo",
+      "Text": "使用 Gizmo 移动"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Gizmo_TT",
+      "Text": "此选项卡打开时，Gizmo 会移动、旋转盒体并调整其大小，而非作用于所选对象。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Position_Header",
+      "Text": "位置"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Position_Header_TT",
+      "Text": "世界中的盒子中心。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Position_Input_TT",
+      "Text": "盒子的中心：X、Y和Z。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Rotation_Header",
+      "Text": "旋转"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Rotation_Header_TT",
+      "Text": "盒子围绕其中心的旋转方式。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Rotation_Input_TT",
+      "Text": "X、Y和Z方向的度数。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Size_Header",
+      "Text": "大小"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Size_Header_TT",
+      "Text": "盒子的宽度、高度和深度。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Size_Input_TT",
+      "Text": "盒体沿自身 X、Y 和 Z 轴的尺寸。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Layers_Header",
+      "Text": "层"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Layers_Header_TT",
+      "Text": "碰撞层是盒子切割的对象。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Layer_TT",
+      "Text": "这个盒子是否切割这一层。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_No_Layers",
+      "Text": "未勾选任何层，因此不会切割任何内容。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Preview_Header",
+      "Text": "受影响的碰撞"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Preview_Header_TT",
+      "Text": "该盒子到达的文件，以及“减去”会对每个文件做何处理。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Preview_None",
+      "Text": "该盒子没有触及到标记层的任何可见碰撞区域。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Preview_File",
+      "Text": "{0}：移除 {1} 个三角形，切割 {2} 个。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Blocked",
+      "Text": "{0} 有未提交的编辑。在减去之前，请提交或丢弃它们。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Actions_Header_TT",
+      "Text": "将盒子从受影响的碰撞区域切出。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Apply",
+      "Text": "减去"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Apply_TT",
+      "Text": "从受影响的碰撞中切出盒体，重建碰撞并将碰撞绑定器写入项目。可撤销。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Applied",
+      "Text": "减去的盒子：{0}个三角形被移除，{1}个被切割在{2}。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Rebuilt",
+      "Text": "减去：重建了{0}的身体：移除了{1}个三角形，进行了{2}次切割，之前的{3}个三角形，之后的{4}个三角形。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Failed_Pending",
+      "Text": "无法删除：{0} 有未提交的编辑。请先提交或丢弃它们。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Failed_Cut",
+      "Text": "无法从 {0} 中切出盒体。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Failed_Empty",
+      "Text": "无法执行减去操作：该盒体覆盖了 {0} 的某个碰撞体的全部区域，会使该碰撞体不剩任何三角面。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Mode_Subtract_Placing",
+      "Text": "将减法框放置在碰撞位置：{0}。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Mode_Subtract_Gizmo",
+      "Text": "这个小装置移动的是减法框，而不是选择框。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Tab_Merge",
+      "Text": "合并"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Merge_Description",
+      "Text": "将选中的碰撞部件合并为第一个选中的部件，形成一个网格。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Help_Merge",
+      "Text": "1. 首先选择要保留的碰撞部分，然后将其与其他部分合并到该选择中。\n2. 选择列表了它们的顺序：第一个保持其碰撞特性，并获得其他特性。\n3. 结果列表显示了被重建的文件，以及它们现在拥有的三角形数量和增益。高碰撞和低碰撞分别合并；坠落保护保持不变。\n4. 合并操作会重建第一部分的碰撞数据，删除其他部分，并将碰撞绑定文件写入项目。此操作可以撤销。保存地图以保持被删除部分的不可见。\n其他放置第一部分模型的部位也显示了合并后的碰撞效果。包含未提交编辑或材质更改的文件必须先提交或丢弃。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Merge_Selection_Header",
+      "Text": "选择"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Merge_Selection_Header_TT",
+      "Text": "选定的碰撞部分，按选择顺序。第一个保留合并后的碰撞。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Merge_Select_More",
+      "Text": "选择两个或更多的碰撞部分。首先选择的那个保留合并后的碰撞状态。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Merge_Host",
+      "Text": "1. {0}（{1}）：保留合并后的碰撞。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Merge_Source",
+      "Text": "{0} ({1}): 合并后删除。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Merge_Result_Header",
+      "Text": "结果"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Merge_Result_Header_TT",
+      "Text": "重建的第一部分的文件，以及它们增加了多少三角形。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Merge_Layer",
+      "Text": "{0}：{1}个三角形 + {2}个合并 = {3}。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Merge_Shared",
+      "Text": "另有 {0} 个部件放置 {1}：它们也会显示合并后的碰撞。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Merge_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Merge_Actions_Header_TT",
+      "Text": "合并选定的碰撞部分。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Merge_Apply",
+      "Text": "合并"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Merge_Apply_TT",
+      "Text": "将其他选定部分的碰撞信息合并到第一个部分的碰撞信息中，删除其他部分，并将碰撞绑定文件写入项目中。可以撤销操作。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Merge_No_Collision",
+      "Text": "{0} 没有可以编辑的高或低碰撞。请确保其碰撞已加载并显示。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Merge_Same_Model",
+      "Text": "{0} 与第一个部件放置同一模型（{1}），因此无法合并到其中。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Merge_Missing_Layer",
+      "Text": "{0} 有 {1} 次碰撞，但 {2} 没有，因此它会丢失。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Merge_Pending",
+      "Text": "{0} 有未提交的编辑。在合并之前请提交或丢弃它们。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Merge_Nothing",
+      "Text": "没有需要合并的内容。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Merge_Failed_Transform",
+      "Text": "无法合并：{0} 的放置变换不可逆（其缩放是否为 0？）。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Merge_Rebuilt",
+      "Text": "合并：重建了{0}的第一部分：{1}个三角形，{2}个已合并，{3}之后。"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Merge_History",
+      "Text": "将{0}次碰撞合并为{1}次"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Merge_Applied",
+      "Text": "将{0}部分合并到{1}中并删除它们：重建了{2}。"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "Param": "SOUND_AUTO_ENV_SOUND_GROUP_PARAM_ST",
+  "Type": "SOUND_AUTO_ENV_SOUND_GROUP_PARAM_ST",
+  "Name": "SOUND_AUTO_ENV_SOUND_GROUP_PARAM_ST",
+  "Description": "由 MSB 声音区域创建的水声。具有相同 Water Type 和 Water ID 的区域组成一个组，其行 ID 为 Water Type × 1000 + Water ID（Water Type 1 为海洋、2 为湖泊、3 为河流；Water Type 大于 3 时使用行 0）。该组播放一个声音，其声源沿这些区域跟随听者。",
+  "Fields": [
+    {
+      "Field": "SoundNo",
+      "Name": "声音编号",
+      "Description": "小组播放的声音ID（类型a，环境声音）。-1：无声音。"
+    },
+    {
+      "Field": "ExpandRange",
+      "Name": "展开范围",
+      "Description": "声音在听众距离该群体区域一定距离（米）内时播放。0：仅在进入区域时播放。"
+    },
+    {
+      "Field": "FollowSpeed",
+      "Name": "遵循速度",
+      "Description": "修正了声音源每次更新向目标移动的距离（米）部分。目标是区域内听者的位置，否则为区域中最近的点。步速 = 跟随速度 + 跟随速率 × 剩余距离，绝不会超过目标。"
+    },
+    {
+      "Field": "FollowRate",
+      "Name": "遵循率",
+      "Description": "声音源步长的比例部分：此剩余距离到目标的距离比例会在每次更新时增加（参见跟随速度）。"
+    }
+  ]
+}

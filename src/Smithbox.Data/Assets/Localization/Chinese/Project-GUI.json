@@ -1,0 +1,32 @@
+{
+  "Entries": [
+    {
+      "Key": "PROJECT_Window_Project_Editor",
+      "Text": "项目"
+    },
+    {
+      "Key": "PROJECT_Editor_Title",
+      "Text": "项目编辑器"
+    },
+    {
+      "Key": "PROJECT_Sidebar_Group_TT",
+      "Text": "双击以显示或隐藏此组中的项目。"
+    },
+    {
+      "Key": "PROJECT_Menu_File",
+      "Text": "文件"
+    },
+    {
+      "Key": "PROJECT_Action_Open_Project_Storage",
+      "Text": "打开项目存储"
+    },
+    {
+      "Key": "PROJECT_Action_Open_Project_Storage_TT",
+      "Text": "打开存放项目文件的文件夹。"
+    },
+    {
+      "Key": "PROJECT_Open_Project_Storage_Failed",
+      "Text": "无法打开项目存储文件夹{0}：{1}"
+    }
+  ]
+}

@@ -1,0 +1,1556 @@
+{
+  "Entries": [
+    {
+      "Key": "BHV_Editor_Stub",
+      "Text": "行为编辑器"
+    },
+    {
+      "Key": "BHV_Window_Files",
+      "Text": "文件"
+    },
+    {
+      "Key": "BHV_Window_States",
+      "Text": "状态"
+    },
+    {
+      "Key": "BHV_Window_Transitions",
+      "Text": "转换"
+    },
+    {
+      "Key": "BHV_Window_Animations",
+      "Text": "动画"
+    },
+    {
+      "Key": "BHV_Window_Structures",
+      "Text": "结构"
+    },
+    {
+      "Key": "BHV_Window_Properties",
+      "Text": "属性"
+    },
+    {
+      "Key": "BHV_View_Toggle_Hex",
+      "Text": "十六进制视图"
+    },
+    {
+      "Key": "BHV_View_Toggle_Hex_TT",
+      "Text": "在每条记录的已知字段下方显示其原始字节数。已知字段已着色；将鼠标悬停在字节上即可查看它属于哪个字段。"
+    },
+    {
+      "Key": "BHV_View_Toggle_Game_Order",
+      "Text": "游戏中的转换顺序"
+    },
+    {
+      "Key": "BHV_View_Toggle_Game_Order_TT",
+      "Text": "按游戏尝试的顺序列出一个状态的转换：从最后到最早。条件满足的第一个状态将被采用。"
+    },
+    {
+      "Key": "BHV_Data_Setup_Primary_Bank_PASS",
+      "Text": "行为编辑器：已加载 {0} 个 behbnd。"
+    },
+    {
+      "Key": "BHV_Data_Setup_Primary_Bank_FAIL",
+      "Text": "行为编辑器：未能加载行为数据。"
+    },
+    {
+      "Key": "BHV_Data_Log_Failed_to_Find_File",
+      "Text": "行为编辑器：未找到{0}。"
+    },
+    {
+      "Key": "BHV_Data_Log_Failed_to_Read_File",
+      "Text": "行为编辑器：未能读取{0}。"
+    },
+    {
+      "Key": "BHV_Data_Log_Failed_to_Read_BHV",
+      "Text": "行为编辑器：无法读取 {1} 中的 {0}。它将以灰色显示，保存时保持不变。"
+    },
+    {
+      "Key": "BHV_Data_Log_Failed_to_Read_Enum",
+      "Text": "行为编辑器：未能读取枚举文件 {0}。"
+    },
+    {
+      "Key": "BHV_Data_Log_Entry_Missing",
+      "Text": "行为编辑器：{0} 不再存在于项目的 {1} 副本中，因此未保存。"
+    },
+    {
+      "Key": "BHV_FileList_Header",
+      "Text": "行为文件"
+    },
+    {
+      "Key": "BHV_FileList_Header_TT",
+      "Text": "每个角色的 behbnd 及其 .bhv 状态机：basenormal.bhv（身体）、weapon.bhv 和 wNNN.bhv（每种武器一个）。在任务中，玩家 AC 使用 c0200。"
+    },
+    {
+      "Key": "BHV_FileList_No_Binders",
+      "Text": "未找到与.bhv文件相关的数据。"
+    },
+    {
+      "Key": "BHV_FileList_Binder_TT",
+      "Text": "{0}\n{1} .bhv 文件，{2} 其他条目（保存时保持不变）。"
+    },
+    {
+      "Key": "BHV_FileList_File_Info",
+      "Text": "v{0} {1}, {2} 状态"
+    },
+    {
+      "Key": "BHV_FileList_Old_Version_TT",
+      "Text": "版本 {0}：文件可准确读取和保存，但其字段与枚举表不匹配，因此很少字段有名称。"
+    },
+    {
+      "Key": "BHV_FileList_Unreadable_TT",
+      "Text": "此文件无法读取。在保存时保持不变。"
+    },
+    {
+      "Key": "BHV_Kind_Weapon",
+      "Text": "武器"
+    },
+    {
+      "Key": "BHV_Kind_Base",
+      "Text": "基础"
+    },
+    {
+      "Key": "BHV_Kind_Empty",
+      "Text": "空"
+    },
+    {
+      "Key": "BHV_Kind_Unknown",
+      "Text": "未知"
+    },
+    {
+      "Key": "BHV_StateList_Header",
+      "Text": "状态"
+    },
+    {
+      "Key": "BHV_StateList_Header_TT",
+      "Text": "文件的状态。Animation是记录播放状态的动画记录（身体+0x00）及其TAE动画ID。Out和In表示离开和进入状态的转换次数。"
+    },
+    {
+      "Key": "BHV_StateList_Filter_TT",
+      "Text": "匹配索引、ID、“kind N”或 TAE 动画 ID。"
+    },
+    {
+      "Key": "BHV_StateList_No_Incoming_TT",
+      "Text": "此文件中没有过渡环节。这是正常的：游戏代码直接进入某些状态（射击、动画结束）。"
+    },
+    {
+      "Key": "BHV_TransitionView_Header",
+      "Text": "转换"
+    },
+    {
+      "Key": "BHV_TransitionView_Header_TT",
+      "Text": "所选状态的转换及其条件。双击转换即可进入其目标状态。"
+    },
+    {
+      "Key": "BHV_TransitionView_Outgoing",
+      "Text": "传出（{0}）"
+    },
+    {
+      "Key": "BHV_TransitionView_Outgoing_TT",
+      "Text": "游戏按此顺序尝试这些选项，跳过所有导致回到当前状态的选项，然后选择第一个条件都满足的选项。条件按顺序进行检查。"
+    },
+    {
+      "Key": "BHV_TransitionView_Incoming",
+      "Text": "传入的({0})"
+    },
+    {
+      "Key": "BHV_TransitionView_Incoming_TT",
+      "Text": "其他状态中的转换通向这里。点击一个即可进入其状态。"
+    },
+    {
+      "Key": "BHV_TransitionView_No_Outgoing",
+      "Text": "没有过渡：游戏代码会从此状态继续。"
+    },
+    {
+      "Key": "BHV_TransitionView_Transition",
+      "Text": "#{0} → {1}, {2} 条件"
+    },
+    {
+      "Key": "BHV_TransitionView_Matrix",
+      "Text": "矩阵 {0}"
+    },
+    {
+      "Key": "BHV_TransitionView_Transition_TT",
+      "Text": "点击显示过渡的参数。双击进入目标状态。"
+    },
+    {
+      "Key": "BHV_TransitionView_Self_TT",
+      "Text": "此过渡返回同一状态，因此游戏会跳过它。"
+    },
+    {
+      "Key": "BHV_TransitionView_Jump_TT",
+      "Text": "进入这种状态。"
+    },
+    {
+      "Key": "BHV_TransitionView_Condition",
+      "Text": "#{0} 类型 {1} ({2} 字节)"
+    },
+    {
+      "Key": "BHV_TransitionView_Optional",
+      "Text": "[可能失败]"
+    },
+    {
+      "Key": "BHV_AnimationList_Header",
+      "Text": "动画"
+    },
+    {
+      "Key": "BHV_AnimationList_Header_TT",
+      "Text": "文件的动画记录。状态通过索引来引用；每个记录都以TAE动画ID开始。使用次数统计播放该记录的状态体槽位数量。"
+    },
+    {
+      "Key": "BHV_StructureList_Header",
+      "Text": "结构"
+    },
+    {
+      "Key": "BHV_StructureList_Header_TT",
+      "Text": "文件头以及尚未解码的记录列表，以原始字节的形式显示。"
+    },
+    {
+      "Key": "BHV_StructureList_File",
+      "Text": "文件头和前导数据"
+    },
+    {
+      "Key": "BHV_StructureList_File_TT",
+      "Text": "显示文件的版本、计数和序言。序言包含游戏直接读取的状态索引。"
+    },
+    {
+      "Key": "BHV_StructureList_Struct_C",
+      "Text": "C结构体({0}，每个0x{1:X}字节）"
+    },
+    {
+      "Key": "BHV_StructureList_Struct_D",
+      "Text": "结构 D ({0})"
+    },
+    {
+      "Key": "BHV_StructureList_Struct_D_Entry",
+      "Text": "D {0}：Unk10 {1}，{2} 个 DA"
+    },
+    {
+      "Key": "BHV_StructureList_Strings",
+      "Text": "字符串({0})"
+    },
+    {
+      "Key": "BHV_Properties_Header",
+      "Text": "属性"
+    },
+    {
+      "Key": "BHV_Properties_Header_TT",
+      "Text": "选定的记录。已知字段已命名；其余为原始字节。目前只读。"
+    },
+    {
+      "Key": "BHV_Properties_Blob_TT",
+      "Text": "已知字段来自游戏文件调查和游戏代码。未着色的字节尚未解码。"
+    },
+    {
+      "Key": "BHV_Properties_File",
+      "Text": "文件"
+    },
+    {
+      "Key": "BHV_Properties_Entry_ID",
+      "Text": "条目 ID"
+    },
+    {
+      "Key": "BHV_Properties_Version",
+      "Text": "版本"
+    },
+    {
+      "Key": "BHV_Properties_Kind",
+      "Text": "类型"
+    },
+    {
+      "Key": "BHV_Properties_Counts",
+      "Text": "内容"
+    },
+    {
+      "Key": "BHV_Properties_Counts_Value",
+      "Text": "{0} 状态，{1} 转换，{2} 条件，{3} 动画"
+    },
+    {
+      "Key": "BHV_Properties_Struct_C_Size",
+      "Text": "C语言结构的大小"
+    },
+    {
+      "Key": "BHV_Properties_Old_Version",
+      "Text": "版本 {0}：只有版本 12 文件的原始数据内部字段具有名称。结构字段和原始字节仍可编辑，但编辑在游戏中的作用尚未验证。"
+    },
+    {
+      "Key": "BHV_Properties_Preamble",
+      "Text": "前言（{0}字节）"
+    },
+    {
+      "Key": "BHV_Properties_Index",
+      "Text": "索引"
+    },
+    {
+      "Key": "BHV_Properties_ID",
+      "Text": "ID"
+    },
+    {
+      "Key": "BHV_Properties_State_Kind",
+      "Text": "类型"
+    },
+    {
+      "Key": "BHV_Properties_Transitions",
+      "Text": "转换"
+    },
+    {
+      "Key": "BHV_Properties_Transitions_Value",
+      "Text": "{0} 已移除，{1} 已加入"
+    },
+    {
+      "Key": "BHV_Properties_Preamble_Refs",
+      "Text": "前言引用"
+    },
+    {
+      "Key": "BHV_Properties_Body",
+      "Text": "主体（{0} 字节）"
+    },
+    {
+      "Key": "BHV_Properties_State_Data",
+      "Text": "数据（{0}字节）"
+    },
+    {
+      "Key": "BHV_Properties_From",
+      "Text": "从"
+    },
+    {
+      "Key": "BHV_Properties_Target",
+      "Text": "目标"
+    },
+    {
+      "Key": "BHV_Properties_Conditions",
+      "Text": "条件"
+    },
+    {
+      "Key": "BHV_Properties_Params",
+      "Text": "参数({0}字节)"
+    },
+    {
+      "Key": "BHV_Properties_Condition_Type",
+      "Text": "类型"
+    },
+    {
+      "Key": "BHV_Properties_Condition_Unk02",
+      "Text": "未使用（可能失败）"
+    },
+    {
+      "Key": "BHV_Properties_Condition_Unk02_TT",
+      "Text": "当Unk02被设置时，此条件未满足并不会导致过渡失败（根据游戏代码）。"
+    },
+    {
+      "Key": "BHV_Properties_Condition_Unk03",
+      "Text": "未使用"
+    },
+    {
+      "Key": "BHV_Properties_Condition_Unk08",
+      "Text": "未使用"
+    },
+    {
+      "Key": "BHV_Properties_Condition_Unk0B",
+      "Text": "未使用"
+    },
+    {
+      "Key": "BHV_Properties_Condition_Data",
+      "Text": "数据（{0}字节）"
+    },
+    {
+      "Key": "BHV_Properties_Used_By",
+      "Text": "使用方"
+    },
+    {
+      "Key": "BHV_Properties_Record",
+      "Text": "记录 {0} 字节"
+    },
+    {
+      "Key": "BHV_Properties_Unk10",
+      "Text": "未知"
+    },
+    {
+      "Key": "BHV_Properties_Struct_DA_Count",
+      "Text": "DA 计数"
+    },
+    {
+      "Key": "BHV_Properties_Struct_DA",
+      "Text": "DA {0}（{1} 字节）"
+    },
+    {
+      "Key": "BHV_Column_Index",
+      "Text": "#"
+    },
+    {
+      "Key": "BHV_Column_ID",
+      "Text": "ID"
+    },
+    {
+      "Key": "BHV_Column_Kind",
+      "Text": "类型"
+    },
+    {
+      "Key": "BHV_Column_Animation",
+      "Text": "动画"
+    },
+    {
+      "Key": "BHV_Column_Out",
+      "Text": "输出"
+    },
+    {
+      "Key": "BHV_Column_In",
+      "Text": "在"
+    },
+    {
+      "Key": "BHV_Column_Tae_Id",
+      "Text": "TAE ID"
+    },
+    {
+      "Key": "BHV_Column_Extra_Ids",
+      "Text": "额外ID"
+    },
+    {
+      "Key": "BHV_Column_Blend",
+      "Text": "混合"
+    },
+    {
+      "Key": "BHV_Column_Used_By",
+      "Text": "被游戏使用"
+    },
+    {
+      "Key": "BHV_Column_Offset",
+      "Text": "偏移"
+    },
+    {
+      "Key": "BHV_Column_Field",
+      "Text": "字段"
+    },
+    {
+      "Key": "BHV_Column_Value",
+      "Text": "值"
+    },
+    {
+      "Key": "BHV_Column_Meaning",
+      "Text": "含义"
+    },
+    {
+      "Key": "BHV_Label_None",
+      "Text": "无"
+    },
+    {
+      "Key": "BHV_Label_Out_Of_Range",
+      "Text": "{0}（超出范围）"
+    },
+    {
+      "Key": "BHV_Label_State",
+      "Text": "[{0}] ID {1}，类型 {2}"
+    },
+    {
+      "Key": "BHV_Label_Animation",
+      "Text": "[{0}] 替换为 {1}"
+    },
+    {
+      "Key": "BHV_Label_Animation_No_Id",
+      "Text": "[{0}] 没有TAE ID"
+    },
+    {
+      "Key": "BHV_Label_Tae_Animation",
+      "Text": "TAE 动画"
+    },
+    {
+      "Key": "BHV_Label_Param_Row",
+      "Text": "{0} 行"
+    },
+    {
+      "Key": "BHV_Label_Unknown_Enum_Value",
+      "Text": "不在枚举中"
+    },
+    {
+      "Key": "BHV_Label_Empty_Blob",
+      "Text": "（空）"
+    },
+    {
+      "Key": "BHV_Label_Select_File",
+      "Text": "选择一个 .bhv 文件。"
+    },
+    {
+      "Key": "BHV_Label_Select_State",
+      "Text": "选择一种状态。"
+    },
+    {
+      "Key": "BHV_Field_Type_TT",
+      "Text": "存储为 {0}。"
+    },
+    {
+      "Key": "BHV_Field_State_Animation",
+      "Text": "动画"
+    },
+    {
+      "Key": "BHV_Field_State_Animation_2",
+      "Text": "动画2"
+    },
+    {
+      "Key": "BHV_Field_State_Animation_3",
+      "Text": "动画 3"
+    },
+    {
+      "Key": "BHV_Field_State_Local_Action_Type",
+      "Text": "本地动作类型"
+    },
+    {
+      "Key": "BHV_Field_State_Atk_Action_Type_1",
+      "Text": "攻击动作类型1"
+    },
+    {
+      "Key": "BHV_Field_State_Atk_Action_Type_2",
+      "Text": "攻击动作类型2"
+    },
+    {
+      "Key": "BHV_Field_State_Atk_Action_Type_3",
+      "Text": "攻击动作类型 3"
+    },
+    {
+      "Key": "BHV_Field_State_Atk_Action_Type_4",
+      "Text": "攻击动作类型4"
+    },
+    {
+      "Key": "BHV_Field_State_Action_Ai_Type",
+      "Text": "AI 动作类型"
+    },
+    {
+      "Key": "BHV_Field_State_Action_Sound_Type",
+      "Text": "声音动作类型"
+    },
+    {
+      "Key": "BHV_Field_State_Action_Type_1",
+      "Text": "动作类型 1"
+    },
+    {
+      "Key": "BHV_Field_State_Action_Type_2",
+      "Text": "动作类型2"
+    },
+    {
+      "Key": "BHV_Field_State_Action_Type_3",
+      "Text": "动作类型3"
+    },
+    {
+      "Key": "BHV_Field_State_Action_Type_4",
+      "Text": "动作类型4"
+    },
+    {
+      "Key": "BHV_Field_Params_Flag_00",
+      "Text": "标志 0x00"
+    },
+    {
+      "Key": "BHV_Field_Params_Type",
+      "Text": "参数类型"
+    },
+    {
+      "Key": "BHV_Field_Params_Has_Time",
+      "Text": "有时间"
+    },
+    {
+      "Key": "BHV_Field_Params_Change_State_Matrix",
+      "Text": "更改状态矩阵"
+    },
+    {
+      "Key": "BHV_Field_Params_Time",
+      "Text": "时间"
+    },
+    {
+      "Key": "BHV_Field_Params_Flag_0C",
+      "Text": "标志 0x0C"
+    },
+    {
+      "Key": "BHV_Field_Params_Flag_0D",
+      "Text": "标志 0x0D"
+    },
+    {
+      "Key": "BHV_Field_Params_Flag_0E",
+      "Text": "标志 0x0E"
+    },
+    {
+      "Key": "BHV_Field_Params_Flag_0F",
+      "Text": "标志 0x0F"
+    },
+    {
+      "Key": "BHV_Field_Condition_SpEffect",
+      "Text": "Sp效应"
+    },
+    {
+      "Key": "BHV_Field_Condition_Action_Type",
+      "Text": "动作类型"
+    },
+    {
+      "Key": "BHV_Field_Condition_Atk_Action_Type",
+      "Text": "攻击动作类型"
+    },
+    {
+      "Key": "BHV_Field_Condition_Local_Action_Type",
+      "Text": "本地动作类型"
+    },
+    {
+      "Key": "BHV_Field_Animation_Id",
+      "Text": "TAE动画ID"
+    },
+    {
+      "Key": "BHV_Field_Animation_Extra_Id_1",
+      "Text": "额外的动画ID 1"
+    },
+    {
+      "Key": "BHV_Field_Animation_Extra_Id_2",
+      "Text": "额外的动画ID 2"
+    },
+    {
+      "Key": "BHV_Field_Animation_Extra_Id_3",
+      "Text": "额外动画 ID 3"
+    },
+    {
+      "Key": "BHV_Field_Animation_Blend_Time",
+      "Text": "混合时间（可能）"
+    },
+    {
+      "Key": "BHV_Field_Animation_Part_1",
+      "Text": "第一部分"
+    },
+    {
+      "Key": "BHV_Field_Animation_Weight_1",
+      "Text": "重量 1"
+    },
+    {
+      "Key": "BHV_Field_Animation_Part_2",
+      "Text": "部分 2"
+    },
+    {
+      "Key": "BHV_Field_Animation_Weight_2",
+      "Text": "重量 2"
+    },
+    {
+      "Key": "BHV_Field_Animation_Part_3",
+      "Text": "第三部分"
+    },
+    {
+      "Key": "BHV_Field_Animation_Weight_3",
+      "Text": "重量 3"
+    },
+    {
+      "Key": "BHV_Field_Animation_Part_4",
+      "Text": "部分 4"
+    },
+    {
+      "Key": "BHV_Field_Animation_Weight_4",
+      "Text": "重量 4"
+    },
+    {
+      "Key": "BHV_Field_Preamble_Weapon_Number",
+      "Text": "武器编号"
+    },
+    {
+      "Key": "BHV_Field_Preamble_State",
+      "Text": "状态"
+    },
+    {
+      "Key": "BHV_Field_Preamble_Flag_A4",
+      "Text": "标志 0xA4"
+    },
+    {
+      "Key": "BHV_Field_Preamble_Value_A5",
+      "Text": "值0xA5（当设置0xA4时使用）"
+    },
+    {
+      "Key": "BHV_Properties_File_Unk02",
+      "Text": "未使用"
+    },
+    {
+      "Key": "BHV_Properties_ID_TT",
+      "Text": "在文件中必须唯一。更改ID不会更新通过ID查找状态的引用。哪些字段会执行此操作尚不清楚。"
+    },
+    {
+      "Key": "BHV_Properties_State_Kind_TT",
+      "Text": "含义未知。它与主体字段共同确定状态数据的布局。"
+    },
+    {
+      "Key": "BHV_Properties_Condition_Type_TT",
+      "Text": "条件数据按类型读取。更改类型会保留数据字节，新类型可能会以不同的方式读取这些数据字节。"
+    },
+    {
+      "Key": "BHV_Edit_Out_Of_Range",
+      "Text": "行为编辑器：{0} 位于 {1} 到 {2} 之外；编辑未生效。"
+    },
+    {
+      "Key": "BHV_Edit_Duplicate_State_ID",
+      "Text": "行为编辑器：另一个状态已经具有ID {0}；无法编辑。"
+    },
+    {
+      "Key": "BHV_Edit_Hex_Invalid",
+      "Text": "行为编辑器：“{0}”不是完整的十六进制字节；未应用编辑。"
+    },
+    {
+      "Key": "BHV_Edit_Enum_Unnamed",
+      "Text": "{0}：（不在枚举中）"
+    },
+    {
+      "Key": "BHV_Hex_Click_To_Edit",
+      "Text": "点击一个字节开始编辑。"
+    },
+    {
+      "Key": "BHV_Hex_Offset",
+      "Text": "偏移"
+    },
+    {
+      "Key": "BHV_Hex_Bytes",
+      "Text": "字节"
+    },
+    {
+      "Key": "BHV_Hex_Bytes_TT",
+      "Text": "从光标开始的最多 16 个字节。输入的字节会从光标处开始覆盖。记录长度保持不变，因此超出末尾的字节会被丢弃。"
+    },
+    {
+      "Key": "BHV_Edit_Add_State",
+      "Text": "添加状态"
+    },
+    {
+      "Key": "BHV_Edit_Add_State_TT",
+      "Text": "使用下一个空闲的ID添加一个空状态。它不播放动画，也没有过渡效果；除非有过渡或序言槽指向它，否则没有任何东西进入其中。"
+    },
+    {
+      "Key": "BHV_Edit_Duplicate_State",
+      "Text": "重复状态"
+    },
+    {
+      "Key": "BHV_Edit_Duplicate_State_TT",
+      "Text": "使用下一个空闲 ID 追加一个副本。其过渡目标与原状态相同；目前还没有任何过渡指向该副本。"
+    },
+    {
+      "Key": "BHV_Edit_Delete_State",
+      "Text": "删除状态..."
+    },
+    {
+      "Key": "BHV_Edit_Add_Animation",
+      "Text": "添加动画"
+    },
+    {
+      "Key": "BHV_Edit_Add_Animation_TT",
+      "Text": "添加一条动画记录，TAE ID为-1（无）。"
+    },
+    {
+      "Key": "BHV_Edit_Duplicate_Animation",
+      "Text": "复制动画"
+    },
+    {
+      "Key": "BHV_Edit_Delete_Animation",
+      "Text": "删除动画..."
+    },
+    {
+      "Key": "BHV_Edit_Add_Transition",
+      "Text": "添加过渡效果"
+    },
+    {
+      "Key": "BHV_Edit_Add_Transition_TT",
+      "Text": "在状态本身上添加过渡，无需条件。游戏会跳过到当前状态的过渡，因此在你改变其目标之前它不会执行任何操作。"
+    },
+    {
+      "Key": "BHV_Edit_Duplicate_Transition",
+      "Text": "复制过渡"
+    },
+    {
+      "Key": "BHV_Edit_Delete_Transition",
+      "Text": "删除过渡"
+    },
+    {
+      "Key": "BHV_Edit_Try_Sooner",
+      "Text": "尝试更快"
+    },
+    {
+      "Key": "BHV_Edit_Try_Later",
+      "Text": "稍后尝试"
+    },
+    {
+      "Key": "BHV_Edit_Try_Order_TT",
+      "Text": "游戏按文件中从后到前的顺序尝试过渡，并采用第一个条件通过的过渡。"
+    },
+    {
+      "Key": "BHV_Edit_Add_Condition",
+      "Text": "添加条件"
+    },
+    {
+      "Key": "BHV_Edit_Add_Condition_TT",
+      "Text": "添加一个类型为0的条件，没有数据，标记为可选（Unk02 = 1），以便它不会使过渡失败。在依赖它之前，先设置其类型和数据。"
+    },
+    {
+      "Key": "BHV_Edit_Duplicate_Condition",
+      "Text": "重复条件"
+    },
+    {
+      "Key": "BHV_Edit_Delete_Condition",
+      "Text": "删除条件"
+    },
+    {
+      "Key": "BHV_Edit_Run_Sooner",
+      "Text": "更快运行"
+    },
+    {
+      "Key": "BHV_Edit_Run_Later",
+      "Text": "延迟运行"
+    },
+    {
+      "Key": "BHV_Delete_Title",
+      "Text": "删除"
+    },
+    {
+      "Key": "BHV_Delete_Confirm",
+      "Text": "删除"
+    },
+    {
+      "Key": "BHV_Delete_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "BHV_Delete_State_Message",
+      "Text": "删除 {0}？\n\n- 将 {1} 过渡内容移除。\n- 指向它的{2}前导码槽将被设置为-1（无）。游戏是否接受-1尚不确定。\n- 向下移动一个索引后变为{3}状态；所有已知的参考都重新编号。"
+    },
+    {
+      "Key": "BHV_Delete_Animation_Message",
+      "Text": "删除 {0}？\n\n- 播放它的 {1} 个状态主体槽将设为 -1（无）。\n- 其后的 {2} 条记录索引均减 1；所有已知引用都会重新编号。"
+    },
+    {
+      "Key": "BHV_Delete_Unknown_Refs",
+      "Text": "仅已知的索引字段被重新编号。未解码数据中的索引现在会指向不同的记录。撤销操作会恢复所有内容。"
+    },
+    {
+      "Key": "BHV_Delete_State_Log",
+      "Text": "行为编辑器：在{1}中删除了状态{0}；移除了进入它的{2}转换，将{3}前置文本槽设置为-1。"
+    },
+    {
+      "Key": "BHV_Properties_Length",
+      "Text": "长度"
+    },
+    {
+      "Key": "BHV_Properties_Length_TT",
+      "Text": "调整此数据的大小。保留起始内容，新字节为 0。文件中未存储其长度，因此任何大小都可保存，但游戏会从中读取什么尚不明确。"
+    },
+    {
+      "Key": "BHV_Window_Graph",
+      "Text": "图表"
+    },
+    {
+      "Key": "BHV_Graph_Header",
+      "Text": "图表"
+    },
+    {
+      "Key": "BHV_Graph_Header_TT",
+      "Text": "状态是节点，转换是链接。所选状态按游戏尝试的顺序列出其转换（文件末尾的最后一个优先显示）。其他状态显示其所有转换的一个图标；悬停可查看列表。点击进行选择。将转换图标拖到节点上即可重新定位，或者拖动“+”或紧凑图标添加转换。灰色标题表示没有转换引导（游戏代码进入该状态）。"
+    },
+    {
+      "Key": "BHV_Graph_Focus_All_Too_Big",
+      "Text": "仅适用于状态最多为{0}的文件。请改用“Steps”选项。"
+    },
+    {
+      "Key": "BHV_Graph_Hidden",
+      "Text": "{0} 状态未显示"
+    },
+    {
+      "Key": "BHV_Graph_Hidden_TT",
+      "Text": "图最多绘制 {0} 个状态：先绘制所选状态，再绘制最近的状态。选择另一个状态可移动视图。"
+    },
+    {
+      "Key": "BHV_Graph_Hidden_Links",
+      "Text": "{0} 链接未显示"
+    },
+    {
+      "Key": "BHV_Graph_Hidden_Links_TT",
+      "Text": "该图表最多绘制出{0}个其他状态之间的链接；保留进入选定状态及其最近状态的链接。"
+    },
+    {
+      "Key": "BHV_Graph_Pin_Compact",
+      "Text": "{0} 转换"
+    },
+    {
+      "Key": "BHV_Graph_Compact_TT",
+      "Text": "{0}，过渡按游戏尝试的顺序排列："
+    },
+    {
+      "Key": "BHV_Graph_More",
+      "Text": "... 还有 {0} 个"
+    },
+    {
+      "Key": "BHV_Graph_Pair_TT",
+      "Text": "点击选择游戏尝试使用的第一个选项。"
+    },
+    {
+      "Key": "BHV_Graph_Select_State",
+      "Text": "选择一种状态来显示其周围的状态，或将焦点设置为全部。"
+    },
+    {
+      "Key": "BHV_Graph_Focus",
+      "Text": "聚焦"
+    },
+    {
+      "Key": "BHV_Graph_Focus_All",
+      "Text": "全部（{0} 个状态）"
+    },
+    {
+      "Key": "BHV_Graph_Focus_Steps",
+      "Text": "{0}步绕选集旋转"
+    },
+    {
+      "Key": "BHV_Graph_Focus_TT",
+      "Text": "步骤：选定的状态，以及其右侧的转移状态和左侧的进入状态。全部：从游戏代码进入的状态开始，逐层覆盖的所有状态。"
+    },
+    {
+      "Key": "BHV_Graph_Frame",
+      "Text": "框选"
+    },
+    {
+      "Key": "BHV_Graph_Frame_TT",
+      "Text": "切换到所选状态。"
+    },
+    {
+      "Key": "BHV_Graph_Shown",
+      "Text": "显示 {0} 个"
+    },
+    {
+      "Key": "BHV_Graph_Shown_TT",
+      "Text": "最后一次绘制：{0}个顶点（目标是保持在{1}以下；ImGui的限制是65535）。更密集的图表示出的状态和链接更少。"
+    },
+    {
+      "Key": "BHV_Graph_Node_Title",
+      "Text": "{0} · ID {1}"
+    },
+    {
+      "Key": "BHV_Graph_Node_Info",
+      "Text": "类型 {0} · 时间调整 {1} · 在 {2} 中"
+    },
+    {
+      "Key": "BHV_Graph_Node_Info_No_Anim",
+      "Text": "类型 {0}  ·  无动画  ·  入 {1}"
+    },
+    {
+      "Key": "BHV_Graph_Node_Preamble",
+      "Text": "文件头槽位"
+    },
+    {
+      "Key": "BHV_Graph_Pin",
+      "Text": "#{0} → {1} ({2}条件)"
+    },
+    {
+      "Key": "BHV_Graph_Pin_Self",
+      "Text": "#{0} 自身，跳过 ({1} 条件)"
+    },
+    {
+      "Key": "BHV_Graph_Pin_Hidden",
+      "Text": "#{0} → {1}（未显示）  （{2} 个条件）"
+    },
+    {
+      "Key": "BHV_Graph_Pin_Add",
+      "Text": "+ 过渡"
+    },
+    {
+      "Key": "BHV_Graph_Pin_TT",
+      "Text": "将节点上拖以重新定位此过渡。"
+    },
+    {
+      "Key": "BHV_Graph_Pin_Add_TT",
+      "Text": "将节点拖拽以添加过渡效果（无条件，因此尝试时就会被选中）。"
+    },
+    {
+      "Key": "BHV_Graph_Link_TT",
+      "Text": "过渡 #{0}：{1} → {2}"
+    },
+    {
+      "Key": "BHV_Label_Param_Row_Missing",
+      "Text": "{0} 没有行 {1}"
+    },
+    {
+      "Key": "BHV_Link_Go",
+      "Text": "前往"
+    },
+    {
+      "Key": "BHV_Link_State_TT",
+      "Text": "选择此状态。"
+    },
+    {
+      "Key": "BHV_Link_Animation_TT",
+      "Text": "选择此动画记录。"
+    },
+    {
+      "Key": "BHV_Link_Time_Act",
+      "Text": "时间动作"
+    },
+    {
+      "Key": "BHV_Link_Time_Act_TT",
+      "Text": "在时间动作编辑器中打开{0}动画{1}。"
+    },
+    {
+      "Key": "BHV_Link_Param",
+      "Text": "参数"
+    },
+    {
+      "Key": "BHV_Link_Param_TT",
+      "Text": "在参数编辑器中打开 {0} 的第 {1} 行。"
+    },
+    {
+      "Key": "BHV_Window_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "BHV_View_Toggle_Tools",
+      "Text": "工具窗口"
+    },
+    {
+      "Key": "BHV_View_Toggle_Tools_TT",
+      "Text": "显示工具窗口：搜索、使用者和问题。"
+    },
+    {
+      "Key": "BHV_ToolWindow_View_Toggle_Search",
+      "Text": "搜索"
+    },
+    {
+      "Key": "BHV_ToolWindow_View_Toggle_Used_By",
+      "Text": "被游戏使用"
+    },
+    {
+      "Key": "BHV_ToolWindow_View_Toggle_Problems",
+      "Text": "问题"
+    },
+    {
+      "Key": "BHV_Tool_Scope_Header",
+      "Text": "范围"
+    },
+    {
+      "Key": "BHV_Tool_Scope_Header_TT",
+      "Text": "要调查哪些.bhv文件。"
+    },
+    {
+      "Key": "BHV_Tool_Scope_File",
+      "Text": "选定的文件"
+    },
+    {
+      "Key": "BHV_Tool_Scope_File_TT",
+      "Text": "仅限所选 .bhv 文件。"
+    },
+    {
+      "Key": "BHV_Tool_Scope_Binder",
+      "Text": "已选择行为"
+    },
+    {
+      "Key": "BHV_Tool_Scope_Binder_TT",
+      "Text": "所选文件中的所有.bhv文件。"
+    },
+    {
+      "Key": "BHV_Tool_Scope_Modified",
+      "Text": "修改过的文件"
+    },
+    {
+      "Key": "BHV_Tool_Scope_Modified_TT",
+      "Text": "所有具有未保存更改的 .bhv 文件。"
+    },
+    {
+      "Key": "BHV_Tool_Scope_All",
+      "Text": "所有文件"
+    },
+    {
+      "Key": "BHV_Tool_Scope_All_TT",
+      "Text": "每个.bhv文件在每个behbnd中。"
+    },
+    {
+      "Key": "BHV_Tool_Scope_Needs_File",
+      "Text": "首先在文件窗口中选择一个.bhv文件。"
+    },
+    {
+      "Key": "BHV_Tool_Not_Run",
+      "Text": "尚未运行。"
+    },
+    {
+      "Key": "BHV_Tool_Result_Jump_TT",
+      "Text": "选择此记录。"
+    },
+    {
+      "Key": "BHV_Tool_Results_Capped",
+      "Text": "显示前 {0} 个结果。"
+    },
+    {
+      "Key": "BHV_Location_Preamble",
+      "Text": "文件头"
+    },
+    {
+      "Key": "BHV_Location_Data",
+      "Text": "数据"
+    },
+    {
+      "Key": "BHV_Location_Transition",
+      "Text": "过渡 #{0}"
+    },
+    {
+      "Key": "BHV_Location_Condition",
+      "Text": "条件 {0}"
+    },
+    {
+      "Key": "BHV_Location_Struct_C",
+      "Text": "C语言结构体 {0}"
+    },
+    {
+      "Key": "BHV_Location_Struct_DA",
+      "Text": "结构 D {0}，DA {1}"
+    },
+    {
+      "Key": "BHV_Record_Preamble",
+      "Text": "文件头信息"
+    },
+    {
+      "Key": "BHV_Record_StateBody",
+      "Text": "状态主体"
+    },
+    {
+      "Key": "BHV_Record_StateData",
+      "Text": "状态数据"
+    },
+    {
+      "Key": "BHV_Record_TransitionParams",
+      "Text": "过渡参数"
+    },
+    {
+      "Key": "BHV_Record_ConditionData",
+      "Text": "条件数据"
+    },
+    {
+      "Key": "BHV_Record_Animation",
+      "Text": "动画记录"
+    },
+    {
+      "Key": "BHV_Record_StructC",
+      "Text": "struct C"
+    },
+    {
+      "Key": "BHV_Record_StructDA",
+      "Text": "结构 DA"
+    },
+    {
+      "Key": "BHV_ProblemsTool_Header",
+      "Text": "问题"
+    },
+    {
+      "Key": "BHV_ProblemsTool_Hint",
+      "Text": "检查文件中的索引引用是否超出列表末尾（错误），是否存在未存在的动画引用和参数行（警告），以及有用的编辑信息（注释）。原版文件没有错误；22个原版文件中有TAE ID，但其角色的时间动作不包含这些ID。"
+    },
+    {
+      "Key": "BHV_ProblemsTool_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "BHV_ProblemsTool_Options_Header_TT",
+      "Text": "需要检查什么以及需要列出什么。"
+    },
+    {
+      "Key": "BHV_ProblemsTool_Check_Tae",
+      "Text": "检查 TAE 动画"
+    },
+    {
+      "Key": "BHV_ProblemsTool_Check_Tae_TT",
+      "Text": "通过时间动作编辑器（必须启用该编辑器）查询每个动画记录的时间动作ID。这将加载那些时间动作，因此较大的范围会花费更长时间。仅适用于10版本和12版本的文件。"
+    },
+    {
+      "Key": "BHV_ProblemsTool_Show_Notes",
+      "Text": "显示笔记"
+    },
+    {
+      "Key": "BHV_ProblemsTool_Show_Notes_TT",
+      "Text": "同时列出注释：文件中没有任何说明会导致状态变化（由游戏代码输入），直接进入该状态（游戏会跳过这些），以及类型0的条件且没有数据。这些在原始文件中是正常的。"
+    },
+    {
+      "Key": "BHV_ProblemsTool_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "BHV_ProblemsTool_Actions_Header_TT",
+      "Text": "运行检查。"
+    },
+    {
+      "Key": "BHV_ProblemsTool_Run",
+      "Text": "检查"
+    },
+    {
+      "Key": "BHV_ProblemsTool_Run_TT",
+      "Text": "检查范围内的文件。"
+    },
+    {
+      "Key": "BHV_ProblemsTool_Results_Header",
+      "Text": "结果"
+    },
+    {
+      "Key": "BHV_ProblemsTool_Results_Header_TT",
+      "Text": "首先显示错误，然后是警告，最后是备注。点击行以选择记录。"
+    },
+    {
+      "Key": "BHV_ProblemsTool_Summary",
+      "Text": "已检查 {0} 个文件：{1} 个错误，{2} 个警告，{3} 条说明。"
+    },
+    {
+      "Key": "BHV_ProblemsTool_Skipped_Params",
+      "Text": "参数行未选中：参数编辑器中的数据未加载。"
+    },
+    {
+      "Key": "BHV_ProblemsTool_Skipped_Tae",
+      "Text": "时间行动编辑器未列出的TAE动画中，有{0}个字符未被检查：{1}"
+    },
+    {
+      "Key": "BHV_ProblemsTool_Error",
+      "Text": "错误"
+    },
+    {
+      "Key": "BHV_ProblemsTool_Warning",
+      "Text": "警告"
+    },
+    {
+      "Key": "BHV_ProblemsTool_Note",
+      "Text": "注意"
+    },
+    {
+      "Key": "BHV_Check_Duplicate_State_ID",
+      "Text": "ID {0} 也被状态 {1} 使用"
+    },
+    {
+      "Key": "BHV_Check_Animation_Out_Of_Range",
+      "Text": "body 0x{0:X2} 播放动画 {1}，但文件中有 {2}"
+    },
+    {
+      "Key": "BHV_Check_Target_Out_Of_Range",
+      "Text": "导致状态为{0}，但文件中有{1}"
+    },
+    {
+      "Key": "BHV_Check_Preamble_State_Out_Of_Range",
+      "Text": "插槽 0x{0:X2} 指向状态 {1}，但文件中有 {2}"
+    },
+    {
+      "Key": "BHV_Check_Missing_Change_State_Matrix",
+      "Text": "BehaviorChangeStateMatrixParam 没有第 {0} 行"
+    },
+    {
+      "Key": "BHV_Check_Missing_SpEffect",
+      "Text": "SpEffectParam 没有第 {0} 行"
+    },
+    {
+      "Key": "BHV_Check_Missing_Tae_Animation",
+      "Text": "TAE动画 {0}（字段0x{1:X2}）不在角色的时间动作中"
+    },
+    {
+      "Key": "BHV_Check_Self_Transition",
+      "Text": "导致状态本身，游戏忽略了这一点"
+    },
+    {
+      "Key": "BHV_Check_Empty_Type_0_Condition",
+      "Text": "类型 0 且无数据（“添加条件”所创建的内容）"
+    },
+    {
+      "Key": "BHV_Check_Entered_By_Code",
+      "Text": "这里没有过渡或标题栏位；游戏代码进入这里，或者什么都没有发生"
+    },
+    {
+      "Key": "BHV_UsedByTool_Header",
+      "Text": "被游戏使用"
+    },
+    {
+      "Key": "BHV_UsedByTool_Hint",
+      "Text": "找到所有已知的引用到TAE动画或参数行的字段。"
+    },
+    {
+      "Key": "BHV_UsedByTool_Reference_Header",
+      "Text": "引用"
+    },
+    {
+      "Key": "BHV_UsedByTool_Reference_Header_TT",
+      "Text": "需要留意的内容及其ID。"
+    },
+    {
+      "Key": "BHV_UsedByTool_Kind_TT",
+      "Text": "这种引用方式。"
+    },
+    {
+      "Key": "BHV_UsedByTool_Kind_TaeAnimation",
+      "Text": "TAE动画ID"
+    },
+    {
+      "Key": "BHV_UsedByTool_Kind_ChangeStateMatrixParam",
+      "Text": "BehaviorChangeStateMatrixParam 行"
+    },
+    {
+      "Key": "BHV_UsedByTool_Kind_SpEffectParam",
+      "Text": "SpEffectParam 行"
+    },
+    {
+      "Key": "BHV_UsedByTool_Value_TT",
+      "Text": "动画ID或行ID。"
+    },
+    {
+      "Key": "BHV_UsedByTool_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "BHV_UsedByTool_Actions_Header_TT",
+      "Text": "查找参考信息。"
+    },
+    {
+      "Key": "BHV_UsedByTool_Find",
+      "Text": "查找"
+    },
+    {
+      "Key": "BHV_UsedByTool_Find_TT",
+      "Text": "在范围内的文件中找到包含此引用的所有字段。"
+    },
+    {
+      "Key": "BHV_UsedByTool_From_Selection",
+      "Text": "查找选定的参考"
+    },
+    {
+      "Key": "BHV_UsedByTool_From_Selection_TT",
+      "Text": "参考所选记录中的内容（动画记录的TAE ID、过渡的变更状态矩阵、类型43条件的SpEffect），并找到它。"
+    },
+    {
+      "Key": "BHV_UsedByTool_Results_Header",
+      "Text": "结果"
+    },
+    {
+      "Key": "BHV_UsedByTool_Results_Header_TT",
+      "Text": "单击一行以选择记录。"
+    },
+    {
+      "Key": "BHV_UsedByTool_Summary",
+      "Text": "{0} {1}: {2} 在 {4} 文件的 {3} 处被使用。"
+    },
+    {
+      "Key": "BHV_SearchTool_Header",
+      "Text": "搜索"
+    },
+    {
+      "Key": "BHV_SearchTool_Hint",
+      "Text": "根据已知字段的值、条件类型、状态ID或种类，或者任何原始数据中的字节模式来查找记录。"
+    },
+    {
+      "Key": "BHV_SearchTool_Mode_Header",
+      "Text": "搜索"
+    },
+    {
+      "Key": "BHV_SearchTool_Mode_Header_TT",
+      "Text": "要匹配的内容。"
+    },
+    {
+      "Key": "BHV_SearchTool_Mode_TT",
+      "Text": "要匹配的内容。"
+    },
+    {
+      "Key": "BHV_SearchTool_Mode_Field",
+      "Text": "已知字段值"
+    },
+    {
+      "Key": "BHV_SearchTool_Mode_ConditionType",
+      "Text": "条件类型"
+    },
+    {
+      "Key": "BHV_SearchTool_Mode_StateId",
+      "Text": "状态 ID"
+    },
+    {
+      "Key": "BHV_SearchTool_Mode_StateKind",
+      "Text": "状态类型"
+    },
+    {
+      "Key": "BHV_SearchTool_Mode_Bytes",
+      "Text": "字节模式"
+    },
+    {
+      "Key": "BHV_SearchTool_Value_Header",
+      "Text": "值"
+    },
+    {
+      "Key": "BHV_SearchTool_Value_Header_TT",
+      "Text": "要查找的值。"
+    },
+    {
+      "Key": "BHV_SearchTool_Value_TT",
+      "Text": "要查找的值。"
+    },
+    {
+      "Key": "BHV_SearchTool_Field_TT",
+      "Text": "已知的匹配字段。列表来自所选文件的表格，这些表格取决于其版本和类型。"
+    },
+    {
+      "Key": "BHV_SearchTool_Field_Needs_File",
+      "Text": "选择一份.bhv文件：字段列表来自其表格。"
+    },
+    {
+      "Key": "BHV_SearchTool_Bytes_TT",
+      "Text": "十六进制字节，例如“2C 01 00 00”或“2c010000”。会搜索每一个原始数据块，包括未解码的数据。"
+    },
+    {
+      "Key": "BHV_SearchTool_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "BHV_SearchTool_Actions_Header_TT",
+      "Text": "运行搜索。"
+    },
+    {
+      "Key": "BHV_SearchTool_Find",
+      "Text": "搜索"
+    },
+    {
+      "Key": "BHV_SearchTool_Find_TT",
+      "Text": "在范围内搜索文件。"
+    },
+    {
+      "Key": "BHV_SearchTool_Results_Header",
+      "Text": "结果"
+    },
+    {
+      "Key": "BHV_SearchTool_Results_Header_TT",
+      "Text": "点击一行以选择记录。标签是记录中的偏移量。"
+    },
+    {
+      "Key": "BHV_SearchTool_Summary",
+      "Text": "{0} 与 {1} 个文件中的内容匹配。"
+    },
+    {
+      "Key": "BHV_HavokNote_AC6",
+      "Text": "AC6 behbnd 包含 .bhv 状态机，而非 Havok 行为。请在行为编辑器中打开它们（在项目配置中启用该编辑器）。"
+    },
+    {
+      "Key": "BHV_Havok_Indexing",
+      "Text": "正在读取数据 ({0}/{1})..."
+    },
+    {
+      "Key": "BHV_Havok_No_Behbnds",
+      "Text": "该项目没有相关行为。"
+    },
+    {
+      "Key": "BHV_Havok_Index_Failed",
+      "Text": "行为编辑器：这些行为无法列出。"
+    },
+    {
+      "Key": "BHV_Havok_Index_Unreadable",
+      "Text": "行为编辑器：无法读取 {0} 个 behbnd，因此未列出其文件。"
+    },
+    {
+      "Key": "BHV_Havok_Kind_Character",
+      "Text": "角色数据"
+    },
+    {
+      "Key": "BHV_Havok_Kind_Project",
+      "Text": "项目数据"
+    },
+    {
+      "Key": "BHV_Havok_Support_Files_Show",
+      "Text": "显示角色和项目文件"
+    },
+    {
+      "Key": "BHV_Havok_Support_Files_Hide",
+      "Text": "隐藏角色和项目文件"
+    },
+    {
+      "Key": "BHV_Havok_Support_Files_TT",
+      "Text": "切换是否将每个行为的角色和项目文件与其行为图表一起列出。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "BHV_Viewer_Window_Animation",
+      "Text": "动画"
+    },
+    {
+      "Key": "BHV_Viewer_Load_Job",
+      "Text": "行为编辑器：{0}"
+    },
+    {
+      "Key": "BHV_Viewer_Load_Failed",
+      "Text": "行为编辑器：无法为视口加载{0}。"
+    },
+    {
+      "Key": "BHV_Viewer_No_Character",
+      "Text": "未加载角色。请在“角色选择器”工具中选择一个，或选择行为文件以加载其角色。"
+    },
+    {
+      "Key": "BHV_Viewer_Character",
+      "Text": "角色：{0}"
+    },
+    {
+      "Key": "BHV_Viewer_Character_None",
+      "Text": "角色：无"
+    },
+    {
+      "Key": "BHV_Viewer_Animation_Missing",
+      "Text": "{1} 没有用于 {0} 的动画文件。"
+    },
+    {
+      "Key": "BHV_Viewer_Animation_Loading",
+      "Text": "正在加载动画..."
+    },
+    {
+      "Key": "BHV_Viewer_Play_On_Select",
+      "Text": "选中时播放"
+    },
+    {
+      "Key": "BHV_Viewer_Play_On_Select_TT",
+      "Text": "每当选择发生变化时，播放行为选择的第一个片段。"
+    },
+    {
+      "Key": "BHV_Viewer_Root_Motion",
+      "Text": "根运动"
+    },
+    {
+      "Key": "BHV_Viewer_Root_Motion_TT",
+      "Text": "让角色沿片段的根运动移动，与游戏中一致。关闭时保持原地。"
+    },
+    {
+      "Key": "BHV_Viewer_Frame",
+      "Text": "框选"
+    },
+    {
+      "Key": "BHV_Viewer_Frame_TT",
+      "Text": "将相机指向角色。"
+    },
+    {
+      "Key": "BHV_Viewer_Selection_Clips",
+      "Text": "选择片段({0})"
+    },
+    {
+      "Key": "BHV_Viewer_Selection_Clips_TT",
+      "Text": "行为选择中剪辑生成器的动画：是剪辑本身，还是选择器、状态或状态机下的剪辑。点击其中一个即可播放。"
+    },
+    {
+      "Key": "BHV_Viewer_Selection_Clips_None",
+      "Text": "选择片段生成器、选择器、状态或状态机以列出其片段。"
+    },
+    {
+      "Key": "BHV_Viewer_Unsupported_Game",
+      "Text": "这款游戏的动画无法预览。"
+    },
+    {
+      "Key": "BHV_Viewer_Character_Selector_Header",
+      "Text": "角色选择器"
+    },
+    {
+      "Key": "BHV_Viewer_Auto_Load",
+      "Text": "加载行为的角色"
+    },
+    {
+      "Key": "BHV_Viewer_Auto_Load_TT",
+      "Text": "选择 behbnd 的文件时，加载其所属角色（c0000.behbnd 对应 c0000）。如果没有角色模型与 behbnd 同名，则保持加载当前角色。"
+    },
+    {
+      "Key": "BHV_Viewer_Unload",
+      "Text": "卸载"
+    },
+    {
+      "Key": "BHV_Viewer_Unload_TT",
+      "Text": "将角色从视口中移除。"
+    },
+    {
+      "Key": "BHV_Viewer_Character_Filter",
+      "Text": "筛选..."
+    },
+    {
+      "Key": "BHV_Viewer_Preview_No_Target",
+      "Text": "加载 {0} 以选择它穿戴什么。"
+    },
+    {
+      "Key": "BHV_Viewer_View_Toggle_Viewport",
+      "Text": "视口"
+    },
+    {
+      "Key": "BHV_Viewer_View_Toggle_Viewport_TT",
+      "Text": "显示视口及其动画窗口，该窗口会在角色上播放行为选择的片段。"
+    }
+  ]
+}

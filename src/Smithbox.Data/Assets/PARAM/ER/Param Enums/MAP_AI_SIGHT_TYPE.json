@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "MAP_AI_SIGHT_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "地图AI视觉类型"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Time of Day"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "时间"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "AI sight uses the GameSystemCommonParam time-of-day sight rate."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "AI视觉使用GameSystemCommonParam的日变化视觉率。"
         }
       ]
     },
@@ -28,6 +40,10 @@
         {
           "Language": "English",
           "Text": "Sunless (Light)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无光（光）"
         }
       ]
     },
@@ -37,6 +53,10 @@
         {
           "Language": "English",
           "Text": "Sunless (Dark)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无日照 (黑暗)"
         }
       ]
     },
@@ -46,6 +66,10 @@
         {
           "Language": "English",
           "Text": "Sunless (Very Dark)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无阳光（非常黑暗）"
         }
       ]
     }

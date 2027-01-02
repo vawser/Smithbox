@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "WEATHER_ASSET_CREATE_CONDITION_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "天气资产生成条件类型"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Weather Transition"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "天气转换"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Created when the weather changes from the source to the destination weather."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "当天气从来源天气变为目的地天气时创建。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Weather Elapsed Time"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "天气已持续时间"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Created after the check weather has lasted the elapsed time."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在检查天气持续了规定时间后创建。"
         }
       ]
     }

@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "Follow Type"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "遵循类型"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The bullet moves on its own."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "子弹自行移动。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Follow Shooter (Dummy Poly)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "跟随射击者（虚拟多边形）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The bullet moves with the shooter's emit dummy poly (or the shooter's position when there is none)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "子弹随着射击者的发射假体多边形移动（或者当没有射击者时，跟随射击者的位置移动）。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Follow Shooter Root"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "跟随发射者根节点"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The bullet moves one-to-one with the shooter's root position (feet)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "子弹的移动与射击者的脚位一一对应。"
         }
       ]
     },
@@ -58,12 +86,20 @@
         {
           "Language": "English",
           "Text": "Follow Target Point"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "跟随目标点"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The bullet moves with the target point: the lock-on target, or the aim point ahead when not locked on. Vanilla: Death Rite Bird spears."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "子弹随目标点移动：锁定目标时，或未锁定目标时的瞄准点前方。原版：死亡仪式鸟矛。"
         }
       ]
     },
@@ -73,12 +109,20 @@
         {
           "Language": "English",
           "Text": "Ground Hugging"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "地面贴合"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "No following. The bullet keeps to the ground: ground handling changes and hit positions are lifted slightly off the surface."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "没有跟随。子弹保持在地面上：地面处理发生变化，撞击位置略微脱离表面。"
         }
       ]
     },
@@ -88,12 +132,20 @@
         {
           "Language": "English",
           "Text": "Follow Shooter Centre"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "跟随射手中心"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The bullet moves with the middle of the shooter's body (position plus half its height)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "子弹的移动方向与射手身体的中部（位置加上其高度的一半）一致。"
         }
       ]
     }

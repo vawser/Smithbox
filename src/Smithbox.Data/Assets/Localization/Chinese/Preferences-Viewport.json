@@ -225,6 +225,14 @@
       "Text": "碰撞体：基础色"
     },
     {
+      "Key": "PREF_Viewport_High_Collision_Color",
+      "Text": "高碰撞：基础颜色"
+    },
+    {
+      "Key": "PREF_Viewport_FallProtection_Collision_Color",
+      "Text": "坠落防护碰撞：基础颜色"
+    },
+    {
       "Key": "PREF_Viewport_Connect_Collision_Color",
       "Text": "连接碰撞体：基础色"
     },
@@ -235,18 +243,6 @@
     {
       "Key": "PREF_Viewport_Navmesh_Gate_Color",
       "Text": "导航网格门：基础色"
-    },
-    {
-      "Key": "PREF_Viewport_Header_Navmesh_Faces",
-      "Text": "导航工具面"
-    },
-    {
-      "Key": "PREF_Viewport_Header_Navmesh_Faces_TT",
-      "Text": "导航工具填充导航网格面所用的颜色。每种面按其面数据值的顺序，从第一个开始依次使用此列表中的下一个颜色。更改会在下次重绘叠加层时显示。"
-    },
-    {
-      "Key": "PREF_Viewport_Navmesh_Face_Color",
-      "Text": "面颜色"
     },
     {
       "Key": "PREF_Viewport_Collision_Opacity",
@@ -401,6 +397,30 @@
       "Text": "入侵点标记：高亮色"
     },
     {
+      "Key": "PREF_Viewport_MultiPlayer_Wall_Base_Color",
+      "Text": "多人游戏墙：基础颜色"
+    },
+    {
+      "Key": "PREF_Viewport_MultiPlayer_Wall_Highlight_Color",
+      "Text": "多人游戏墙：高亮颜色"
+    },
+    {
+      "Key": "PREF_Viewport_Map_Limit_Wall_Base_Color",
+      "Text": "任务区域边界：基础颜色"
+    },
+    {
+      "Key": "PREF_Viewport_Map_Limit_Wall_Highlight_Color",
+      "Text": "任务区域限制：高亮颜色"
+    },
+    {
+      "Key": "PREF_Viewport_Fog_Volume_Base_Color",
+      "Text": "雾气强度：基础颜色"
+    },
+    {
+      "Key": "PREF_Viewport_Fog_Volume_Highlight_Color",
+      "Text": "雾气音量：高亮颜色"
+    },
+    {
       "Key": "PREF_Viewport_Level_Connector_Marker_Base_Color",
       "Text": "关卡连接器标记：基础色"
     },
@@ -427,6 +447,126 @@
     {
       "Key": "PREF_FilterPreset_Configure_Filters",
       "Text": "配置可用的六个滤镜预设中的每一个。"
+    },
+    {
+      "Key": "PREF_Viewport_Load_Memory_Profile",
+      "Text": "加载内存上限"
+    },
+    {
+      "Key": "PREF_Viewport_Load_Memory_Profile_TT",
+      "Text": "地图和模型一次可以使用的内存量。读取文件的过程会优先于处理并发送到GPU的过程。较低的限制意味着一次使用的内存较少，因此内存使用峰值较低，但加载时间较长。较高的限制则在内存充裕的机器上加载速度更快。适用于变更后开始的加载操作。"
+    },
+    {
+      "Key": "PREF_Viewport_Load_Memory_Profile_Summary",
+      "Text": "内存在流动中：{0}，一次性读取的容器数量：{1}"
+    },
+    {
+      "Key": "PREF_Viewport_Load_Memory_No_Limit",
+      "Text": "无限制"
+    },
+    {
+      "Key": "PREF_Viewport_Load_Memory_Profile_Low",
+      "Text": "低"
+    },
+    {
+      "Key": "PREF_Viewport_Load_Memory_Profile_Low_TT",
+      "Text": "适用于内存较小（16 GB 或以下）的电脑。一次最多保留 512 MB 加载数据，并同时读取 2 个文件。速度最慢。"
+    },
+    {
+      "Key": "PREF_Viewport_Load_Memory_Profile_Balanced",
+      "Text": "平衡的"
+    },
+    {
+      "Key": "PREF_Viewport_Load_Memory_Profile_Balanced_TT",
+      "Text": "一次最多保留1GB的加载数据，并使用处理器一半的核心进行读取。"
+    },
+    {
+      "Key": "PREF_Viewport_Load_Memory_Profile_High",
+      "Text": "高"
+    },
+    {
+      "Key": "PREF_Viewport_Load_Memory_Profile_High_TT",
+      "Text": "对于内存充足的机器（32 GB或更多）。一次可存储最多8 GB的加载数据，并使用所有核心进行读取。"
+    },
+    {
+      "Key": "PREF_Viewport_Load_Memory_Profile_Unlimited",
+      "Text": "无限制"
+    },
+    {
+      "Key": "PREF_Viewport_Load_Memory_Profile_Unlimited_TT",
+      "Text": "无限制：尽可能快速读取所有内容。速度最快，但大型地图可能会占用大量磁盘空间。"
+    },
+    {
+      "Key": "PREF_Viewport_Load_Memory_Profile_Custom",
+      "Text": "自定义"
+    },
+    {
+      "Key": "PREF_Viewport_Load_Memory_Profile_Custom_TT",
+      "Text": "使用以下两个值。"
+    },
+    {
+      "Key": "PREF_Viewport_Load_Memory_Budget_MB",
+      "Text": "加载中内存（MB）"
+    },
+    {
+      "Key": "PREF_Viewport_Load_Memory_Budget_MB_TT",
+      "Text": "自定义限制：一次可存储的最大加载数据，以MB为单位（已读取但尚未处理，或尚未在GPU上处理）。无限制则为0。"
+    },
+    {
+      "Key": "PREF_Viewport_Load_Container_Readers",
+      "Text": "一次性读取文件"
+    },
+    {
+      "Key": "PREF_Viewport_Load_Container_Readers_TT",
+      "Text": "自定义限制：在所有加载过程中同时读取的文件数量。无限制为0。"
+    },
+    {
+      "Key": "PREF_Viewport_GPU_Wait_After_Submit",
+      "Text": "GPU 崩溃诊断"
+    },
+    {
+      "Key": "PREF_Viewport_GPU_Wait_After_Submit_TT",
+      "Text": "将崩溃日志名称设置为导致显卡崩溃的确切步骤。仅在 Smithbox 出现“图形设备丢失”错误时开启此功能，然后重复导致崩溃的原因并发送崩溃日志。这会使视口变慢，因此之后请关闭此功能。"
+    },
+    {
+      "Key": "PREF_Viewport_Header_Navmesh_Faces",
+      "Text": "导航工具面"
+    },
+    {
+      "Key": "PREF_Viewport_Header_Navmesh_Faces_TT",
+      "Text": "导航工具填充导航网格面的颜色。每种类型的面根据其面数据值，从第一个开始，按照此列表中的下一个颜色进行填充。更改将在下次叠加图重新绘制时显示。"
+    },
+    {
+      "Key": "PREF_Viewport_Navmesh_Face_Color",
+      "Text": "脸色"
+    },
+    {
+      "Key": "PREF_Viewport_Header_Collision_Hit_Filters",
+      "Text": "碰撞命中筛选器"
+    },
+    {
+      "Key": "PREF_Viewport_Header_Collision_Hit_Filters_TT",
+      "Text": "每个碰撞部分的颜色是根据其命中筛选ID来绘制的。这些颜色是保留游戏的。降低颜色的透明度可以使那种碰撞看起来透明。"
+    },
+    {
+      "Key": "PREF_Viewport_Collision_Color_By_Hit_Filter",
+      "Text": "按击中情况筛选颜色碰撞"
+    },
+    {
+      "Key": "PREF_Viewport_Collision_Color_By_Hit_Filter_TT",
+      "Text": "以其下方设置的命中过滤器ID颜色绘制每个碰撞部分。如果关闭此选项，则按上方设置的类型颜色（低、高、坠落保护）绘制碰撞部分。"
+    },
+    {
+      "Key": "PREF_Viewport_Collision_Hit_Filter_No_Project",
+      "Text": "打开地图编辑器加载一个项目，以设置其命中筛选器的颜色。"
+    },
+    {
+      "Key": "PREF_Viewport_Collision_Hit_Filter_Reset_All",
+      "Text": "重置命中筛选颜色"
+    },
+    {
+      "Key": "PREF_Viewport_Collision_Hit_Filter_Reset_All_TT",
+      "Text": "将本游戏中所有命中事件的筛选颜色恢复为默认状态。"
     }
   ]
 }

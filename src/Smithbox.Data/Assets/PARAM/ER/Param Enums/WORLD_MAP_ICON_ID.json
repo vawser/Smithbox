@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "WORLD_MAP_ICON_ID"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "世界地图图标ID"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Grace"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "赐福"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Blocked Grace"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "被阻挡的赐福"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Collapsed Church"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "倒塌的教堂"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Catacombs Entrance"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "地下墓地入口"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Pillar Ruins"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "柱状废墟"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Wooden Shack"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "木屋"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Distant Village"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "远方村庄"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Collapsed Tower"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "倒塌的塔"
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "Evergaol"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "封印监牢"
         }
       ]
     },
@@ -103,6 +147,10 @@
         {
           "Language": "English",
           "Text": "Gatehouse"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "门楼"
         }
       ]
     },
@@ -112,6 +160,10 @@
         {
           "Language": "English",
           "Text": "Bridge of Sacrifice"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "献祭大桥"
         }
       ]
     },
@@ -121,6 +173,10 @@
         {
           "Language": "English",
           "Text": "Cave"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "洞窟"
         }
       ]
     },
@@ -130,6 +186,10 @@
         {
           "Language": "English",
           "Text": "Tunnel"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "隧道"
         }
       ]
     },
@@ -139,6 +199,10 @@
         {
           "Language": "English",
           "Text": "River Well"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "河流井"
         }
       ]
     },
@@ -148,6 +212,10 @@
         {
           "Language": "English",
           "Text": "Hero's Grave"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "英雄墓地"
         }
       ]
     },
@@ -157,6 +225,10 @@
         {
           "Language": "English",
           "Text": "Mage's Rise"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "魔法师塔"
         }
       ]
     },
@@ -166,6 +238,10 @@
         {
           "Language": "English",
           "Text": "Fort"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "堡垒"
         }
       ]
     },
@@ -175,6 +251,10 @@
         {
           "Language": "English",
           "Text": "Windmill"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "风车"
         }
       ]
     },
@@ -184,6 +264,10 @@
         {
           "Language": "English",
           "Text": "Cathedral of Manus Celes"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "玛努斯·瑟利斯大教堂"
         }
       ]
     },
@@ -193,6 +277,10 @@
         {
           "Language": "English",
           "Text": "Grand Lift"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大升降机"
         }
       ]
     },
@@ -202,6 +290,10 @@
         {
           "Language": "English",
           "Text": "Encampment"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "营地"
         }
       ]
     },
@@ -211,6 +303,10 @@
         {
           "Language": "English",
           "Text": "Divine Tower"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "神授塔"
         }
       ]
     },
@@ -220,6 +316,10 @@
         {
           "Language": "English",
           "Text": "Colosseum"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "竞技场"
         }
       ]
     },
@@ -229,6 +329,10 @@
         {
           "Language": "English",
           "Text": "Castle Morne"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "摩恩城"
         }
       ]
     },
@@ -238,6 +342,10 @@
         {
           "Language": "English",
           "Text": "Caria Manor"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "卡利亚城寨"
         }
       ]
     },
@@ -247,6 +355,10 @@
         {
           "Language": "English",
           "Text": "Shaded Castle"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "日荫城"
         }
       ]
     },
@@ -256,6 +368,10 @@
         {
           "Language": "English",
           "Text": "Redmane Castle"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "红狮子城"
         }
       ]
     },
@@ -265,6 +381,10 @@
         {
           "Language": "English",
           "Text": "Castle Sol"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "索尔城"
         }
       ]
     },
@@ -274,6 +394,10 @@
         {
           "Language": "English",
           "Text": "Minor Erdtree"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "小黄金树"
         }
       ]
     },
@@ -283,6 +407,10 @@
         {
           "Language": "English",
           "Text": "Academy Gate Town"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "学院门前镇"
         }
       ]
     },
@@ -292,6 +420,10 @@
         {
           "Language": "English",
           "Text": "Sellia Town of Sorcery"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "瑟利亚魔法镇"
         }
       ]
     },
@@ -301,6 +433,10 @@
         {
           "Language": "English",
           "Text": "Ordina Liturgical Town"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "奥尔迪纳礼拜镇"
         }
       ]
     },
@@ -310,6 +446,10 @@
         {
           "Language": "English",
           "Text": "Frenzied Village"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "癫火村"
         }
       ]
     },
@@ -319,6 +459,10 @@
         {
           "Language": "English",
           "Text": "Windmill Village"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "风车村"
         }
       ]
     },
@@ -328,6 +472,10 @@
         {
           "Language": "English",
           "Text": "Ailing Village"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "病村"
         }
       ]
     },
@@ -337,6 +485,10 @@
         {
           "Language": "English",
           "Text": "Jarburg"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "壶村"
         }
       ]
     },
@@ -346,6 +498,10 @@
         {
           "Language": "English",
           "Text": "Village of the Albinaurics"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "白金村"
         }
       ]
     },
@@ -355,6 +511,10 @@
         {
           "Language": "English",
           "Text": "Hermit Village"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "遁世者村"
         }
       ]
     },
@@ -364,6 +524,10 @@
         {
           "Language": "English",
           "Text": "Mohgwyn Dynasty Mausoleum"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "蒙格温王朝庙"
         }
       ]
     },
@@ -373,6 +537,10 @@
         {
           "Language": "English",
           "Text": "Eternal City"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "永恒之城"
         }
       ]
     },
@@ -382,6 +550,10 @@
         {
           "Language": "English",
           "Text": "Hallowed Grounds"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "圣地"
         }
       ]
     },
@@ -391,6 +563,10 @@
         {
           "Language": "English",
           "Text": "Stormveil Castle"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "史东薇尔城"
         }
       ]
     },
@@ -400,6 +576,10 @@
         {
           "Language": "English",
           "Text": "Academy of Raya Lucaria"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "魔法学院雷亚卢卡利亚"
         }
       ]
     },
@@ -409,6 +589,10 @@
         {
           "Language": "English",
           "Text": "The Four Belfries"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "四钟楼"
         }
       ]
     },
@@ -418,6 +602,10 @@
         {
           "Language": "English",
           "Text": "Ruin-Strewn Precipice"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "古遗迹断崖"
         }
       ]
     },
@@ -427,6 +615,10 @@
         {
           "Language": "English",
           "Text": "Bestial Sanctum"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "野兽神殿"
         }
       ]
     },
@@ -436,6 +628,10 @@
         {
           "Language": "English",
           "Text": "Miquella's Haligtree"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "米凯拉的圣树"
         }
       ]
     },
@@ -445,6 +641,10 @@
         {
           "Language": "English",
           "Text": "Elphael, Brace of the Haligtree"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "“圣树分枝”艾布雷菲尔"
         }
       ]
     },
@@ -454,6 +654,10 @@
         {
           "Language": "English",
           "Text": "Forge of the Giants"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "巨人火焰大锅"
         }
       ]
     },
@@ -463,6 +667,10 @@
         {
           "Language": "English",
           "Text": "Volcano Manor"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "火山官邸"
         }
       ]
     },
@@ -472,6 +680,10 @@
         {
           "Language": "English",
           "Text": "Crumbling Farum Azula"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "逐渐崩毁的法姆·亚兹拉"
         }
       ]
     },
@@ -481,6 +693,10 @@
         {
           "Language": "English",
           "Text": "Leyndell, Royal Capital"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "王城罗德尔"
         }
       ]
     },
@@ -490,6 +706,10 @@
         {
           "Language": "English",
           "Text": "Subterranean Shunning-Grounds"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "弃置恶兆的地底"
         }
       ]
     },
@@ -499,6 +719,10 @@
         {
           "Language": "English",
           "Text": "Leyndell, Ashen Capital"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "灰城罗德尔"
         }
       ]
     },
@@ -508,6 +732,10 @@
         {
           "Language": "English",
           "Text": "Chapel of Anticipation"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "候王礼拜堂"
         }
       ]
     },
@@ -517,6 +745,10 @@
         {
           "Language": "English",
           "Text": "Carian Study Hall"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "卡利亚书斋"
         }
       ]
     },
@@ -526,6 +758,10 @@
         {
           "Language": "English",
           "Text": "White Circle with Figure Within"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "内有图形白圈"
         }
       ]
     },
@@ -535,6 +771,10 @@
         {
           "Language": "English",
           "Text": "NPC Marker"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "NPC标记"
         }
       ]
     },
@@ -544,6 +784,10 @@
         {
           "Language": "English",
           "Text": "Grace Guidance"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "赐福指引"
         }
       ]
     },
@@ -553,6 +797,10 @@
         {
           "Language": "English",
           "Text": "Starlight Guidance"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "星光指引"
         }
       ]
     },
@@ -562,6 +810,10 @@
         {
           "Language": "English",
           "Text": "Catacomb Guidance"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "地下墓地指引"
         }
       ]
     },
@@ -571,6 +823,10 @@
         {
           "Language": "English",
           "Text": "NPC Marker (White Fog behind)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "NPC标记（后方白雾）"
         }
       ]
     },
@@ -580,6 +836,10 @@
         {
           "Language": "English",
           "Text": "Red Invasion Marker"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "红色入侵标记"
         }
       ]
     },
@@ -589,6 +849,10 @@
         {
           "Language": "English",
           "Text": "Red Invasion Marker (faded)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "红色入侵标记（褪色）"
         }
       ]
     },
@@ -598,6 +862,10 @@
         {
           "Language": "English",
           "Text": "Catacomb"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "地下墓地"
         }
       ]
     },
@@ -607,6 +875,10 @@
         {
           "Language": "English",
           "Text": "Catacomb"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "地下墓地"
         }
       ]
     }

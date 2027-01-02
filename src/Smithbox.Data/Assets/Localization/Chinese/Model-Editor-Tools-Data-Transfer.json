@@ -1,0 +1,320 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_ToolWindow_View_Toggle_Data_Transfer",
+      "Text": "数据传输"
+    },
+    {
+      "Key": "MODEL_Transfer_Header",
+      "Text": "数据传输"
+    },
+    {
+      "Key": "MODEL_Transfer_Hint",
+      "Text": "将虚拟模型和材质从另一个模型或此处导出的JSON文件（来自任何游戏）复制到已加载的模型中。虚拟模型通过名称找到其骨骼，而材质保留其纹理路径和GX列表。每次复制相当于一次撤销步骤。"
+    },
+    {
+      "Key": "MODEL_Transfer_Tab_From_Model",
+      "Text": "从模型"
+    },
+    {
+      "Key": "MODEL_Transfer_Tab_Export",
+      "Text": "导出"
+    },
+    {
+      "Key": "MODEL_Transfer_Tab_Import",
+      "Text": "导入"
+    },
+    {
+      "Key": "MODEL_Transfer_No_Target",
+      "Text": "将模型加载到副本中。"
+    },
+    {
+      "Key": "MODEL_Transfer_Source_Header",
+      "Text": "源模型"
+    },
+    {
+      "Key": "MODEL_Transfer_Source_Header_TT",
+      "Text": "要复制的模型，包括其未保存的编辑内容。"
+    },
+    {
+      "Key": "MODEL_Transfer_Source_Search_TT",
+      "Text": "输入文件名的一部分（c4100, wp_a_0200, aeg099_090）以列出匹配的模型。"
+    },
+    {
+      "Key": "MODEL_Transfer_Source_No_Match",
+      "Text": "没有模型文件匹配。"
+    },
+    {
+      "Key": "MODEL_Transfer_Source_Model_TT",
+      "Text": "该文件包含多个模型。选择要复制的模型。"
+    },
+    {
+      "Key": "MODEL_Transfer_Source_None",
+      "Text": "搜索上方的模型并选择它。"
+    },
+    {
+      "Key": "MODEL_Transfer_Source_Read_Failed",
+      "Text": "无法读取模型 {0}。"
+    },
+    {
+      "Key": "MODEL_Transfer_Dummies_Header",
+      "Text": "假体 ({0} 个来自 {1})"
+    },
+    {
+      "Key": "MODEL_Transfer_Dummies_Header_TT",
+      "Text": "勾选假体以复制。行显示[参考ID]父骨骼/附加骨骼。"
+    },
+    {
+      "Key": "MODEL_Transfer_Dummy_Filter_TT",
+      "Text": "仅显示这些参考ID：220、200-299或100、120。留空则显示全部。"
+    },
+    {
+      "Key": "MODEL_Transfer_Materials_Header",
+      "Text": "材质（{0} / {1}）"
+    },
+    {
+      "Key": "MODEL_Transfer_Materials_Header_TT",
+      "Text": "勾选材质以复制，包括它们的纹理。"
+    },
+    {
+      "Key": "MODEL_Transfer_Tick_All",
+      "Text": "全部"
+    },
+    {
+      "Key": "MODEL_Transfer_Tick_All_TT",
+      "Text": "每显示一行都进行标记。"
+    },
+    {
+      "Key": "MODEL_Transfer_Tick_None",
+      "Text": "无"
+    },
+    {
+      "Key": "MODEL_Transfer_Tick_None_TT",
+      "Text": "取消勾选每一行。"
+    },
+    {
+      "Key": "MODEL_Transfer_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "MODEL_Transfer_Options_Header_TT",
+      "Text": "虚拟点和材质加入已加载模型的方式。"
+    },
+    {
+      "Key": "MODEL_Transfer_Missing_Skip",
+      "Text": "跳过缺失的骨骼"
+    },
+    {
+      "Key": "MODEL_Transfer_Missing_Skip_TT",
+      "Text": "不要复制那些父骨骼或连接骨骼不在已加载模型中的假体（按名称）。日志会列出它们。"
+    },
+    {
+      "Key": "MODEL_Transfer_Missing_Top",
+      "Text": "将它们放在顶层"
+    },
+    {
+      "Key": "MODEL_Transfer_Missing_Top_TT",
+      "Text": "复制这类没有父级或附着骨骼的虚拟点。其位置随后位于模型空间中，可能与原位置不同。"
+    },
+    {
+      "Key": "MODEL_Transfer_Ref_Offset_TT",
+      "Text": "已添加到每个复制的虚拟角色的引用ID中（0保持不变）。位于-32768到32767范围内的ID将被跳过。"
+    },
+    {
+      "Key": "MODEL_Transfer_Material_Add",
+      "Text": "添加材质"
+    },
+    {
+      "Key": "MODEL_Transfer_Material_Add_TT",
+      "Text": "将所有材质添加到最后，如果名称已被占用，则进行重命名 (_1, _2…)。"
+    },
+    {
+      "Key": "MODEL_Transfer_Material_Replace",
+      "Text": "替换同名项"
+    },
+    {
+      "Key": "MODEL_Transfer_Material_Replace_TT",
+      "Text": "与加载模型中名称相同的材质会替换该材质的MTD、纹理和GX列表，因此使用该材质的网格会发生变化。其他材质也会被添加。"
+    },
+    {
+      "Key": "MODEL_Transfer_Copy_Gx",
+      "Text": "复制GX列表"
+    },
+    {
+      "Key": "MODEL_Transfer_Copy_Gx_TT",
+      "Text": "复制每种材质的GX列表（后期游戏中的着色器设置），如果模型已经拥有相同的列表，则重复使用。当此选项关闭时，新材质没有GX列表。"
+    },
+    {
+      "Key": "MODEL_Transfer_Missing_Bones_Skip",
+      "Text": "已加载模型缺少虚拟点使用的 {0} 根骨骼，因此这些虚拟点将被跳过：{1}"
+    },
+    {
+      "Key": "MODEL_Transfer_Missing_Bones_Top",
+      "Text": "加载的模型缺少虚拟角色使用的{0}个骨骼，因此这些虚拟角色将被放到最顶层：{1}"
+    },
+    {
+      "Key": "MODEL_Transfer_Copy_Header",
+      "Text": "复制"
+    },
+    {
+      "Key": "MODEL_Transfer_Copy_Header_TT",
+      "Text": "将对象添加到已加载的模型中。"
+    },
+    {
+      "Key": "MODEL_Transfer_Copy",
+      "Text": "将 {0} 个虚拟物品和 {1} 种材质复制到 {2} 中"
+    },
+    {
+      "Key": "MODEL_Transfer_Copy_TT",
+      "Text": "将它们添加为一个撤销步骤。不会复制贴图文件，因此只有模型可访问这些贴图时，路径才有效。"
+    },
+    {
+      "Key": "MODEL_Transfer_Done",
+      "Text": "添加了{0}个假体，添加了{1}种材质并替换了{2}种材质，并在{4}中添加了{3}个GX列表。"
+    },
+    {
+      "Key": "MODEL_Transfer_Skipped",
+      "Text": "{0} 个虚拟角色未被复制：{1}"
+    },
+    {
+      "Key": "MODEL_Transfer_Skip_Bone",
+      "Text": "[{0}] 需要骨头 {1}"
+    },
+    {
+      "Key": "MODEL_Transfer_Skip_Id_Range",
+      "Text": "[{0}] 将变为 {1}"
+    },
+    {
+      "Key": "MODEL_Transfer_History",
+      "Text": "复制 {0} 个虚拟物品和 {1} 种材质从 {2}"
+    },
+    {
+      "Key": "MODEL_Transfer_Export_Header",
+      "Text": "导出"
+    },
+    {
+      "Key": "MODEL_Transfer_Export_Header_TT",
+      "Text": "将加载的模型的虚拟值和材质写入JSON文件（或剪贴板），以便后续导入到其他模型中。"
+    },
+    {
+      "Key": "MODEL_Transfer_Export_Dummies",
+      "Text": "假人"
+    },
+    {
+      "Key": "MODEL_Transfer_Export_Dummies_TT",
+      "Text": "包含虚拟点。"
+    },
+    {
+      "Key": "MODEL_Transfer_Export_Materials",
+      "Text": "材质"
+    },
+    {
+      "Key": "MODEL_Transfer_Export_Materials_TT",
+      "Text": "包含材质，以及它们的纹理和GX列表。"
+    },
+    {
+      "Key": "MODEL_Transfer_Export_Selected_Only",
+      "Text": "仅选择对象"
+    },
+    {
+      "Key": "MODEL_Transfer_Export_Selected_Only_TT",
+      "Text": "仅包含在内容或视口中选择的假人和材质。当关闭时，所有内容都会被导出。"
+    },
+    {
+      "Key": "MODEL_Transfer_Export_Count",
+      "Text": "{0} 个虚拟点和 {1} 个材质。"
+    },
+    {
+      "Key": "MODEL_Transfer_Export",
+      "Text": "导出到文件"
+    },
+    {
+      "Key": "MODEL_Transfer_Export_TT",
+      "Text": "选择保存JSON文件的位置（默认情况下为项目的输出文件夹）。"
+    },
+    {
+      "Key": "MODEL_Transfer_Export_Clipboard",
+      "Text": "复制到剪贴板"
+    },
+    {
+      "Key": "MODEL_Transfer_Export_Clipboard_TT",
+      "Text": "将相同的 JSON 复制到剪贴板，以便粘贴到另一个视图或项目中。"
+    },
+    {
+      "Key": "MODEL_Transfer_Export_Dialog",
+      "Text": "导出模型数据"
+    },
+    {
+      "Key": "MODEL_Transfer_Exported",
+      "Text": "已将 {0} 个虚拟点和 {1} 个材质导出到 {2}。"
+    },
+    {
+      "Key": "MODEL_Transfer_Copied",
+      "Text": "已将 {0} 个假体及 {1} 种材质复制到剪贴板。"
+    },
+    {
+      "Key": "MODEL_Transfer_Export_Failed",
+      "Text": "无法写入 {0}。"
+    },
+    {
+      "Key": "MODEL_Transfer_Import_Header",
+      "Text": "导入"
+    },
+    {
+      "Key": "MODEL_Transfer_Import_Header_TT",
+      "Text": "阅读在此处导出的虚拟模型和材质，并将其添加到已加载的模型中。"
+    },
+    {
+      "Key": "MODEL_Transfer_Import_Open",
+      "Text": "打开文件"
+    },
+    {
+      "Key": "MODEL_Transfer_Import_Open_TT",
+      "Text": "选择由数据传输导出的JSON文件。"
+    },
+    {
+      "Key": "MODEL_Transfer_Import_Clipboard",
+      "Text": "读取剪贴板"
+    },
+    {
+      "Key": "MODEL_Transfer_Import_Clipboard_TT",
+      "Text": "将复制到的 JSON 读取到剪贴板。"
+    },
+    {
+      "Key": "MODEL_Transfer_Clipboard_Name",
+      "Text": "剪贴板"
+    },
+    {
+      "Key": "MODEL_Transfer_Import_Dialog",
+      "Text": "导入模型数据"
+    },
+    {
+      "Key": "MODEL_Transfer_Import_None",
+      "Text": "打开一个文件或读取剪贴板。"
+    },
+    {
+      "Key": "MODEL_Transfer_Import_Summary",
+      "Text": "{0}：来自{1}（{2}），{3}个假体以及{4}种材质。"
+    },
+    {
+      "Key": "MODEL_Transfer_Import_Other_Game",
+      "Text": "此数据来自 {0}，但当前项目是 {1}。骨骼按名称匹配，但 MTD 路径和 GX 列表可能不适用于此游戏；请考虑关闭“复制 GX 列表”。"
+    },
+    {
+      "Key": "MODEL_Transfer_Import",
+      "Text": "将 {0} 个虚拟物品和 {1} 种材质导入到 {2} 中"
+    },
+    {
+      "Key": "MODEL_Transfer_Import_Failed",
+      "Text": "无法读取 {0}：{1}"
+    },
+    {
+      "Key": "MODEL_Transfer_Not_Transfer_File",
+      "Text": "这不是一个数据传输文件"
+    },
+    {
+      "Key": "MODEL_Transfer_Tab_Obj",
+      "Text": "OBJ"
+    }
+  ]
+}

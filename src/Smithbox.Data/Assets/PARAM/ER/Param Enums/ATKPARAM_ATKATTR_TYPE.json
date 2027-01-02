@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "Physical Attribute"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "物理属性"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Slash"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "斩击"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Slash. Physical damage uses the attacker's slash attack rate, the defender's slash defence bonus and slash absorption (armour, NpcParam, SpEffects), and the guard's slash guard bonus."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "切割。物理伤害使用攻击者的切割攻击率、防御者的切割防御加成和切割吸收能力（护甲、NpcParam、SpEffects），以及守卫的切割防御加成。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Strike"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "打击"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Strike (DAMAGE_PHYSICAL_BLUNT in HKS). Physical damage uses the attacker's strike attack rate, the defender's strike defence bonus and strike absorption, and the guard's strike guard bonus."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "打击（HKS中的DAMAGE_PHYSICAL_BLUNT）。物理伤害使用攻击者的打击攻击率、防御者的打击防御加成和打击吸收，以及防护者的打击防御加成。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Pierce"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "突刺"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Pierce (DAMAGE_PHYSICAL_THRUST in HKS). Physical damage uses the attacker's pierce attack rate, the defender's pierce defence bonus and pierce absorption, and the guard's pierce guard bonus."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "穿透（HKS中的物理伤害强度）。物理伤害使用攻击者的穿透攻击率、防御者的穿透防御加成和穿透吸收，以及护盾的穿透护盾加成。"
         }
       ]
     },
@@ -58,12 +86,20 @@
         {
           "Language": "English",
           "Text": "Standard"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "标准"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Standard (DAMAGE_PHYSICAL_NORMAL in HKS). Physical damage uses the attacker's neutral attack rate and the defender's neutral absorption. It gets no per-type defence or guard bonus."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "标准（HKS中DAMAGE_PHYSICAL_NORMAL）。物理伤害采用攻击者的中立攻击率和防御者的中立吸收率。它不获得任何类型防御或防护加成。"
         }
       ]
     },
@@ -73,12 +109,20 @@
         {
           "Language": "English",
           "Text": "Use Weapon Attribute 2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "使用武器属性2"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "AtkParam only: use the weapon's second physical attribute (EquipParamWeapon atkAttribute2)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅AtkParam：使用武器的第二个物理属性（EquipParamWeapon atkAttribute2）。"
         }
       ]
     },
@@ -88,12 +132,20 @@
         {
           "Language": "English",
           "Text": "Use Weapon Attribute 1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "使用武器属性1"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "AtkParam only: use the weapon's first physical attribute (EquipParamWeapon atkAttribute)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅AtkParam：使用武器的第一个物理属性（EquipParamWeapon atkAttribute）。"
         }
       ]
     },
@@ -103,12 +155,20 @@
         {
           "Language": "English",
           "Text": "None (No Override)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无 (不覆盖)"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "No physical type. On a bullet this means \"don't override\". On an attack, the physical damage gets no per-type modifiers and is not reduced by any physical absorption (armour, NpcParam or SpEffects). On a SpEffect it is the default and has no effect."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "没有物理类型。在子弹上，这意味着“不要覆盖”。在攻击上，物理伤害没有按类型修正，也不会被任何物理吸收（护甲、NpcParam或SpEffects）减少。在SpEffect上，这是默认设置，没有效果。"
         }
       ]
     },
@@ -118,12 +178,20 @@
         {
           "Language": "English",
           "Text": "Remove Physical Type"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "移除物理类型"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "SpEffect only: the one value the weapon-buff override applies. Other SpEffect values are ignored. The buffed attacks then have no physical type, so physical absorption no longer reduces them."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅SpEffect：武器增益覆盖适用的那个值。其他SpEffect值将被忽略。因此，获得增益的攻击将没有物理类型，所以物理吸收不再会削弱它们。"
         }
       ]
     }

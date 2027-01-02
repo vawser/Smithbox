@@ -1,0 +1,108 @@
+{
+  "Param": "HIT_EFFECT_SFX_PARAM_ST",
+  "Type": "HIT_EFFECT_SFX_PARAM_ST",
+  "Name": "HIT_EFFECT_SFX_PARAM_ST",
+  "Description": "命中火花音效集。HitEffectSfxConceptParam 选择行（其单元格加上攻击的命中音效方向 0–4，当该行存在时）。攻击的命中效果类型选择组（斩击、打击、突刺、中性），其命中音效强度选择列（0 普通、1 小、2 大、3 特殊 1、4 特殊 2）；其他值不播放任何音效。每个值都是音效 ID，在命中时生成，并带有目标的音效材质变化。",
+  "Fields": [
+    {
+      "Field": "Slash_Normal",
+      "Name": "切割：普通",
+      "Description": "具有0强度攻击的斩击音效ID。"
+    },
+    {
+      "Field": "Slash_S",
+      "Name": "切割：小",
+      "Description": "具有力量等级1的斩击音效ID。"
+    },
+    {
+      "Field": "Slash_L",
+      "Name": "切割：大型",
+      "Description": "具有力量等级2的斩击音效ID。"
+    },
+    {
+      "Field": "Slash_Specific1",
+      "Name": "切割：特殊1",
+      "Description": "具有强度3的斩击声效的SFX ID。"
+    },
+    {
+      "Field": "Slash_Specific2",
+      "Name": "切割：特殊2",
+      "Description": "具有力量等级4的斩击音效ID。"
+    },
+    {
+      "Field": "Blow_Normal",
+      "Name": "打击：普通",
+      "Description": "具有0强度打击音效的攻击的SFX ID。"
+    },
+    {
+      "Field": "Blow_S",
+      "Name": "打击：小型",
+      "Description": "具有力量1的打击攻击的SFX ID。"
+    },
+    {
+      "Field": "Blow_L",
+      "Name": "打击：大型",
+      "Description": "具有力量2的打击攻击的SFX ID。"
+    },
+    {
+      "Field": "Blow_Specific1",
+      "Name": "打击：特殊1",
+      "Description": "具有强度3的打击攻击的SFX ID。"
+    },
+    {
+      "Field": "Blow_Specific2",
+      "Name": "打击：特别版2",
+      "Description": "具有Hit SFX强度4的攻击的SFX ID。"
+    },
+    {
+      "Field": "Thrust_Normal",
+      "Name": "推进：正常",
+      "Description": "具有0强度撞击音效的撞击SFX ID。"
+    },
+    {
+      "Field": "Thrust_S",
+      "Name": "推进：较小",
+      "Description": "具有力量1的突刺攻击的SFX ID。"
+    },
+    {
+      "Field": "Thrust_L",
+      "Name": "推进：大型",
+      "Description": "具有强度2的突刺攻击的音效ID。"
+    },
+    {
+      "Field": "Thrust_Specific1",
+      "Name": "推进：特殊1",
+      "Description": "具有强度3的突刺攻击的音效ID。"
+    },
+    {
+      "Field": "Thrust_Specific2",
+      "Name": "推进：特殊2",
+      "Description": "具有Hit SFX强度4的突刺攻击的SFX ID。"
+    },
+    {
+      "Field": "Neutral_Normal",
+      "Name": "中立：正常",
+      "Description": "具有标准效果类型（中性）和击中音效强度为0的击中事件的SFX ID。每个原版行中均为0。"
+    },
+    {
+      "Field": "Neutral_S",
+      "Name": "中立：小",
+      "Description": "具有1强度中性击打音效的SFX ID，每个原版行中均为0。"
+    },
+    {
+      "Field": "Neutral_L",
+      "Name": "中立：大型",
+      "Description": "具有2.0强度中性击打音效的SFX ID，适用于每一行原版。"
+    },
+    {
+      "Field": "Neutral_Specific1",
+      "Name": "中立：特殊1",
+      "Description": "具有3.0强度中性击打音效的SFX ID，每个原版行中均适用。"
+    },
+    {
+      "Field": "Neutral_Specific2",
+      "Name": "中立：特殊2",
+      "Description": "具有4级打击音效强度的中性击打SFX ID。每个原版行中均为0。"
+    }
+  ]
+}

@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "REINFORCE_SHOP_CATEGORY"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "强化商店类别"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "No Reinforcement"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "不强化"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Weapon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "武器"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Sorcery Catalyst"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "魔法触媒"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Incantation Catalyst"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "祷告触媒"
         }
       ]
     }

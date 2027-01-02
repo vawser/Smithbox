@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ATKPARAM_SFX_ATK_DIR"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "攻击参数特效攻击方向"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Front"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "前"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Top"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "上"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Bottom"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "下"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Left"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "左"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Right"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "右"
         }
       ]
     }

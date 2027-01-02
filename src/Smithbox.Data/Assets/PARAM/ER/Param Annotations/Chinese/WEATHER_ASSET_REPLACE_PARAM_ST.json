@@ -1,0 +1,108 @@
+{
+  "Param": "WEATHER_ASSET_REPLACE_PARAM_ST",
+  "Type": "WEATHER_ASSET_REPLACE_PARAM_ST",
+  "Name": "WEATHER_ASSET_REPLACE_PARAM_ST",
+  "Description": "天空地图中随天气变化的资产。加载具有此表行的地图时，行列出了其模型的每项资产仅在当前天气（及资产限制 ID）与列出它的某一行匹配时显示；其他资产不受影响。游戏原版行 ID = AA × 100000 + DD × 1000 +（灰烬状态 + 1）× 100 + 天气。",
+  "Fields": [
+    {
+      "Field": "mapId",
+      "Name": "地图ID",
+      "Description": "天空地图以8位数字AABBCCDD表示（例如m10_00_00_99的10000099）。仅加载DD为99的行（在另一种游戏状态下为98）；开放世界区域需要BB和CC为00的行（例如60000099，61000099）。"
+    },
+    {
+      "Field": "TransitionSrcWeather",
+      "Name": "天气",
+      "Description": "显示此行资产的天气（WeatherParam行ID）。"
+    },
+    {
+      "Field": "padding0",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "FireAshEventType",
+      "Name": "灰烬状态条件",
+      "Description": "0：仅在灰化状态之前适用。1：仅在灰化状态期间适用（原版王城罗德尔、灰化首都的行）。2：始终适用。"
+    },
+    {
+      "Field": "padding1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "reserved2",
+      "Name": "保留2",
+      "Description": "游戏中未使用（原版为0）。"
+    },
+    {
+      "Field": "AssetId0",
+      "Name": "资产 ID [0]",
+      "Description": "在这种天气条件下显示的资产模型（AEG999_999 -> 999999），与地图的资产部分进行匹配。-1：无。"
+    },
+    {
+      "Field": "AssetId1",
+      "Name": "资产ID [1]",
+      "Description": "在这种天气条件下显示的资产模型（AEG999_999 -> 999999）。-1：无。"
+    },
+    {
+      "Field": "AssetId2",
+      "Name": "资产ID [2]",
+      "Description": "在这种天气条件下显示的资产模型（AEG999_999 -> 999999）。-1：无。"
+    },
+    {
+      "Field": "AssetId3",
+      "Name": "资产ID [3]",
+      "Description": "在这种天气条件下显示的资产模型（AEG999_999 -> 999999）。-1：无。"
+    },
+    {
+      "Field": "AssetId4",
+      "Name": "资产ID [4]",
+      "Description": "在这种天气条件下显示的资产模型（AEG999_999 -> 999999）。-1：无。"
+    },
+    {
+      "Field": "AssetId5",
+      "Name": "资产ID [5]",
+      "Description": "在这种天气条件下显示的资产模型（AEG999_999 -> 999999）。-1：无。"
+    },
+    {
+      "Field": "AssetId6",
+      "Name": "资产ID [6]",
+      "Description": "在这种天气条件下显示的资产模型（AEG999_999 -> 999999）。-1：无。"
+    },
+    {
+      "Field": "AssetId7",
+      "Name": "资产ID [7]",
+      "Description": "在这种天气条件下显示的资产模型（AEG999_999 -> 999999）。-1：无。"
+    },
+    {
+      "Field": "reserved0",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "CreateAssetLimitId0",
+      "Name": "资产限制ID",
+      "Description": "该行仅在当前天气资源限制ID等于此值时适用；-1视为0，没有限制ID的地图也是如此（原版开放世界行按地区使用0-4、21-42、50-78）。"
+    },
+    {
+      "Field": "CreateAssetLimitId1",
+      "Name": "创建资产限制ID [1]",
+      "Description": "游戏中似乎未使用（-1 在原版中）。"
+    },
+    {
+      "Field": "CreateAssetLimitId2",
+      "Name": "创建资产限制ID [2]",
+      "Description": "游戏中似乎未使用（-1 在原版中）。"
+    },
+    {
+      "Field": "CreateAssetLimitId3",
+      "Name": "创建资产限制ID [3]",
+      "Description": "游戏中似乎未使用（-1 在原版中）。"
+    },
+    {
+      "Field": "reserved1",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

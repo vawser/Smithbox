@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "GRASS_SHADOW_TYPE_ENUM"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "草阴影类型枚举"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Off"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "关闭"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "On"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在"
         }
       ]
     }

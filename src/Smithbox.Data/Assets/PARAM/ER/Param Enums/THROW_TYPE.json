@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "THROW_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "投掷类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Normal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "普通"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Backstab"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "背刺"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Head Stab"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "头部刺击"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Unknown (Attacker State 3)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知 (攻击者状态 3)"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Riposte (Parried)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "致命一击 (弹反)"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Unknown (Defender State 11)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知（防御者状态11）"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Fallen Off Mount"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "从山上坠落"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Special Backstab"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "特殊背刺"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Asleep"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "睡着了"
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "Stance Broken"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "架势崩溃"
         }
       ]
     }

@@ -1,0 +1,336 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_ToolWindow_History",
+      "Text": "编辑历史记录"
+    },
+    {
+      "Key": "MAP_History_Menu_History",
+      "Text": "历史记录"
+    },
+    {
+      "Key": "MAP_History_Menu_History_TT",
+      "Text": "打开历史工具，它会列出你可以撤销和重做的步骤，以及每个步骤所改变的地图。"
+    },
+    {
+      "Key": "MAP_History_Menu_Undo_TT",
+      "Text": "撤消：{0}"
+    },
+    {
+      "Key": "MAP_History_Menu_Redo_TT",
+      "Text": "重做：{0}"
+    },
+    {
+      "Key": "MAP_History_Unload_Dropped",
+      "Text": "卸载 {0} 移除了将其从撤销历史中更改的 {1} 步。"
+    },
+    {
+      "Key": "MAP_History_Unload_Map_TT",
+      "Text": "卸载操作会从撤销历史中移除{0}步：这些步骤改变了此地图。其他地图中的步骤则被保留。"
+    },
+    {
+      "Key": "MAP_History_Unload_Map_None_TT",
+      "Text": "没有撤消历史步骤会更改此地图，因此卸载它不会移除任何步骤。"
+    },
+    {
+      "Key": "MAP_History_Tool_Hint",
+      "Text": "可以撤销的步骤，按时间顺序排列，每个地图都有相应的步骤。点击一个步骤可以回到之前的状态，或者点击已撤销（灰色标记）的步骤可以重新执行到该步骤为止。历史记录是跨所有地图的列表，因此回退也会撤销其他地图中更晚的步骤。"
+    },
+    {
+      "Key": "MAP_History_Tool_Map_Header",
+      "Text": "地图"
+    },
+    {
+      "Key": "MAP_History_Tool_Map_Header_TT",
+      "Text": "仅显示一张地图的步骤。"
+    },
+    {
+      "Key": "MAP_History_Tool_Map_Filter_TT",
+      "Text": "仅显示更改此地图的步骤。步骤编号仍然指整个历史记录。"
+    },
+    {
+      "Key": "MAP_History_Tool_All_Maps",
+      "Text": "所有地图"
+    },
+    {
+      "Key": "MAP_History_Tool_Unload_Count",
+      "Text": "卸载 {0} 将从历史记录中移除 {1} 步。"
+    },
+    {
+      "Key": "MAP_History_Tool_Steps_Header",
+      "Text": "步骤：{0} 已完成，共需 {1} 步"
+    },
+    {
+      "Key": "MAP_History_Tool_Steps_Header_TT",
+      "Text": "高亮显示的步骤是最后完成的步骤。灰色显示的步骤已被撤销，可以重新执行，直到新的编辑清除它们。"
+    },
+    {
+      "Key": "MAP_History_Tool_Empty",
+      "Text": "没有可撤消或重做的内容。"
+    },
+    {
+      "Key": "MAP_History_Tool_Empty_Filtered",
+      "Text": "历史上没有任何步骤改变了这张地图。"
+    },
+    {
+      "Key": "MAP_History_Tool_No_Map",
+      "Text": "未记录地图：当任何地图被卸载时删除"
+    },
+    {
+      "Key": "MAP_History_Tool_Step_Undo_TT",
+      "Text": "点击返回到这一步之前。这将撤销{0}步操作。"
+    },
+    {
+      "Key": "MAP_History_Tool_Step_Redo_TT",
+      "Text": "单击可重做到此步骤。这将重做 {0} 个步骤。"
+    },
+    {
+      "Key": "MAP_History_Tool_Step_Other_Maps_TT",
+      "Text": "其中{0}个改变了{1}之外的地图。"
+    },
+    {
+      "Key": "MAP_History_Tool_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_History_Tool_Actions_Header_TT",
+      "Text": "撤销或重做一步操作，就像Ctrl+Z和Ctrl+Y。"
+    },
+    {
+      "Key": "MAP_History_Tool_Undo",
+      "Text": "撤销"
+    },
+    {
+      "Key": "MAP_History_Tool_Undo_TT",
+      "Text": "撤消：{0}"
+    },
+    {
+      "Key": "MAP_History_Tool_Redo",
+      "Text": "重做"
+    },
+    {
+      "Key": "MAP_History_Tool_Redo_TT",
+      "Text": "重做：{0}"
+    },
+    {
+      "Key": "MAP_History_Tool_Nothing_TT",
+      "Text": "无可执行操作。"
+    },
+    {
+      "Key": "MAP_History_Step_Other",
+      "Text": "编辑"
+    },
+    {
+      "Key": "MAP_History_Compound",
+      "Text": "{0}（+{1}更多）"
+    },
+    {
+      "Key": "MAP_History_Objects",
+      "Text": "{0} 个对象"
+    },
+    {
+      "Key": "MAP_History_Unnamed",
+      "Text": "（未命名）"
+    },
+    {
+      "Key": "MAP_History_Fields",
+      "Text": "{0} 个字段"
+    },
+    {
+      "Key": "MAP_History_Transform",
+      "Text": "转换 {0}"
+    },
+    {
+      "Key": "MAP_History_Set_Field",
+      "Text": "设置 {1} 的 {0}"
+    },
+    {
+      "Key": "MAP_History_Set_Field_No_Object",
+      "Text": "设置 {0}"
+    },
+    {
+      "Key": "MAP_History_Add_Entry",
+      "Text": "在{1}中添加{0}条记录"
+    },
+    {
+      "Key": "MAP_History_Remove_Entry",
+      "Text": "删除{0}条记录在{1}上"
+    },
+    {
+      "Key": "MAP_History_Add_Entry_No_Object",
+      "Text": "添加 {0} 条记录"
+    },
+    {
+      "Key": "MAP_History_Remove_Entry_No_Object",
+      "Text": "移除 {0} 条目"
+    },
+    {
+      "Key": "MAP_History_Copy_Array",
+      "Text": "复制 {0} 上的值"
+    },
+    {
+      "Key": "MAP_History_Copy_Array_No_Object",
+      "Text": "复制值"
+    },
+    {
+      "Key": "MAP_History_Display_Groups",
+      "Text": "编辑 {0} 组"
+    },
+    {
+      "Key": "MAP_History_Clear_References",
+      "Text": "清除 {0} 个引用"
+    },
+    {
+      "Key": "MAP_History_Add",
+      "Text": "添加 {0}"
+    },
+    {
+      "Key": "MAP_History_Delete",
+      "Text": "删除 {0}"
+    },
+    {
+      "Key": "MAP_History_Duplicate",
+      "Text": "复制 {0}"
+    },
+    {
+      "Key": "MAP_History_Duplicate_To_Map",
+      "Text": "将 {0} 复制到 {1}"
+    },
+    {
+      "Key": "MAP_History_Move",
+      "Text": "移动 {0}"
+    },
+    {
+      "Key": "MAP_History_Move_To_Map",
+      "Text": "将{0}移动到{1}"
+    },
+    {
+      "Key": "MAP_History_Rename_One",
+      "Text": "将 {0} 重命名为 {1}"
+    },
+    {
+      "Key": "MAP_History_Rename",
+      "Text": "重命名 {0}"
+    },
+    {
+      "Key": "MAP_History_Reorder",
+      "Text": "重新排序 {0}"
+    },
+    {
+      "Key": "MAP_History_Replicate",
+      "Text": "复制 {0}"
+    },
+    {
+      "Key": "MAP_History_Change_Type",
+      "Text": "更改 {0} 的类型"
+    },
+    {
+      "Key": "MAP_History_Change_Type_To",
+      "Text": "将 {0} 改为 {1}"
+    },
+    {
+      "Key": "MAP_History_Navigation_Faces",
+      "Text": "编辑导航面"
+    },
+    {
+      "Key": "MAP_History_Navigation_Gates",
+      "Text": "编辑导航门"
+    },
+    {
+      "Key": "MAP_History_Navigation_Links",
+      "Text": "编辑导航链接"
+    },
+    {
+      "Key": "MAP_History_Navigation_Mesh",
+      "Text": "编辑导航网格"
+    },
+    {
+      "Key": "MAP_History_Navigation_Stitch",
+      "Text": "缝合导航"
+    },
+    {
+      "Key": "MAP_History_Navigation_Vertices",
+      "Text": "编辑导航顶点"
+    },
+    {
+      "Key": "MAP_History_Collision",
+      "Text": "编辑碰撞"
+    },
+    {
+      "Key": "MAP_History_Fall_Protection",
+      "Text": "编辑防坠落保护 {0}"
+    },
+    {
+      "Key": "MAP_History_Wall_Paint",
+      "Text": "绘制墙体"
+    },
+    {
+      "Key": "MAP_History_Edge_Field",
+      "Text": "更改{1}的EDGE {0}"
+    },
+    {
+      "Key": "MAP_History_Edge_Add",
+      "Text": "将EDGE条目添加到{0}"
+    },
+    {
+      "Key": "MAP_History_Edge_Duplicate",
+      "Text": "重复EDGE条目{0}的{1}"
+    },
+    {
+      "Key": "MAP_History_Edge_Delete",
+      "Text": "删除 {1} 的 EDGE 条目 {0}"
+    },
+    {
+      "Key": "MAP_History_Edge_Move",
+      "Text": "移动{0}的EDGE点"
+    },
+    {
+      "Key": "MAP_History_Edge_Add_Grapple",
+      "Text": "在{0}中添加EDGE抓钩点"
+    },
+    {
+      "Key": "MAP_History_Edge_Add_Chain",
+      "Text": "将EDGE {0}链添加到{1}"
+    },
+    {
+      "Key": "MAP_History_Edge_Extend",
+      "Text": "延伸 {0} 的 EDGE 链"
+    },
+    {
+      "Key": "MAP_History_Edge_Join",
+      "Text": "加入 {0} 的 EDGE 链"
+    },
+    {
+      "Key": "MAP_History_Edge_Split",
+      "Text": "分割EDGE段{0}的{1}"
+    },
+    {
+      "Key": "MAP_History_Edge_Delete_Chain",
+      "Text": "删除{1}的{0}边缘链"
+    },
+    {
+      "Key": "MAP_History_Edge_Delete_Point",
+      "Text": "删除 {0} 的 EDGE 点"
+    },
+    {
+      "Key": "MAP_History_Edge_Add_Pull",
+      "Text": "在{1}的EDGE抓钩上添加拉杆点{0}"
+    },
+    {
+      "Key": "MAP_History_Edge_Remove_Pull",
+      "Text": "移除{1}中EDGE抓钩的拉杆点{0}"
+    },
+    {
+      "Key": "MAP_History_Edge_Create_File",
+      "Text": "为 {0} 创建 EDGE 文件"
+    },
+    {
+      "Key": "MAP_History_Edge_Fix",
+      "Text": "修复 {1} 的 EDGE 问题（{0}）"
+    },
+    {
+      "Key": "MAP_History_Edge_Fix_All",
+      "Text": "修复{0}的{1}边缘问题"
+    }
+  ]
+}

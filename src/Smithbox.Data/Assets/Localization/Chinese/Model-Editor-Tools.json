@@ -1,0 +1,128 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_Tools_Log_No_Object_Selected",
+      "Text": "未选择任何对象。"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Delete_Title",
+      "Text": "删除"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Delete_Context_TT",
+      "Text": "删除选定的模型对象。\n\n快捷方式：{0}"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Delete_Menu_TT",
+      "Text": "删除选定的模型对象。"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Add_Title",
+      "Text": "添加"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Add_Dummy",
+      "Text": "假人"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Add_Dummy_TT",
+      "Text": "添加一个使用下一个可用引用 ID 的虚拟点。\n\n选中骨骼时，虚拟点会位于该骨骼上并跟随它。\n选中虚拟点时，新虚拟点会加入该虚拟点的组，并位于同一位置。\n否则，它会放置在相机前方。\n\n其组（父骨骼）是同一骨骼上模型虚拟点最常使用的组。"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Add_Dummy_No_Nodes",
+      "Text": "一个假人需要一根骨头才能属于，但这个模型没有。"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Add_Bone",
+      "Text": "骨骼"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Add_Bone_TT",
+      "Text": "在选定的骨骼下方、其起点处，或者如果没有选定骨骼则在骨架顶部添加一个骨骼。\n\n新的骨骼位于骨骼列表的末尾，因此不会改变现有的骨骼索引。"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Add_Material",
+      "Text": "材质"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Add_Material_TT",
+      "Text": "以新名称添加所选材质（或模型的第一个材质）的副本。\n\n要将网格移到该材质上，请设置网格的 Material Index。"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Duplicate_Title",
+      "Text": "复制"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Duplicate_Context_TT",
+      "Text": "复制所选的模型对象。\n\n快捷方式：{0}"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Duplicate_Menu_TT",
+      "Text": "复制所选的模型对象。"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Frame_Context_Title",
+      "Text": "在视口中框选"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Frame_Context_TT",
+      "Text": "在视口中框选该选项。\n\n快捷方式：{0}"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Frame_Menu_Title",
+      "Text": "在视口中框选当前选择"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Frame_Menu_TT",
+      "Text": "在视口中聚焦所选内容。"
+    },
+    {
+      "Key": "MODEL_Tools_Action_GoTo_Title",
+      "Text": "在列表中转到"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Pull_Title",
+      "Text": "拉向摄像机"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Pull_Context_TT",
+      "Text": "将选择移动到相机位置。\n\n快捷方式：{0}"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Pull_Menu_TT",
+      "Text": "将选择移动到相机位置。"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Reorder_Up_Title",
+      "Text": "上移"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Reorder_Up_Context_TT",
+      "Text": "将所选的模型对象在該对象类型列表中向上移动一个位置。\n\n快捷方式：{0}"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Reorder_Down_Title",
+      "Text": "下移"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Reorder_Down_Context_TT",
+      "Text": "将所选模型对象在此类对象的列表中下移一位。\n\n快捷键：{0}"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Reorder_Top_Title",
+      "Text": "移到顶部"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Reorder_Top_Context_TT",
+      "Text": "将选定的模型对象移动到该对象类型列表的顶部。\n\n快捷方式：{0}"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Reorder_Bottom_Title",
+      "Text": "移到底部"
+    },
+    {
+      "Key": "MODEL_Tools_Action_Reorder_Bottom_Context_TT",
+      "Text": "将选定的模型对象移动到该对象类型列表的底部。\n\n快捷方式：{0}"
+    }
+  ]
+}

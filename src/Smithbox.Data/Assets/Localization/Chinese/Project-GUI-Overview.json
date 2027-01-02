@@ -1,0 +1,376 @@
+{
+  "Entries": [
+    {
+      "Key": "PROJECT_Sidebar_New_Project",
+      "Text": "新建项目"
+    },
+    {
+      "Key": "PROJECT_Sidebar_New_Project_TT",
+      "Text": "为你的一个 mod 创建项目。"
+    },
+    {
+      "Key": "PROJECT_Sidebar_Import_Project",
+      "Text": "导入项目.json"
+    },
+    {
+      "Key": "PROJECT_Sidebar_Import_Project_TT",
+      "Text": "根据Smithbox的旧版本或其他工具编写的'project.json'文件创建一个项目。"
+    },
+    {
+      "Key": "PROJECT_Sidebar_No_Projects",
+      "Text": "尚未有项目。"
+    },
+    {
+      "Key": "PROJECT_Sidebar_Open_Header",
+      "Text": "打开"
+    },
+    {
+      "Key": "PROJECT_Start_Title",
+      "Text": "欢迎使用Smithbox"
+    },
+    {
+      "Key": "PROJECT_Start_Body",
+      "Text": "您编辑的所有内容都属于一个项目。一个项目将您的模组文件夹（Smithbox在此保存您的更改）与游戏的数据文件夹关联起来，游戏数据文件夹会读取原始文件。只有当您将Smithbox的文件夹设置为项目文件夹时，Smithbox才会写入游戏文件夹。\n\n创建一个项目以开始。"
+    },
+    {
+      "Key": "PROJECT_Start_Detected_Header",
+      "Text": "已安装的游戏"
+    },
+    {
+      "Key": "PROJECT_Start_Detected_Header_TT",
+      "Text": "在 Steam 库中找到的游戏。选择一个会自动填入游戏及其数据文件夹。"
+    },
+    {
+      "Key": "PROJECT_Start_Create_For_Game",
+      "Text": "创建 {0} 项目"
+    },
+    {
+      "Key": "PROJECT_Start_Create_For_Game_TT",
+      "Text": "使用此游戏的数据文件夹启动一个项目：\n{0}"
+    },
+    {
+      "Key": "PROJECT_Start_Other_Header",
+      "Text": "其他启动方式"
+    },
+    {
+      "Key": "PROJECT_Open_Title",
+      "Text": "未选择项目"
+    },
+    {
+      "Key": "PROJECT_Open_Body",
+      "Text": "在左侧选择一个项目以查看其设置，或双击它以加载它。"
+    },
+    {
+      "Key": "PROJECT_Open_Load_Last",
+      "Text": "加载 {0}"
+    },
+    {
+      "Key": "PROJECT_Open_Load_Last_TT",
+      "Text": "加载上次加载的项目。"
+    },
+    {
+      "Key": "PROJECT_Create_Title",
+      "Text": "新建项目"
+    },
+    {
+      "Key": "PROJECT_Create_Hint",
+      "Text": "完成每个步骤。一个标记表示该步骤已准备就绪；警告值得检查，但不会影响项目的创建。"
+    },
+    {
+      "Key": "PROJECT_Create_Step_Game",
+      "Text": "1. 游戏"
+    },
+    {
+      "Key": "PROJECT_Create_Step_Data",
+      "Text": "2. 游戏数据文件夹"
+    },
+    {
+      "Key": "PROJECT_Create_Step_Name",
+      "Text": "3. 名称"
+    },
+    {
+      "Key": "PROJECT_Create_Step_Project",
+      "Text": "4. 项目文件夹"
+    },
+    {
+      "Key": "PROJECT_Create_Advanced",
+      "Text": "高级"
+    },
+    {
+      "Key": "PROJECT_Create_Action",
+      "Text": "创建并加载"
+    },
+    {
+      "Key": "PROJECT_Create_Action_TT",
+      "Text": "创建并加载项目。"
+    },
+    {
+      "Key": "PROJECT_Create_Blocked_TT",
+      "Text": "该项目尚未创建。\n{0}"
+    },
+    {
+      "Key": "PROJECT_Create_Loading_TT",
+      "Text": "创建项目。另一个项目正在加载中，因此这个项目在另一个未完成时创建；待另一个加载完成后再加载这个项目。"
+    },
+    {
+      "Key": "PROJECT_Create_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "PROJECT_Create_Cancel_TT",
+      "Text": "关闭此表单，不创建项目。"
+    },
+    {
+      "Key": "PROJECT_Create_New_Folder",
+      "Text": "在默认 mod 文件夹中创建文件夹"
+    },
+    {
+      "Key": "PROJECT_Create_New_Folder_TT",
+      "Text": "创建一个以项目名称命名的文件夹，并将其作为项目文件夹使用：\n{0}"
+    },
+    {
+      "Key": "PROJECT_Create_New_Folder_Failed",
+      "Text": "创建文件夹“{0}”失败。"
+    },
+    {
+      "Key": "PROJECT_Field_Type_Missing",
+      "Text": "选择这个项目对应的游戏。"
+    },
+    {
+      "Key": "PROJECT_Field_Type_Fixed",
+      "Text": "项目创建后无法更改游戏。如需其他游戏，请创建新项目。"
+    },
+    {
+      "Key": "PROJECT_Field_Data_Path_Missing",
+      "Text": "选择游戏的数据文件夹。"
+    },
+    {
+      "Key": "PROJECT_Field_Data_Path_Not_Found",
+      "Text": "数据文件夹不存在。"
+    },
+    {
+      "Key": "PROJECT_Field_Project_Path_Missing",
+      "Text": "选择你的模组的文件夹。"
+    },
+    {
+      "Key": "PROJECT_Field_Project_Path_Not_Found",
+      "Text": "项目文件夹不存在。"
+    },
+    {
+      "Key": "PROJECT_Field_Name_Missing",
+      "Text": "输入一个名称，或选择一个项目文件夹以使用其名称。"
+    },
+    {
+      "Key": "PROJECT_Field_Name_Missing_Edit",
+      "Text": "项目名称不能为空。"
+    },
+    {
+      "Key": "PROJECT_Field_Name_From_Folder",
+      "Text": "如果留空，项目将以其文件夹名称命名。"
+    },
+    {
+      "Key": "PROJECT_Header_Project_Path",
+      "Text": "项目："
+    },
+    {
+      "Key": "PROJECT_Header_Data_Path",
+      "Text": "数据："
+    },
+    {
+      "Key": "PROJECT_Header_Open_Folder_TT",
+      "Text": "打开文件夹。"
+    },
+    {
+      "Key": "PROJECT_Header_Folder_Missing_TT",
+      "Text": "文件夹不存在。请修正“概览”设置中的路径。"
+    },
+    {
+      "Key": "PROJECT_Header_Status_Loading",
+      "Text": "正在加载..."
+    },
+    {
+      "Key": "PROJECT_Header_Status_Not_Loaded",
+      "Text": "未加载"
+    },
+    {
+      "Key": "PROJECT_Header_Status_Loaded",
+      "Text": "已加载"
+    },
+    {
+      "Key": "PROJECT_Header_Status_Selected",
+      "Text": "已加载并选中"
+    },
+    {
+      "Key": "PROJECT_Header_Unsaved",
+      "Text": "未保存：{0}"
+    },
+    {
+      "Key": "PROJECT_Header_Unsaved_Aliases",
+      "Text": "{0} 个别名类型"
+    },
+    {
+      "Key": "PROJECT_Header_Unsaved_Enums",
+      "Text": "枚举值"
+    },
+    {
+      "Key": "PROJECT_Header_Load",
+      "Text": "加载"
+    },
+    {
+      "Key": "PROJECT_Header_Load_TT",
+      "Text": "加载此项目。其他已加载的项目保持加载状态。"
+    },
+    {
+      "Key": "PROJECT_Header_Switch",
+      "Text": "切换到"
+    },
+    {
+      "Key": "PROJECT_Header_Switch_TT",
+      "Text": "让编辑器显示此已加载的项目。"
+    },
+    {
+      "Key": "PROJECT_Header_Reload_TT",
+      "Text": "从磁盘重新加载该项目。"
+    },
+    {
+      "Key": "PROJECT_Header_Unload_TT",
+      "Text": "卸载该项目，释放其内存。"
+    },
+    {
+      "Key": "PROJECT_Tab_Overview",
+      "Text": "概览"
+    },
+    {
+      "Key": "PROJECT_Tab_Aliases",
+      "Text": "别名"
+    },
+    {
+      "Key": "PROJECT_Tab_Enums",
+      "Text": "枚举"
+    },
+    {
+      "Key": "PROJECT_Tab_Tools",
+      "Text": "合并"
+    },
+    {
+      "Key": "PROJECT_Tab_Aliases_Need",
+      "Text": "编辑其别名"
+    },
+    {
+      "Key": "PROJECT_Tab_Enums_Need",
+      "Text": "编辑其枚举值"
+    },
+    {
+      "Key": "PROJECT_Tab_Tools_Need",
+      "Text": "将其他模组合并到其中"
+    },
+    {
+      "Key": "PROJECT_Tab_Loading_Title",
+      "Text": "正在加载 {0}..."
+    },
+    {
+      "Key": "PROJECT_Tab_Not_Loaded_Title",
+      "Text": "此项目尚未加载"
+    },
+    {
+      "Key": "PROJECT_Tab_Not_Loaded_Body",
+      "Text": "将此项目加载到 {0}。"
+    },
+    {
+      "Key": "PROJECT_Tab_Not_Selected_Title",
+      "Text": "选择了另一个项目"
+    },
+    {
+      "Key": "PROJECT_Tab_Not_Selected_Body",
+      "Text": "该项目已加载，但编辑器显示的是另一个项目。切换到该项目以{0}。"
+    },
+    {
+      "Key": "PROJECT_Tab_No_Data_Title",
+      "Text": "项目数据不可用"
+    },
+    {
+      "Key": "PROJECT_Tab_No_Data_Body",
+      "Text": "项目的数据未能加载。检查日志，然后重新加载项目。"
+    },
+    {
+      "Key": "PROJECT_Tab_Enums_No_Params_Title",
+      "Text": "枚举类型需要参数编辑器"
+    },
+    {
+      "Key": "PROJECT_Tab_Enums_No_Params_Body",
+      "Text": "枚举值是参数数据，且该项目禁用参数编辑器。请在概览的编辑器部分启用它，然后点击更新。"
+    },
+    {
+      "Key": "PROJECT_Tab_Enums_Enable_Params",
+      "Text": "转到编辑器"
+    },
+    {
+      "Key": "PROJECT_Tab_Enums_Enable_Params_TT",
+      "Text": "打开“概览”编辑器部分。"
+    },
+    {
+      "Key": "PROJECT_Overview_Settings",
+      "Text": "设置"
+    },
+    {
+      "Key": "PROJECT_Overview_Settings_TT",
+      "Text": "显示或隐藏项目的名称、游戏、文件夹和组标签。"
+    },
+    {
+      "Key": "PROJECT_Overview_Editors",
+      "Text": "编辑器"
+    },
+    {
+      "Key": "PROJECT_Overview_Editors_TT",
+      "Text": "显示或隐藏此项目加载的编辑器。"
+    },
+    {
+      "Key": "PROJECT_Overview_ME3_TT",
+      "Text": "显示或隐藏Mod Engine 3操作。"
+    },
+    {
+      "Key": "PROJECT_Overview_Maintenance_TT",
+      "Text": "显示或隐藏备份清理和删除项目操作。"
+    },
+    {
+      "Key": "PROJECT_Overview_Editors_Hint",
+      "Text": "该项目的编辑者正在加载。点击“更新”以应用更改，如果项目已加载，将会重新加载。"
+    },
+    {
+      "Key": "PROJECT_Overview_ME3",
+      "Text": "模组引擎3"
+    },
+    {
+      "Key": "PROJECT_Overview_Maintenance",
+      "Text": "维护"
+    },
+    {
+      "Key": "PROJECT_Overview_Maintenance_Hint",
+      "Text": "清理Smithbox在保存时生成的备份，或者将项目从Smithbox中移除。"
+    },
+    {
+      "Key": "PROJECT_Overview_Remove_Project",
+      "Text": "移除项目"
+    },
+    {
+      "Key": "PROJECT_Overview_Remove_Project_TT",
+      "Text": "从 Smithbox 中移除此项目。项目文件夹中的文件不会改动。"
+    },
+    {
+      "Key": "PROJECT_Overview_No_Changes",
+      "Text": "设置没有保存的更改。"
+    },
+    {
+      "Key": "PROJECT_Overview_Unsaved_Changes",
+      "Text": "未保存的更改。点击“更新”以应用它们，或点击“恢复”以丢弃它们。"
+    },
+    {
+      "Key": "PROJECT_Overview_Unsaved_Changes_Active",
+      "Text": "未保存的更改。点击“更新”以应用它们（这将重新加载项目），或点击“恢复”以丢弃它们。"
+    },
+    {
+      "Key": "PROJECT_Overview_Update_Blocked_TT",
+      "Text": "暂时无法应用更改：\n{0}"
+    }
+  ]
+}

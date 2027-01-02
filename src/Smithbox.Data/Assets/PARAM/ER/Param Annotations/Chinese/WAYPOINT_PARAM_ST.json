@@ -1,0 +1,33 @@
+{
+  "Param": "WAYPOINT_PARAM_ST",
+  "Type": "WAYPOINT_PARAM_ST",
+  "Name": "WAYPOINT_PARAM_ST",
+  "Description": "游戏中似乎未使用：该参数没有显示任何使用情况。原版有6行（0, 100–500）。",
+  "Fields": [
+    {
+      "Field": "attribute1",
+      "Name": "属性 [1]",
+      "Description": "游戏中似乎未使用。原版：100–500行设置为0–4，第0行为-1。"
+    },
+    {
+      "Field": "attribute2",
+      "Name": "属性 [2]",
+      "Description": "似乎未被游戏使用。游戏原版所有行均为 -1。"
+    },
+    {
+      "Field": "attribute3",
+      "Name": "属性 [3]",
+      "Description": "似乎未被游戏使用。游戏原版所有行均为 -1。"
+    },
+    {
+      "Field": "attribute4",
+      "Name": "属性 [4]",
+      "Description": "似乎未被游戏使用。游戏原版所有行均为 -1。"
+    },
+    {
+      "Field": "padding4",
+      "Name": "填充",
+      "Description": "填充。"
+    }
+  ]
+}

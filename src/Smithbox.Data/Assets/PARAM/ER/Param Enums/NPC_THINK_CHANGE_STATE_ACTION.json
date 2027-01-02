@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "NPC_THINK_CHANGE_STATE_ACTION"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "NPC思考_改变状态动作"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Animation Toward Start"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "动画开始方向"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Turn, then Animation"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "旋转，然后动画"
         }
       ]
     }

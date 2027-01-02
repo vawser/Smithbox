@@ -1,10 +1,14 @@
 {
   "Key": "Common",
   "DisplayNames": [
-      {
-        "Language": "English",
-        "Name": "Common"
-      }
+    {
+      "Language": "English",
+      "Name": "Common"
+    },
+    {
+      "Language": "Chinese",
+      "Name": "通用"
+    }
   ],
   "ForceTop": true,
   "Params": [

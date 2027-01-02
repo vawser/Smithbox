@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "WEATHER_LOT_TIMEZONE_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "天气掉落时区类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Any Time"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "随时"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Morning"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "早晨"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Noon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "中午"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Evening"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "傍晚"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Night"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "夜晚"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Midnight"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "午夜"
         }
       ]
     },
@@ -67,12 +95,20 @@
         {
           "Language": "English",
           "Text": "Time Range"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "时间范围"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Uses the start and end hour/minute fields."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "使用开始和结束小时/分钟字段。"
         }
       ]
     }

@@ -1,0 +1,344 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_CollisionTool_Header",
+      "Text": "碰撞"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Description",
+      "Text": "编辑加载的资源或对象的碰撞：重新塑造它，查看并绘制每个面的材质，或者从模型自身的网格中构建它。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Needs_Vulkan",
+      "Text": "碰撞工具需要Vulkan渲染器。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_No_Model",
+      "Text": "加载模型后即可编辑其碰撞。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Layer_Header_TT",
+      "Text": "要编辑的碰撞层。资源文件保持其高低碰撞信息分别存储在模型绑定器旁边的独立文件夹中；其他模型只有一个碰撞文件。模型没有坠落保护。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Layer_Input_TT",
+      "Text": "标签页编辑的层。当工具打开时，它会绘制出来，而不是模型与碰撞体的碰撞情况。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Layer_None",
+      "Text": "该模型没有{0}碰撞文件。可以在“创建”选项卡中根据模型的网格来生成碰撞文件。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Layer_Unsupported",
+      "Text": "{0} 没有可重塑或绘制的网格：其形状与许多对象一样，是凸体或盒体。“创建”选项卡可用根据模型构建的网格替换单个此类形状。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Layer_Read_Failed",
+      "Text": "无法读取碰撞文件 {0}。目前没有编辑器能够读取《艾尔登法环》的碰撞数据。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Layer_File",
+      "Text": "{0}：{1}个三角形，位于{2}中"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Commit_TT",
+      "Text": "通过移动的顶点和重新绘制的面来重建编辑过的碰撞体，这是一个可撤销的操作。保存模型会将其写入。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Unsaved",
+      "Text": "碰撞有未保存的更改。保存模型以写入这些更改。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Committed",
+      "Text": "已提交 {0} 的编辑内容。保存模型以写入它们。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Edits_Dropped",
+      "Text": "加载了另一个模型，因此未提交的对{0}的碰撞编辑被丢弃了。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_History_Commit",
+      "Text": "编辑碰撞"
+    },
+    {
+      "Key": "MODEL_CollisionTool_History_Create",
+      "Text": "从网格构建碰撞"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Cursor_Moves",
+      "Text": "这里的一次移动会移动{0}个顶点（半径{1}）。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Legend_None",
+      "Text": "该层没有面可供显示。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Edit_Description",
+      "Text": "重新调整模型与顶点刷子的碰撞方式。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Help_Edit",
+      "Text": "1. 在选项卡上方选择“层”，然后单击“开始碰撞编辑”。\n2. 选择笔刷模式（抬高、降低、拖动或平滑）及其半径。将鼠标移到碰撞上：球体会显示笔刷的作用范围。\n3. 按住鼠标左键进行涂刷。按住期间，“抬高”、“降低”和“平滑”会按每个间隔重复应用；“拖动”会让笔刷下的顶点在各自高度随鼠标滑动。\n4. “提交”（选项卡上方）会将碰撞重建为一个可撤销操作；“放弃”会还原顶点。保存模型以写入更改。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Help_Material",
+      "Text": "1. 选择标签页上方的层。当这个标签页打开时，每个面都会以其材质的颜色绘制出来，而图例会列出每种材质对应的面数。\n2. 选择模式会显示被点击面的材质，你可以为其输入任何命中材质ID。要绘制，可以通过表面和属性在图例中选择材质，或者使用拾取功能。\n3. 点击“开始材质绘制”，然后将左键悬停在碰撞点上。半径为0时，绘制光标下方的面；半径较大时，绘制其内的面，受“朝向限制”约束。\n4. 在标签页上方执行“Commit”操作会将碰撞效果与其新材质合并为一个可撤销的操作；而“Discard”操作则会恢复它们。保存模型以便后续写入。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Description",
+      "Text": "从模型自身的网格构建碰撞体。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Help_Create",
+      "Text": "1. 勾选要构建的网格。材质名为hkm_Name_Property的网格将获得该碰撞材质；其他网格将获得所选的碰撞材质。\n如果启用了简化功能，它会减少网格的细节。\n3. 勾选层以进行构建。带有文件的层其网格会被替换；没有文件的资产层则会根据其他层的情况获得新的网格。\n4. 构建碰撞效果使其成为一个可撤销的操作。保存模型以便写入。然后一个新的文件会被添加到其绑定器中（如果该层没有绑定器，则创建绑定器）。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Source_Header",
+      "Text": "来源"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Source_Header_TT",
+      "Text": "已加载模型的当前网格，位于模型空间中，该空间也是碰撞的空间。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_No_Flver",
+      "Text": "模型的网格无法读取。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Read_Failed",
+      "Text": "无法读取{0}的网格来构建碰撞检测。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Layers_Header",
+      "Text": "层"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Layers_Header_TT",
+      "Text": "要将网格构建到哪些碰撞文件中，以及每个文件的处理方式。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Layer_TT",
+      "Text": "将这些网格构建到这一层中。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Replaces",
+      "Text": "将形状为{0}的碰撞替换为网格。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Replaces_Templated",
+      "Text": "使用另一个游戏对象网格的存储和材质设置，将{0}的盒形或凸形碰撞替换为网格。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_No_Object_Mesh",
+      "Text": "无法替换 {0}：项目的对象都没有可作为新网格基础的网格碰撞。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Template_Used",
+      "Text": "使用{0}的网格碰撞构建了{1}的网格。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Replaces_Body",
+      "Text": "替换下面在 {0} 中选择的身体形状。其其他身体保持不变。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Replaces_Body_Templated",
+      "Text": "用网格替换 {0} 中下方所选碰撞体的盒体或凸形，并以另一个游戏对象的网格碰撞为基础。它的其他碰撞体保持不变。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Body",
+      "Text": "刚体 {0}：{1}（{2}，{3}）"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Body_TT",
+      "Text": "按数量、名称、形状和运动来识别的实体。网格被放置在实体自身的空间中，因此与模型的网格对齐。无法容纳网格的实体会被标记为灰色。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Makes",
+      "Text": "根据{1}生成{0}。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_No_Template",
+      "Text": "无法创建 {0}：模型没有其他层可以基于其构建。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Unsupported",
+      "Text": "无法替换 {0}：它没有刚体，或所选刚体的形状无法替换为网格。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_No_File",
+      "Text": "该模型没有碰撞文件可以构建到游戏中。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Build",
+      "Text": "构建碰撞体"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Build_TT",
+      "Text": "将标记过的网格构建到可撤销的层中。保存模型以便写入它们。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Nothing",
+      "Text": "请至少勾选一个网格和一个可构建的层。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Drops_Edits",
+      "Text": "正在构建的层有未提交的编辑，构建会替换它们。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Created",
+      "Text": "将{0}个三角形构建到{1}中。保存模型以便写入。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Read_Failed",
+      "Text": "无法读取碰撞绑定文件 {0}。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Saved",
+      "Text": "已将碰撞 {0} 写入 {1}。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Save_Failed",
+      "Text": "无法将碰撞 {0} 写入 {1}。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Save_No_Template",
+      "Text": "无法添加 {0}：没有绑定器或其他层可以基于它。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Remap_Header",
+      "Text": "替换材质"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Remap_Header_TT",
+      "Text": "同时在模型的所有层（资产的高、低碰撞）中，将一种碰撞材质的所有面改为另一种材质。例如，制作石质资产的木质版本。碰撞会立即重建，并在历史记录中计为一步（像任何编辑一样可撤销），保存模型即可写入。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Remap_From",
+      "Text": "要替换的材质："
+    },
+    {
+      "Key": "MODEL_CollisionTool_Remap_Faces",
+      "Text": "{0} 面临问题"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Remap_Faces_Layered",
+      "Text": "{0} 高，{1} 低"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Remap_To",
+      "Text": "将 {0} 替换为："
+    },
+    {
+      "Key": "MODEL_CollisionTool_Remap_High",
+      "Text": "高"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Remap_Low",
+      "Text": "低"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Remap_Layers_TT",
+      "Text": "需要重新绘制的层。默认情况下：游戏同时使用高碰撞和低碰撞，因此材质通常需要在两者中匹配。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Remap_Apply",
+      "Text": "替换({0}面)"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Remap_Apply_TT",
+      "Text": "现在重新绘制面部并重建碰撞效果，这是一个可撤销的步骤。保存模型以便后续编写。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Remap_Done",
+      "Text": "已在 {0} 个面上将 {1} 替换为 {2}。撤销可还原；保存模型以写入。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Remap_Pending",
+      "Text": "先提交或丢弃待处理的编辑（在标题栏）：替换本身就是一种撤销步骤，并将它们包含在内。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_History_Remap",
+      "Text": "将碰撞材质 {0} 替换为 {1}"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Shape",
+      "Text": "形状：{0}"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Shape_TT",
+      "Text": "该层的碰撞结构是什么。网格完全遵循模型的表面。长方体或凸包是一个完整的实体，适用于移动或破碎的对象。游戏无法使用的形状未列出。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Shape_CompressedMesh",
+      "Text": "网格"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Shape_Box",
+      "Text": "盒体"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Shape_ConvexHull",
+      "Text": "凸包"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Shape_Compound",
+      "Text": "化合物"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Shape_Box_Note",
+      "Text": "包围所选网格的最小盒子，与其主轴方向对齐。整个盒子使用一个受击材质。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Shape_ConvexHull_Note",
+      "Text": "将所选网格包裹成一个无凹陷的实心形状：凹陷和缝隙会被填充。最多 255 个角点。整个形状使用一个受击材质。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Shape_Mesh_Dynamic_TT",
+      "Text": "此身体由物理规则驱动。通过网格，它阻挡玩家，但不接触地面或对撞击作出反应。勾选下方的选项以无论如何使用网格。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Allow_Dynamic_Mesh",
+      "Text": "允许由物理力移动的身体上存在网格"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Allow_Dynamic_Mesh_TT",
+      "Text": "游戏很少给一个物理上会移动的身体提供网格：它会阻挡玩家，但不会停留在地面上或对撞击做出反应。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Shape_Mesh_Dynamic_Warning",
+      "Text": "此身体由物理力量驱动：通过网格，它不会停留在地面上，也不会对撞击做出反应。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Shape_Failed",
+      "Text": "无法为{0}构建{1}：所选的网格是平的，或者其周围的凸包超过 255 个角点（尝试简化或减少网格数量）。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Preview",
+      "Text": "在视口中显示形状"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Preview_TT",
+      "Text": "当此标签页打开时，在模型上绘制“创建”将根据所选网格生成的盒子（橙色）或凸包（蓝色）。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Preview_Flat",
+      "Text": "无法创建 {0}：所选的网格是平面的。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Preview_Box_Exact",
+      "Text": "尺寸为 {0} x {1} x {2} 的盒子，与网格完全匹配。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Preview_Box",
+      "Text": "尺寸为 {0} x {1} x {2} 的盒子，包围所选网格（它们本身不是盒子）。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Preview_Too_Many",
+      "Text": "无法制作凸包：它有 {0} 个角点，超过允许的 255 个（尝试简化或减少网格数量）。"
+    },
+    {
+      "Key": "MODEL_CollisionTool_Create_Preview_Hull",
+      "Text": "一个由{0}个角点和{1}个面组成的物体。"
+    }
+  ]
+}

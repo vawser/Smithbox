@@ -1,0 +1,7 @@
+{
+  "ID": "WaterInteraction-Editor",
+  "Name": "水交互",
+  "Description": "涵盖与水相互作用相关的参数。",
+  "IsObsolete": true,
+  "Fields": []
+}

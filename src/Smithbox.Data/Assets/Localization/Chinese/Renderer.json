@@ -89,6 +89,26 @@
       "Text": "资源加载任务"
     },
     {
+      "Key": "REND_Load_Panel_Title",
+      "Text": "正在加载 {0}"
+    },
+    {
+      "Key": "REND_Load_Panel_Title_Multiple",
+      "Text": "正在加载 {0}（还有 {1} 个）"
+    },
+    {
+      "Key": "REND_Load_Panel_Title_Resources",
+      "Text": "正在加载资源"
+    },
+    {
+      "Key": "REND_Load_Panel_Waiting",
+      "Text": "等待中"
+    },
+    {
+      "Key": "REND_Load_Panel_Done",
+      "Text": "完成"
+    },
+    {
       "Key": "REND_Path_Builder_Failed_File_VFS",
       "Text": "在 VFS 中未找到文件：{0}。"
     },
@@ -133,6 +153,10 @@
       "Text": "正在加载附加纹理"
     },
     {
+      "Key": "REND_Job_Compass_Textures",
+      "Text": "指南文本"
+    },
+    {
       "Key": "REND_FlverResource_Load_Failed",
       "Text": "FlverResource：加载 {0} 失败"
     },
@@ -163,6 +187,10 @@
     {
       "Key": "REND_HavokCollisionResource_Load_Failed",
       "Text": "HavokCollisionResource：加载 {0} 失败"
+    },
+    {
+      "Key": "REND_MeshPreview_Build_Failed",
+      "Text": "MeshPreviewRenderer：无法构建网格预览。"
     },
     {
       "Key": "REND_HavokNavmeshResource_Load_Failed",
@@ -253,6 +281,10 @@
       "Text": "读取 TPF：{0} 失败。"
     },
     {
+      "Key": "REND_IconManager_TPF_Find_Failed",
+      "Text": "未能找到TPF：{0}"
+    },
+    {
       "Key": "REND_OpenGL_Texture_Upload_Error",
       "Text": "OpenGL 纹理上传错误：{0}"
     },
@@ -275,6 +307,46 @@
     {
       "Key": "REND_Unsupported_Pixel_Format",
       "Text": "不支持的像素格式 ({0})"
+    },
+    {
+      "Key": "REND_Loading_Map_Piece",
+      "Text": "正在加载地图部件..."
+    },
+    {
+      "Key": "REND_Loading_Character",
+      "Text": "正在加载角色..."
+    },
+    {
+      "Key": "REND_Loading_Object",
+      "Text": "正在加载对象..."
+    },
+    {
+      "Key": "REND_Loading_Collision",
+      "Text": "正在加载碰撞数据..."
+    },
+    {
+      "Key": "REND_Loading_Navmesh",
+      "Text": "正在加载导航网格..."
+    },
+    {
+      "Key": "REND_No_Region_Model_Proxy_For_Type",
+      "Text": "未为{0}指定区域模型代理。"
+    },
+    {
+      "Key": "REND_Invalid_BTL_LightType",
+      "Text": "意外的BTL灯光类型：{0}"
+    },
+    {
+      "Key": "REND_Invalid_Mesh",
+      "Text": "{0} 的网格无效。"
+    },
+    {
+      "Key": "REND_Job_Stage_Failed",
+      "Text": "职业：{0} - 一个加载阶段失败，因此部分资源缺失。"
+    },
+    {
+      "Key": "REND_Resource_Pipeline_Load_Error_Texture",
+      "Text": "无法加载纹理{0}（访问级别{1}）。"
     }
   ]
 }

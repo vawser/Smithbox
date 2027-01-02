@@ -1,0 +1,3792 @@
+{
+  "Entries": [
+    {
+      "Key": "ANIM_Window_Animation_Editor",
+      "Text": "动画编辑器"
+    },
+    {
+      "Key": "ANIM_Window_Characters",
+      "Text": "模型"
+    },
+    {
+      "Key": "ANIM_Window_Clips",
+      "Text": "片段"
+    },
+    {
+      "Key": "ANIM_Characters_Header_TT",
+      "Text": "具有动画效果的角色以及物体或资源。点击其中一个即可打开其片段。"
+    },
+    {
+      "Key": "ANIM_Clips_Header_TT",
+      "Text": "开放模型的动画片段。点击一个即可播放和编辑；使用Ctrl / Shift+点击可以选择多个，以便使用批处理工具。"
+    },
+    {
+      "Key": "ANIM_Window_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "ANIM_Tool_Clip",
+      "Text": "片段"
+    },
+    {
+      "Key": "ANIM_Tool_Root_Motion",
+      "Text": "根运动"
+    },
+    {
+      "Key": "ANIM_Tool_Batch",
+      "Text": "批次"
+    },
+    {
+      "Key": "ANIM_Tool_Configuration",
+      "Text": "配置"
+    },
+    {
+      "Key": "ANIM_Config_Mesh_Header",
+      "Text": "网格"
+    },
+    {
+      "Key": "ANIM_Config_Skeleton_Header",
+      "Text": "骨架"
+    },
+    {
+      "Key": "ANIM_Config_Root_Header",
+      "Text": "根运动"
+    },
+    {
+      "Key": "ANIM_Batch_Hint",
+      "Text": "在剪辑列表中通过Ctrl+点击或Shift+点击剪辑来选择多个：然后像撤销一步那样，对它们全部进行更改。"
+    },
+    {
+      "Key": "ANIM_Batch_Header",
+      "Text": "{0} 剪辑"
+    },
+    {
+      "Key": "ANIM_Batch_Header_TT",
+      "Text": "片段列表中选定的片段。在该列表中直接单击可重新选择单个片段。"
+    },
+    {
+      "Key": "ANIM_Batch_Speed_TT",
+      "Text": "每个选择的片段播放速度会有所不同（偏移键已折叠，由片段工具的速度控制）。他们的时间动作事件不会重新计时：导出前的检查会列出那些在片段结束之后开始的事件。"
+    },
+    {
+      "Key": "ANIM_Batch_Root",
+      "Text": "根运动"
+    },
+    {
+      "Key": "ANIM_Batch_Root_TT",
+      "Text": "缩放每个被选择的片段的根运动，这些片段包含一些（地面移动、上下移动、转向；0则移除它），同时保留骨骼的关键点。没有根运动的片段将被忽略。"
+    },
+    {
+      "Key": "ANIM_Batch_Paste",
+      "Text": "粘贴偏移"
+    },
+    {
+      "Key": "ANIM_Batch_Paste_Frame",
+      "Text": "在帧上"
+    },
+    {
+      "Key": "ANIM_Batch_Paste_TT",
+      "Text": "将从{0}帧{1}复制的偏移值按骨骼名称分配给每个被选择的片段的最后一个片段。例如，一次复制护盾臂的修复值，然后将其粘贴到每个守卫动画上。"
+    },
+    {
+      "Key": "ANIM_Batch_Paste_Skipped",
+      "Text": "一些选中的片段没有对应的轨道：{0}。那些偏移量没有被粘贴到那里。"
+    },
+    {
+      "Key": "ANIM_Batch_Done",
+      "Text": "批处理：已更改 {0} 个片段，跳过 {1} 个（无法读取或无需更改）。"
+    },
+    {
+      "Key": "ANIM_Action_Batch_Speed",
+      "Text": "速度 x{1} 在 {0} 剪辑上"
+    },
+    {
+      "Key": "ANIM_Action_Batch_Root",
+      "Text": "在{0}片段上执行根运动x{1} / x{2} / x{3}"
+    },
+    {
+      "Key": "ANIM_Action_Batch_Paste",
+      "Text": "将 {0} 偏移量粘贴到 {1} 剪辑上，在帧 {2} 处"
+    },
+    {
+      "Key": "ANIM_Clips_Count_Batch",
+      "Text": "{0} 个片段，已选择 {1} 个"
+    },
+    {
+      "Key": "ANIM_Clips_Used_Only",
+      "Text": "仅使用"
+    },
+    {
+      "Key": "ANIM_Clips_Used_Only_TT",
+      "Text": "只有游戏使用的片段：带有时间动作条目、由其他条目播放（其HKX被导入），或出现在角色行为文件中。有作用的片段和新的ID总是会显示。"
+    },
+    {
+      "Key": "ANIM_Clips_Used_Only_Unknown",
+      "Text": "这个角色既没有行为表现，也没有行为特征可以被解读，因此每个镜头都显示出来。"
+    },
+    {
+      "Key": "ANIM_Clips_Used_Shown",
+      "Text": "{0} 个已用片段"
+    },
+    {
+      "Key": "ANIM_Used_Behavior_Failed",
+      "Text": "无法读取{0}中的行为信息以确定哪些片段被使用。"
+    },
+    {
+      "Key": "ANIM_Tool_Bones",
+      "Text": "骨骼"
+    },
+    {
+      "Key": "ANIM_Tool_Layers",
+      "Text": "层"
+    },
+    {
+      "Key": "ANIM_Tool_Poses",
+      "Text": "姿势库"
+    },
+    {
+      "Key": "ANIM_Tool_Constraints",
+      "Text": "约束条件"
+    },
+    {
+      "Key": "ANIM_Tool_Transition",
+      "Text": "过渡"
+    },
+    {
+      "Key": "ANIM_Tool_Fbx",
+      "Text": "FBX"
+    },
+    {
+      "Key": "ANIM_Fbx_Settings_Header",
+      "Text": "设置"
+    },
+    {
+      "Key": "ANIM_Fbx_Settings_Header_TT",
+      "Text": "导出和导入均使用。导入时使用与文件导出时相同的左右手坐标系。"
+    },
+    {
+      "Key": "ANIM_Fbx_Export_Header",
+      "Text": "导出"
+    },
+    {
+      "Key": "ANIM_Fbx_Export_Header_TT",
+      "Text": "将所选片段按照其播放方式（每个层的关键帧都已烘焙），将其骨架导出为FBX文件，以便用于Blender、Maya或其他工具。未被使用的骨骼保持它们的静止姿态。"
+    },
+    {
+      "Key": "ANIM_Fbx_Handedness",
+      "Text": "握笔姿势"
+    },
+    {
+      "Key": "ANIM_Fbx_Handedness_TT",
+      "Text": "游戏的空间被镜像到了FBX中。翻转Z轴将角色放置到Blender的FLVER导入器放置模型的位置。翻转X轴匹配DSAnimStudio的FBX导入器。"
+    },
+    {
+      "Key": "ANIM_Fbx_Handedness_FlipZ",
+      "Text": "翻转 Z（Blender）"
+    },
+    {
+      "Key": "ANIM_Fbx_Handedness_FlipX",
+      "Text": "翻转X（DSAnimStudio）"
+    },
+    {
+      "Key": "ANIM_Fbx_Root_Motion",
+      "Text": "根运动"
+    },
+    {
+      "Key": "ANIM_Fbx_Root_Motion_TT",
+      "Text": "将片段的根运动作为动画根运动节点放置在骨架上方，以便角色在文件中移动。关闭：角色保持不动。仅适用于具有根运动的片段。"
+    },
+    {
+      "Key": "ANIM_Fbx_Export_Button",
+      "Text": "将 {0} 导出为 FBX..."
+    },
+    {
+      "Key": "ANIM_Fbx_Export_Button_TT",
+      "Text": "选择一个文件，并将片段写入其中，格式为 FBX 7.4（垂直方向，以米为单位）。"
+    },
+    {
+      "Key": "ANIM_Fbx_Export_Dialog",
+      "Text": "将剪辑导出为 FBX 格式"
+    },
+    {
+      "Key": "ANIM_Fbx_Exported",
+      "Text": "将 {0} 导出到 {1}：{2} 根骨骼（{3} 个动画），{4} 帧，帧率 {5} fps，{6} 条曲线。"
+    },
+    {
+      "Key": "ANIM_Fbx_Exported_Root_Motion",
+      "Text": "根运动位于 RootMotion 节点上。"
+    },
+    {
+      "Key": "ANIM_Fbx_Export_Failed",
+      "Text": "无法将 {0} 导出到 {1}。"
+    },
+    {
+      "Key": "ANIM_Fbx_Exported_Takes",
+      "Text": "将 {0} 个片段导出到 {1}，每个片段包含 {2} 个骨骼，{3} 条曲线。"
+    },
+    {
+      "Key": "ANIM_Fbx_Include_Mesh",
+      "Text": "包含网格"
+    },
+    {
+      "Key": "ANIM_Fbx_Include_Mesh_TT",
+      "Text": "还会写入绑定到骨架的角色模型，使其无需 FLVER 插件即可在 Blender 中显示：使用角色自己的 FLVER；对于复合角色（c0000），则使用素体的各部件。材质会命名但不带纹理。导入时忽略网格。"
+    },
+    {
+      "Key": "ANIM_Fbx_Exported_Mesh",
+      "Text": "网格：{0}个网格，{1}个顶点，{2}个三角形，{3}个骨骼簇（绑定姿势最多距离骨骼的静止点{4}毫米）。"
+    },
+    {
+      "Key": "ANIM_Fbx_Exported_No_Mesh",
+      "Text": "无法读取该模型的网格。"
+    },
+    {
+      "Key": "ANIM_Fbx_Exported_Mesh_Nodes",
+      "Text": "{0} 模型节点及其权重并未包含在骨骼结构中；其权重已分配给上方最近的骨骼 ({1})。"
+    },
+    {
+      "Key": "ANIM_Fbx_Exported_Floats",
+      "Text": "Smithbox_Floats 节点上的 {0} 条浮点轨道。"
+    },
+    {
+      "Key": "ANIM_Fbx_Batch",
+      "Text": "{0} 被选中"
+    },
+    {
+      "Key": "ANIM_Fbx_Batch_TT",
+      "Text": "在剪辑列表中选择剪辑（Ctrl / Shift+点击）。一个文件：每个剪辑在一个FBX文件中的一次拍摄（Blender将每个视为一个动作）。每个剪辑一个文件：文件夹中的<clip>.fbx文件，替换同名文件。"
+    },
+    {
+      "Key": "ANIM_Fbx_Batch_One_File",
+      "Text": "单个文件（每个片段一个版本）"
+    },
+    {
+      "Key": "ANIM_Fbx_Batch_Per_Clip",
+      "Text": "每个片段一个文件"
+    },
+    {
+      "Key": "ANIM_Fbx_Batch_Button",
+      "Text": "将 {0} 个选中的片段导出为 FBX 格式。"
+    },
+    {
+      "Key": "ANIM_Fbx_Batch_Folder",
+      "Text": "FBX文件的文件夹"
+    },
+    {
+      "Key": "ANIM_Fbx_Batch_Done",
+      "Text": "已将{0}个{1}剪辑导出到{2}。"
+    },
+    {
+      "Key": "ANIM_Fbx_Batch_Unreadable",
+      "Text": "无法读取所选的 {0} 个片段，已将其排除。"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Root_FromBone",
+      "Text": "来自一块骨头"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Root_Node",
+      "Text": "节点"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Root_Node_TT",
+      "Text": "该文件节点被识别为根运动；骨骼是相对于它来选取的。RootMotion是Smithbox输出的内容（在Blender中的骨架对象）；也可以选取骨架自身的根节点或根骨骼。"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Root_Bone",
+      "Text": "骨骼"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Root_Bone_TT",
+      "Text": "在导入后，根运动被移除了，因为“根运动”工具的“从骨骼添加”功能会处理：它沿地面的移动和转向就变成了根运动，而骨骼则保留了其余部分。只有那些被片段动画化的骨骼且其父骨骼未包含根运动的，才会被列出。"
+    },
+    {
+      "Key": "ANIM_Fbx_Imported_Root_Motion_Node",
+      "Text": "来自 {0} 节点的根运动。"
+    },
+    {
+      "Key": "ANIM_Fbx_Imported_Root_Motion_Bone",
+      "Text": "{0} 中的根运动被移除了。"
+    },
+    {
+      "Key": "ANIM_Fbx_Imported_Floats",
+      "Text": "{0} 从文件中提取浮点数值。"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_All",
+      "Text": "将所有 {0} 导入为新ID"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_All_TT",
+      "Text": "将每个 take 添加为以其名称命名的新动画 ID（Smithbox 导出的 take 以对应片段命名），基于所选片段创建，并作为单个可撤销步骤。名称不是可用动画 ID 的 take 将被跳过。"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_All_Done",
+      "Text": "导入 {0} 个 {1} 项，将 {2} 项作为新ID。"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_All_Skipped",
+      "Text": "被忽略（不是免费动画ID，也没有匹配到任何内容）：{0}。"
+    },
+    {
+      "Key": "ANIM_Action_Fbx_Import_All",
+      "Text": "导入 {0} 会从 {1} 获取作为新ID"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Header",
+      "Text": "导入"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Header_TT",
+      "Text": "将 FBX 文件（7.x，二进制或 ASCII）中的一个 take 读取到此角色的骨架上。骨骼按名称匹配（忽略命名空间和 Blender 的 .001 后缀），并在模型空间中获取，因此文件的静止姿势和骨骼朝向无关紧要。先烘焙所选片段的关键帧；保留其绑定、帧率和浮点轨道。"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Open",
+      "Text": "打开 FBX 文件..."
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Open_Other",
+      "Text": "打开另一个FBX文件..."
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Open_TT",
+      "Text": "选择要导入的 FBX 文件。"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Dialog",
+      "Text": "导入 FBX"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_File_Info",
+      "Text": "{0} 模型，{1} 取，{2} 帧每秒，{3}"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Take",
+      "Text": "采用"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Take_TT",
+      "Text": "文件的动画（在Blender中每个动作一个）用于导入。"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Skeleton",
+      "Text": "骨架"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Skeleton_TT",
+      "Text": "此角色的：文件中包含该角色的骨骼（由Smithbox导出并在Blender中编辑的）；它们通过名称匹配。另一个骨架：文件是另一个角色或游戏的骨骼结构；其骨骼通过骨骼映射工具被移动到此角色上，就像Retarget工具所做的那样。在打开文件时选择，根据多少根骨骼名称匹配来选择。"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Skeleton_Same",
+      "Text": "该角色的"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Skeleton_Retarget",
+      "Text": "另一个骨架（重新定位）"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Name_Matches",
+      "Text": "片段的 {1} 条轨道中，有 {0} 条按名称匹配到文件中的骨骼。"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_File_Skeleton",
+      "Text": "文件的骨架：{0}个关节，从{1}开始的静止姿势。骨骼选择、缩放和偏移值保留用于此绑定和角色设置。"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Rest_Bind",
+      "Text": "它的绑定姿势"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Rest_Properties",
+      "Text": "其模型（文件中没有绑定姿势）"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_No_Joints",
+      "Text": "文件没有可用于重定向的关节（LimbNode 模型）。"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_No_Map",
+      "Text": "该剪辑的骨骼没有映射到{0}的关节上；没有导入任何骨骼。请在骨骼映射中选择源骨骼。"
+    },
+    {
+      "Key": "ANIM_Fbx_Imported_Retarget",
+      "Text": "已重定向：从文件的 {2} 个关节中，映射了 {1} 根骨骼里的 {0} 根，缩放 {3}。"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Root_Motion",
+      "Text": "根运动"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Root_Motion_TT",
+      "Text": "片段根运动的来源。“从 RootMotion 节点读取”会读取 Smithbox 导出的节点（Blender 中的骨架对象），骨骼相对于该节点获取。"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Root_FromNode",
+      "Text": "来自RootMotion节点"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Root_Keep",
+      "Text": "保留剪辑的"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Root_None",
+      "Text": "无"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Missing",
+      "Text": "缺失的骨头"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Missing_TT",
+      "Text": "对文件中不存在的片段骨骼所做的处理：保留片段自身的运动，或保持参考姿势。"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Missing_KeepClip",
+      "Text": "保留剪辑的"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Missing_RestPose",
+      "Text": "休息姿势"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Replace",
+      "Text": "替换 {0}"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Replace_TT",
+      "Text": "用 take 替换所选片段的帧。作为单个可撤销步骤；“保存”将其保留在工作文件中，“导出”将其写入 anibnd。"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_New",
+      "Text": "导入为 {0}"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_New_TT",
+      "Text": "将该片段作为新的动画ID添加，该ID由所选片段的绑定和设置构成，就像“保存为新ID”那样。"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Read_Failed",
+      "Text": "无法读取 {0}：{1}"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_Failed",
+      "Text": "无法导入 {0}：{1}"
+    },
+    {
+      "Key": "ANIM_Fbx_Import_No_Match",
+      "Text": "在{0}中没有骨骼与这个骨架的{1}骨骼名称匹配；没有导入任何骨骼。为其他骨架制作的文件需要重新定位。"
+    },
+    {
+      "Key": "ANIM_Fbx_Imported",
+      "Text": "从{1}导入{2}的{0}：匹配了{4}个轨道中的{3}个，共{5}帧。"
+    },
+    {
+      "Key": "ANIM_Fbx_Imported_Still",
+      "Text": "其中{0}个在文件中未被动画化，并保持其姿态。"
+    },
+    {
+      "Key": "ANIM_Fbx_Imported_Root_Motion",
+      "Text": "来自文件的根运动。"
+    },
+    {
+      "Key": "ANIM_Fbx_Imported_Unmatched",
+      "Text": "{0} 不在文件 ({1})：{2}。"
+    },
+    {
+      "Key": "ANIM_Fbx_Imported_Unused",
+      "Text": "文件的{0}个关节未包含在此骨架中。"
+    },
+    {
+      "Key": "ANIM_Fbx_Reimport",
+      "Text": "从 {0} 重新导入"
+    },
+    {
+      "Key": "ANIM_Fbx_Reimport_TT",
+      "Text": "文件更改后，使用原先的导入设置从 {0}（take {1}）再次导入此片段。作为单个可撤销步骤。"
+    },
+    {
+      "Key": "ANIM_Action_Fbx_Import",
+      "Text": "将 {0} 导入 {1}"
+    },
+    {
+      "Key": "ANIM_Action_Fbx_Import_New",
+      "Text": "将 {0} 导入为 {1}（来自 {2}）"
+    },
+    {
+      "Key": "ANIM_Action_Fbx_Reimport",
+      "Text": "将 {0} 重新导入到 {1} 中"
+    },
+    {
+      "Key": "ANIM_Transition_Header",
+      "Text": "进入 {0}"
+    },
+    {
+      "Key": "ANIM_Transition_Header_TT",
+      "Text": "在游戏将一个片段与下一个片段融合时，会交叉淡入淡出地播放另一个片段的结尾，以查看这个片段的起始处是否会突然出现。仅预览：没有任何变化。"
+    },
+    {
+      "Key": "ANIM_Transition_Lead",
+      "Text": "引入"
+    },
+    {
+      "Key": "ANIM_Transition_Lead_TT",
+      "Text": "播放在它之前的片段（一个闲置状态，连续攻击中的前一个动作）。"
+    },
+    {
+      "Key": "ANIM_Transition_Pick",
+      "Text": "选择一个片段"
+    },
+    {
+      "Key": "ANIM_Transition_Lead_Frames",
+      "Text": "引入帧"
+    },
+    {
+      "Key": "ANIM_Transition_Lead_Frames_TT",
+      "Text": "有多少引导帧在前几帧中首先播放。"
+    },
+    {
+      "Key": "ANIM_Transition_Blend_TT",
+      "Text": "进入该片段的引导过渡帧数（游戏的混合通常有几帧；0则直接过渡到该片段）。"
+    },
+    {
+      "Key": "ANIM_Transition_Jump",
+      "Text": "从前导片段末尾跳变：{0}°（{1}），{2} 个单位（{3}）"
+    },
+    {
+      "Key": "ANIM_Transition_Jump_TT",
+      "Text": "从引导帧到此片段的第一帧，姿态跳跃的距离以及没有过渡效果的程度：变化最大的骨骼和移动最大的骨骼（模型空间）。如果跳跃幅度很大，则需要更长的过渡时间，或者调整此片段的第一帧。"
+    },
+    {
+      "Key": "ANIM_Transition_Play",
+      "Text": "从 {0} 预览"
+    },
+    {
+      "Key": "ANIM_Transition_Stop",
+      "Text": "停止预览"
+    },
+    {
+      "Key": "ANIM_Transition_Play_TT",
+      "Text": "从头播放前导片段的末尾、交叉淡化，然后播放此片段。播放期间隐藏骨架和骨骼 Gizmo，任何关键帧操作都会写入此片段自身的帧。"
+    },
+    {
+      "Key": "ANIM_Transition_Playing",
+      "Text": "预览显示：引导段为帧0–{0}，渐变段为帧{1}–{2}。"
+    },
+    {
+      "Key": "ANIM_Timeline_Transition",
+      "Text": "过渡预览：此片段从帧 {0} 开始"
+    },
+    {
+      "Key": "ANIM_Timeline_Transition_TT",
+      "Text": "时间线显示了引导部分（阴影部分）和这段剪辑；在预览播放时，关键事件和事件不会显示。在过渡工具中停止它。"
+    },
+    {
+      "Key": "ANIM_Constraints_No_Bone",
+      "Text": "选择片段中带有动画的骨骼（“骨骼”工具或视口）以添加约束。"
+    },
+    {
+      "Key": "ANIM_Constraints_Header_TT",
+      "Text": "选定的骨骼。在范围的每个帧上都会解决一个约束，并作为键烘焙到以该骨骼命名的新层上：使用“层”工具将该层设置为“静音”、“权重”或移除该层，然后在更改其下的动作后再次应用该层。"
+    },
+    {
+      "Key": "ANIM_Constraints_Range",
+      "Text": "范围"
+    },
+    {
+      "Key": "ANIM_Constraints_Range_TT",
+      "Text": "约束所覆盖的帧范围（选择其中一个时时间线的范围）。"
+    },
+    {
+      "Key": "ANIM_Constraints_Blend_TT",
+      "Text": "约束范围两侧用于淡入和淡出的帧数。"
+    },
+    {
+      "Key": "ANIM_Constraints_Child_Of",
+      "Text": "子代"
+    },
+    {
+      "Key": "ANIM_Constraints_Child_Of_TT",
+      "Text": "相对于另一个骨骼，骨骼保持在原来的位置：例如，双手握持时，左手位于右手（或武器骨骼）上。肢体的末端骨骼通过IK技术进行调节；其他骨骼则自行移动和旋转。"
+    },
+    {
+      "Key": "ANIM_Constraints_Follow",
+      "Text": "跟随"
+    },
+    {
+      "Key": "ANIM_Constraints_Follow_TT",
+      "Text": "此骨骼跟随的骨骼。"
+    },
+    {
+      "Key": "ANIM_Constraints_Reference",
+      "Text": "引用"
+    },
+    {
+      "Key": "ANIM_Constraints_Reference_TT",
+      "Text": "两个骨骼应该相互位置所在的框架。"
+    },
+    {
+      "Key": "ANIM_Constraints_Keep_Rotation",
+      "Text": "同时保持其旋转"
+    },
+    {
+      "Key": "ANIM_Constraints_Keep_Rotation_TT",
+      "Text": "此骨骼还保持相对于所跟随骨骼的旋转（关闭时：仅保持位置，旋转由肢体决定）。"
+    },
+    {
+      "Key": "ANIM_Constraints_Limb",
+      "Text": "通过 {0} 和 {1} 使用 IK 到达。"
+    },
+    {
+      "Key": "ANIM_Constraints_Not_Limb",
+      "Text": "没有肢体的末端：骨骼本身被移动和转动。"
+    },
+    {
+      "Key": "ANIM_Constraints_Child_Of_Button",
+      "Text": "将 {0} 按住到 {1}，在 {2}–{3} 之间"
+    },
+    {
+      "Key": "ANIM_Constraints_Child_Of_Layer",
+      "Text": "子级约束 {0} → {1}（{2}–{3}）"
+    },
+    {
+      "Key": "ANIM_Constraints_Aim",
+      "Text": "瞄准"
+    },
+    {
+      "Key": "ANIM_Constraints_Aim_TT",
+      "Text": "将骨骼旋转以指向目标：另一个骨骼（加上偏移量），或者一个点（仅偏移量，在模型空间中）。在范围的第一帧中，指向目标最近的轴就是被瞄准的轴。"
+    },
+    {
+      "Key": "ANIM_Constraints_Target",
+      "Text": "目标"
+    },
+    {
+      "Key": "ANIM_Constraints_Target_TT",
+      "Text": "要瞄准的骨骼或点。"
+    },
+    {
+      "Key": "ANIM_Constraints_Offset",
+      "Text": "偏移"
+    },
+    {
+      "Key": "ANIM_Constraints_Offset_TT",
+      "Text": "添加到目标骨骼的位置（模型空间，单位），或者当目标是点时直接添加到该点本身。"
+    },
+    {
+      "Key": "ANIM_Constraints_Aim_Axis",
+      "Text": "调整其{0}轴。"
+    },
+    {
+      "Key": "ANIM_Constraints_Aim_Button",
+      "Text": "将 {0} 瞄准 {1}，位于 {2}–{3} 之上"
+    },
+    {
+      "Key": "ANIM_Constraints_Aim_Layer",
+      "Text": "瞄准 {0} → {1}（{2}–{3}）"
+    },
+    {
+      "Key": "ANIM_Constraints_Point",
+      "Text": "（一个点）"
+    },
+    {
+      "Key": "ANIM_Constraints_Pick_Bone",
+      "Text": "挑出一根骨头来"
+    },
+    {
+      "Key": "ANIM_Constraints_Done",
+      "Text": "{0}：{1}帧独立于其自身层"
+    },
+    {
+      "Key": "ANIM_Action_Constraint",
+      "Text": "对 {1} 应用 {0}"
+    },
+    {
+      "Key": "ANIM_Poses_Header",
+      "Text": "{0} 的位置 ({1})"
+    },
+    {
+      "Key": "ANIM_Poses_Header_TT",
+      "Text": "为这个动画集的每个片段指定了姿势：通过骨骼名称进行偏移，就像Copy Offset / Copy Pose所做的那样。点击其中一个以应用、重命名或删除它。保存在项目的.smithbox/Animations文件夹中。"
+    },
+    {
+      "Key": "ANIM_Poses_None",
+      "Text": "尚未创建角色：请在下方命名并保存。"
+    },
+    {
+      "Key": "ANIM_Poses_Pose_TT",
+      "Text": "来自 {0} 的第 {1} 帧\n{2}"
+    },
+    {
+      "Key": "ANIM_Poses_Save_Header",
+      "Text": "保存姿势"
+    },
+    {
+      "Key": "ANIM_Poses_Save_Header_TT",
+      "Text": "在播放帧（活动层）下保存偏移量，名称包括：选定的骨骼、每个键控骨骼，或偏移剪贴板所持有的内容。"
+    },
+    {
+      "Key": "ANIM_Poses_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "ANIM_Poses_Name_Hint",
+      "Text": "姿势名称"
+    },
+    {
+      "Key": "ANIM_Poses_Save_Selected",
+      "Text": "选定骨骼"
+    },
+    {
+      "Key": "ANIM_Poses_Save_Selected_TT",
+      "Text": "在帧 {0} 时选定的骨骼偏移。"
+    },
+    {
+      "Key": "ANIM_Poses_Save_Keyed",
+      "Text": "关键骨骼"
+    },
+    {
+      "Key": "ANIM_Poses_Save_Keyed_TT",
+      "Text": "在帧{0}时，每个键控骨骼的偏移（作为复制姿态）。"
+    },
+    {
+      "Key": "ANIM_Poses_Save_Clipboard",
+      "Text": "剪贴板"
+    },
+    {
+      "Key": "ANIM_Poses_Save_Clipboard_TT",
+      "Text": "偏移剪贴板中保存的内容（Bones工具→复制和粘贴）。"
+    },
+    {
+      "Key": "ANIM_Poses_Saved",
+      "Text": "保存的姿势 {0}（{1} 根骨骼）"
+    },
+    {
+      "Key": "ANIM_Poses_Selected_Header",
+      "Text": "姿势：{0}"
+    },
+    {
+      "Key": "ANIM_Poses_Rename_TT",
+      "Text": "姿势名称，在离开该字段时应用。"
+    },
+    {
+      "Key": "ANIM_Poses_Blend",
+      "Text": "混合"
+    },
+    {
+      "Key": "ANIM_Poses_Blend_TT",
+      "Text": "每根骨骼的关键点从在播放帧时的偏移量到姿态的距离：1表示全部距离，0.5表示一半距离。"
+    },
+    {
+      "Key": "ANIM_Poses_Selected_Only",
+      "Text": "仅选择骨骼"
+    },
+    {
+      "Key": "ANIM_Poses_Selected_Only_TT",
+      "Text": "仅应用姿势中已选定的骨骼（“骨骼”工具、“选择集”）。"
+    },
+    {
+      "Key": "ANIM_Poses_Apply",
+      "Text": "在帧{1}处应用{0}"
+    },
+    {
+      "Key": "ANIM_Poses_Apply_TT",
+      "Text": "在活动层上，通过骨骼名称将播放帧的姿势键入，作为一次撤销步骤。未动画化的骨骼在日志中都有名称。"
+    },
+    {
+      "Key": "ANIM_Poses_To_Clipboard",
+      "Text": "复制到剪贴板"
+    },
+    {
+      "Key": "ANIM_Poses_To_Clipboard_TT",
+      "Text": "将姿势放入偏移剪贴板，例如使用“批处理”工具将其粘贴到多个片段。"
+    },
+    {
+      "Key": "ANIM_Poses_Update",
+      "Text": "更新"
+    },
+    {
+      "Key": "ANIM_Poses_Update_TT",
+      "Text": "在帧{0}处用所选骨骼的偏移值替换姿态。"
+    },
+    {
+      "Key": "ANIM_Poses_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "ANIM_Poses_Delete_TT",
+      "Text": "从库中移除该姿势。"
+    },
+    {
+      "Key": "ANIM_Poses_Copied",
+      "Text": "将 {0} 姿势置于剪贴板中（{1} 根骨骼）"
+    },
+    {
+      "Key": "ANIM_Poses_Missing",
+      "Text": "{1} 上的姿势 {0}：没有 {2} 的轨道"
+    },
+    {
+      "Key": "ANIM_Poses_Nothing",
+      "Text": "姿态 {0}：其任何骨骼均未应用（未选择任何骨骼？）"
+    },
+    {
+      "Key": "ANIM_Poses_Read_Failed",
+      "Text": "无法读取位于{0}的姿势库。"
+    },
+    {
+      "Key": "ANIM_Poses_Write_Failed",
+      "Text": "无法将姿态库写入 {0}。"
+    },
+    {
+      "Key": "ANIM_Action_Pose_Apply",
+      "Text": "在 {2} 的第 {1} 帧应用姿势 {0}"
+    },
+    {
+      "Key": "ANIM_Layers_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "ANIM_Layers_List_Header",
+      "Text": "{0} 的层"
+    },
+    {
+      "Key": "ANIM_Layers_List_Header_TT",
+      "Text": "从上往下放置剪辑，依次放在之前的剪辑上。点击一层以将其锁定。"
+    },
+    {
+      "Key": "ANIM_Layers_Earlier",
+      "Text": "向上移动"
+    },
+    {
+      "Key": "ANIM_Layers_Later",
+      "Text": "向下移动"
+    },
+    {
+      "Key": "ANIM_Layers_Active_Header",
+      "Text": "活动层：{0}"
+    },
+    {
+      "Key": "ANIM_Layers_Active_Header_TT",
+      "Text": "关键帧操作所作用的层：Gizmo、J / K / L、时间轴、补间和 IK。"
+    },
+    {
+      "Key": "ANIM_Layers_Mask_Header",
+      "Text": "面具"
+    },
+    {
+      "Key": "ANIM_Layers_Mute",
+      "Text": "M"
+    },
+    {
+      "Key": "ANIM_Layers_Solo",
+      "Text": "S"
+    },
+    {
+      "Key": "ANIM_Layers_Weight",
+      "Text": "权重"
+    },
+    {
+      "Key": "ANIM_Layers_Keys",
+      "Text": "键"
+    },
+    {
+      "Key": "ANIM_Layers_Masked",
+      "Text": "{0} 根骨"
+    },
+    {
+      "Key": "ANIM_Layers_Row_TT",
+      "Text": "第 {0} 层。点击将其设为活动层：其上的小工具、J / K / L、时间线、Tween 和 IK 键。\n层按此顺序放置在剪辑中，每个层都位于列表中上方层的上面。"
+    },
+    {
+      "Key": "ANIM_Layers_Mute_TT",
+      "Text": "静音：保留层的关键帧，但不产生效果。"
+    },
+    {
+      "Key": "ANIM_Layers_Solo_TT",
+      "Text": "单独游戏时：如果使用了任何层，只有被单独使用的层会被使用，因此你可以单独看到一层的变化。"
+    },
+    {
+      "Key": "ANIM_Layers_Weight_TT",
+      "Text": "该层的使用程度：0表示未使用，1表示全部使用，1.5表示比之前多一半使用。拖动可查看实时效果；释放后则撤销一步操作。按Ctrl+点击可进行输入。"
+    },
+    {
+      "Key": "ANIM_Layers_Add",
+      "Text": "添加"
+    },
+    {
+      "Key": "ANIM_Layers_Add_TT",
+      "Text": "在顶部创建一个新的空白层，并激活它。"
+    },
+    {
+      "Key": "ANIM_Layers_New_Name",
+      "Text": "层"
+    },
+    {
+      "Key": "ANIM_Layers_Duplicate",
+      "Text": "复制"
+    },
+    {
+      "Key": "ANIM_Layers_Duplicate_TT",
+      "Text": "活动层的副本，包含其键、权重和掩码，就在其之后。"
+    },
+    {
+      "Key": "ANIM_Layers_Remove",
+      "Text": "移除"
+    },
+    {
+      "Key": "ANIM_Layers_Remove_TT",
+      "Text": "移除活动层及其键（撤销操作会将其恢复）。"
+    },
+    {
+      "Key": "ANIM_Layers_Remove_Last_TT",
+      "Text": "无法移除最后一层：此操作会改为清除其关键帧和遮罩。"
+    },
+    {
+      "Key": "ANIM_Layers_Earlier_TT",
+      "Text": "将活动层移早：在上面的层之前放置剪辑。"
+    },
+    {
+      "Key": "ANIM_Layers_Later_TT",
+      "Text": "将活动层稍后移动：在下面的层之后放置剪辑。"
+    },
+    {
+      "Key": "ANIM_Layers_Name_TT",
+      "Text": "当字段被保留时，应用的活跃层名称。批量工具按名称查找层。"
+    },
+    {
+      "Key": "ANIM_Layers_Mask_All",
+      "Text": "遮罩：所有骨骼"
+    },
+    {
+      "Key": "ANIM_Layers_Mask_Some",
+      "Text": "面具：{0} 根骨"
+    },
+    {
+      "Key": "ANIM_Layers_Mask_TT",
+      "Text": "该层作用于每个骨骼。给它一个遮罩以限制其仅作用于某些骨骼（例如上半身或一只手臂）。"
+    },
+    {
+      "Key": "ANIM_Layers_Mask_Set",
+      "Text": "已选中"
+    },
+    {
+      "Key": "ANIM_Layers_Mask_Add",
+      "Text": "添加"
+    },
+    {
+      "Key": "ANIM_Layers_Mask_Remove",
+      "Text": "移出"
+    },
+    {
+      "Key": "ANIM_Layers_Mask_Selection_TT",
+      "Text": "选中：面具变为选中的骨骼。添加/移除：选中的骨骼加入或离开面具。选择根部运动来覆盖它。"
+    },
+    {
+      "Key": "ANIM_Layers_Mask_From_Set",
+      "Text": "来自套装"
+    },
+    {
+      "Key": "ANIM_Layers_Mask_From_Set_TT",
+      "Text": "该面具成为选择集的骨骼（骨骼工具→选择集）。"
+    },
+    {
+      "Key": "ANIM_Layers_Mask_Clear",
+      "Text": "所有骨骼"
+    },
+    {
+      "Key": "ANIM_Layers_Mask_Clear_TT",
+      "Text": "无面具：该层作用于每个骨骼和根部运动。"
+    },
+    {
+      "Key": "ANIM_Layers_Mask_Root",
+      "Text": "面具中的根运动"
+    },
+    {
+      "Key": "ANIM_Layers_Mask_Root_TT",
+      "Text": "该层的根运动键是否生效，设置掩码。"
+    },
+    {
+      "Key": "ANIM_Layers_Not_Acting",
+      "Text": "活动层 {0} 对 {1} 不起作用（已静音、因独奏而排除、被遮罩或权重为 0）：现在创建的关键帧不会显示。请在“层”工具中选择另一层。"
+    },
+    {
+      "Key": "ANIM_Layers_Keying",
+      "Text": "选择层 {0}"
+    },
+    {
+      "Key": "ANIM_Action_Layer_Active",
+      "Text": "在{1}的{0}层上"
+    },
+    {
+      "Key": "ANIM_Action_Layer_Mute",
+      "Text": "{1}中的{0}层被静音"
+    },
+    {
+      "Key": "ANIM_Action_Layer_Unmute",
+      "Text": "取消静音 {1} 的层 {0}"
+    },
+    {
+      "Key": "ANIM_Action_Layer_Solo",
+      "Text": "{1}的{0}个单独层"
+    },
+    {
+      "Key": "ANIM_Action_Layer_Unsolo",
+      "Text": "取消独奏第 {0} 层（共 {1} 层）"
+    },
+    {
+      "Key": "ANIM_Action_Layer_Add",
+      "Text": "在 {0} 中添加一层"
+    },
+    {
+      "Key": "ANIM_Action_Layer_Duplicate",
+      "Text": "复制 {1} 的层 {0}"
+    },
+    {
+      "Key": "ANIM_Action_Layer_Remove",
+      "Text": "移除 {1} 的层 {0}"
+    },
+    {
+      "Key": "ANIM_Action_Layer_Move",
+      "Text": "移动层 {0} 的 {1}"
+    },
+    {
+      "Key": "ANIM_Action_Layer_Rename",
+      "Text": "将层 {0} 重命名为 {1} 在 {2} 中"
+    },
+    {
+      "Key": "ANIM_Action_Layer_Weight",
+      "Text": "将 {2} 中层 {0} 的权重设为 {1}"
+    },
+    {
+      "Key": "ANIM_Action_Layer_Mask",
+      "Text": "将层 {0} 到 {1} 中的骨骼应用于 {2}"
+    },
+    {
+      "Key": "ANIM_Action_Layer_Mask_Clear",
+      "Text": "在{2}中取消屏蔽层{0}"
+    },
+    {
+      "Key": "ANIM_Clip_Info_Layers",
+      "Text": "{0} 层，基于 {1} 进行键控"
+    },
+    {
+      "Key": "ANIM_Timeline_Layer",
+      "Text": "层：{0}"
+    },
+    {
+      "Key": "ANIM_Timeline_Layer_TT",
+      "Text": "此处显示和编辑的键是活动层的（工具→层）。"
+    },
+    {
+      "Key": "ANIM_Batch_Layer_Hint",
+      "Text": "层名称（空：每个片段的活动层）"
+    },
+    {
+      "Key": "ANIM_Batch_Speed_Button",
+      "Text": "在{1}剪辑上设置速度x{0}"
+    },
+    {
+      "Key": "ANIM_Batch_Root_Ground",
+      "Text": "贴地"
+    },
+    {
+      "Key": "ANIM_Batch_Root_Vertical",
+      "Text": "垂直"
+    },
+    {
+      "Key": "ANIM_Batch_Root_Turn",
+      "Text": "转动"
+    },
+    {
+      "Key": "ANIM_Batch_Root_Button",
+      "Text": "{0} 剪辑的缩放根运动"
+    },
+    {
+      "Key": "ANIM_Batch_Paste_Frame_TT",
+      "Text": "每个片段中给偏移设置关键帧的帧（较短片段则使用最后一帧）。"
+    },
+    {
+      "Key": "ANIM_Batch_Layer",
+      "Text": "进入层"
+    },
+    {
+      "Key": "ANIM_Batch_Paste_Button",
+      "Text": "在帧 {1} 处粘贴 {0} 偏移量"
+    },
+    {
+      "Key": "ANIM_Batch_Paste_Button_Empty",
+      "Text": "粘贴偏移（未复制任何内容）"
+    },
+    {
+      "Key": "ANIM_Batch_Weight_Layer",
+      "Text": "层"
+    },
+    {
+      "Key": "ANIM_Batch_Weight_Layer_Hint",
+      "Text": "层名称"
+    },
+    {
+      "Key": "ANIM_Batch_Weight_Button",
+      "Text": "将 {0} 设置为 {1} 在 {2} 剪辑上"
+    },
+    {
+      "Key": "ANIM_Batch_Weight_Button_None",
+      "Text": "设置层权重（命名层）"
+    },
+    {
+      "Key": "ANIM_Batch_Layer_TT",
+      "Text": "粘贴到每个所选片段中具有此名称的层；若片段没有该层，则在顶层创建。下方的“层权重”设置此层的权重。"
+    },
+    {
+      "Key": "ANIM_Batch_Layer_Weight",
+      "Text": "层权重"
+    },
+    {
+      "Key": "ANIM_Batch_Layer_Weight_TT",
+      "Text": "将上面命名的层的权重设置在所有包含该层的片段中（其他片段将被忽略）。例如，将“盾牌提升”层在每一个守卫片段中调整一次。"
+    },
+    {
+      "Key": "ANIM_Action_Batch_Layer_Weight",
+      "Text": "层 {0} 到 {1} 在 {2} 剪辑中的权重"
+    },
+    {
+      "Key": "ANIM_Menu_Save",
+      "Text": "保存动画"
+    },
+    {
+      "Key": "ANIM_Menu_Save_TT",
+      "Text": "将每个编辑过的剪辑的工作（包括其帧和偏移关键帧）保存在项目的.smithbox/Animations文件夹中。这些动画绑定没有写入：需要使用导出功能进行保存。这些关键帧可以在后续会话中再次编辑。"
+    },
+    {
+      "Key": "ANIM_Menu_Export",
+      "Text": "烘焙动画"
+    },
+    {
+      "Key": "ANIM_Menu_Export_TT",
+      "Text": "将尚未导出的每个片段的工作（包括键位）复制到项目中的相应位置，添加新的ID，并移除已删除的片段。工作也会被保存并保留，因此键位仍然可编辑并可以再次导出。之后会重新读取角色，因此撤销历史记录会被清除。"
+    },
+    {
+      "Key": "ANIM_Filter_Hint",
+      "Text": "筛选..."
+    },
+    {
+      "Key": "ANIM_Load_Job",
+      "Text": "动画编辑器：{0}"
+    },
+    {
+      "Key": "ANIM_Characters_None",
+      "Text": "本项目中没有角色具有别名。"
+    },
+    {
+      "Key": "ANIM_Characters_Loading",
+      "Text": "阅读{0}的动画。"
+    },
+    {
+      "Key": "ANIM_Characters_Open_Failed",
+      "Text": "无法打开 {0}：{1}"
+    },
+    {
+      "Key": "ANIM_Open_No_Animations",
+      "Text": "{0} 没有此编辑器可以读取的动画效果。"
+    },
+    {
+      "Key": "ANIM_Open_No_Container",
+      "Text": "该项目没有用于{0}的容器。"
+    },
+    {
+      "Key": "ANIM_Tab_Characters",
+      "Text": "角色"
+    },
+    {
+      "Key": "ANIM_Tab_Objects",
+      "Text": "对象"
+    },
+    {
+      "Key": "ANIM_Tab_Assets",
+      "Text": "资源"
+    },
+    {
+      "Key": "ANIM_Assets_Scanning",
+      "Text": "寻找动画效果... {0} / {1}"
+    },
+    {
+      "Key": "ANIM_Assets_None",
+      "Text": "此项目中没有资产包含带动画的 anibnd。"
+    },
+    {
+      "Key": "ANIM_Objects_None",
+      "Text": "本项目中没有具有动画功能的对象。"
+    },
+    {
+      "Key": "ANIM_Assets_Scan_Failed",
+      "Text": "无法在 {0} 中查找动画"
+    },
+    {
+      "Key": "ANIM_Open_Failed",
+      "Text": "无法打开{0}的动画"
+    },
+    {
+      "Key": "ANIM_Open_Clip_Missing",
+      "Text": "动画编辑器中，{1} 没有片段 {0}。"
+    },
+    {
+      "Key": "ANIM_Open_Time_Act",
+      "Text": "在时间动作编辑器中打开"
+    },
+    {
+      "Key": "ANIM_Open_Time_Act_TT",
+      "Text": "在时间动作编辑器中选择此剪辑的时间动作条目，以查看或编辑其事件。"
+    },
+    {
+      "Key": "ANIM_Open_Time_Act_No_Entry",
+      "Text": "此剪辑的ID没有时间动作条目（新的ID在创建时间动作条目后才会获得），或者时间动作尚未被读取。"
+    },
+    {
+      "Key": "ANIM_Discard_Title",
+      "Text": "未保存的动画"
+    },
+    {
+      "Key": "ANIM_Discard_Text",
+      "Text": "{0} 已经编辑了工作未保存的片段。打开 {1} 会将其删除，除非先保存（保存不会写入动画帧）。"
+    },
+    {
+      "Key": "ANIM_Discard_Save",
+      "Text": "保存并打开"
+    },
+    {
+      "Key": "ANIM_Discard_Discard",
+      "Text": "丢弃并打开"
+    },
+    {
+      "Key": "ANIM_Discard_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "ANIM_Clips_No_Character",
+      "Text": "选择一个角色以列出其片段。"
+    },
+    {
+      "Key": "ANIM_Clips_Shared_Set",
+      "Text": "播放{0}的动画。为所有共享这些动画的角色导出编辑内容。"
+    },
+    {
+      "Key": "ANIM_Clips_Count",
+      "Text": "{0} 剪辑"
+    },
+    {
+      "Key": "ANIM_Clips_New_Marker",
+      "Text": "(新)"
+    },
+    {
+      "Key": "ANIM_Clips_Duplicate",
+      "Text": "复制..."
+    },
+    {
+      "Key": "ANIM_Clips_Duplicate_TT",
+      "Text": "复制此片段，保持当前状态，将其放在同一文件夹下的新ID中。标记为（新）状态，直到导出为止。可以撤销操作。"
+    },
+    {
+      "Key": "ANIM_Clips_Duplicate_Title",
+      "Text": "重复剪辑"
+    },
+    {
+      "Key": "ANIM_Clips_Duplicate_Text",
+      "Text": "{0} 副本的名称 (aXXX_YYYYYY)："
+    },
+    {
+      "Key": "ANIM_Clips_Rename",
+      "Text": "重命名..."
+    },
+    {
+      "Key": "ANIM_Clips_Rename_TT",
+      "Text": "将此剪辑移动到另一个ID。在导出时，文件将被写入新ID下，旧ID将被移除。使用旧ID的时间和行为不会发生变化。可以撤销操作。"
+    },
+    {
+      "Key": "ANIM_Clips_Rename_Title",
+      "Text": "重命名片段"
+    },
+    {
+      "Key": "ANIM_Clips_Rename_Text",
+      "Text": "{0} 的新名称 (aXXX_YYYYYY)："
+    },
+    {
+      "Key": "ANIM_Clips_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "ANIM_Clips_Delete_TT",
+      "Text": "导出时会从所属 anibnd 中移除此片段。使用它的 Time Act 和行为不会更改。可撤销。"
+    },
+    {
+      "Key": "ANIM_Clips_Prompt_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "ANIM_Clip_None",
+      "Text": "选择一段片段进行播放和编辑。"
+    },
+    {
+      "Key": "ANIM_Clip_Unreadable",
+      "Text": "{0} 无法被此编辑器解码。"
+    },
+    {
+      "Key": "ANIM_Clip_Read_Failed",
+      "Text": "无法读取剪辑 {0}"
+    },
+    {
+      "Key": "ANIM_Clip_Header_TT",
+      "Text": "所选片段。编辑会立即在视口中播放。“保存”会将它们保存在项目的 .smithbox/Animations 文件夹中，关键帧单独保存；“导出”会将它们烘焙到 anibnd。"
+    },
+    {
+      "Key": "ANIM_Clip_State_Saved",
+      "Text": "如同在附录中所述"
+    },
+    {
+      "Key": "ANIM_Clip_State_Edited",
+      "Text": "已编辑，未保存"
+    },
+    {
+      "Key": "ANIM_Clip_State_New",
+      "Text": "新的ID，未保存"
+    },
+    {
+      "Key": "ANIM_Clip_State_Not_Exported",
+      "Text": "已保存，尚未导出到 anibnd"
+    },
+    {
+      "Key": "ANIM_Clip_State_New_Not_Exported",
+      "Text": "新的ID，已保存，未导出到网络"
+    },
+    {
+      "Key": "ANIM_Clip_State_Exported",
+      "Text": "已保存并导出（键位仍可编辑）"
+    },
+    {
+      "Key": "ANIM_Clip_Info_Frames",
+      "Text": "{0} 帧，{1} 秒在 {2} 帧每秒"
+    },
+    {
+      "Key": "ANIM_Clip_Info_Tracks",
+      "Text": "{0} 条轨道，骨架含 {1} 根骨骼"
+    },
+    {
+      "Key": "ANIM_Clip_Info_Root_Motion",
+      "Text": "具有根运动"
+    },
+    {
+      "Key": "ANIM_Clip_Info_No_Root_Motion",
+      "Text": "没有根运动"
+    },
+    {
+      "Key": "ANIM_Clip_Info_Additive",
+      "Text": "附加效果：在另一个动画之上播放"
+    },
+    {
+      "Key": "ANIM_Window_Timeline",
+      "Text": "时间轴"
+    },
+    {
+      "Key": "ANIM_Playback_Loading",
+      "Text": "正在加载角色..."
+    },
+    {
+      "Key": "ANIM_Timeline_First",
+      "Text": "第一帧"
+    },
+    {
+      "Key": "ANIM_Timeline_Last",
+      "Text": "最后一帧"
+    },
+    {
+      "Key": "ANIM_Timeline_Step_Back",
+      "Text": "后退一帧（时间轴获得焦点时按 Left Arrow）"
+    },
+    {
+      "Key": "ANIM_Timeline_Step_Forward",
+      "Text": "在时间轴聚焦时，点击右箭头开启一帧"
+    },
+    {
+      "Key": "ANIM_Timeline_Previous_Key",
+      "Text": "所选骨骼的先前键值"
+    },
+    {
+      "Key": "ANIM_Timeline_Next_Key",
+      "Text": "所选骨骼的下一个键"
+    },
+    {
+      "Key": "ANIM_Timeline_Play_TT",
+      "Text": "在视口中播放或暂停片段（时间轴获得焦点时按 Space）。不应用根运动：角色原地播放。"
+    },
+    {
+      "Key": "ANIM_Timeline_Speed_TT",
+      "Text": "在视口中剪辑的播放速度。这不会改变剪辑本身：使用剪辑工具中的速度参数来调整。"
+    },
+    {
+      "Key": "ANIM_Timeline_Position",
+      "Text": "帧 {0} / {1}   {2} / {3} 秒"
+    },
+    {
+      "Key": "ANIM_Timeline_Hover_Frame",
+      "Text": "帧 {0}。点击或拖动以进入该位置。在标尺上按Shift键拖动可以选择范围（剪辑工具→范围定时）。\n滚动以缩放，按Shift+滚动或中键拖动以平移。"
+    },
+    {
+      "Key": "ANIM_Timeline_Hover_Rows",
+      "Text": "第 {0} 帧。单击跳转并清除关键帧选择；拖动框选关键帧（Ctrl 可加选）。\n顶行：所选骨骼的关键帧。第二行：每帧的所有关键帧。"
+    },
+    {
+      "Key": "ANIM_Timeline_Hover_Row_Name",
+      "Text": "点击骨骼行的名称以选择该骨骼（Ctrl键添加它）。"
+    },
+    {
+      "Key": "ANIM_Timeline_Hover_Key",
+      "Text": "在帧{1}处{0}\n点击进行选择，Ctrl+点击进行添加或删除。\n拖动：移动。Shift+拖动：围绕播放头进行缩放。Alt+拖动：复制。右键点击：轻松播放、复制、删除。方块标记表示按住键。\n聚焦时间线后：按Alt+左/右键滑动，删除键，Ctrl+C / Ctrl+V（在播放头处粘贴），Ctrl+A。"
+    },
+    {
+      "Key": "ANIM_Timeline_Key_Count",
+      "Text": "{0} 个关键帧"
+    },
+    {
+      "Key": "ANIM_Timeline_Row_None",
+      "Text": "（无骨骼）"
+    },
+    {
+      "Key": "ANIM_Timeline_Row_All",
+      "Text": "所有密钥"
+    },
+    {
+      "Key": "ANIM_Timeline_Fit",
+      "Text": "适合"
+    },
+    {
+      "Key": "ANIM_Timeline_Fit_TT",
+      "Text": "显示整个片段（时间轴聚焦的“家”）。在时间轴上滚动进行缩放，使用Shift+滚动或中键拖动进行平移。"
+    },
+    {
+      "Key": "ANIM_Timeline_Pan_TT",
+      "Text": "拖动或单击以平移已缩放的时间轴。"
+    },
+    {
+      "Key": "ANIM_Timeline_Bone_Rows",
+      "Text": "骨骼行"
+    },
+    {
+      "Key": "ANIM_Timeline_Bone_Rows_TT",
+      "Text": "为每个有键的骨骼提供一行键位。点击行名称以选择该骨骼。"
+    },
+    {
+      "Key": "ANIM_Timeline_Selected_Keys",
+      "Text": "已选择 {0} 个键"
+    },
+    {
+      "Key": "ANIM_Timeline_Selection_Hint",
+      "Text": "拖动：移动。Shift+拖动：围绕播放头缩放。Alt+拖动：复制。\nAlt+Left / Right：微调。Delete。Ctrl+C / Ctrl+V。Escape 取消拖动。"
+    },
+    {
+      "Key": "ANIM_Timeline_Scale_Collision",
+      "Text": "{0} 的键位将落在同一帧上；该更改未生效。"
+    },
+    {
+      "Key": "ANIM_Timeline_Keys_Copied",
+      "Text": "复制了{0}个键从{1}"
+    },
+    {
+      "Key": "ANIM_Timeline_Keys_Paste_Missing",
+      "Text": "粘贴到 {0}：{1} 没有跟踪记录"
+    },
+    {
+      "Key": "ANIM_Action_Move_Keys",
+      "Text": "在 {2} 中将 {0} 个关键帧移动 {1} 帧"
+    },
+    {
+      "Key": "ANIM_Action_Copy_Keys",
+      "Text": "复制 {0} 个键，间隔 {1} 帧，在 {2} 中"
+    },
+    {
+      "Key": "ANIM_Action_Scale_Keys",
+      "Text": "在帧 {2} 中，关于帧 {1} 缩放了 {0} 个键"
+    },
+    {
+      "Key": "ANIM_Action_Delete_Keys",
+      "Text": "删除{1}中的{0}键"
+    },
+    {
+      "Key": "ANIM_Action_Paste_Keys",
+      "Text": "在 {2} 的第 {1} 帧粘贴 {0} 个关键帧"
+    },
+    {
+      "Key": "ANIM_Timeline_Event_Hover",
+      "Text": "{0}\n帧数 {1} 到 {2}\n只读：可以在时间动作编辑器中编辑时间动作事件。"
+    },
+    {
+      "Key": "ANIM_Timeline_Event_Open_End",
+      "Text": "结尾"
+    },
+    {
+      "Key": "ANIM_Timeline_Event_Past_End",
+      "Text": "在片段的最后一帧之后开始播放，因此永远不会播放。请在时间动作编辑器中将其移动。"
+    },
+    {
+      "Key": "ANIM_Timeline_Events_Loading",
+      "Text": "正在读取 Time Act..."
+    },
+    {
+      "Key": "ANIM_Timeline_Events_None",
+      "Text": "此动画没有时间动作条目，因此没有事件。"
+    },
+    {
+      "Key": "ANIM_Timeline_Events_Empty",
+      "Text": "此动画的时间动作条目没有事件。"
+    },
+    {
+      "Key": "ANIM_Timeline_Events_Imported",
+      "Text": "从{0}导入的事件。"
+    },
+    {
+      "Key": "ANIM_Timeline_Events_Reload",
+      "Text": "重新读取 Time Act"
+    },
+    {
+      "Key": "ANIM_Timeline_Events_Reload_TT",
+      "Text": "在将时间动作保存在时间动作编辑器后，再次读取该角色的时间动作。未保存的时间动作编辑器编辑在此处不会显示。"
+    },
+    {
+      "Key": "ANIM_Retime_Events_Offer",
+      "Text": "剪辑的时机发生了变化（长度x{0}，移动了{1}帧）。其时间动作事件仍然保持旧的时间设置。"
+    },
+    {
+      "Key": "ANIM_Retime_Events_Offer_Map",
+      "Text": "片段的部分时间发生了变化。其时间动作事件仍然保持旧的时间安排。"
+    },
+    {
+      "Key": "ANIM_Retime_Events_Offer_Map_TT",
+      "Text": "旧帧 → 新帧，其间的时间按比例移动：\n{0}"
+    },
+    {
+      "Key": "ANIM_Timeline_Show_Events",
+      "Text": "事件"
+    },
+    {
+      "Key": "ANIM_Timeline_Show_Events_TT",
+      "Text": "在键下方以行形式显示剪辑的时间动作事件（只读）。与“查看”→“显示时间动作事件”相同。"
+    },
+    {
+      "Key": "ANIM_Timeline_Curves",
+      "Text": "曲线"
+    },
+    {
+      "Key": "ANIM_Timeline_Curves_TT",
+      "Text": "在时间轴下方将所选骨骼的通道显示为曲线，与帧及缩放对齐。上下拖动关键帧手柄可更改其值。"
+    },
+    {
+      "Key": "ANIM_Curves_Of",
+      "Text": "{0}"
+    },
+    {
+      "Key": "ANIM_Curves_Result",
+      "Text": "结果"
+    },
+    {
+      "Key": "ANIM_Curves_Result_TT",
+      "Text": "骨骼在播放时的局部变换，每个层都包含在内。拖动手柄键可以切换事件层，从而使结果达到指定值。"
+    },
+    {
+      "Key": "ANIM_Curves_Offset",
+      "Text": "偏移"
+    },
+    {
+      "Key": "ANIM_Curves_Offset_TT",
+      "Text": "活动层的偏移：在Bones工具中输入的键，以及它们之间的间距。"
+    },
+    {
+      "Key": "ANIM_Curves_Turn_X",
+      "Text": "旋转 X"
+    },
+    {
+      "Key": "ANIM_Curves_Turn_Y",
+      "Text": "旋转Y轴"
+    },
+    {
+      "Key": "ANIM_Curves_Turn_Z",
+      "Text": "旋转 Z"
+    },
+    {
+      "Key": "ANIM_Curves_Move_X",
+      "Text": "移动X"
+    },
+    {
+      "Key": "ANIM_Curves_Move_Y",
+      "Text": "移动 Y"
+    },
+    {
+      "Key": "ANIM_Curves_Move_Z",
+      "Text": "移动 Z"
+    },
+    {
+      "Key": "ANIM_Curves_No_Bone",
+      "Text": "选择一个剪辑动画化的骨骼（或根运动）以查看其曲线。"
+    },
+    {
+      "Key": "ANIM_Curves_TT",
+      "Text": "围绕父轴旋转度数（通过Bones工具的Turn字段），以单位移动。手柄是活动层的键（方块：保持）。滚动进行缩放，Shift+滚动进行平移。"
+    },
+    {
+      "Key": "ANIM_Curves_Handle_TT",
+      "Text": "第 {1} 帧的 {0}：{2}\n上下拖动以更改（Shift：微调，Escape：取消）。右键：缓动、复制、删除。"
+    },
+    {
+      "Key": "ANIM_Curves_Handle_Weightless_TT",
+      "Text": "{0} 在帧 {1}：{2}\n活动层不作用于此骨骼（被禁用、单独处理、屏蔽或权重为0），因此无法拖动把手。"
+    },
+    {
+      "Key": "ANIM_Action_Curve_Key",
+      "Text": "{1} 个 {0} 在帧 {2} 到 {3} 之间"
+    },
+    {
+      "Key": "ANIM_Smooth_Header",
+      "Text": "平滑"
+    },
+    {
+      "Key": "ANIM_Smooth_Header_TT",
+      "Text": "对上述范围（首帧 / 末帧或时间轴范围）内的片段自身运动进行平滑：消除抖动和突跳，例如重定向之后。保留关键帧和层，叠加在平滑后的帧上。"
+    },
+    {
+      "Key": "ANIM_Smooth_Radius",
+      "Text": "半径"
+    },
+    {
+      "Key": "ANIM_Smooth_Radius_TT",
+      "Text": "在高斯分布中，每边平均有多少帧。数值越大，效果越平滑，也能使快速移动变得更加柔和。在片段内部，平滑效果会在距离范围的边缘以这些帧数进行渐隐和渐显。"
+    },
+    {
+      "Key": "ANIM_Smooth_Selected",
+      "Text": "仅选择骨骼"
+    },
+    {
+      "Key": "ANIM_Smooth_Selected_TT",
+      "Text": "仅平滑所选骨骼（“骨骼”工具、“选择集”）。关闭：所有骨骼。"
+    },
+    {
+      "Key": "ANIM_Smooth_Root",
+      "Text": "根运动"
+    },
+    {
+      "Key": "ANIM_Smooth_Root_TT",
+      "Text": "平滑根运动的路径并转动。"
+    },
+    {
+      "Key": "ANIM_Smooth_Apply",
+      "Text": "平滑帧数 {0}–{1}"
+    },
+    {
+      "Key": "ANIM_Smooth_Apply_TT",
+      "Text": "单个撤销步骤。日志会记录最大更改量。"
+    },
+    {
+      "Key": "ANIM_Smooth_Nothing_TT",
+      "Text": "选择要平滑的骨骼，或关闭仅选择骨骼选项（或勾选根运动）。"
+    },
+    {
+      "Key": "ANIM_Smooth_All",
+      "Text": "全部"
+    },
+    {
+      "Key": "ANIM_Smooth_Done",
+      "Text": "{0}：最大变化为{1}度，{2}单位"
+    },
+    {
+      "Key": "ANIM_Action_Smooth",
+      "Text": "平滑 {0} 的第 {1}–{2} 帧（{3} 根骨骼）"
+    },
+    {
+      "Key": "ANIM_Contacts_Header",
+      "Text": "查找联系人"
+    },
+    {
+      "Key": "ANIM_Contacts_Height",
+      "Text": "高度"
+    },
+    {
+      "Key": "ANIM_Contacts_Height_TT",
+      "Text": "骨骼在片段期间可以高于其最低点多远，仍然算作在地面上（单位）。"
+    },
+    {
+      "Key": "ANIM_Contacts_Speed",
+      "Text": "速度"
+    },
+    {
+      "Key": "ANIM_Contacts_Speed_TT",
+      "Text": "骨骼在游戏中可以移动的速度（沿根部运动方向）以及仍然算作植入的速度（单位：秒）。"
+    },
+    {
+      "Key": "ANIM_Contacts_Min_Frames",
+      "Text": "帧"
+    },
+    {
+      "Key": "ANIM_Contacts_Min_Frames_TT",
+      "Text": "连续接触的最少帧数。"
+    },
+    {
+      "Key": "ANIM_Contacts_Find",
+      "Text": "查找 {0} 的接触点"
+    },
+    {
+      "Key": "ANIM_Contacts_Find_TT",
+      "Text": "找到骨骼位置较低且仍在世界中的帧范围，就像一只脚站在地面上。每个都可以单独放置在植物的区域，或者全部一次性种植。"
+    },
+    {
+      "Key": "ANIM_Contacts_None",
+      "Text": "未找到联系人：提高高度或速度，或降低帧数。"
+    },
+    {
+      "Key": "ANIM_Contacts_Stale",
+      "Text": "在剪辑的早期版本中发现：再次查找以更新。"
+    },
+    {
+      "Key": "ANIM_Contacts_Range",
+      "Text": "{0}–{1}"
+    },
+    {
+      "Key": "ANIM_Contacts_Range_TT",
+      "Text": "将此范围放入植物的开始/结束位置，并跳到其第一帧。"
+    },
+    {
+      "Key": "ANIM_Contacts_Plant_All",
+      "Text": "种植全部 ({0})"
+    },
+    {
+      "Key": "ANIM_Contacts_Plant_All_TT",
+      "Text": "在每次发现接触时种植骨头，由植物进行混合处理，并保持植物的回合，作为一个撤销步骤。"
+    },
+    {
+      "Key": "ANIM_Action_Plant_All",
+      "Text": "在 {1} 个接触点上固定 {0}"
+    },
+    {
+      "Key": "ANIM_Range_Header",
+      "Text": "范围计时"
+    },
+    {
+      "Key": "ANIM_Range_Header_TT",
+      "Text": "更改片段的部分时间：播放速度可以更快或更慢，删除帧数，或者保留某一帧。偏移键保持不变并随其对应的帧移动，片段的时间动作事件可以重新调整时间以匹配。\n在这里选择范围，或者使用Shift键拖动时间轴标尺。"
+    },
+    {
+      "Key": "ANIM_Range_Frames_TT",
+      "Text": "从第一帧到最后一帧的范围。在时间轴标尺上按Shift+drag即可设置它。"
+    },
+    {
+      "Key": "ANIM_Range_Length",
+      "Text": "新长度"
+    },
+    {
+      "Key": "ANIM_Range_Retime_TT",
+      "Text": "在这么多帧内播放范围，而不是它自己的帧（越少越快）。它移动后的帧；片段的其他帧保持不变。范围内的偏移键会随之扩散或压缩。"
+    },
+    {
+      "Key": "ANIM_Range_Speed",
+      "Text": "范围：{0}帧，在x{1}处播放"
+    },
+    {
+      "Key": "ANIM_Range_Remove",
+      "Text": "移除帧 {0}–{1}"
+    },
+    {
+      "Key": "ANIM_Range_Remove_TT",
+      "Text": "移除这些帧：范围前一帧之后紧接范围后一帧。被移除帧上的关键帧也会删除。"
+    },
+    {
+      "Key": "ANIM_Range_Remove_Ends_TT",
+      "Text": "移除帧需要先添加前后两个帧。要删除帧的起始和结束部分，请使用“修剪”。"
+    },
+    {
+      "Key": "ANIM_Range_Hold",
+      "Text": "持有帧 {0}"
+    },
+    {
+      "Key": "ANIM_Range_Hold_TT",
+      "Text": "它将播放帧的姿势保持这么多帧（根帧保持静止）。之后的帧会随之移动。"
+    },
+    {
+      "Key": "ANIM_Range_Keys_Lost",
+      "Text": "{0}：{1} 个关键帧被压缩到已有其他关键帧的帧上（保留后者），{2} 个位于已移除帧上的关键帧被丢弃"
+    },
+    {
+      "Key": "ANIM_Action_Range_Retime",
+      "Text": "时间帧 {1}–{2} 从 {0} 到 {3} 帧"
+    },
+    {
+      "Key": "ANIM_Action_Range_Remove",
+      "Text": "移除 {0} 的帧 {1}–{2}"
+    },
+    {
+      "Key": "ANIM_Action_Range_Hold",
+      "Text": "保持第 {1} 帧的 {0} 状态持续 {2} 帧"
+    },
+    {
+      "Key": "ANIM_Timeline_Range",
+      "Text": "范围 {0}–{1}（{2} 帧）"
+    },
+    {
+      "Key": "ANIM_Timeline_Range_TT",
+      "Text": "在标尺上按住Shift键并拖动，以选择Clip工具的时间范围。"
+    },
+    {
+      "Key": "ANIM_Timeline_Range_Clear",
+      "Text": "清除范围"
+    },
+    {
+      "Key": "ANIM_Retime_Events_Apply",
+      "Text": "重新计时时间动作事件"
+    },
+    {
+      "Key": "ANIM_Retime_Events_Apply_TT",
+      "Text": "在 Time Act 编辑器中以同样方式移动片段的 Time Act 事件，作为其撤销历史中的一个步骤。将不再播放的事件（完全位于起点之前或终点之后）会被移除。在该编辑器中保存 Time Act 以保留更改。此处撤销不会撤销该处的更改。"
+    },
+    {
+      "Key": "ANIM_Retime_Events_Dismiss",
+      "Text": "离开事件"
+    },
+    {
+      "Key": "ANIM_Retime_Events_Dismiss_TT",
+      "Text": "保持时间动作事件的原状。如果需要，请自行在时间动作编辑器中移动它们。"
+    },
+    {
+      "Key": "ANIM_Retime_Events_No_Entry",
+      "Text": "此动画没有时间动作条目可用于重新计时。"
+    },
+    {
+      "Key": "ANIM_Retime_Events_Imported",
+      "Text": "其事件从 {0} 导入，其他动画也可能使用该文件，因此不能从此处重定时。"
+    },
+    {
+      "Key": "ANIM_Retime_Events_Sent",
+      "Text": "已发送到时间动作编辑器。在那里保存时间动作，然后在时间线上再次读取时间动作以查看它们在这里。"
+    },
+    {
+      "Key": "ANIM_Playback_Play",
+      "Text": "播放"
+    },
+    {
+      "Key": "ANIM_Playback_Pause",
+      "Text": "暂停"
+    },
+    {
+      "Key": "ANIM_Playback_Loop",
+      "Text": "循环"
+    },
+    {
+      "Key": "ANIM_Playback_Speed",
+      "Text": "播放速度：%.2f"
+    },
+    {
+      "Key": "ANIM_Playback_Frame_Character",
+      "Text": "帧字符"
+    },
+    {
+      "Key": "ANIM_Viewport_No_Model",
+      "Text": "{0} 没有模型可以显示。"
+    },
+    {
+      "Key": "ANIM_Viewport_No_Rig",
+      "Text": "无法读取 {0} 模型的骨骼，因此无法在其上显示片段。"
+    },
+    {
+      "Key": "ANIM_Operations_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "ANIM_Operations_Header_TT",
+      "Text": "每次操作都会生成剪辑的新版本，该版本可以撤销。根运动通过姿势进行编辑。"
+    },
+    {
+      "Key": "ANIM_Op_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "ANIM_Op_Failed",
+      "Text": "{0} 失败：{1}"
+    },
+    {
+      "Key": "ANIM_Op_Trim",
+      "Text": "裁剪"
+    },
+    {
+      "Key": "ANIM_Op_Trim_Button",
+      "Text": "裁剪到帧数 {0}–{1}"
+    },
+    {
+      "Key": "ANIM_Op_Retime_Header",
+      "Text": "速度"
+    },
+    {
+      "Key": "ANIM_Op_Retime_Header_TT",
+      "Text": "以相同的帧率，加快或放慢整个片段的播放速度。输入一个速度或帧数：两者相互关联。"
+    },
+    {
+      "Key": "ANIM_Op_Retime_Button",
+      "Text": "重定时为 {0} 帧（x{1}）"
+    },
+    {
+      "Key": "ANIM_Op_Retime_TT",
+      "Text": "按照上述帧数比例播放片段（括号中的速度）。偏移键首先被折叠到帧中。"
+    },
+    {
+      "Key": "ANIM_Action_Retime",
+      "Text": "时间范围 {0} 到 {1} 帧（x{2}）"
+    },
+    {
+      "Key": "ANIM_Op_Direction_Header",
+      "Text": "反向和镜像"
+    },
+    {
+      "Key": "ANIM_Op_Direction_Header_TT",
+      "Text": "倒放片段，或交换其左右两侧。"
+    },
+    {
+      "Key": "ANIM_Op_Splice_Clip",
+      "Text": "片段"
+    },
+    {
+      "Key": "ANIM_Op_Splice_Blend_TT",
+      "Text": "这段剪辑的结尾与后续剪辑的起始之间交叉过渡的帧数（0：直接跳到后续剪辑）。"
+    },
+    {
+      "Key": "ANIM_Op_Splice_Button",
+      "Text": "追加 {0}"
+    },
+    {
+      "Key": "ANIM_Op_Splice_Button_None",
+      "Text": "追加"
+    },
+    {
+      "Key": "ANIM_Revert_Header",
+      "Text": "还原"
+    },
+    {
+      "Key": "ANIM_Range_Hold_Count",
+      "Text": "保持帧数"
+    },
+    {
+      "Key": "ANIM_Range_Hold_Button",
+      "Text": "保持帧数{0}持续{1}帧"
+    },
+    {
+      "Key": "ANIM_Range_Retime_Button",
+      "Text": "时间帧 {0}–{1} 到 {2} 帧"
+    },
+    {
+      "Key": "ANIM_New_Id_Name",
+      "Text": "新 ID"
+    },
+    {
+      "Key": "ANIM_New_Id_Create_Button",
+      "Text": "创建 {0}"
+    },
+    {
+      "Key": "ANIM_Links_Header",
+      "Text": "其他编辑器"
+    },
+    {
+      "Key": "ANIM_Links_Header_TT",
+      "Text": "剪辑的行为剪辑生成器和时间动作条目，由拥有它们的编辑器创建或打开。"
+    },
+    {
+      "Key": "ANIM_Op_Trim_First",
+      "Text": "首帧"
+    },
+    {
+      "Key": "ANIM_Op_Trim_Last",
+      "Text": "最后"
+    },
+    {
+      "Key": "ANIM_Op_Trim_TT",
+      "Text": "仅保留从第一帧到最后一帧的帧（两者都保留）。根运动在新的第一帧处再次从零开始。"
+    },
+    {
+      "Key": "ANIM_Op_Speed",
+      "Text": "速度"
+    },
+    {
+      "Key": "ANIM_Op_Speed_TT",
+      "Text": "加快或减慢片段播放：2 表示两倍速（帧数减半），0.5 表示半速。根运动在新时长内覆盖相同距离。\n\nTime Act 事件保持其时间不变，因此可能需要在 Time Act 编辑器中移动。"
+    },
+    {
+      "Key": "ANIM_Op_Speed_Warning",
+      "Text": "在这段剪辑的两个帧之间，骨头转动了{0}度。以这个速度，这将变为{1}度，超过180度后，它就会反向转动。"
+    },
+    {
+      "Key": "ANIM_Op_Frames",
+      "Text": "帧数"
+    },
+    {
+      "Key": "ANIM_Op_Frames_TT",
+      "Text": "以相同的帧率播放该片段，帧数不变。与速度相同，以长度表示。"
+    },
+    {
+      "Key": "ANIM_Op_Reverse",
+      "Text": "反转"
+    },
+    {
+      "Key": "ANIM_Op_Reverse_TT",
+      "Text": "倒放该片段。根节点会沿着其路径从片段结束的位置返回。"
+    },
+    {
+      "Key": "ANIM_Op_Mirror",
+      "Text": "镜像"
+    },
+    {
+      "Key": "ANIM_Op_Mirror_TT",
+      "Text": "交换角色的左右两侧：每个L_骨骼接收其R_骨骼的运动，进行镜像，然后反过来。根骨骼则转向相反方向。"
+    },
+    {
+      "Key": "ANIM_Op_Mirror_Additive",
+      "Text": "叠加片段无法镜像。"
+    },
+    {
+      "Key": "ANIM_Op_Mirror_Unpaired",
+      "Text": "{0}个动画骨骼有一个镜像骨骼在这个片段中未被动画化，因此当进行镜像时它们的运动会丢失。悬停查看它们。"
+    },
+    {
+      "Key": "ANIM_Op_Splice",
+      "Text": "添加另一个片段"
+    },
+    {
+      "Key": "ANIM_Op_Splice_Pick",
+      "Text": "选择要添加的片段"
+    },
+    {
+      "Key": "ANIM_Op_Splice_More",
+      "Text": "还有更多匹配片段：请筛选以找到目标片段。"
+    },
+    {
+      "Key": "ANIM_Op_Splice_Blend",
+      "Text": "混合帧图像"
+    },
+    {
+      "Key": "ANIM_Op_Splice_TT",
+      "Text": "播放选中的片段在此片段之后。在混合帧上，此片段的结尾会渐变进入选中片段的开始，而根片段则继续从前一个片段的结束处开始。"
+    },
+    {
+      "Key": "ANIM_Op_Splice_Different_Bones",
+      "Text": "所选片段没有按照相同的顺序激活相同的骨骼，因此无法追加。"
+    },
+    {
+      "Key": "ANIM_Op_Splice_Different_Floats",
+      "Text": "所选片段具有不同的浮点轨道，因此无法追加。"
+    },
+    {
+      "Key": "ANIM_Op_Splice_Different_Additive",
+      "Text": "一个片段是可添加的，另一个则不可以，因此它们无法合并。"
+    },
+    {
+      "Key": "ANIM_Op_Revert",
+      "Text": "恢复为未知状态"
+    },
+    {
+      "Key": "ANIM_Op_Revert_TT",
+      "Text": "将此片段的工作内容（编辑和密钥）归还给片段，因为其绑定状态如此。保存后会移除其工作文件。可以撤销操作。"
+    },
+    {
+      "Key": "ANIM_Action_Trim",
+      "Text": "将 {0} 裁剪到第 {1}-{2} 帧"
+    },
+    {
+      "Key": "ANIM_Action_Speed",
+      "Text": "{0} x{1} 的速度"
+    },
+    {
+      "Key": "ANIM_Action_Frames",
+      "Text": "时间 {0} 到 {1} 帧"
+    },
+    {
+      "Key": "ANIM_Action_Reverse",
+      "Text": "反转 {0}"
+    },
+    {
+      "Key": "ANIM_Action_Mirror",
+      "Text": "镜像 {0}"
+    },
+    {
+      "Key": "ANIM_Action_Splice",
+      "Text": "将 {1} 附加到 {0}（{2} 混合帧数）"
+    },
+    {
+      "Key": "ANIM_Action_Revert",
+      "Text": "撤销 {0}"
+    },
+    {
+      "Key": "ANIM_Action_New_Id",
+      "Text": "新片段 {0} 来自 {1}"
+    },
+    {
+      "Key": "ANIM_Action_Duplicate",
+      "Text": "将 {1} 复制为 {0}"
+    },
+    {
+      "Key": "ANIM_Action_Rename",
+      "Text": "将 {0} 重命名为 {1}"
+    },
+    {
+      "Key": "ANIM_Action_Delete",
+      "Text": "删除 {0}"
+    },
+    {
+      "Key": "ANIM_Action_Rotate_Bone",
+      "Text": "在第 {1} 帧切换到 {0}"
+    },
+    {
+      "Key": "ANIM_Action_Move_Bone",
+      "Text": "在第 {1} 帧移动 {0}"
+    },
+    {
+      "Key": "ANIM_Action_Move_Root",
+      "Text": "将根节点移动到帧 {0}"
+    },
+    {
+      "Key": "ANIM_Action_Turn_Root",
+      "Text": "在帧号 {0} 处旋转根节点"
+    },
+    {
+      "Key": "ANIM_Action_Zero_Key",
+      "Text": "在帧{1}时，{0}键为零"
+    },
+    {
+      "Key": "ANIM_Action_Delete_Key",
+      "Text": "删除 {0} 在第 {1} 帧的关键帧"
+    },
+    {
+      "Key": "ANIM_Action_Clear_Keys",
+      "Text": "清除 {0} 的键位"
+    },
+    {
+      "Key": "ANIM_Action_Ease",
+      "Text": "{0}键的易用性：{1}"
+    },
+    {
+      "Key": "ANIM_Action_Key_Ease",
+      "Text": "在帧{1}时{0}键的易用性：{2}"
+    },
+    {
+      "Key": "ANIM_Action_Keys_Ease",
+      "Text": "{1} 中 {0} 个关键帧的缓动：{2}"
+    },
+    {
+      "Key": "ANIM_Timeline_Keys_Ease",
+      "Text": "轻松"
+    },
+    {
+      "Key": "ANIM_Timeline_Keys_Copy",
+      "Text": "复制密钥"
+    },
+    {
+      "Key": "ANIM_Timeline_Keys_Delete",
+      "Text": "删除键"
+    },
+    {
+      "Key": "ANIM_Menu_Show_Skeleton",
+      "Text": "显示骨架"
+    },
+    {
+      "Key": "ANIM_Menu_Show_Time_Act_Events",
+      "Text": "显示时间动作事件"
+    },
+    {
+      "Key": "ANIM_Viewport_Mesh_Opacity",
+      "Text": "网格透明度"
+    },
+    {
+      "Key": "ANIM_Viewport_Mesh_Opacity_TT",
+      "Text": "角色的网格绘制透明度如何。将其降低以便能看到骨骼结构。仅影响视口。"
+    },
+    {
+      "Key": "ANIM_Viewport_Show_Joints",
+      "Text": "显示关节"
+    },
+    {
+      "Key": "ANIM_Viewport_Show_Root_Path",
+      "Text": "显示根路径"
+    },
+    {
+      "Key": "ANIM_Viewport_Show_Root_Path_TT",
+      "Text": "绘制剪辑的根运动路径（绿色）：在剪辑上从起点开始的运动路径，每秒标记一个位置，并在播放帧处用箭头显示角色面向的方向。"
+    },
+    {
+      "Key": "ANIM_Viewport_Apply_Root_Motion",
+      "Text": "旅行"
+    },
+    {
+      "Key": "ANIM_Viewport_Apply_Root_Motion_TT",
+      "Text": "播放时让角色沿其根运动移动，与游戏中一致，而非原地播放。骨架、骨骼拾取和 Gizmo 会随之移动。"
+    },
+    {
+      "Key": "ANIM_Root_None",
+      "Text": "此片段没有根运动：游戏在播放时不会移动角色。请在下方添加。"
+    },
+    {
+      "Key": "ANIM_Root_Add_Bone_Header",
+      "Text": "来自一块骨头"
+    },
+    {
+      "Key": "ANIM_Root_Add_Bone_Header_TT",
+      "Text": "当角色的骨骼从起始位置移动时，这种移动被称为根运动，而其余部分则保持不变。应用根运动后（在游戏中，或在配置工具中的“Travel”选项中），角色看起来仍然相同，但游戏现在会对其进行移动。"
+    },
+    {
+      "Key": "ANIM_Root_Add_Bone_None",
+      "Text": "没有可提供根运动的骨骼：需要一根有动画、且其父骨骼未在片段中设置动画的骨骼（通常为 Master）。"
+    },
+    {
+      "Key": "ANIM_Root_Add_Bone_TT",
+      "Text": "使骨骼的运动变成根部运动的骨骼。大师，骨骼的根部，移动整个角色。"
+    },
+    {
+      "Key": "ANIM_Root_Add_Bone_Turn",
+      "Text": "包含回合"
+    },
+    {
+      "Key": "ANIM_Root_Add_Bone_Turn_TT",
+      "Text": "骨骼的转动也变成了根部运动，因此游戏改变了角色的姿态。"
+    },
+    {
+      "Key": "ANIM_Root_Add_Bone_Vertical",
+      "Text": "包含上下移动"
+    },
+    {
+      "Key": "ANIM_Root_Add_Bone_Vertical_TT",
+      "Text": "骨骼的上下移动也变成了根部运动（一种跳跃）。离开时，它保持在骨骼上，而根部则留在地面上。"
+    },
+    {
+      "Key": "ANIM_Root_Add_Bone_Apply",
+      "Text": "从骨骼获取根移动"
+    },
+    {
+      "Key": "ANIM_Root_Add_Bone_Apply_TT",
+      "Text": "将骨骼的移动转换为根部运动。可以撤销。"
+    },
+    {
+      "Key": "ANIM_Root_Add_Path_Header",
+      "Text": "已生成路径"
+    },
+    {
+      "Key": "ANIM_Root_Add_Path_Header_TT",
+      "Text": "对于在固定位置播放的片段：游戏移动的距离以及角色在片段中的转动程度。姿势不会改变，因此除非片段被设置为移动，否则角色会滑动。"
+    },
+    {
+      "Key": "ANIM_Root_Add_Path_Forward_Format",
+      "Text": "向前 %.2f"
+    },
+    {
+      "Key": "ANIM_Root_Add_Path_Forward_TT",
+      "Text": "角色面对的方向上行进的距离，在整个片段中。负数表示向后行进。"
+    },
+    {
+      "Key": "ANIM_Root_Add_Path_Sideways_Format",
+      "Text": "右移 %.2f"
+    },
+    {
+      "Key": "ANIM_Root_Add_Path_Sideways_TT",
+      "Text": "角色向右移动的距离。负数表示向左。"
+    },
+    {
+      "Key": "ANIM_Root_Add_Path_Up_Format",
+      "Text": "向上 %.2f"
+    },
+    {
+      "Key": "ANIM_Root_Add_Path_Up_TT",
+      "Text": "角色在片段中上升的幅度（负数：下降）。"
+    },
+    {
+      "Key": "ANIM_Root_Add_Path_Turn_Format",
+      "Text": "旋转 %.0f 度"
+    },
+    {
+      "Key": "ANIM_Root_Add_Path_Turn_TT",
+      "Text": "角色在片段中转动的角度，以度为单位。正数表示向右转，负数表示向左转。"
+    },
+    {
+      "Key": "ANIM_Root_Add_Path_Ease_TT",
+      "Text": "以均匀速度进行线性移动；开始和结束过程平稳柔和。"
+    },
+    {
+      "Key": "ANIM_Root_Add_Path_Apply",
+      "Text": "添加路径"
+    },
+    {
+      "Key": "ANIM_Root_Add_Path_Apply_TT",
+      "Text": "为片段赋予此根运动。可撤销。"
+    },
+    {
+      "Key": "ANIM_Action_Root_From_Bone",
+      "Text": "从{1}到{0}的根运动"
+    },
+    {
+      "Key": "ANIM_Action_Root_Path",
+      "Text": "{0}的根运动路径（向前{1}，转向{2}度）"
+    },
+    {
+      "Key": "ANIM_Root_Travel_Header",
+      "Text": "位移"
+    },
+    {
+      "Key": "ANIM_Root_Travel_Header_TT",
+      "Text": "片段到最后一帧时使角色移动的距离。"
+    },
+    {
+      "Key": "ANIM_Root_Travel_Ground",
+      "Text": "沿地面：{0}（每秒{1}个）"
+    },
+    {
+      "Key": "ANIM_Root_Travel_Vertical",
+      "Text": "上或下：{0}"
+    },
+    {
+      "Key": "ANIM_Root_Travel_Turn",
+      "Text": "旋转：{0}度"
+    },
+    {
+      "Key": "ANIM_Root_Scale_Header",
+      "Text": "缩放"
+    },
+    {
+      "Key": "ANIM_Root_Scale_Header_TT",
+      "Text": "分别缩放根运动的各个分量。姿势保持不变，因此更改较大时脚会滑动。"
+    },
+    {
+      "Key": "ANIM_Root_Scale_Ground_Format",
+      "Text": "地面 x%.2f"
+    },
+    {
+      "Key": "ANIM_Root_Scale_Ground_TT",
+      "Text": "角色在地面上的移动距离，乘以这个值：1.2会使冲刺距离增加五分之一，0则保持不动。"
+    },
+    {
+      "Key": "ANIM_Root_Scale_Vertical_Format",
+      "Text": "垂直 x%.2f"
+    },
+    {
+      "Key": "ANIM_Root_Scale_Vertical_TT",
+      "Text": "角色上下移动的距离乘以此值：0 表示保持在地面上。"
+    },
+    {
+      "Key": "ANIM_Root_Scale_Turn_Format",
+      "Text": "转向 x%.2f"
+    },
+    {
+      "Key": "ANIM_Root_Scale_Turn_TT",
+      "Text": "角色转动的幅度，乘以这个数值：0保持其朝向不变，-1则使其转向另一侧。"
+    },
+    {
+      "Key": "ANIM_Root_Scale_Apply_TT",
+      "Text": "通过这三个值缩放根运动。可以撤销。"
+    },
+    {
+      "Key": "ANIM_Root_Quick_Header",
+      "Text": "快速编辑"
+    },
+    {
+      "Key": "ANIM_Root_Quick_Header_TT",
+      "Text": "一键即可更改常见根运动，每个更改均可撤销。"
+    },
+    {
+      "Key": "ANIM_Root_Flatten",
+      "Text": "垂直扁平化"
+    },
+    {
+      "Key": "ANIM_Root_Flatten_TT",
+      "Text": "移除角色上下移动的部分，保持角色在地面上。"
+    },
+    {
+      "Key": "ANIM_Root_Remove_Turn",
+      "Text": "移除旋转"
+    },
+    {
+      "Key": "ANIM_Root_Remove_Turn_TT",
+      "Text": "保持角色以开始时的方向前进，同时继续移动。"
+    },
+    {
+      "Key": "ANIM_Root_Remove_All",
+      "Text": "移除所有根运动"
+    },
+    {
+      "Key": "ANIM_Root_Remove_All_TT",
+      "Text": "该片段播放时位置固定：播放过程中角色不会移动或转动。"
+    },
+    {
+      "Key": "ANIM_Root_Viewport_Hint",
+      "Text": "路径会绘制在视口中（“配置”工具 > “显示根路径”）；“配置”>“位移”可在播放时让角色沿路径移动。"
+    },
+    {
+      "Key": "ANIM_Root_Edit_Keys",
+      "Text": "使用Gizmo进行编辑"
+    },
+    {
+      "Key": "ANIM_Root_Edit_Keys_TT",
+      "Text": "选择根运动（在骨骼工具中称为根运动），这样视口小工具和关键字段就能像处理骨骼一样对其进行标记：在播放帧中添加高度、横向移动或旋转。"
+    },
+    {
+      "Key": "ANIM_Root_Keys_Count",
+      "Text": "{0}根键，包含在上述图形中。缩放、平整或去除褶皱将它们转化为根运动。"
+    },
+    {
+      "Key": "ANIM_Gravity_Not_Disabled",
+      "Text": "根运动升高 {0} 米（第 {1}-{2} 帧），但此片段的 Time Act 从未禁用重力，因此游戏中角色会留在地面上。请在 Time Act 编辑器中为这些帧添加“禁用重力”标志（ChrActionFlag）。"
+    },
+    {
+      "Key": "ANIM_Gravity_Partly",
+      "Text": "根部上升 {0} 米（帧数 {1}-{2}），但时间动作仅在该部分区域禁用重力（帧数 {3}），因此在游戏中角色会过早被拉回下方。在时间动作编辑器中将禁用重力的标志（ChrActionFlag）扩展到整个攀爬过程。"
+    },
+    {
+      "Key": "ANIM_Gravity_No_Time_Act",
+      "Text": "角色以 {0} 米（帧数 {1}-{2}）的高度上升，但这段片段没有时间动作。需要在这些帧数期间设置一个带有Disable Gravity标志（ChrActionFlag）的动画，以在游戏中提升角色的高度。"
+    },
+    {
+      "Key": "ANIM_Gravity_TT",
+      "Text": "在游戏中，该角色会被固定在地面上，除非时间动作禁用重力，因此垂直移动仅会在重力关闭时将其抬起。原始动画从上升开始就禁用重力，在着陆前短暂时间重新启用。一些原始动画在重力关闭时上升，并通过其他方式移动（梯子移动和提升动作，一些带有调用高度修正的敌人跳跃），因此这是一个指南而非规则。需根据项目中保存的时间动作进行检查。"
+    },
+    {
+      "Key": "ANIM_Gravity_Check_Again",
+      "Text": "重新检查"
+    },
+    {
+      "Key": "ANIM_Gravity_Check_Again_TT",
+      "Text": "在时间动作编辑器保存更改后，再次读取此角色的时间动作。"
+    },
+    {
+      "Key": "ANIM_Export_Check_Title",
+      "Text": "导出前检查"
+    },
+    {
+      "Key": "ANIM_Export_Check_Text",
+      "Text": "在游戏中{0}个要导出的片段可能无法按预期工作。还是导出吧，或者先选择一个片段来修复。"
+    },
+    {
+      "Key": "ANIM_Export_Check_Go_TT",
+      "Text": "选择此片段并关闭此提示，以便在导出前修复。"
+    },
+    {
+      "Key": "ANIM_Export_Check_Export",
+      "Text": "无论如何都导出"
+    },
+    {
+      "Key": "ANIM_Export_Check_Export_TT",
+      "Text": "将所有片段原样导出，包括警告信息。工作文件会被保留，因此这些片段仍可以修复并再次导出。"
+    },
+    {
+      "Key": "ANIM_Export_Check_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "ANIM_Export_Check_Gravity",
+      "Text": "根元素上升（帧数{0}-{1}），但其时间动作从未禁用重力，因此在游戏中角色仍然停留在地面上。"
+    },
+    {
+      "Key": "ANIM_Export_Check_Gravity_Partly",
+      "Text": "根运动升高（第 {0}-{1} 帧），但其 Time Act 仅在部分上升过程中禁用重力。"
+    },
+    {
+      "Key": "ANIM_Export_Check_Events_Past_End",
+      "Text": "{0} 次动作事件在片段的最后一帧之后开始 ({1})，因此它们从未播放。"
+    },
+    {
+      "Key": "ANIM_Export_Check_Retime_Pending",
+      "Text": "剪辑的时间安排发生了变化，但其时间动作事件并未重新计时（剪辑工具中的时间动作事件）。"
+    },
+    {
+      "Key": "ANIM_Export_Check_No_Time_Act",
+      "Text": "这个新的动画目前没有时间动作条目：没有它就没有事件（攻击、声音、取消窗口），也可能不会在游戏中播放。请在时间动作编辑器中创建一个。"
+    },
+    {
+      "Key": "ANIM_Gravity_Add",
+      "Text": "添加“禁用重力”（第 {0}-{1} 帧）"
+    },
+    {
+      "Key": "ANIM_Gravity_Add_TT",
+      "Text": "在时间动作编辑器中，将其撤销历史中的一步添加到此动画的时间动作中，添加一个ChrActionFlag禁用重力事件：从帧0到最后一帧，根动画仍然处于激活状态，因此重力会像原版那样接管着陆过程。保存那里的时间动作以保持其状态，然后再次检查。"
+    },
+    {
+      "Key": "ANIM_Gravity_Add_Imported",
+      "Text": "此动画的事件是从{0}导入的，其他动画也可能使用这些事件，因此这里不会添加该事件。"
+    },
+    {
+      "Key": "ANIM_Gravity_Add_Sent",
+      "Text": "禁用发送到时间动作编辑器的重力效果。将时间动作保存在那里，然后再次检查。"
+    },
+    {
+      "Key": "ANIM_Gravity_Read_Failed",
+      "Text": "动画编辑器：无法读取 {0} 的 Time Act 以进行重力检查。"
+    },
+    {
+      "Key": "ANIM_Gravity_Template_Failed",
+      "Text": "动画编辑器：无法读取重力检查的时间动作模板。"
+    },
+    {
+      "Key": "ANIM_Action_Root_Scale",
+      "Text": "缩放{0}的根运动（地面x{1}，垂直x{2}，转向x{3}）"
+    },
+    {
+      "Key": "ANIM_Action_Root_Flatten",
+      "Text": "扁平化{0}的根运动"
+    },
+    {
+      "Key": "ANIM_Action_Root_Remove_Turn",
+      "Text": "移除 {0} 的旋转"
+    },
+    {
+      "Key": "ANIM_Action_Root_Remove_All",
+      "Text": "移除 {0} 的根运动"
+    },
+    {
+      "Key": "ANIM_Viewport_Joint_Size",
+      "Text": "关节大小"
+    },
+    {
+      "Key": "ANIM_Mirror_Keys",
+      "Text": "将键映射到 {0}"
+    },
+    {
+      "Key": "ANIM_Mirror_Keys_Several",
+      "Text": "将关键帧镜像到配对骨骼（{0}）"
+    },
+    {
+      "Key": "ANIM_Mirror_Keys_TT",
+      "Text": "将所选骨骼的键镜像到其左右配对位置，并替换该配对的键，作为一步撤销操作。剪辑自身的运动不会被镜像：另一侧也会进行相同的处理。"
+    },
+    {
+      "Key": "ANIM_Mirror_Keys_No_Pair",
+      "Text": "这根骨头没有左侧/右侧配对（中心骨头）。"
+    },
+    {
+      "Key": "ANIM_Mirror_Keys_Nothing",
+      "Text": "没有需要镜像的内容：骨头需要键，{0}需要在这个片段中设置轨迹，而且两者不能同时被选中。"
+    },
+    {
+      "Key": "ANIM_Action_Mirror_Keys",
+      "Text": "将 {1} 上 {0} 的关键帧镜像到另一侧"
+    },
+    {
+      "Key": "ANIM_Bones_Several",
+      "Text": "{0} 和 {1} 更多"
+    },
+    {
+      "Key": "ANIM_Bones_Several_Note",
+      "Text": "选择了{0}根骨骼（Ctrl+点击）：键、清除键、复制偏移量以及操纵器都作用于所有骨骼，每个骨骼都在其父骨骼的空间中。"
+    },
+    {
+      "Key": "ANIM_Clipboard_Copy_Offset",
+      "Text": "复制偏移量"
+    },
+    {
+      "Key": "ANIM_Clipboard_Copy_Offset_TT",
+      "Text": "复制 {0} 在第 {1} 帧的偏移，以便作为关键帧粘贴到其他帧或其他片段。"
+    },
+    {
+      "Key": "ANIM_Clipboard_Copy_Pose",
+      "Text": "复制姿态"
+    },
+    {
+      "Key": "ANIM_Clipboard_Copy_Pose_TT",
+      "Text": "复制每个键控骨骼（及其根骨骼）在帧{0}的偏移量：这是一个完整的修复，可以粘贴到另一个片段上，例如其他_hi / _md / _lo变体。"
+    },
+    {
+      "Key": "ANIM_Clipboard_Paste",
+      "Text": "粘贴({0})"
+    },
+    {
+      "Key": "ANIM_Clipboard_Paste_TT",
+      "Text": "将复制自 {0} 第 {1} 帧（{2}）的偏移，在此片段第 {3} 帧设置为关键帧，每项都应用到同名骨骼，作为单个撤销步骤。偏移会叠加到片段自身姿势上，因此会对此片段做出相同更改。"
+    },
+    {
+      "Key": "ANIM_Clipboard_Empty",
+      "Text": "尚未复制任何内容。"
+    },
+    {
+      "Key": "ANIM_Clipboard_Shortcut",
+      "Text": "快捷方式：{0}"
+    },
+    {
+      "Key": "ANIM_Clipboard_Copied",
+      "Text": "从{1}帧{2}复制了{0}个偏移量。"
+    },
+    {
+      "Key": "ANIM_Clipboard_Skipped",
+      "Text": "{0} 个复制的偏移未粘贴到 {1}：它没有 {2} 的轨道。"
+    },
+    {
+      "Key": "ANIM_Action_Paste_Offsets",
+      "Text": "将 {0} 偏移量粘贴到 {1} 的帧 {2} 处"
+    },
+    {
+      "Key": "ANIM_Weapons_More",
+      "Text": "未显示的更多内容：通过筛选来缩小列表。"
+    },
+    {
+      "Key": "ANIM_Bone_Trail",
+      "Text": "显示骨骼轨迹"
+    },
+    {
+      "Key": "ANIM_Bone_Trail_TT",
+      "Text": "所选骨骼在整个片段中的轨迹以橙色显示，每个关键帧处有一个小十字：可显示挥动弧线和跳变位置。需开启“显示骨架”。"
+    },
+    {
+      "Key": "ANIM_Onion_Skin",
+      "Text": "洋葱皮"
+    },
+    {
+      "Key": "ANIM_Onion_Skin_TT",
+      "Text": "在播放帧之前的一些帧中可以看到微弱的骨架（红色），在播放帧之后可以看到（绿色），以便观察运动的轨迹并发现突然的消失。开启“显示骨架”功能时可见。"
+    },
+    {
+      "Key": "ANIM_Onion_Count",
+      "Text": "幽灵"
+    },
+    {
+      "Key": "ANIM_Onion_Count_TT",
+      "Text": "播放帧前后两侧的洋葱皮骨架数量。"
+    },
+    {
+      "Key": "ANIM_Onion_Step",
+      "Text": "每N帧"
+    },
+    {
+      "Key": "ANIM_Onion_Step_TT",
+      "Text": "洋葱皮骨架之间的帧数。"
+    },
+    {
+      "Key": "ANIM_Compare_Menu",
+      "Text": "对比"
+    },
+    {
+      "Key": "ANIM_Compare_Menu_TT",
+      "Text": "第二个骨架以紫色显示，与正在编辑的骨架在同一帧并排播放片段的另一版本。"
+    },
+    {
+      "Key": "ANIM_Compare_None",
+      "Text": "无"
+    },
+    {
+      "Key": "ANIM_Compare_None_TT",
+      "Text": "没有对比骨架。"
+    },
+    {
+      "Key": "ANIM_Compare_Anibnd",
+      "Text": "未知"
+    },
+    {
+      "Key": "ANIM_Compare_Anibnd_TT",
+      "Text": "项目的 anibnd 中所保存的片段：即尚未导出的修改之前的版本。新 ID 会与其来源片段进行比较。"
+    },
+    {
+      "Key": "ANIM_Compare_Vanilla",
+      "Text": "原版"
+    },
+    {
+      "Key": "ANIM_Compare_Vanilla_TT",
+      "Text": "该剪辑作为游戏自身的文件存在，不过它已经多次被导出。一个新的ID与制作它的剪辑进行比较。"
+    },
+    {
+      "Key": "ANIM_Compare_Missing",
+      "Text": "所选片段没有可供比较的版本。"
+    },
+    {
+      "Key": "ANIM_Compare_Needs_Skeleton",
+      "Text": "在显示骨架选项开启的情况下显示。"
+    },
+    {
+      "Key": "ANIM_Compare_Vanilla_Failed",
+      "Text": "无法读取 {0} 的游戏版本以进行比较。"
+    },
+    {
+      "Key": "ANIM_Viewport_Joint_Size_TT",
+      "Text": "关节球体绘制的大小，乘以其默认值（骨架高度的百分之一）。点击一个关节会选中其骨骼。"
+    },
+    {
+      "Key": "ANIM_Clip_Info_Offsets",
+      "Text": "{0} 偏移键位于 {1} 根骨骼上（通过保存保留分开；在播放、导出或执行操作时应用）"
+    },
+    {
+      "Key": "ANIM_Bones_None_Selected",
+      "Text": "选择一根骨骼以便在视口中进行移动或旋转。"
+    },
+    {
+      "Key": "ANIM_Bones_Header_TT",
+      "Text": "所选骨骼。视口 Gizmo 位于当前播放帧的此骨骼上。"
+    },
+    {
+      "Key": "ANIM_Bones_No_Track",
+      "Text": "此片段未动画化此骨骼，因此无法键入：一个片段仅动画化其绑定列表中的骨骼。"
+    },
+    {
+      "Key": "ANIM_Bones_Gizmo_Hint",
+      "Text": "在视口中拖动小工具以在播放帧时移动或旋转这个骨骼（在下方选择移动或旋转），或在字段中输入偏移量。每次拖动或应用都会在该帧添加或更改关键点。一个关键点会移动整个片段的骨骼；每侧为0的关键点则将其限制在一个范围内。"
+    },
+    {
+      "Key": "ANIM_Bones_Root",
+      "Text": "根运动"
+    },
+    {
+      "Key": "ANIM_Bones_Root_TT",
+      "Text": "片段的根运动：游戏在播放时如何移动角色。选择它后，可像骨骼一样使用 Gizmo 和字段为其设置关键帧。"
+    },
+    {
+      "Key": "ANIM_Bones_Visibility_TT",
+      "Text": "在视口中显示或隐藏这个骨骼。按Alt+点击可以对它下方的所有骨骼执行相同的操作。\n一个隐藏的骨头仍然可以在这里被选择和键入。"
+    },
+    {
+      "Key": "ANIM_Bones_Show_All_TT",
+      "Text": "在视口中显示每一根骨骼。"
+    },
+    {
+      "Key": "ANIM_Bones_Hide_All_TT",
+      "Text": "在视口中隐藏所有骨骼。"
+    },
+    {
+      "Key": "ANIM_Bones_Root_Gizmo_Hint",
+      "Text": "拖动 Gizmo（位于根路径箭头上）可移动当前播放帧的根，或绕竖直轴旋转。游戏根据根在帧间的变化量移动角色，因此单个关键帧在游戏中不起作用：请在首帧和末帧放置零值关键帧，并在其间为变化设置关键帧（跳跃、侧步）。"
+    },
+    {
+      "Key": "ANIM_Bones_Root_None",
+      "Text": "这段剪辑没有根运动：第一个关键帧让它有一些，就是保持不动。"
+    },
+    {
+      "Key": "ANIM_Bones_Root_Exact_Turn_TT",
+      "Text": "在这个帧中，根节点相对于上轴的旋转角度有多远，基于剪辑本身的旋转。"
+    },
+    {
+      "Key": "ANIM_Bones_Root_Exact_Move_TT",
+      "Text": "在此帧中，根移动的距离（X，Y向上，Z），基于剪辑自身的根运动。"
+    },
+    {
+      "Key": "ANIM_Bones_Mode_Move",
+      "Text": "移动"
+    },
+    {
+      "Key": "ANIM_Bones_Mode_Rotate",
+      "Text": "旋转"
+    },
+    {
+      "Key": "ANIM_Bones_Mode_TT",
+      "Text": "在视口或此窗口被聚焦时，将视口小工具设置为{0}({1})。"
+    },
+    {
+      "Key": "ANIM_Bones_Exact_Header",
+      "Text": "在帧 {0} 处偏移"
+    },
+    {
+      "Key": "ANIM_Bones_Exact_Header_TT",
+      "Text": "在播放帧中骨骼的偏移量，以数字形式：输入一个回合和一个移动，然后用下面的按钮进行输入。"
+    },
+    {
+      "Key": "ANIM_Bones_Exact_Apply",
+      "Text": "在第 {0} 帧设置关键帧"
+    },
+    {
+      "Key": "ANIM_Bones_Gizmo_Header",
+      "Text": "操控器"
+    },
+    {
+      "Key": "ANIM_Bones_Keys_Header",
+      "Text": "{0} 的密钥"
+    },
+    {
+      "Key": "ANIM_Bones_Keys_Header_TT",
+      "Text": "活动层上的骨骼键：点击帧位移动到那里，设置每个键的缓动效果，或删除它。默认缓动效果适用于没有自己缓动键的键。"
+    },
+    {
+      "Key": "ANIM_Bones_Tween",
+      "Text": "补间"
+    },
+    {
+      "Key": "ANIM_Bones_Clear_Keys_TT",
+      "Text": "移除活动层上所选骨骼的所有关键帧（单个撤销步骤）。"
+    },
+    {
+      "Key": "ANIM_Mirror_Keys_None",
+      "Text": "镜像键"
+    },
+    {
+      "Key": "ANIM_Clipboard_Header",
+      "Text": "复制并粘贴"
+    },
+    {
+      "Key": "ANIM_Clipboard_Header_TT",
+      "Text": "复制选定骨骼的偏移量，或者每个键控骨骼的姿态，在播放帧中，并将它们作为键粘贴到任何镜头的播放帧中，按骨骼名称排序。"
+    },
+    {
+      "Key": "ANIM_Ik_Here_TT",
+      "Text": "当前播放帧（{0}）。"
+    },
+    {
+      "Key": "ANIM_Bones_Tree_Header",
+      "Text": "骨架"
+    },
+    {
+      "Key": "ANIM_Bones_Tree_Header_TT",
+      "Text": "点击骨骼以选择它（Ctrl+点击可以添加骨骼）。变暗的骨骼不会被片段动画化，*标记了带有关键点的骨骼，眼睛可以在视口中显示或隐藏骨骼。"
+    },
+    {
+      "Key": "ANIM_Bones_Exact_Turn",
+      "Text": "旋转（度）"
+    },
+    {
+      "Key": "ANIM_Bones_Exact_Turn_TT",
+      "Text": "此帧中骨骼相对于片段自身姿势的旋转角度，依次绕父骨骼的 X、Y、Z 轴，以度为单位。"
+    },
+    {
+      "Key": "ANIM_Bones_Exact_Move",
+      "Text": "移动"
+    },
+    {
+      "Key": "ANIM_Bones_Exact_Move_TT",
+      "Text": "此帧时骨骼相对于剪辑本身的姿态在父骨骼的X、Y和Z轴方向上的移动距离。"
+    },
+    {
+      "Key": "ANIM_Bones_Exact_Apply_TT",
+      "Text": "将此设置为当前帧的关键（如果还没有则添加关键）。可以撤销。"
+    },
+    {
+      "Key": "ANIM_Bones_Exact_Reset",
+      "Text": "重置字段"
+    },
+    {
+      "Key": "ANIM_Bones_Exact_Reset_TT",
+      "Text": "再次用当前帧的骨骼偏移值填充字段，删除已输入的内容。"
+    },
+    {
+      "Key": "ANIM_Action_Exact_Key",
+      "Text": "将 {0} 的偏移量设置在帧 {1}"
+    },
+    {
+      "Key": "ANIM_Bones_Ease",
+      "Text": "默认难度"
+    },
+    {
+      "Key": "ANIM_Bones_Ease_TT",
+      "Text": "骨骼偏移如何从一个关键帧过渡到下一个，适用于此片段中所有设为“默认”的关键帧。\n可在关键帧列表的“缓动”列中设置单个关键帧的缓动，或在时间轴上右键单击关键帧。"
+    },
+    {
+      "Key": "ANIM_Bones_Ease_Linear",
+      "Text": "线性"
+    },
+    {
+      "Key": "ANIM_Bones_Ease_Smooth",
+      "Text": "平滑"
+    },
+    {
+      "Key": "ANIM_Bones_Ease_Hold",
+      "Text": "持有"
+    },
+    {
+      "Key": "ANIM_Bones_Ease_Default",
+      "Text": "默认（{0}）"
+    },
+    {
+      "Key": "ANIM_Bones_Key_Ease",
+      "Text": "轻松"
+    },
+    {
+      "Key": "ANIM_Sets_Header",
+      "Text": "选择集({0})"
+    },
+    {
+      "Key": "ANIM_Sets_Set_TT",
+      "Text": "点击选择这些骨骼（第一个骨骼会添加小工具）；Ctrl+点击可以将它们添加到选择中。右键点击可以更新、重命名或删除。\n{0}"
+    },
+    {
+      "Key": "ANIM_Sets_Update",
+      "Text": "从选择更新"
+    },
+    {
+      "Key": "ANIM_Sets_Rename",
+      "Text": "重命名"
+    },
+    {
+      "Key": "ANIM_Sets_Remove",
+      "Text": "移除"
+    },
+    {
+      "Key": "ANIM_Sets_None",
+      "Text": "没有设置。选择骨骼，命名一个设置并添加它。"
+    },
+    {
+      "Key": "ANIM_Sets_New_Hint",
+      "Text": "新套装名称"
+    },
+    {
+      "Key": "ANIM_Sets_Add",
+      "Text": "添加"
+    },
+    {
+      "Key": "ANIM_Sets_Add_TT",
+      "Text": "以输入的名称添加一组所选骨骼。选择集按动画集分别保存，按骨骼名称记录，位于项目的 .smithbox/Animations 文件夹中。"
+    },
+    {
+      "Key": "ANIM_Sets_Defaults",
+      "Text": "重置为默认设置"
+    },
+    {
+      "Key": "ANIM_Sets_Defaults_TT",
+      "Text": "用骨架的名称制成的部件替换：脊柱、头部、每根手臂和腿、每只手的手指。"
+    },
+    {
+      "Key": "ANIM_Sets_Read_Failed",
+      "Text": "无法读取 {0} 处的选择集；使用默认值。"
+    },
+    {
+      "Key": "ANIM_Sets_Write_Failed",
+      "Text": "无法将选择集写入 {0}。"
+    },
+    {
+      "Key": "ANIM_Sets_Default_Spine",
+      "Text": "脊柱"
+    },
+    {
+      "Key": "ANIM_Sets_Default_Head",
+      "Text": "颈部和头部"
+    },
+    {
+      "Key": "ANIM_Sets_Default_Left_Arm",
+      "Text": "左臂"
+    },
+    {
+      "Key": "ANIM_Sets_Default_Right_Arm",
+      "Text": "右臂"
+    },
+    {
+      "Key": "ANIM_Sets_Default_Left_Leg",
+      "Text": "左腿"
+    },
+    {
+      "Key": "ANIM_Sets_Default_Right_Leg",
+      "Text": "右腿"
+    },
+    {
+      "Key": "ANIM_Sets_Default_Left_Fingers",
+      "Text": "左手手指"
+    },
+    {
+      "Key": "ANIM_Sets_Default_Right_Fingers",
+      "Text": "右手手指"
+    },
+    {
+      "Key": "ANIM_Bones_Tween_Format",
+      "Text": "补间 %.0f%%"
+    },
+    {
+      "Key": "ANIM_Bones_Tween_TT",
+      "Text": "在播放帧中，将所选骨骼的键值从前一个键值切换到下一个键值：0%为前一个键值，100%为下一个键值，50%为中间值。低于0%或高于100%表示超出范围。\n拖动以实时查看；释放则撤销一步。按Ctrl键加点击输入数值。"
+    },
+    {
+      "Key": "ANIM_Bones_Tween_None_TT",
+      "Text": "在选定骨骼的播放帧之前和之后，Tween需要一个关键帧。"
+    },
+    {
+      "Key": "ANIM_Action_Tween",
+      "Text": "在第 {2} 帧对 {0} 进行 {1}% 补间"
+    },
+    {
+      "Key": "ANIM_Bones_Key_Ease_TT",
+      "Text": "偏移量是如何从前一个键传递到这个键的。\n线性：以均匀的速度。平滑：逐渐减弱和增强。保持：前一个键的偏移量保持到本帧，然后立即取用本帧的偏移量。\n默认：剪辑的默认缓动。"
+    },
+    {
+      "Key": "ANIM_Bones_No_Keys",
+      "Text": "此骨骼上没有键位。"
+    },
+    {
+      "Key": "ANIM_Bones_Key_Frame",
+      "Text": "框选"
+    },
+    {
+      "Key": "ANIM_Bones_Key_Rotation",
+      "Text": "转动"
+    },
+    {
+      "Key": "ANIM_Bones_Key_Move",
+      "Text": "移动"
+    },
+    {
+      "Key": "ANIM_Bones_Key_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "ANIM_Bones_Add_Zero_Key",
+      "Text": "在帧 {0} 处添加零键"
+    },
+    {
+      "Key": "ANIM_Bones_Add_Zero_Key_TT",
+      "Text": "在播放帧中添加没有偏移的关键点，使骨骼保持与片段相同的状态。在关键点的每一侧各放置一个，以限制其效果仅在该范围内。"
+    },
+    {
+      "Key": "ANIM_Bones_Key_Shortcuts",
+      "Text": "快捷方式：第{0}帧为第一帧，第{1}帧为播放帧，第{2}帧为最后帧。"
+    },
+    {
+      "Key": "ANIM_Bones_Clear_Keys",
+      "Text": "清除关键帧"
+    },
+    {
+      "Key": "ANIM_New_Id_Header",
+      "Text": "保存为新ID"
+    },
+    {
+      "Key": "ANIM_New_Id_Header_TT",
+      "Text": "从当前片段创建一个新的动画，并将其导出到同一文件夹中。原始片段保留其自身的ID和内容。"
+    },
+    {
+      "Key": "ANIM_New_Id_Create",
+      "Text": "创建"
+    },
+    {
+      "Key": "ANIM_New_Id_Create_TT",
+      "Text": "将片段添加在此名称下（aXXX_YYYYYY），列为（新）直到导出。可以撤销。"
+    },
+    {
+      "Key": "ANIM_New_Id_Bad_Name",
+      "Text": "片段名称应为 {0}，例如 {1}。"
+    },
+    {
+      "Key": "ANIM_New_Id_Taken",
+      "Text": "{0} 已经是这个角色的片段。"
+    },
+    {
+      "Key": "ANIM_New_Id_Time_Act_Note",
+      "Text": "一个新的ID也需要为其事件添加时间动作条目（时间动作编辑器），并且需要有一个行为剪辑，以便游戏能够播放它。"
+    },
+    {
+      "Key": "ANIM_Time_Act_Entry_Make",
+      "Text": "使时间生效进入"
+    },
+    {
+      "Key": "ANIM_Time_Act_Entry_Make_TT",
+      "Text": "在 Time Act 编辑器中创建此 ID 的 Time Act 条目，包含 {0} 条目的事件，作为其撤销历史中的一个步骤。该条目播放此片段，而非 {0} 的片段。在该编辑器中保存 Time Act 以保留更改。此处撤销不会撤销该处的更改。"
+    },
+    {
+      "Key": "ANIM_Time_Act_Entry_No_Template",
+      "Text": "{0} 是此片段的制作来源，它没有时间动作条目可供复制。请在时间动作编辑器中创建一个。"
+    },
+    {
+      "Key": "ANIM_Time_Act_Entry_Sent",
+      "Text": "时间动作条目在时间动作编辑器中被要求。先保存那些时间动作，然后在时间线上再次读取时间动作。"
+    },
+    {
+      "Key": "ANIM_Register_Behavior",
+      "Text": "在行为中注册"
+    },
+    {
+      "Key": "ANIM_Register_Behavior_TT",
+      "Text": "为此片段的 ID 打开行为编辑器的“注册”对话框，以添加游戏播放它所用的片段生成器。行为编辑器会保存自己的文件。"
+    },
+    {
+      "Key": "ANIM_Save_Done",
+      "Text": "动画编辑器：已导出到{0}多个文件。"
+    },
+    {
+      "Key": "ANIM_Save_Failed",
+      "Text": "无法导出到 {0}"
+    },
+    {
+      "Key": "ANIM_Save_Missing_Binder",
+      "Text": "{0} 无法读取，因此其片段未被导出。"
+    },
+    {
+      "Key": "ANIM_Save_Missing_Nested",
+      "Text": "{0} 不再包含 anibnd，因此其片段未导出。"
+    },
+    {
+      "Key": "ANIM_Save_Missing_File",
+      "Text": "{0} 不再存在于 {1} 中，因此没有导出。"
+    },
+    {
+      "Key": "ANIM_Save_Clip_Written",
+      "Text": "动画编辑器：已写入 {0} ({1}, {2} 字节)。"
+    },
+    {
+      "Key": "ANIM_Save_Clip_Over_Tolerance",
+      "Text": "动画编辑器：{0} 超出样条容差 {1} 倍写出，因为该游戏的文件无法保存未压缩的片段。某根骨骼可能与编辑结果略有偏差。"
+    },
+    {
+      "Key": "ANIM_Save_Clip_Removed",
+      "Text": "动画编辑器：已从 {1} 中移除 {0}。"
+    },
+    {
+      "Key": "ANIM_Work_Save_Done",
+      "Text": "动画编辑器：将{0}剪辑的工作保存到了{1}。"
+    },
+    {
+      "Key": "ANIM_Work_Save_Failed",
+      "Text": "未能在 {0} 中保存动画作品"
+    },
+    {
+      "Key": "ANIM_Work_Load_Failed",
+      "Text": "无法读取动画工作文件{0}"
+    },
+    {
+      "Key": "ANIM_Work_Clip_Load_Failed",
+      "Text": "无法读取 {1} 中 {0} 的已保存工作。其文件已保留。"
+    },
+    {
+      "Key": "ANIM_Work_Template_Missing",
+      "Text": "{0} 的保存工作是由 {1} 制作的，这个角色不再拥有它，因此没有打开。其文件被保留了下来。"
+    },
+    {
+      "Key": "ANIM_Work_Bone_Missing",
+      "Text": "保存在{1}的骨骼{0}上的键被遗漏了：该片段没有为该骨骼的轨道。"
+    },
+    {
+      "Key": "ANIM_Tool_Retarget",
+      "Text": "重新定位"
+    },
+    {
+      "Key": "ANIM_Retarget_Hint",
+      "Text": "打开一个角色以将片段重定向到该角色。"
+    },
+    {
+      "Key": "ANIM_Retarget_Source",
+      "Text": "来源"
+    },
+    {
+      "Key": "ANIM_Retarget_Source_TT",
+      "Text": "剪辑的来源：原版游戏（通过Steam找到的自身文件，或存储项目的游戏文件夹中的文件），本项目，或其他存储的项目，任何可以读取动画的游戏（例如从DS3到ER）。仅读取来源。"
+    },
+    {
+      "Key": "ANIM_Retarget_Vanilla_Games",
+      "Text": "普通游戏"
+    },
+    {
+      "Key": "ANIM_Retarget_Vanilla_Label",
+      "Text": "{0}（原生）"
+    },
+    {
+      "Key": "ANIM_Retarget_Vanilla_Finding",
+      "Text": "正在查找已安装的游戏..."
+    },
+    {
+      "Key": "ANIM_Retarget_Vanilla_None",
+      "Text": "未找到游戏：未通过Steam安装任何游戏，且未保存任何项目名称和游戏文件夹。"
+    },
+    {
+      "Key": "ANIM_Retarget_Projects",
+      "Text": "项目"
+    },
+    {
+      "Key": "ANIM_Retarget_This_Project",
+      "Text": "这个项目"
+    },
+    {
+      "Key": "ANIM_Retarget_Project_Missing",
+      "Text": "项目未找到"
+    },
+    {
+      "Key": "ANIM_Retarget_Project_TT",
+      "Text": "会另外打开另一个项目的文件，对于使用归档格式的游戏可能需要片刻。"
+    },
+    {
+      "Key": "ANIM_Retarget_Project_Loading",
+      "Text": "打开项目的文件..."
+    },
+    {
+      "Key": "ANIM_Retarget_Project_Failed",
+      "Text": "项目文件无法打开：{0}"
+    },
+    {
+      "Key": "ANIM_Retarget_Pick_Character",
+      "Text": "选择角色"
+    },
+    {
+      "Key": "ANIM_Retarget_Character_Loading",
+      "Text": "正在读取 {0}..."
+    },
+    {
+      "Key": "ANIM_Retarget_Source_Info",
+      "Text": "{0}，设置{1}：{2}根骨骼，{3}个片段"
+    },
+    {
+      "Key": "ANIM_Retarget_Same_Set",
+      "Text": "这是开放角色自己的集合({0})。请选择其他角色。"
+    },
+    {
+      "Key": "ANIM_Retarget_Map",
+      "Text": "骨骼地图"
+    },
+    {
+      "Key": "ANIM_Retarget_Map_TT",
+      "Text": "打开角色的每根骨骼跟随哪根源骨骼。骨骼按名称匹配（空格、下划线和 L_ / _L 写法视为相同），手动选择一根骨骼后，会自动匹配其另一侧。没有源骨骼的骨骼保持参考姿势。此角色配对的选择会被保留。"
+    },
+    {
+      "Key": "ANIM_Retarget_Map_Summary",
+      "Text": "{0} 根骨骼与 {1} 根骨骼匹配：{2} 个名称相同，{3} 个名称相似，{4} 个名称镜像，{5} 个手动处理"
+    },
+    {
+      "Key": "ANIM_Retarget_Unmatched_Only",
+      "Text": "仅未被匹配"
+    },
+    {
+      "Key": "ANIM_Retarget_Clear_Picks",
+      "Text": "清除手牌选择 ({0})"
+    },
+    {
+      "Key": "ANIM_Retarget_Clear_Picks_TT",
+      "Text": "忘记此角色配对中手动选择的骨骼，并重新按名称匹配。"
+    },
+    {
+      "Key": "ANIM_Retarget_Target_Bone",
+      "Text": "骨骼"
+    },
+    {
+      "Key": "ANIM_Retarget_Source_Bone",
+      "Text": "遵循"
+    },
+    {
+      "Key": "ANIM_Retarget_Match",
+      "Text": "匹配"
+    },
+    {
+      "Key": "ANIM_Retarget_No_Bone",
+      "Text": "（无）"
+    },
+    {
+      "Key": "ANIM_Retarget_Match_None",
+      "Text": "-"
+    },
+    {
+      "Key": "ANIM_Retarget_Match_Exact",
+      "Text": "名称"
+    },
+    {
+      "Key": "ANIM_Retarget_Match_Name",
+      "Text": "类似"
+    },
+    {
+      "Key": "ANIM_Retarget_Match_Mirror",
+      "Text": "镜像"
+    },
+    {
+      "Key": "ANIM_Retarget_Match_Manual",
+      "Text": "手"
+    },
+    {
+      "Key": "ANIM_Retarget_Settings",
+      "Text": "设置"
+    },
+    {
+      "Key": "ANIM_Retarget_Settings_TT",
+      "Text": "源动作幅度的缩放比例，以及新片段写入时所基于的打开角色片段。"
+    },
+    {
+      "Key": "ANIM_Retarget_Auto_Scale",
+      "Text": "自动缩放({0})"
+    },
+    {
+      "Key": "ANIM_Retarget_Auto_Scale_TT",
+      "Text": "源角色的动作（骨盆的晃动、根部运动）会根据开放角色的大小相对于源角色进行缩放，测量位置在髋部。骨骼则保持开放角色自身的长度不变。"
+    },
+    {
+      "Key": "ANIM_Retarget_Scale",
+      "Text": "缩放"
+    },
+    {
+      "Key": "ANIM_Retarget_Root_Motion",
+      "Text": "根运动"
+    },
+    {
+      "Key": "ANIM_Retarget_Root_Motion_TT",
+      "Text": "继承源的根运动（缩放后）。关闭：片段没有根运动。"
+    },
+    {
+      "Key": "ANIM_Retarget_Template",
+      "Text": "模板"
+    },
+    {
+      "Key": "ANIM_Retarget_Template_TT",
+      "Text": "通过开放角色的片段来编写一个新的片段：它动画化该片段所动画化的骨骼，并进入其状态。对于其他类别的ID，使用该类别的第一个片段。替换一个片段的片段保留该片段自身的状态。"
+    },
+    {
+      "Key": "ANIM_Retarget_Template_Into_Selected_TT",
+      "Text": "在重新定位到选定的片段时未使用：该片段保留其动画的骨骼。下面的行是关于选定的片段的。"
+    },
+    {
+      "Key": "ANIM_Retarget_Template_Info",
+      "Text": "为 {1} 根骨骼中的 {0} 根设置动画"
+    },
+    {
+      "Key": "ANIM_Retarget_Template_Untracked",
+      "Text": "{0} 匹配到的骨骼未被模板动画化，保持静止状态"
+    },
+    {
+      "Key": "ANIM_Retarget_Clips",
+      "Text": "片段"
+    },
+    {
+      "Key": "ANIM_Retarget_Clips_TT",
+      "Text": "这些源剪辑用于重新定位，每个都在开放角色中拥有自己的ID。DS1、DS1R和DES名称（a01_3000）变为a001_003000。"
+    },
+    {
+      "Key": "ANIM_Retarget_Pick_Shown",
+      "Text": "选择所示项（{0}）"
+    },
+    {
+      "Key": "ANIM_Retarget_Pick_None",
+      "Text": "选择无"
+    },
+    {
+      "Key": "ANIM_Retarget_Clip_Exists",
+      "Text": "存在"
+    },
+    {
+      "Key": "ANIM_Retarget_Into",
+      "Text": "进入："
+    },
+    {
+      "Key": "ANIM_Retarget_Into_Selected",
+      "Text": "所选片段（{0}）"
+    },
+    {
+      "Key": "ANIM_Retarget_Into_Selected_None",
+      "Text": "选定的片段"
+    },
+    {
+      "Key": "ANIM_Retarget_Into_Source_Id",
+      "Text": "每个源剪辑的ID"
+    },
+    {
+      "Key": "ANIM_Retarget_Into_TT",
+      "Text": "选定的片段：被选中的源片段会替换“片段”列表中选定的片段，该片段保持其ID和动画的骨骼。每个源片段的ID：每个被选中的片段都会获得自己的ID，用于移植动作设置；在ID存在的情况下会发生什么将在下方选择。"
+    },
+    {
+      "Key": "ANIM_Retarget_Into_Select_Clip",
+      "Text": "在片段列表中选择要替换的片段。"
+    },
+    {
+      "Key": "ANIM_Retarget_Into_Pick_One",
+      "Text": "选择一个源片段来重新定位到选定的片段（{0}已选择）。"
+    },
+    {
+      "Key": "ANIM_Retarget_Run_Into",
+      "Text": "重新定位到 {0}"
+    },
+    {
+      "Key": "ANIM_Retarget_Existing",
+      "Text": "当ID存在时："
+    },
+    {
+      "Key": "ANIM_Retarget_Existing_Replace",
+      "Text": "替换"
+    },
+    {
+      "Key": "ANIM_Retarget_Existing_Skip",
+      "Text": "跳过"
+    },
+    {
+      "Key": "ANIM_Retarget_Existing_Next_Free",
+      "Text": "下一个空闲ID"
+    },
+    {
+      "Key": "ANIM_Retarget_Existing_TT",
+      "Text": "针对每个源剪辑的ID。替换：开放角色的剪辑采用重新定位的运动。跳过：保持不变。下一个空闲ID：该剪辑被归入其类别的下一个未使用ID下。"
+    },
+    {
+      "Key": "ANIM_Retarget_Run",
+      "Text": "重新定位 {0} 片段"
+    },
+    {
+      "Key": "ANIM_Retarget_Run_TT",
+      "Text": "将所选片段重定向到打开的角色，作为单个撤销步骤。像其他编辑一样保存和导出。新 ID 仍需要 Time Act 条目（“片段”工具）。"
+    },
+    {
+      "Key": "ANIM_Retarget_Running",
+      "Text": "重新定位 {0} 的 {1}..."
+    },
+    {
+      "Key": "ANIM_Retarget_Passed",
+      "Text": "重新定位过程中通过了 {0} 个片段（没有ID，被跳过，没有空闲ID或没有模板）：{1}"
+    },
+    {
+      "Key": "ANIM_Retarget_Unreadable",
+      "Text": "该片段无法解码"
+    },
+    {
+      "Key": "ANIM_Retarget_Additive",
+      "Text": "无法重定向叠加片段"
+    },
+    {
+      "Key": "ANIM_Retarget_Failed",
+      "Text": "重新定位失败：{0}"
+    },
+    {
+      "Key": "ANIM_Retarget_Character_Changed",
+      "Text": "在重新定位时打开了另一个角色，因此剪辑未被添加。"
+    },
+    {
+      "Key": "ANIM_Retarget_Done",
+      "Text": "将{2}中的{0}片段重新定位到{3}（{1}失败）。"
+    },
+    {
+      "Key": "ANIM_Retarget_Preset_Read_Failed",
+      "Text": "无法读取重定向骨骼映射 {0}；将从空映射开始。"
+    },
+    {
+      "Key": "ANIM_Retarget_Preset_Write_Failed",
+      "Text": "重定位骨骼地图 {0} 无法写入。"
+    },
+    {
+      "Key": "ANIM_Retarget_Master_Offset",
+      "Text": "主偏移（X、Y向上、Z）"
+    },
+    {
+      "Key": "ANIM_Retarget_Master_Offset_TT",
+      "Text": "每帧移动Master，以及整个姿势，以米为单位。对于某个源版本，如果Master的设定高于或低于这个骨架的适应性（脚是浮在地面还是陷入地面）：调整Y值，重新定位，然后撤销尝试另一个值。保留这对角色的设定。"
+    },
+    {
+      "Key": "ANIM_Retarget_Level_First",
+      "Text": "将每个片段的第一帧调平"
+    },
+    {
+      "Key": "ANIM_Retarget_Level_First_TT",
+      "Text": "每帧时，还会将Master向上或向下移动，使其在第一帧时处于该骨架的静止高度，然后保持这一位移在整个帧期间不变。偏移量会叠加在原有位移上。对于从空中开始的帧，则取消此偏移。"
+    },
+    {
+      "Key": "ANIM_Retarget_Master_Reset",
+      "Text": "重置偏移量"
+    },
+    {
+      "Key": "ANIM_Retarget_Master_Bones",
+      "Text": "偏移量移动了{0}"
+    },
+    {
+      "Key": "ANIM_Retarget_Master_None",
+      "Text": "模板未为任何可供偏移移动的骨骼设置动画"
+    },
+    {
+      "Key": "ANIM_Ik_Header",
+      "Text": "IK"
+    },
+    {
+      "Key": "ANIM_Ik_Header_TT",
+      "Text": "移动手或脚，让手臂或腿跟随：骨骼、其父骨骼及其父骨骼的父骨骼一起转动，肘部或膝盖按照当前弯曲的方式弯曲。"
+    },
+    {
+      "Key": "ANIM_Ik_No_Chain",
+      "Text": "{0} 没有结束一个肢体：IK需要它，它的父节点及其父节点的父节点需要通过剪辑进行动画处理，并且它们的长度需要保持一致。请选择手或脚。"
+    },
+    {
+      "Key": "ANIM_Ik_Chain",
+      "Text": "{0} > {1} > {2}"
+    },
+    {
+      "Key": "ANIM_Ik_Reach",
+      "Text": "使用IK技术实现到达"
+    },
+    {
+      "Key": "ANIM_Ik_Reach_TT",
+      "Text": "移动该骨骼会锁定整个肢体在某一帧，因此骨骼的位置就是小工具的位置，而不是移动骨骼脱离其父骨骼。每次拖动只能撤销一次。其他选定的骨骼不会被此功能锁定。"
+    },
+    {
+      "Key": "ANIM_Ik_Reach_Move_Only",
+      "Text": "（仅移动拖拽）"
+    },
+    {
+      "Key": "ANIM_Ik_Keep_End",
+      "Text": "保持 {0} 的当前旋转"
+    },
+    {
+      "Key": "ANIM_Ik_Keep_End_TT",
+      "Text": "手或脚保持其在模型中的转动状态，因此脚保持平躺，而腿弯曲。关闭：它随肢体转动。"
+    },
+    {
+      "Key": "ANIM_Ik_Plant",
+      "Text": "在世界上保持静止"
+    },
+    {
+      "Key": "ANIM_Ik_Plant_From",
+      "Text": "从"
+    },
+    {
+      "Key": "ANIM_Ik_Plant_To",
+      "Text": "到"
+    },
+    {
+      "Key": "ANIM_Ik_Here",
+      "Text": "这里"
+    },
+    {
+      "Key": "ANIM_Ik_Plant_Blend",
+      "Text": "混合"
+    },
+    {
+      "Key": "ANIM_Ik_Plant_Blend_TT",
+      "Text": "从开始到结束过程中，肢体进入和离开植物的帧数。"
+    },
+    {
+      "Key": "ANIM_Ik_Plant_Keep_Turn",
+      "Text": "同时保持其旋转"
+    },
+    {
+      "Key": "ANIM_Ik_Plant_Keep_Turn_TT",
+      "Text": "骨头也保留了它在From帧上的转动（一个固定的脚不会旋转）。"
+    },
+    {
+      "Key": "ANIM_Ik_Plant_Button",
+      "Text": "种植 {0}（帧数 {1} 到 {2}）"
+    },
+    {
+      "Key": "ANIM_Ik_Plant_TT",
+      "Text": "在从帧中保持骨骼在世界上所处的位置，随着游戏移动角色，通过到帧，适用于站立时滑动的脚部。肢体在每一帧都被处理并写入剪辑中的相应键位，因此键位保持不变。如果帧无法触及肢体，则将其拉伸朝向该位置。"
+    },
+    {
+      "Key": "ANIM_Action_Reach_Bone",
+      "Text": "在第 {1} 帧使用 IK 使 {0} 到达目标"
+    },
+    {
+      "Key": "ANIM_Action_Plant",
+      "Text": "在帧数{1}到{2}之间种植{0}"
+    },
+    {
+      "Key": "ANIM_Action_Retarget",
+      "Text": "将{0}片段从{1}重新定位"
+    },
+    {
+      "Key": "ANIM_Tool_Character_Preview",
+      "Text": "角色预览"
+    },
+    {
+      "Key": "ANIM_Clips_Group_By_Category",
+      "Text": "按类别分组"
+    },
+    {
+      "Key": "ANIM_Clips_Group_By_Category_TT",
+      "Text": "按类别列出片段，每个类别下有一个标题（a000、a010 等）。点击标题以打开或关闭它。"
+    },
+    {
+      "Key": "ANIM_Clips_Expand_All",
+      "Text": "打开所有分类"
+    },
+    {
+      "Key": "ANIM_Clips_Collapse_All",
+      "Text": "关闭所有分类"
+    },
+    {
+      "Key": "ANIM_Bones_Show_All",
+      "Text": "显示所有骨骼"
+    },
+    {
+      "Key": "ANIM_Bones_Hide_All",
+      "Text": "隐藏全部骨骼"
+    },
+    {
+      "Key": "ANIM_Search_Clear_TT",
+      "Text": "清除搜索。"
+    },
+    {
+      "Key": "ANIM_Characters_Go_To_Open",
+      "Text": "进入开放模型"
+    },
+    {
+      "Key": "ANIM_Characters_Go_To_Open_TT",
+      "Text": "滚动列表到打开的模型，切换到其标签页。如果模型隐藏了，则清除搜索。"
+    },
+    {
+      "Key": "ANIM_Clips_List_Menu",
+      "Text": "片段列表"
+    },
+    {
+      "Key": "ANIM_Timeline_Loop_TT",
+      "Text": "在视口中反复播放片段，而不是在结尾处停止。"
+    },
+    {
+      "Key": "ANIM_Timeline_Playback_Menu",
+      "Text": "播放"
+    },
+    {
+      "Key": "ANIM_Timeline_Display_Menu",
+      "Text": "显示"
+    },
+    {
+      "Key": "ANIM_Timeline_Reset_Speed",
+      "Text": "重置速度"
+    },
+    {
+      "Key": "ANIM_Timeline_Reset_Speed_TT",
+      "Text": "再次以正常速度播放片段。"
+    },
+    {
+      "Key": "ANIM_Viewport_Display_Menu",
+      "Text": "显示"
+    },
+    {
+      "Key": "ANIM_Viewport_Mesh_Toggle_TT",
+      "Text": "显示或隐藏角色的网格。再次显示会恢复其透明度（显示 → 网格 → 网格透明度）。"
+    },
+    {
+      "Key": "ANIM_Viewport_Show_Skeleton_TT",
+      "Text": "在网格上绘制角色的骨架。关节、骨骼轨迹、洋葱皮和对比功能将一同显示。"
+    },
+    {
+      "Key": "ANIM_Viewport_Show_Joints_TT",
+      "Text": "在骨架的每个关节处绘制一个球体。点击关节会选中其骨骼。"
+    },
+    {
+      "Key": "ANIM_Playback_Frame_Character_TT",
+      "Text": "移动摄像机，使整个角色都能被看到。"
+    },
+    {
+      "Key": "ANIM_Tool_Convert",
+      "Text": "转换"
+    },
+    {
+      "Key": "ANIM_Convert_Hint",
+      "Text": "打开一个角色以将其片段转换为另一个游戏使用。"
+    },
+    {
+      "Key": "ANIM_Convert_Target",
+      "Text": "目标"
+    },
+    {
+      "Key": "ANIM_Convert_Target_TT",
+      "Text": "转换片段的目标为：原版游戏（通过 Steam 找到的自身文件或存储项目的游戏文件夹），或另一个存储的项目。仅列出 Smithbox 能够写入动画文件的游戏。目标仅用于读取：转换后的片段被写入到下方的文件夹中。"
+    },
+    {
+      "Key": "ANIM_Convert_Pick_Target",
+      "Text": "选择游戏或项目"
+    },
+    {
+      "Key": "ANIM_Convert_No_Projects",
+      "Text": "没有其他存储的项目。"
+    },
+    {
+      "Key": "ANIM_Convert_Character_TT",
+      "Text": "为目标游戏的角色制作片段。它们采用该角色的骨架和文件布局。当目标角色存在时，系统会自动为您选择具有相同ID的角色。"
+    },
+    {
+      "Key": "ANIM_Convert_Target_Info",
+      "Text": "{0}，设置{1}：{2}个骨骼，{3}个片段，{4}个文件"
+    },
+    {
+      "Key": "ANIM_Convert_Map_TT",
+      "Text": "目标角色的每个骨骼都遵循开放角色的哪些骨骼。骨骼按名称匹配（空格、下划线以及L_ / _L相同书写），并且会自动匹配骨骼的另一侧。没有匹配的骨骼保留其引用姿势。点击行即可选择开放角色的骨骼。这些匹配结果将保留用于这对角色。"
+    },
+    {
+      "Key": "ANIM_Convert_Settings_TT",
+      "Text": "目标角色的移动幅度有多大，以及文件是通过其哪些片段写入的。"
+    },
+    {
+      "Key": "ANIM_Convert_Auto_Scale_TT",
+      "Text": "动作（骨盆的晃动、根运动）按照目标角色的大小相对于开放角色进行缩放，测量位置在髋部。骨骼保持目标角色自身的长度不变。"
+    },
+    {
+      "Key": "ANIM_Convert_Master_Offset_TT",
+      "Text": "移动主人，因此整个姿势，每帧增加这么多，以米为单位。目标需保持主人比开放角色更高或更低（脚浮在地面上或陷入地面）。为这对角色保留。"
+    },
+    {
+      "Key": "ANIM_Convert_Template_TT",
+      "Text": "每个文件都是通过目标角色的剪辑来编写的，因此它会动画化剪辑所动画化的骨骼，并拥有其文件布局。当目标角色有相同ID的剪辑时，就会使用该剪辑；否则，当属于同一类别时，就会使用此模板；否则，就会使用该类别的目标角色的首帧剪辑。"
+    },
+    {
+      "Key": "ANIM_Convert_Template_Unreadable",
+      "Text": "模板无法读取。请选择其他模板。"
+    },
+    {
+      "Key": "ANIM_Convert_Template_Unreadable_Named",
+      "Text": "其模板 {0} 无法读取"
+    },
+    {
+      "Key": "ANIM_Convert_Format",
+      "Text": "格式"
+    },
+    {
+      "Key": "ANIM_Convert_Format_Auto",
+      "Text": "自动"
+    },
+    {
+      "Key": "ANIM_Convert_Format_Spline",
+      "Text": "样条曲线"
+    },
+    {
+      "Key": "ANIM_Convert_Format_Interleaved",
+      "Text": "交错式"
+    },
+    {
+      "Key": "ANIM_Convert_Format_TT",
+      "Text": "自动模式：当压缩样条曲线时，保持片段在容差范围内，否则每个帧保持原样（交错存储）。样条曲线文件很小，就像游戏自带的文件一样。交错存储文件虽然精确，但体积要大得多。"
+    },
+    {
+      "Key": "ANIM_Convert_Format_Spline_Only",
+      "Text": "{0} 个文件仅包含样条曲线片段。"
+    },
+    {
+      "Key": "ANIM_Convert_Format_Interleaved_Only",
+      "Text": "{0} 个文件仅包含交错片段（比游戏本身的片段要大得多）。"
+    },
+    {
+      "Key": "ANIM_Convert_Clips_TT",
+      "Text": "当前正在播放的开放角色的可转换片段（未保存的编辑包括在内，标记为*）。每个片段都显示其在目标游戏中获得的名称。（存在）表示目标角色具有该ID的片段，文件将通过该片段进行写入。"
+    },
+    {
+      "Key": "ANIM_Convert_Pick_Selected",
+      "Text": "选择已选中的"
+    },
+    {
+      "Key": "ANIM_Convert_Clip_As",
+      "Text": "作为 {0}"
+    },
+    {
+      "Key": "ANIM_Convert_Clip_As_Exists",
+      "Text": "作为 {0}（存在）"
+    },
+    {
+      "Key": "ANIM_Convert_Clip_No_Id",
+      "Text": "目标游戏中没有ID"
+    },
+    {
+      "Key": "ANIM_Convert_Output",
+      "Text": "输出"
+    },
+    {
+      "Key": "ANIM_Convert_Output_TT",
+      "Text": "文件写入的文件夹，每个片段一个文件，名称与目标游戏名称相同。相同名称的文件将被替换。清除默认文件夹字段，在本项目的 .smithbox 文件夹中。"
+    },
+    {
+      "Key": "ANIM_Convert_Browse",
+      "Text": "浏览"
+    },
+    {
+      "Key": "ANIM_Convert_Browse_Title",
+      "Text": "转换后的片段文件夹"
+    },
+    {
+      "Key": "ANIM_Convert_Default_Folder",
+      "Text": "默认文件夹"
+    },
+    {
+      "Key": "ANIM_Convert_Open_Folder",
+      "Text": "打开文件夹"
+    },
+    {
+      "Key": "ANIM_Convert_Run",
+      "Text": "将 {0} 个片段转换为 {1} 个"
+    },
+    {
+      "Key": "ANIM_Convert_Run_TT",
+      "Text": "将选中的片段写入目标游戏的动画文件。此项目或目标中的内容保持不变。要使用它们，请将文件添加到目标角色的未知位置。新ID也需要在此处添加时间动作条目。"
+    },
+    {
+      "Key": "ANIM_Convert_Running",
+      "Text": "正在转换 {0} 的 {1}..."
+    },
+    {
+      "Key": "ANIM_Convert_Passed",
+      "Text": "转换传递的 {0} 个片段（目标游戏中没有 ID，或无法阅读）：{1}"
+    },
+    {
+      "Key": "ANIM_Convert_Additive",
+      "Text": "附加片段无法转换"
+    },
+    {
+      "Key": "ANIM_Convert_Over_Tolerance",
+      "Text": "{0} 个转换后的片段超出了样条曲线容差（目标游戏无法以其他方式容纳它们）：{1}"
+    },
+    {
+      "Key": "ANIM_Convert_Failed",
+      "Text": "转换失败：{0}"
+    },
+    {
+      "Key": "ANIM_Convert_Done",
+      "Text": "将 {0} 个片段转换为 {2} {3}（{1} 个失败），写入到 {4}。"
+    }
+  ]
+}

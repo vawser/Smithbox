@@ -1,0 +1,93 @@
+{
+  "Param": "CS_VOLUMETRIC_EFFECT_QUALITY_DETAIL",
+  "Type": "CS_VOLUMETRIC_EFFECT_QUALITY_DETAIL",
+  "Name": "CS_VOLUMETRIC_EFFECT_QUALITY_DETAIL",
+  "Description": "体积雾效果设置适用于体积质量选项的每个等级。数据来自系统参数，而非regulation.bin文件。文件中的前5行分别是关闭、低、中等、高和最高等级；行编号被忽略，后续行不会被读取。如果参数版本不是2，则整个参数将被忽略。",
+  "Fields": [
+    {
+      "Field": "fogEnabled",
+      "Name": "启用体积雾效。",
+      "Description": "为这个关卡开启体积雾效果。原版：仅在“关闭”行开启。"
+    },
+    {
+      "Field": "fogShadowEnabled",
+      "Name": "雾影已启用。",
+      "Description": "游戏中似乎未使用。原版：仅在外置行中关闭。"
+    },
+    {
+      "Field": "dmy",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "fogShadowSampleCountBias",
+      "Name": "雾影样本偏移",
+      "Description": "已添加到雾影样本计数中；结果被限制在1–32之间。原版：-2至中等，0为高，2为最高。"
+    },
+    {
+      "Field": "fogLocalLightDistScale",
+      "Name": "雾本地光照距离缩放比例",
+      "Description": "局部灯光照亮雾气的距离倍数；0表示局部灯光不进入雾气范围。原版：0 关闭，1 其他。"
+    },
+    {
+      "Field": "fogVolueSizeScaler",
+      "Name": "雾格尺寸倍增因子",
+      "Description": "雾网格的宽度和高度 = 基础大小 × 乘数 ÷ 除数，至少为16。原版：低5/8，中3/4，高1/1，最高3/2。"
+    },
+    {
+      "Field": "fogVolueSizeDivider",
+      "Name": "雾网格大小分割器",
+      "Description": "将雾网格宽度和高度进行分割（参见雾网格尺寸乘数）。"
+    },
+    {
+      "Field": "fogVolumeDepthScaler",
+      "Name": "雾深度切片乘数",
+      "Description": "雾层切片数量 = 基础数量 × 乘数 ÷ 除数，至少4。原版：低档2/3，中档5/6，高档1/1，最高档3/2。"
+    },
+    {
+      "Field": "fogVolumeDepthDivider",
+      "Name": "雾深切片分割器",
+      "Description": "将雾深度切片数量进行划分（参见雾深度切片乘数）。"
+    },
+    {
+      "Field": "fogVolumeEnabled",
+      "Name": "已启用雾体积设置。",
+      "Description": "允许放置在地图中的雾气体积，当场景允许时。原版：仅在“关闭”行上关闭。"
+    },
+    {
+      "Field": "fogVolumeUpScaleType",
+      "Name": "雾气放大类型",
+      "Description": "升级放置雾量的方法。2选择替代方法；0和1表现相同。原版：2关闭，1从低到高，0最大。"
+    },
+    {
+      "Field": "fogVolumeEdgeCorrectionLevel",
+      "Name": "边缘校正级别",
+      "Description": "使用双边放大功能的边缘重绘级别：0关闭，1半分辨率边缘，2半分辨率和全分辨率边缘但参数减少，3半分辨率和全分辨率边缘。原版：0关闭和低级别，2中等，3高和最高级别。"
+    },
+    {
+      "Field": "fogVolumeRayMarcingSampleCountOffset",
+      "Name": "额外的射线March样本数。",
+      "Description": "只有零与非零有区别：任何非零值都会开启额外的光线遍历采样。原版：最大值为32，其他情况为0。"
+    },
+    {
+      "Field": "fogVolumeShadowEnabled",
+      "Name": "雾气强度 阴影启用",
+      "Description": "允许在放置的雾体积中应用阴影和密度着色。原版：仅在“关闭”行上的“关闭”选项。"
+    },
+    {
+      "Field": "fogVolumeForceShadowing",
+      "Name": "强制雾气体积阴影",
+      "Description": "开启时：当允许使用雾量阴影时，无论雾量本身的设置如何，阴影始终会被投射到雾体积中。原版：每行都关闭。"
+    },
+    {
+      "Field": "fogVolumeResolution",
+      "Name": "雾气浓度分辨率",
+      "Description": "雾气体积放大分辨率步长，0–2。原版：2，最大时为1。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

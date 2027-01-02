@@ -1,0 +1,1984 @@
+{
+  "Entries": [
+    {
+      "Key": "ESD_Editor_Stub",
+      "Text": "ESD 编辑器"
+    },
+    {
+      "Key": "ESD_Window_Files",
+      "Text": "文件"
+    },
+    {
+      "Key": "ESD_Window_Machines",
+      "Text": "机器"
+    },
+    {
+      "Key": "ESD_Window_States",
+      "Text": "状态"
+    },
+    {
+      "Key": "ESD_Window_Properties",
+      "Text": "属性"
+    },
+    {
+      "Key": "ESD_Menubar_Save_TT",
+      "Text": "将包含未保存更改的{0} ESD文件写入项目。活页夹保留其其他条目及其压缩状态。"
+    },
+    {
+      "Key": "ESD_Data_Failed_Load_Catalogue",
+      "Text": "ESD 编辑器：加载目录 {0} 失败。命令和函数将显示为原始 ID。"
+    },
+    {
+      "Key": "ESD_Data_Setup_Primary_Bank_PASS",
+      "Text": "ESD编辑器：找到{0}个ESD文件。"
+    },
+    {
+      "Key": "ESD_Data_Setup_Primary_Bank_FAIL",
+      "Text": "ESD编辑器：未能列出ESD文件。"
+    },
+    {
+      "Key": "ESD_Data_Log_Failed_to_Find_File",
+      "Text": "ESD编辑器：找不到{0}。"
+    },
+    {
+      "Key": "ESD_Data_Log_Failed_to_Read_File",
+      "Text": "ESD 编辑器：无法读取 {0}。"
+    },
+    {
+      "Key": "ESD_Data_Log_Failed_to_Read_Entry",
+      "Text": "ESD编辑器：无法读取{1}中的{0}。"
+    },
+    {
+      "Key": "ESD_Data_Log_Failed_to_Read_Edd",
+      "Text": "ESD编辑器：无法读取{0}中的名称。ESD仍然显示。"
+    },
+    {
+      "Key": "ESD_Data_Log_Failed_to_Write_File",
+      "Text": "ESD编辑器：无法写入{0}。"
+    },
+    {
+      "Key": "ESD_Data_Log_Entry_Missing",
+      "Text": "ESD 编辑器：{0} 已不在 {1} 中，因此未保存文件。"
+    },
+    {
+      "Key": "ESD_File_Duplicate",
+      "Text": "重复的ESD"
+    },
+    {
+      "Key": "ESD_File_Duplicate_TT",
+      "Text": "将此ESD复制到同一文件夹中，使用新名称。它将被保存在游戏布局中的文件夹中（条目按名称排序）。撤销操作将删除它。"
+    },
+    {
+      "Key": "ESD_File_Duplicate_Header",
+      "Text": "将 {0} 复制到 {1} 中："
+    },
+    {
+      "Key": "ESD_File_Duplicate_Talk_Hint",
+      "Text": "对话 ESD 通过 ID（t<talk ID>）查找。要使用副本，请将 NPC 的对话 ID（NpcParam 或 MSB 部件）指向新 ID。"
+    },
+    {
+      "Key": "ESD_File_Delete",
+      "Text": "删除ESD"
+    },
+    {
+      "Key": "ESD_File_Delete_TT",
+      "Text": "在保存时从绑定器中移除此ESD。撤销操作会将其恢复。"
+    },
+    {
+      "Key": "ESD_File_Delete_Last_Refused",
+      "Text": "这是该绑定器的最后一个ESD，而一个绑定器至少需要一个。"
+    },
+    {
+      "Key": "ESD_File_Not_Binder_Entry",
+      "Text": "此处只能复制或删除绑定文件（.talkesdbnd、.chresdbnd、.menuesdbnd）内的 ESD。"
+    },
+    {
+      "Key": "ESD_File_Name_Invalid",
+      "Text": "仅使用字母、数字和_。"
+    },
+    {
+      "Key": "ESD_File_Name_Talk",
+      "Text": "通话ESD的名称以t开头，后跟通话ID（例如t100010000）。"
+    },
+    {
+      "Key": "ESD_File_Name_Taken",
+      "Text": "{0} 已经包含在这个绑定器中。"
+    },
+    {
+      "Key": "ESD_File_Name_Elsewhere",
+      "Text": "{0} 也存在于 {1} 中。游戏可能加载其中任意一个。"
+    },
+    {
+      "Key": "ESD_File_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "ESD_File_Create",
+      "Text": "创建"
+    },
+    {
+      "Key": "ESD_File_Duplicate_Button",
+      "Text": "复制"
+    },
+    {
+      "Key": "ESD_File_Rename",
+      "Text": "重新命名ESD"
+    },
+    {
+      "Key": "ESD_File_Rename_TT",
+      "Text": "在文件夹中重命名这个ESD。它已被保存为新的条目名称，内部名称也已更新。你可以撤销此操作。"
+    },
+    {
+      "Key": "ESD_File_Rename_Header",
+      "Text": "将 {0} 在 {1} 中重命名为："
+    },
+    {
+      "Key": "ESD_File_New_Esd",
+      "Text": "新建 ESD"
+    },
+    {
+      "Key": "ESD_File_New_Esd_TT",
+      "Text": "在这个绑定器中添加一个空白的ESD，格式与其他ESD相同：机器1从状态0变为状态1并在那里停止。你可以撤销此操作。"
+    },
+    {
+      "Key": "ESD_File_New_Esd_Header",
+      "Text": "{0}中的新ESD："
+    },
+    {
+      "Key": "ESD_File_Duplicate_Binder",
+      "Text": "重复的绑定器"
+    },
+    {
+      "Key": "ESD_File_Duplicate_Binder_TT",
+      "Text": "以新名称在同一文件夹中复制整个绑定文件及其所有 ESD。保存时写入项目，在此之前可撤销。"
+    },
+    {
+      "Key": "ESD_File_Duplicate_Binder_Hint",
+      "Text": "一个谈话文件夹以其地图命名（mAA_BB_CC_DD），游戏会为该地图加载它。复制的ESD文件保留其原名；如果两张地图同时加载，请重新命名它们。"
+    },
+    {
+      "Key": "ESD_File_Duplicate_Loose",
+      "Text": "重复的ESD文件"
+    },
+    {
+      "Key": "ESD_File_Duplicate_Loose_TT",
+      "Text": "将此ESD文件以新名称复制到同一文件夹下，并保持相同的压缩格式。在保存时会将其写入项目中，你可以一直撤销操作直到那时。"
+    },
+    {
+      "Key": "ESD_File_Duplicate_Container_Header",
+      "Text": "将 {0} 复制为："
+    },
+    {
+      "Key": "ESD_File_New_Binder",
+      "Text": "这样的新绑定器"
+    },
+    {
+      "Key": "ESD_File_New_Binder_TT",
+      "Text": "创建一个包含此标题和条目布局的活页夹，里面放置一个空白的ESD文件。在保存时将其写入项目中，你可以直到那时才撤销它。"
+    },
+    {
+      "Key": "ESD_File_New_Binder_Header",
+      "Text": "新的活页夹如{0}，名称："
+    },
+    {
+      "Key": "ESD_File_New_Binder_First",
+      "Text": "其第一个 ESD："
+    },
+    {
+      "Key": "ESD_File_Binder_Name_Map",
+      "Text": "通话文件夹的名称来源于它们的地图：mAA_BB_CC_DD（例如m10_00_00_00）。"
+    },
+    {
+      "Key": "ESD_File_Delete_Binder",
+      "Text": "删除绑定器"
+    },
+    {
+      "Key": "ESD_File_Delete_Loose",
+      "Text": "删除ESD文件"
+    },
+    {
+      "Key": "ESD_File_Delete_New_TT",
+      "Text": "尚未保存，因此只会移除。此操作可撤销。"
+    },
+    {
+      "Key": "ESD_File_Delete_Project_TT",
+      "Text": "只有该项目拥有此文件。它现在会从列表中移除，保存后会被移动到项目的.backup文件夹中。你可以撤销此操作，直到保存为止。"
+    },
+    {
+      "Key": "ESD_File_Delete_Revert_TT",
+      "Text": "游戏也会附带此文件。在保存时，项目的副本会被移动到项目的.backup文件夹中，然后游戏版本会被再次使用。你可以撤销此操作，直到你保存为止。"
+    },
+    {
+      "Key": "ESD_File_Delete_Vanilla_Refused",
+      "Text": "只有游戏拥有此文件。项目没有可删除的副本，但游戏仍会加载它。"
+    },
+    {
+      "Key": "ESD_File_Already_Reverting",
+      "Text": "已删除：保存时项目副本会移到备份文件夹。"
+    },
+    {
+      "Key": "ESD_File_Not_Loaded",
+      "Text": "文件无法读取。"
+    },
+    {
+      "Key": "ESD_FileList_New_TT",
+      "Text": "新：在保存时写入项目中。"
+    },
+    {
+      "Key": "ESD_FileList_Reverting_TT",
+      "Text": "已删除：保存时，项目的副本会移动到.backup文件夹，然后游戏版本会再次被使用。可以撤销操作以保留它。"
+    },
+    {
+      "Key": "ESD_Data_Log_Moved_To_Backup",
+      "Text": "ESD 编辑器：已将 {0} 移到项目备份（{1}）。"
+    },
+    {
+      "Key": "ESD_Data_Log_Move_To_Backup_Failed",
+      "Text": "ESD编辑器：无法将{0}移动到项目的备份文件夹中。"
+    },
+    {
+      "Key": "ESD_Data_Log_Binder_Rebuild_Failed",
+      "Text": "ESD编辑器：{1} 未保存：{0}。"
+    },
+    {
+      "Key": "ESD_FileList_Header",
+      "Text": "文件"
+    },
+    {
+      "Key": "ESD_FileList_Header_TT",
+      "Text": "该项目的ESD文件，按它们所编写的脚本进行分组。打开一个文件夹查看其ESD文件。"
+    },
+    {
+      "Key": "ESD_FileList_No_Files",
+      "Text": "未找到 ESD 文件。"
+    },
+    {
+      "Key": "ESD_FileList_Binder_Empty",
+      "Text": "此文件夹中没有ESD文件。"
+    },
+    {
+      "Key": "ESD_FileList_Esd_Count",
+      "Text": "{0} 个ESD"
+    },
+    {
+      "Key": "ESD_FileList_Machine_Count",
+      "Text": "{0} 台机器"
+    },
+    {
+      "Key": "ESD_FileList_In_Project_TT",
+      "Text": "该项目拥有自己的一份该文件副本。"
+    },
+    {
+      "Key": "ESD_Kind_Talk",
+      "Text": "对话"
+    },
+    {
+      "Key": "ESD_Kind_Talk_TT",
+      "Text": "NPC对话、商店以及NPC和补给点的菜单。每个对话ID只能使用一次ESD。"
+    },
+    {
+      "Key": "ESD_Kind_Chr",
+      "Text": "角色"
+    },
+    {
+      "Key": "ESD_Kind_Chr_TT",
+      "Text": "角色状态机（c0000、enemyCommon、chresdbnd）。仅为 DS1 和 DS1R 记录了名称；其大多数参数没有类型。"
+    },
+    {
+      "Key": "ESD_Kind_Menu",
+      "Text": "菜单"
+    },
+    {
+      "Key": "ESD_Kind_Menu_TT",
+      "Text": "菜单脚本（menuesdbnd）。这些没有记录名称，因此命令和函数显示为原始ID。"
+    },
+    {
+      "Key": "ESD_Kind_Event",
+      "Text": "事件"
+    },
+    {
+      "Key": "ESD_Kind_Event_TT",
+      "Text": "DS2活动脚本（/ezstate/event_*）。名称来自目录；大多数参数未输入。"
+    },
+    {
+      "Key": "ESD_Kind_AI",
+      "Text": "AI"
+    },
+    {
+      "Key": "ESD_Kind_AI_TT",
+      "Text": "DS2 敌人 AI 脚本（/ezstate/ai*）。名称来自目录；大多数参数没有类型。"
+    },
+    {
+      "Key": "ESD_Kind_Other",
+      "Text": "其他"
+    },
+    {
+      "Key": "ESD_Kind_Other_TT",
+      "Text": "未知类型的ESD文件。"
+    },
+    {
+      "Key": "ESD_MachineList_Header",
+      "Text": "机器"
+    },
+    {
+      "Key": "ESD_MachineList_Header_TT",
+      "Text": "ESD的状态机：首先是进入机，然后是子机（x0, x1...），其他机器通过调用开始运行。"
+    },
+    {
+      "Key": "ESD_MachineList_No_File",
+      "Text": "选择一个文件。"
+    },
+    {
+      "Key": "ESD_MachineList_Pick_Esd",
+      "Text": "打开活页夹并选择其中一个ESD。"
+    },
+    {
+      "Key": "ESD_MachineList_Not_Loaded",
+      "Text": "这个ESD无法读取。"
+    },
+    {
+      "Key": "ESD_MachineList_Info",
+      "Text": "{0} 状态"
+    },
+    {
+      "Key": "ESD_MachineList_Info_Called",
+      "Text": "{0} 个状态，被调用 {1} 次"
+    },
+    {
+      "Key": "ESD_MachineList_Info_Called_Only",
+      "Text": "称为{0}x"
+    },
+    {
+      "Key": "ESD_MachineList_Entry_TT",
+      "Text": "机器 {0} ({1})：一种记录设备。"
+    },
+    {
+      "Key": "ESD_MachineList_Sub_TT",
+      "Text": "状态机 {0}（{1}）：子状态机，由此文件中的调用块启动。"
+    },
+    {
+      "Key": "ESD_Section_Entry",
+      "Text": "进入时"
+    },
+    {
+      "Key": "ESD_Section_While",
+      "Text": "while"
+    },
+    {
+      "Key": "ESD_Section_Exit",
+      "Text": "退出时"
+    },
+    {
+      "Key": "ESD_Section_Pass",
+      "Text": "触发时"
+    },
+    {
+      "Key": "ESD_Command_Call",
+      "Text": "调用 {0}"
+    },
+    {
+      "Key": "ESD_Command_Return",
+      "Text": "返回"
+    },
+    {
+      "Key": "ESD_States_Header",
+      "Text": "状态"
+    },
+    {
+      "Key": "ESD_States_Header_TT",
+      "Text": "以块显示所选状态机的状态。单击选择。双击转换（或选中后按 Enter）转到其状态，双击调用转到其状态机；按 Backspace 返回。按 Up/Down 在块间移动。\n单击数值标签进行编辑，或单击转换的状态标签更改目标。右键单击块可添加、创建副本、删除或移动；Delete、Ctrl+D 和重排序快捷键作用于所选块。"
+    },
+    {
+      "Key": "ESD_States_Problems",
+      "Text": "{0} 个问题"
+    },
+    {
+      "Key": "ESD_States_Missing_Chip",
+      "Text": "缺失"
+    },
+    {
+      "Key": "ESD_Problem_Missing_Target",
+      "Text": "状态 {0}：转换到状态 {1}，但该机器没有该状态。"
+    },
+    {
+      "Key": "ESD_Problem_Missing_Machine",
+      "Text": "状态 {0}：一个调用启动了状态机 {1}，但此文件中没有该状态机。"
+    },
+    {
+      "Key": "ESD_Problem_Arg_Count",
+      "Text": "状态 {0}：{1} 使用了 {2} 个参数调用，但目录文档 {3} 到 {4}（普通版本中有一些这样的文档）。"
+    },
+    {
+      "Key": "ESD_Problem_Undecoded",
+      "Text": "状态 {0}：无法解码为表达式的字节。"
+    },
+    {
+      "Key": "ESD_Edit_Select_Block",
+      "Text": "在“状态”窗口中选择一个块。"
+    },
+    {
+      "Key": "ESD_Edit_Add_State",
+      "Text": "添加状态"
+    },
+    {
+      "Key": "ESD_Edit_Add_State_TT",
+      "Text": "添加一个空状态，带有下一个空闲的ID。在过渡指向它之前，没有任何内容进入该状态。"
+    },
+    {
+      "Key": "ESD_Edit_Duplicate_State",
+      "Text": "重复状态"
+    },
+    {
+      "Key": "ESD_Edit_Delete_State",
+      "Text": "删除状态"
+    },
+    {
+      "Key": "ESD_Edit_Delete_Start_Refused",
+      "Text": "ESD 编辑器：状态 0 是状态机的起始位置，因此无法删除。"
+    },
+    {
+      "Key": "ESD_Edit_Delete_Targeted_Refused",
+      "Text": "ESD编辑器：{1} 转换仍然指向状态 {0}。请先将其指向其他状态。"
+    },
+    {
+      "Key": "ESD_Edit_Add_Transition",
+      "Text": "添加过渡效果"
+    },
+    {
+      "Key": "ESD_Edit_Add_Transition_TT",
+      "Text": "为这种状态添加一种从未被取用的过渡。设置其测试和目标如下。"
+    },
+    {
+      "Key": "ESD_Edit_Add_Entry",
+      "Text": "添加进入时命令"
+    },
+    {
+      "Key": "ESD_Edit_Add_While",
+      "Text": "添加While命令"
+    },
+    {
+      "Key": "ESD_Edit_Add_Exit",
+      "Text": "添加退出命令"
+    },
+    {
+      "Key": "ESD_Edit_Add_Pass",
+      "Text": "添加当被取走时的命令"
+    },
+    {
+      "Key": "ESD_Edit_Add_Subcondition",
+      "Text": "在内部添加条件"
+    },
+    {
+      "Key": "ESD_Edit_Add_Subcondition_TT",
+      "Text": "添加一个在此条件通过之后才测试的条件。在您设置之前，它永远不会被占用，并且指向此状态。"
+    },
+    {
+      "Key": "ESD_Edit_Insert_After",
+      "Text": "在命令之后插入"
+    },
+    {
+      "Key": "ESD_Edit_Duplicate",
+      "Text": "复制"
+    },
+    {
+      "Key": "ESD_Edit_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "ESD_Edit_Move_Up",
+      "Text": "向上移动"
+    },
+    {
+      "Key": "ESD_Edit_Move_Down",
+      "Text": "向下移动"
+    },
+    {
+      "Key": "ESD_Edit_Make_Unique",
+      "Text": "打造独特性"
+    },
+    {
+      "Key": "ESD_Edit_Make_Unique_TT",
+      "Text": "此条件由 {0} 处共享。为此处创建独立副本，使编辑仅影响此处。"
+    },
+    {
+      "Key": "ESD_Edit_Set_Always",
+      "Text": "设置测试：始终"
+    },
+    {
+      "Key": "ESD_Edit_Set_Never",
+      "Text": "设置测试：从不"
+    },
+    {
+      "Key": "ESD_Edit_Set_Never_TT",
+      "Text": "常量0：该过渡从未被使用。使用它来关闭过渡。"
+    },
+    {
+      "Key": "ESD_Edit_Clear_Target",
+      "Text": "清除目标"
+    },
+    {
+      "Key": "ESD_Edit_Call_Machine",
+      "Text": "调用机器"
+    },
+    {
+      "Key": "ESD_Edit_Call_Machine_TT",
+      "Text": "在该文件中启动另一台机器。其参数被设置为无；调用的机器会读取给定的信息。"
+    },
+    {
+      "Key": "ESD_Edit_Filter_Hint",
+      "Text": "过滤命令"
+    },
+    {
+      "Key": "ESD_Edit_Unseen_TT",
+      "Text": "此游戏的任何原版文件均未使用。"
+    },
+    {
+      "Key": "ESD_Edit_Value",
+      "Text": "值"
+    },
+    {
+      "Key": "ESD_Edit_Int_Hint",
+      "Text": "一个整数（十进制或0x十六进制）。按下Enter键或点击其他按钮时设置；按Esc键则取消设置。"
+    },
+    {
+      "Key": "ESD_Edit_Float_Hint",
+      "Text": "一个数字。当你按下回车键或点击其他按钮时设置；按Escape键则取消设置。"
+    },
+    {
+      "Key": "ESD_Edit_String_Hint",
+      "Text": "按下回车键或点击其他按钮时设置；按Escape键则取消设置。"
+    },
+    {
+      "Key": "ESD_Edit_Shared_Warning",
+      "Text": "此条件为共享条件，因此更改会应用到所有使用位置。若只更改此处，请右键单击并选择“设为独立”。"
+    },
+    {
+      "Key": "ESD_Edit_Target_Header",
+      "Text": "前往状态"
+    },
+    {
+      "Key": "ESD_Edit_Target_None",
+      "Text": "（无：测试内部条件）"
+    },
+    {
+      "Key": "ESD_States_No_Machine",
+      "Text": "选择一个状态机。"
+    },
+    {
+      "Key": "ESD_States_Back_TT",
+      "Text": "返回上次跟随转换或调用前的位置（Backspace）。"
+    },
+    {
+      "Key": "ESD_States_Summary",
+      "Text": "机器 {0}：{1} 状态"
+    },
+    {
+      "Key": "ESD_States_Called_By",
+      "Text": "称为{0}x"
+    },
+    {
+      "Key": "ESD_States_Called_By_TT",
+      "Text": "这个文件中有多少调用块启动这台机器。属性列表列出了它们所在的机器。"
+    },
+    {
+      "Key": "ESD_States_Unreached",
+      "Text": "{0} 个未到达"
+    },
+    {
+      "Key": "ESD_States_Unreached_TT",
+      "Text": "声明此机器中没有任何转换会导致（机器起始状态0不计入）。原版文件也有这些状态。"
+    },
+    {
+      "Key": "ESD_States_No_Catalogue",
+      "Text": "无名称"
+    },
+    {
+      "Key": "ESD_States_No_Catalogue_TT",
+      "Text": "该目录中没有该游戏或此类电子游戏发行的名称，因此命令和功能显示为原始ID。"
+    },
+    {
+      "Key": "ESD_States_State_Title",
+      "Text": "状态 {0}"
+    },
+    {
+      "Key": "ESD_States_Start_Chip",
+      "Text": "开始"
+    },
+    {
+      "Key": "ESD_States_Unreached_Chip",
+      "Text": "未到达"
+    },
+    {
+      "Key": "ESD_States_State_TT",
+      "Text": "进入时{0}，持续时{1}，离开时{2}命令；{3}转换。"
+    },
+    {
+      "Key": "ESD_States_State_Start_TT",
+      "Text": "状态机从此处开始（状态 0；每个原版状态机都有）。\n{0} 个进入时命令、{1} 个持续命令、{2} 个退出时命令；{3} 个转换。"
+    },
+    {
+      "Key": "ESD_States_If",
+      "Text": "如果"
+    },
+    {
+      "Key": "ESD_States_Always",
+      "Text": "始终"
+    },
+    {
+      "Key": "ESD_States_Always_TT",
+      "Text": "始终被占用（其测试值为常数1）。"
+    },
+    {
+      "Key": "ESD_States_Goes_To",
+      "Text": "转到"
+    },
+    {
+      "Key": "ESD_States_Goes_To_TT",
+      "Text": "当测试通过时，机器进入状态{0}（双击进入该状态）。"
+    },
+    {
+      "Key": "ESD_States_Then",
+      "Text": "那么"
+    },
+    {
+      "Key": "ESD_States_Then_TT",
+      "Text": "当测试通过时，接下来将测试内部的条件。"
+    },
+    {
+      "Key": "ESD_States_Shared_Chip",
+      "Text": "共享 x{0}"
+    },
+    {
+      "Key": "ESD_States_Shared_TT",
+      "Text": "此条件在{0}个位置被使用（状态和条件父级共享它）。"
+    },
+    {
+      "Key": "ESD_States_Call_TT",
+      "Text": "在此文件中通过这些参数启动另一台机器（双击进入该选项）。状态通常会通过调用状态测试来等待它。"
+    },
+    {
+      "Key": "ESD_States_Return_TT",
+      "Text": "关闭此机器并将值返回给启动它的调用。"
+    },
+    {
+      "Key": "ESD_States_Unknown_Command_TT",
+      "Text": "目录中没有此命令的条目。"
+    },
+    {
+      "Key": "ESD_States_Other_Bank_TT",
+      "Text": "银行1之外的命令，既不是调用也不是返回。其含义未记录。"
+    },
+    {
+      "Key": "ESD_States_Arg_Count_TT",
+      "Text": "使用 {0} 个参数调用；目录中包含从 {1} 到 {2} 的文档。"
+    },
+    {
+      "Key": "ESD_Properties_Header",
+      "Text": "属性"
+    },
+    {
+      "Key": "ESD_Properties_Header_TT",
+      "Text": "选定的块，用于读取和编辑：过渡的目标、测试和值，或命令及其参数。当没有选择任何内容时，显示机器信息。"
+    },
+    {
+      "Key": "ESD_Properties_Nothing",
+      "Text": "选择一个状态机。"
+    },
+    {
+      "Key": "ESD_Properties_File",
+      "Text": "文件"
+    },
+    {
+      "Key": "ESD_Properties_Kind",
+      "Text": "类型"
+    },
+    {
+      "Key": "ESD_Properties_Format",
+      "Text": "格式"
+    },
+    {
+      "Key": "ESD_Properties_Format_Value",
+      "Text": "{0} 位，版本 {1}"
+    },
+    {
+      "Key": "ESD_Properties_Esd_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "ESD_Properties_Machine",
+      "Text": "机器"
+    },
+    {
+      "Key": "ESD_Properties_States",
+      "Text": "状态"
+    },
+    {
+      "Key": "ESD_Properties_Called_By",
+      "Text": "被…调用"
+    },
+    {
+      "Key": "ESD_Properties_Called_By_TT",
+      "Text": "此文件中包含开始于此的调用块的机器，以及数量是多少。点击进入该页面。"
+    },
+    {
+      "Key": "ESD_Properties_Not_Called_Sub",
+      "Text": "此文件中没有提到它。"
+    },
+    {
+      "Key": "ESD_Properties_Not_Called_Entry",
+      "Text": "此文件中没有任何内容调用它：游戏会自行启动入口状态机。"
+    },
+    {
+      "Key": "ESD_Properties_Catalogue",
+      "Text": "目录"
+    },
+    {
+      "Key": "ESD_Properties_Catalogue_None",
+      "Text": "无（原始ID）"
+    },
+    {
+      "Key": "ESD_Properties_State",
+      "Text": "状态"
+    },
+    {
+      "Key": "ESD_Properties_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "ESD_Properties_Conditions",
+      "Text": "转换"
+    },
+    {
+      "Key": "ESD_Properties_Reached_From",
+      "Text": "从...到达"
+    },
+    {
+      "Key": "ESD_Properties_Reached_From_TT",
+      "Text": "与这个状态有转换关系的状态（任何深度）。点击即可进入。"
+    },
+    {
+      "Key": "ESD_Properties_Reached_From_None",
+      "Text": "此处没有过渡。"
+    },
+    {
+      "Key": "ESD_Properties_Target",
+      "Text": "转到"
+    },
+    {
+      "Key": "ESD_Properties_Target_None",
+      "Text": "无（测试内部条件）"
+    },
+    {
+      "Key": "ESD_Properties_Subconditions",
+      "Text": "内部条件"
+    },
+    {
+      "Key": "ESD_Properties_Test",
+      "Text": "试验"
+    },
+    {
+      "Key": "ESD_Properties_Command",
+      "Text": "命令"
+    },
+    {
+      "Key": "ESD_Properties_Go_To_Machine_TT",
+      "Text": "转到此调用启动的状态机。"
+    },
+    {
+      "Key": "ESD_Properties_Bytecode",
+      "Text": "字节码"
+    },
+    {
+      "Key": "ESD_Properties_Undecoded",
+      "Text": "这些字节无法解码为单个表达式。"
+    },
+    {
+      "Key": "ESD_Properties_Op_A6",
+      "Text": "(分隔符)"
+    },
+    {
+      "Key": "ESD_Properties_Op_B7",
+      "Text": "如果错误，则停止"
+    },
+    {
+      "Key": "ESD_Properties_Target_TT",
+      "Text": "触发此转换后状态机转到的状态。只有转换内部包含待测试条件时，目标才能为“无”。"
+    },
+    {
+      "Key": "ESD_Properties_Go_To_State_TT",
+      "Text": "前往状态 {0}。"
+    },
+    {
+      "Key": "ESD_Properties_Test_TT",
+      "Text": "必须满足以下条件才能进行转换，如文本所示。按Enter键或点击应用。无法解析的文本将不会被应用。"
+    },
+    {
+      "Key": "ESD_Properties_Always",
+      "Text": "始终"
+    },
+    {
+      "Key": "ESD_Properties_Always_TT",
+      "Text": "将测试设为 1：首次检查该转换时即触发。"
+    },
+    {
+      "Key": "ESD_Properties_Never",
+      "Text": "从未"
+    },
+    {
+      "Key": "ESD_Properties_Values",
+      "Text": "值"
+    },
+    {
+      "Key": "ESD_Properties_Values_TT",
+      "Text": "表达式中每个值，以及它所属的函数arg或比较。枚举args，以及与枚举结果比较，会得到一个下拉列表。"
+    },
+    {
+      "Key": "ESD_Properties_Pass_Commands",
+      "Text": "接受命令时"
+    },
+    {
+      "Key": "ESD_Properties_Pass_Commands_TT",
+      "Text": "此转换触发时运行的命令。单击一个命令将其选中。"
+    },
+    {
+      "Key": "ESD_Properties_Subconditions_TT",
+      "Text": "在此内部测试的条件下，一旦自身的测试通过。点击一个进行选择。"
+    },
+    {
+      "Key": "ESD_Properties_Shared",
+      "Text": "此条件在 {0} 个位置中共享。在此处进行编辑将更改所有位置。"
+    },
+    {
+      "Key": "ESD_Properties_Command_TT",
+      "Text": "此块运行的命令。请从列表中选择另一个来更改它：相同类型的参数会被保留，其余的将采用默认值。"
+    },
+    {
+      "Key": "ESD_Properties_Change_Command_TT",
+      "Text": "单击将此块更改为另一个命令。灰色命令未在此游戏的任何原版文件中使用。"
+    },
+    {
+      "Key": "ESD_Properties_Call_Machine_TT",
+      "Text": "该块启动的机器。状态等待直到它返回。"
+    },
+    {
+      "Key": "ESD_Properties_Fix_Args",
+      "Text": "修复参数计数问题"
+    },
+    {
+      "Key": "ESD_Properties_Fix_Args_TT",
+      "Text": "使用默认值添加任何缺失的必需参数，或者移除文档中列出的参数之外的参数。"
+    },
+    {
+      "Key": "ESD_Properties_Args",
+      "Text": "参数"
+    },
+    {
+      "Key": "ESD_Properties_Args_TT",
+      "Text": "传递给命令的值。每个值都是其类型的输入，或者是一个表达式；ƒ将值转换为其文本形式。"
+    },
+    {
+      "Key": "ESD_Properties_No_Args",
+      "Text": "无参数。"
+    },
+    {
+      "Key": "ESD_Properties_Arg_Undocumented",
+      "Text": "未列入目录。"
+    },
+    {
+      "Key": "ESD_Properties_Optional",
+      "Text": "（可选）"
+    },
+    {
+      "Key": "ESD_Properties_Add_Arg",
+      "Text": "添加参数"
+    },
+    {
+      "Key": "ESD_Properties_Add_Arg_TT",
+      "Text": "在末尾添加参数0。被调用的机器将其参数视为arg0、arg1……"
+    },
+    {
+      "Key": "ESD_Properties_Add_Named_Arg",
+      "Text": "添加 {0}"
+    },
+    {
+      "Key": "ESD_Properties_Add_Named_Arg_TT",
+      "Text": "传入下一个可选参数，使用其默认值。"
+    },
+    {
+      "Key": "ESD_Properties_Remove_Arg_TT",
+      "Text": "移除此参数。"
+    },
+    {
+      "Key": "ESD_Properties_As_Expression_TT",
+      "Text": "将此参数编辑为表达式（以使用函数、注册表或运算符）。"
+    },
+    {
+      "Key": "ESD_Properties_As_Value_TT",
+      "Text": "返回到数值输入。"
+    },
+    {
+      "Key": "ESD_Properties_Float_TT",
+      "Text": "一个浮点（32 位）数。按 Enter 设置。"
+    },
+    {
+      "Key": "ESD_Properties_Double_TT",
+      "Text": "一个双数（64位）。输入以设置。"
+    },
+    {
+      "Key": "ESD_Properties_Text_Commit_Hint",
+      "Text": "有效。按Enter键或点击应用，或按Escape取消。"
+    },
+    {
+      "Key": "ESD_Properties_Text_Not_Applied",
+      "Text": "ESD编辑器：该表达式未应用：{0}"
+    },
+    {
+      "Key": "ESD_Properties_Not_An_Int",
+      "Text": "ESD 编辑器：“{0}”不是 s32 范围内的整数。"
+    },
+    {
+      "Key": "ESD_Properties_Not_A_Number",
+      "Text": "ESD编辑器：\"{0}\"不是数字。"
+    },
+    {
+      "Key": "ESD_Properties_Enum_Unnamed",
+      "Text": "{0}（未命名）"
+    },
+    {
+      "Key": "ESD_Code_Toggle",
+      "Text": "结构化视图"
+    },
+    {
+      "Key": "ESD_Code_Toggle_TT",
+      "Text": "结构化视图：将状态机视为一个函数。只被一条过渡到达的状态绘制在其内部，因此链式结构读作序列，分支读作 if / else if / else。其他状态绘制在通往它们的所有路径都会经过的状态之后。\n状态视图：每个状态作为独立的块，按 ID 顺序排列，与文件存储完全一致。\n两种视图编辑的是同一份数据。"
+    },
+    {
+      "Key": "ESD_Code_Raw",
+      "Text": "{0} 原始数据"
+    },
+    {
+      "Key": "ESD_Code_Raw_TT",
+      "Text": "结构化视图无法嵌套的过渡：跳回一个并非环绕它的循环的状态（两个从不同位置进入的循环），或从未到达的部分跳转到其余部分。它们以“go to”加橙色状态标签的形式绘制。"
+    },
+    {
+      "Key": "ESD_Code_Function",
+      "Text": "{0} 函数"
+    },
+    {
+      "Key": "ESD_Code_Function_TT",
+      "Text": "状态机 {0}。读取 {1} 个参数（arg0 是调用的第一个值）。\n另一个状态机中的调用块会启动它；返回块会结束它。"
+    },
+    {
+      "Key": "ESD_Code_No_Args",
+      "Text": "无参数"
+    },
+    {
+      "Key": "ESD_Code_Loop_Chip",
+      "Text": "循环"
+    },
+    {
+      "Key": "ESD_Code_Loop_TT",
+      "Text": "在此状态块内的转换会返回到这里（重复）。"
+    },
+    {
+      "Key": "ESD_Code_Waits_Chip",
+      "Text": "等待"
+    },
+    {
+      "Key": "ESD_Code_Waits_TT",
+      "Text": "该状态的任何转换都不是“始终”发生的，因此状态会在每个帧进行测试，并持续直到其中一个条件通过（“当”）。"
+    },
+    {
+      "Key": "ESD_Code_Stops_Chip",
+      "Text": "停止"
+    },
+    {
+      "Key": "ESD_Code_Stops_TT",
+      "Text": "这种状态没有转换，所以机器就保持在这里。在其之后被绘制的内容无法从中衍生出来。"
+    },
+    {
+      "Key": "ESD_Code_Inline_TT",
+      "Text": "状态 {0}，因只有此转换到达它而绘制在此处。\n{1} 个进入时命令、{2} 个持续命令、{3} 个退出时命令；{4} 个转换。"
+    },
+    {
+      "Key": "ESD_Code_Placed_TT",
+      "Text": "状态 {0}，通过多个转换（或循环头）到达。每个转换都会在这里跳转。\n进入时执行{1}，在{2}期间执行，离开时执行{3}命令；{4}转换。"
+    },
+    {
+      "Key": "ESD_Code_If",
+      "Text": "如果"
+    },
+    {
+      "Key": "ESD_Code_Else_If",
+      "Text": "否则如果"
+    },
+    {
+      "Key": "ESD_Code_Else",
+      "Text": "else"
+    },
+    {
+      "Key": "ESD_Code_When",
+      "Text": "当"
+    },
+    {
+      "Key": "ESD_Code_Then",
+      "Text": "那么"
+    },
+    {
+      "Key": "ESD_Code_Go_To",
+      "Text": "转到"
+    },
+    {
+      "Key": "ESD_Code_Call_Done",
+      "Text": "调用完成时"
+    },
+    {
+      "Key": "ESD_Code_Call_Done_TT",
+      "Text": "在名为“this state call”的机器返回（call.Done()）之后通过。内部的条件会根据其结果进行分支。"
+    },
+    {
+      "Key": "ESD_Code_Next_Chip",
+      "Text": "{1} 状态 {0}"
+    },
+    {
+      "Key": "ESD_Code_Next_TT",
+      "Text": "进入状态{0}，在此块之后立即绘制。"
+    },
+    {
+      "Key": "ESD_Code_Forward_Chip",
+      "Text": "{1} 状态 {0}"
+    },
+    {
+      "Key": "ESD_Code_Forward_TT",
+      "Text": "进入状态{0}，进一步向下拖动（双击进入该状态）。"
+    },
+    {
+      "Key": "ESD_Code_Repeat_Chip",
+      "Text": "{1} 状态 {0}"
+    },
+    {
+      "Key": "ESD_Code_Repeat_TT",
+      "Text": "返回到该块所在的状态{0}（双击进入）。"
+    },
+    {
+      "Key": "ESD_Code_Goto_Chip",
+      "Text": "转到状态 {0}"
+    },
+    {
+      "Key": "ESD_Code_Goto_TT",
+      "Text": "转到状态 {0}，这是结构化视图无法嵌套的跳转（双击前往）。"
+    },
+    {
+      "Key": "ESD_Role_Flag",
+      "Text": "事件标志 {0}"
+    },
+    {
+      "Key": "ESD_Role_Flag_None",
+      "Text": "事件标志：无"
+    },
+    {
+      "Key": "ESD_Role_Param_Unknown",
+      "Text": "一个 Param 行（此项目未加载任何 Param，或该物品类型没有 Param）"
+    },
+    {
+      "Key": "ESD_Role_Param_None",
+      "Text": "{0}：无"
+    },
+    {
+      "Key": "ESD_Role_Param_Row",
+      "Text": "{0}行{1}"
+    },
+    {
+      "Key": "ESD_Role_Param_Named",
+      "Text": "{0}行{1}：{2}"
+    },
+    {
+      "Key": "ESD_Role_Text_Entry",
+      "Text": "文本：{0}"
+    },
+    {
+      "Key": "ESD_Role_Text_Id",
+      "Text": "文本 {0}（未找到：打开文本编辑器加载文本）"
+    },
+    {
+      "Key": "ESD_Role_Entity",
+      "Text": "地图实体 {0}"
+    },
+    {
+      "Key": "ESD_Role_Entity_Player",
+      "Text": "玩家（实体10000）"
+    },
+    {
+      "Key": "ESD_Role_Machine",
+      "Text": "状态机 {0}"
+    },
+    {
+      "Key": "ESD_Role_Machine_Missing",
+      "Text": "机器 {0}：不在该文件中"
+    },
+    {
+      "Key": "ESD_Role_Link_Flag_Esd_TT",
+      "Text": "搜索每个ESD中的事件标志{0}（工具>搜索）。"
+    },
+    {
+      "Key": "ESD_Role_Link_Flag_Emevd_TT",
+      "Text": "在EMEVD编辑器中搜索每个事件文件中的事件标志{0}。"
+    },
+    {
+      "Key": "ESD_Role_Link_Param_TT",
+      "Text": "在参数编辑器中打开 {0} 的第 {1} 行。"
+    },
+    {
+      "Key": "ESD_Role_Link_Text_TT",
+      "Text": "在文本编辑器中打开文本 {0}。"
+    },
+    {
+      "Key": "ESD_Role_Link_Entity_TT",
+      "Text": "在地图编辑器中加载{1}，并选择实体{0}。"
+    },
+    {
+      "Key": "ESD_ToolWindow_View_Toggle_Search",
+      "Text": "搜索"
+    },
+    {
+      "Key": "ESD_ToolWindow_View_Toggle_Called_By",
+      "Text": "调用方"
+    },
+    {
+      "Key": "ESD_SearchTool_Header",
+      "Text": "搜索"
+    },
+    {
+      "Key": "ESD_SearchTool_Hint",
+      "Text": "查找某个值（事件标志、Param 行、ID）在此 ESD 或项目中所有 ESD 内的所有使用位置。单击结果选择对应块。"
+    },
+    {
+      "Key": "ESD_SearchTool_Value_Header",
+      "Text": "值"
+    },
+    {
+      "Key": "ESD_SearchTool_Value_Header_TT",
+      "Text": "一个整数，例如事件标志。"
+    },
+    {
+      "Key": "ESD_SearchTool_Flags_Only",
+      "Text": "仅作为事件标志"
+    },
+    {
+      "Key": "ESD_SearchTool_Flags_Only_TT",
+      "Text": "开启：仅限作为事件标志的参数（按目录名称）。关闭：任何等于该值的字面量，以及对该ID的机器进行调用。"
+    },
+    {
+      "Key": "ESD_SearchTool_All_Files",
+      "Text": "所有文件"
+    },
+    {
+      "Key": "ESD_SearchTool_All_Files_TT",
+      "Text": "项目中的每个ESD（每帧读取几个），或者仅选定的绑定器或文件。"
+    },
+    {
+      "Key": "ESD_SearchTool_Search",
+      "Text": "搜索"
+    },
+    {
+      "Key": "ESD_SearchTool_Search_Emevd",
+      "Text": "搜索 EMEVD 也"
+    },
+    {
+      "Key": "ESD_SearchTool_Search_Emevd_TT",
+      "Text": "打开EMEVD编辑器的搜索功能，查找相同的值，以查看事件设置在何处或测试了旗帜。"
+    },
+    {
+      "Key": "ESD_SearchTool_Results_Header",
+      "Text": "结果"
+    },
+    {
+      "Key": "ESD_SearchTool_Results_Header_TT",
+      "Text": "文件 · 状态机 · 状态，然后是值所在的调用和参数。"
+    },
+    {
+      "Key": "ESD_SearchTool_Progress",
+      "Text": "{0} / {1} 个文件"
+    },
+    {
+      "Key": "ESD_SearchTool_Done",
+      "Text": "{0} 在 {1} 个文件中被使用。"
+    },
+    {
+      "Key": "ESD_SearchTool_Hit_Call",
+      "Text": "调用此机器"
+    },
+    {
+      "Key": "ESD_SearchTool_Hit_Test",
+      "Text": "在测试中"
+    },
+    {
+      "Key": "ESD_CalledByTool_Header",
+      "Text": "使用方"
+    },
+    {
+      "Key": "ESD_CalledByTool_Hint",
+      "Text": "此文件中每个启动选定机器的调用块。调用从不跨文件进行，因此这是完整的列表。"
+    },
+    {
+      "Key": "ESD_CalledByTool_Callers_Header",
+      "Text": "拨打 {0} 的电话：{1}"
+    },
+    {
+      "Key": "ESD_CalledByTool_Callers_Header_TT",
+      "Text": "每个调用块所在的状态机和状态。单击将其选中。"
+    },
+    {
+      "Key": "ESD_CalledByTool_None_Sub",
+      "Text": "此文件中没有机器调用它，因此它从未运行。"
+    },
+    {
+      "Key": "ESD_CalledByTool_None_Entry",
+      "Text": "此文件中没有调用：游戏本身启动入口机器。"
+    },
+    {
+      "Key": "ESD_Window_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "ESD_View_Toggle_Tools",
+      "Text": "工具窗口"
+    },
+    {
+      "Key": "ESD_ToolWindow_View_Toggle_Palette",
+      "Text": "命令面板"
+    },
+    {
+      "Key": "ESD_PaletteTool_Header",
+      "Text": "命令面板"
+    },
+    {
+      "Key": "ESD_PaletteTool_Hint",
+      "Text": "将命令拖动到“状态”窗口中的某个块上：可以在命令之前、状态输入命令的末尾，或者转换通过命令的末尾。双击可在所选块之后插入。将函数、运算符或值拖动到值芯片上以替换它，或拖动到转换上以更改其测试条件。"
+    },
+    {
+      "Key": "ESD_PaletteTool_No_File",
+      "Text": "首先选择一个ESD文件。"
+    },
+    {
+      "Key": "ESD_PaletteTool_Select_Block",
+      "Text": "选择要在其后插入内容的状态、转换或命令。"
+    },
+    {
+      "Key": "ESD_PaletteTool_Commands",
+      "Text": "命令"
+    },
+    {
+      "Key": "ESD_PaletteTool_Functions",
+      "Text": "功能"
+    },
+    {
+      "Key": "ESD_PaletteTool_Operators",
+      "Text": "运算符"
+    },
+    {
+      "Key": "ESD_PaletteTool_Values",
+      "Text": "值"
+    },
+    {
+      "Key": "ESD_PaletteTool_Operator_TT",
+      "Text": "在数值标签上：值位于左侧（x），显示的默认值位于右侧。在转换上：包装整个测试。&& 1、|| 0、+ 0、- 0、* 1 和 / 1 在编辑右侧前不会产生任何改变；比较的初始值为 0。"
+    },
+    {
+      "Key": "ESD_PaletteTool_Value_TT",
+      "Text": "一个实际的值，拖放后可以进行编辑。"
+    },
+    {
+      "Key": "ESD_PaletteTool_Arg_TT",
+      "Text": "这台机器的其中一个参数（其调用者传递的值）。"
+    },
+    {
+      "Key": "ESD_PaletteTool_Status_TT",
+      "Text": "该状态下机器的结果称为（call.Get()）。"
+    },
+    {
+      "Key": "ESD_Text_Edit_Test",
+      "Text": "以文本编辑测试"
+    },
+    {
+      "Key": "ESD_Text_Edit_Test_TT",
+      "Text": "输入过渡的测试，例如 GetEventFlag(1234) == 1 && arg0 > 2。您保持不变的部分保留其精确的字节数。"
+    },
+    {
+      "Key": "ESD_Text_Edit_Arg",
+      "Text": "将参数编辑器中的参数编辑为文本"
+    },
+    {
+      "Key": "ESD_Text_Edit_Arg_TT",
+      "Text": "将命令的args之一作为表达式输入：一个值、arg0、函数调用或任何计算。"
+    },
+    {
+      "Key": "ESD_Text_Header_Test",
+      "Text": "测试（Enter 应用，Esc 取消）"
+    },
+    {
+      "Key": "ESD_Text_Header_Arg",
+      "Text": "按Arg键进入，Esc键取消"
+    },
+    {
+      "Key": "ESD_Text_Unchanged",
+      "Text": "未更改。"
+    },
+    {
+      "Key": "ESD_Text_Compiles",
+      "Text": "好的：{0} 字节。"
+    },
+    {
+      "Key": "ESD_Text_At",
+      "Text": "（位于字符 {0}）"
+    },
+    {
+      "Key": "ESD_Text_Hint",
+      "Text": "按名称或f<id>进行函数调用；整数类型：1.5f浮点数，1.5双精度数；字符串类型；参数0，r0，(r0 = x)，CallStatus，CallDone；+ - * / < <= > >= == != 运算符op96 && ||。"
+    },
+    {
+      "Key": "ESD_Text_Bad_Number",
+      "Text": "不是数字。"
+    },
+    {
+      "Key": "ESD_Text_Unclosed_String",
+      "Text": "该字符串没有闭合引号。"
+    },
+    {
+      "Key": "ESD_Text_Bad_Char",
+      "Text": "意外字符。"
+    },
+    {
+      "Key": "ESD_Text_Unexpected",
+      "Text": "此处有意外文本。"
+    },
+    {
+      "Key": "ESD_Text_Unexpected_End",
+      "Text": "该表达式结束得太早。"
+    },
+    {
+      "Key": "ESD_Text_Expected_Close",
+      "Text": "预期为')'。"
+    },
+    {
+      "Key": "ESD_Text_Expected_Open",
+      "Text": "应为“(”。"
+    },
+    {
+      "Key": "ESD_Text_Expected_Bracket",
+      "Text": "预期为 '[' 或 ']'。"
+    },
+    {
+      "Key": "ESD_Text_No_Negation",
+      "Text": "只有数字可以是负数。ESD没有否定符号，所以写作0 - x。"
+    },
+    {
+      "Key": "ESD_Text_Int_Range",
+      "Text": "整数必须适应32位。"
+    },
+    {
+      "Key": "ESD_Text_Unknown_Name",
+      "Text": "未知名称：不是 arg<n>、r<n>、CallStatus、CallDone 或此参数枚举的值。"
+    },
+    {
+      "Key": "ESD_Text_Unknown_Function",
+      "Text": "未知函数：不在目录中。使用f<id>表示未记录的函数。"
+    },
+    {
+      "Key": "ESD_Text_Ambiguous_Name",
+      "Text": "多个函数具有此名称。请使用f<id>。"
+    },
+    {
+      "Key": "ESD_Text_Too_Many_Args",
+      "Text": "函数调用最多接受6个参数。"
+    },
+    {
+      "Key": "ESD_Edit_Insert_State_After",
+      "Text": "在后插入状态"
+    },
+    {
+      "Key": "ESD_Edit_Insert_State_After_TT",
+      "Text": "在状态之后添加一个空状态。该状态的转换（以及其while和退出命令）会移动到新状态，并且该状态始终会移动到新状态。在添加命令之前或测试新的“转到”命令以使该状态等待之前，不会发生任何变化。"
+    },
+    {
+      "Key": "ESD_Edit_Add_Branch",
+      "Text": "添加 If 分支"
+    },
+    {
+      "Key": "ESD_Edit_Add_Branch_TT",
+      "Text": "在状态“始终”结束之前添加一个过渡，到一个新的空状态，该状态继续到相同位置。其测试是“从不”，直到你设置它为止，所以直到那时没有任何变化。"
+    },
+    {
+      "Key": "ESD_Edit_Branch_Refused",
+      "Text": "需要一个最后转换为“始终”且有目标的状态（会立即作出决定的状态）。对于会等待的状态，请改为添加转换。"
+    },
+    {
+      "Key": "ESD_Edit_Insert_Call",
+      "Text": "呼叫机器并等待"
+    },
+    {
+      "Key": "ESD_Edit_Insert_Call_TT",
+      "Text": "在此状态之后添加一个调用机器的状态（每个读取的参数对应0），并等待其完成。此状态的转换在其“调用完成时”块内部进行。"
+    },
+    {
+      "Key": "ESD_Edit_Remove_Step",
+      "Text": "移除步骤"
+    },
+    {
+      "Key": "ESD_Edit_Remove_Step_TT",
+      "Text": "删除此状态及其命令并重新连接：所有指向它的转换改为指向其目标。"
+    },
+    {
+      "Key": "ESD_Edit_Remove_Step_Refused",
+      "Text": "只能从流程中移除一个带有“始终”转换到另一个状态的空状态。"
+    },
+    {
+      "Key": "ESD_Edit_No_State",
+      "Text": "那种状态已不再存在。"
+    },
+    {
+      "Key": "ESD_Edit_No_Machine",
+      "Text": "那台机器已不再存在。"
+    },
+    {
+      "Key": "ESD_Edit_No_Command",
+      "Text": "该命令已不存在。"
+    },
+    {
+      "Key": "ESD_Edit_No_Change",
+      "Text": "无需更改。"
+    },
+    {
+      "Key": "ESD_Edit_Drag_Command",
+      "Text": "移动 {0}"
+    },
+    {
+      "Key": "ESD_Edit_New_Machine",
+      "Text": "新机器"
+    },
+    {
+      "Key": "ESD_Edit_New_Machine_TT",
+      "Text": "添加一个子机器（下一个x<n>）：状态0变为状态1，然后返回0。通过调用块从另一台机器进行调用。"
+    },
+    {
+      "Key": "ESD_Edit_Duplicate_Machine",
+      "Text": "创建状态机副本"
+    },
+    {
+      "Key": "ESD_Edit_Duplicate_Machine_TT",
+      "Text": "将此机器复制到新的ID：子机器的下一个子机器ID，或入口机器的下一个条目ID。调用仍然会指向原始机器。"
+    },
+    {
+      "Key": "ESD_Edit_Delete_Machine",
+      "Text": "删除机器"
+    },
+    {
+      "Key": "ESD_Edit_Delete_Entry_Machine_TT",
+      "Text": "一个入口机器：即使文件中没有调用，游戏也可以通过其ID启动它。"
+    },
+    {
+      "Key": "ESD_Edit_Delete_Called_Machine_Refused",
+      "Text": "文件中的另一个状态机调用了此状态机。请先移除这些调用（“属性”列出了调用方）。"
+    },
+    {
+      "Key": "ESD_Edit_Delete_Last_Machine_Refused",
+      "Text": "一个ESD至少需要一台机器。"
+    },
+    {
+      "Key": "ESD_Edit_Machine_Range_Full",
+      "Text": "没有剩余的子机器ID。"
+    },
+    {
+      "Key": "ESD_Code_Inline_Target_TT",
+      "Text": "当测试通过时，机器进入状态{0}，被绘制到这个块内。"
+    },
+    {
+      "Key": "ESD_Alias_Menu",
+      "Text": "别名"
+    },
+    {
+      "Key": "ESD_Alias_Menu_File_TT",
+      "Text": "设置此文件的别名，存储在项目的ESD文件别名中。要删除它，请留空名称并确认。"
+    },
+    {
+      "Key": "ESD_Alias_Menu_Machine_TT",
+      "Text": "设置这台机器的别名，存储在项目的ESD机器别名中，别名为esd:id。该别名会替代列表中机器的.edd名称。要删除它，请保持名称为空并确认。"
+    },
+    {
+      "Key": "ESD_Alias_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "ESD_Alias_Edd_Name",
+      "Text": ".edd 名称：{0}"
+    },
+    {
+      "Key": "ESD_Alias_Confirm",
+      "Text": "确认"
+    },
+    {
+      "Key": "ESD_Alias_Confirm_TT",
+      "Text": "将别名保存到项目的别名文件夹。编辑后离开名称字段（按 Enter 或单击其他位置）也会保存；按 Escape 放弃编辑。"
+    },
+    {
+      "Key": "ESD_Alias_Removed",
+      "Text": "（已移除）"
+    },
+    {
+      "Key": "ESD_Alias_Log_Updated",
+      "Text": "别名 {0}：{1}"
+    },
+    {
+      "Key": "ESD_Filter_Hint",
+      "Text": "过滤块..."
+    },
+    {
+      "Key": "ESD_Filter_TT",
+      "Text": "按名称和值筛选块：状态 ID 和名称、命令名称和参数、转换测试和目标。不匹配的块会显示为灰色。\n\n使用 {0} 要求一个块同时包含多个条件，使用 {1} 匹配其中任意一个。"
+    },
+    {
+      "Key": "ESD_Filter_Go_To",
+      "Text": "前往"
+    },
+    {
+      "Key": "ESD_Filter_Go_To_TT",
+      "Text": "选择与过滤器匹配的下一个块，循环到第一个。在过滤器中按Enter键也有同样的效果。"
+    },
+    {
+      "Key": "ESD_Filter_Matches",
+      "Text": "{0} 与游戏不匹配"
+    },
+    {
+      "Key": "ESD_Comments_Toggle",
+      "Text": "注释"
+    },
+    {
+      "Key": "ESD_Comments_Toggle_TT",
+      "Text": "在方块旁边显示评论气泡。评论是您自己的笔记：它们不会保存到ESD中，而是保存在 .smithbox/Project/ESD/Comments目录下与项目一起。"
+    },
+    {
+      "Key": "ESD_Comment_Add",
+      "Text": "添加评论"
+    },
+    {
+      "Key": "ESD_Comment_Edit",
+      "Text": "编辑注释"
+    },
+    {
+      "Key": "ESD_Comment_Remove",
+      "Text": "移除注释"
+    },
+    {
+      "Key": "ESD_Comment_Add_TT",
+      "Text": "关于这个块的一个说明，它旁边有一个气泡显示。它保存在项目中，不在ESD中，当块移动时也会跟随移动。虽然文件有未保存的更改，但评论更改会在文件保存时写入。"
+    },
+    {
+      "Key": "ESD_Comment_Hint",
+      "Text": "点击保留，按Esc丢弃"
+    },
+    {
+      "Key": "ESD_Comment_Bubble_TT",
+      "Text": "{0}\n\n单击编辑；右键单击移除。"
+    },
+    {
+      "Key": "ESD_Comment_Shared_TT",
+      "Text": "此转换由 {0} 处共享，因此其注释会显示在每一处。"
+    },
+    {
+      "Key": "ESD_Comments_Failed_Load",
+      "Text": "[ESD 编辑器] {0} 中的评论无法读取。"
+    },
+    {
+      "Key": "ESD_Comments_Failed_Save",
+      "Text": "[ESD 编辑器] 评论无法写入到 {0}。"
+    },
+    {
+      "Key": "ESD_Des_Edit_Refused",
+      "Text": "[ESD 编辑器] 《恶魔之魂》无法容纳此编辑内容：{0}"
+    },
+    {
+      "Key": "ESD_Des_Problem_IdTooLarge",
+      "Text": "ID {0} 无法容纳在 32 位中。"
+    },
+    {
+      "Key": "ESD_Des_Problem_WhileCommands",
+      "Text": "《恶魔之魂》中的状态没有While命令。"
+    },
+    {
+      "Key": "ESD_Des_Problem_CommandBank",
+      "Text": "一个银行{0}命令。《恶魔之魂》没有机器调用、返回或其他命令银行。"
+    },
+    {
+      "Key": "ESD_Des_Problem_TooManyArgs",
+      "Text": "一个包含{0}个参数的命令。《恶魔之魂》最多允许{1}个。"
+    },
+    {
+      "Key": "ESD_Des_Problem_SubconditionsWithPassCommands",
+      "Text": "在《恶魔之魂》中，包含子条件的条件不能同时运行命令。"
+    },
+    {
+      "Key": "ESD_Des_Problem_SubconditionsWithTarget",
+      "Text": "一个包含子条件的条件不能导致《恶魔之魂》中的某种状态。"
+    },
+    {
+      "Key": "ESD_Des_Problem_TargetOutsideMachine",
+      "Text": "一个转换导致状态{0}，该状态不在机器中。"
+    },
+    {
+      "Key": "ESD_Des_Subcondition_Refused_TT",
+      "Text": "在《恶魔之魂》中，一种状态要么导致一种状态（具有自己的命令），要么包含子条件。先清除其目标，然后移除其命令。"
+    },
+    {
+      "Key": "ESD_Des_Pass_Refused_TT",
+      "Text": "在《恶魔之魂》中，包含子条件的条件不能运行自身命令。请改为将命令添加到其子条件之一。"
+    },
+    {
+      "Key": "ESD_Edit_New_Machine_Des_TT",
+      "Text": "添加一台具有下一个空闲ID和状态为0的机器。《恶魔之魂》没有子机器或机器之间的调用。"
+    },
+    {
+      "Key": "ESD_Properties_Format_Des",
+      "Text": "《恶魔之魂》（DLSE 2.3）"
+    },
+    {
+      "Key": "ESD_Properties_Format_Des_TT",
+      "Text": "作为《恶魔之魂》的对象流保存。您未更改的部分将完全按照读取时的原样写入。"
+    },
+    {
+      "Key": "ESD_Properties_Des_Problems",
+      "Text": "无法为《恶魔之魂》保存"
+    },
+    {
+      "Key": "ESD_Reference_Label",
+      "Text": "对话脚本"
+    },
+    {
+      "Key": "ESD_Reference_Go_To",
+      "Text": "进入 ESD 编辑器中的 {0}"
+    },
+    {
+      "Key": "ESD_Reference_Go_To_TT",
+      "Text": "使用此脚本打开ESD编辑器。按Ctrl+点击数值也能实现同样的效果。"
+    },
+    {
+      "Key": "ESD_Reference_Missing",
+      "Text": "{0}：在目前读取的对话脚本中未找到"
+    },
+    {
+      "Key": "ESD_Reference_Missing_All",
+      "Text": "{0}：没有对话脚本包含此内容"
+    },
+    {
+      "Key": "ESD_Reference_No_Param_Row",
+      "Text": "{0} 没有行 {1}"
+    },
+    {
+      "Key": "ESD_Reference_Search_All",
+      "Text": "搜索每一个演讲脚本"
+    },
+    {
+      "Key": "ESD_Reference_Search_All_TT",
+      "Text": "读取项目中的所有对话脚本绑定文件以查找此 ID；若找到，则在 ESD 编辑器中打开。首次可能需要一些时间。"
+    },
+    {
+      "Key": "ESD_Cog_Jump_To_Selection",
+      "Text": "跳转到所选位置"
+    },
+    {
+      "Key": "ESD_FileList_Jump_TT",
+      "Text": "将列表滚动到所选文件。"
+    },
+    {
+      "Key": "ESD_FileList_Show_Counts",
+      "Text": "显示计数"
+    },
+    {
+      "Key": "ESD_FileList_Show_Counts_TT",
+      "Text": "显示每个绑定器后的 ESD 数量，以及每个 ESD 后的状态机数量。"
+    },
+    {
+      "Key": "ESD_FileList_Show_Aliases",
+      "Text": "显示别名"
+    },
+    {
+      "Key": "ESD_FileList_Show_Aliases_TT",
+      "Text": "显示每个绑定器和 ESD 的别名。"
+    },
+    {
+      "Key": "ESD_MachineList_Jump_TT",
+      "Text": "将列表滚动到所选状态机。"
+    },
+    {
+      "Key": "ESD_MachineList_Show_State_Counts",
+      "Text": "显示状态计数"
+    },
+    {
+      "Key": "ESD_MachineList_Show_State_Counts_TT",
+      "Text": "显示每个状态机后的状态数量。"
+    },
+    {
+      "Key": "ESD_MachineList_Show_Call_Counts",
+      "Text": "显示调用次数"
+    },
+    {
+      "Key": "ESD_MachineList_Show_Call_Counts_TT",
+      "Text": "显示文件中启动每个状态机的调用次数。"
+    },
+    {
+      "Key": "ESD_MachineList_Show_Aliases",
+      "Text": "显示别名"
+    },
+    {
+      "Key": "ESD_MachineList_Show_Aliases_TT",
+      "Text": "显示每个状态机的别名（或 .edd 名称）。"
+    },
+    {
+      "Key": "ESD_States_Back",
+      "Text": "返回"
+    },
+    {
+      "Key": "ESD_States_Jump_TT",
+      "Text": "将视图滚动到所选块。"
+    },
+    {
+      "Key": "ESD_States_Duplicate_Block",
+      "Text": "复制所选块"
+    },
+    {
+      "Key": "ESD_States_Duplicate_Block_TT",
+      "Text": "复制所选的状态、命令或过渡。"
+    },
+    {
+      "Key": "ESD_States_Delete_Block",
+      "Text": "删除所选块"
+    },
+    {
+      "Key": "ESD_States_Delete_Block_TT",
+      "Text": "删除所选的状态、命令或过渡。"
+    },
+    {
+      "Key": "ESD_Properties_Show_Bytecode",
+      "Text": "显示字节码"
+    },
+    {
+      "Key": "ESD_Properties_Show_Bytecode_TT",
+      "Text": "在过渡的测试与每个命令参数下方显示字节码部分（表达式的操作码与字节）。"
+    },
+    {
+      "Key": "ESD_Window_Code",
+      "Text": "代码"
+    },
+    {
+      "Key": "ESD_View_Toggle_Code",
+      "Text": "代码窗口"
+    },
+    {
+      "Key": "ESD_View_Toggle_Code_TT",
+      "Text": "将选中的 ESD 文件显示为可阅读并以文本编辑的脚本。点击脚本外部时应用编辑。"
+    },
+    {
+      "Key": "ESD_Code_No_File",
+      "Text": "选择一个 ESD 文件以将其作为脚本查看。"
+    },
+    {
+      "Key": "ESD_Code_Machines",
+      "Text": "{0} 个状态机"
+    },
+    {
+      "Key": "ESD_Code_Edit",
+      "Text": "脚本编辑：{0} 个状态机已更改，{1} 个已添加，{2} 个已移除"
+    },
+    {
+      "Key": "ESD_Code_Not_Applied",
+      "Text": "未应用"
+    },
+    {
+      "Key": "ESD_Code_Not_Applied_TT",
+      "Text": "脚本中有一些更改尚未包含在文件中。这些更改会在您退出脚本、保存、撤销或选择其他文件时生效。"
+    },
+    {
+      "Key": "ESD_Code_Problem",
+      "Text": "行 {0}，列 {1}：{2}"
+    },
+    {
+      "Key": "ESD_Code_Problem_TT",
+      "Text": "由于这个问题，脚本未应用。修复后，点击退出脚本以应用。点击此处进入该行。"
+    },
+    {
+      "Key": "ESD_Code_Warning",
+      "Text": "行 {0}：{1}"
+    },
+    {
+      "Key": "ESD_Code_Discarded",
+      "Text": "对 {0} 的脚本更改未应用，因为第 {1} 行有问题：{2}"
+    },
+    {
+      "Key": "ESD_Code_Inexact",
+      "Text": "此文件无法以脚本形式直接显示，因此该脚本为只读。"
+    },
+    {
+      "Key": "ESD_Code_Inexact_TT",
+      "Text": "重新读取脚本无法还原此文件的精确内容，因此编辑它可能会改变你未改动的部分。请改为在状态窗口中编辑此文件。\n\n详情：{0}"
+    },
+    {
+      "Key": "ESD_Code_Inexact_Detail",
+      "Text": "会有 {0} 个状态机发生变化，{1} 条注释发生变化。"
+    },
+    {
+      "Key": "ESD_Code_Help_TT",
+      "Text": "作为脚本的文件。每个状态机写作 def: x<n> 表示子状态机，m<id> 表示其他状态机。\n\nstate <id>: 开始一个状态。不带数字写作 state: 表示新状态，应用脚本时 Smithbox 会分配最低的空闲 ID（def 也可以直接从第一个状态的行开始，不写 state 行）。其行依次为入口命令、可选的 while: 和 exit: 块，然后是过渡。\n\n过渡按顺序检查，第一个通过的即被采用：if <test>:、elif <test>:、else:（总是通过），或单独一行 goto <id>。过渡内部依次为其 pass 命令、任意子过渡，然后是去向：在内部书写的一个状态，或 goto <id>。\n\n没有过渡的状态会继续进入同一层的下一个状态。写 stop 可使其停留。\n\n命令：Name(args)，未命名命令写作 c<bank>_<id>(args)，运行状态机写作 x<n>(args)，返回写作 return <value>。测试和参数使用与“以文本编辑测试”相同的文本。\n\n状态、命令或过渡上方以 # 开头的注释行是该块的注释。def 上方的 # 行显示状态机的别名：请在状态机窗口中重命名状态机，因为编辑这些行不会改变任何内容。其他注释不会被保留。\n\n点击脚本外部时应用编辑。在脚本内按 Ctrl+Z 撤销输入。Ctrl+点击状态机名称或 goto 后的数字可跳转到对应位置。将光标移入 def 或 state 时，会在其他窗口中选中对应的状态机和状态。"
+    },
+    {
+      "Key": "ESD_Script_Bad_Indent",
+      "Text": "缩进与周围的行不匹配。"
+    },
+    {
+      "Key": "ESD_Script_Empty_Arg",
+      "Text": "缺少参数。"
+    },
+    {
+      "Key": "ESD_Script_Bad_Def",
+      "Text": "状态机写作 def x<n>(...): 或 def m<id>(...):"
+    },
+    {
+      "Key": "ESD_Script_Expected_Def",
+      "Text": "此处应为一个状态机（def ...:）。"
+    },
+    {
+      "Key": "ESD_Script_Bad_Machine_Name",
+      "Text": "“{0}”不是状态机名称。子状态机使用 x<n>，其他使用 m<id>。"
+    },
+    {
+      "Key": "ESD_Script_Duplicate_Machine",
+      "Text": "状态机 {0} 被写了两次。"
+    },
+    {
+      "Key": "ESD_Script_No_Machines",
+      "Text": "该脚本没有状态机，应用它将清空文件。请改为撤销删除（Ctrl+Z）。"
+    },
+    {
+      "Key": "ESD_Script_Start_Not_Lowest",
+      "Text": "第一个状态（{0}）必须是该状态机中 ID 最低的状态（{1}），因为状态机从其最低状态开始。"
+    },
+    {
+      "Key": "ESD_Script_Missing_State",
+      "Text": "此状态机没有状态 {0}。"
+    },
+    {
+      "Key": "ESD_Script_Bad_State",
+      "Text": "状态写作 state <id>:"
+    },
+    {
+      "Key": "ESD_Script_Expected_State",
+      "Text": "此处应为一个状态（state <id>:）。"
+    },
+    {
+      "Key": "ESD_Script_Bad_Number",
+      "Text": "不是有效的数字。"
+    },
+    {
+      "Key": "ESD_Script_Duplicate_State",
+      "Text": "此状态机中状态 {0} 被写了两次。"
+    },
+    {
+      "Key": "ESD_Script_Stop_With_Transitions",
+      "Text": "stop 只用于没有过渡的状态。"
+    },
+    {
+      "Key": "ESD_Script_State_In_State",
+      "Text": "状态只能写在过渡内部（if、elif、else 或 always），或写在同层的状态之后。"
+    },
+    {
+      "Key": "ESD_Script_Commands_After_Transitions",
+      "Text": "命令必须位于状态的过渡之前。"
+    },
+    {
+      "Key": "ESD_Script_Goto_In_Transition",
+      "Text": "在过渡内部，写 always: goto <id> 表示子过渡。"
+    },
+    {
+      "Key": "ESD_Script_Expected_Colon",
+      "Text": "测试后应为 ':'。"
+    },
+    {
+      "Key": "ESD_Script_Else_Has_Test",
+      "Text": "{0} 不接受测试。请写作 {0}: 或使用 if / elif。"
+    },
+    {
+      "Key": "ESD_Script_Expected_Test",
+      "Text": "关键字后应为一个测试。"
+    },
+    {
+      "Key": "ESD_Script_Expected_Block",
+      "Text": "':' 之后同一行只能跟随 goto <id> 或 pass。"
+    },
+    {
+      "Key": "ESD_Script_After_Target",
+      "Text": "过渡的 goto 之后不能再有任何内容。"
+    },
+    {
+      "Key": "ESD_Script_Not_In_Transition",
+      "Text": "{0} 不能在过渡内使用。"
+    },
+    {
+      "Key": "ESD_Script_Pass_Commands_First",
+      "Text": "过渡的命令必须位于其子过渡之前。"
+    },
+    {
+      "Key": "ESD_Script_Bad_Goto",
+      "Text": "跳转写作 goto <state id>。"
+    },
+    {
+      "Key": "ESD_Script_Unknown_Block",
+      "Text": "“{0}”不是脚本已知的块。"
+    },
+    {
+      "Key": "ESD_Script_Expected_Command",
+      "Text": "此处应为一条命令，例如 Name(1, 2)。"
+    },
+    {
+      "Key": "ESD_Script_After_Command",
+      "Text": "命令的 ')' 后出现多余文本。"
+    },
+    {
+      "Key": "ESD_Script_Keyword_Call",
+      "Text": "“{0}”是关键字，不是命令。"
+    },
+    {
+      "Key": "ESD_Script_Unknown_Machine",
+      "Text": "此文件中没有状态机 {0}。"
+    },
+    {
+      "Key": "ESD_Script_Ambiguous_Command",
+      "Text": "“{0}”对应多个命令。请使用其 c<bank>_<id> 形式。"
+    },
+    {
+      "Key": "ESD_Script_Unknown_Command",
+      "Text": "未知命令“{0}”。没有名称的命令请使用 c<bank>_<id>。"
+    },
+    {
+      "Key": "ESD_Id_Names_Toggle",
+      "Text": "ID 名称"
+    },
+    {
+      "Key": "ESD_Id_Names_Toggle_TT",
+      "Text": "在块中显示 ID 所指的内容：事件 flag 的别名、参数行的名称、文本条目或状态机的别名。参数行名称和文本在参数编辑器和文本编辑器加载后显示。"
+    },
+    {
+      "Key": "ESD_Hover_Command_Id",
+      "Text": "命令 {0}:{1}"
+    },
+    {
+      "Key": "ESD_Hover_Function_Id",
+      "Text": "函数 {0}"
+    },
+    {
+      "Key": "ESD_Hover_Old_Names",
+      "Text": "也称为：{0}"
+    },
+    {
+      "Key": "ESD_Hover_Role",
+      "Text": "引用：{0}"
+    }
+  ]
+}

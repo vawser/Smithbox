@@ -29,9 +29,15 @@ public static class LOC
     private static Dictionary<string, string> Localization = new();
     private static Dictionary<string, string> FallbackLocalization = new();
 
+    /// <summary>
+    /// Folder name of the active language (Languages.json Folder, e.g. "Chinese"). Newly supported localized
+    /// resources resolve their language folder from this.
+    /// </summary>
+    public static string CurrentLanguageFolder { get; private set; } = FallbackLanguage.Folder;
+
     public static void Setup()
     {
-        var languageDir = Path.Combine(AppContext.BaseDirectory, "Assets", "Localization");
+        var languageDir = Path.Combine(LocalizedAssets.BaseAssetsRoot, "Localization");
         var file = Path.Combine(languageDir, "Languages.json");
 
         if (!File.Exists(file))
@@ -81,6 +87,7 @@ public static class LOC
     public static void Load()
     {
         Localization.Clear();
+        FallbackLocalization.Clear();
 
         // Selected Language
         var curLang = Languages.Languages.FirstOrDefault(e => e.Name == Startup.Current.Program_Language);
@@ -93,24 +100,34 @@ public static class LOC
             Startup.Current.Program_Language = curLang.Name;
         }
 
-        var languageDir = Path.Combine(AppContext.BaseDirectory, "Assets", "Localization", curLang.Folder);
+        CurrentLanguageFolder = string.IsNullOrEmpty(curLang.Folder) ? FallbackLanguage.Folder : curLang.Folder;
 
-        ReadEntries(languageDir, Localization);
+        var baseLocalizationDir = Path.Combine(LocalizedAssets.BaseAssetsRoot, "Localization");
 
-        // Fallback
-        var fallbackLanguageDir = Path.Combine(AppContext.BaseDirectory, "Assets", "Localization", FallbackLanguage.Folder);
+        // Lowest layer: bundled English
+        var fallbackLanguageDir = Path.Combine(baseLocalizationDir, FallbackLanguage.Folder);
+        ReadEntries(fallbackLanguageDir, FallbackLocalization, overwrite: true);
 
-        ReadEntries(fallbackLanguageDir, FallbackLocalization);
+        // The lookup table starts from English so Get never has to walk layers; keys missing from
+        // the current language keep their English text. UI localization is base-pack only by design.
+        foreach (var entry in FallbackLocalization)
+            Localization[entry.Key] = entry.Value;
+
+        if (!string.Equals(CurrentLanguageFolder, FallbackLanguage.Folder, StringComparison.OrdinalIgnoreCase))
+            ReadEntries(Path.Combine(baseLocalizationDir, CurrentLanguageFolder), Localization, overwrite: true);
     }
 
     /// <summary>
     /// Adds the entries of every localization file in a language folder. A missing folder is skipped rather than
-    /// created, as the install folder may not be writable.
+    /// created, as the install folder may not be writable. Entries within one folder keep the first value; when
+    /// <paramref name="overwrite"/> is set the folder overrides what earlier layers already loaded.
     /// </summary>
-    private static void ReadEntries(string languageDir, Dictionary<string, string> target)
+    private static void ReadEntries(string languageDir, Dictionary<string, string> target, bool overwrite = false)
     {
         if (!Directory.Exists(languageDir))
             return;
+
+        var layer = new Dictionary<string, string>();
 
         foreach (var file in Directory.EnumerateFiles(languageDir))
         {
@@ -119,15 +136,29 @@ public static class LOC
                 var filestring = File.ReadAllText(file);
                 var locEntry = JsonSerializer.Deserialize(filestring, LOCSerializerContext.Default.LocalizationEntry);
 
+                if (locEntry?.Entries == null)
+                    continue;
+
                 foreach (var entry in locEntry.Entries)
                 {
-                    target.TryAdd(entry.Key, entry.Text);
+                    if (entry?.Key == null)
+                        continue;
+
+                    layer.TryAdd(entry.Key, entry.Text);
                 }
             }
             catch (Exception)
             {
                 //Smithbox.LogError(typeof(LOC), "Failed to read localization file..", e);
             }
+        }
+
+        foreach (var entry in layer)
+        {
+            if (overwrite)
+                target[entry.Key] = entry.Value;
+            else
+                target.TryAdd(entry.Key, entry.Value);
         }
     }
 
@@ -214,4 +245,5 @@ public class LocalizationTextEntry
     public string Text { get; set; }
 }
 
-#endregion
+#endregion
+

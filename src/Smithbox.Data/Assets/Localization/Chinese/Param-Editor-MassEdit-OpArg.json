@@ -1,0 +1,296 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_OpArg_Default_TT",
+      "Text": "返回给定值。"
+    },
+    {
+      "Key": "PARAM_OpArg_Self_TT",
+      "Text": "返回所选值。"
+    },
+    {
+      "Key": "PARAM_OpArg_Field_Hint",
+      "Text": "字段名称"
+    },
+    {
+      "Key": "PARAM_OpArg_Field_TT",
+      "Text": "返回所选行和参数对应的给定单元格/字段的值。"
+    },
+    {
+      "Key": "PARAM_OpArg_Field_Error_Locate_Field",
+      "Text": "找不到字段 {0}。"
+    },
+    {
+      "Key": "PARAM_OpArg_Vanilla_TT",
+      "Text": "为所选单元格/字段、行和参数提供原始规则或参数中匹配单元格/字段的值。\n如果某行没有对应的原版版本，则失败。考虑使用&&!added。"
+    },
+    {
+      "Key": "PARAM_OpArg_Vanilla_Error_Locate_Vanilla_Param",
+      "Text": "找不到{0}的原始参数。"
+    },
+    {
+      "Key": "PARAM_OpArg_Vanilla_Error_Locate_Vanilla_Row",
+      "Text": "找不到原始行 {0}。"
+    },
+    {
+      "Key": "PARAM_OpArg_Vanilla_Error_Locate_Property",
+      "Text": "找不到指定的字段或属性。"
+    },
+    {
+      "Key": "PARAM_OpArg_Aux_Hint",
+      "Text": "parambank 名称"
+    },
+    {
+      "Key": "PARAM_OpArg_Aux_TT",
+      "Text": "为所选单元格/字段、行和参数提供给定规则或参数中匹配单元格/字段的值。\n如果某一行没有辅助等效项，则失败。考虑使用&& auxprop ID .*"
+    },
+    {
+      "Key": "PARAM_OpArg_Aux_Error_Locate_Param_Bank",
+      "Text": "找不到参数库 {0}。"
+    },
+    {
+      "Key": "PARAM_OpArg_Aux_Error_Locate_Aux_Param",
+      "Text": "找不到 {0} 的辅助参数。"
+    },
+    {
+      "Key": "PARAM_OpArg_Aux_Error_Locate_Aux_Row",
+      "Text": "找不到辅助行 {0}。"
+    },
+    {
+      "Key": "PARAM_OpArg_Aux_Error_Locate_Property",
+      "Text": "找不到指定的字段或属性。"
+    },
+    {
+      "Key": "PARAM_OpArg_VanillaField_Hint",
+      "Text": "字段名称"
+    },
+    {
+      "Key": "PARAM_OpArg_VanillaField_TT",
+      "Text": "为所选行和参数提供原始规则或参数中给定单元格/字段的值。\n如果某行没有对应的原版版本，则失败。考虑使用&&!添加。"
+    },
+    {
+      "Key": "PARAM_OpArg_VanillaField_Error_Locate_Vanilla_Param",
+      "Text": "找不到{0}的原始参数。"
+    },
+    {
+      "Key": "PARAM_OpArg_VanillaField_Error_Locate_Field",
+      "Text": "找不到字段 {0}。"
+    },
+    {
+      "Key": "PARAM_OpArg_VanillaField_Error_Locate_Vanilla_Row",
+      "Text": "找不到原始行 {0}。"
+    },
+    {
+      "Key": "PARAM_OpArg_AuxField_Hint_1",
+      "Text": "parambank 名称"
+    },
+    {
+      "Key": "PARAM_OpArg_AuxField_Hint_2",
+      "Text": "字段名称"
+    },
+    {
+      "Key": "PARAM_OpArg_AuxField_TT",
+      "Text": "为所选行和参数提供给定规则或参数中给定单元格/字段的值。\n如果某一行没有辅助等效项，则失败。考虑使用&& auxprop ID .*"
+    },
+    {
+      "Key": "PARAM_OpArg_AuxField_Error_Locate_Param_Bank",
+      "Text": "找不到参数库 {0}。"
+    },
+    {
+      "Key": "PARAM_OpArg_AuxField_Error_Locate_Aux_Param",
+      "Text": "找不到 {0} 的辅助参数。"
+    },
+    {
+      "Key": "PARAM_OpArg_AuxField_Error_Locate_Field",
+      "Text": "找不到字段 {0}。"
+    },
+    {
+      "Key": "PARAM_OpArg_AuxField_Error_Locate_Aux_Row",
+      "Text": "找不到辅助行 {0}。"
+    },
+    {
+      "Key": "PARAM_OpArg_ParamLookup_Hint_1",
+      "Text": "参数名称"
+    },
+    {
+      "Key": "PARAM_OpArg_ParamLookup_Hint_2",
+      "Text": "行 ID"
+    },
+    {
+      "Key": "PARAM_OpArg_ParamLookup_Hint_3",
+      "Text": "字段名称"
+    },
+    {
+      "Key": "PARAM_OpArg_ParamLookup_TT",
+      "Text": "给出所指定的确切参数、行和字段的值。"
+    },
+    {
+      "Key": "PARAM_OpArg_ParamLookup_Error_Locate_Param",
+      "Text": "找不到参数 {0}。"
+    },
+    {
+      "Key": "PARAM_OpArg_ParamLookup_Error_Locate_Field",
+      "Text": "在参数 {1} 中找不到字段 {0}。"
+    },
+    {
+      "Key": "PARAM_OpArg_ParamLookup_Error_Locate_Row",
+      "Text": "在参数 {1} 中找不到第 {0} 行。"
+    },
+    {
+      "Key": "PARAM_OpArg_Average_Hint_1",
+      "Text": "字段名称"
+    },
+    {
+      "Key": "PARAM_OpArg_Average_Hint_2",
+      "Text": "行选择器"
+    },
+    {
+      "Key": "PARAM_OpArg_Average_TT",
+      "Text": "给出使用给定选择器找到的单元格/字段的平均值，针对所选参数。"
+    },
+    {
+      "Key": "PARAM_OpArg_Average_Error_Locate_Field",
+      "Text": "找不到字段 {0}。"
+    },
+    {
+      "Key": "PARAM_OpArg_Average_Error_Invalid_Type",
+      "Text": "无法对字段 {0} 求平均值"
+    },
+    {
+      "Key": "PARAM_OpArg_Median_Hint_1",
+      "Text": "字段名称"
+    },
+    {
+      "Key": "PARAM_OpArg_Median_Hint_2",
+      "Text": "行选择器"
+    },
+    {
+      "Key": "PARAM_OpArg_Median_TT",
+      "Text": "为所选参数提供使用给定选择器找到的单元格/字段的中值。"
+    },
+    {
+      "Key": "PARAM_OpArg_Median_Error_Locate_Field",
+      "Text": "找不到字段 {0}。"
+    },
+    {
+      "Key": "PARAM_OpArg_Mode_Hint_1",
+      "Text": "字段名称"
+    },
+    {
+      "Key": "PARAM_OpArg_Mode_Hint_2",
+      "Text": "行选择器"
+    },
+    {
+      "Key": "PARAM_OpArg_Mode_TT",
+      "Text": "为所选参数提供使用给定选择器找到的单元格/字段的最常见值。"
+    },
+    {
+      "Key": "PARAM_OpArg_Mode_Error_Locate_Field",
+      "Text": "找不到字段 {0}。"
+    },
+    {
+      "Key": "PARAM_OpArg_Min_Hint_1",
+      "Text": "字段名称"
+    },
+    {
+      "Key": "PARAM_OpArg_Min_Hint_2",
+      "Text": "行选择器"
+    },
+    {
+      "Key": "PARAM_OpArg_Min_TT",
+      "Text": "给出给定参数、行选择器和字段中找到的单元格/字段的最小值。"
+    },
+    {
+      "Key": "PARAM_OpArg_Min_Error_Locate_Field",
+      "Text": "找不到字段 {0}。"
+    },
+    {
+      "Key": "PARAM_OpArg_Max_Hint_1",
+      "Text": "字段名称"
+    },
+    {
+      "Key": "PARAM_OpArg_Max_Hint_2",
+      "Text": "行选择器"
+    },
+    {
+      "Key": "PARAM_OpArg_Max_TT",
+      "Text": "给出给定参数、行选择器和字段所找到的单元格/字段的最大值。"
+    },
+    {
+      "Key": "PARAM_OpArg_Max_Error_Locate_Field",
+      "Text": "找不到字段 {0}。"
+    },
+    {
+      "Key": "PARAM_OpArg_Random_Hint_1",
+      "Text": "最小数字（包含）"
+    },
+    {
+      "Key": "PARAM_OpArg_Random_Hint_2",
+      "Text": "最大数字（不含）"
+    },
+    {
+      "Key": "PARAM_OpArg_Random_Hint_TT",
+      "Text": "为每个选定的值随机生成一个介于给定值之间的小数。"
+    },
+    {
+      "Key": "PARAM_OpArg_Random_Error_Parse_Min_Max_Values",
+      "Text": "无法读取随机值的最小值和最大值。"
+    },
+    {
+      "Key": "PARAM_OpArg_Random_Error_Max_Higher_Than_Min",
+      "Text": "随机最大值必须大于最小值。"
+    },
+    {
+      "Key": "PARAM_OpArg_RandInt_Hint_1",
+      "Text": "最小整数（包含）"
+    },
+    {
+      "Key": "PARAM_OpArg_RandInt_Hint_2",
+      "Text": "最大整数（包含）"
+    },
+    {
+      "Key": "PARAM_OpArg_RandInt_TT",
+      "Text": "为每个选中值返回给定值之间的随机整数。"
+    },
+    {
+      "Key": "PARAM_OpArg_RandInt_Error_Parse_Min_Max_Values",
+      "Text": "无法读取随机值的最小值和最大值。"
+    },
+    {
+      "Key": "PARAM_OpArg_RandInt_Error_Max_Higher_Than_Min",
+      "Text": "随机最大值必须大于最小值。"
+    },
+    {
+      "Key": "PARAM_OpArg_RandFrom_Hint_1",
+      "Text": "参数名称"
+    },
+    {
+      "Key": "PARAM_OpArg_RandFrom_Hint_2",
+      "Text": "字段名称"
+    },
+    {
+      "Key": "PARAM_OpArg_RandFrom_Hint_3",
+      "Text": "行选择器"
+    },
+    {
+      "Key": "PARAM_OpArg_RandFrom_TT",
+      "Text": "根据给定的参数、行选择器和字段，为每个选定的值从找到的单元格/字段中随机提供一个值。"
+    },
+    {
+      "Key": "PARAM_OpArg_ParamIndex_TT",
+      "Text": "为所选参数提供一个整数值，从0开始，每个所选参数增加1。"
+    },
+    {
+      "Key": "PARAM_OpArg_RowIndex_TT",
+      "Text": "为所选行提供一个整数，从 0 开始，每选择一行递增 1。"
+    },
+    {
+      "Key": "PARAM_OpArg_FieldIndex_TT",
+      "Text": "为所选单元格/字段提供一个整数，从0开始，每个所选单元格/字段递增1。"
+    },
+    {
+      "Key": "PARAM_OpArg_ContextualArg_Wrong_Arg_Count",
+      "Text": "上下文值 {0} 的参数数量错误。期望的是 {1}。"
+    }
+  ]
+}

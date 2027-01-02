@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "SOUND_INDOOR_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "声音室内类型"
     }
   ],
   "Options": [
@@ -12,7 +16,11 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Outdoors"
+          "Text": "Type 0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "室外"
         }
       ]
     },
@@ -21,7 +29,11 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Indoors"
+          "Text": "Type 1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "室内"
         }
       ]
     }

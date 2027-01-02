@@ -1,0 +1,2243 @@
+{
+  "Name": "DefaultKeyAssign",
+  "Entries": [
+    {
+      "ID": 0,
+      "Entries": [
+        "DebugMenu：模式切换"
+      ]
+    },
+    {
+      "ID": 2,
+      "Entries": [
+        "调试菜单：↑"
+      ]
+    },
+    {
+      "ID": 3,
+      "Entries": [
+        "调试菜单：↓"
+      ]
+    },
+    {
+      "ID": 4,
+      "Entries": [
+        "调试菜单：←"
+      ]
+    },
+    {
+      "ID": 5,
+      "Entries": [
+        "调试菜单：→"
+      ]
+    },
+    {
+      "ID": 6,
+      "Entries": [
+        "DebugMenu：参数初始化"
+      ]
+    },
+    {
+      "ID": 7,
+      "Entries": [
+        "DebugMenu：10倍缩放"
+      ]
+    },
+    {
+      "ID": 8,
+      "Entries": [
+        "DebugMenu：100倍缩放"
+      ]
+    },
+    {
+      "ID": 9,
+      "Entries": [
+        "DebugMenu：父操作"
+      ]
+    },
+    {
+      "ID": 10,
+      "Entries": [
+        "DebugMenu：决定"
+      ]
+    },
+    {
+      "ID": 11,
+      "Entries": [
+        "DebugMenu：返回"
+      ]
+    },
+    {
+      "ID": 12,
+      "Entries": [
+        "DebugMenu：十进制运算减法"
+      ]
+    },
+    {
+      "ID": 13,
+      "Entries": [
+        "DebugMenu：打开窗口"
+      ]
+    },
+    {
+      "ID": 14,
+      "Entries": [
+        "DebugMenu：关闭窗口"
+      ]
+    },
+    {
+      "ID": 15,
+      "Entries": [
+        "DebugMenu：选择下一个窗口"
+      ]
+    },
+    {
+      "ID": 16,
+      "Entries": [
+        "DebugMenu：选择之前的窗口"
+      ]
+    },
+    {
+      "ID": 17,
+      "Entries": [
+        "DebugMenu：窗口的移动"
+      ]
+    },
+    {
+      "ID": 18,
+      "Entries": [
+        "DebugMenu：快速移动窗口"
+      ]
+    },
+    {
+      "ID": 19,
+      "Entries": [
+        "DebugMenu：窗口放大"
+      ]
+    },
+    {
+      "ID": 20,
+      "Entries": [
+        "DebugMenu：窗口大小"
+      ]
+    },
+    {
+      "ID": 21,
+      "Entries": [
+        "DebugMenu：日志输出"
+      ]
+    },
+    {
+      "ID": 22,
+      "Entries": [
+        "DebugMenu：ノード制御用"
+      ]
+    },
+    {
+      "ID": 23,
+      "Entries": [
+        "DebugMenu：打开子窗口"
+      ]
+    },
+    {
+      "ID": 24,
+      "Entries": [
+        "DebugMenu：关闭子窗口"
+      ]
+    },
+    {
+      "ID": 25,
+      "Entries": [
+        "DebugMenu：打开值输入窗口"
+      ]
+    },
+    {
+      "ID": 26,
+      "Entries": [
+        "DebugMenu：打开 Devmenu 的搜索窗口"
+      ]
+    },
+    {
+      "ID": 27,
+      "Entries": [
+        "DebugMenu：左键X"
+      ]
+    },
+    {
+      "ID": 28,
+      "Entries": [
+        "DebugMenu：左摇杆Y"
+      ]
+    },
+    {
+      "ID": 29,
+      "Entries": [
+        "DebugMenu：右键X"
+      ]
+    },
+    {
+      "ID": 30,
+      "Entries": [
+        "DebugMenu：右操纵杆Y"
+      ]
+    },
+    {
+      "ID": 31,
+      "Entries": [
+        "DebugMenu：[界面]选择下一个窗口"
+      ]
+    },
+    {
+      "ID": 32,
+      "Entries": [
+        "DebugMenu：选择[界面]前的窗口"
+      ]
+    },
+    {
+      "ID": 33,
+      "Entries": [
+        "DebugMenu：[界面]值进行递增"
+      ]
+    },
+    {
+      "ID": 34,
+      "Entries": [
+        "DebugMenu：[界面]值恢复"
+      ]
+    },
+    {
+      "ID": 35,
+      "Entries": [
+        "DebugMenu：[界面]鼠标左键"
+      ]
+    },
+    {
+      "ID": 36,
+      "Entries": [
+        "DebugMenu：[界面]鼠标右键"
+      ]
+    },
+    {
+      "ID": 37,
+      "Entries": [
+        "DebugMenu：[界面]鼠标中"
+      ]
+    },
+    {
+      "ID": 38,
+      "Entries": [
+        "DebugMenu：[界面]切换键"
+      ]
+    },
+    {
+      "ID": 39,
+      "Entries": [
+        "DebugMenu：[界面] 选项键"
+      ]
+    },
+    {
+      "ID": 40,
+      "Entries": [
+        "DebugMenu：[界面] 控制键"
+      ]
+    },
+    {
+      "ID": 1000,
+      "Entries": [
+        "暂停：下一帧"
+      ]
+    },
+    {
+      "ID": 2000,
+      "Entries": [
+        "DebugCam：10倍"
+      ]
+    },
+    {
+      "ID": 2001,
+      "Entries": [
+        "DebugCam：100倍"
+      ]
+    },
+    {
+      "ID": 2002,
+      "Entries": [
+        "DebugCam：前后移动"
+      ]
+    },
+    {
+      "ID": 2003,
+      "Entries": [
+        "DebugCam：左右移动"
+      ]
+    },
+    {
+      "ID": 2004,
+      "Entries": [
+        "DebugCam：向上移动"
+      ]
+    },
+    {
+      "ID": 2005,
+      "Entries": [
+        "DebugCam：向下移动"
+      ]
+    },
+    {
+      "ID": 2006,
+      "Entries": [
+        "DebugCam：左右旋转"
+      ]
+    },
+    {
+      "ID": 2007,
+      "Entries": [
+        "DebugCam：上下旋转"
+      ]
+    },
+    {
+      "ID": 2008,
+      "Entries": [
+        "DebugCam：顺时针旋转"
+      ]
+    },
+    {
+      "ID": 2009,
+      "Entries": [
+        "DebugCam：逆时针旋转"
+      ]
+    },
+    {
+      "ID": 2010,
+      "Entries": [
+        "DebugCam：鼠标：右键点击"
+      ]
+    },
+    {
+      "ID": 2011,
+      "Entries": [
+        "DebugCam：鼠标：左键点击"
+      ]
+    },
+    {
+      "ID": 2012,
+      "Entries": [
+        "DebugCam：鼠标：滚轮旋转"
+      ]
+    },
+    {
+      "ID": 3000,
+      "Entries": [
+        "游戏内：10倍"
+      ]
+    },
+    {
+      "ID": 3001,
+      "Entries": [
+        "游戏内：0.1倍"
+      ]
+    },
+    {
+      "ID": 3002,
+      "Entries": [
+        "游戏内：位置重置"
+      ]
+    },
+    {
+      "ID": 3003,
+      "Entries": [
+        "游戏内：相机重置"
+      ]
+    },
+    {
+      "ID": 3004,
+      "Entries": [
+        "游戏内：相机模式切换"
+      ]
+    },
+    {
+      "ID": 3005,
+      "Entries": [
+        "游戏内：1帧更新"
+      ]
+    },
+    {
+      "ID": 3006,
+      "Entries": [
+        "游戏内：截图"
+      ]
+    },
+    {
+      "ID": 3007,
+      "Entries": [
+        "游戏内：查看器结束L"
+      ]
+    },
+    {
+      "ID": 3008,
+      "Entries": [
+        "游戏内：视图结束R"
+      ]
+    },
+    {
+      "ID": 3009,
+      "Entries": [
+        "游戏内：动作变更"
+      ]
+    },
+    {
+      "ID": 3010,
+      "Entries": [
+        "游戏内：菜单"
+      ]
+    },
+    {
+      "ID": 3011,
+      "Entries": [
+        "游戏内：地图菜单"
+      ]
+    },
+    {
+      "ID": 3012,
+      "Entries": [
+        "游戏内：动作"
+      ]
+    },
+    {
+      "ID": 3013,
+      "Entries": [
+        "游戏内：动作：触发器"
+      ]
+    },
+    {
+      "ID": 3014,
+      "Entries": [
+        "游戏内：动作独立按钮版"
+      ]
+    },
+    {
+      "ID": 3015,
+      "Entries": [
+        "游戏内：动作按钮版：触发"
+      ]
+    },
+    {
+      "ID": 3016,
+      "Entries": [
+        "游戏内：调试冲刺"
+      ]
+    },
+    {
+      "ID": 3017,
+      "Entries": [
+        "游戏内：调试冲刺2"
+      ]
+    },
+    {
+      "ID": 3018,
+      "Entries": [
+        "游戏内：调试冲刺3"
+      ]
+    },
+    {
+      "ID": 3019,
+      "Entries": [
+        "游戏内：调试提升"
+      ]
+    },
+    {
+      "ID": 3020,
+      "Entries": [
+        "游戏内：调试下降"
+      ]
+    },
+    {
+      "ID": 3021,
+      "Entries": [
+        "游戏内：调试无效"
+      ]
+    },
+    {
+      "ID": 3022,
+      "Entries": [
+        "游戏内：调试超级冲刺"
+      ]
+    },
+    {
+      "ID": 3023,
+      "Entries": [
+        "游戏内：前后移动"
+      ]
+    },
+    {
+      "ID": 3024,
+      "Entries": [
+        "游戏内：左右移动"
+      ]
+    },
+    {
+      "ID": 3025,
+      "Entries": [
+        "游戏内：左右旋转"
+      ]
+    },
+    {
+      "ID": 3026,
+      "Entries": [
+        "游戏内：上下旋转"
+      ]
+    },
+    {
+      "ID": 3027,
+      "Entries": [
+        "游戏内：左右旋转（鼠标）"
+      ]
+    },
+    {
+      "ID": 3028,
+      "Entries": [
+        "游戏内：上下旋转（鼠标）"
+      ]
+    },
+    {
+      "ID": 3029,
+      "Entries": [
+        "游戏内：步行移动"
+      ]
+    },
+    {
+      "ID": 3030,
+      "Entries": [
+        "游戏内：右手攻击（也可用于动作请求）"
+      ]
+    },
+    {
+      "ID": 3031,
+      "Entries": [
+        "游戏内：右手2攻击（也可用于动作请求）"
+      ]
+    },
+    {
+      "ID": 3032,
+      "Entries": [
+        "游戏内：左手攻击（也可用于动作请求）"
+      ]
+    },
+    {
+      "ID": 3033,
+      "Entries": [
+        "游戏内：左手2攻击（也可用于动作请求）"
+      ]
+    },
+    {
+      "ID": 3034,
+      "Entries": [
+        "游戏内：特殊移动（也可用于动作请求）"
+      ]
+    },
+    {
+      "ID": 3035,
+      "Entries": [
+        "游戏内：旧武器更换（单手←→双手）（也可用于动作请求）"
+      ]
+    },
+    {
+      "ID": 3036,
+      "Entries": [
+        "游戏内：武器更换（单手←→双手）"
+      ]
+    },
+    {
+      "ID": 3037,
+      "Entries": [
+        "游戏内：握持开关（右手前<-->左手前）（也可用于动作请求）"
+      ]
+    },
+    {
+      "ID": 3038,
+      "Entries": [
+        "游戏内：道具使用（动作请求也可使用）"
+      ]
+    },
+    {
+      "ID": 3039,
+      "Entries": [
+        "游戏内：右手武器变更（也可用于动作请求）"
+      ]
+    },
+    {
+      "ID": 3040,
+      "Entries": [
+        "游戏内：左手武器变更（也可用于动作请求）"
+      ]
+    },
+    {
+      "ID": 3041,
+      "Entries": [
+        "游戏内：道具变更（也可用于动作请求）"
+      ]
+    },
+    {
+      "ID": 3042,
+      "Entries": [
+        "游戏内：特殊移动：触发"
+      ]
+    },
+    {
+      "ID": 3043,
+      "Entries": [
+        "游戏内：R3（调试）（也用于动作请求）"
+      ]
+    },
+    {
+      "ID": 3044,
+      "Entries": [
+        "游戏内：L3（调试）（也用于动作请求）"
+      ]
+    },
+    {
+      "ID": 3045,
+      "Entries": [
+        "游戏内：触摸板右侧（也可用于动作请求）"
+      ]
+    },
+    {
+      "ID": 3046,
+      "Entries": [
+        "游戏内：触摸板左侧（也可用于动作请求）"
+      ]
+    },
+    {
+      "ID": 3047,
+      "Entries": [
+        "游戏内：ジャンプ"
+      ]
+    },
+    {
+      "ID": 3048,
+      "Entries": [
+        "游戏内：跳跃2"
+      ]
+    },
+    {
+      "ID": 3049,
+      "Entries": [
+        "游戏内：叫马"
+      ]
+    },
+    {
+      "ID": 3050,
+      "Entries": [
+        "游戏内：魔法R1"
+      ]
+    },
+    {
+      "ID": 3051,
+      "Entries": [
+        "游戏内：魔法R2"
+      ]
+    },
+    {
+      "ID": 3052,
+      "Entries": [
+        "游戏内：魔法L1"
+      ]
+    },
+    {
+      "ID": 3053,
+      "Entries": [
+        "游戏内：魔法L2"
+      ]
+    },
+    {
+      "ID": 3054,
+      "Entries": [
+        "游戏内：精密射击放大"
+      ]
+    },
+    {
+      "ID": 3055,
+      "Entries": [
+        "游戏内：精密射击放大"
+      ]
+    },
+    {
+      "ID": 3056,
+      "Entries": [
+        "游戏内：穿透：○"
+      ]
+    },
+    {
+      "ID": 3057,
+      "Entries": [
+        "游戏内：穿透：×"
+      ]
+    },
+    {
+      "ID": 3058,
+      "Entries": [
+        "游戏内：穿透：□"
+      ]
+    },
+    {
+      "ID": 3059,
+      "Entries": [
+        "游戏内：穿透：△"
+      ]
+    },
+    {
+      "ID": 3060,
+      "Entries": [
+        "游戏内：穿透：L1"
+      ]
+    },
+    {
+      "ID": 3061,
+      "Entries": [
+        "游戏内：穿透：L2"
+      ]
+    },
+    {
+      "ID": 3062,
+      "Entries": [
+        "游戏内：穿透：R1"
+      ]
+    },
+    {
+      "ID": 3063,
+      "Entries": [
+        "游戏内：穿透：R2"
+      ]
+    },
+    {
+      "ID": 3064,
+      "Entries": [
+        "游戏内：穿透：左摇杆的拉杆机制X"
+      ]
+    },
+    {
+      "ID": 3065,
+      "Entries": [
+        "游戏内：穿透：左摇杆的拉杆机制"
+      ]
+    },
+    {
+      "ID": 3066,
+      "Entries": [
+        "游戏内：敌人调试操作左↑"
+      ]
+    },
+    {
+      "ID": 3067,
+      "Entries": [
+        "游戏内：敌人调试操作左↓"
+      ]
+    },
+    {
+      "ID": 3068,
+      "Entries": [
+        "游戏内：敌人调试操作左←"
+      ]
+    },
+    {
+      "ID": 3069,
+      "Entries": [
+        "游戏内：敌人调试操作左→"
+      ]
+    },
+    {
+      "ID": 3070,
+      "Entries": [
+        "游戏内：敌人调试操作右↑"
+      ]
+    },
+    {
+      "ID": 3071,
+      "Entries": [
+        "游戏内：敌人调试操作右↓"
+      ]
+    },
+    {
+      "ID": 3072,
+      "Entries": [
+        "游戏内：敌人调试操作右←"
+      ]
+    },
+    {
+      "ID": 3073,
+      "Entries": [
+        "游戏内：敌人调试操作右→"
+      ]
+    },
+    {
+      "ID": 3074,
+      "Entries": [
+        "游戏内：敌人调试操作L1"
+      ]
+    },
+    {
+      "ID": 3075,
+      "Entries": [
+        "游戏内：敌人调试操作R1"
+      ]
+    },
+    {
+      "ID": 3076,
+      "Entries": [
+        "游戏内：敌人调试操作L2"
+      ]
+    },
+    {
+      "ID": 3077,
+      "Entries": [
+        "游戏内：敌人调试操作R2"
+      ]
+    },
+    {
+      "ID": 3078,
+      "Entries": [
+        "游戏内：菜单：决定"
+      ]
+    },
+    {
+      "ID": 3079,
+      "Entries": [
+        "游戏内：菜单：取消"
+      ]
+    },
+    {
+      "ID": 3080,
+      "Entries": [
+        "游戏内：手势：向前突刺"
+      ]
+    },
+    {
+      "ID": 3081,
+      "Entries": [
+        "游戏内：手势：向后伸出"
+      ]
+    },
+    {
+      "ID": 3082,
+      "Entries": [
+        "游戏内：手势：向左伸出"
+      ]
+    },
+    {
+      "ID": 3083,
+      "Entries": [
+        "游戏内：手势：向右伸出"
+      ]
+    },
+    {
+      "ID": 3084,
+      "Entries": [
+        "游戏内：手势：向上推"
+      ]
+    },
+    {
+      "ID": 3085,
+      "Entries": [
+        "游戏内：手势：向下刺出"
+      ]
+    },
+    {
+      "ID": 3086,
+      "Entries": [
+        "游戏内：手势：右转"
+      ]
+    },
+    {
+      "ID": 3087,
+      "Entries": [
+        "游戏内：手势：左转"
+      ]
+    },
+    {
+      "ID": 3088,
+      "Entries": [
+        "游戏内：手势：向前倾斜"
+      ]
+    },
+    {
+      "ID": 3089,
+      "Entries": [
+        "游戏内：手势：向后倾斜"
+      ]
+    },
+    {
+      "ID": 3090,
+      "Entries": [
+        "游戏内：手势：向左倾斜"
+      ]
+    },
+    {
+      "ID": 3091,
+      "Entries": [
+        "游戏内：手势：向右倾斜"
+      ]
+    },
+    {
+      "ID": 3092,
+      "Entries": [
+        "游戏内：手势：上下摇晃"
+      ]
+    },
+    {
+      "ID": 3093,
+      "Entries": [
+        "游戏内：鼠标调试：右键点击"
+      ]
+    },
+    {
+      "ID": 3094,
+      "Entries": [
+        "游戏内：鼠标调试：左键点击"
+      ]
+    },
+    {
+      "ID": 4000,
+      "Entries": [
+        "BootMenu：左↑：重复"
+      ]
+    },
+    {
+      "ID": 4001,
+      "Entries": [
+        "BootMenu：左↓：重复"
+      ]
+    },
+    {
+      "ID": 4002,
+      "Entries": [
+        "BootMenu：左←：重复"
+      ]
+    },
+    {
+      "ID": 4003,
+      "Entries": [
+        "BootMenu：左→：重复"
+      ]
+    },
+    {
+      "ID": 4004,
+      "Entries": [
+        "BootMenu：左↑：触发"
+      ]
+    },
+    {
+      "ID": 4005,
+      "Entries": [
+        "BootMenu：左↓：触发"
+      ]
+    },
+    {
+      "ID": 4006,
+      "Entries": [
+        "BootMenu：左←：触发"
+      ]
+    },
+    {
+      "ID": 4007,
+      "Entries": [
+        "BootMenu：左→：触发"
+      ]
+    },
+    {
+      "ID": 4008,
+      "Entries": [
+        "BootMenu：左↑：普通"
+      ]
+    },
+    {
+      "ID": 4009,
+      "Entries": [
+        "BootMenu：左↓：普通"
+      ]
+    },
+    {
+      "ID": 4010,
+      "Entries": [
+        "BootMenu：左←：普通"
+      ]
+    },
+    {
+      "ID": 4011,
+      "Entries": [
+        "BootMenu：左→：普通"
+      ]
+    },
+    {
+      "ID": 4012,
+      "Entries": [
+        "BootMenu：右↑：触发"
+      ]
+    },
+    {
+      "ID": 4013,
+      "Entries": [
+        "BootMenu：右↓：触发"
+      ]
+    },
+    {
+      "ID": 4014,
+      "Entries": [
+        "BootMenu：右←：触发"
+      ]
+    },
+    {
+      "ID": 4015,
+      "Entries": [
+        "BootMenu：右→：触发"
+      ]
+    },
+    {
+      "ID": 4016,
+      "Entries": [
+        "BootMenu：右↑：普通"
+      ]
+    },
+    {
+      "ID": 4017,
+      "Entries": [
+        "BootMenu：右↓：普通"
+      ]
+    },
+    {
+      "ID": 4018,
+      "Entries": [
+        "BootMenu：右←：普通"
+      ]
+    },
+    {
+      "ID": 4019,
+      "Entries": [
+        "BootMenu：右→：普通"
+      ]
+    },
+    {
+      "ID": 4020,
+      "Entries": [
+        "BootMenu：L1：普通"
+      ]
+    },
+    {
+      "ID": 4021,
+      "Entries": [
+        "BootMenu：R1：普通"
+      ]
+    },
+    {
+      "ID": 4022,
+      "Entries": [
+        "BootMenu：L2：普通"
+      ]
+    },
+    {
+      "ID": 4023,
+      "Entries": [
+        "BootMenu：R2：普通"
+      ]
+    },
+    {
+      "ID": 4024,
+      "Entries": [
+        "BootMenu：L3：普通"
+      ]
+    },
+    {
+      "ID": 4025,
+      "Entries": [
+        "BootMenu：R3：普通"
+      ]
+    },
+    {
+      "ID": 4026,
+      "Entries": [
+        "BootMenu：L1：触发"
+      ]
+    },
+    {
+      "ID": 4027,
+      "Entries": [
+        "BootMenu：R1：触发"
+      ]
+    },
+    {
+      "ID": 4028,
+      "Entries": [
+        "BootMenu：L2：触发"
+      ]
+    },
+    {
+      "ID": 4029,
+      "Entries": [
+        "BootMenu：R2：触发"
+      ]
+    },
+    {
+      "ID": 4030,
+      "Entries": [
+        "启动菜单：确定"
+      ]
+    },
+    {
+      "ID": 4031,
+      "Entries": [
+        "启动菜单：NG"
+      ]
+    },
+    {
+      "ID": 5000,
+      "Entries": [
+        "地图贴纸：已创建"
+      ]
+    },
+    {
+      "ID": 5001,
+      "Entries": [
+        "地图贴纸：未使用"
+      ]
+    },
+    {
+      "ID": 6000,
+      "Entries": [
+        "MenuViewer：视图结束"
+      ]
+    },
+    {
+      "ID": 6001,
+      "Entries": [
+        "MenuViewer：视图结束"
+      ]
+    },
+    {
+      "ID": 6002,
+      "Entries": [
+        "菜单查看器：10倍"
+      ]
+    },
+    {
+      "ID": 6003,
+      "Entries": [
+        "菜单查看器：0.1倍"
+      ]
+    },
+    {
+      "ID": 6004,
+      "Entries": [
+        "菜单查看器：模型左旋转"
+      ]
+    },
+    {
+      "ID": 6005,
+      "Entries": [
+        "MenuViewer：模型旋转"
+      ]
+    },
+    {
+      "ID": 6006,
+      "Entries": [
+        "MenuViewer：下一个动画索引"
+      ]
+    },
+    {
+      "ID": 6007,
+      "Entries": [
+        "MenuViewer：前动画索引"
+      ]
+    },
+    {
+      "ID": 6008,
+      "Entries": [
+        "MenuViewer：下一个动画索引：触发器"
+      ]
+    },
+    {
+      "ID": 6009,
+      "Entries": [
+        "MenuViewer：前动画索引：触发器"
+      ]
+    },
+    {
+      "ID": 6010,
+      "Entries": [
+        "MenuViewer：动画索引A倍速"
+      ]
+    },
+    {
+      "ID": 6011,
+      "Entries": [
+        "MenuViewer：动画索引B倍速"
+      ]
+    },
+    {
+      "ID": 6012,
+      "Entries": [
+        "菜单查看器：原点注视"
+      ]
+    },
+    {
+      "ID": 6013,
+      "Entries": [
+        "MenuViewer：位置重置"
+      ]
+    },
+    {
+      "ID": 6014,
+      "Entries": [
+        "菜单查看器：○按钮"
+      ]
+    },
+    {
+      "ID": 6015,
+      "Entries": [
+        "菜单查看器：×按钮"
+      ]
+    },
+    {
+      "ID": 6016,
+      "Entries": [
+        "菜单查看器：OK按钮（仅限鼠标）"
+      ]
+    },
+    {
+      "ID": 6017,
+      "Entries": [
+        "菜单查看器：○按钮：触发"
+      ]
+    },
+    {
+      "ID": 6018,
+      "Entries": [
+        "菜单查看器：×按钮：触发"
+      ]
+    },
+    {
+      "ID": 6019,
+      "Entries": [
+        "菜单查看器：OK按钮（仅限面板）"
+      ]
+    },
+    {
+      "ID": 6020,
+      "Entries": [
+        "MenuViewer：OK按钮（仅限键盘）"
+      ]
+    },
+    {
+      "ID": 6021,
+      "Entries": [
+        "菜单查看器：OK按钮（仅限鼠标）"
+      ]
+    },
+    {
+      "ID": 6022,
+      "Entries": [
+        "菜单查看器：取消按钮（仅限面板）"
+      ]
+    },
+    {
+      "ID": 6023,
+      "Entries": [
+        "MenuViewer：取消按钮（仅鼠标）"
+      ]
+    },
+    {
+      "ID": 6024,
+      "Entries": [
+        "菜单查看器：暂停动画"
+      ]
+    },
+    {
+      "ID": 6025,
+      "Entries": [
+        "菜单查看器：动作应用"
+      ]
+    },
+    {
+      "ID": 6026,
+      "Entries": [
+        "MenuViewer：下一动画帧"
+      ]
+    },
+    {
+      "ID": 6027,
+      "Entries": [
+        "MenuViewer：前动画帧"
+      ]
+    },
+    {
+      "ID": 6028,
+      "Entries": [
+        "MenuViewer：列表标签页增加"
+      ]
+    },
+    {
+      "ID": 6029,
+      "Entries": [
+        "MenuViewer：列表标签页减少"
+      ]
+    },
+    {
+      "ID": 6030,
+      "Entries": [
+        "MenuViewer：列出物品增加"
+      ]
+    },
+    {
+      "ID": 6031,
+      "Entries": [
+        "MenuViewer：列表物品减少"
+      ]
+    },
+    {
+      "ID": 6032,
+      "Entries": [
+        "MenuViewer：列表标签页增加：触发器"
+      ]
+    },
+    {
+      "ID": 6033,
+      "Entries": [
+        "MenuViewer：列表标签页减少：触发器"
+      ]
+    },
+    {
+      "ID": 6034,
+      "Entries": [
+        "菜单查看器：商店物品增加：触发器"
+      ]
+    },
+    {
+      "ID": 6035,
+      "Entries": [
+        "菜单查看器：商店物品减少：触发器"
+      ]
+    },
+    {
+      "ID": 6036,
+      "Entries": [
+        "菜单查看器：列表OK"
+      ]
+    },
+    {
+      "ID": 6037,
+      "Entries": [
+        "菜单查看器：无列表"
+      ]
+    },
+    {
+      "ID": 6038,
+      "Entries": [
+        "MenuViewer：列表A倍速"
+      ]
+    },
+    {
+      "ID": 6039,
+      "Entries": [
+        "MenuViewer：列表B倍速"
+      ]
+    },
+    {
+      "ID": 6040,
+      "Entries": [
+        "菜单查看器：左↑"
+      ]
+    },
+    {
+      "ID": 6041,
+      "Entries": [
+        "菜单查看器：左↓"
+      ]
+    },
+    {
+      "ID": 6042,
+      "Entries": [
+        "菜单查看器：左←"
+      ]
+    },
+    {
+      "ID": 6043,
+      "Entries": [
+        "菜单查看器：左→"
+      ]
+    },
+    {
+      "ID": 6044,
+      "Entries": [
+        "MenuViewer: 左↑：高速"
+      ]
+    },
+    {
+      "ID": 6045,
+      "Entries": [
+        "MenuViewer: 左↓：高速"
+      ]
+    },
+    {
+      "ID": 6046,
+      "Entries": [
+        "菜单查看器：左↑：触发"
+      ]
+    },
+    {
+      "ID": 6047,
+      "Entries": [
+        "菜单查看器：左↓：触发"
+      ]
+    },
+    {
+      "ID": 6048,
+      "Entries": [
+        "菜单查看器：左←：触发"
+      ]
+    },
+    {
+      "ID": 6049,
+      "Entries": [
+        "菜单查看器：左→：触发"
+      ]
+    },
+    {
+      "ID": 6050,
+      "Entries": [
+        "菜单查看器：右↑：重复"
+      ]
+    },
+    {
+      "ID": 6051,
+      "Entries": [
+        "菜单查看器：右↓：重复"
+      ]
+    },
+    {
+      "ID": 6052,
+      "Entries": [
+        "菜单查看器：右←：重复"
+      ]
+    },
+    {
+      "ID": 6053,
+      "Entries": [
+        "菜单查看器：右→：重复"
+      ]
+    },
+    {
+      "ID": 6054,
+      "Entries": [
+        "MenuViewer: 右↑：通常"
+      ]
+    },
+    {
+      "ID": 6055,
+      "Entries": [
+        "MenuViewer: 右↓：通常"
+      ]
+    },
+    {
+      "ID": 6056,
+      "Entries": [
+        "MenuViewer: 右←：通常"
+      ]
+    },
+    {
+      "ID": 6057,
+      "Entries": [
+        "菜单查看器：右→：通常"
+      ]
+    },
+    {
+      "ID": 6058,
+      "Entries": [
+        "菜单查看器：右↑：触发"
+      ]
+    },
+    {
+      "ID": 6059,
+      "Entries": [
+        "菜单查看器：右↓：触发"
+      ]
+    },
+    {
+      "ID": 6060,
+      "Entries": [
+        "菜单查看器：右←：触发"
+      ]
+    },
+    {
+      "ID": 6061,
+      "Entries": [
+        "菜单查看器：右→：触发器"
+      ]
+    },
+    {
+      "ID": 6062,
+      "Entries": [
+        "菜单查看器：L1"
+      ]
+    },
+    {
+      "ID": 6063,
+      "Entries": [
+        "菜单查看器：R1"
+      ]
+    },
+    {
+      "ID": 6064,
+      "Entries": [
+        "菜单查看器：L2"
+      ]
+    },
+    {
+      "ID": 6065,
+      "Entries": [
+        "菜单查看器：R2"
+      ]
+    },
+    {
+      "ID": 6066,
+      "Entries": [
+        "菜单查看器：L3"
+      ]
+    },
+    {
+      "ID": 6067,
+      "Entries": [
+        "菜单查看器：R3"
+      ]
+    },
+    {
+      "ID": 6068,
+      "Entries": [
+        "菜单查看器：L1：触发"
+      ]
+    },
+    {
+      "ID": 6069,
+      "Entries": [
+        "菜单查看器：R1：触发"
+      ]
+    },
+    {
+      "ID": 6070,
+      "Entries": [
+        "菜单查看器：L2：触发"
+      ]
+    },
+    {
+      "ID": 6071,
+      "Entries": [
+        "MenuViewer:R2：触发器"
+      ]
+    },
+    {
+      "ID": 6072,
+      "Entries": [
+        "菜单查看器：L3：触发器"
+      ]
+    },
+    {
+      "ID": 6073,
+      "Entries": [
+        "MenuViewer:R3：触发"
+      ]
+    },
+    {
+      "ID": 6074,
+      "Entries": [
+        "菜单查看器：L1：重复"
+      ]
+    },
+    {
+      "ID": 6075,
+      "Entries": [
+        "菜单查看器：R1：重复"
+      ]
+    },
+    {
+      "ID": 6076,
+      "Entries": [
+        "菜单查看器：L2：重复"
+      ]
+    },
+    {
+      "ID": 6077,
+      "Entries": [
+        "菜单查看器：R2：重复"
+      ]
+    },
+    {
+      "ID": 6078,
+      "Entries": [
+        "菜单查看器：模型前后移动"
+      ]
+    },
+    {
+      "ID": 6079,
+      "Entries": [
+        "菜单查看器：模型左右移动"
+      ]
+    },
+    {
+      "ID": 6080,
+      "Entries": [
+        "菜单查看器：在模型上移动"
+      ]
+    },
+    {
+      "ID": 6081,
+      "Entries": [
+        "MenuViewer：模型下移"
+      ]
+    },
+    {
+      "ID": 6082,
+      "Entries": [
+        "MenuViewer：模型与相机左右旋转"
+      ]
+    },
+    {
+      "ID": 6083,
+      "Entries": [
+        "MenuViewer：模型与相机上下旋转"
+      ]
+    },
+    {
+      "ID": 6084,
+      "Entries": [
+        "MenuViewer：按住触摸板"
+      ]
+    },
+    {
+      "ID": 6085,
+      "Entries": [
+        "MenuViewer：启动手势菜单"
+      ]
+    },
+    {
+      "ID": 6086,
+      "Entries": [
+        "菜单查看器：开始"
+      ]
+    },
+    {
+      "ID": 6087,
+      "Entries": [
+        "菜单查看器：魔法左切换：触发器"
+      ]
+    },
+    {
+      "ID": 6088,
+      "Entries": [
+        "菜单查看器：魔法右切换：触发器"
+      ]
+    },
+    {
+      "ID": 6089,
+      "Entries": [
+        "菜单查看器：物品重置：触发器"
+      ]
+    },
+    {
+      "ID": 6090,
+      "Entries": [
+        "菜单查看器：武器左切り替え：扳机"
+      ]
+    },
+    {
+      "ID": 6091,
+      "Entries": [
+        "菜单查看器：武器右切换：触发器"
+      ]
+    },
+    {
+      "ID": 6092,
+      "Entries": [
+        "菜单查看器：魔法左切换：触发器"
+      ]
+    },
+    {
+      "ID": 6093,
+      "Entries": [
+        "菜单查看器：魔法右切换：触发器"
+      ]
+    },
+    {
+      "ID": 6094,
+      "Entries": [
+        "菜单查看器：物品重置：触发器"
+      ]
+    },
+    {
+      "ID": 6095,
+      "Entries": [
+        "MenuViewer：键盘：打开菜单？"
+      ]
+    },
+    {
+      "ID": 6096,
+      "Entries": [
+        "菜单查看器：键盘：向上滚动"
+      ]
+    },
+    {
+      "ID": 6097,
+      "Entries": [
+        "菜单查看器：键盘：向下滚动"
+      ]
+    },
+    {
+      "ID": 6098,
+      "Entries": [
+        "菜单查看器：键盘：光标移动上"
+      ]
+    },
+    {
+      "ID": 6099,
+      "Entries": [
+        "MenuViewer：键盘：光标移动下"
+      ]
+    },
+    {
+      "ID": 6100,
+      "Entries": [
+        "MenuViewer: 键盘：光标左移"
+      ]
+    },
+    {
+      "ID": 6101,
+      "Entries": [
+        "MenuViewer: 键盘：光标向右移动"
+      ]
+    },
+    {
+      "ID": 6102,
+      "Entries": [
+        "菜单查看器：地图光标移动（左右）"
+      ]
+    },
+    {
+      "ID": 6103,
+      "Entries": [
+        "MenuViewer：地图光标上下移动"
+      ]
+    },
+    {
+      "ID": 6104,
+      "Entries": [
+        "MenuViewer：触摸板左侧"
+      ]
+    },
+    {
+      "ID": 6105,
+      "Entries": [
+        "MenuViewer：重置魔法插槽的选择位置到左侧"
+      ]
+    },
+    {
+      "ID": 6106,
+      "Entries": [
+        "MenuViewer：重置魔法插槽的选择位置到右侧"
+      ]
+    },
+    {
+      "ID": 6107,
+      "Entries": [
+        "MenuViewer：重置道具插槽的选择位置"
+      ]
+    },
+    {
+      "ID": 6108,
+      "Entries": [
+        "MenuViewer：重置魔法插槽的选择位置，左：触发器"
+      ]
+    },
+    {
+      "ID": 6109,
+      "Entries": [
+        "MenuViewer：魔法スロットの選択位置をリセット 右：トリガー"
+      ]
+    },
+    {
+      "ID": 6110,
+      "Entries": [
+        "MenuViewer：道具スロットの選択位置リセット：トリガー"
+      ]
+    },
+    {
+      "ID": 6111,
+      "Entries": [
+        "MenuViewer：鼠标右键菜单"
+      ]
+    },
+    {
+      "ID": 6112,
+      "Entries": [
+        "MenuViewer：鼠标左键点击"
+      ]
+    },
+    {
+      "ID": 6113,
+      "Entries": [
+        "MenuViewer：鼠标滚轮旋转"
+      ]
+    },
+    {
+      "ID": 7000,
+      "Entries": [
+        "ModelViewer：视图结束"
+      ]
+    },
+    {
+      "ID": 7001,
+      "Entries": [
+        "ModelViewer：视图结束"
+      ]
+    },
+    {
+      "ID": 7002,
+      "Entries": [
+        "ModelViewer：删除模型"
+      ]
+    },
+    {
+      "ID": 7003,
+      "Entries": [
+        "ModelViewer：删除模型"
+      ]
+    },
+    {
+      "ID": 7004,
+      "Entries": [
+        "ModelViewer：10倍"
+      ]
+    },
+    {
+      "ID": 7005,
+      "Entries": [
+        "ModelViewer：0.1倍"
+      ]
+    },
+    {
+      "ID": 7006,
+      "Entries": [
+        "ModelViewer：模型左旋转"
+      ]
+    },
+    {
+      "ID": 7007,
+      "Entries": [
+        "ModelViewer：模型旋转"
+      ]
+    },
+    {
+      "ID": 7008,
+      "Entries": [
+        "ModelViewer：下一个动画索引"
+      ]
+    },
+    {
+      "ID": 7009,
+      "Entries": [
+        "ModelViewer：前动画索引"
+      ]
+    },
+    {
+      "ID": 7010,
+      "Entries": [
+        "ModelViewer：下一个动画索引：触发器"
+      ]
+    },
+    {
+      "ID": 7011,
+      "Entries": [
+        "ModelViewer：前动画索引：触发"
+      ]
+    },
+    {
+      "ID": 7012,
+      "Entries": [
+        "ModelViewer：动画索引A倍速"
+      ]
+    },
+    {
+      "ID": 7013,
+      "Entries": [
+        "ModelViewer：动画索引B倍速"
+      ]
+    },
+    {
+      "ID": 7014,
+      "Entries": [
+        "ModelViewer：原点注視"
+      ]
+    },
+    {
+      "ID": 7015,
+      "Entries": [
+        "ModelViewer：位置重置"
+      ]
+    },
+    {
+      "ID": 7016,
+      "Entries": [
+        "ModelViewer：○按钮"
+      ]
+    },
+    {
+      "ID": 7017,
+      "Entries": [
+        "ModelViewer：×按钮"
+      ]
+    },
+    {
+      "ID": 7018,
+      "Entries": [
+        "ModelViewer：动画暂停"
+      ]
+    },
+    {
+      "ID": 7019,
+      "Entries": [
+        "ModelViewer：动作应用"
+      ]
+    },
+    {
+      "ID": 7020,
+      "Entries": [
+        "ModelViewer：下一动画帧"
+      ]
+    },
+    {
+      "ID": 7021,
+      "Entries": [
+        "ModelViewer：前动画帧"
+      ]
+    },
+    {
+      "ID": 7022,
+      "Entries": [
+        "ModelViewer：列表标签页增加"
+      ]
+    },
+    {
+      "ID": 7023,
+      "Entries": [
+        "ModelViewer：列表标签页减少"
+      ]
+    },
+    {
+      "ID": 7024,
+      "Entries": [
+        "ModelViewer：列表物品增加"
+      ]
+    },
+    {
+      "ID": 7025,
+      "Entries": [
+        "ModelViewer：列表物品减少"
+      ]
+    },
+    {
+      "ID": 7026,
+      "Entries": [
+        "ModelViewer：列表标签页增加：触发器"
+      ]
+    },
+    {
+      "ID": 7027,
+      "Entries": [
+        "ModelViewer：列表标签页减少：触发器"
+      ]
+    },
+    {
+      "ID": 7028,
+      "Entries": [
+        "ModelViewer：商店物品增加：触发器"
+      ]
+    },
+    {
+      "ID": 7029,
+      "Entries": [
+        "ModelViewer：商店物品减少：触发器"
+      ]
+    },
+    {
+      "ID": 7030,
+      "Entries": [
+        "ModelViewer：列表正常。"
+      ]
+    },
+    {
+      "ID": 7031,
+      "Entries": [
+        "ModelViewer：未列出。"
+      ]
+    },
+    {
+      "ID": 7032,
+      "Entries": [
+        "ModelViewer：列表A倍速"
+      ]
+    },
+    {
+      "ID": 7033,
+      "Entries": [
+        "ModelViewer：列表B倍速"
+      ]
+    },
+    {
+      "ID": 7034,
+      "Entries": [
+        "ModelViewer：资源跳过（上面的数字）"
+      ]
+    },
+    {
+      "ID": 7035,
+      "Entries": [
+        "ModelViewer：资源跳过（下方的数字）"
+      ]
+    },
+    {
+      "ID": 7036,
+      "Entries": [
+        "ModelViewer：资源跳过（10）"
+      ]
+    },
+    {
+      "ID": 7037,
+      "Entries": [
+        "ModelViewer：资源跳过（100）"
+      ]
+    },
+    {
+      "ID": 7038,
+      "Entries": [
+        "ModelViewer：左↑"
+      ]
+    },
+    {
+      "ID": 7039,
+      "Entries": [
+        "ModelViewer：左↓"
+      ]
+    },
+    {
+      "ID": 7040,
+      "Entries": [
+        "ModelViewer：左←"
+      ]
+    },
+    {
+      "ID": 7041,
+      "Entries": [
+        "ModelViewer：左→"
+      ]
+    },
+    {
+      "ID": 7042,
+      "Entries": [
+        "ModelViewer：左↑：触发"
+      ]
+    },
+    {
+      "ID": 7043,
+      "Entries": [
+        "ModelViewer：左↓：触发器"
+      ]
+    },
+    {
+      "ID": 7044,
+      "Entries": [
+        "ModelViewer：左←：触发"
+      ]
+    },
+    {
+      "ID": 7045,
+      "Entries": [
+        "ModelViewer：左→：トリガー"
+      ]
+    },
+    {
+      "ID": 7046,
+      "Entries": [
+        "ModelViewer：右↑"
+      ]
+    },
+    {
+      "ID": 7047,
+      "Entries": [
+        "ModelViewer：右↓"
+      ]
+    },
+    {
+      "ID": 7048,
+      "Entries": [
+        "ModelViewer：右←"
+      ]
+    },
+    {
+      "ID": 7049,
+      "Entries": [
+        "ModelViewer：右→"
+      ]
+    },
+    {
+      "ID": 7050,
+      "Entries": [
+        "ModelViewer：右↑"
+      ]
+    },
+    {
+      "ID": 7051,
+      "Entries": [
+        "ModelViewer：右↓"
+      ]
+    },
+    {
+      "ID": 7052,
+      "Entries": [
+        "ModelViewer：右←"
+      ]
+    },
+    {
+      "ID": 7053,
+      "Entries": [
+        "ModelViewer：右→"
+      ]
+    },
+    {
+      "ID": 7054,
+      "Entries": [
+        "ModelViewer：右↑：触发"
+      ]
+    },
+    {
+      "ID": 7055,
+      "Entries": [
+        "ModelViewer：右↓：触发"
+      ]
+    },
+    {
+      "ID": 7056,
+      "Entries": [
+        "ModelViewer：右←：触发"
+      ]
+    },
+    {
+      "ID": 7057,
+      "Entries": [
+        "ModelViewer：右→：トリガー"
+      ]
+    },
+    {
+      "ID": 7058,
+      "Entries": [
+        "模型查看器：L1"
+      ]
+    },
+    {
+      "ID": 7059,
+      "Entries": [
+        "模型查看器：R1"
+      ]
+    },
+    {
+      "ID": 7060,
+      "Entries": [
+        "模型查看器：L2"
+      ]
+    },
+    {
+      "ID": 7061,
+      "Entries": [
+        "模型查看器：R2"
+      ]
+    },
+    {
+      "ID": 7062,
+      "Entries": [
+        "模型查看器：L3"
+      ]
+    },
+    {
+      "ID": 7063,
+      "Entries": [
+        "模型查看器：R3"
+      ]
+    },
+    {
+      "ID": 7064,
+      "Entries": [
+        "ModelViewer:L1：触发器"
+      ]
+    },
+    {
+      "ID": 7065,
+      "Entries": [
+        "ModelViewer:R1：触发器"
+      ]
+    },
+    {
+      "ID": 7066,
+      "Entries": [
+        "ModelViewer:L2：触发器"
+      ]
+    },
+    {
+      "ID": 7067,
+      "Entries": [
+        "ModelViewer:R2：触发器"
+      ]
+    },
+    {
+      "ID": 7068,
+      "Entries": [
+        "ModelViewer:L3：触发器"
+      ]
+    },
+    {
+      "ID": 7069,
+      "Entries": [
+        "ModelViewer:R3：触发器"
+      ]
+    },
+    {
+      "ID": 7070,
+      "Entries": [
+        "ModelViewer：模型前后移动"
+      ]
+    },
+    {
+      "ID": 7071,
+      "Entries": [
+        "ModelViewer：模型左右移动"
+      ]
+    },
+    {
+      "ID": 7072,
+      "Entries": [
+        "ModelViewer：在模型上移动"
+      ]
+    },
+    {
+      "ID": 7073,
+      "Entries": [
+        "ModelViewer：模型下移"
+      ]
+    },
+    {
+      "ID": 7074,
+      "Entries": [
+        "ModelViewer：模型与相机左右旋转"
+      ]
+    },
+    {
+      "ID": 7075,
+      "Entries": [
+        "ModelViewer：模型与相机上下旋转"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "Param": "SIGN_PUDDLE_PARAM_ST",
+  "Type": "SIGN_PUDDLE_PARAM_ST",
+  "Name": "SIGN_PUDDLE_PARAM_ST",
+  "Description": "召唤池（烈士肖像）。每行代表一个召唤池：行ID是召唤池激活事件的标志，而行ID加10000是玩家在召唤池地图上关闭该召唤池时仍然有效的标志。放置在一个小金色肖像旁的标志会分配给其匹配区域ID对应的每个激活且开启的召唤池。在召唤池地图上，每个召唤池都列在其子类别（SignPuddleSubCategoryParam）下，每个子类别属于一个标签页（SignPuddleTabParam）。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "在网络测试构建中遗漏了行。游戏中似乎未使用。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "matchAreaId",
+      "Name": "匹配区域ID",
+      "Description": "匹配池的区域。会发送一个标记，其中包含该区域的区域以及被激活并开启的匹配池列表；同一区域的玩家只有在该匹配池在列表中才能找到。一个区域的前64个匹配池（按行顺序）才能出现在列表中。只有当某个区域高于0，其某个匹配池被激活并开启，且PlayRegionParam行具有相同的匹配区域ID时，该区域才会被发送到标记列表中。原版：1000-9900，每个区域最多14个匹配池。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "iconId",
+      "Name": "图标ID",
+      "Description": "召唤池地图上激活时的图标。原版：89。"
+    },
+    {
+      "Field": "forbiddenIconId",
+      "Name": "关闭图标ID",
+      "Description": "在召唤池地图上，图标显示玩家已关闭该图标时的情况（标志行ID为+10000）。原版：90。"
+    },
+    {
+      "Field": "dispMask00",
+      "Name": "在交界地地图上显示（M00）",
+      "Description": "该池位显示在召唤池地图上，而表面地图（M00）则显示出来。"
+    },
+    {
+      "Field": "dispMask01",
+      "Name": "在地下地图（M01）上显示",
+      "Description": "该池位在召唤池地图上列出，同时地下地图（M01）也显示出来。"
+    },
+    {
+      "Field": "dispMask10",
+      "Name": "在幽影之地地图上显示（M10）",
+      "Description": "该池位在召唤池地图上列出，同时阴影之地地图（M10）也显示出来。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "dispMinZoomStep",
+      "Name": "显示最小缩放步长",
+      "Description": "仅当地图缩放步级至少达到此值时才绘制图钉（0 表示完全拉远，每缩放一级 +1）。0：始终绘制。游戏原版：所有行均为 0。"
+    },
+    {
+      "Field": "selectMinZoomStep",
+      "Name": "选择最小缩放步长",
+      "Description": "只有当地图缩放步长至少为这个值时，才能选择该引脚（0表示完全缩略，每个缩放级别+1）。0：始终。原版：每行都为0。"
+    },
+    {
+      "Field": "areaNo",
+      "Name": "地图区域",
+      "Description": "AA 是 mAA_BB_CC_00 地图中位置相关的部分（Lands Between 世界区域的定位为 60，Land of Shadow 的定位为 61）。"
+    },
+    {
+      "Field": "gridXNo",
+      "Name": "地图块X",
+      "Description": "BB是mAA_BB_CC_00地图中位置的相对部分。"
+    },
+    {
+      "Field": "gridZNo",
+      "Name": "地图块Z",
+      "Description": "CC部分mAA_BB_CC_00地图的位置是相对于的。"
+    },
+    {
+      "Field": "pad4",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "posX",
+      "Name": "位置：X",
+      "Description": "该池的X坐标，相对于地图区域设定的地图。将其标记放置在召唤池地图上；无法放置在地图上的位置会使该池脱离地图。"
+    },
+    {
+      "Field": "posY",
+      "Name": "位置：Y",
+      "Description": "池体的Y（高度）坐标，相对于其地图而言。当位置转换时，需结合X和Z坐标读取；地图本身是自上而下的。"
+    },
+    {
+      "Field": "posZ",
+      "Name": "位置：Z",
+      "Description": "池体的Z坐标，相对于地图区域设定的地图/块X/块Z。将其标记放置在召唤池地图上。"
+    },
+    {
+      "Field": "signPuddleSubCategoryId",
+      "Name": "子类别ID",
+      "Description": "在召唤池地图上，该SignPuddleSubCategoryParam行被列出；子类别的标签页必须存在并且包含文本。-1或缺少行：未列出。不影响标志匹配。"
+    },
+    {
+      "Field": "textId",
+      "Name": "名称文本ID",
+      "Description": "召唤池名称，取自“地点名称”文本。小于 0：召唤池完全不显示在召唤池地图上（仍可用于匹配）。"
+    },
+    {
+      "Field": "signPuddleSubCategorySortId",
+      "Name": "子类别中的排序顺序",
+      "Description": "在子类别标题之后，按子类别内的顺序升序排列。"
+    },
+    {
+      "Field": "endPad",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

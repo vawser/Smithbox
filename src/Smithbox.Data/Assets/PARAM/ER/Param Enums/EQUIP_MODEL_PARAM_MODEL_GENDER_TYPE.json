@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "EQUIP_MODEL_PARAM_MODEL_GENDER_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "EQUIP_MODEL_PARAM_MODEL_GENDER_TYPE"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Both Body Types"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "两种体型通用"
         }
       ]
     },
@@ -22,12 +30,20 @@
         {
           "Language": "English",
           "Text": "Body Type Value 1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "体型值1"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Used when the character body-type byte is 0; which of Body Type A/B this is is unverified."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "当角色体型字节为0时使用；此情况属于体型A/B类型尚无法确认。"
         }
       ]
     },
@@ -37,12 +53,20 @@
         {
           "Language": "English",
           "Text": "Body Type Value 2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "体型值2"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Used for the other body type; unverified."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "用于其他体型；未验证。"
         }
       ]
     }

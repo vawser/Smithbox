@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "GOODS_SUPPLE_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "道具补充类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Crimson Tears Flask"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "深红之泪 圣杯瓶"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Cerulean Tears Flask"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "天蓝泪 圣杯瓶"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Wondrous Physick"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "神奇的物理效果"
         }
       ]
     }

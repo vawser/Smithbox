@@ -1,0 +1,168 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Properties_Toggle_Community_Names_Internal",
+      "Text": "显示属性的内部名称。"
+    },
+    {
+      "Key": "MAP_Properties_Toggle_Community_Names_Community",
+      "Text": "显示属性的社区名称。"
+    },
+    {
+      "Key": "MAP_Properties_Toggle_Community_Names_TT",
+      "Text": "切换属性编辑器显示的字段名称。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "MAP_Properties_Go_To_TT",
+      "Text": "前往：在地图内容树中显示选定的对象，展开其树节点并滚动到该对象。当选择多个对象时，首先显示第一个对象。其地图变为活动地图。"
+    },
+    {
+      "Key": "MAP_Properties_Havok_Editor_TT",
+      "Text": "在Havok编辑器中打开：在Havok编辑器中显示此碰撞部分的碰撞文件{0}。显示地图具有文件的第一个碰撞类型（低、高、防坠落）将被显示。\n\n在地图编辑器中进行的未保存的碰撞编辑在保存地图之前不会出现在Havok编辑器中。"
+    },
+    {
+      "Key": "MAP_Properties_Havok_Editor_Unavailable_TT",
+      "Text": "在Havok编辑器中打开：这个碰撞部分在地图中没有碰撞文件，或者该项目的Havok编辑器未启用。"
+    },
+    {
+      "Key": "MAP_Properties_Havok_Editor_Navmesh_TT",
+      "Text": "在 Havok 编辑器中打开：在 Havok 编辑器中显示此导航网格条目的导航网格文件 {0}。该文件持有条目的面：其自身的 n 或 o 文件，或其所在四分区的 q 文件。\n\n地图编辑器中未保存的导航网格编辑，在保存地图前不会显示在 Havok 编辑器中。"
+    },
+    {
+      "Key": "MAP_Properties_Havok_Editor_Navmesh_Unavailable_TT",
+      "Text": "在Havok编辑器中打开：这不是一个navmesh条目，其地图的navmesh绑定器没有相关文件，或者该项目的Havok编辑器未启用。"
+    },
+    {
+      "Key": "MAP_Properties_Toggle_Unknown_Field_Hide",
+      "Text": "显示未知字段"
+    },
+    {
+      "Key": "MAP_Properties_Toggle_Unknown_Field_Show",
+      "Text": "隐藏未知字段"
+    },
+    {
+      "Key": "MAP_Properties_Toggle_Unknown_Field_TT",
+      "Text": "在属性编辑器中切换未知字段。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "MAP_Properties_Toggle_Padding_Hide",
+      "Text": "显示填充字段"
+    },
+    {
+      "Key": "MAP_Properties_Toggle_Padding_Show",
+      "Text": "隐藏填充字段"
+    },
+    {
+      "Key": "MAP_Properties_Toggle_Padding_TT",
+      "Text": "切换属性编辑器中的填充字段。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "MAP_Properties_Section_TT",
+      "Text": "双击以显示或隐藏此部分。"
+    },
+    {
+      "Key": "MAP_Properties_Summary_Header",
+      "Text": "标题"
+    },
+    {
+      "Key": "MAP_Properties_Summary_Header_TT",
+      "Text": "所选对象的类型、地图和名称。"
+    },
+    {
+      "Key": "MAP_Properties_Header",
+      "Text": "属性"
+    },
+    {
+      "Key": "MAP_Properties_Header_TT",
+      "Text": "所选对象的字段。"
+    },
+    {
+      "Key": "MAP_Properties_References_Header",
+      "Text": "引用"
+    },
+    {
+      "Key": "MAP_Properties_References_Header_TT",
+      "Text": "所选对象引用的地图对象。"
+    },
+    {
+      "Key": "MAP_Properties_Referenced_By_Header",
+      "Text": "引用方"
+    },
+    {
+      "Key": "MAP_Properties_Referenced_By_Header_TT",
+      "Text": "引用所选对象的地图对象。"
+    },
+    {
+      "Key": "MAP_Properties_Params_Header",
+      "Text": "参数"
+    },
+    {
+      "Key": "MAP_Properties_Params_Header_TT",
+      "Text": "选定对象使用的参数行。"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Properties_List",
+      "Text": "属性列表"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Display_Unknown_Properties",
+      "Text": "显示未知属性"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Display_Unknown_Properties_TT",
+      "Text": "如果启用，内部名称中包含“未知”的属性将显示出来。"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Display_Padding_Properties",
+      "Text": "显示填充属性"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Display_Padding_Properties_TT",
+      "Text": "如果启用，标记为填充的属性将显示出来。"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Frame",
+      "Text": "框选"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Frame_TT",
+      "Text": "在视口中框选这个地图对象。"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Show",
+      "Text": "显示地图对象"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Show_TT",
+      "Text": "使这个地图对象可见。"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Hide",
+      "Text": "隐藏地图对象"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Hide_TT",
+      "Text": "使这个地图对象不可见。"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Go_to_in_List",
+      "Text": "在列表中转到"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Go_to_in_List_TT",
+      "Text": "在内容列表中跳转到此地图对象。"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Name_Display",
+      "Text": "名称显示"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Name_Display_Internal",
+      "Text": "内部"
+    },
+    {
+      "Key": "MAP_Properties_GearMenu_Name_Display_Community",
+      "Text": "社区"
+    }
+  ]
+}

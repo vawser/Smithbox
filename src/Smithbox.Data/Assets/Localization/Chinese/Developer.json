@@ -49,6 +49,10 @@
       "Text": "无法将 {0} 作为 {1} 的 GPARAM 读取。"
     },
     {
+      "Key": "DEV_Tool_Gparam_Extract_Failed_Format_Find",
+      "Text": "未能找到 {0}"
+    },
+    {
       "Key": "DEV_Tool_Gparam_Extract_Failed_VFS_Read",
       "Text": "无法从 VFS 读取 {0}（用于 {1}）。"
     },
@@ -183,6 +187,62 @@
     {
       "Key": "DEV_Tool_Action_Generate_File_Dictionary_TT",
       "Text": ""
+    },
+    {
+      "Key": "DEV_Tool_Header_Output_Folder",
+      "Text": "输出文件夹"
+    },
+    {
+      "Key": "DEV_Tool_Header_Output_Folder_TT",
+      "Text": "转储文件写入的文件夹。"
+    },
+    {
+      "Key": "DEV_Tool_Header_Material_Filter",
+      "Text": "筛选器"
+    },
+    {
+      "Key": "DEV_Tool_Header_Material_Filter_TT",
+      "Text": "仅dump名称或着色器名称包含此文本的材质。留空则dump所有材质。"
+    },
+    {
+      "Key": "DEV_Tool_Action_Dump_Material_Definitions",
+      "Text": "转储材质定义"
+    },
+    {
+      "Key": "DEV_Tool_Action_Dump_Material_Definitions_TT",
+      "Text": "将当前项目的材质写入JSON文件，并将它们的着色器摘要写入TSV文件。"
+    },
+    {
+      "Key": "DEV_Tool_Dialog_Select_Folder",
+      "Text": "选择文件夹"
+    },
+    {
+      "Key": "DEV_Tool_Material_Dump_No_Project",
+      "Text": "材质数据未跳过：当前项目没有材质数据。"
+    },
+    {
+      "Key": "DEV_Tool_Material_Dump_No_Output",
+      "Text": "材质转储已跳过：请选择一个已存在的输出文件夹。"
+    },
+    {
+      "Key": "DEV_Tool_Material_Dump_Done",
+      "Text": "已将 {0} 个材质定义转储到 {1}。"
+    },
+    {
+      "Key": "DEV_Tool_Action_Generate_Texture_Groups",
+      "Text": "生成纹理组"
+    },
+    {
+      "Key": "DEV_Tool_Action_Generate_Texture_Groups_TT",
+      "Text": "阅读当前项目的游戏着色器，并编写其每个纹理的UV组。该文件应保存在Assets/Material Definitions目录下。"
+    },
+    {
+      "Key": "DEV_Tool_Material_Dump_Groups_Done",
+      "Text": "将{0}着色器的纹理组写入到了{1}中。"
+    },
+    {
+      "Key": "DEV_Tool_Material_Dump_Failed",
+      "Text": "无法将材质转储写入 {0}。"
     },
     {
       "Key": "DEV_Tool_Dialog_Select_File",
@@ -341,6 +401,10 @@
       "Text": "资源查看器"
     },
     {
+      "Key": "DEV_PNL_Tab_Material_Definition_Dumper",
+      "Text": "材质定义倾倒器"
+    },
+    {
       "Key": "DEV_PNL_Tab_File_Dictionary_Generator",
       "Text": "文件字典生成器"
     },
@@ -367,6 +431,86 @@
     {
       "Key": "DEV_PNL_No_Validator_Type_Selected",
       "Text": "未选择验证器类型。"
+    },
+    {
+      "Key": "DEV_Param_Log_Export_Table_Names",
+      "Text": "导出表名到 {0}"
+    },
+    {
+      "Key": "DEV_Param_Export_Table_Names_TT",
+      "Text": "将当前参数的表名导出到Smithbox.Data文件夹中。"
+    },
+    {
+      "Key": "DEV_Param_Log_Export_Row_Names",
+      "Text": "已将行名称导出到 {0}"
+    },
+    {
+      "Key": "DEV_Param_Export_Row_Names_TT",
+      "Text": "将当前参数的行名导出到 Smithbox.Data 文件夹。"
+    },
+    {
+      "Key": "DEV_Folder_Pick_Log",
+      "Text": "选择文件夹：{0}"
+    },
+    {
+      "Key": "DEV_Folder_Pick_Cancelled",
+      "Text": "未选择文件夹({0})，因此未执行任何操作。"
+    },
+    {
+      "Key": "DEV_Folder_Smithbox_Repo",
+      "Text": "Smithbox 源代码检出（包含 src\\Smithbox.Data 的文件夹）"
+    },
+    {
+      "Key": "DEV_Folder_Havok_Behbnd",
+      "Text": "包含 c0000.behbnd.dcx 的文件夹（new_c0000.behbnd.dcx 将写入同一目录）"
+    },
+    {
+      "Key": "DEV_Folder_Gparam_Annotations",
+      "Text": "GPARAM注释文件的输出文件夹"
+    },
+    {
+      "Key": "DEV_Folder_DS2_Menu",
+      "Text": "《DS2 初罪学者》游戏\\菜单文件夹"
+    },
+    {
+      "Key": "DEV_Folder_Param_Annotations",
+      "Text": "参数注释的输出文件夹（每个游戏都会创建一个子文件夹）"
+    },
+    {
+      "Key": "DEV_Folder_Param_Meta",
+      "Text": "参数元数据、布局和枚举的输出文件夹（其中会为每个游戏创建一个子文件夹）"
+    },
+    {
+      "Key": "DEV_Folder_File_Dictionary_Source",
+      "Text": "解压的游戏文件夹，用于构建文件字典"
+    },
+    {
+      "Key": "DEV_Folder_File_Dictionary_Output",
+      "Text": "new_dict.json的输出文件夹"
+    },
+    {
+      "Key": "DEV_Folder_ParamDef_Output",
+      "Text": "paramdef XML 文件的输出文件夹"
+    },
+    {
+      "Key": "DEV_Folder_ParamDef_Binary_Source",
+      "Text": "包含要转换的已解包二进制 PARAMDEF 文件的文件夹"
+    },
+    {
+      "Key": "DEV_Folder_Row_Name_Csv_Source",
+      "Text": "参数CSV导出文件夹（ID，名称）以转换为行名称"
+    },
+    {
+      "Key": "DEV_Folder_Row_Name_Output",
+      "Text": "行名JSON文件的输出文件夹"
+    },
+    {
+      "Key": "DEV_Folder_Thumbnail_Output",
+      "Text": "MSB资产文件夹（src\\Smithbox.Data\\Assets\\MSB）；缩略图存放在其下的<game>\\Thumbnails中"
+    },
+    {
+      "Key": "DEV_Folder_DS3_Mapstudio",
+      "Text": "DS3 项目的 map\\mapstudio 文件夹"
     }
   ]
 }

@@ -1,0 +1,212 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_PinGroups_Header",
+      "Text": "固定组"
+    },
+    {
+      "Key": "PARAM_PinGroups_Hint",
+      "Text": "从您固定的参数、行或字段中创建一个固定组，或者选择现有的固定组来替换您的固定参数、行或字段。"
+    },
+    {
+      "Key": "PARAM_PinGroups_Header_Options",
+      "Text": "选项"
+    },
+    {
+      "Key": "PARAM_PinGroups_Header_Options_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_PinGroups_Checkbox_Pinned_Params_Only",
+      "Text": "仅显示固定的参数"
+    },
+    {
+      "Key": "PARAM_PinGroups_Checkbox_Pinned_Params_Only_TT",
+      "Text": "启用时，只有固定的参数会出现在参数列表中。"
+    },
+    {
+      "Key": "PARAM_PinGroups_Checkbox_Pinned_Rows_Only",
+      "Text": "仅显示固定的行"
+    },
+    {
+      "Key": "PARAM_PinGroups_Checkbox_Pinned_Rows_Only_TT",
+      "Text": "启用后，行列表中仅显示固定的行。"
+    },
+    {
+      "Key": "PARAM_PinGroups_Checkbox_Pinned_Fields_Only",
+      "Text": "仅显示固定的字段"
+    },
+    {
+      "Key": "PARAM_PinGroups_Checkbox_Pinned_Fields_Only_TT",
+      "Text": "启用时，只有固定的字段会出现在字段列表中。"
+    },
+    {
+      "Key": "PARAM_PinGroups_Header_Display",
+      "Text": "显示"
+    },
+    {
+      "Key": "PARAM_PinGroups_Header_Display_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_PinGroups_Action_Clear_Param_Pins",
+      "Text": "清除参数固定"
+    },
+    {
+      "Key": "PARAM_PinGroups_Action_Clear_Param_Pins_TT",
+      "Text": "清除已固定的参数。"
+    },
+    {
+      "Key": "PARAM_PinGroups_Action_Clear_Row_Pins",
+      "Text": "清除行固定"
+    },
+    {
+      "Key": "PARAM_PinGroups_Action_Clear_Row_Pins_TT",
+      "Text": "清除已固定的行。"
+    },
+    {
+      "Key": "PARAM_PinGroups_Action_Clear_Field_Pins",
+      "Text": "清除字段固定"
+    },
+    {
+      "Key": "PARAM_PinGroups_Action_Clear_Field_Pins_TT",
+      "Text": "清除固定的字段。"
+    },
+    {
+      "Key": "PARAM_PinGroups_Header_Creation",
+      "Text": "创建"
+    },
+    {
+      "Key": "PARAM_PinGroups_Header_Creation_TT",
+      "Text": "从已固定的参数、行或字段创建固定组。"
+    },
+    {
+      "Key": "PARAM_PinGroups_Input_Name_Hint",
+      "Text": "输入固定组名称..."
+    },
+    {
+      "Key": "PARAM_PinGroups_Action_Create_Param_Pin_Group",
+      "Text": "创建参数固定组"
+    },
+    {
+      "Key": "PARAM_PinGroups_Action_Create_Param_Pin_Group_TT",
+      "Text": "从已固定的参数创建一个固定组。"
+    },
+    {
+      "Key": "PARAM_PinGroups_Action_Create_Row_Pin_Group",
+      "Text": "创建行固定组"
+    },
+    {
+      "Key": "PARAM_PinGroups_Action_Create_Row_Pin_Group_TT",
+      "Text": "从已固定行中创建一个固定组。"
+    },
+    {
+      "Key": "PARAM_PinGroups_Action_Create_Field_Pin_Group",
+      "Text": "创建字段固定组"
+    },
+    {
+      "Key": "PARAM_PinGroups_Action_Create_Field_Pin_Group_TT",
+      "Text": "根据固定的字段创建固定组。"
+    },
+    {
+      "Key": "PARAM_PinGroups_Action_Display_Param_Pin_Group",
+      "Text": "显示参数固定组"
+    },
+    {
+      "Key": "PARAM_PinGroups_Action_Display_Param_Pin_Group_TT",
+      "Text": "显示参数引脚组。"
+    },
+    {
+      "Key": "PARAM_PinGroups_Action_Display_Row_Pin_Group",
+      "Text": "显示行固定组"
+    },
+    {
+      "Key": "PARAM_PinGroups_Action_Display_Row_Pin_Group_TT",
+      "Text": "显示行固定组。"
+    },
+    {
+      "Key": "PARAM_PinGroups_Action_Display_Field_Pin_Group",
+      "Text": "显示字段固定组"
+    },
+    {
+      "Key": "PARAM_PinGroups_Action_Display_Field_Pin_Group_TT",
+      "Text": "显示字段图钉组。"
+    },
+    {
+      "Key": "PARAM_PinGroups_Header_Param_Groups",
+      "Text": "参数组"
+    },
+    {
+      "Key": "PARAM_PinGroups_Header_Param_Groups_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_PinGroups_Header_Row_Groups",
+      "Text": "行组"
+    },
+    {
+      "Key": "PARAM_PinGroups_Header_Row_Groups_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_PinGroups_Header_Field_Groups",
+      "Text": "字段组"
+    },
+    {
+      "Key": "PARAM_PinGroups_Header_Field_Groups_TT",
+      "Text": ""
+    },
+    {
+      "Key": "PARAM_PinGroups_ParamGroup_Set_TT",
+      "Text": "双击将参数固定项设置为此组。"
+    },
+    {
+      "Key": "PARAM_PinGroups_Action_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "PARAM_PinGroups_Action_Delete_TT",
+      "Text": "删除此固定组。"
+    },
+    {
+      "Key": "PARAM_PinGroups_RowGroup_Set_TT",
+      "Text": "双击将行引脚设置为此组。"
+    },
+    {
+      "Key": "PARAM_PinGroups_FieldGroup_Set_TT",
+      "Text": "双击将字段引脚设置为此组。"
+    },
+    {
+      "Key": "PARAM_PinGroups_Alias_Params",
+      "Text": "参数："
+    },
+    {
+      "Key": "PARAM_PinGroups_Alias_Rows",
+      "Text": "行："
+    },
+    {
+      "Key": "PARAM_PinGroups_Alias_Fields",
+      "Text": "字段："
+    },
+    {
+      "Key": "PARAM_PinGroups_Empty_Group_Name",
+      "Text": "组名不能为空。"
+    },
+    {
+      "Key": "PARAM_PinGroups_Load_Pin_Group_FAIL",
+      "Text": "无法加载固定组 {0}，位置：{1}。"
+    },
+    {
+      "Key": "PARAM_PinGroups_Dialog_Overwrite_Existing_Group",
+      "Text": "{0} 已作为 {1} 存在。是否覆盖它？"
+    },
+    {
+      "Key": "PARAM_PinGroups_Save_Pin_Group_PASS",
+      "Text": "已保存的图钉组 {0} 位于 {1}。"
+    },
+    {
+      "Key": "PARAM_PinGroups_Save_Pin_Group_FAIL",
+      "Text": "未能在 {1} 保存引脚组 {0}。"
+    }
+  ]
+}

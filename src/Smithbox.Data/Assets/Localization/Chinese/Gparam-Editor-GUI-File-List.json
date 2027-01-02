@@ -1,0 +1,164 @@
+{
+  "Entries": [
+    {
+      "Key": "GPARAM_FileList_Header",
+      "Text": "文件"
+    },
+    {
+      "Key": "GPARAM_FileList_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "GPARAM_FileList_Alias_Toggle_Show",
+      "Text": "显示文件别名"
+    },
+    {
+      "Key": "GPARAM_FileList_Alias_Toggle_Hide",
+      "Text": "隐藏文件别名"
+    },
+    {
+      "Key": "GPARAM_FileList_Alias_Toggle_TT",
+      "Text": "切换文件别名的显示。_x000D_\n_x000D_\n当前模式：_x000D_\n{0}"
+    },
+    {
+      "Key": "GPARAM_FileList_TargetBnd_Toggle_GPARAMBND",
+      "Text": "显示 GPARAMBND 文件"
+    },
+    {
+      "Key": "GPARAM_FileList_TargetBnd_Toggle_GPARAM",
+      "Text": "显示 GPARAM 文件"
+    },
+    {
+      "Key": "GPARAM_FileList_TargetBnd_Toggle_TT",
+      "Text": "切换 GPARAM 文件的显示。_x000D_\n_x000D_\n当前模式：_x000D_\n{0}"
+    },
+    {
+      "Key": "GPARAM_FileList_Context_Copy_As_Header",
+      "Text": "复制为"
+    },
+    {
+      "Key": "GPARAM_FileList_Context_Copy_As_Action_TT",
+      "Text": "将此 GPARAM 以新名称复制到项目中的新文件。\n\n副本保留编辑器中的 GPARAM 状态，包括未保存的更改。"
+    },
+    {
+      "Key": "GPARAM_FileList_Context_Delete_Action",
+      "Text": "删除"
+    },
+    {
+      "Key": "GPARAM_FileList_Context_Delete_Action_TT",
+      "Text": "删除您项目中的此 GPARAM 副本。\n\n如果游戏包含此文件，则恢复到游戏的版本；否则将从列表中移除。优先处理。"
+    },
+    {
+      "Key": "GPARAM_FileList_Context_Copy_Name_Action",
+      "Text": "复制名称"
+    },
+    {
+      "Key": "GPARAM_FileList_Context_Copy_Name_Action_TT",
+      "Text": "将文件名称复制到剪贴板。"
+    },
+    {
+      "Key": "GPARAM_FileList_Context_Copy_Path_Action",
+      "Text": "复制路径"
+    },
+    {
+      "Key": "GPARAM_FileList_Context_Copy_Path_Action_TT",
+      "Text": "将文件路径复制到剪贴板。"
+    },
+    {
+      "Key": "GPARAM_FileList_Context_Target_Header",
+      "Text": "快速定位"
+    },
+    {
+      "Key": "GPARAM_FileList_Context_Target_In_Global_Search",
+      "Text": "在全局搜索中定位"
+    },
+    {
+      "Key": "GPARAM_FileList_Context_Target_In_Global_Search_TT",
+      "Text": "用此文件填充全局搜索，以便在项目中的每个文件中找到它。"
+    },
+    {
+      "Key": "GPARAM_FileList_Context_CopyAs_Filename_Hint",
+      "Text": "输入副本的文件名..."
+    },
+    {
+      "Key": "GPARAM_FileList_Context_CopyAs_Filename_TT",
+      "Text": "用于复制的文件名。"
+    },
+    {
+      "Key": "GPARAM_FileList_Context_CopyAs_Submit",
+      "Text": "提交"
+    },
+    {
+      "Key": "GPARAM_FileList_CopyAs_Filename_Empty",
+      "Text": "“复制为”的文件名不能为空。"
+    },
+    {
+      "Key": "GPARAM_FileList_CopyAs_Missing_Source_Path",
+      "Text": "无法找到源文件：{0}"
+    },
+    {
+      "Key": "GPARAM_FileList_CopyAs_Filename_Invalid",
+      "Text": "“Copy As”文件名称包含不允许的文件名称字符：{0}"
+    },
+    {
+      "Key": "GPARAM_FileList_CopyAs_Unexpected_Path",
+      "Text": "由于文件名不以GPARAM的名称开头，复制功能无法确定新路径：{0}"
+    },
+    {
+      "Key": "GPARAM_FileList_CopyAs_Exists",
+      "Text": "在 {0} 处已经存在一个GPARAM。请选择其他名称。"
+    },
+    {
+      "Key": "GPARAM_FileList_CopyAs_Failed",
+      "Text": "无法将副本写入 {0}。"
+    },
+    {
+      "Key": "GPARAM_FileList_CopyAs_Done",
+      "Text": "将 {0} 复制到 {1}。"
+    },
+    {
+      "Key": "GPARAM_FileList_Delete_Confirm_Title",
+      "Text": "删除 GPARAM"
+    },
+    {
+      "Key": "GPARAM_FileList_Delete_Confirm_Text_Revert",
+      "Text": "删除您项目的{0}副本？\n\n该文件恢复到游戏的版本状态。对其进行的未保存更改将会丢失，撤销历史记录也会被清除。这无法撤销。"
+    },
+    {
+      "Key": "GPARAM_FileList_Delete_Confirm_Text_Remove",
+      "Text": "从项目中删除 {0}？\n\n游戏中没有此文件，因此会将其从列表中移除。其未保存的更改将丢失，撤销历史记录将清空。此操作无法撤销。"
+    },
+    {
+      "Key": "GPARAM_FileList_Delete_Confirm",
+      "Text": "删除"
+    },
+    {
+      "Key": "GPARAM_FileList_Delete_Confirm_TT",
+      "Text": "删除项目对该文件的副本。"
+    },
+    {
+      "Key": "GPARAM_FileList_Delete_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "GPARAM_FileList_Delete_Cancel_TT",
+      "Text": "保留文件。"
+    },
+    {
+      "Key": "GPARAM_FileList_Delete_Failed",
+      "Text": "删除 {0} 失败。"
+    },
+    {
+      "Key": "GPARAM_FileList_Delete_Done_Revert",
+      "Text": "已删除项目中 {0} 的副本。现在显示游戏版本。"
+    },
+    {
+      "Key": "GPARAM_FileList_Delete_Done_Remove",
+      "Text": "已从项目中删除 {0}。"
+    },
+    {
+      "Key": "GPARAM_FileList_Cog_Bnd_TT",
+      "Text": "列出 GPARAMBND 文件，而不是松散的 GPARAM 文件。"
+    }
+  ]
+}

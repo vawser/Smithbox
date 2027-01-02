@@ -1,0 +1,13 @@
+{
+  "Param": "SOUND_ASSET_SOUND_OBJ_ENABLE_DIST_PARAM_ST",
+  "Type": "SOUND_ASSET_SOUND_OBJ_ENABLE_DIST_PARAM_ST",
+  "Name": "SOUND_ASSET_SOUND_OBJ_ENABLE_DIST_PARAM_ST",
+  "Description": "资产的声音必须距离听者多近才能加载。行ID是资产的声音库ID（在原版中通常是资产自身的模型编号，例如AEG099_005的99005，或者是共享的库编号如800007）。如果资产的声音库没有行ID，则其声音将一直被加载。",
+  "Fields": [
+    {
+      "Field": "SoundObjEnableDist",
+      "Name": "声音开启距离",
+      "Description": "资产声音库加载并播放声音的距离以米为单位；当听者远离时，声音会再次释放。SoundCommonIngameParam行的距离增加500米（原版5米），行501两侧各增加一定距离，以防止在边缘处声音开启和关闭（原版2米）。0或更小：始终加载。原版8–320米。"
+    }
+  ]
+}

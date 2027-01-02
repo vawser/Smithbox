@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "WeaponStyle"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "武器风格"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "0: None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "0:无"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "1: Right Weapon One-Handed"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "1:单手右武器"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "2: Left Weapon Two-Handed"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "2:左手武器双手使用"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "3: Right Weapon Two-Handed"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "3:右手武器双持"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "4: One-Hand (Left Weapon Transformed)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "4: 单手（左手武器变形后）"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "5: One-Hand (Right Weapon Transformed)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "5: 单手（右手武器变形后）"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "6: Unknown"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "6:未知"
         }
       ]
     }

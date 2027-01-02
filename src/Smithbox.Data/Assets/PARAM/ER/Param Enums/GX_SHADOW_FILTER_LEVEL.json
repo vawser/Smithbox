@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "GX_SHADOW_FILTER_LEVEL"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "GX阴影过滤等级"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Low"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "低"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Name from retail use (unverified)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "从原版使用中的名称（未验证）。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Medium"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "中"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Name from retail use (unverified)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "从原版使用中的名称（未验证）。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "High"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "高"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Name from retail use (unverified)."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "从原版使用中的名称（未验证）。"
         }
       ]
     }

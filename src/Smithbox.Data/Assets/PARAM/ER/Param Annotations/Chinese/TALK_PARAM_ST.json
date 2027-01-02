@@ -1,0 +1,118 @@
+{
+  "Param": "TALK_PARAM_ST",
+  "Type": "TALK_PARAM_ST",
+  "Name": "TALK_PARAM_ST",
+  "Description": "NPC 对话和过场动画字幕的台词：每行的文本、语音、口型同步与时间安排。从某行开始的对话会依次播放后续行 ID（ID、ID+1、ID+2、...），并在首个缺失的 ID 处结束。文本和语音随玩家的体型变化。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "msgId",
+      "Name": "消息ID - 主体类型A",
+      "Description": "当玩家处于A型身体时，该行的字幕文本（TalkMsg）。"
+    },
+    {
+      "Field": "voiceId",
+      "Name": "语音ID - 体型A",
+      "Description": "当玩家为身体类型A时，该行文字播放语音：声音事件为Play_v，随后是9位ID。-1：无语音。"
+    },
+    {
+      "Field": "spEffectId0",
+      "Name": "特殊效果ID [0]",
+      "Description": "没有生效效果：游戏会在较旧的位置读取SpEffect/运动对，因此该值被视为基于声音ID-身体类型A的配对运动。原版中为-1；保持-1不变。"
+    },
+    {
+      "Field": "motionId0",
+      "Name": "运动ID [0]",
+      "Description": "没有生效效果：游戏会在较旧的位置读取SpEffect/运动对，因此该值被视为触发SpEffect ID中运动的SpEffect[1]。原版中为-1；保持-1不变。"
+    },
+    {
+      "Field": "spEffectId1",
+      "Name": "特殊效果ID [1]",
+      "Description": "没有生效效果：游戏会在较旧的位置读取SpEffect/运动对，因此该值被视为当说话者将SpEffect设置为运动ID [0]时的运动状态。原版中为-1；保持-1不变。"
+    },
+    {
+      "Field": "motionId1",
+      "Name": "运动ID [1]",
+      "Description": "游戏中似乎未使用。原版：-1。"
+    },
+    {
+      "Field": "returnPos",
+      "Name": "重定向通话ID",
+      "Description": "当重定向事件标志为开启时，会替代此行播放通话ID；在该行再次检查重定向。所有地方的原版均为0，且未设置重定向标志。"
+    },
+    {
+      "Field": "reactionId",
+      "Name": "反应ID",
+      "Description": "游戏中似乎未使用。原版：-1。"
+    },
+    {
+      "Field": "eventId",
+      "Name": "重定向事件标志ID",
+      "Description": "当对话从这一行开始时，事件标志被选中：如果启用，对话将从重定向对话ID开始。-1：无（每个原版行）。"
+    },
+    {
+      "Field": "msgId_female",
+      "Name": "消息ID - 主体类型B",
+      "Description": "当玩家处于B体型时，该行的字幕文本（TalkMsg）。"
+    },
+    {
+      "Field": "voiceId_female",
+      "Name": "语音ID - 体型B",
+      "Description": "当玩家为身体类型B时，该行文字播放语音：声音事件为Play_v，后跟9位ID。-1：无语音。"
+    },
+    {
+      "Field": "lipSyncStart",
+      "Name": "唇同步开始",
+      "Description": "在说话者开始口型同步之前，从行开始后的几秒。-1：无口型同步。"
+    },
+    {
+      "Field": "lipSyncTime",
+      "Name": "唇同步时间",
+      "Description": "演讲者唇型同步持续的时间。-1：直到该行结束。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "timeout",
+      "Name": "语音超时。",
+      "Description": "如果角色尚未说完，在台词结束前还有几秒钟。使用NPC对话超时阈值-1（GameSystemCommonParam）。由对话脚本设定的更长时间获胜。"
+    },
+    {
+      "Field": "talkAnimationId",
+      "Name": "对话动画ID",
+      "Description": "在此行中播放的动画；当当前说话者时，传递给说话者的行为脚本。-1：无。"
+    },
+    {
+      "Field": "isForceDisp",
+      "Name": "强制显示字幕",
+      "Description": "将行标题的副标题标记为强制性的，用于对话和过场动画的标题。即使在关闭标题栏的情况下，它也可能仍然显示（选项检查未被追踪）。"
+    },
+    {
+      "Field": "pad3",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

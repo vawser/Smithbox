@@ -1,10 +1,14 @@
 {
   "Key": "Graphics",
   "DisplayNames": [
-      {
-        "Language": "English",
-        "Name": "Graphics"
-      }
+    {
+      "Language": "English",
+      "Name": "Graphics"
+    },
+    {
+      "Language": "Chinese",
+      "Name": "图形"
+    }
   ],
   "Params": [
     "Gconfig_AAQuality",

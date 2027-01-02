@@ -1,0 +1,76 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_Root_Save",
+      "Text": "保存"
+    },
+    {
+      "Key": "MODEL_Root_Save_TT",
+      "Text": "保存此模型并执行保存检查，与“文件 > 保存”相同。"
+    },
+    {
+      "Key": "MODEL_Root_Reload",
+      "Text": "从磁盘重新加载"
+    },
+    {
+      "Key": "MODEL_Root_Reload_TT",
+      "Text": "丢弃该模型未保存的编辑内容和撤销历史记录，然后从其存储的文件（项目的副本，或者游戏的副本）中重新加载。如果有什么可能会丢失的内容，请先询问。"
+    },
+    {
+      "Key": "MODEL_Root_Unload",
+      "Text": "卸载"
+    },
+    {
+      "Key": "MODEL_Root_Unload_TT",
+      "Text": "从视图中卸载此模型。未保存的编辑内容会被保留（保存全部仍然会保存它们），但撤销历史记录会被删除。"
+    },
+    {
+      "Key": "MODEL_Root_Show_In_File_Browser",
+      "Text": "在文件浏览器中显示"
+    },
+    {
+      "Key": "MODEL_Root_Show_In_File_Browser_TT",
+      "Text": "打开文件浏览器，选择此模型的文件。"
+    },
+    {
+      "Key": "MODEL_Root_File_Browser_Off_TT",
+      "Text": "该项目未启用文件浏览器。"
+    },
+    {
+      "Key": "MODEL_Root_Copy_Path",
+      "Text": "复制路径"
+    },
+    {
+      "Key": "MODEL_Root_Copy_Path_TT",
+      "Text": "复制该模型所在文件的路径，位于游戏的文件中：{0}"
+    },
+    {
+      "Key": "MODEL_Root_Reload_Confirm_Title",
+      "Text": "从磁盘重新加载"
+    },
+    {
+      "Key": "MODEL_Root_Reload_Confirm_Text",
+      "Text": "从磁盘重新加载 {0}？所有未保存的编辑内容和撤销历史记录将会丢失，而且这无法撤销。"
+    },
+    {
+      "Key": "MODEL_Root_Reload_Confirm_Yes",
+      "Text": "重新加载"
+    },
+    {
+      "Key": "MODEL_Root_Reload_Confirm_Yes_TT",
+      "Text": "放弃编辑并读取存储的文件。"
+    },
+    {
+      "Key": "MODEL_Root_Reload_Confirm_No",
+      "Text": "取消"
+    },
+    {
+      "Key": "MODEL_Root_Reload_Confirm_No_TT",
+      "Text": "保持模型不变。"
+    },
+    {
+      "Key": "MODEL_Root_Reload_Done",
+      "Text": "已从磁盘重新加载 {0}。"
+    }
+  ]
+}

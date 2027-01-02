@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ASSET_AUTO_DRAW_GROUP_BACKFACE_CHECK_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "资产自动绘制组背面检查类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Ignore dynamic asset"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "忽略动态资产"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "No"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "否"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Yes"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "是"
         }
       ]
     }

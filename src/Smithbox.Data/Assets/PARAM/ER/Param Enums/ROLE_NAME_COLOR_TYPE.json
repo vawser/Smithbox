@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ROLE_NAME_COLOR_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "角色名称颜色类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Friendly"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "友方"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Hostile"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "敌对"
         }
       ]
     }

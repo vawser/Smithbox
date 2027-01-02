@@ -1,0 +1,108 @@
+{
+  "Param": "CHR_ACTIVATE_CONDITION_PARAM_ST",
+  "Type": "CHR_ACTIVATE_CONDITION_PARAM_ST",
+  "Name": "CHR_ACTIVATE_CONDITION_PARAM_ST",
+  "Description": "角色在何种天气和游戏内时间条件下处于活动状态（显示）。该行由地图放置的“角色出现条件”（MSB Enemy）决定，或者当放置条件为0时由NpcParam决定。从放置的“激活时间”字段开始的时间窗口会替换此行的数据，只要其中任何一个非零。没有使用行0的角色不会显示行0，因此行0应允许所有天气条件，并且没有时间窗口。不符合条件的角色将被隐藏，并会淡入或淡出（参见EnemyCommonParam的“时间-日生成-淡入幻影”ID）。",
+  "Fields": [
+    {
+      "Field": "weatherSunny",
+      "Name": "天气条件下出现：晴天",
+      "Description": "在当前天气为晴天（天气类型0）时处于激活状态。当没有设置天气时，天气检查通过。"
+    },
+    {
+      "Field": "weatherClearSky",
+      "Name": "天气状态下出现：晴朗天空。",
+      "Description": "当前天气为晴朗天空时处于激活状态（天气类型1）。"
+    },
+    {
+      "Field": "weatherWeakCloudy",
+      "Name": "天气状态下出现：轻云。",
+      "Description": "在当前天气为轻云时处于激活状态（天气类型10）。"
+    },
+    {
+      "Field": "weatherCloudy",
+      "Name": "天气条件下出现：云层",
+      "Description": "当前天气为云天气时处于激活状态（天气类型11）。"
+    },
+    {
+      "Field": "weatherRain",
+      "Name": "天气期间出现：雨",
+      "Description": "当前天气为雨时有效（天气类型20）。"
+    },
+    {
+      "Field": "weatherHeavyRain",
+      "Name": "天气条件下出现：大雨。",
+      "Description": "在当前天气为大雨（天气类型21）时处于激活状态。"
+    },
+    {
+      "Field": "weatherStorm",
+      "Name": "天气状态下出现：风暴",
+      "Description": "在当前天气为风暴时处于激活状态（天气类型30）。"
+    },
+    {
+      "Field": "weatherStormForBattle",
+      "Name": "天气状态下出现：战斗风暴。",
+      "Description": "在当前天气为战斗风暴时处于激活状态（天气类型31）。"
+    },
+    {
+      "Field": "weatherSnow",
+      "Name": "天气期间出现：雪",
+      "Description": "在当前天气为雪（天气类型40）时处于激活状态。"
+    },
+    {
+      "Field": "weatherHeavySnow",
+      "Name": "天气期间出现：大雪。",
+      "Description": "在当前天气为大雪时处于激活状态（天气类型41）。"
+    },
+    {
+      "Field": "weatherFog",
+      "Name": "天气状态下出现：雾。",
+      "Description": "当前天气为雾时处于激活状态（天气类型50）。"
+    },
+    {
+      "Field": "weatherHeavyFog",
+      "Name": "天气条件下出现：浓雾。",
+      "Description": "在当前天气为浓雾（天气类型51）时处于激活状态。"
+    },
+    {
+      "Field": "weatherHeavyFogRain",
+      "Name": "天气条件下出现：浓雾和降雨。",
+      "Description": "在当前天气为伴有雨水的浓雾（天气类型52）时处于激活状态。"
+    },
+    {
+      "Field": "weatherSandStorm",
+      "Name": "天气期间出现：沙尘暴",
+      "Description": "在当前天气为沙暴时处于激活状态（天气类型60）。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "timeStartHour",
+      "Name": "时间：开始小时",
+      "Description": "游戏内时钟的小时显示，活动窗口从开始时间开始（开始时间 = 小时 × 60 + 分钟，包括首尾两小时）。四个时间均为0：没有时间限制。如果开始时间晚于结束时间，则会超过午夜（例如，仅夜间角色从20:00到05:59）。"
+    },
+    {
+      "Field": "timeStartMin",
+      "Name": "时间：开始分钟数。",
+      "Description": "活动窗口开始时间的分钟数（参见时间：开始小时）。"
+    },
+    {
+      "Field": "timeEndHour",
+      "Name": "时间：结束小时",
+      "Description": "游戏内时钟的当前窗口在小时结束时间为（结束时间 = 小时 × 60 + 分钟，特殊情况：19:59结束于19:59:00）。所有四个时间均为0：无时间条件。"
+    },
+    {
+      "Field": "timeEndMin",
+      "Name": "时间：结束分钟。",
+      "Description": "活动窗口结束时间的分钟数（参见时间：结束小时）。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

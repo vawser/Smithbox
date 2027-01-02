@@ -1,0 +1,258 @@
+{
+  "Param": "NETWORK_MSG_PARAM_ST",
+  "Type": "NETWORK_MSG_PARAM_ST",
+  "Name": "NETWORK_MSG_PARAM_ST",
+  "Description": "多人游戏通知消息。行ID是游戏显示的消息；每一列包含用于一个多人游戏角色或状态的网络消息文本。如果某行缺失，则默认为行999。",
+  "Fields": [
+    {
+      "Field": "priority",
+      "Name": "优先级",
+      "Description": "数值越低获胜。当显示或排队的值较低时，会发出消息；数值低于排队中的值的消息会清除队列。原版使用0-3。"
+    },
+    {
+      "Field": "forcePlay",
+      "Name": "强制播放",
+      "Description": "如果设置，该消息会排在具有相同优先级的等待消息之前，这些等待消息没有设置该选项。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "normalWhite",
+      "Name": "白色幻影 - 普通",
+      "Description": "当“白色幽灵 - 普通”列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "umbasaWhite",
+      "Name": "白色幻影 - 金色",
+      "Description": "当“白色幽灵 - 黄金”列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "berserkerWhite",
+      "Name": "白色幻影 - 狂战士",
+      "Description": "当“白影战士”角色列生效时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "sinnerHeroWhite",
+      "Name": "白色幽灵 - 罪人英雄",
+      "Description": "当“白影 - 罪人英雄”列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息未显示。"
+    },
+    {
+      "Field": "normalBlack",
+      "Name": "黑色幻影 - 普通",
+      "Description": "当“黑色幻影 - 普通”列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息未显示。"
+    },
+    {
+      "Field": "umbasaBlack",
+      "Name": "黑色幻影 - 金色",
+      "Description": "当“黑色幻影 - 黄金”列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "berserkerBlack",
+      "Name": "黑色幻影 - 狂战士",
+      "Description": "当“黑影战士”角色列生效时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "forceJoinBlack",
+      "Name": "入侵 - 黑色幻影 - 普通",
+      "Description": "当应用“入侵 - 黑影 - 普通”列时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息未显示。"
+    },
+    {
+      "Field": "forceJoinUmbasaBlack",
+      "Name": "入侵 - 黑色幻影 - 金色",
+      "Description": "当适用“入侵 - 黑影 - 黄金”列时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息未显示。"
+    },
+    {
+      "Field": "forceJoinBerserkerBlack",
+      "Name": "入侵 - 黑幻影 - 狂战士",
+      "Description": "当“入侵 - 黑影 - 狂战士”列生效时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "sinnerHunterVisitor",
+      "Name": "罪人猎手访客",
+      "Description": "当“罪人猎手访客”列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "redHunterVisitor",
+      "Name": "红猎人1位访客",
+      "Description": "当“红色猎人1访客”列生效时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "guardianOfBossVisitor",
+      "Name": "《博斯守护者访客》",
+      "Description": "当“Boss Guardian Visitor”列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "guardianOfForestMapVisitor",
+      "Name": "森林猎手访客",
+      "Description": "当“森林猎手访客”列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "guardianOfAnolisVisitor",
+      "Name": "暗月刀访客",
+      "Description": "当使用“暗月之刃访客”列时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "rosaliaBlack",
+      "Name": "黑色幻影 - 罗萨利亚",
+      "Description": "当“黑影幻影 - 罗莎莉亚”列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息未显示。"
+    },
+    {
+      "Field": "forceJoinRosaliaBlack",
+      "Name": "入侵 - 黑幻影 - 罗萨利亚",
+      "Description": "当应用“入侵 - 黑影 - 罗莎莉亚”列时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息未显示。"
+    },
+    {
+      "Field": "redHunterVisitor2",
+      "Name": "红猎手2访客",
+      "Description": "当“红猎人2”访客栏适用时，此消息显示的网络消息文本ID。该栏来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "npc1",
+      "Name": "NPC [1]",
+      "Description": "当NPC[1]列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "npc2",
+      "Name": "NPC [2]",
+      "Description": "当NPC[2]列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "npc3",
+      "Name": "NPC [3]",
+      "Description": "当NPC列[3]适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "npc4",
+      "Name": "NPC [4]",
+      "Description": "当NPC[4]列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "battleRoyal",
+      "Name": "竞技场",
+      "Description": "当竞技场列生效时，此消息显示的网络消息文本ID（用于竞技场快速匹配等待消息，第410/411行）。该列来自玩家的多人游戏角色或状态。-1：该消息不显示。"
+    },
+    {
+      "Field": "npc5",
+      "Name": "NPC [5]",
+      "Description": "当NPC[5]列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "npc6",
+      "Name": "NPC [6]",
+      "Description": "当NPC[6]列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "npc7",
+      "Name": "NPC [7]",
+      "Description": "当NPC[7]列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "npc8",
+      "Name": "NPC [8]",
+      "Description": "当NPC[8]列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "npc9",
+      "Name": "NPC [9]",
+      "Description": "当NPC[9]列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "npc10",
+      "Name": "NPC [10]",
+      "Description": "当NPC[10]列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "npc11",
+      "Name": "NPC [11]",
+      "Description": "当NPC[11]列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "npc12",
+      "Name": "NPC [12]",
+      "Description": "当NPC列[12]适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "npc13",
+      "Name": "NPC [13]",
+      "Description": "当NPC[13]列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "npc14",
+      "Name": "NPC [14]",
+      "Description": "当NPC[14]列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "npc15",
+      "Name": "NPC [15]",
+      "Description": "当NPC[15]列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "npc16",
+      "Name": "NPC [16]",
+      "Description": "当NPC[16]列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "forceJoinBlack_B",
+      "Name": "入侵 - 黑幻影 - B",
+      "Description": "当应用“入侵 - 黑影 - B”列时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息未显示。"
+    },
+    {
+      "Field": "normalWhite_Npc",
+      "Name": "NPC - 白影",
+      "Description": "当NPC“白影”列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "forceJoinBlack_Npc",
+      "Name": "NPC - 黑影 - 入侵",
+      "Description": "当NPC“黑影幻影”入侵列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息未显示。"
+    },
+    {
+      "Field": "forceJoinBlack_B_Npc",
+      "Name": "NPC - 黑影B - 入侵",
+      "Description": "当NPC - 黑影B - 入侵列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "forceJoinBlack_C_Npc",
+      "Name": "NPC - 黑影C - 入侵",
+      "Description": "当NPC - 黑影C - 入侵列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "npc17",
+      "Name": "NPC [17]",
+      "Description": "当NPC[17]列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "npc18",
+      "Name": "NPC [18]",
+      "Description": "当NPC[18]列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "npc19",
+      "Name": "NPC [19]",
+      "Description": "当NPC[19]列适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "npc20",
+      "Name": "NPC [20]",
+      "Description": "当NPC列[20]适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "npc21",
+      "Name": "NPC [21]",
+      "Description": "当NPC列[21]适用时，此消息显示的网络消息文本ID。该列来自玩家的多人游戏角色或状态。-1：消息不显示。"
+    },
+    {
+      "Field": "pad2_new",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

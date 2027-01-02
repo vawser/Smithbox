@@ -1,0 +1,148 @@
+{
+  "Entries": [
+    {
+      "Key": "UPDATER_Window_Title",
+      "Text": "更新器"
+    },
+    {
+      "Key": "UPDATER_Modal_Title",
+      "Text": "更新器进度"
+    },
+    {
+      "Key": "UPDATER_Update_Hint",
+      "Text": "更新Smithbox。"
+    },
+    {
+      "Key": "UPDATER_Updater_Version_Header",
+      "Text": "更新器可执行文件"
+    },
+    {
+      "Key": "UPDATER_Updater_Version_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "UPDATER_Vulkan_Version_Header",
+      "Text": "Vulkan 可执行文件"
+    },
+    {
+      "Key": "UPDATER_Vulkan_Version_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "UPDATER_OpenGL_Version_Header",
+      "Text": "OpenGL 可执行文件"
+    },
+    {
+      "Key": "UPDATER_OpenGL_Version_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "UPDATER_File_Version",
+      "Text": "文件版本：{0}"
+    },
+    {
+      "Key": "UPDATER_Is_Debug_Build",
+      "Text": "是否为调试版：{0}"
+    },
+    {
+      "Key": "UPDATER_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "UPDATER_Actions_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "UPDATER_Download_Latest_Action",
+      "Text": "下载并解压最新版本"
+    },
+    {
+      "Key": "UPDATER_Download_Latest_Action_TT",
+      "Text": "选择一个文件夹来下载并将最新的Smithbox版本提取到其中。"
+    },
+    {
+      "Key": "UPDATER_Phase_Starting",
+      "Text": "正在启动..."
+    },
+    {
+      "Key": "UPDATER_Phase_Checking",
+      "Text": "正在检查..."
+    },
+    {
+      "Key": "UPDATER_Step_FetchingMetadata",
+      "Text": "正在获取元数据"
+    },
+    {
+      "Key": "UPDATER_Log_No_Assets_Found",
+      "Text": "最新版本中未找到资源。"
+    },
+    {
+      "Key": "UPDATER_Log_No_Zip_Asset_Found",
+      "Text": "最新版本中未找到 .zip 资源。"
+    },
+    {
+      "Key": "UPDATER_Step_Downloading_Known",
+      "Text": "下载了 {0} 个 {1}"
+    },
+    {
+      "Key": "UPDATER_Step_Downloading_Unknown",
+      "Text": "已下载 {0}"
+    },
+    {
+      "Key": "UPDATER_Phase_Downloading",
+      "Text": "正在下载..."
+    },
+    {
+      "Key": "UPDATER_Log_Entry_Outside_of_Dest_Folder",
+      "Text": "条目位于目标文件夹之外：{0}"
+    },
+    {
+      "Key": "UPDATER_Phase_Extracting",
+      "Text": "正在解压..."
+    },
+    {
+      "Key": "UPDATER_Step_Extracting_File",
+      "Text": "正在解压 {0}"
+    },
+    {
+      "Key": "UPDATER_Phase_Complete",
+      "Text": "已完成"
+    },
+    {
+      "Key": "UPDATER_Step_Complete",
+      "Text": ""
+    },
+    {
+      "Key": "UPDATER_Phase_Failed",
+      "Text": "失败"
+    },
+    {
+      "Key": "UPDATER_OutOfDate_Warning",
+      "Text": "Smithbox已经过时了：{0}比{1}更旧。"
+    },
+    {
+      "Key": "UPDATER_UpToDate_Message",
+      "Text": "Smithbox 是最新的。"
+    },
+    {
+      "Key": "UPDATER_VersionCheck_Failed",
+      "Text": "版本检查失败。"
+    },
+    {
+      "Key": "UPDATER_VersionCheck_ParseWarning",
+      "Text": "无法将一个或两个版本读取为 System.Version。"
+    },
+    {
+      "Key": "UPDATER_Phase_Verifying",
+      "Text": "正在检查下载中..."
+    },
+    {
+      "Key": "UPDATER_Log_Digest_Mismatch",
+      "Text": "下载结果与发布时公布的校验和不符，因此未安装。请再次尝试。"
+    },
+    {
+      "Key": "UPDATER_Log_No_Digest",
+      "Text": "该版本没有发布的校验和，因此无法进行下载检查。"
+    }
+  ]
+}

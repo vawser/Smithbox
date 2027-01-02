@@ -1,0 +1,3876 @@
+{
+  "Entries": [
+    {
+      "Key": "TAE_Editor_Title",
+      "Text": "时间动作编辑器"
+    },
+    {
+      "Key": "TAE_Editor_View_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "TAE_Universe_Model_Already_Loaded",
+      "Text": "模型“{0}”已加载。"
+    },
+    {
+      "Key": "TAE_Editor_Source_Window",
+      "Text": "时间动作来源"
+    },
+    {
+      "Key": "TAE_Editor_Selection_Window",
+      "Text": "时间动作"
+    },
+    {
+      "Key": "TAE_Editor_Animation_Selection_Window",
+      "Text": "动画"
+    },
+    {
+      "Key": "TAE_Editor_Graph_Window",
+      "Text": "时间动作事件"
+    },
+    {
+      "Key": "TAE_Editor_Properties_Window",
+      "Text": "时间行为事件属性"
+    },
+    {
+      "Key": "TAE_Editor_Tool_Window",
+      "Text": "工具"
+    },
+    {
+      "Key": "TAE_SourceWindow_List_Header",
+      "Text": "源"
+    },
+    {
+      "Key": "TAE_SourceWindow_List_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "TAE_SourceWindow_Tab_Characters",
+      "Text": "角色"
+    },
+    {
+      "Key": "TAE_SourceWindow_Tab_Objects",
+      "Text": "对象"
+    },
+    {
+      "Key": "TAE_SourceWindow_Tab_Assets",
+      "Text": "资源"
+    },
+    {
+      "Key": "TAE_SourceWindow_Scanning",
+      "Text": "查找来源：{0} / {1}"
+    },
+    {
+      "Key": "TAE_SourceWindow_Open_In_Other_View",
+      "Text": "{0} 已经在视图[{1}]中打开，因此该视图被提前了。一个资源一次只能在一个视图中打开。"
+    },
+    {
+      "Key": "TAE_SourceWindow_Open_In_Other_View_TT",
+      "Text": "在视图[{0}]中打开。选择它会将视图向前推进，因为一次只能在一个视图中打开一个源。"
+    },
+    {
+      "Key": "TAE_SourceWindow_Action_Source_Name",
+      "Text": "{0}（行为）"
+    },
+    {
+      "Key": "TAE_SourceWindow_Tab_Behavior",
+      "Text": "行为"
+    },
+    {
+      "Key": "TAE_SourceWindow_Tab_Behavior_TT",
+      "Text": "该动作时间在角色的行为中起作用（tae_action），位于它们的BHV状态机旁边。它们的动画ID是动作ID，而不是动画片段，因此视口中没有任何内容播放。"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Entry_Details",
+      "Text": "{0}（{1}个动画）"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Entry_Details_Vanilla",
+      "Text": "{0}（{1}个动画）\n{2}"
+    },
+    {
+      "Key": "TAE_Editor_Options_Vanilla_Markers",
+      "Text": "原版标记"
+    },
+    {
+      "Key": "TAE_Editor_Options_Vanilla_Markers_TT",
+      "Text": "为与游戏版本不同的时间、动画和事件着色：如参数编辑器中更改的行，以及新添加的行。事件会在其角落标记。名称后的*仍然表示未保存。"
+    },
+    {
+      "Key": "TAE_Vanilla_Status_Same",
+      "Text": "与游戏的版本相同"
+    },
+    {
+      "Key": "TAE_Vanilla_Status_Modified",
+      "Text": "从游戏版本更改"
+    },
+    {
+      "Key": "TAE_Vanilla_Status_Added",
+      "Text": "游戏版本中不存在"
+    },
+    {
+      "Key": "TAE_Vanilla_Status_Reading",
+      "Text": "阅读游戏的版本信息..."
+    },
+    {
+      "Key": "TAE_Vanilla_Status_Unknown",
+      "Text": "游戏的版本无法读取"
+    },
+    {
+      "Key": "TAE_Vanilla_Read_Failed",
+      "Text": "无法读取游戏的{0}版本，因此无法进行比较或回退。"
+    },
+    {
+      "Key": "TAE_Vanilla_Revert_Failed",
+      "Text": "无法读取时间行为 {0} 的游戏版本。"
+    },
+    {
+      "Key": "TAE_Vanilla_Reverted_TimeAct",
+      "Text": "将时间动作{0}回退到游戏的版本"
+    },
+    {
+      "Key": "TAE_Vanilla_Restored_Animations",
+      "Text": "将游戏 {0} 的动画恢复到第 {1} 个时间阶段"
+    },
+    {
+      "Key": "TAE_Vanilla_Reverted_Animation",
+      "Text": "已将动画 {0} 回退到游戏的版本"
+    },
+    {
+      "Key": "TAE_Vanilla_Reverted_Events",
+      "Text": "已将动画 {1} 的 {0} 个事件恢复为游戏版本"
+    },
+    {
+      "Key": "TAE_Vanilla_Revert_TimeAct",
+      "Text": "恢复至原版状态"
+    },
+    {
+      "Key": "TAE_Vanilla_Revert_TimeAct_TT",
+      "Text": "将整个时间动作恢复到游戏的版本：包括其标题和所有动画。仅在游戏具有此时间动作且已更改时提供。你可以撤销此操作，并且已写入存档中。"
+    },
+    {
+      "Key": "TAE_Vanilla_Restore_Animations",
+      "Text": "恢复被移除的动画({0})"
+    },
+    {
+      "Key": "TAE_Vanilla_Restore_Animations_TT",
+      "Text": "恢复此时间行为不再包含的游戏动画，并使用其原有 ID。请先选择时间行为，因为必须读取它才能找出缺失的动画。"
+    },
+    {
+      "Key": "TAE_Vanilla_Revert_Animation",
+      "Text": "恢复至原版状态"
+    },
+    {
+      "Key": "TAE_Vanilla_Revert_Animation_TT",
+      "Text": "将动画恢复到游戏版本的动画，使用此ID：其迷你标题、文件名、事件和事件组。仅在游戏拥有该版本且已更改时提供。你可以撤销此操作。"
+    },
+    {
+      "Key": "TAE_Vanilla_Revert_Event",
+      "Text": "恢复至原版状态"
+    },
+    {
+      "Key": "TAE_Vanilla_Revert_Events",
+      "Text": "将 {0} 个事件恢复为原版"
+    },
+    {
+      "Key": "TAE_Vanilla_Revert_Event_TT",
+      "Text": "将游戏以更改形式存在的选定事件恢复到游戏版本：时间、Unk04和参数。通过匹配未更改的事件，然后按类型配对其余事件来进行匹配。新事件不受影响，组也保持不变。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Reverse_Links_Shown_TT",
+      "Text": "“导入者”和“相同事件”部分显示在动画和事件属性下方。点击即可隐藏它们。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Reverse_Links_Hidden_TT",
+      "Text": "“导入者”和“相同事件”部分已隐藏。点击可在动画和事件属性下方显示它们。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Imported_By",
+      "Text": "导入者"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Imported_By_TT",
+      "Text": "这个源文件中的动画，其小标题指向这个动画。导入HKX会播放这个动画的动作。导入其他动画也会播放其事件，因此在这里进行编辑也会改变它们。每次打开这个文件时，都会在源文件中读取每个场景。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Imported_By_None",
+      "Text": "此源头的动画不导入此动画。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Imported_By_Count",
+      "Text": "{0}个动画导入这个，其中{1}个包含其事件。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Imported_By_Motion",
+      "Text": "（动作）"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Imported_By_Events",
+      "Text": "（动作和事件）"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Identical_Events",
+      "Text": "相同的事件"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Identical_Events_TT",
+      "Text": "与该源代码中相同类型的事件Unk04及其参数出现在其他动画中。在修改之前，了解共享事件的使用范围很有用。打开此文件时，每次都会读取源代码中的每一幕。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Identical_Events_Same_Times",
+      "Text": "时间也相同"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Identical_Events_Same_Times_TT",
+      "Text": "仅列出同时开始和结束的事件。在动画结束之后结束的也视为同一事件。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Identical_Events_None",
+      "Text": "此源代码中没有其他事件相同。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Identical_Events_Count",
+      "Text": "{0} 个相同的事件在 {1} 个动画中。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Link_TT",
+      "Text": "时间行为 {0}。单击跳转。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Vanilla",
+      "Text": "原版"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Vanilla_TT",
+      "Text": "这与游戏自身的版本相比如何，从游戏文件中读取。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Vanilla_Revert",
+      "Text": "还原"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Vanilla_Revert_TT",
+      "Text": "将此恢复为游戏的版本。你可以撤销此操作。"
+    },
+    {
+      "Key": "TAE_Vanilla_Detail_Header",
+      "Text": "标头不同"
+    },
+    {
+      "Key": "TAE_Vanilla_Detail_Animations_Modified",
+      "Text": "{0}个动画已更改"
+    },
+    {
+      "Key": "TAE_Vanilla_Detail_Animations_Added",
+      "Text": "{0}个动画在游戏中不存在"
+    },
+    {
+      "Key": "TAE_Vanilla_Detail_Animations_Removed",
+      "Text": "游戏中{0}个动画被移除"
+    },
+    {
+      "Key": "TAE_Vanilla_Detail_Mini_Header",
+      "Text": "迷你标头不同"
+    },
+    {
+      "Key": "TAE_Vanilla_Detail_File_Name",
+      "Text": "文件名称，游戏：{0}"
+    },
+    {
+      "Key": "TAE_Vanilla_Detail_Groups",
+      "Text": "事件组有所不同"
+    },
+    {
+      "Key": "TAE_Vanilla_Detail_Events_Modified",
+      "Text": "{0} 个事件已更改"
+    },
+    {
+      "Key": "TAE_Vanilla_Detail_Events_Added",
+      "Text": "{0} 个事件不在游戏中"
+    },
+    {
+      "Key": "TAE_Vanilla_Detail_Events_Removed",
+      "Text": "移除游戏中{0}个事件"
+    },
+    {
+      "Key": "TAE_Vanilla_Detail_Value",
+      "Text": "{0}，游戏：{1}"
+    },
+    {
+      "Key": "TAE_Vanilla_Detail_Bytes",
+      "Text": "{0} 个参数字节有所不同"
+    },
+    {
+      "Key": "TAE_History_Revert_Event",
+      "Text": "将 {0} 恢复为原版"
+    },
+    {
+      "Key": "TAE_History_Revert_Events",
+      "Text": "将 {0} 个事件恢复为原始状态"
+    },
+    {
+      "Key": "TAE_History_Revert_Animation",
+      "Text": "将动画恢复为原始状态"
+    },
+    {
+      "Key": "TAE_History_Revert_TimeAct",
+      "Text": "将时间动作恢复为原版"
+    },
+    {
+      "Key": "TAE_History_Restore_Animations",
+      "Text": "从原版恢复 {0} 个动画"
+    },
+    {
+      "Key": "TAE_Data_Failed_To_Read_Source",
+      "Text": "无法读取时间动作来源：{0}"
+    },
+    {
+      "Key": "TAE_Data_Failed_To_Read_TimeAct",
+      "Text": "无法读取时间动作：{0}"
+    },
+    {
+      "Key": "TAE_Data_Failed_To_Read_Meta",
+      "Text": "无法读取时间行动元数据：{0}"
+    },
+    {
+      "Key": "TAE_Data_Failed_To_Read_Annotations",
+      "Text": "无法读取时间行为注解：{0}"
+    },
+    {
+      "Key": "TAE_Data_Failed_To_Read_Enum",
+      "Text": "无法读取时间动作枚举：{0}"
+    },
+    {
+      "Key": "TAE_Data_Missing_Enum",
+      "Text": "时间动作def {0}指定了一个不存在的枚举：{1}"
+    },
+    {
+      "Key": "TAE_Data_Failed_To_Read_Template",
+      "Text": "无法读取时间动作模板：{0}"
+    },
+    {
+      "Key": "TAE_Editor_Options_Event_Markers",
+      "Text": "显示特效和声音标记"
+    },
+    {
+      "Key": "TAE_Editor_Options_Event_Markers_TT",
+      "Text": "在视口中显示一个形状，其中效果和声音会在事件发生时播放，该形状会随着事件的发展而增长。"
+    },
+    {
+      "Key": "TAE_Editor_Options_Attack_Capsules",
+      "Text": "显示攻击和子弹胶囊"
+    },
+    {
+      "Key": "TAE_Editor_Options_Attack_Capsules_TT",
+      "Text": "在视口中显示攻击和子弹事件的命中胶囊，当它们处于活动状态时。"
+    },
+    {
+      "Key": "TAE_Editor_Options_Apply_Root_Motion",
+      "Text": "应用根运动"
+    },
+    {
+      "Key": "TAE_Editor_Options_Apply_Root_Motion_TT",
+      "Text": "通过动画的根运动来移动和转动模型，就像游戏中的角色所做的那样。每次动画循环时，它都会返回到起始位置。"
+    },
+    {
+      "Key": "TAE_Editor_Options_Play_Event_Sounds",
+      "Text": "播放事件声音"
+    },
+    {
+      "Key": "TAE_Editor_Options_Play_Event_Sounds_TT",
+      "Text": "当播放时间到达开始时，使用声音编辑器读取的音频库播放每个声音事件的声音。项目需要启用声音编辑器，并使用其音量。"
+    },
+    {
+      "Key": "TAE_Editor_Options_Root_Motion_Path",
+      "Text": "显示根运动路径"
+    },
+    {
+      "Key": "TAE_Editor_Options_Root_Motion_Path_TT",
+      "Text": "在视口中以绿色线条显示动画的根运动路径，并以白色箭头显示当前时间下根节点的位置和朝向。"
+    },
+    {
+      "Key": "TAE_Editor_Options_Display_Effects",
+      "Text": "显示效果"
+    },
+    {
+      "Key": "TAE_Editor_Options_Display_Effects_TT",
+      "Text": "在视口中播放FFX事件的效果，这些效果会在它们生成的虚拟多边形上运行。一次性效果会一直运行直到结束；其他效果则会在事件结束后停止。FX编辑器的视口渲染选项控制着哪些粒子类型会被绘制以及它们的亮度如何。"
+    },
+    {
+      "Key": "TAE_FiltersTool_Effects_No_Fx",
+      "Text": "为项目启用 FX 编辑器以显示特效事件。"
+    },
+    {
+      "Key": "TAE_FiltersTool_Effects_Indexing",
+      "Text": "正在读取项目效果：{0}/{1} 个绑定器。"
+    },
+    {
+      "Key": "TAE_FiltersTool_Effects_None",
+      "Text": "此动画没有效果事件。"
+    },
+    {
+      "Key": "TAE_FiltersTool_Effects_Status",
+      "Text": "{0} 效果事件：{1} 正在运行（{2} 个粒子）。{3} 未包含在项目的效果中。"
+    },
+    {
+      "Key": "TAE_EventDisplay_On_Dummy",
+      "Text": "显示在虚拟多边形 {0} 上。"
+    },
+    {
+      "Key": "TAE_EventDisplay_On_Body",
+      "Text": "显示于身体中心。"
+    },
+    {
+      "Key": "TAE_EventDisplay_Attack",
+      "Text": "行为参数 {0} -> 攻击参数 {1}（{2} 次攻击）"
+    },
+    {
+      "Key": "TAE_EventDisplay_Bullet",
+      "Text": "行为参数 {0} -> 子弹 {1}"
+    },
+    {
+      "Key": "TAE_EventDisplay_Not_An_Attack",
+      "Text": "BehaviorParam {0} 未指向攻击。"
+    },
+    {
+      "Key": "TAE_EventDisplay_Not_A_Bullet",
+      "Text": "行为参数 {0} 未指向子弹。"
+    },
+    {
+      "Key": "TAE_EventDisplay_No_Attack_Row",
+      "Text": "AtkParam {0} 不存在。"
+    },
+    {
+      "Key": "TAE_EventDisplay_No_Bullet_Row",
+      "Text": "子弹 {0} 不存在。"
+    },
+    {
+      "Key": "TAE_EventDisplay_No_Params",
+      "Text": "参数未加载，因此无法显示此事件。"
+    },
+    {
+      "Key": "TAE_EventDisplay_No_Judge",
+      "Text": "此事件没有行为判断ID。"
+    },
+    {
+      "Key": "TAE_EventDisplay_No_Weapon",
+      "Text": "此攻击需要武器。使用角色预览工具装备一个。"
+    },
+    {
+      "Key": "TAE_EventDisplay_No_Behavior",
+      "Text": "未找到行为判断ID {0}的行为参数行。"
+    },
+    {
+      "Key": "TAE_EventDisplay_No_Npc",
+      "Text": "找不到 {0} 对应的 NpcParam 行。"
+    },
+    {
+      "Key": "TAE_EventDisplay_Failed_To_Read_Weapon",
+      "Text": "无法读取{0}的虚拟多面体。"
+    },
+    {
+      "Key": "TAE_Editor_Options_Auto_Play",
+      "Text": "自动播放选中的动画"
+    },
+    {
+      "Key": "TAE_Editor_Options_Auto_Play_TT",
+      "Text": "选择后，动画开始播放半秒。"
+    },
+    {
+      "Key": "TAE_Editor_Options_Outside_Playback",
+      "Text": "显示播放范围之外的帧"
+    },
+    {
+      "Key": "TAE_Editor_Options_Outside_Playback_TT",
+      "Text": "同时显示事件图中动画开始之前和结束之后的帧，这样超过这些帧的事件就能完全显示出来。"
+    },
+    {
+      "Key": "TAE_Editor_Options_Event_Names",
+      "Text": "显示事件名称列"
+    },
+    {
+      "Key": "TAE_Editor_Options_Event_Names_TT",
+      "Text": "在事件图的左侧列中显示每条轨道的名称。"
+    },
+    {
+      "Key": "TAE_Editor_Save_Not_Supported",
+      "Text": "此游戏不支持保存时间行为。"
+    },
+    {
+      "Key": "TAE_Editor_Saved_Source",
+      "Text": "节省的时间作用：{0}"
+    },
+    {
+      "Key": "TAE_Editor_Saving_Modal_Title",
+      "Text": "节省时间动作"
+    },
+    {
+      "Key": "TAE_Editor_Saving_Modal_Text",
+      "Text": "时间写入采用KRAK压缩方式。这可能需要一些时间。"
+    },
+    {
+      "Key": "TAE_Editor_Saving_Modal_Progress",
+      "Text": "{0} / {1}"
+    },
+    {
+      "Key": "TAE_Editor_Save_Already_Running",
+      "Text": "时间动作仍在保存中。保存完成后再尝试。"
+    },
+    {
+      "Key": "TAE_Editor_Save_Krak_As_Deflate",
+      "Text": "将KRAK保存为Deflate"
+    },
+    {
+      "Key": "TAE_Editor_Save_Krak_As_Deflate_TT",
+      "Text": "使用deflate压缩方式编写KRAK压缩的绑定文件（DCX_DFLT 11000.44.9.15）。《艾尔登法环》同时加载这两种方式，而deflate的写入速度更快，但文件大小比使用KRAK时更大。"
+    },
+    {
+      "Key": "TAE_Editor_Background_Save_Failed",
+      "Text": "保存时间行为失败。"
+    },
+    {
+      "Key": "TAE_Data_Failed_To_Read_Group_Map",
+      "Text": "无法读取事件组地图：{0}"
+    },
+    {
+      "Key": "TAE_Editor_Edit_History",
+      "Text": "历史记录"
+    },
+    {
+      "Key": "TAE_Editor_Edit_History_TT",
+      "Text": "打开编辑历史工具，它会列出你可以撤销和重做的编辑内容，以及每次编辑的具体位置。"
+    },
+    {
+      "Key": "TAE_ToolWindow_View_Toggle_History",
+      "Text": "编辑历史记录"
+    },
+    {
+      "Key": "TAE_HistoryTool_Header",
+      "Text": "编辑历史记录"
+    },
+    {
+      "Key": "TAE_FiltersTool_Header",
+      "Text": "筛选器"
+    },
+    {
+      "Key": "TAE_FiltersTool_Hint",
+      "Text": "编辑器显示和播放的内容：在视口中绘制的叠加层、动画的播放方式，以及事件图和列表的显示内容。"
+    },
+    {
+      "Key": "TAE_FiltersTool_Playback_Header",
+      "Text": "播放"
+    },
+    {
+      "Key": "TAE_FiltersTool_Playback_Header_TT",
+      "Text": "所选动画的播放方式。"
+    },
+    {
+      "Key": "TAE_FiltersTool_Viewport_Header",
+      "Text": "视口"
+    },
+    {
+      "Key": "TAE_FiltersTool_Viewport_Header_TT",
+      "Text": "在视口中绘制在模型上的覆盖层。"
+    },
+    {
+      "Key": "TAE_FiltersTool_Graph_Header",
+      "Text": "事件图"
+    },
+    {
+      "Key": "TAE_FiltersTool_Graph_Header_TT",
+      "Text": "事件图显示的内容。"
+    },
+    {
+      "Key": "TAE_FiltersTool_Lists_Header",
+      "Text": "列表"
+    },
+    {
+      "Key": "TAE_FiltersTool_Lists_Header_TT",
+      "Text": "时间、动画和事件列表如何标记它们的条目。"
+    },
+    {
+      "Key": "TAE_HistoryTool_Hint",
+      "Text": "在此视图中进行的编辑，按时间顺序排列，每个编辑的来源、时间和动画效果。点击某个编辑可以回到其之前的状态，或者点击已取消的编辑可以重新执行到该编辑为止。取消和重新执行可以显示它们所更改的内容。"
+    },
+    {
+      "Key": "TAE_HistoryTool_Steps_Header",
+      "Text": "编辑（共 {1} 项，已应用 {0} 项）"
+    },
+    {
+      "Key": "TAE_HistoryTool_Steps_Header_TT",
+      "Text": "高亮显示的编辑是最近应用的。当打开另一个来源时，历史记录会被保留，直到视图关闭。"
+    },
+    {
+      "Key": "TAE_HistoryTool_Empty",
+      "Text": "此视图中尚未进行任何编辑。"
+    },
+    {
+      "Key": "TAE_HistoryTool_Step_Undo_TT",
+      "Text": "撤销此编辑以及之后所有的编辑。"
+    },
+    {
+      "Key": "TAE_HistoryTool_Step_Redo_TT",
+      "Text": "重做已撤销的编辑，直到并包括此项。"
+    },
+    {
+      "Key": "TAE_HistoryTool_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "TAE_HistoryTool_Actions_Header_TT",
+      "Text": "撤销或重做一次编辑，就像快捷键那样。"
+    },
+    {
+      "Key": "TAE_HistoryTool_Undo",
+      "Text": "撤销"
+    },
+    {
+      "Key": "TAE_HistoryTool_Undo_TT",
+      "Text": "撤销最近的编辑，在打开它之后所做的更改。"
+    },
+    {
+      "Key": "TAE_HistoryTool_Redo",
+      "Text": "重做"
+    },
+    {
+      "Key": "TAE_HistoryTool_Redo_TT",
+      "Text": "重新执行下一个未完成的编辑，在打开它之后进行更改。"
+    },
+    {
+      "Key": "TAE_HistoryTool_Viewport_Step",
+      "Text": "在视口中移动"
+    },
+    {
+      "Key": "TAE_HistoryTool_Several",
+      "Text": "多个来源"
+    },
+    {
+      "Key": "TAE_History_Compound",
+      "Text": "{0}（+{1}更多）"
+    },
+    {
+      "Key": "TAE_History_Mass_Edit",
+      "Text": "批量编辑({0} 次更改)"
+    },
+    {
+      "Key": "TAE_History_Save_Check_Fixes",
+      "Text": "保存检查修复（{0}）"
+    },
+    {
+      "Key": "TAE_History_Move_Event",
+      "Text": "移动 {0}"
+    },
+    {
+      "Key": "TAE_History_Add_Event",
+      "Text": "添加 {0}"
+    },
+    {
+      "Key": "TAE_History_Delete_Event",
+      "Text": "删除 {0}"
+    },
+    {
+      "Key": "TAE_History_Add_Events",
+      "Text": "添加 {0} 个事件"
+    },
+    {
+      "Key": "TAE_History_Delete_Events",
+      "Text": "删除 {0} 个事件"
+    },
+    {
+      "Key": "TAE_History_Set_Parameter",
+      "Text": "将 {0} 的 {1} 设置为 {2}"
+    },
+    {
+      "Key": "TAE_History_Set_Bytes",
+      "Text": "编辑 {0} 的原始字节"
+    },
+    {
+      "Key": "TAE_History_Force_Template",
+      "Text": "将 {0} 模板应用于 {1}"
+    },
+    {
+      "Key": "TAE_History_Add_Animation",
+      "Text": "创建动画"
+    },
+    {
+      "Key": "TAE_History_Delete_Animation",
+      "Text": "删除动画"
+    },
+    {
+      "Key": "TAE_History_Sort_Animations",
+      "Text": "按ID排序动画效果"
+    },
+    {
+      "Key": "TAE_History_Import_HKX",
+      "Text": "导入 {0} 的 HKX"
+    },
+    {
+      "Key": "TAE_History_Bake_Combo",
+      "Text": "将 {1} 步连段烘焙到 {0}"
+    },
+    {
+      "Key": "TAE_History_Add_TimeAct",
+      "Text": "添加时间动作 {0}"
+    },
+    {
+      "Key": "TAE_History_Delete_TimeAct",
+      "Text": "删除时间动作 {0}"
+    },
+    {
+      "Key": "TAE_History_Rename_TimeAct",
+      "Text": "将时间动作{0}重命名为{1}"
+    },
+    {
+      "Key": "TAE_History_Replace_TimeAct",
+      "Text": "替换时间行为 {0}"
+    },
+    {
+      "Key": "TAE_History_Set_Property",
+      "Text": "将 {0} 设置为 {1}"
+    },
+    {
+      "Key": "TAE_History_Set_Property_Unnamed",
+      "Text": "更改属性"
+    },
+    {
+      "Key": "TAE_History_Mass_Delete_Events",
+      "Text": "在{1}个动画中删除{0}个事件"
+    },
+    {
+      "Key": "TAE_History_Mass_Add_Events",
+      "Text": "向 {1} 个动画批量添加 {0} 个事件"
+    },
+    {
+      "Key": "TAE_History_Mass_Add_Animations",
+      "Text": "将 {0} 动画添加到 {1} 个动作中"
+    },
+    {
+      "Key": "TAE_History_Mass_Delete_Animations",
+      "Text": "从{1}次动作中批量删除{0}个动画"
+    },
+    {
+      "Key": "TAE_SaveCheck_Unsorted_Animations",
+      "Text": "{0} {1}：动画没有按照ID顺序排列，与游戏中的每个场景不同。修复：按ID排序它们。"
+    },
+    {
+      "Key": "TAE_SaveCheck_Duplicate_Animation_ID",
+      "Text": "{0} {1}：{3} 个动画共用了 {2} 的 ID，而游戏中的时间行为均未使用此 ID。请手动更改 ID。"
+    },
+    {
+      "Key": "TAE_SaveCheck_Ungrouped_Events",
+      "Text": "{0} {1}：{2} 事件不属于任何事件组，因此游戏可能永远不会运行它们。修复方法是将每个事件放入自己的组中。"
+    },
+    {
+      "Key": "TAE_SaveCheck_More_Issues",
+      "Text": "……以及{0}个更多，列在日志中。"
+    },
+    {
+      "Key": "TAE_SaveCheck_Dialog",
+      "Text": "在即将保存的时间动作中发现了{0}个问题，其中{1}个可以自动修复：\n\n{2}\n\n是的：修复可以修复的问题，然后保存（你可以撤销这些修复）。\n不：因为它们是。\n取消：不保存。"
+    },
+    {
+      "Key": "TAE_SaveCheck_Cancelled",
+      "Text": "因在时间行为中发现问题，已取消保存。"
+    },
+    {
+      "Key": "TAE_SaveCheck_Fixed",
+      "Text": "在保存之前解决了{0}个问题。"
+    },
+    {
+      "Key": "TAE_Editor_Save_Other_Sources_Unsaved",
+      "Text": "{0} 其他来源仍有未保存的时间动作更改，因为仅保存功能只写入已打开的资源。使用全部保存功能来写入它们：{1}"
+    },
+    {
+      "Key": "TAE_Editor_Failed_To_Save_Source",
+      "Text": "保存时间动作失败：{0}"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Animation_Header",
+      "Text": "动画"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Animation_Header_TT",
+      "Text": "所选时间段的动画效果。"
+    },
+    {
+      "Key": "TAE_GraphWindow_Play",
+      "Text": "播放"
+    },
+    {
+      "Key": "TAE_GraphWindow_Pause",
+      "Text": "暂停"
+    },
+    {
+      "Key": "TAE_GraphWindow_Stop",
+      "Text": "停止"
+    },
+    {
+      "Key": "TAE_GraphWindow_Loop",
+      "Text": "循环"
+    },
+    {
+      "Key": "TAE_GraphWindow_Speed",
+      "Text": "速度：%.2f"
+    },
+    {
+      "Key": "TAE_GraphWindow_Zoom_TT",
+      "Text": "放大时间线。按住Ctrl键并在图表上滚动以围绕光标进行缩放。\n\n将光标放在图表上：\n左/右：将选中的事件移动一个帧（按住Shift键时移动十个），或者如果没有选中任何事件，则移动播放头。\n逗号/句号：通过Shift键将播放头向前移动一帧（十帧）。\n首页/尾页：跳转到播放的开始或结束。\n拖动时按住Alt键以按帧的分数进行移动。\n右键点击曲目名称以打开其菜单。"
+    },
+    {
+      "Key": "TAE_GraphWindow_To_Start_TT",
+      "Text": "转到播放起点（Home）。"
+    },
+    {
+      "Key": "TAE_GraphWindow_Previous_Frame_TT",
+      "Text": "后退一帧，或者按Shift键后退十帧（逗号）。"
+    },
+    {
+      "Key": "TAE_GraphWindow_Next_Frame_TT",
+      "Text": "向前移动一帧，或者按Shift键（句号）移动十帧。"
+    },
+    {
+      "Key": "TAE_GraphWindow_To_End_TT",
+      "Text": "前往播放结束。"
+    },
+    {
+      "Key": "TAE_GraphWindow_Zoom_Fit_TT",
+      "Text": "缩放以在事件图中显示整个时间轴。"
+    },
+    {
+      "Key": "TAE_GraphWindow_Zoom_Selection_TT",
+      "Text": "放大并滚动到选定的事件。"
+    },
+    {
+      "Key": "TAE_GraphWindow_Show_All_Types_Solo",
+      "Text": "仅显示[{0}]：显示全部"
+    },
+    {
+      "Key": "TAE_GraphWindow_Show_All_Types_Hidden",
+      "Text": "{0} 类型已隐藏：显示全部"
+    },
+    {
+      "Key": "TAE_GraphWindow_Show_All_Types_TT",
+      "Text": "某些事件类型已通过轨道菜单在所有动画的事件图中隐藏。单击可重新显示全部类型。"
+    },
+    {
+      "Key": "TAE_GraphWindow_Track_Collapsed_Label",
+      "Text": "{0}（折叠）"
+    },
+    {
+      "Key": "TAE_GraphWindow_Track_Select_All",
+      "Text": "选择此类型的 {0} 事件"
+    },
+    {
+      "Key": "TAE_GraphWindow_Track_Collapse",
+      "Text": "折叠为一行"
+    },
+    {
+      "Key": "TAE_GraphWindow_Track_Expand",
+      "Text": "展开"
+    },
+    {
+      "Key": "TAE_GraphWindow_Track_Collapse_TT",
+      "Text": "将此类类型的每个事件绘制在一行上，重叠显示，以节省空间。适用于所有动画。"
+    },
+    {
+      "Key": "TAE_GraphWindow_Track_Hide",
+      "Text": "隐藏此类型"
+    },
+    {
+      "Key": "TAE_GraphWindow_Track_Hide_TT",
+      "Text": "在每次动画中隐藏此类事件，直到您再次展示。隐藏的事件无法被选中。"
+    },
+    {
+      "Key": "TAE_GraphWindow_Track_Solo",
+      "Text": "仅显示此类型"
+    },
+    {
+      "Key": "TAE_GraphWindow_Track_Unsolo",
+      "Text": "再次显示其他类型"
+    },
+    {
+      "Key": "TAE_GraphWindow_Track_Solo_TT",
+      "Text": "在每个动画中仅显示这种类型的事件，以便在整个动画中跟踪它。"
+    },
+    {
+      "Key": "TAE_GraphWindow_Track_Show_All",
+      "Text": "显示所有类型"
+    },
+    {
+      "Key": "TAE_GraphWindow_Add_Event",
+      "Text": "添加事件"
+    },
+    {
+      "Key": "TAE_GraphWindow_Add_Event_Filter",
+      "Text": "筛选..."
+    },
+    {
+      "Key": "TAE_GraphWindow_Copy_Event",
+      "Text": "复制事件"
+    },
+    {
+      "Key": "TAE_GraphWindow_Event_Filter",
+      "Text": "过滤事件..."
+    },
+    {
+      "Key": "TAE_GraphWindow_Event_Filter_TT",
+      "Text": "不匹配的事件会以更暗的颜色绘制。\n\nField Value：匹配字段名包含 Field 且值设为 Value 的事件。例如：SpEffectID 450\nField=Value：同上，适用于包含空格的字段名。\nValue：匹配任意字段值设为 Value 的事件。例如：450\n其他任意文本：匹配名称包含该文本的事件。例如：Invoke，或用 [96] 表示事件类型。\n\n数字按数值匹配，因此可以用十进制搜索十六进制字段，也可以按名称或数字搜索枚举字段。"
+    },
+    {
+      "Key": "TAE_GraphWindow_Select_All",
+      "Text": "全选"
+    },
+    {
+      "Key": "TAE_GraphWindow_Copy_Events",
+      "Text": "复制 {0} 事件"
+    },
+    {
+      "Key": "TAE_GraphWindow_Paste_Event",
+      "Text": "粘贴事件"
+    },
+    {
+      "Key": "TAE_GraphWindow_Paste_Events",
+      "Text": "粘贴 {0} 事件"
+    },
+    {
+      "Key": "TAE_GraphWindow_Duplicate_Event",
+      "Text": "复制事件"
+    },
+    {
+      "Key": "TAE_GraphWindow_Duplicate_Events",
+      "Text": "重复 {0} 个事件"
+    },
+    {
+      "Key": "TAE_GraphWindow_Delete_Event",
+      "Text": "删除事件"
+    },
+    {
+      "Key": "TAE_GraphWindow_Delete_Events",
+      "Text": "删除 {0} 个事件"
+    },
+    {
+      "Key": "TAE_GraphWindow_Frame",
+      "Text": "帧：{0}"
+    },
+    {
+      "Key": "TAE_GraphWindow_No_Clip",
+      "Text": "没有动画片段可以显示。"
+    },
+    {
+      "Key": "TAE_GraphWindow_Read_Only",
+      "Text": "只读：此游戏无法保存操作记录。"
+    },
+    {
+      "Key": "TAE_GraphWindow_Imported_Read_Only",
+      "Text": "只读：从{0}导入的事件。"
+    },
+    {
+      "Key": "TAE_GraphWindow_Imported_Missing",
+      "Text": "只读：事件从 {0} 导入，该动画不在此源中。"
+    },
+    {
+      "Key": "TAE_GraphWindow_Go_To_Source",
+      "Text": "转到源动画({0})"
+    },
+    {
+      "Key": "TAE_GraphWindow_Go_To_Source_TT",
+      "Text": "打开这些事件所属的动画，在{0}中，你可以在那里编辑它们。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Import_Source_Link",
+      "Text": "源动画"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Import_Source_Missing",
+      "Text": "{0}（不在此源中）"
+    },
+    {
+      "Key": "TAE_GraphWindow_Imported_Read_Only_TT",
+      "Text": "此动画的迷你标题是“导入其他动画”，因此它播放其导入的动画的事件。\n在动画中编辑它们，或者将迷你标题改为“标准”，以便为这个动画提供独立的事件。"
+    },
+    {
+      "Key": "TAE_GraphWindow_No_Templates",
+      "Text": "此游戏没有可用的事件模板。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Start_Time",
+      "Text": "开始时间"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_End_Time",
+      "Text": "结束时间"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_No_Template",
+      "Text": "没有模板适合事件类型{0}，因此将其参数作为原始字节进行编辑。每行保持其长度，因为游戏对每种类型都读取固定大小的数据。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Time_To_End",
+      "Text": "直到最后"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Time_TT",
+      "Text": "输入时间以秒为单位（0.5），或以帧数后跟f（15f）表示。括号中的帧数仅用于显示，编辑时可以不填写。如果结束时间恰好为100，则事件将持续到动画结束；其他时间，包括更长时间，都会保持输入时的状态。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Invalid_Time",
+      "Text": "“{0}”不是 {1} 的有效时间。请输入秒数（0.5）或帧数（15f）。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Unk04",
+      "Text": "未使用"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Unk04_TT",
+      "Text": "每个事件发生后都会存储一个未知值。新事件会从动画中相同类型的另一个事件复制该值。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Event_Group",
+      "Text": "事件组"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Event_Group_Value",
+      "Text": "类型 {0}，数据 {1}（{2} 个事件）"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Event_Group_TT",
+      "Text": "此动画中的事件组。虽然显示出来，但无法编辑，因为组类型和数据的含义尚不完全清楚。在游戏的文件中，组类型通常与事件本身的类型不同。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Event_Group_Data_Type",
+      "Text": "数据类型：{0}"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Event_Group_Cutscene",
+      "Text": "过场动画实体：{0} {1}_{2}，区域 {3}，块 {4}"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Event_Group_None",
+      "Text": "无"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Event_Group_None_TT",
+      "Text": "该事件不属于任何事件组，因此游戏可能永远不会运行它。正在保存修复建议。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Raw_Empty",
+      "Text": "此事件没有参数数据。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Raw_Invalid",
+      "Text": "“{0}”不是{1}字节的十六进制数，因此该行保持不变。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Raw_Row_TT",
+      "Text": "以十六进制形式输入此行的字节数，可以包含空格也可以不包含。每个四个字节的读取方式："
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_Header",
+      "Text": "仍应用 {0} 模板"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_Unreadable",
+      "Text": "模板无法读取此事件，即使超过了其固定值，因此无法应用：{0}"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_Summary",
+      "Text": "应用它将更改 {0} 字节：在模板写入固定值的 {1} 位置，以及模板末尾之后的 {2} 字节，这些将被丢弃。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_Column_Offset",
+      "Text": "偏移"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_Column_Field",
+      "Text": "字段"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_Column_File",
+      "Text": "文件"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_Column_Template",
+      "Text": "模板"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_Dropped",
+      "Text": "（超出模板，已丢弃）"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_Fixed",
+      "Text": "{0}（固定值）"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_More",
+      "Text": "...以及{0}更多字节。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_Warning",
+      "Text": "该事件随后通过模板进行编辑和保存，因此当时间动作被保存时，上述字节数据就会丢失。使用这个模板来尝试处理该事件。你可以一直撤销操作，直到满意为止。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_Apply",
+      "Text": "应用模板"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Force_Template_Applied",
+      "Text": "将 {0} 模板应用于事件，更改了 {1} 字节。"
+    },
+    {
+      "Key": "TAE_TemplateFit_No_Template",
+      "Text": "该事件定义没有适用于事件类型的模板 {0}。"
+    },
+    {
+      "Key": "TAE_TemplateFit_Mismatch",
+      "Text": "{0} 模板并没有完全按照这个事件进行写入：在字节 {1} 处，文件中有 {2}，但模板写入的是 {3}（事件 {4} 字节，模板 {5}）。它保持为原始字节，因此在保存时没有任何信息丢失。"
+    },
+    {
+      "Key": "TAE_TemplateFit_Failed",
+      "Text": "{0} 模板无法读取此事件：{1}"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Invalid_Value",
+      "Text": "“{0}”不是有效的{1}值。"
+    },
+    {
+      "Key": "TAE_SelectionWindow_List_Header",
+      "Text": "时间动作"
+    },
+    {
+      "Key": "TAE_SelectionWindow_List_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "TAE_PropertiesWindow_List_Header",
+      "Text": "属性"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_List_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "TAE_ToolWindow_View_Header",
+      "Text": "查看"
+    },
+    {
+      "Key": "TAE_ToolWindow_View_Toggle_Character_Preview",
+      "Text": "角色预览"
+    },
+    {
+      "Key": "TAE_ToolWindow_View_Toggle_Mask_Toggler",
+      "Text": "模型遮罩切换器"
+    },
+    {
+      "Key": "TAE_ToolWindow_View_Toggle_Resource_Monitor",
+      "Text": "资源监视器"
+    },
+    {
+      "Key": "TAE_ToolWindow_View_Toggle_Local_Search",
+      "Text": "局部搜索"
+    },
+    {
+      "Key": "TAE_ToolWindow_View_Toggle_Global_Search",
+      "Text": "全局搜索"
+    },
+    {
+      "Key": "TAE_SearchTool_Local_Hint",
+      "Text": "按名称、属性、字段和值在选定的源代码中查找动画和事件。填写任意一项输入：空输入将被忽略，其余所有输入必须匹配。点击结果以跳转到该结果。"
+    },
+    {
+      "Key": "TAE_SearchTool_Global_Hint",
+      "Text": "按名称、属性、字段和值在项目的每个源中查找动画和事件。填写任意输入项：空输入项会被忽略，其余项必须全部匹配。单击结果可打开其源并跳转到对应位置。"
+    },
+    {
+      "Key": "TAE_SearchTool_Global_Scanning",
+      "Text": "资源仍正在查找中({0} / {1})，因此现在进行的搜索无法覆盖所有资源。"
+    },
+    {
+      "Key": "TAE_SearchTool_Progress",
+      "Text": "{0} / {1}"
+    },
+    {
+      "Key": "TAE_SearchTool_Searching",
+      "Text": "正在搜索 {0}..."
+    },
+    {
+      "Key": "TAE_SearchTool_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "TAE_SearchTool_Cancel_TT",
+      "Text": "停止搜索。保留目前已找到的结果。"
+    },
+    {
+      "Key": "TAE_SearchTool_Search_TT",
+      "Text": "执行搜索。更改输入后离开输入框，或在输入框中按 Enter，也会执行搜索。"
+    },
+    {
+      "Key": "TAE_SearchTool_Clear_TT",
+      "Text": "清除输入和结果。"
+    },
+    {
+      "Key": "TAE_SearchTool_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "TAE_SearchTool_Options_Header_TT",
+      "Text": "输入如何匹配。"
+    },
+    {
+      "Key": "TAE_SearchTool_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "TAE_SearchTool_Actions_Header_TT",
+      "Text": "运行搜索，或重新开始。"
+    },
+    {
+      "Key": "TAE_SearchTool_Progress_Header",
+      "Text": "进展"
+    },
+    {
+      "Key": "TAE_SearchTool_Progress_Header_TT",
+      "Text": "搜索在后台进行。结果会按照找到的顺序列出。"
+    },
+    {
+      "Key": "TAE_SearchTool_Results_Header",
+      "Text": "结果"
+    },
+    {
+      "Key": "TAE_SearchTool_Results_Header_TT",
+      "Text": "点击一个结果即可跳转到该结果。过滤器会缩小列表，无需再次搜索。"
+    },
+    {
+      "Key": "TAE_SearchTool_Results_Filtered",
+      "Text": "（显示 {0} 个）"
+    },
+    {
+      "Key": "TAE_SearchTool_Failed",
+      "Text": "搜索失败。"
+    },
+    {
+      "Key": "TAE_SearchTool_TimeAct_Failed",
+      "Text": "未能搜索{0}的{1}。"
+    },
+    {
+      "Key": "TAE_SearchTool_No_Source",
+      "Text": "选择一个来源进行搜索。"
+    },
+    {
+      "Key": "TAE_SearchTool_Scope",
+      "Text": "范围"
+    },
+    {
+      "Key": "TAE_SearchTool_Scope_TT",
+      "Text": "仅搜索选定的时间动作，或选定源中的每个时间动作。"
+    },
+    {
+      "Key": "TAE_SearchTool_Scope_Current",
+      "Text": "当前时间行为"
+    },
+    {
+      "Key": "TAE_SearchTool_Scope_All",
+      "Text": "所有历史行为"
+    },
+    {
+      "Key": "TAE_SearchTool_Animation",
+      "Text": "动画"
+    },
+    {
+      "Key": "TAE_SearchTool_Animation_TT",
+      "Text": "匹配动画名称和别名，或其属性值：ID、文件名及其导入的动画。"
+    },
+    {
+      "Key": "TAE_SearchTool_Event",
+      "Text": "事件"
+    },
+    {
+      "Key": "TAE_SearchTool_Event_TT",
+      "Text": "匹配事件类型ID或名称。"
+    },
+    {
+      "Key": "TAE_SearchTool_Field",
+      "Text": "字段"
+    },
+    {
+      "Key": "TAE_SearchTool_Field_TT",
+      "Text": "匹配事件字段的内部或注释名称，包括开始和结束时间。如果没有事件，也会匹配动画属性。"
+    },
+    {
+      "Key": "TAE_SearchTool_Value",
+      "Text": "值"
+    },
+    {
+      "Key": "TAE_SearchTool_Value_TT",
+      "Text": "匹配任何事件字段或动画属性的值，或枚举值的名称。当给定字段时，值必须位于该字段中。"
+    },
+    {
+      "Key": "TAE_SearchTool_Exact",
+      "Text": "精确匹配"
+    },
+    {
+      "Key": "TAE_SearchTool_Exact_TT",
+      "Text": "输入必须等于文本本身，而不是包含在其中。数字作为数字进行比较，因此1等于1.0。"
+    },
+    {
+      "Key": "TAE_SearchTool_Search",
+      "Text": "搜索"
+    },
+    {
+      "Key": "TAE_SearchTool_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "TAE_SearchTool_Results",
+      "Text": "{0} 个结果"
+    },
+    {
+      "Key": "TAE_SearchTool_Results_Truncated",
+      "Text": "结果超过 {0} 条；仅显示前 {0} 条。请缩小搜索范围以查看其余结果。"
+    },
+    {
+      "Key": "TAE_SearchTool_Jump_TT",
+      "Text": "跳转到此结果。"
+    },
+    {
+      "Key": "TAE_SearchTool_Stale_Result",
+      "Text": "搜索结果已不再存在。请再次搜索。"
+    },
+    {
+      "Key": "TAE_Data_Setup_Primary_Bank_FAIL",
+      "Text": "设置主库失败。"
+    },
+    {
+      "Key": "TAE_Data_Setup_Primary_Bank_PASS",
+      "Text": "设置主库。"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Duplicate",
+      "Text": "复制"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Duplicate_TT",
+      "Text": "在下一个可用类别下添加此时间行为的副本。保存源时会更新 Binder。"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Delete_TT",
+      "Text": "移除此时间动作。当源文件保存时，绑定器会更新。"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Export",
+      "Text": "导出"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Export_TT",
+      "Text": "这次将作为 .tae 文件编写，包含未保存的更改，保存到其来源文件名称所在的导出文件夹中。\n导出文件夹：{0}"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Set_Export_Folder",
+      "Text": "设置导出文件夹"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Set_Export_Folder_TT",
+      "Text": "选择时间行为的导出文件夹。\n导出文件夹：{0}"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Open_Export_Folder",
+      "Text": "打开导出文件夹"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Export_Folder_Unset",
+      "Text": "无"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Dialog_Select_Export_Folder",
+      "Text": "选择时间行动导出文件夹"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Dialog_Overwrite_File",
+      "Text": "{0} 已经存在。是否覆盖它？"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Duplicated",
+      "Text": "已将时间行为 {0} 复制为 {1}。"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Exported",
+      "Text": "导出时间动作：{0}"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Export_Failed",
+      "Text": "无法导出时间动作：{0}"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Rename",
+      "Text": "重命名"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Rename_TT",
+      "Text": "时间动作的新名称，格式为{0}。数字是其动画的类别，因此其他时间动作无法使用它。\n当你按下回车键或离开该字段时，它会被重新命名。当源文件保存时，绑定会被更新。"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Renamed",
+      "Text": "已将时间行为 {0} 重命名为 {1}。"
+    },
+    {
+      "Key": "TAE_Name_Invalid_Mask",
+      "Text": "名称必须以格式{0}表示，其中X为数字。"
+    },
+    {
+      "Key": "TAE_Name_Already_Exists",
+      "Text": "{0} 已被另一个时间动作使用。"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Import",
+      "Text": "导入"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Import_TT",
+      "Text": "向此源文件添加 .tae 文件。如果文件名称是空闲时间动作的名称，则保留它；如果已经在使用，可以替换该时间动作。否则，它将被放入下一个空闲类别中。当源文件保存时，绑定表会更新。"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Action_Source_Disabled_TT",
+      "Text": "不适用于动作时间行为：behbnd 仅包含一个时间行为，使用固定的 Binder ID 和名称，且其动画 ID 没有剪辑。你可以编辑其事件。"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Dialog_Select_Import_File",
+      "Text": "选择时间动作文件"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Dialog_Import_Replace",
+      "Text": "{0} 已经存在。\n\n是：将 {0} 替换为导入的文件。\n不：请将其添加到下一个空闲名称下。"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Imported",
+      "Text": "将 {0} 导入为时间动作 {1}。"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Import_Failed",
+      "Text": "无法读取时间行为文件：{0}"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Header",
+      "Text": "时间动作：{0}"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Header_TT",
+      "Text": "所选时间动作首选项的属性。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Tab_TimeAct",
+      "Text": "TAE"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Tab_Animation",
+      "Text": "动画"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Tab_Event",
+      "Text": "事件"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_No_TimeAct_Selected",
+      "Text": "未选择时间行为。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_No_Animation_Selected",
+      "Text": "未选择动画。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_No_Event_Selected",
+      "Text": "未选择任何事件。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Multiple_Events_Same_Type",
+      "Text": "选择了{0}个相同类型的事件。显示的是第一个事件的值，所有事件都会应用这些更改。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Multiple_Events_Different_Type",
+      "Text": "已选择 {0} 个不同类型的事件。仅显示第一个，且更改仅应用于它。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Name_Mode_TT",
+      "Text": "参数名称：{0}\n点击切换到：{1}"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Name_Mode_Annotation",
+      "Text": "显示注释名称"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Name_Mode_Internal",
+      "Text": "显示内部名称"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Obsolete_Fields_Shown_TT",
+      "Text": "已显示废弃参数，并使其变暗。\n单击可隐藏。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Obsolete_Fields_Hidden_TT",
+      "Text": "过时的参数被隐藏了。\n点击显示它们。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Internal_Name",
+      "Text": "内部名称：{0}"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Annotation_Name",
+      "Text": "注释名称：{0}"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Obsolete",
+      "Text": "已废弃：游戏不会读取此值。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Alias_Not_Found",
+      "Text": "没有别名"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Behavior_More_Rows",
+      "Text": "+{0} 更多（右键点击）"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Behavior_Unnamed_Row",
+      "Text": "{0}：未命名行"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Behavior_Link_TT",
+      "Text": "此判定 ID 可选择的行为行，最佳匹配排在前面。对于 c0000，第一行跟随视口中持有的武器。\nCtrl+单击转到第一行，Ctrl+Shift+单击在新视图中打开，或右键单击转到任意一行。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Info_Header",
+      "Text": "信息"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_No_Annotation_Name",
+      "Text": "没有注释名称。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_No_Description",
+      "Text": "无描述。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Copy_Internal_Name",
+      "Text": "复制内部名称"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Copy_Annotation_Name",
+      "Text": "复制注解名称"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Default",
+      "Text": "默认：{0}"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Reset_To_Default",
+      "Text": "重置为默认状态({0})"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Invalid_Default",
+      "Text": "元数据中默认值{0}不是有效的{1}。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Header",
+      "Text": "动画：{0}"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Header_TT",
+      "Text": "所选动画的属性。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Event_Count",
+      "Text": "事件"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Event_Count_TT",
+      "Text": "动画中的事件数量。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_ID",
+      "Text": "ID"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_ID_TT",
+      "Text": "动画的ID，用于设定其名称和动作。对于玩家角色，这是时间动作类别内的ID。该ID不能被时间动作中的其他动画使用。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_ID_In_Use",
+      "Text": "这一幕中又有一个动画使用了动画ID {0}。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_File_Name",
+      "Text": "文件名"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_File_Name_TT",
+      "Text": "随动画存储的动画文件名。其用途未知，为空时不会写入文件。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Mini_Header_Type",
+      "Text": "类型"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Mini_Header_Type_TT",
+      "Text": "标准动画自行播放，或者从其他动画的HKX中导入。导入动画会同时导入其他动画的运动和所有事件。\n更改类型会重置以下数值。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Mini_Header_Standard",
+      "Text": "标准"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Mini_Header_Import",
+      "Text": "导入其他动画"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Loop_By_Default",
+      "Text": "默认循环"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Loop_By_Default_TT",
+      "Text": "默认循环播放动画。仅与不受 ESD 或 HKS 控制的动画有关，例如 ObjAct 动画。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Imports_HKX",
+      "Text": "导入HKX"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Imports_HKX_TT",
+      "Text": "从导入HKX源文件中的动画中提取动作。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Import_HKX_Source",
+      "Text": "导入HKX源代码"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Import_HKX_Source_TT",
+      "Text": "使用其 HKX 的动画完整 ID。仅在勾选“导入 HKX”时使用。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Allow_Delay_Load",
+      "Text": "允许延迟加载"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Allow_Delay_Load_TT",
+      "Text": "允许动画从延迟加载动画中加载，例如c0000_cXXXX.anibnd玩家投掷动画。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Import_From",
+      "Text": "导入自"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Import_From_TT",
+      "Text": "使用其动作和事件的动画完整 ID。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Import_Unknown",
+      "Text": "未知"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Animation_Import_Unknown_TT",
+      "Text": "一个未知值，通常为-1。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Format",
+      "Text": "格式"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Format_TT",
+      "Text": "游戏格式中的时间动作已写入。无法更改，因为它决定了文件的其余部分的布局。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Format_Big_Endian",
+      "Text": "{0}（大端序）"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Animation_Count",
+      "Text": "动画"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Animation_Count_TT",
+      "Text": "时间动作中的动画数量。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_ID",
+      "Text": "ID"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_ID_TT",
+      "Text": "存储在时间行为标头中的 ID。它独立于名称和 Binder ID，重命名更改的是后两者。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Flags",
+      "Text": "标志"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Flags_TT",
+      "Text": "八字节的未知标志，以十六进制表示。字节之间的空格是可选的。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Event_Bank",
+      "Text": "事件库"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Event_Bank_TT",
+      "Text": "时间行为使用的事件集合。在同一游戏中可能不同，对象通常也有所不同。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Skeleton_Name",
+      "Text": "骨架名称"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Skeleton_Name_TT",
+      "Text": "该.hkt骨架文件指的是时间动作。留空则不填写名称。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Sib_Name",
+      "Text": "SIB名称"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Sib_Name_TT",
+      "Text": "时间行为引用的 .sib 文件。留空则不写入名称。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_TimeAct_Invalid_Value",
+      "Text": "“{0}”不是{1}的有效值。"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Import_Wrong_Format",
+      "Text": "无法导入 {0}：它采用 {1} 格式，但此源文件使用 {2}。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Create",
+      "Text": "创建"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Create_TT",
+      "Text": "在选定的动画之后，添加一个空动画，位于下一个空闲的ID下。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Duplicate",
+      "Text": "复制"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Duplicate_TT",
+      "Text": "在此动画后添加其及其事件的副本，使用下一个可用 ID。其 HKX 文件不会被复制。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Copy",
+      "Text": "复制"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Copy_TT",
+      "Text": "复制此动画及其事件，以便将其粘贴到项目中的任何时间动作中，无论使用什么视图。图表中的事件副本是分开保存的，因此你可以同时保留两者。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Paste",
+      "Text": "粘贴"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Paste_Named",
+      "Text": "粘贴 {0}"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Paste_TT",
+      "Text": "将复制的动画添加到本次行动中，使用其自身的ID，如果已被占用则使用下一个空闲ID。其HKX文件未被复制，因此复制的动画会播放其ID或迷你头文件指向的动作。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Change_ID",
+      "Text": "更改 ID"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Change_ID_TT",
+      "Text": "更改此动画的ID。列表保持ID顺序，名称和动作遵循新的ID。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Copied",
+      "Text": "复制动画 {0}"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Pasted",
+      "Text": "将动画 {0} 从 {1} 粘贴为 {2}。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Paste_Byte_Order",
+      "Text": "动画 {0} 无法粘贴到 {1}，因为它们的事件参数使用不同的字节序。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Paste_Import_Missing",
+      "Text": "粘贴的动画{0}播放了{1}的动作，而{2}没有这个动作。请更改其迷你标题，否则在游戏中将没有动作。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Change_ID_Title",
+      "Text": "更改动画ID"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Change_ID_Text",
+      "Text": "{0}的新ID："
+    },
+    {
+      "Key": "TAE_AnimationWindow_Change_ID_Input_TT",
+      "Text": "此时间行为内的 ID，与属性中的 ID 字段一致。按 Enter 应用，按 Escape 取消。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Change_ID_Becomes",
+      "Text": "变成 {0}"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Change_ID_Confirm",
+      "Text": "更改"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Change_ID_Confirm_TT",
+      "Text": "更改ID。你可以撤销此操作。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Change_ID_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Changed_ID",
+      "Text": "已将动画 {0} 更改为 {1}。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Delete_TT",
+      "Text": "从时间动作中移除此动画。其HKX文件保留。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Sort",
+      "Text": "排序"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Sort_TT",
+      "Text": "按ID排序，按照游戏存储它们的顺序。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Import_HKX",
+      "Text": "导入 HKX"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Import_HKX_TT",
+      "Text": "将 .hkx 文件导入作为此动画的运动，存储在其自己的 ID 下。它替换现有的文件，或者添加到包含其类别中其他动画的容器中。当源文件保存时，容器会更新。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Export_HKX",
+      "Text": "导出HKX"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Export_HKX_TT",
+      "Text": "编写这个动画的.hkx文件，使其在导出文件夹中的源文件夹内的.hkx文件夹中播放。一个可以导入其他动画并导出导入文件的动画。包含未保存的导入内容。\n导出文件夹：{0}"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Export_All_HKX",
+      "Text": "导出全部 HKX"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Export_All_HKX_TT",
+      "Text": "将过滤列表中的每个动画的.hkx文件写入导出文件夹中源文件夹内的.hkx文件夹。导入相同文件的动画将共享该文件。\n导出文件夹：{0}"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Created",
+      "Text": "创建了动画 {0}"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Duplicated",
+      "Text": "重复动画 {0} 被用作 {1}。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Deleted",
+      "Text": "已删除动画 {0}"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Sorted",
+      "Text": "按ID对{0}的动画进行了排序。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Dialog_Select_Import_File",
+      "Text": "选择动画HKX文件"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Dialog_Import_Replace",
+      "Text": "{0} 已经有一个HKX文件。是否用导入的文件替换它？"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Import_Failed",
+      "Text": "无法读取动画文件：{0}"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Import_Shared_Set",
+      "Text": "{0} 没有其自身的 HKX 文件，因为它播放的是其他角色的动画。请将该文件导入到那个角色中。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Imported",
+      "Text": "将 {0} 导入为 {1} 的 HKX 文件。当源文件保存时，它被写入 {2}。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Import_Uses_Other",
+      "Text": "{0} 导入了 {1} 的运动，因此它会持续播放该运动，直到你在其属性中关闭导入。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Read_Failed",
+      "Text": "无法读取 {0} 的动画容器。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_No_Animation_File",
+      "Text": "未找到{0}的文件。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Dialog_Overwrite_Files",
+      "Text": "{0}个HKX文件已存在于{1}中。是否覆盖它们？"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Exported",
+      "Text": "导出动画文件：{0}"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Exported_All",
+      "Text": "已将 {0} 个动画文件导出到 {1}。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Export_Failed",
+      "Text": "导出动画文件失败：{0}"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Alias_Display_TT",
+      "Text": "别名：{0}\n点击切换到：{1}\n你仍然可以在过滤器中搜索隐藏的别名。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Alias_Display_Wrap",
+      "Text": "显示和环绕"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Alias_Display_Truncate",
+      "Text": "显示并截断"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Alias_Display_Hide",
+      "Text": "隐藏"
+    },
+    {
+      "Key": "TAE_ToolWindow_View_Toggle_Mass_Edit",
+      "Text": "批量编辑"
+    },
+    {
+      "Key": "TAE_MassEditTool_Header",
+      "Text": "批量编辑"
+    },
+    {
+      "Key": "TAE_MassEditTool_Hint",
+      "Text": "使用以下过滤器在选定的源文件中查找动画或事件，或者在所有源文件中查找，然后一次性更改所有匹配项。将过滤器的任何部分留空以匹配范围内的所有内容。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Not_Supported",
+      "Text": "此游戏无法保存时间动作，因此无法进行批量编辑。"
+    },
+    {
+      "Key": "TAE_MassEditTool_No_Source",
+      "Text": "选择一个源以批量编辑其时间行为。"
+    },
+    {
+      "Key": "TAE_MassEditTool_No_Template",
+      "Text": "这款游戏没有事件模板。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_Header",
+      "Text": "范围"
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_Header_TT",
+      "Text": "在哪里查找要编辑的动画或事件。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_Selected_Events",
+      "Text": "所选事件"
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_Selected_Events_TT",
+      "Text": "仅选择图表中的事件。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_Current_Animation",
+      "Text": "当前动画"
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_Current_Animation_TT",
+      "Text": "选定的动画。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_Current_TimeAct",
+      "Text": "当前时间行为"
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_Current_TimeAct_TT",
+      "Text": "所选时间动作中的所有动画。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_Current_Source",
+      "Text": "当前来源"
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_Current_Source_TT",
+      "Text": "每次在选定的来源中行动。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_No_Events",
+      "Text": "在事件图中选择一个或多个事件以使用此范围。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_No_Animation",
+      "Text": "选择一种动画来使用此范围。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_No_TimeAct",
+      "Text": "选择时间动作来使用这个瞄准镜。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Target_Header",
+      "Text": "目标"
+    },
+    {
+      "Key": "TAE_MassEditTool_Target_Header_TT",
+      "Text": "编辑应用于事件还是整个动画。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Target_Events",
+      "Text": "事件"
+    },
+    {
+      "Key": "TAE_MassEditTool_Target_Animations",
+      "Text": "动画"
+    },
+    {
+      "Key": "TAE_MassEditTool_Animation_Header",
+      "Text": "动画"
+    },
+    {
+      "Key": "TAE_MassEditTool_Animation_Header_TT",
+      "Text": "匹配动画的名称、别名或属性。留空则匹配所有动画。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Any_Hint",
+      "Text": "任意"
+    },
+    {
+      "Key": "TAE_MassEditTool_Event_Header",
+      "Text": "事件类型"
+    },
+    {
+      "Key": "TAE_MassEditTool_Event_Header_TT",
+      "Text": "要匹配的事件类型。从列表中选择一个，或者输入列表中的内容，按文本匹配事件名称或ID。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Event_Header_Animations_TT",
+      "Text": "仅匹配具有此类型事件的动画。从列表中选择一个，或输入列表中的内容，按名称或ID匹配事件。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Event_Filter_Hint",
+      "Text": "输入以筛选..."
+    },
+    {
+      "Key": "TAE_MassEditTool_Event_Filter_TT",
+      "Text": "缩小事件类型列表。通过以下选项，您还可以使用文本作为过滤条件。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Event_Any",
+      "Text": "任何事件类型"
+    },
+    {
+      "Key": "TAE_MassEditTool_Event_Match_Text",
+      "Text": "任何名称或ID与“{0}”匹配的类型"
+    },
+    {
+      "Key": "TAE_MassEditTool_Event_Match_Text_TT",
+      "Text": "像搜索一样，将文本与每个事件的名称和 ID 匹配，而不是选择单一类型。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Event_Text_Preview",
+      "Text": "名称或ID包含“{0}”"
+    },
+    {
+      "Key": "TAE_MassEditTool_Event_Text_Exact_Preview",
+      "Text": "名称或ID为“{0}”"
+    },
+    {
+      "Key": "TAE_MassEditTool_Conditions_Header",
+      "Text": "条件"
+    },
+    {
+      "Key": "TAE_MassEditTool_Conditions_Header_TT",
+      "Text": "目标字段的条件。必须满足所有条件。在上方选择事件类型可从其参数中选择。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Field_TT",
+      "Text": "要检查的字段。已选的字段完全匹配；输入的字段名称作为文本匹配，因此可以匹配多种事件类型的字段。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Field_Filter_Hint",
+      "Text": "输入以筛选..."
+    },
+    {
+      "Key": "TAE_MassEditTool_Field_Filter_TT",
+      "Text": "缩小字段列表。通过以下选项，您还可以将文本用作字段名称进行匹配。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Field_Any",
+      "Text": "任意字段"
+    },
+    {
+      "Key": "TAE_MassEditTool_Field_Match_Text",
+      "Text": "任何名称与“{0}”匹配的字段"
+    },
+    {
+      "Key": "TAE_MassEditTool_Field_Match_Text_TT",
+      "Text": "将文本与每个字段的内部名称和注释名称进行匹配。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Field_Text_Preview",
+      "Text": "字段名称包含“{0}”"
+    },
+    {
+      "Key": "TAE_MassEditTool_Field_Text_Exact_Preview",
+      "Text": "字段名为 \"{0}\""
+    },
+    {
+      "Key": "TAE_MassEditTool_Field_Pick_Event_Type",
+      "Text": "选择一种事件类型以从中选择其参数。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Comparison_Contains",
+      "Text": "包含"
+    },
+    {
+      "Key": "TAE_MassEditTool_Comparison_Contains_TT",
+      "Text": "该值包含文本，或者其枚举项名称包含文本。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Comparison_Equals_TT",
+      "Text": "值相同。数字按数值比较，因此 1 匹配 1.0，但不匹配 10。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Comparison_Not_Equals_TT",
+      "Text": "该值不相同。数字会作为数字进行比较。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Comparison_Between",
+      "Text": "介于"
+    },
+    {
+      "Key": "TAE_MassEditTool_Comparison_Between_TT",
+      "Text": "该值是一个包含范围的数字，包含边界。任一端可以为空。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Comparison_Number_TT",
+      "Text": "值是数字，并与给定数字比较。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Value_TT",
+      "Text": "要比较的值。留空以匹配任何值。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Value_Typed_TT",
+      "Text": "要比较的值，作为{0}。留空以匹配任何值。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Value_Between_TT",
+      "Text": "该范围的端点。任一端点可以为空。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Value_Low_Hint",
+      "Text": "从"
+    },
+    {
+      "Key": "TAE_MassEditTool_Value_High_Hint",
+      "Text": "到"
+    },
+    {
+      "Key": "TAE_MassEditTool_Value_Any",
+      "Text": "任何值"
+    },
+    {
+      "Key": "TAE_MassEditTool_Value_True",
+      "Text": "确实"
+    },
+    {
+      "Key": "TAE_MassEditTool_Value_False",
+      "Text": "假"
+    },
+    {
+      "Key": "TAE_MassEditTool_Value_On",
+      "Text": "在（1）上"
+    },
+    {
+      "Key": "TAE_MassEditTool_Value_Off",
+      "Text": "关闭（0）"
+    },
+    {
+      "Key": "TAE_MassEditTool_Condition_Add",
+      "Text": "添加条件"
+    },
+    {
+      "Key": "TAE_MassEditTool_Condition_Add_TT",
+      "Text": "添加条件。必须满足所有条件。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Condition_Remove_TT",
+      "Text": "移除此条件。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "TAE_MassEditTool_Options_Header_TT",
+      "Text": "输入文本如何匹配。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Exact",
+      "Text": "精确匹配"
+    },
+    {
+      "Key": "TAE_MassEditTool_Exact_TT",
+      "Text": "输入的文本必须与匹配对象完全相等，而不只是其一部分。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "TAE_MassEditTool_Actions_Header_TT",
+      "Text": "找到过滤器的匹配项。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Find",
+      "Text": "查找"
+    },
+    {
+      "Key": "TAE_MassEditTool_Find_TT",
+      "Text": "在范围内找到所有与过滤器匹配的内容。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "TAE_MassEditTool_Clear_TT",
+      "Text": "清除筛选器和匹配项。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Progress_Header",
+      "Text": "进展"
+    },
+    {
+      "Key": "TAE_MassEditTool_Progress_Header_TT",
+      "Text": "查找的进度。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Progress",
+      "Text": "{0} / {1} 次作用"
+    },
+    {
+      "Key": "TAE_MassEditTool_Finding",
+      "Text": "正在 {0} 中查找"
+    },
+    {
+      "Key": "TAE_MassEditTool_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "TAE_MassEditTool_Cancel_TT",
+      "Text": "停止搜索。目前找到的匹配项将被保留。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Matches_Header",
+      "Text": "匹配项"
+    },
+    {
+      "Key": "TAE_MassEditTool_Matches_Header_TT",
+      "Text": "编辑应用于所有内容。点击匹配项即可跳转到该内容。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Matches_Events",
+      "Text": "{1} 个动画中的 {0} 个事件"
+    },
+    {
+      "Key": "TAE_MassEditTool_Matches_Animations",
+      "Text": "{0} 个动画"
+    },
+    {
+      "Key": "TAE_MassEditTool_Matches_Filtered",
+      "Text": "（显示 {0} 个）"
+    },
+    {
+      "Key": "TAE_MassEditTool_Matches_Stale",
+      "Text": "点击“查找”后过滤器或选择发生了变化。再次点击“查找”以更新匹配结果。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Jump_TT",
+      "Text": "跳转到此匹配项。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Action_Header",
+      "Text": "动作"
+    },
+    {
+      "Key": "TAE_MassEditTool_Action_Header_TT",
+      "Text": "要对匹配项执行的操作。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Action_Edit",
+      "Text": "编辑"
+    },
+    {
+      "Key": "TAE_MassEditTool_Edit_Animations_Not_Supported",
+      "Text": "此目标不支持动画编辑。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Steps_Header",
+      "Text": "步骤"
+    },
+    {
+      "Key": "TAE_MassEditTool_Steps_Header_TT",
+      "Text": "对每场匹配的事件进行的更改，按顺序排列。每一步都基于前一步的结果进行。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Pick_Field",
+      "Text": "选择字段..."
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Field_TT",
+      "Text": "要修改的字段。列表中包含比赛中的事件类型及其参数时间。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Field_Times",
+      "Text": "开始和结束时间"
+    },
+    {
+      "Key": "TAE_MassEditTool_Field_Event_Count",
+      "Text": "（在 {0} 事件中）"
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Pick_Value",
+      "Text": "选择一个数值..."
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Value_TT",
+      "Text": "该步骤使用的数值。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Value_Typed_TT",
+      "Text": "步骤使用的值。“设置”接受 {0}，与属性窗口相同；其他操作接受纯数字。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Value_Hint",
+      "Text": "值"
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Factor_Hint",
+      "Text": "因素"
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Frames_Hint",
+      "Text": "帧"
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Seconds_Hint",
+      "Text": "秒数"
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Frames",
+      "Text": "帧"
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Frames_TT",
+      "Text": "时间是以帧数（每秒30帧）还是以秒为单位？"
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Add",
+      "Text": "添加步骤"
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Add_TT",
+      "Text": "添加一步，在以上步骤之后执行。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Step_Remove_TT",
+      "Text": "移除此步骤。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Set",
+      "Text": "设置为"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Set_TT",
+      "Text": "替换该值。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Add",
+      "Text": "添加"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Add_TT",
+      "Text": "加到值上。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Subtract",
+      "Text": "减去"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Subtract_TT",
+      "Text": "从数值中减去。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Multiply",
+      "Text": "乘以"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Multiply_TT",
+      "Text": "将值相乘。整数结果会四舍五入。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Divide",
+      "Text": "除以"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Divide_TT",
+      "Text": "将数值进行划分。整数进行四舍五入。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_At_Least",
+      "Text": "至少"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_At_Least_TT",
+      "Text": "如果值低于此值，则提升到此值。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_At_Most",
+      "Text": "最多"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_At_Most_TT",
+      "Text": "如果数值较高，请将其降低到此数值。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Reset",
+      "Text": "重置为默认状态"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Reset_TT",
+      "Text": "设置字段的常规值，与属性窗口的重置相同。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Toggle",
+      "Text": "切换"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Toggle_TT",
+      "Text": "如果关闭，则开启该值；如果开启，则关闭该值。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Shift",
+      "Text": "偏移"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Shift_TT",
+      "Text": "将事件提前或延后，保持其长度不变。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Scale",
+      "Text": "按比例缩放"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Scale_TT",
+      "Text": "将两次相乘，拉伸或压缩事件及其与起点的距离。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Set_Length",
+      "Text": "将长度设置为"
+    },
+    {
+      "Key": "TAE_MassEditTool_Operator_Set_Length_TT",
+      "Text": "移动结束时间，使事件持续此时长。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Changes_Header",
+      "Text": "更改"
+    },
+    {
+      "Key": "TAE_MassEditTool_Changes_Header_TT",
+      "Text": "每次编辑所做的更改。应用操作会一次性执行这些更改，而撤销操作则会撤销这些更改。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Changes_No_Steps",
+      "Text": "选择步骤中的某个字段以查看它所做的更改。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Changes_Summary",
+      "Text": "对 {2} 个动画中的 {1} 个事件进行 {0} 项更改"
+    },
+    {
+      "Key": "TAE_MassEditTool_Changes_Unchanged",
+      "Text": "{0} 事件已经具有这些值，因此保持不变。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Changes_Skipped",
+      "Text": "{0} 事件无法编辑，将保持不变："
+    },
+    {
+      "Key": "TAE_MassEditTool_Changes_Skipped_More",
+      "Text": "...以及另外 {0} 项"
+    },
+    {
+      "Key": "TAE_MassEditTool_Changes_Stale",
+      "Text": "单击“查找”后，筛选器或选择已更改。请再次单击“查找”，然后应用。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "TAE_MassEditTool_Apply_TT",
+      "Text": "执行以下更改。单次撤销会撤销所有更改。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Applied",
+      "Text": "对 {0} 个事件进行了编辑。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Applied_Stale",
+      "Text": "预览制作后，{0} 事件发生了更改，但未被保留。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Applied_Find_Again",
+      "Text": "再次单击“查找”以进行另一项编辑。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Applied_Log",
+      "Text": "对 {0} 个事件进行了批量编辑。在预览后，{1} 个事件已更改但保持不变。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_No_Template",
+      "Text": "没有模板能完全匹配此事件，因此其参数无法编辑"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_No_Field",
+      "Text": "事件类型没有字段 {0}"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_Invalid_Value",
+      "Text": "\"{0}\" 不是有效的 {1}"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_Invalid_Number",
+      "Text": "“{0}”不是一个数字"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_Not_Number",
+      "Text": "该字段不是数字"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_Out_Of_Range",
+      "Text": "{0} 超出 {1} 的范围"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_Divide_By_Zero",
+      "Text": "不能除以零"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_No_Default",
+      "Text": "该字段没有默认值"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_End_Before_Start",
+      "Text": "结束时间将在开始时间之前"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_Invalid_Operator",
+      "Text": "该操作不适用于此字段"
+    },
+    {
+      "Key": "TAE_MassEditTool_Tab_Find",
+      "Text": "查找"
+    },
+    {
+      "Key": "TAE_MassEditTool_Tab_Find_TT",
+      "Text": "选择要编辑的内容：范围、目标和过滤器。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Tab_Edit",
+      "Text": "编辑"
+    },
+    {
+      "Key": "TAE_MassEditTool_Tab_Edit_TT",
+      "Text": "选择要修改的内容，预览更改，然后应用它们。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Edit_No_Matches",
+      "Text": "在“查找”选项卡中点击“查找”以选择要编辑的内容。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Edit_Finding",
+      "Text": "仍在查找匹配项（目前 {0} 个）。查找完成后即可构建编辑。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Action_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "TAE_MassEditTool_Deletions_Header",
+      "Text": "删除"
+    },
+    {
+      "Key": "TAE_MassEditTool_Deletions_Header_TT",
+      "Text": "“删除所有”将移除：每一场比赛。一次撤销会恢复它们全部。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Delete_Nothing",
+      "Text": "没有需要删除的匹配项。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Delete_Summary_Events",
+      "Text": "将删除 {1} 个动画中的 {0} 个事件。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Delete_Summary_Animations",
+      "Text": "{0} 个动画将被删除，其中包含 {1} 个事件。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "TAE_MassEditTool_Delete_Events_TT",
+      "Text": "删除所有匹配的事件。一次撤销操作即可将它们全部恢复原位。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Delete_Animations_TT",
+      "Text": "删除所有匹配的动画及其事件。单次撤销操作即可将它们全部恢复原位。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Delete_Confirm_Title",
+      "Text": "删除动画"
+    },
+    {
+      "Key": "TAE_MassEditTool_Delete_Confirm_Text",
+      "Text": "删除{0}动画和其中的{1}事件？单次撤销可以恢复它们。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Delete_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "TAE_MassEditTool_Delete_Cancel_TT",
+      "Text": "保持动画不变。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Deleted_Events",
+      "Text": "已删除 {0} 个事件。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Deleted_Animations",
+      "Text": "已删除 {0} 个动画。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Deleted_Stale",
+      "Text": "当你点击删除时，{0}匹配项不再存在，并被跳过。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Deleted_Events_Log",
+      "Text": "大量编辑删除了{0}事件。{1}不再存在，被跳过。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Deleted_Animations_Log",
+      "Text": "大量编辑删除了{0}动画。{1}匹配项不再存在，被跳过。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Action_Create",
+      "Text": "创建"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Event_Header",
+      "Text": "新事件"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Event_Header_TT",
+      "Text": "要添加的事件类型。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Pick_Event_Type",
+      "Text": "选择一种事件类型..."
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Pick_Event",
+      "Text": "选择要添加的事件类型。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Placement_Header",
+      "Text": "放置"
+    },
+    {
+      "Key": "TAE_MassEditTool_Placement_Header_TT",
+      "Text": "新事件将出现在哪里。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Placement_Each_Animation",
+      "Text": "在每一个匹配的动画中"
+    },
+    {
+      "Key": "TAE_MassEditTool_Placement_Each_Animation_TT",
+      "Text": "在给定时间为每个匹配的动画添加一个事件。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Placement_Each_Event",
+      "Text": "与每个匹配事件并列"
+    },
+    {
+      "Key": "TAE_MassEditTool_Placement_Each_Event_TT",
+      "Text": "在每个匹配的事件旁边添加一个事件，其时间根据给定的偏移量进行移动。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Times_Header",
+      "Text": "次数"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Times_Header_TT",
+      "Text": "当新事件开始和结束时。空值计为0。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Offsets_Header_TT",
+      "Text": "新事件的开始和结束相对于每个匹配事件开始和结束的偏移量。留空按 0 计算，即使用相同时间。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Start_Hint",
+      "Text": "开始"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_End_Hint",
+      "Text": "终点"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Start_TT",
+      "Text": "当新事件开始时。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_End_TT",
+      "Text": "当新事件结束时。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Start_Offset_Hint",
+      "Text": "开始偏移"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_End_Offset_Hint",
+      "Text": "结束偏移"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Start_Offset_TT",
+      "Text": "添加到每个匹配事件的开始时间。负值开始更早。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_End_Offset_TT",
+      "Text": "添加到每个匹配事件的结束时间。负值表示结束时间更早。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Options_Header_TT",
+      "Text": "是否跳过已有该事件的位置。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Skip_Existing",
+      "Text": "跳过已存在的部分"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Skip_Existing_Type_TT",
+      "Text": "跳过已经具有此类事件的动画。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Skip_Existing_Same_TT",
+      "Text": "跳过那些在相同时间已经有此类事件的地点。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Parameters_Header",
+      "Text": "参数"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Parameters_Header_TT",
+      "Text": "新事件的每个字段都以默认值开始。此处的步骤可以设置或更改其中任何字段。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Creations_Header",
+      "Text": "新事件"
+    },
+    {
+      "Key": "TAE_MassEditTool_Creations_Header_TT",
+      "Text": "每个创建事件都会添加。一次撤销操作会删除它们全部。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Invalid_Times",
+      "Text": "这些时间必须是数字。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Summary",
+      "Text": "将向 {1} 个动画添加 {0} 个事件。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create",
+      "Text": "创建"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_TT",
+      "Text": "添加以下列出的事件。单次撤销会删除它们全部。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Created",
+      "Text": "将 {0} 事件添加到 {1} 动画中。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Created_Stale",
+      "Text": "预览制作后，{0} 个位置发生了变化，并被遗漏了。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Created_Log",
+      "Text": "批量编辑已向 {1} 个动画添加 {0} 个事件。{2} 个位置在预览后发生变化，已排除。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_Has_Type",
+      "Text": "该动画已经存在此类事件"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_Has_Same_Event",
+      "Text": "此类事件在相同时间已经存在"
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_All_Sources",
+      "Text": "所有来源"
+    },
+    {
+      "Key": "TAE_MassEditTool_Scope_All_Sources_TT",
+      "Text": "项目中每个源里的每个时间行为。未打开的源会为查找而读取，仅保留有匹配项的源。这可能需要一些时间。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Matches_Sources",
+      "Text": "通过 {0} 个来源"
+    },
+    {
+      "Key": "TAE_MassEditTool_Progress_Sources",
+      "Text": "{0} / {1} 来源"
+    },
+    {
+      "Key": "TAE_MassEditTool_Global_Undo_Warning",
+      "Text": "此编辑跨多个来源。你可以撤销它，直到选择另一个来源，因为此时撤销历史记录将被清除。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Applied_Save_All",
+      "Text": "编辑过的源已标记为已更改。使用“文件 > {0}”全部保存，因为“保存”仅保存所选源。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_Other_Templates",
+      "Text": "此资源使用了其他事件模板，这些模板没有此事件类型"
+    },
+    {
+      "Key": "TAE_MassEditTool_Changes_Summary_Animations",
+      "Text": "{0} 更改为 {1} 动画"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_No_Animation_Field",
+      "Text": "该动画没有 {0}，因为其迷你标题是其他类型"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Kind_Header",
+      "Text": "创建内容"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Kind_Header_TT",
+      "Text": "是否将事件添加到匹配的动画中，或者复制动画。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Kind_Events",
+      "Text": "动画中的新事件"
+    },
+    {
+      "Key": "TAE_MassEditTool_Create_Kind_Copies",
+      "Text": "动画的副本"
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicate_Offset_Header",
+      "Text": "ID 偏移"
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicate_Offset_Header_TT",
+      "Text": "每份副本都会占用其动画的ID加上这个值。文件名称也会相应更改，就像单个动画的“Duplicate”那样。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicate_Offset_Hint",
+      "Text": "偏移"
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicate_Options_Header_TT",
+      "Text": "当新ID已经使用时该怎么办。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicate_Next_Free",
+      "Text": "使用下一个空闲的ID"
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicate_Next_Free_TT",
+      "Text": "如果新 ID 已被占用，副本会使用下一个可用 ID。否则跳过该动画。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicates_Header",
+      "Text": "副本"
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicates_Header_TT",
+      "Text": "每一份创建都会产生，从动画到新的ID。一次撤销会删除它们全部。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicate_Invalid_Offset",
+      "Text": "ID偏移量必须是整数。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicate_Summary",
+      "Text": "将复制 {0} 个动画。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicate_TT",
+      "Text": "制作以下列出的副本，并包含它们的事件。一次撤销操作会删除它们全部。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicated",
+      "Text": "制作了 {0} 份副本。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Duplicated_Log",
+      "Text": "批量编辑操作导致{0}动画副本被创建。在预览后{1}发生了变化，因此被遗漏了。"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_ID_In_Use",
+      "Text": "新 ID 已被使用"
+    },
+    {
+      "Key": "TAE_MassEditTool_Skip_Negative_ID",
+      "Text": "新的ID将是{0}，低于零"
+    },
+    {
+      "Key": "TAE_SearchTool_Send_To_Mass_Edit",
+      "Text": "发送进行大规模编辑"
+    },
+    {
+      "Key": "TAE_SearchTool_Send_To_Mass_Edit_TT",
+      "Text": "从此次搜索中填写大规模编辑过滤器，并在那里找到结果，这样你就可以一次性编辑、删除或添加它们。"
+    },
+    {
+      "Key": "TAE_ToolWindow_View_Toggle_Combo_Builder",
+      "Text": "连段构建器"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Header",
+      "Text": "连段构建器"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Hint",
+      "Text": "依次播放一系列动画，以查看组合效果是什么样子。每个步骤依次选择，因此事件会随之发生。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_No_Source",
+      "Text": "选择时间动作源来为其构建连招。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Add_Header",
+      "Text": "添加"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Add_Header_TT",
+      "Text": "也可以从动画列表的上下文菜单添加动画。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Add_Selected",
+      "Text": "添加所选动画"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Add_Selected_TT",
+      "Text": "将选定的动画添加到连击的末尾。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Steps_Header",
+      "Text": "步骤"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Steps_Header_TT",
+      "Text": "连段的动画，按播放顺序排列。每个源在本次会话中保留自己的连段。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Empty",
+      "Text": "组合技为空。添加动画以启动它。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Column_Animation",
+      "Text": "动画"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Column_Start",
+      "Text": "开始"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Column_End",
+      "Text": "终点"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Start_TT",
+      "Text": "步骤开始播放的帧。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_End_TT",
+      "Text": "步骤切换到下一步的帧，例如攻击可取消的位置。-1 表示播放剪辑直到结束。步骤在取消窗口切换时不使用此值。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Column_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Column_Cut",
+      "Text": "剪切"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Cancel_TT",
+      "Text": "取消窗口将步骤切换到下一个步骤：该步骤在此动作标志的窗口打开处结束。\n最终帧使用“End”列代替。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Cancel_None",
+      "Text": "结束帧"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Cancel_Missing",
+      "Text": "{0}（不在动画中）"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Cancel_No_Flags",
+      "Text": "此动画没有动作标志。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Cut_TT",
+      "Text": "该帧位将步骤切换到下一个步骤。\n取消：动作标志的窗口在此处打开。\n早期：通过ActivateJumpTableEarly事件更早地打开它。\n正在使用的部分被高亮显示。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Cut_Clip_End",
+      "Text": "剪辑结尾"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Cut_Normal",
+      "Text": "取消：{0}"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Cut_Early",
+      "Text": "早期：{0}{1}"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Play_From_TT",
+      "Text": "执行此步骤的连招。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Move_Up_TT",
+      "Text": "将这一步骤提前到组合中的更早位置。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Move_Down_TT",
+      "Text": "将此步骤移到连段中更靠后的位置。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Remove_TT",
+      "Text": "从组合中移除此步骤。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Options_Header_TT",
+      "Text": "这个组合如何发挥作用。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Loop",
+      "Text": "循环组合"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Loop_TT",
+      "Text": "最后一步结束时重新开始连段。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Early",
+      "Text": "应用提前取消"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Early_TT",
+      "Text": "在“ActivateJumpTableEarly”事件提前打开其取消窗口时，进行一步切割，而不是在窗口本身打开时。\n事件开始时间被使用：它最早可以打开的时间，不过其JumpTable2ID_ToJudgeHowEarly会判断它。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Actions_Header_TT",
+      "Text": "在连击播放时选择另一个动画会使其停止。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Play",
+      "Text": "播放连段"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Play_TT",
+      "Text": "从第一步开始执行组合动作。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Stop",
+      "Text": "停止连击"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Stop_TT",
+      "Text": "停止当前帧的连击并暂停。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Clear",
+      "Text": "清除连段"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Clear_TT",
+      "Text": "移除组合中的每一步。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Status_Loading",
+      "Text": "加载步骤 {0} 来自 {1}"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Status_Playing",
+      "Text": "正在执行第 {0} 步，共 {1} 步"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Status_Paused",
+      "Text": "已在第 {0} 步（共 {1} 步）暂停。单击“播放”继续。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Status_Cut",
+      "Text": "在帧数{0}处进行切割，其取消窗口在此处打开。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Status_Cut_Early",
+      "Text": "在帧{0}、{1}帧之前提前取消切割。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Animation_Not_Found",
+      "Text": "组合构建器：动画 {0} 未找到，因此被跳过。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_No_Animations_Found",
+      "Text": "连段构建器：找不到连段中的任何动画。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake",
+      "Text": "烘焙组合"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_TT",
+      "Text": "将组合动作烘焙成一个新的动画，使用一个HKX文件，该文件在组合动作的每个步骤发生时播放（包括渐变和根部运动），并且每个步骤的事件移动到该步骤开始的位置。\n\n一份HKX文件也被写入到导出文件夹中。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Title",
+      "Text": "烘焙组合"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Text",
+      "Text": "将连段的 {0} 个步骤烘焙为 {1} 中的新动画，使用以下 ID："
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_ID_TT",
+      "Text": "新动画的ID。它不能已经是某个时间动作已经使用的ID。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Becomes",
+      "Text": "变成 {0}"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Note",
+      "Text": "HKX文件在源文件保存时生成，之后仅在视口中播放。根运动被烘焙出来，但没有使用编辑器的根运动比例。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Confirm",
+      "Text": "烘焙"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Confirm_TT",
+      "Text": "添加新的动画及其HKX文件。一次撤销会同时撤销两者。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Replace",
+      "Text": "{0} 已经有一个HKX文件。用烘焙的复合体替换它吗？"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_No_Model",
+      "Text": "组合构建器：模型的动画尚未加载，因此无法将组合动画烘焙到游戏中。先播放一次组合动画，然后再次尝试。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Animation_Missing",
+      "Text": "连段构建器：找不到第 {0} 步（{1}），因此无法烘焙连段。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Clip_Missing",
+      "Text": "组合生成器：步骤 {0} ({1}) 没有可以读取的HKX剪辑，因此无法生成组合。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Additive",
+      "Text": "组合构建器：步骤 {0} ({1}) 是一个可叠加的片段，它没有自己的姿态可以烘焙。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Failed",
+      "Text": "组合生成器：未能将组合内容烘焙到{0}中。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Done",
+      "Text": "连段构建器：已将 {0} 个步骤烘焙到 {1}（{2} 帧，{3}）。保存源时，HKX 文件将写入 {4}。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_No_Root_Motion",
+      "Text": "组合构建器：没有任何步骤的片段移动角色，因此烘焙的动画保留第一步的根运动。"
+    },
+    {
+      "Key": "TAE_ComboBuilder_Bake_Export_Skipped",
+      "Text": "组合生成器：烧录的HKX文件副本未能导出。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Add_To_Combo",
+      "Text": "添加到组合中"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Add_To_Combo_TT",
+      "Text": "将此动画添加到连段构建器工具中连段的末尾。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Edit_Clip",
+      "Text": "在动画编辑器中进行编辑"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Edit_Clip_TT",
+      "Text": "通过动画编辑器打开此角色，并选择此动画的片段，以调整其运动。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Edit_Clip_Unavailable",
+      "Text": "动画编辑器未为此项目启用（项目>配置），或者此游戏没有剪辑编写器，或者这是动作时间的行为。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Register",
+      "Text": "在行为中注册..."
+    },
+    {
+      "Key": "TAE_AnimationWindow_Context_Register_TT",
+      "Text": "在行为编辑器中对角色的行为进行编辑，并使用其ID在选择器（CMSGs）中预览此动画所需的片段。在你在那里应用之前，没有任何变化。"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Register",
+      "Text": "在行为中注册时间动作..."
+    },
+    {
+      "Key": "TAE_SelectionWindow_Context_Register_TT",
+      "Text": "在行为编辑器中对角色的行为进行打开，并使用其ID在选择器（CMSGs）中预览这次行为所需的每个动画片段。在你在那里应用之前，一切都不会改变。"
+    },
+    {
+      "Key": "TAE_Register_Not_Character",
+      "Text": "只有角色的时间行为才有行为。"
+    },
+    {
+      "Key": "TAE_Register_No_Behavior_Editor",
+      "Text": "需要行为编辑器。请在项目设置中启用它。"
+    },
+    {
+      "Key": "TAE_Register_Unsupported_Game",
+      "Text": "在Behavior中注册支持Elden Ring、Nightreign、Dark Souls III和Sekiro。"
+    },
+    {
+      "Key": "TAE_Register_No_Behavior",
+      "Text": "{0} 没有绑定。"
+    },
+    {
+      "Key": "TAE_Register_Load_Failed",
+      "Text": "在行为中注册：无法读取时间行为 {0}。"
+    },
+    {
+      "Key": "TAE_History_Duplicate_TimeAct_Files",
+      "Text": "重复的时间动作{0}被设置为{1}（{2}个动画文件）"
+    },
+    {
+      "Key": "TAE_Duplicate_Files_Done",
+      "Text": "{0}：将{1}动画文件复制到其类别中，将{2}导入指向副本，保留{3}文件在类别中已有的状态，但未能找到{4}文件。这些文件在时间动作保存时会被写入。"
+    },
+    {
+      "Key": "TAE_Duplicate_Files_Shared_Set",
+      "Text": "{0} 播放其他角色的动画，因此复制的时间动作没有自己的动画文件。"
+    },
+    {
+      "Key": "TAE_Command_Select_Source_Scanning",
+      "Text": "{0} 尚未列在时间行为编辑器中，因为仍在查找其源。请稍后重试。"
+    },
+    {
+      "Key": "TAE_Command_Select_Source_Missing",
+      "Text": "{0} 在时间动作编辑器中没有时间动作。"
+    },
+    {
+      "Key": "TAE_Command_Select_Animation_Missing",
+      "Text": "{1} 没有针对 {0} 的时间动作记录。"
+    },
+    {
+      "Key": "TAE_Command_Retime_Imported",
+      "Text": "{0} 从另一个动画中导入其事件，因此它们没有重新计时。请重新计时该动画的事件。"
+    },
+    {
+      "Key": "TAE_Command_Retime_Done",
+      "Text": "已重新调整 {0} 的事件时间以匹配编辑过的剪辑：移动 {1} 个，移除 {2} 个（它们将不再播放）。保存时间行为以保留更改；撤销可还原。"
+    },
+    {
+      "Key": "TAE_Command_Copy_Exists",
+      "Text": "{0} 已经有一个时间动作条目，因此没有创建新的。"
+    },
+    {
+      "Key": "TAE_Command_Copy_No_Time_Act",
+      "Text": "类别{1}没有时间动作，因此未对{0}进行记录。请先添加时间动作。"
+    },
+    {
+      "Key": "TAE_Command_Copy_Done",
+      "Text": "为 {0} 在 {1} 中的 {2} 个事件进行了时间动作记录，在 {3}。请保存时间动作以保持其状态；撤销会将其恢复。"
+    },
+    {
+      "Key": "TAE_Command_Add_Event_Imported",
+      "Text": "{0} 从另一个动画导入其事件，因此未向它添加事件。请改为向该动画添加。"
+    },
+    {
+      "Key": "TAE_Command_Add_Event_No_Template",
+      "Text": "游戏的时间动作模板没有事件{0}，因此未被添加。"
+    },
+    {
+      "Key": "TAE_Command_Add_Event_Field",
+      "Text": "{0} 不符合事件的第一字段 {1}，因此未被添加。"
+    },
+    {
+      "Key": "TAE_Command_Add_Event_Done",
+      "Text": "将 {0} 从 {2} 添加到 {1}，数量为 {3} 秒。保存时间操作以保持其状态；撤销操作则将其恢复。"
+    },
+    {
+      "Key": "TAE_History_Retime_Events",
+      "Text": "将 {0} 的事件时间重新调整到其剪辑"
+    },
+    {
+      "Key": "TAE_GraphWindow_Event_Speed",
+      "Text": "事件速度：x{0}"
+    },
+    {
+      "Key": "TAE_GraphWindow_Event_Speed_TT",
+      "Text": "当前时间的 {0} 事件会改变动画的播放速度，将其乘以旁边设置的播放速度。在模拟工具中关闭速通活动，仅以设置的速度播放。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Header",
+      "Text": "模拟"
+    },
+    {
+      "Key": "TAE_SimulationTool_Hint",
+      "Text": "动画事件对预览的影响，与游戏中一致。你可以关闭各项模拟，以便每次只检查一项。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Simulations_Header",
+      "Text": "模拟"
+    },
+    {
+      "Key": "TAE_SimulationTool_Simulations_Header_TT",
+      "Text": "预览作用的事件类型。每个事件的类型由游戏时间动作元中的模拟设置决定。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Speed_Events",
+      "Text": "速通事件"
+    },
+    {
+      "Key": "TAE_SimulationTool_Speed_Events_TT",
+      "Text": "当更改动画速度的事件（如 AnimSpeedGradient）生效时，加快或减慢播放。"
+    },
+    {
+      "Key": "TAE_SimulationTool_State_Info",
+      "Text": "状态信息"
+    },
+    {
+      "Key": "TAE_SimulationTool_State_Info_TT",
+      "Text": "仅在状态信息被勾选时，使用状态信息进行播放事件。如果关闭，则全部进行播放。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Root_Motion_Header",
+      "Text": "根运动"
+    },
+    {
+      "Key": "TAE_SimulationTool_Root_Motion_Header_TT",
+      "Text": "应用于模型及其路径的动画根运动量。1 表示与动画一致。仅更改预览。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Root_Motion_Ground",
+      "Text": "地面"
+    },
+    {
+      "Key": "TAE_SimulationTool_Root_Motion_Ground_TT",
+      "Text": "调整模型在地面上的移动幅度。按Ctrl+点击输入数值。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Root_Motion_Up",
+      "Text": "向上"
+    },
+    {
+      "Key": "TAE_SimulationTool_Root_Motion_Up_TT",
+      "Text": "缩放模型上下移动的距离，例如跳跃。Ctrl+单击可输入数值。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Root_Motion_Turn",
+      "Text": "转动"
+    },
+    {
+      "Key": "TAE_SimulationTool_Root_Motion_Turn_TT",
+      "Text": "调整模型旋转的程度。按Ctrl+点击输入数值。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Root_Motion_Reset",
+      "Text": "重置"
+    },
+    {
+      "Key": "TAE_SimulationTool_Root_Motion_Reset_TT",
+      "Text": "将三者都重置为1。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Root_Motion_Off",
+      "Text": "在筛选器中，应用根运动已关闭，因此只有路径发生变化。"
+    },
+    {
+      "Key": "TAE_SimulationTool_States_Header",
+      "Text": "状态"
+    },
+    {
+      "Key": "TAE_SimulationTool_States_Header_TT",
+      "Text": "这个动画事件所依赖的状态信息。取消勾选某个状态，即可查看当角色不在其中时动画的播放情况。不会播放的事件会在事件图中显示。"
+    },
+    {
+      "Key": "TAE_SimulationTool_States_Off",
+      "Text": "状态信息已关闭，因此每个事件都会播放。"
+    },
+    {
+      "Key": "TAE_SimulationTool_States_None",
+      "Text": "此动画中没有事件具有 StateInfo。"
+    },
+    {
+      "Key": "TAE_SimulationTool_States_Enable_All",
+      "Text": "全部启用"
+    },
+    {
+      "Key": "TAE_SimulationTool_States_Enable_All_TT",
+      "Text": "再次检查每个状态，包括其他动画中关闭的状态。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Model_Masks",
+      "Text": "模型面具"
+    },
+    {
+      "Key": "TAE_SimulationTool_Model_Masks_TT",
+      "Text": "显示和隐藏由事件（如ChangeChrDrawMask、HideModelMask和ShowModelMask）改变的模型面具的网格。玩家的模型会排除其护甲隐藏的网格，因此事件无法显示这些网格。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Weapons",
+      "Text": "武器"
+    },
+    {
+      "Key": "TAE_SimulationTool_Weapons_TT",
+      "Text": "根据事件描述，玩家的武器被持有：SetWeaponStyle设置为双手持，OverrideWeaponModelLocations将其移动到另一个位置（例如隐藏），HideEquippedWeapon将其隐藏。这些位置来自每把武器的WepAbsorpPosParam行。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Weapon_Style_Header",
+      "Text": "武器风格"
+    },
+    {
+      "Key": "TAE_SimulationTool_Weapon_Style_Header_TT",
+      "Text": "当动画开始时，玩家如何持握武器。动画中的SetWeaponStyle事件会将其从初始状态改变。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Weapon_Style_TT",
+      "Text": "动画开始时的武器样式。双持会将该武器移到双手位置，并将另一把武器挂在身上。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Weapon_Style_One_Hand",
+      "Text": "单手"
+    },
+    {
+      "Key": "TAE_SimulationTool_Weapon_Style_Right_Both",
+      "Text": "双手持握的强力武器"
+    },
+    {
+      "Key": "TAE_SimulationTool_Weapon_Style_Left_Both",
+      "Text": "双手左武器"
+    },
+    {
+      "Key": "TAE_SimulationTool_Weapon_Style_Now",
+      "Text": "SetWeaponStyle 事件已在当前时间将样式设为 {0}。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Turning",
+      "Text": "转向"
+    },
+    {
+      "Key": "TAE_SimulationTool_Turning_TT",
+      "Text": "当SetTurnSpeed事件激活时，角色应根据事件设定的转动速度，以每秒度数为单位，在“转动”功能下转向目标角度，同时根据游戏中的目标进行跟踪。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Rumble_Cam",
+      "Text": "隆巴摄像头"
+    },
+    {
+      "Key": "TAE_SimulationTool_Rumble_Cam_TT",
+      "Text": "播放经过震屏事件时摇动视口相机。局部震屏会随相机与其虚拟多边形的距离衰减，因此拉远相机可减弱震动。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Turn_Header",
+      "Text": "转向"
+    },
+    {
+      "Key": "TAE_SimulationTool_Turn_Header_TT",
+      "Text": "该角色的目标位置，用于SetTurnSpeed事件。当动画包含此类事件时，视口中的青色箭头会指向该位置。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Turn_Target",
+      "Text": "目标角度"
+    },
+    {
+      "Key": "TAE_SimulationTool_Turn_Target_TT",
+      "Text": "目标方向，以动画开始时角色朝向为基准的角度。正值与正根运动的转向相同。Ctrl+单击可输入数值。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Turn_Status",
+      "Text": "当前时间向目标方向转动了{0}度。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Turn_None",
+      "Text": "此动画中没有SetTurnSpeed事件。"
+    },
+    {
+      "Key": "TAE_Rumble_Failed_To_Read",
+      "Text": "无法读取震动摄像头 {0}。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Additive_Anims",
+      "Text": "叠加动画"
+    },
+    {
+      "Key": "TAE_SimulationTool_Additive_Anims_TT",
+      "Text": "当SetAdditiveAnim事件处于活动状态时，按其权重在事件的动画上播放其叠加动画。动画ID是事件的AnimType加上游戏时间动作元中的AnimationBase（在后续游戏中为40000）。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Blending",
+      "Text": "混合"
+    },
+    {
+      "Key": "TAE_SimulationTool_Blending_TT",
+      "Text": "在游戏的整个过程中，将每个组合构建器的步骤从前一个步骤的渐变效果中过渡过来。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Blend_On_Change",
+      "Text": "切换动画时混合"
+    },
+    {
+      "Key": "TAE_SimulationTool_Blend_On_Change_TT",
+      "Text": "当你在列表中选择另一个动画时，也会从之前的动画进行渐变切换。默认情况下是关闭的，因为你正在编辑的动画的前几帧会显示两者的混合。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Blend_Status",
+      "Text": "从之前的动画中交叉过渡：{0}% 仍然存在。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Additive_Status",
+      "Text": "附加动画正在播放：{0}"
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_Header",
+      "Text": "行为"
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_Header_TT",
+      "Text": "角色行为文件与此动画一起播放的剪辑。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_Layers",
+      "Text": "行为层"
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_Layers_TT",
+      "Text": "在角色的行为文件中找到此动画，并像游戏一样播放其层与混合效果：如眨眼、夜幕英雄的闲适姿势以及手臂和面部姿势等始终存在的层，每个层都仅限于其骨骼。权重和选择来自行为变量的初始值，你可以在此下方进行更改。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_Loading",
+      "Text": "阅读角色的行为……"
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_None",
+      "Text": "角色的行为不会播放此动画。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_Path",
+      "Text": "在 {0} 中由：{1} 播放"
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_Under",
+      "Text": "（在动画中）"
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_Masked",
+      "Text": "（一些骨头）"
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_No_Clip",
+      "Text": "（无动画文件）"
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_No_Layers",
+      "Text": "在这些变量值下，没有层与这个动画一起使用。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_Variables",
+      "Text": "变量"
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_Variables_TT",
+      "Text": "设置这些层权重和选择的行为变量。在游戏中，脚本和游戏在运行时会更改它们；设置一个值以查看其效果（例如，IndexHero选择Nightreign英雄，PoseAnime_Addtive_UpperBody、_LeftLeg和_RightLeg会启用英雄的静止姿势）。保持设置直到项目关闭。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Behavior_Reset",
+      "Text": "重置变量"
+    },
+    {
+      "Key": "TAE_BehaviorLayers_Read_Failed",
+      "Text": "无法读取 {0} 的行为。"
+    },
+    {
+      "Key": "TAE_BehaviorLayers_File_Read_Failed",
+      "Text": "无法读取{1}的行为文件{0}。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Opacity",
+      "Text": "不透明度"
+    },
+    {
+      "Key": "TAE_SimulationTool_Opacity_TT",
+      "Text": "通过SetOpacityKeyframe事件的开始不透明度到结束不透明度逐渐淡化模型，并在事件结束后保持最终不透明度直到动画重新开始。被淡化的模型被混合绘制，因此不会投射阴影，且屏幕空间效果也不会显示。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Opacity_Status",
+      "Text": "模型在当前时间的不透明度为 {0}%。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Assume_SpEffects",
+      "Text": "假设满足SpEffect条件"
+    },
+    {
+      "Key": "TAE_SimulationTool_Assume_SpEffects_TT",
+      "Text": "播放仅在角色具有SpEffect（其SpEffectID_Exist设置为真）时播放的附加动画事件，就像它实际播放一样。当关闭时，这些动画将被跳过。"
+    },
+    {
+      "Key": "TAE_EventDisplay_Throw_Range",
+      "Text": "投掷范围（ThrowParam {0}）：{1:0.00}米，与朝向角度相差{2:0}度。另一个角色的朝向差异必须为{3}度。"
+    },
+    {
+      "Key": "TAE_EventDisplay_Throw_No_Range",
+      "Text": "一次投掷（throwFlag 2），但没有 ThrowParam 行将 {0} 作为投掷者。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Floor_Header",
+      "Text": "地板"
+    },
+    {
+      "Key": "TAE_SimulationTool_Floor_Header_TT",
+      "Text": "角色站立的地面材质，用于依赖它的效果（例如 SpawnFFX_FloorDetermined：沙上的灰尘，水中的飞溅）。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Floor_TT",
+      "Text": "通过HitMtrlParam行确定的地板材质。地板决定的效果事件的FFXID通过FootSfxParam选择该地板的一个效果。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic",
+      "Text": "魔法"
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic_TT",
+      "Text": "使施放事件（CastHighlightedMagic）施放以下魔法：其子弹从事件假人角色朝向的方向飞出，如项目标编辑器模拟所示。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic_Header",
+      "Text": "魔法"
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic_Header_TT",
+      "Text": "角色在施法事件时施放的魔法（CastHighlightedMagic）。子弹通过投射物编辑器的模拟设置飞行，包括重力、地面碰撞、墙壁和目标，角色的地面作为地面。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic_None",
+      "Text": "无"
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic_Filter",
+      "Text": "按 ID 或名称筛选"
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic_More",
+      "Text": "更多行匹配。优化筛选以查看它们。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic_Row_TT",
+      "Text": "{0} 行被一个施法事件触发。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic_Charged",
+      "Text": "已充电"
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic_Charged_TT",
+      "Text": "施放魔法的蓄力槽位（consumeType 1），而非普通槽位。没有蓄力槽位的魔法无论如何都会施放普通槽位。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic_Flight",
+      "Text": "最新射击次数：{0}发子弹在{1}秒内。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic_Effects",
+      "Text": "子弹效果：{0} 正在运行{1}，{2} 不在效果库中。"
+    },
+    {
+      "Key": "TAE_SimulationTool_Magic_Warnings",
+      "Text": "该模拟与行{0}不同"
+    },
+    {
+      "Key": "TAE_EventDisplay_Magic",
+      "Text": "施放魔法 {0}，发射子弹 {1}。"
+    },
+    {
+      "Key": "TAE_EventDisplay_Magic_None",
+      "Text": "未选择任何魔法。请在模拟工具中选择一个。"
+    },
+    {
+      "Key": "TAE_EventDisplay_Magic_No_Param",
+      "Text": "这款游戏没有魔法参数。"
+    },
+    {
+      "Key": "TAE_EventDisplay_Magic_No_Row",
+      "Text": "没有{0}行{1}。"
+    },
+    {
+      "Key": "TAE_EventDisplay_Magic_No_Bullets",
+      "Text": "魔法 {0} 不发射子弹。"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Not_Loaded",
+      "Text": "游戏无法加载 {0}，只有时间动作会持续到 {1}。在此进行的编辑在游戏中无效。复制它以获得游戏可以加载的副本。"
+    },
+    {
+      "Key": "TAE_History_Group_Events",
+      "Text": "将 {0} 个事件放入事件组中"
+    },
+    {
+      "Key": "TAE_SaveCheck_Not_Loaded",
+      "Text": "{0} {1}：游戏仅加载到{2}的时间动作，因此这个中的内容在游戏中无法运行。复制它以获得游戏可以加载的副本。"
+    },
+    {
+      "Key": "TAE_Name_Not_Loaded",
+      "Text": "游戏仅加载时间动作到{0}为止。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Dialog_Import_Other_Types",
+      "Text": "{0} 是为另一个角色制作的。它依赖于 {1} 没有的共享数据，因此游戏无法加载它，可能会崩溃。\n\n无论如何导入它？"
+    },
+    {
+      "Key": "TAE_Header_Scroll_To_Selected",
+      "Text": "滚动到已选中的项"
+    },
+    {
+      "Key": "TAE_Header_Export_Folder_Menu",
+      "Text": "导出文件夹"
+    },
+    {
+      "Key": "TAE_SourceWindow_Scroll_To_Selected_TT",
+      "Text": "滚动列表到开源部分，切换到其标签页。"
+    },
+    {
+      "Key": "TAE_SourceWindow_Wrap_Aliases",
+      "Text": "包装别名"
+    },
+    {
+      "Key": "TAE_SourceWindow_Wrap_Aliases_TT",
+      "Text": "将长别名拆分到多行上，而不是截断它们。模型编辑器的源列表也使用此设置。"
+    },
+    {
+      "Key": "TAE_SelectionWindow_Scroll_To_Selected_TT",
+      "Text": "滚动列表到选定的时间动作。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Scroll_To_Selected_TT",
+      "Text": "滚动列表到选定的动画。"
+    },
+    {
+      "Key": "TAE_AnimationWindow_Alias_Display_Menu",
+      "Text": "别名"
+    },
+    {
+      "Key": "TAE_GraphWindow_Graph_Menu",
+      "Text": "图表"
+    },
+    {
+      "Key": "TAE_GraphWindow_Playback_Menu",
+      "Text": "播放"
+    },
+    {
+      "Key": "TAE_GraphWindow_View_Menu",
+      "Text": "查看"
+    },
+    {
+      "Key": "TAE_GraphWindow_Loop_TT",
+      "Text": "动画在结束时再次开始。"
+    },
+    {
+      "Key": "TAE_GraphWindow_Zoom_Fit",
+      "Text": "缩放以适应"
+    },
+    {
+      "Key": "TAE_GraphWindow_Zoom_Selection",
+      "Text": "放大到选择区域"
+    },
+    {
+      "Key": "TAE_GraphWindow_Show_All_Tracks",
+      "Text": "显示所有轨迹"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Field_Names_Menu",
+      "Text": "参数名称"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Hide_Obsolete_Fields",
+      "Text": "隐藏过时的参数"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Hide_Obsolete_Fields_TT",
+      "Text": "隐藏游戏不再使用的参数。显示时，它们会变暗。"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Show_Reverse_Links",
+      "Text": "显示导入者和相同事件"
+    },
+    {
+      "Key": "TAE_PropertiesWindow_Show_Reverse_Links_TT",
+      "Text": "在动画和事件属性下方显示导入者和相同事件部分。"
+    },
+    {
+      "Key": "TAE_Viewport_Display_Menu",
+      "Text": "显示"
+    }
+  ]
+}

@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "Attach Effect Type"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "附加效果类型"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "No field."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "没有字段。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Force"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "原力"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "While flying, pushes away other bullets that have Is Hit Force Magic. Vanilla: wind barriers."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "飞行时，推开其他具有命中力魔法的子弹。原版：风障。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Flare"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "闪光"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
-          "Text": "Redirects the homing of other bullets that have Is Drawn to Flare Fields to its own position, once per bullet. Vanilla: moon flares."
+          "Text": "Ends other bullets that have Is Hit Flare when they touch it. Vanilla: moon flares."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "将其他带有 Is Drawn to Flare Fields 的子弹的追踪重定向到自身位置，每颗子弹一次。原版：月亮闪光。"
         }
       ]
     },
@@ -58,12 +86,20 @@
         {
           "Language": "English",
           "Text": "Dark Force"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "暗原力"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "While flying, pushes away other bullets that have Is Hit Dark Force Magic. Vanilla: magic-repelling barriers."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "飞行时，推开其他被黑暗力量魔法击中的子弹。原版：具有驱魔屏障的魔法。"
         }
       ]
     },
@@ -73,12 +109,20 @@
         {
           "Language": "English",
           "Text": "Erase Bullets"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "消除子弹"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Ends other bullets that have Is Hit Other Bullet Force Erase A (they still play their hit effect). Vanilla: boss bullet erasers."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "消除其他子弹对另一颗子弹的撞击力（它们仍然发挥其撞击效果）。原版：首领子弹消除器。"
         }
       ]
     },
@@ -88,12 +132,20 @@
         {
           "Language": "English",
           "Text": "Absorb Bullets"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "吸收子弹"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Absorbs other bullets that have Is Hit Other Bullet Force Erase B: they end without a hit effect and count as absorbed (Launch Condition 6). Vanilla: Carian and Golden Retaliation."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "吸收其他子弹，如果这些子弹的命中力被消除，它们将没有命中效果并被视为被吸收（发射条件6）。原版：卡利亚和黄金复仇者。"
         }
       ]
     },
@@ -103,12 +155,20 @@
         {
           "Language": "English",
           "Text": "Remote Detonation"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "远程引爆"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
-          "Text": "Ends other bullets from the same shooter that have May Remote Detonate."
+          "Text": "Ends other bullets that have May Remote Detonate."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "终结同一射手其他带有 May Remote Detonate 的子弹。"
         }
       ]
     }

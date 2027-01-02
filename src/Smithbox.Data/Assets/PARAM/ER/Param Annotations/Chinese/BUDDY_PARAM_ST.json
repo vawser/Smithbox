@@ -1,0 +1,233 @@
+{
+  "Param": "BUDDY_PARAM_ST",
+  "Type": "BUDDY_PARAM_ST",
+  "Name": "BUDDY_PARAM_ST",
+  "Description": "骨灰召唤。骨灰道具（EquipParamGoods）会施加一个 SpEffect；其 ID 向下取整到 100 的倍数后选择对应行（触发 SpEffect ID），末两位是强化等级（例如 200005 是黑刀狄希 +5）。具有该触发 SpEffect ID 的每一行都会生成一个角色，因此群体召唤需要每个成员各占一行。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "triggerSpEffectId",
+      "Name": "触发特殊效果ID",
+      "Description": "召唤键：骨灰道具的 SpEffect ID 去掉末两位（100 的倍数，例如 200000–200010 对应 200000）。所有具有相同值的行会一起召唤。"
+    },
+    {
+      "Field": "npcParamId",
+      "Name": "NPC参数ID",
+      "Description": "被召唤角色的非玩家角色参数。-1：这一行不产生任何内容。"
+    },
+    {
+      "Field": "npcThinkParamId",
+      "Name": "NPC思考参数ID",
+      "Description": "被召唤角色的AI参数。"
+    },
+    {
+      "Field": "npcParamId_ridden",
+      "Name": "NPC 参数 ID - 坐骑",
+      "Description": "召唤角色坐骑的 NpcParam；设置后，此 NpcParam 也用于生成空间检测。-1：无。原版每一行均为 -1。"
+    },
+    {
+      "Field": "npcThinkParamId_ridden",
+      "Name": "NPC 思考参数 ID - 坐骑",
+      "Description": "NpcThinkParam 关于位于 NPC Param ID - Mount 中的装备集合。-1：无。原版中每行都为 -1。"
+    },
+    {
+      "Field": "x_offset",
+      "Name": "生成偏移：X（左/右）",
+      "Description": "生成点相对于召唤点的横向偏移量（米），以召唤者面对的框架为准；然后将最终点放置在附近的地面上。"
+    },
+    {
+      "Field": "z_offset",
+      "Name": "生成偏移：Z（前/后）",
+      "Description": "以召唤者朝向为基准，生成点相对召唤点的前后偏移（米）。"
+    },
+    {
+      "Field": "y_angle",
+      "Name": "生成角度：Y",
+      "Description": "召唤角色相对于召唤者朝向的方向角度。"
+    },
+    {
+      "Field": "appearOnAroundSekihi",
+      "Name": "出现在召唤石周围",
+      "Description": "如果召唤的任意一行包含此设置，该群体将出现在区域的召唤石周围，而不是玩家旁边。在竞技场中将被忽略。原版：腐尸、巨型老鼠和类似的灰烬。"
+    },
+    {
+      "Field": "disablePCTargetShare",
+      "Name": "禁用玩家目标共享",
+      "Description": "使召唤物不参与与玩家的目标共享。原版：腐烂长生者、大老鼠、人偶士兵及类似骨灰。"
+    },
+    {
+      "Field": "pcFollowType",
+      "Name": "玩家跟随类型",
+      "Description": "遵循由召唤物AI脚本读取的行为。原版：0为大多数灰烬；1为出现在石头周围的灰烬（腐尸、巨型老鼠、提线木偶士兵）；2为Latenna和模仿之泪。"
+    },
+    {
+      "Field": "Reserve",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "dopingSpEffect_lv0",
+      "Name": "强化特殊效果：+0",
+      "Description": "在升级级别为+0时，对召唤物应用的SpEffect为-1：无。"
+    },
+    {
+      "Field": "dopingSpEffect_lv1",
+      "Name": "强化特殊效果：+1",
+      "Description": "强化等级 +1 时施加于召唤物的 SpEffect。-1：无。"
+    },
+    {
+      "Field": "dopingSpEffect_lv2",
+      "Name": "强化特殊效果：+2",
+      "Description": "在升级级别为+2时，对召唤物应用了SpEffect。-1：无。"
+    },
+    {
+      "Field": "dopingSpEffect_lv3",
+      "Name": "强化特殊效果：+3",
+      "Description": "在升级等级为+3时，对召唤物应用了SpEffect。-1：无。"
+    },
+    {
+      "Field": "dopingSpEffect_lv4",
+      "Name": "强化特殊效果：+4",
+      "Description": "在升级级别为+4时，对召唤物应用了SpEffect。-1：无。"
+    },
+    {
+      "Field": "dopingSpEffect_lv5",
+      "Name": "强化特殊效果：+5",
+      "Description": "强化等级 +5 时施加于召唤物的 SpEffect。-1：无。"
+    },
+    {
+      "Field": "dopingSpEffect_lv6",
+      "Name": "强化特殊效果：+6",
+      "Description": "在升级等级为+6时，对召唤物应用了SpEffect。-1：无。"
+    },
+    {
+      "Field": "dopingSpEffect_lv7",
+      "Name": "强化特殊效果：+7",
+      "Description": "在升级级别为+7时，对召唤物应用了SpEffect。-1：无。"
+    },
+    {
+      "Field": "dopingSpEffect_lv8",
+      "Name": "强化特殊效果：+8",
+      "Description": "在升级级别为+8时，对召唤物应用了SpEffect。-1：无。"
+    },
+    {
+      "Field": "dopingSpEffect_lv9",
+      "Name": "强化特殊效果：+9",
+      "Description": "强化等级 +9 时施加于召唤物的 SpEffect。-1：无。"
+    },
+    {
+      "Field": "dopingSpEffect_lv10",
+      "Name": "强化特殊效果：+10",
+      "Description": "在升级等级为10时，对召唤物应用了SpEffect。-1：无。等级高于10的召唤物不会获得SpEffect。"
+    },
+    {
+      "Field": "npcPlayerInitParamId",
+      "Name": "角色初始化ID",
+      "Description": "用于使用玩家模型的召唤的CharaInitParam（装备和属性），例如Mimic Tear。-1：无。"
+    },
+    {
+      "Field": "generateAnimId",
+      "Name": "动画显示ID",
+      "Description": "召唤物出现或被移回玩家身旁时播放的动画。原版为 1830；玩家模型召唤物为 60500–60509。"
+    },
+    {
+      "Field": "Reserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "arenaDopingSpEffect_1",
+      "Name": "斗兽场 SpEffect 1",
+      "Description": "在竞技场中应用于召唤的SpEffect。-1：无。"
+    },
+    {
+      "Field": "arenaDopingSpEffect_2",
+      "Name": "斗技场 SpEffect 2",
+      "Description": "在竞技场中应用于召唤的SpEffect。-1：无。"
+    },
+    {
+      "Field": "arenaDopingSpEffect_3",
+      "Name": "斗兽场 SpEffect 3",
+      "Description": "在竞技场中应用于召唤的SpEffect。-1：无。"
+    },
+    {
+      "Field": "arenaDopingSpEffect_4",
+      "Name": "斗技场 SpEffect 4",
+      "Description": "在竞技场中应用于召唤的SpEffect。-1：无。"
+    },
+    {
+      "Field": "arenaDopingSpEffect_5",
+      "Name": "斗兽场 SpEffect 5",
+      "Description": "在竞技场中应用于召唤的SpEffect。-1：无。"
+    },
+    {
+      "Field": "arenaFriendlySpEffect_1",
+      "Name": "斗技场友方 SpEffect 1",
+      "Description": "在竞技场中，当它对本地玩家友好时，会被保留在召唤中。-1：无。"
+    },
+    {
+      "Field": "arenaFriendlySpEffect_2",
+      "Name": "适合斗兽场使用的 SpEffect 2",
+      "Description": "在竞技场中，当它对本地玩家友好时，会被保留在召唤中。-1：无。"
+    },
+    {
+      "Field": "arenaFriendlySpEffect_3",
+      "Name": "斗技场友方 SpEffect 3",
+      "Description": "在竞技场中，当它对本地玩家友好时，会被保留在召唤中。-1：无。"
+    },
+    {
+      "Field": "arenaFriendlySpEffect_4",
+      "Name": "斗兽场友好型 SpEffect 4",
+      "Description": "在竞技场中，当它对本地玩家友好时，会被保留在召唤中。-1：无。"
+    },
+    {
+      "Field": "arenaFriendlySpEffect_5",
+      "Name": "斗技场友方 SpEffect 5",
+      "Description": "在竞技场中，当它对本地玩家友好时，会被保留在召唤中。-1：无。"
+    },
+    {
+      "Field": "arenaHostileSpEffect_1",
+      "Name": "斗兽场敌对效果1",
+      "Description": "在竞技场中，当它对本地玩家具有敌意时，会被保留在召唤中。-1：无。每行原版为1400。"
+    },
+    {
+      "Field": "arenaHostileSpEffect_2",
+      "Name": "斗技场敌方 SpEffect 2",
+      "Description": "在竞技场中，当它对本地玩家具有敌意时，会被保留在召唤中。-1：无。"
+    },
+    {
+      "Field": "arenaHostileSpEffect_3",
+      "Name": "竞技场敌对SpEffect 3",
+      "Description": "在竞技场中，当它对本地玩家具有敌意时，会被保留在召唤中。-1：无。"
+    },
+    {
+      "Field": "arenaHostileSpEffect_4",
+      "Name": "斗技场敌方 SpEffect 4",
+      "Description": "在竞技场中，当它对本地玩家具有敌意时，会被保留在召唤中。-1：无。"
+    },
+    {
+      "Field": "arenaHostileSpEffect_5",
+      "Name": "竞技场敌对SpEffect 5",
+      "Description": "在竞技场中，当它对本地玩家具有敌意时，会被保留在召唤中。-1：无。"
+    },
+    {
+      "Field": "Reserve4",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

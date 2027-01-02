@@ -1,0 +1,33 @@
+{
+  "Param": "CS_SSAO_QUALITY_DETAIL",
+  "Type": "CS_SSAO_QUALITY_DETAIL",
+  "Name": "CS_SSAO_QUALITY_DETAIL",
+  "Description": "SSAO选项的每个级别的屏幕空间环境光遮蔽设置。从系统参数加载，而非regulation.bin。文件顺序的前5行分别是关闭、低、中等、高和最大级别；行ID被忽略，后续行不再读取。如果参数版本不是2，则整个参数将被忽略。",
+  "Fields": [
+    {
+      "Field": "enabled",
+      "Name": "启用SSAO。",
+      "Description": "为此关卡开启SSAO。原版：仅在关闭行上关闭。"
+    },
+    {
+      "Field": "cs_reprojEnabledType",
+      "Name": "重新投影模式",
+      "Description": "SSAO的时间重投影：0根据场景设置，1强制关闭，2强制开启。原版：1适用于中等，0适用于高，2适用于最大。"
+    },
+    {
+      "Field": "cs_upScaleEnabledType",
+      "Name": "双边提升模式",
+      "Description": "SSAO的双边放大比例：0根据场景设置，1强制关闭，2强制开启。原版：1关闭且低，0中等且高，2最高。"
+    },
+    {
+      "Field": "cs_useNormalEnabledType",
+      "Name": "使用正常模式。",
+      "Description": "SSAO对表面法线的使用：0遵循场景设置，1强制禁用，2强制启用。原版：1最高为中等，0为高，2为最大。"
+    },
+    {
+      "Field": "dmy",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

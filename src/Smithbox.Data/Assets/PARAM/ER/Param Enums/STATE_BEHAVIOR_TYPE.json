@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "STATE_BEHAVIOR_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "状态行为类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Player"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "玩家"
         }
       ]
     },
@@ -30,6 +42,10 @@
       "Names": [
         {
           "Language": "English",
+          "Text": "NPC"
+        },
+        {
+          "Language": "Chinese",
           "Text": "NPC"
         }
       ]
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Unknown"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知"
         }
       ]
     }

@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ATK_PARAM_HIT_SOURCE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "攻击参数命中源"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Weapon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "武器"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Body"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "身体"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Part 0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位0"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Part 1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位1"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Part 2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位2"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Part 3"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位3"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Part 4"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位4"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Part 5"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位5"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Part 6"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位6"
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "Part 7"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位7"
         }
       ]
     },
@@ -103,6 +147,10 @@
         {
           "Language": "English",
           "Text": "Part 8"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位8"
         }
       ]
     },
@@ -112,6 +160,10 @@
         {
           "Language": "English",
           "Text": "Part 9"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位9"
         }
       ]
     },
@@ -121,6 +173,10 @@
         {
           "Language": "English",
           "Text": "Part 10"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位10"
         }
       ]
     },
@@ -130,6 +186,10 @@
         {
           "Language": "English",
           "Text": "Part 11"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位11"
         }
       ]
     },
@@ -139,6 +199,10 @@
         {
           "Language": "English",
           "Text": "Part 12"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位12"
         }
       ]
     },
@@ -148,6 +212,10 @@
         {
           "Language": "English",
           "Text": "Part 13"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位13"
         }
       ]
     },
@@ -157,6 +225,10 @@
         {
           "Language": "English",
           "Text": "Part 14"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位14"
         }
       ]
     },
@@ -166,6 +238,10 @@
         {
           "Language": "English",
           "Text": "Part 15"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位15"
         }
       ]
     },
@@ -175,6 +251,10 @@
         {
           "Language": "English",
           "Text": "Part 16"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位16"
         }
       ]
     },
@@ -184,6 +264,10 @@
         {
           "Language": "English",
           "Text": "Part 17"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位17"
         }
       ]
     },
@@ -193,6 +277,10 @@
         {
           "Language": "English",
           "Text": "Part 18"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位18"
         }
       ]
     },
@@ -202,6 +290,10 @@
         {
           "Language": "English",
           "Text": "Part 19"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位19"
         }
       ]
     },
@@ -211,6 +303,10 @@
         {
           "Language": "English",
           "Text": "Part 20"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位20"
         }
       ]
     },
@@ -220,6 +316,10 @@
         {
           "Language": "English",
           "Text": "Part 21"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位21"
         }
       ]
     },
@@ -229,6 +329,10 @@
         {
           "Language": "English",
           "Text": "Part 22"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位22"
         }
       ]
     },
@@ -238,6 +342,10 @@
         {
           "Language": "English",
           "Text": "Part 23"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位23"
         }
       ]
     },
@@ -247,6 +355,10 @@
         {
           "Language": "English",
           "Text": "Part 24"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位24"
         }
       ]
     },
@@ -256,6 +368,10 @@
         {
           "Language": "English",
           "Text": "Part 25"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位25"
         }
       ]
     },
@@ -265,6 +381,10 @@
         {
           "Language": "English",
           "Text": "Part 26"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位26"
         }
       ]
     },
@@ -274,6 +394,10 @@
         {
           "Language": "English",
           "Text": "Part 27"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位27"
         }
       ]
     },
@@ -283,6 +407,10 @@
         {
           "Language": "English",
           "Text": "Part 28"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位28"
         }
       ]
     },
@@ -292,6 +420,10 @@
         {
           "Language": "English",
           "Text": "Part 29"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位29"
         }
       ]
     },
@@ -301,6 +433,10 @@
         {
           "Language": "English",
           "Text": "Part 30"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位30"
         }
       ]
     },
@@ -310,6 +446,10 @@
         {
           "Language": "English",
           "Text": "Part 31"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部位31"
         }
       ]
     }

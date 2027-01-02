@@ -1,0 +1,28 @@
+{
+  "Param": "MENU_VALUE_TABLE_SPEC",
+  "Type": "MENU_VALUE_TABLE_SPEC",
+  "Name": "MENU_VALUE_TABLE_SPEC",
+  "Description": "属性面板的数值到文本表格。当MenuPropertySpecParam格式类型等于行ID时，会开始一个表格：该行以及具有以下ID的行（直到缺少ID为止）会按顺序被检查，第一个匹配项将给出文本。如果没有匹配项，则使用最后一行的文本。",
+  "Fields": [
+    {
+      "Field": "value",
+      "Name": "价值",
+      "Description": "该属性的值与（参见比较类型）进行比较。"
+    },
+    {
+      "Field": "textId",
+      "Name": "文本ID",
+      "Description": "当这一行匹配时显示菜单文本。"
+    },
+    {
+      "Field": "compareType",
+      "Name": "比较类型",
+      "Description": "当属性等于值时，匹配为0。当属性等于或大于值时，匹配为1。2表示始终匹配（通用情况）。其他值则永远不会匹配。"
+    },
+    {
+      "Field": "padding",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

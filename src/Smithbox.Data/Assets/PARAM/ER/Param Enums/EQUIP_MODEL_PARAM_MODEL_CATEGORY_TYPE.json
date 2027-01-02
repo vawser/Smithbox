@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "EQUIP_MODEL_PARAM_MODEL_CATEGORY_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "EQUIP_MODEL_PARAM_MODEL_CATEGORY_TYPE"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Weapon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "武器"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Arms"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "手臂"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Body"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "身体"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Head"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "头部"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Legs"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "腿部"
         }
       ]
     },
@@ -58,12 +82,20 @@
         {
           "Language": "English",
           "Text": "Any Armor"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "任何护甲"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Fallback for any armour slot."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "任何护甲位位的备用选项。"
         }
       ]
     }

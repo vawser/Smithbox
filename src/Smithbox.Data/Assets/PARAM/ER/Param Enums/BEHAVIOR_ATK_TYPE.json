@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "Hit Effect Type"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "攻击效果类型"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Slash"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "斩击"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Visual and sound only. The hit uses the Slash columns of HitEffectSfxParam. Damage type comes from Physical Attribute, not from this field."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅视觉和声音效果。该攻击使用HitEffectSfxParam中的切割列。伤害类型来自物理属性，而非此字段。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Strike"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "打击"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Visual and sound only. The hit uses the Blow columns of HitEffectSfxParam."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅视觉和声音效果。该攻击使用HitEffectSfxParam中的Blow列。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Thrust"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "突刺"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Visual and sound only. The hit uses the Thrust columns of HitEffectSfxParam."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅视觉和声音效果。该攻击使用HitEffectSfxParam中的Thrust列。"
         }
       ]
     },
@@ -58,12 +86,20 @@
         {
           "Language": "English",
           "Text": "Standard"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "标准"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Visual and sound only. The hit uses the Neutral columns of HitEffectSfxParam. For the hit sound it is grouped with Strike."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅视觉和声音效果。该攻击使用HitEffectSfxParam中的中性列。对于攻击声音，它与Strike组合在一起。"
         }
       ]
     },
@@ -73,12 +109,20 @@
         {
           "Language": "English",
           "Text": "None (No Override)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无 (不覆盖)"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "On a bullet: keep the attack's own type (the default). On an attack: no HitEffectSfxParam column matches, so the hit plays no hit-spark SFX."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在子弹上：保持攻击的默认类型。在攻击上：没有匹配的HitEffectSfxParam列，因此击中不会播放任何击中特效音效。"
         }
       ]
     }

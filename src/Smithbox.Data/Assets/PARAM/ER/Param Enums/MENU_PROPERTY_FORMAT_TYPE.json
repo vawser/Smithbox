@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "MENU_PROPERTY_FORMAT_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "菜单属性格式类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Plain Number"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "纯数字"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Signed Whole Number"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "已签名的整数"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Number, Dash When 0 or Less"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "当数字为0或更小时，使用Dash"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "(1 - Value) x 100"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "(1 - 数值) x 100"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Value x 1000"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "价值乘以1000"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "1 Decimal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "1 位小数"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "2 Decimals"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "2 位小数"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "3 Decimals"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "3 位小数"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "(1 - Value) x 100, 1 Decimal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "(1 - 数值) x 100，1 位小数"
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "(1 - Value) x 100, 2 Decimals"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "(1 - 数值) x 100，保留两位小数"
         }
       ]
     },
@@ -103,6 +147,10 @@
         {
           "Language": "English",
           "Text": "(1 - Value) x 100, 3 Decimals"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "(1 - 数值) x 100，保留3位小数"
         }
       ]
     },
@@ -112,6 +160,10 @@
         {
           "Language": "English",
           "Text": "Value Table: Equip Load"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "数值表: 装备重量"
         }
       ]
     },
@@ -121,6 +173,10 @@
         {
           "Language": "English",
           "Text": "Value Table: Consumable/Reusable"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "价值表：消耗品/可重复使用"
         }
       ]
     },
@@ -130,6 +186,10 @@
         {
           "Language": "English",
           "Text": "Scaling Grade"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "缩放等级"
         }
       ]
     },
@@ -139,6 +199,10 @@
         {
           "Language": "English",
           "Text": "Value Table 110"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "价值表110"
         }
       ]
     },
@@ -148,6 +212,10 @@
         {
           "Language": "English",
           "Text": "Value Table: Weapon Type"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "数值表: 武器类型"
         }
       ]
     },
@@ -157,6 +225,10 @@
         {
           "Language": "English",
           "Text": "Value Table: Pot Type"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "价值表：锅类型"
         }
       ]
     },
@@ -166,6 +238,10 @@
         {
           "Language": "English",
           "Text": "Value Table: Affinity"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "价值表：亲和力"
         }
       ]
     }

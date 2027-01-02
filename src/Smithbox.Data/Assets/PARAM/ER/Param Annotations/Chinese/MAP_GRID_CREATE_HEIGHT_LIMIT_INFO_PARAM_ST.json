@@ -1,0 +1,23 @@
+{
+  "Param": "MAP_GRID_CREATE_HEIGHT_LIMIT_INFO_PARAM_ST",
+  "Type": "MAP_GRID_CREATE_HEIGHT_LIMIT_INFO_PARAM_ST",
+  "Name": "MAP_GRID_CREATE_HEIGHT_LIMIT_INFO_PARAM_ST",
+  "Description": "加载世界网格图块的高度限制。行ID是_02图块（最大图块尺寸）以数字表示（m60_08_12_02 → 60081202），并涵盖其内部的每个较小图块。当玩家的高度在行的范围内时，才会加载靠近玩家的图块，每侧有10米的容忍范围；没有行的图块则没有限制。原版：位于m60_08–10_12–13附近的图块，以600米为间隔划分。",
+  "Fields": [
+    {
+      "Field": "GridEnableCreateHeightMin",
+      "Name": "最小高度 - 网格创建（LOD2）",
+      "Description": "加载瓷砖时的最低玩家身高，单位为米（游戏允许低于此值10米）。"
+    },
+    {
+      "Field": "GridEnableCreateHeightMax",
+      "Name": "最大高度 - 网格创建（LOD2）",
+      "Description": "加载瓷砖时的最高玩家身高，单位为米（游戏允许其高于10米）。"
+    },
+    {
+      "Field": "Reserve",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

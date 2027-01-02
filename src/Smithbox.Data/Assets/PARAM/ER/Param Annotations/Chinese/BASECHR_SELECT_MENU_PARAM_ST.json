@@ -1,0 +1,48 @@
+{
+  "Param": "BASECHR_SELECT_MENU_PARAM_ST",
+  "Type": "BASECHR_SELECT_MENU_PARAM_ST",
+  "Name": "BASECHR_SELECT_MENU_PARAM_ST",
+  "Description": "开始角色创建课程。每一行按ID顺序列出；选择某一行会将其CharaInitParam行应用到新角色上。第1000到1999行仅用于网络测试构建模式，其他情况下是隐藏的；第2010和2011行仅在特定DLC或权益情况下列出。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "chrInitParam",
+      "Name": "查拉初始化参数ID - 外观",
+      "Description": "当选择职业时，CharaInitParam 行完全应用（包括外观以及该行设置的其余内容）。角色的体型被添加：此 ID 用于体型 A，此 ID + 1 用于体型 B。原版：名为“Face - <职业>”的行（3100, 3102 ...）。列出的第一行在角色创建时也会应用。"
+    },
+    {
+      "Field": "originChrInitParam",
+      "Name": "查拉初始化参数ID - 类别",
+      "Description": "CharaInitParam 类的第行，应用于出现行之后。ID % 100 被保存为角色的类别（起源）。原版：“类 - <类别>”行 3000-3011。"
+    },
+    {
+      "Field": "imageId",
+      "Name": "图像ID",
+      "Description": "选择列表中显示的班级图片。原版：1-17。"
+    },
+    {
+      "Field": "textId",
+      "Name": "文本ID",
+      "Description": "列表中显示的类名称（菜单文本）。在网络测试构建模式下，文本ID加10被用作预设的角色名称。"
+    },
+    {
+      "Field": "reserve",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

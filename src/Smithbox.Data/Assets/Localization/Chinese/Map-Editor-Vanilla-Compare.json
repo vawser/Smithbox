@@ -1,0 +1,152 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Vanilla_Read_Failed",
+      "Text": "无法读取{0}的原始MSB，因此未与原始版本进行比较。"
+    },
+    {
+      "Key": "MAP_Vanilla_Highlight",
+      "Text": "突出显示与原始版本的差异"
+    },
+    {
+      "Key": "MAP_Vanilla_Highlight_TT",
+      "Text": "为“地图内容”中与原版地图不同（已修改）或原版地图中没有（已添加）的对象着色。对象按列表和名称匹配，因此重命名的对象会算作已添加。可在主题中更改颜色。"
+    },
+    {
+      "Key": "MAP_Vanilla_Compare_Header",
+      "Text": "与原版进行比较"
+    },
+    {
+      "Key": "MAP_Vanilla_Compare_Header_TT",
+      "Text": "所选对象中与其原始版本不同的字段，每个都需要进行恢复。"
+    },
+    {
+      "Key": "MAP_Vanilla_Compare_No_Vanilla",
+      "Text": "{0} 没有原版 MSB（该项目添加了它），因此无法进行比较。"
+    },
+    {
+      "Key": "MAP_Vanilla_Compare_Added",
+      "Text": "原版地图中没有此类型的同名对象，因此该对象是新增的（或经过重命名）。"
+    },
+    {
+      "Key": "MAP_Vanilla_Compare_Unchanged",
+      "Text": "与原版相同。"
+    },
+    {
+      "Key": "MAP_Vanilla_Compare_Modified",
+      "Text": "{0} 个字段与原版不同。"
+    },
+    {
+      "Key": "MAP_Vanilla_Compare_Revert_Object",
+      "Text": "撤销对象"
+    },
+    {
+      "Key": "MAP_Vanilla_Compare_Revert_Object_TT",
+      "Text": "将下面列出的每个字段恢复为原版值，作为一次可撤销步骤。名称会保留，因为对象按名称匹配。"
+    },
+    {
+      "Key": "MAP_Vanilla_Compare_Column_Field",
+      "Text": "字段"
+    },
+    {
+      "Key": "MAP_Vanilla_Compare_Column_Vanilla",
+      "Text": "原版"
+    },
+    {
+      "Key": "MAP_Vanilla_Compare_Column_Current",
+      "Text": "当前"
+    },
+    {
+      "Key": "MAP_Vanilla_Compare_Revert",
+      "Text": "还原"
+    },
+    {
+      "Key": "MAP_Vanilla_Compare_Revert_TT",
+      "Text": "将 {0} 恢复为其原始值。你可以撤销此操作。"
+    },
+    {
+      "Key": "MAP_ToolWindow_Vanilla_Compare",
+      "Text": "原版对比"
+    },
+    {
+      "Key": "MAP_Vanilla_Tool_Hint",
+      "Text": "列出活动地图相对原版地图的更改：已修改的对象、已添加的对象，以及已不在其中、可恢复的原版对象。"
+    },
+    {
+      "Key": "MAP_Vanilla_Tool_No_Map",
+      "Text": "加载一张地图，或选择地图中的一个对象进行比对。"
+    },
+    {
+      "Key": "MAP_Vanilla_Tool_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_Vanilla_Tool_Actions_Header_TT",
+      "Text": "将当前地图与其原始MSB版本进行比较。"
+    },
+    {
+      "Key": "MAP_Vanilla_Tool_Compare",
+      "Text": "比较"
+    },
+    {
+      "Key": "MAP_Vanilla_Tool_Compare_TT",
+      "Text": "将 {0} 与其原版 MSB 比较。"
+    },
+    {
+      "Key": "MAP_Vanilla_Tool_Results_Header",
+      "Text": "结果：{0}"
+    },
+    {
+      "Key": "MAP_Vanilla_Tool_Results_Header_TT",
+      "Text": "部件、区域和事件，按列表和名称与原版进行匹配。灯光和其他地图文件不进行比较。"
+    },
+    {
+      "Key": "MAP_Vanilla_Tool_Unloaded",
+      "Text": "对比的地图已卸载。再次对比。"
+    },
+    {
+      "Key": "MAP_Vanilla_Tool_Summary",
+      "Text": "{0} 个已修改，{1} 个已添加，{2} 个已移除。"
+    },
+    {
+      "Key": "MAP_Vanilla_Tool_Out_Of_Date",
+      "Text": "在进行了这次比较之后，地图被编辑了。再次进行比较以进行更新。"
+    },
+    {
+      "Key": "MAP_Vanilla_Tool_Tab_Modified",
+      "Text": "已修改 ({0})"
+    },
+    {
+      "Key": "MAP_Vanilla_Tool_Tab_Added",
+      "Text": "添加了({0})"
+    },
+    {
+      "Key": "MAP_Vanilla_Tool_Tab_Removed",
+      "Text": "已移除（{0}）"
+    },
+    {
+      "Key": "MAP_Vanilla_Tool_None",
+      "Text": "无。"
+    },
+    {
+      "Key": "MAP_Vanilla_Tool_Select_TT",
+      "Text": "选择并框选对象。属性 > 与原版对比可以列出变化内容。"
+    },
+    {
+      "Key": "MAP_Vanilla_Tool_Stale_TT",
+      "Text": "该对象已不存在。再次比较。"
+    },
+    {
+      "Key": "MAP_Vanilla_Tool_Restore",
+      "Text": "还原"
+    },
+    {
+      "Key": "MAP_Vanilla_Tool_Restore_TT",
+      "Text": "按原版状态将原版对象恢复到地图中。此操作可撤销。"
+    },
+    {
+      "Key": "MAP_Vanilla_Tool_Restore_Clash",
+      "Text": "“{0}”未被恢复：{1}已经有一个具有相同名称和类型的对象。"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "Param": "CEREMONY_PARAM_ST",
+  "Type": "CEREMONY_PARAM_ST",
+  "Name": "CEREMONY_PARAM_ST",
+  "Description": "仪式：地图块的不同状态。地图的仪式处于激活状态时，其行可覆盖玩家位置的地点名称、存档中的地图名称以及多人区域（游戏区域）。原版行 ID 以地图编号开头。",
+  "Fields": [
+    {
+      "Field": "eventLayerId",
+      "Name": "事件层ID",
+      "Description": "仪式事件层。未找到该值的游戏读取。原版：等于行ID中的仪式编号。"
+    },
+    {
+      "Field": "mapStudioLayerId",
+      "Name": "地图工作室层ID",
+      "Description": "仪式中的地图（MSB）层。未找到该值的游戏读取。原版：等于行ID中的仪式编号。"
+    },
+    {
+      "Field": "multiPlayAreaOffset",
+      "Name": "播放区域ID偏移量",
+      "Description": "已添加到玩家位置的多人区域（游戏区域）ID中，该ID用于在线游戏。0：无变化。原版：仅设置在测试地图的行中（18999, 4）。"
+    },
+    {
+      "Field": "overrideMapPlaceNameId",
+      "Name": "覆盖地图位置名称ID",
+      "Description": "替换玩家当前位置的地名。-1：无覆盖；其他任何值，包括0和其他负数，都会替换它。原版：仅在测试地图行中设置。"
+    },
+    {
+      "Field": "overrideSaveMapNameId",
+      "Name": "覆盖保存地图名称ID",
+      "Description": "替换了保留在存档数据中的位置名称ID。-1：无覆盖；其他任何值都会替换它。原版：仅在测试地图行上设置。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

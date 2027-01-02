@@ -1,0 +1,20 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Actions_Duplicate_Failed",
+      "Text": "无法复制 {0}：它没有地图ID。"
+    },
+    {
+      "Key": "MAP_Actions_Reorder_Selection_Exceeded",
+      "Text": "一次只能重新排序一个地图对象。"
+    },
+    {
+      "Key": "MAP_Actions_MsbMassEdit_Effect",
+      "Text": "对 {1} 中的 {0} 个地图对象应用了 MSB 批量编辑。"
+    },
+    {
+      "Key": "MAP_Actions_MsbMassEdit_Revert",
+      "Text": "已还原对 {1} 中 {0} 个地图对象的 MSB 批量编辑。"
+    }
+  ]
+}

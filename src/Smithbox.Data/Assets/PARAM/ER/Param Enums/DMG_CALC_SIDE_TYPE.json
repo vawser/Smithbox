@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "Damage Calculation Side"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "伤害计算侧"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Default"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "默认"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Every vanilla bullet uses 0. The value is copied into the bullet's attack request, but no effect of other values was found."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "每个原版子弹都使用0。该值被复制到子弹的攻击请求中，但未发现其他值的效果。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Side 1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "侧边1"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Intended to choose which player's machine computes the damage in multiplayer. Unused in vanilla; effect not established."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "用于选择在多人游戏中哪个玩家的机器计算伤害。在原始版本中未使用；效果未确定。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Side 2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "侧 2"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Intended to choose which player's machine computes the damage in multiplayer. Unused in vanilla; effect not established."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "用于选择在多人游戏中哪个玩家的机器计算伤害。在原始版本中未使用；效果未确定。"
         }
       ]
     }

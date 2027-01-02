@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "JumpTable2ID_ToJudgeHowEarly"
+    },
+    {
+      "Language": "Chinese",
+      "Text": ""
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "0: Default"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "0:默认"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "1: Equip Load"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "1:装备加载"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "2: Weapon Weight Rate"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "2:武器重量比例"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "3: Compressed Damage Rate?"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "3:压缩伤害率？"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "4: Always As Early As Possible"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "4:尽早完成。"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "5: Dexterity Casting Speed"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "5:敏捷性施放速度"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "6: Debug TAE Value"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "6:调试TAE值"
         }
       ]
     }

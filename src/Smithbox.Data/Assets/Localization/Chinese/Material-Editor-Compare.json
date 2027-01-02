@@ -1,0 +1,184 @@
+{
+  "Entries": [
+    {
+      "Key": "MAT_Vanilla_Loading",
+      "Text": "与游戏的材质相比……"
+    },
+    {
+      "Key": "MAT_Vanilla_Same",
+      "Text": "与游戏文件相同。"
+    },
+    {
+      "Key": "MAT_Vanilla_Added",
+      "Text": "游戏中不存在：由项目添加。"
+    },
+    {
+      "Key": "MAT_Vanilla_Added_TT",
+      "Text": "游戏的文件夹中没有任何名为此的名称的材质。"
+    },
+    {
+      "Key": "MAT_Vanilla_Modified",
+      "Text": "从游戏文件更改而来。"
+    },
+    {
+      "Key": "MAT_Vanilla_Revert_Material",
+      "Text": "恢复为原版"
+    },
+    {
+      "Key": "MAT_Vanilla_Revert_Material_TT",
+      "Text": "使每个字段、参数和采样器都与游戏的文件相匹配。撤销操作会恢复你的版本。"
+    },
+    {
+      "Key": "MAT_Vanilla_Removed",
+      "Text": "游戏的文件中包含{0}个条目，这个文件中没有。"
+    },
+    {
+      "Key": "MAT_Vanilla_Restore",
+      "Text": "还原"
+    },
+    {
+      "Key": "MAT_Vanilla_Restore_TT",
+      "Text": "在游戏列表结束时，将它们恢复为游戏原有的状态。一次撤销操作可以移除它们全部。"
+    },
+    {
+      "Key": "MAT_Vanilla_Entry_Added_TT",
+      "Text": "游戏文件中没有此名称的条目。"
+    },
+    {
+      "Key": "MAT_Vanilla_Entry_Modified_TT",
+      "Text": "与游戏的文件不同。"
+    },
+    {
+      "Key": "MAT_Vanilla_Revert_Entry",
+      "Text": "还原"
+    },
+    {
+      "Key": "MAT_Vanilla_Revert_Entry_TT",
+      "Text": "使此条目与游戏一致。"
+    },
+    {
+      "Key": "MAT_FileList_Modified_Only_On_TT",
+      "Text": "仅显示与游戏文件不同或由项目添加的材质。单击可显示全部。"
+    },
+    {
+      "Key": "MAT_FileList_Modified_Only_Off_TT",
+      "Text": "仅显示与游戏不同或项目添加的材质。"
+    },
+    {
+      "Key": "MAT_UsedBy_Header",
+      "Text": "被游戏使用"
+    },
+    {
+      "Key": "MAT_UsedBy_Header_Count",
+      "Text": "被 {0} 使用"
+    },
+    {
+      "Key": "MAT_UsedBy_Not_Scanned",
+      "Text": "通过读取项目中每个模型的材质表，查找哪些模型使用此材质。扫描在后台运行，其结果会保留供后续会话使用。"
+    },
+    {
+      "Key": "MAT_UsedBy_Scan",
+      "Text": "扫描模型"
+    },
+    {
+      "Key": "MAT_UsedBy_Rescan",
+      "Text": "重新扫描"
+    },
+    {
+      "Key": "MAT_UsedBy_Scan_TT",
+      "Text": "读取每个角色、资源、部件和地图片段的模型，均已保存。根据游戏和磁盘情况，耗时大约20秒到几分钟。"
+    },
+    {
+      "Key": "MAT_UsedBy_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "MAT_UsedBy_Scanned_At",
+      "Text": "扫描于 {0}：{1} 个模型。"
+    },
+    {
+      "Key": "MAT_UsedBy_Stale",
+      "Text": "项目中的模型在扫描后被保存了，因此这可能已经过时了。"
+    },
+    {
+      "Key": "MAT_UsedBy_None",
+      "Text": "没有模型使用这种材质。"
+    },
+    {
+      "Key": "MAT_UsedBy_Open_TT",
+      "Text": "在模型编辑器中打开。\n{0}"
+    },
+    {
+      "Key": "MAT_Usage_Scanned",
+      "Text": "“使用情况”扫描：{1} 个文件中的 {0} 个模型使用了 {2} 个材质名称。"
+    },
+    {
+      "Key": "MAT_Usage_Failed",
+      "Text": "扫描中使用的部分失败。"
+    },
+    {
+      "Key": "MAT_Usage_Failed_Source",
+      "Text": "扫描时被使用：无法读取 {0}"
+    },
+    {
+      "Key": "MAT_Usage_Failed_Load",
+      "Text": "无法读取“使用量缓存”：{0}"
+    },
+    {
+      "Key": "MAT_Usage_Failed_Save",
+      "Text": "无法保存“使用情况”缓存：{0}"
+    },
+    {
+      "Key": "MAT_FileList_Used_By_Warning",
+      "Text": "最后一次扫描发现有{0}个模型使用了这种材质。它们将不再使用它。"
+    },
+    {
+      "Key": "MAT_FileList_Used_By_None",
+      "Text": "最后一次扫描发现没有模型使用这种材质。"
+    },
+    {
+      "Key": "MAT_FileList_Used_By_Unknown",
+      "Text": "运行“Used By”工具（在工具窗口中）以查看哪些模型使用了这种材质。"
+    },
+    {
+      "Key": "MAT_ToolWindow_View_Toggle_Used_By",
+      "Text": "使用情况"
+    },
+    {
+      "Key": "MAT_UsedByTool_Header",
+      "Text": "被游戏使用"
+    },
+    {
+      "Key": "MAT_UsedByTool_Scan_Header",
+      "Text": "模型扫描"
+    },
+    {
+      "Key": "MAT_UsedByTool_Scan_Header_TT",
+      "Text": "每个模型的材质表的扫描结果，以下列表即来源于此。"
+    },
+    {
+      "Key": "MAT_UsedByTool_Cancel_TT",
+      "Text": "停止扫描。不会保留其任何结果。"
+    },
+    {
+      "Key": "MAT_UsedByTool_Models_Header",
+      "Text": "模型"
+    },
+    {
+      "Key": "MAT_UsedByTool_Models_Header_TT",
+      "Text": "所选材质的材质表中的模型。点击其中一个以在模型编辑器中打开。"
+    },
+    {
+      "Key": "MAT_UsedByTool_Needs_Scan",
+      "Text": "扫描模型（上述），查看哪些使用了这种材质。"
+    },
+    {
+      "Key": "MAT_UsedByTool_Count",
+      "Text": "{0}：{1} 个模型。"
+    },
+    {
+      "Key": "MAT_Tool_No_Material",
+      "Text": "在文件列表中选择一种材质。"
+    }
+  ]
+}

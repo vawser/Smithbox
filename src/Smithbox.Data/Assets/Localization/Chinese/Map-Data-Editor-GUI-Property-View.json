@@ -1,0 +1,40 @@
+{
+  "Entries": [
+    {
+      "Key": "MAPDAT_Properties_Toggle_Community_Names_Internal",
+      "Text": "显示内部名称"
+    },
+    {
+      "Key": "MAPDAT_Properties_Toggle_Community_Names_Community",
+      "Text": "显示社区名称"
+    },
+    {
+      "Key": "MAPDAT_Properties_Toggle_Community_Names_TT",
+      "Text": "切换属性编辑器显示的字段名称。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "MAPDAT_Properties_Toggle_Unknown_Field_Hide",
+      "Text": "显示未知字段"
+    },
+    {
+      "Key": "MAPDAT_Properties_Toggle_Unknown_Field_Show",
+      "Text": "隐藏未知字段"
+    },
+    {
+      "Key": "MAPDAT_Properties_Toggle_Unknown_Field_TT",
+      "Text": "在属性编辑器中切换未知字段。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "MAPDAT_Properties_Toggle_Padding_Hide",
+      "Text": "显示填充字段"
+    },
+    {
+      "Key": "MAPDAT_Properties_Toggle_Padding_Show",
+      "Text": "隐藏填充字段"
+    },
+    {
+      "Key": "MAPDAT_Properties_Toggle_Padding_TT",
+      "Text": "切换属性编辑器中的填充字段。\n\n当前模式：\n{0}"
+    }
+  ]
+}

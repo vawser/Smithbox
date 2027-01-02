@@ -1,0 +1,191 @@
+{
+  "ID": "RayTracing ParamEditor",
+  "Name": "光线追踪",
+  "Description": "涵盖与光线追踪相关的参数。",
+  "Fields": [
+    {
+      "ID": "RayTracing Enable DirLightShadow",
+      "Name": "启用方向光阴影",
+      "Description": "为方向光启用光线追踪阴影，提供更准确、更真实的阴影效果。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "RayTracing Enable AO",
+      "Name": "启用环境光遮蔽。",
+      "Description": "启用光线追踪环境光遮蔽，以改善接触阴影和深度感知。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "RayTracing DirLightShadow Ray SampleCount",
+      "Name": "定向光阴影：光线采样计数",
+      "Description": "每个像素用于方向光阴影计算的射线数量。数值越高，质量越好，但性能会降低。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "RayTracing DirLightShadow Ray LengthMin",
+      "Name": "定向光阴影：最小射线长度",
+      "Description": "追踪方向光阴影时，阴影光线将行进的最小距离。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "RayTracing DirLightShadow Ray LengthMax",
+      "Name": "定向光阴影：最大射线长度",
+      "Description": "追踪方向光阴影时，阴影光线将传播的最大距离。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "RayTracing DirLightShadow Ray EnableAlpha",
+      "Name": "定向光阴影：启用光线阿尔法",
+      "Description": "允许在相交测试期间考虑经过阿尔法测试或透明的几何图形。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "RayTracing DirLightShadow ConeRadius",
+      "Name": "定向光阴影：圆锥半径",
+      "Description": "定义软阴影采样的圆锥半径，以模拟更柔和的阴影边缘的区域光效。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "RayTracing DirLightShadow AdjustRayStartPosition",
+      "Name": "定向光阴影：调整光线起始位置",
+      "Description": "调整阴影射线的起始位置，以减少自交伪影，如阴影斑点。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "RayTracing DirLightShadow PostProcess EnableDenoise",
+      "Name": "定向光阴影：启用去噪后处理",
+      "Description": "允许对光线追踪阴影结果进行去噪，以减少因样本数量有限而产生的噪声。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "RayTracing DirLightShadow PostProcess FeedbackWeight",
+      "Name": "定向光阴影：后期处理反馈权重",
+      "Description": "控制用于去噪的时间累积权重，平衡稳定性与响应性。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "RayTracing DirLightShadow Composite FadeStartDist",
+      "Name": "定向光阴影：复合淡入起始距离",
+      "Description": "光线追踪阴影开始与其他阴影方法混合的距离。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "RayTracing DirLightShadow Composite FadeRangeDist",
+      "Name": "定向光阴影：复合淡入距离范围",
+      "Description": "光线追踪阴影完全消失或过渡到其他技术的距离范围。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "RayTracing AO Ray SampleCount",
+      "Name": "环境光遮蔽：光线采样计数",
+      "Description": "每个像素发出的环境光遮蔽光线数量。较高的值可以提高准确性，但会增加成本。",
+      "Type": "UintField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "RayTracing AO Ray LengthMin",
+      "Name": "环境光遮蔽：最小射线长度",
+      "Description": "采样环境光遮蔽时使用的最小光线长度，用于控制近表面阴影。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "RayTracing AO Ray LengthMax",
+      "Name": "环境光遮蔽：最大射线长度",
+      "Description": "环境光遮蔽采样的最大射线长度，影响遮挡范围的计算范围。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "RayTracing AO Ray EnableAlpha",
+      "Name": "环境光遮蔽：启用光线阿尔法值",
+      "Description": "允许遮挡射线考虑经过阿尔法测试或透明的几何图形。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "RayTracing AO Scale",
+      "Name": "环境光遮蔽：比例",
+      "Description": "提升环境光遮蔽效果的整体强度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "RayTracing AO Offset",
+      "Name": "环境光遮蔽：偏移",
+      "Description": "应用于环境光遮蔽以减少自阴影伪影的偏差。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "RayTracing AO PostProcess EnableDenoise",
+      "Name": "环境光遮蔽：启用降噪后处理",
+      "Description": "启用射线追踪环境光遮蔽的去噪功能，以减少噪声伪影。",
+      "Type": "BoolField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "RayTracing AO PostProcess FeedbackWeight",
+      "Name": "环境光遮蔽：后期处理反馈权重",
+      "Description": "控制环境光遮蔽去噪的时间累积强度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "RayTracing AO PostProcess ATrousFilterSteps",
+      "Name": "环境光遮蔽：后期处理空洞过滤步骤",
+      "Description": "用于空间去噪环境光遮蔽的Atrous滤波器的迭代次数。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "RayTracing AO Composite FadeStartDist",
+      "Name": "环境光遮蔽：复合淡出起始距离",
+      "Description": "光线追踪环境光遮蔽开始减弱的距离。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "RayTracing AO Composite FadeRangeDist",
+      "Name": "环境光遮蔽：复合淡入距离范围",
+      "Description": "环境光遮蔽完全消失或与其他技术融合的距离范围。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "Param": "BONFIRE_WARP_SUB_CATEGORY_PARAM_ST",
+  "Type": "BONFIRE_WARP_SUB_CATEGORY_PARAM_ST",
+  "Name": "BONFIRE_WARP_SUB_CATEGORY_PARAM_ST",
+  "Description": "赐福点传送列表的子类别（标题）。赐福通过其子类别 ID 指向此处；其子类别的页签 ID 决定所在页签。在一个页签内，先显示各子类别标题，再按“子类别内排序顺序”列出其中的赐福。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "在网络测试构建中遗漏了行。游戏中似乎未使用（原版在大多数行上设置为未使用，这些行正常工作）。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "textId",
+      "Name": "文本ID",
+      "Description": "子类别的标题文本，来自菜单文本。低于0：不显示标题，但其细节仍会被列出。"
+    },
+    {
+      "Field": "tabId",
+      "Name": "标签页ID",
+      "Description": "此子类别中的BonfireWarpTabParam行及其相关内容已列出。"
+    },
+    {
+      "Field": "sortId",
+      "Name": "标签页中的排序顺序。",
+      "Description": "该子类别在其标签页中的排序顺序，按升序排列。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

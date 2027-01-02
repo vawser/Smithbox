@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "GOODS_OPEN_MENU"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "道具打开菜单"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Common Interaction"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "通用交互"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Leave World"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "离开世界"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Write Message"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "写消息"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Invade World (Bloody Finger)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "入侵世界（血指）"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Beckon Spirit Summon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "召唤灵魂"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Reveal Summon Signs"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "显示召唤标记"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Request Aid"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "请求援助"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Answer Aid Request"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "回应援助请求"
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "Encourage Invasion"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "鼓励入侵"
         }
       ]
     },
@@ -103,6 +147,10 @@
         {
           "Language": "English",
           "Text": "Add Summon Sign to Pool"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "将召唤标记加入池"
         }
       ]
     },
@@ -112,6 +160,10 @@
         {
           "Language": "English",
           "Text": "Add Duel Sign to Pool"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "将决斗标记加入池"
         }
       ]
     },
@@ -121,6 +173,10 @@
         {
           "Language": "English",
           "Text": "Place Summon Sign"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "放置召唤标记"
         }
       ]
     },
@@ -130,6 +186,10 @@
         {
           "Language": "English",
           "Text": "Invade World (Recusant Finger)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "入侵世界（叛律指）"
         }
       ]
     },
@@ -139,6 +199,10 @@
         {
           "Language": "English",
           "Text": "Invade World (Festering Bloody Finger)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "入侵世界（溃烂血指）"
         }
       ]
     }

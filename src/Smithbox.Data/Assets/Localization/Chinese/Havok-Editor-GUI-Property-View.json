@@ -1,0 +1,124 @@
+{
+  "Entries": [
+    {
+      "Key": "HAVOK_PropertyView_Header",
+      "Text": "属性"
+    },
+    {
+      "Key": "HAVOK_PropertyView_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "HAVOK_PropertyView_No_Internal_File_Selected",
+      "Text": "未选择内部文件。"
+    },
+    {
+      "Key": "HAVOK_PropertyView_No_Source_File_Selected",
+      "Text": "未选择源文件。"
+    },
+    {
+      "Key": "HAVOK_PropertyView_Bank_Missing_File",
+      "Text": "库中没有此路径的文件条目：\n{0}"
+    },
+    {
+      "Key": "HAVOK_PropertyView_Binder_Missing_File",
+      "Text": "该绑定器没有路径为此的文件。\n{0}"
+    },
+    {
+      "Key": "HAVOK_PropertyView_File_Not_Loaded",
+      "Text": "文件尚未加载。"
+    },
+    {
+      "Key": "HAVOK_PropertyView_Field_Name_Toggle_Internal",
+      "Text": "内部"
+    },
+    {
+      "Key": "HAVOK_PropertyView_Field_Name_Toggle_Community",
+      "Text": "社区"
+    },
+    {
+      "Key": "HAVOK_PropertyView_Field_Name_Toggle_TT",
+      "Text": "在内部名称和社区名称之间切换字段名称。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "HAVOK_PropertyView_Type_Column_Toggle_Hide",
+      "Text": "隐藏列"
+    },
+    {
+      "Key": "HAVOK_PropertyView_Type_Column_Toggle_Show",
+      "Text": "显示列"
+    },
+    {
+      "Key": "HAVOK_PropertyView_Type_Column_Toggle_TT",
+      "Text": "切换字段类型列。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "HAVOK_PropertyView_Mesh_Data_Toggle_Hide",
+      "Text": "隐藏网格字段"
+    },
+    {
+      "Key": "HAVOK_PropertyView_Mesh_Data_Toggle_Show",
+      "Text": "显示网格字段"
+    },
+    {
+      "Key": "HAVOK_PropertyView_Mesh_Data_Toggle_TT",
+      "Text": "切换标记为“网格数据”的字段。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "HAVOK_PropertyView_TreeState_Open",
+      "Text": "树节点自动打开。"
+    },
+    {
+      "Key": "HAVOK_PropertyView_TreeState_Closed",
+      "Text": "树节点必须手动展开。"
+    },
+    {
+      "Key": "HAVOK_PropertyView_TreeState_TT",
+      "Text": "切换树节点是否自动展开。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "HAVOK_PropertyView_PropBag_Show",
+      "Text": "显示属性包。"
+    },
+    {
+      "Key": "HAVOK_PropertyView_PropBag_Hide",
+      "Text": "隐藏属性包。"
+    },
+    {
+      "Key": "HAVOK_PropertyView_PropBag_TT",
+      "Text": "切换属性背包。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "HAVOK_PropertyView_Field",
+      "Text": "字段"
+    },
+    {
+      "Key": "HAVOK_PropertyView_Context_Action_Copy_Name",
+      "Text": "复制字段名称"
+    },
+    {
+      "Key": "HAVOK_PropertyView_Context_Action_Copy_Name_TT",
+      "Text": "将此字段的名称复制到剪贴板。"
+    },
+    {
+      "Key": "HAVOK_PropertyView_Context_Action_Copy_Description",
+      "Text": "复制字段描述"
+    },
+    {
+      "Key": "HAVOK_PropertyView_Context_Action_Copy_Description_TT",
+      "Text": "将此字段的描述复制到剪贴板。"
+    },
+    {
+      "Key": "HAVOK_PropertyView_Context_Action_Copy_Type",
+      "Text": "复制字段类型"
+    },
+    {
+      "Key": "HAVOK_PropertyView_Context_Action_Copy_Type_TT",
+      "Text": "将此字段的类型复制到剪贴板。"
+    },
+    {
+      "Key": "HAVOK_PropertyView_Add_List_Entry_Abstract_TT",
+      "Text": "{0} 是一个抽象类型，因此你只能通过复制现有条目的类型来添加条目。此列表中没有可复制的条目。"
+    }
+  ]
+}

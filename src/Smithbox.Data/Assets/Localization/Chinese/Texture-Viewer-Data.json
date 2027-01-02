@@ -1,0 +1,56 @@
+{
+  "Entries": [
+    {
+      "Key": "TEXVIEW_DataSetup_Load_Primary_Bank_FAIL",
+      "Text": "无法设置主纹理库。"
+    },
+    {
+      "Key": "TEXVIEW_DataSetup_Load_Primary_Bank_PASS",
+      "Text": "设置主要纹理库。"
+    },
+    {
+      "Key": "TEXVIEW_DataSetup_Load_Preview_Bank_FAIL",
+      "Text": "无法设置预览纹理库。"
+    },
+    {
+      "Key": "TEXVIEW_DataSetup_Load_Preview_Bank_PASS",
+      "Text": "设置预览纹理库。"
+    },
+    {
+      "Key": "TEXVIEW_DataSetup_Log_Failed_TPF_Read",
+      "Text": "无法在 {1} 中将 {0} 读取为 TPF。"
+    },
+    {
+      "Key": "TEXVIEW_DataSetup_Log_Failed_BND4_Read",
+      "Text": "无法将 {0} 读取为 {1} 中的 BND4。"
+    },
+    {
+      "Key": "TEXVIEW_DataSetup_Log_Failed_VFS_Read",
+      "Text": "无法从VFS中读取{0}在{1}。"
+    },
+    {
+      "Key": "TEXVIEW_DataSetup_Log_Failed_VFS_Find",
+      "Text": "无法在 {1} 中从 VFS 找到 {0}。"
+    },
+    {
+      "Key": "TEXVIEW_Save_Log_Saved_Container",
+      "Text": "已保存 {0}。"
+    },
+    {
+      "Key": "TEXVIEW_Save_Log_Failed_Container",
+      "Text": "无法保存 {0}。"
+    },
+    {
+      "Key": "TEXVIEW_Save_Log_Refreshed_Scenes",
+      "Text": "在另一个编辑器的视口中重新加载{0}纹理。"
+    },
+    {
+      "Key": "TEXVIEW_Save_Log_Refresh_Failed",
+      "Text": "已保存，但无法刷新其他编辑器。重新加载地图或模型以查看更改。"
+    },
+    {
+      "Key": "TEXVIEW_Save_Log_Unsupported_Container",
+      "Text": "保存 {0} 失败：容器类型不受支持。"
+    }
+  ]
+}

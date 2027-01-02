@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "HIT_EFFECT_SFX_CONCEPT_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "命中效果特效概念类型"
     }
   ],
   "Options": []

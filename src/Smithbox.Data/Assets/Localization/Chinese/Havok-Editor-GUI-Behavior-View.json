@@ -1,0 +1,4036 @@
+{
+  "Entries": [
+    {
+      "Key": "HAVOK_BehaviorView_Tab_Clip_Generators",
+      "Text": "动画片段"
+    },
+    {
+      "Key": "HAVOK_BehaviorView_Tab_Anim_Selectors",
+      "Text": "动画选择器"
+    },
+    {
+      "Key": "HAVOK_BehaviorView_Tab_State_Machines",
+      "Text": "状态机"
+    },
+    {
+      "Key": "HAVOK_BehaviorView_Tab_Variables",
+      "Text": "变量"
+    },
+    {
+      "Key": "HAVOK_BehaviorView_No_Behavior",
+      "Text": "选择一种行为文件（行为类别）在此浏览。"
+    },
+    {
+      "Key": "HAVOK_GraphView_No_Behavior",
+      "Text": "选择一种行为文件（行为类别）以在此查看其状态机。"
+    },
+    {
+      "Key": "HAVOK_BehaviorCategory_Outline_TT",
+      "Text": "以状态机、状态和生成器的树状结构显示行为。右键单击节点可添加动画、克隆状态和添加过渡。"
+    },
+    {
+      "Key": "HAVOK_BehaviorCategory_Animations_TT",
+      "Text": "每个动画选择器（CMSG）一行，包含其动画ID、状态、剪辑，以及角色可用的相关信息。"
+    },
+    {
+      "Key": "HAVOK_BehaviorCategory_State_Machines_TT",
+      "Text": "文件中的每个状态机。"
+    },
+    {
+      "Key": "HAVOK_BehaviorCategory_Selectors_TT",
+      "Text": "文件中的每个动画选择器（CMSG）。"
+    },
+    {
+      "Key": "HAVOK_BehaviorCategory_Clips_TT",
+      "Text": "文件中的每个动画剪辑。"
+    },
+    {
+      "Key": "HAVOK_BehaviorCategory_Variables_TT",
+      "Text": "该行为的变量，以及使用每个变量的绑定。添加变量在此处。"
+    },
+    {
+      "Key": "HAVOK_BehaviorCategory_Problems_TT",
+      "Text": "导致游戏崩溃或无声失败的错误：缺失的索引、不匹配的列表、重复的状态ID以及损坏的绑定。"
+    },
+    {
+      "Key": "HAVOK_BehaviorView_Tab_Graph",
+      "Text": "图表"
+    },
+    {
+      "Key": "HAVOK_GraphView_Back_TT",
+      "Text": "返回到该状态机最初开启的状态。"
+    },
+    {
+      "Key": "HAVOK_GraphView_No_Machine",
+      "Text": "在状态机中选择内容以显示。"
+    },
+    {
+      "Key": "HAVOK_GraphView_Follow",
+      "Text": "跟随选择"
+    },
+    {
+      "Key": "HAVOK_GraphView_Follow_TT",
+      "Text": "显示在大纲中选择的项目的状态机。\n\n在图表中，链接是状态之间的转换（悬停可查看其事件）。可以从任何状态进行的通配符转换，列在其目标状态上（*事件）。双击其生成器为状态机的状态以打开它。将某个状态的输出拖到另一个状态以添加转换。"
+    },
+    {
+      "Key": "HAVOK_GraphView_Out",
+      "Text": "输出"
+    },
+    {
+      "Key": "HAVOK_GraphView_Wildcards_TT",
+      "Text": "可由任意状态在发生 {0} 事件时到达："
+    },
+    {
+      "Key": "HAVOK_GraphView_Link_TT",
+      "Text": "{0} 转换，开始："
+    },
+    {
+      "Key": "HAVOK_GraphView_Transition",
+      "Text": "过渡 {0}"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Add_Animation",
+      "Text": "添加动画..."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Add_Animation_TT",
+      "Text": "向此选择器添加另一个动画类别的剪辑（aCCC_ 加选择器的动画 ID）。该剪辑复制选择器的一个剪辑；如果文件此前没有此动画，还会添加动画名称条目。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Clone_State",
+      "Text": "克隆状态..."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Clone_State_TT",
+      "Text": "将此状态复制到同一状态机中，但使用新的名称和状态ID。其输出转换被复制；输入转换则不被复制。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Add_Transition_From_State",
+      "Text": "添加从此状态的过渡。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Add_Transition",
+      "Text": "添加过渡..."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Add_Transition_TT",
+      "Text": "为事件添加一个状态转换，可以从一种状态或任何状态开始（通用转换）。该事件可以是新的。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Copy_Name",
+      "Text": "复制名称"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Add_Variable",
+      "Text": "添加变量..."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Add_Variable_TT",
+      "Text": "添加一个变量，保持其信息、范围和初始值同步。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Selector",
+      "Text": "选择器：{0}"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Category",
+      "Text": "类别"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Category_TT",
+      "Text": "动画类别：aCCC中的aCCC_YYYYYY。玩家侧每个类别都有自己的时间动作（a000、a020……）。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_New_Clip",
+      "Text": "新片段：{0}"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_State",
+      "Text": "状态：{0}"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Copy_Shared",
+      "Text": "也复制共享的生成器"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Copy_Shared_TT",
+      "Text": "关闭：同时在该状态之外也被使用的生成器保持共享，因此副本指向的是相同的生成器（编辑它们会改变两者）。\n开启时：状态以下的所有内容都会被复制。\n\n过渡效果始终保持共享。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_New_State_ID",
+      "Text": "新状态ID：{0}"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_State_Machine",
+      "Text": "状态机：{0}"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Any_State",
+      "Text": "任何状态（通配符）"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_From",
+      "Text": "从"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_From_TT",
+      "Text": "可以从机器的任何状态中取出一个通配符转换。游戏中的大多数转换都是这样工作的。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_New_Event",
+      "Text": "新事件"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_New_Event_Hint",
+      "Text": "事件名称（例如：W_MyAttack）"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Pick_Event",
+      "Text": "选择一项事件"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_To",
+      "Text": "到"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Variable_Name_Hint",
+      "Text": "变量名"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Variable_Type",
+      "Text": "类型"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Variable_Initial",
+      "Text": "初始值"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Variable_Initial_TT",
+      "Text": "该行为开始时的变量值。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Variable_Not_Word",
+      "Text": "从零开始（向量、四元数作为单位）或空值（指针）。之后可以在“变量”选项卡中进行编辑。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_No_Name",
+      "Text": "请输入名称。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_No_Graph_Data",
+      "Text": "此文件没有需要添加的行为图数据。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_Event_Exists",
+      "Text": "名为{0}的事件已存在。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_Variable_Exists",
+      "Text": "一个名为{0}的变量已经存在。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_Cannot_Create",
+      "Text": "无法创建 {0}。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_No_Generators",
+      "Text": "此选择器没有生成器列表。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_Clip_Exists",
+      "Text": "这个选择器已经为{0}有一个片段了。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_No_Template_Clip",
+      "Text": "此文件没有可复制的片段。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_Character_Bundle",
+      "Text": "此行为中尚无剪辑使用 {0}，且此 behbnd 没有可添加它的角色文件动画列表（Characters/cXXXX.hkx、m_animationBundleNameData）。在此游戏中，该列表列出行为播放的所有动画。如果 behbnd 具有此列表，新动画会自动添加到其中。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_No_Animation_Names",
+      "Text": "此文件没有动画名称，无法将新动画添加进去。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_No_State_Machine",
+      "Text": "该状态的状态机未被找到。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_State_Exists",
+      "Text": "状态机已经有一个名为{0}的状态。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_No_Event",
+      "Text": "请选择一个事件，或输入新事件。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_Not_Referenced",
+      "Text": "该对象不再从那里被引用。"
+    },
+    {
+      "Key": "HAVOK_UsedBy_Unlink",
+      "Text": "取消链接"
+    },
+    {
+      "Key": "HAVOK_UsedBy_Unlink_TT",
+      "Text": "移除对所选对象的引用。它仍然在{0}其他位置被使用。你可以撤销此操作。"
+    },
+    {
+      "Key": "HAVOK_UsedBy_Unlink_Last_TT",
+      "Text": "移除对所选对象的此引用。这是唯一的引用，因此对象也会从文件中移除。此操作可以撤销。\n\n移除状态后，指向它的任何过渡会指向缺失的状态。“问题”选项卡会列出这些情况。"
+    },
+    {
+      "Key": "HAVOK_BehaviorView_Tab_Animations",
+      "Text": "动画"
+    },
+    {
+      "Key": "HAVOK_BehaviorView_Tab_Problems",
+      "Text": "问题"
+    },
+    {
+      "Key": "HAVOK_BehaviorView_Tab_Problems_Count",
+      "Text": "问题 ({0})"
+    },
+    {
+      "Key": "HAVOK_AnimationIndex_Load_Failed",
+      "Text": "无法读取 {0} 的动画。"
+    },
+    {
+      "Key": "HAVOK_AnimationRow_Loading",
+      "Text": "阅读{0}的动画。"
+    },
+    {
+      "Key": "HAVOK_AnimationRow_Load_Failed",
+      "Text": "无法读取{0}的动画"
+    },
+    {
+      "Key": "HAVOK_AnimationRow_Not_An_Animation_Name",
+      "Text": "不是动画名称（aXXX_YYYYYY）"
+    },
+    {
+      "Key": "HAVOK_AnimationRow_Time_Act",
+      "Text": "TimeAct {0}"
+    },
+    {
+      "Key": "HAVOK_AnimationRow_No_Time_Act",
+      "Text": "没有时间动作记录"
+    },
+    {
+      "Key": "HAVOK_AnimationRow_File",
+      "Text": "动画文件"
+    },
+    {
+      "Key": "HAVOK_AnimationRow_No_File",
+      "Text": "没有动画文件"
+    },
+    {
+      "Key": "HAVOK_AnimationRow_Clip_TT",
+      "Text": "{0} 对于 {1} 所具有的内容：time act 条目（其事件）和其 anibnds 中的动画文件。\n\n缺少其中一项并不一定是错误。c9997 等共享图会列出多数角色没有的动画，游戏会跳过这些动画。"
+    },
+    {
+      "Key": "HAVOK_AnimationRow_Open_Time_Act",
+      "Text": "在时间动作编辑器中打开"
+    },
+    {
+      "Key": "HAVOK_AnimationRow_Open_Time_Act_TT",
+      "Text": "在时间动作编辑器中显示 {0}。"
+    },
+    {
+      "Key": "HAVOK_AnimationRow_Selector",
+      "Text": "在 {0} 时间动作类别：{1}"
+    },
+    {
+      "Key": "HAVOK_AnimationRow_Selector_None",
+      "Text": "没有具有此 ID 的 time act 条目"
+    },
+    {
+      "Key": "HAVOK_AnimationRow_Selector_TT",
+      "Text": "带有此ID的时间动作条目的{0}动画。如果偏移类型不是None，游戏将在运行时选择类别（来自武器、架势或魔法），因此这些类别中的任何一个都可以播放。"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Sort_File",
+      "Text": "排序：文件顺序"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Sort_Name",
+      "Text": "排序：名称"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Sort_AnimationID",
+      "Text": "排序：动画 ID"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Sort_State",
+      "Text": "排序：状态"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Sort_TT",
+      "Text": "行的顺序。"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Only_Missing",
+      "Text": "仅缺少文件"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Only_Missing_TT",
+      "Text": "仅显示包含此角色所缺动画文件之剪辑的选择器。"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Reload",
+      "Text": "重新装弹动画"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Reload_TT",
+      "Text": "再次阅读{0}的动画，以包含自上次阅读以来所做的更改（未保存的《时间行动编辑器》更改不包括在内）。\n\n时间动作条目：{1}\n动画文件：{2}"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Column_Selector",
+      "Text": "选择器"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Column_Animation_ID",
+      "Text": "动画 ID"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Column_Offset",
+      "Text": "偏移类型"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Column_State",
+      "Text": "状态"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Column_Clips",
+      "Text": "片段"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Column_Time_Acts",
+      "Text": "时间动作"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Column_Files",
+      "Text": "文件"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Column_Base_Pose",
+      "Text": "基础姿势"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Yes",
+      "Text": "是"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_No",
+      "Text": "否"
+    },
+    {
+      "Key": "HAVOK_AnimationTable_Row_TT",
+      "Text": "点击编辑此选择器。双击以在大纲中显示它。\n\n时间动作：动画ID对应的带有时间动作分类的条目。\n文件：该角色拥有的动画文件的片段。"
+    },
+    {
+      "Key": "HAVOK_ProblemsView_Check",
+      "Text": "检查"
+    },
+    {
+      "Key": "HAVOK_ProblemsView_Check_TT",
+      "Text": "再次检查文件。\n\n已检查：事件、变量、角色属性和状态索引；与名称列表一起保留的列表长度；重复的状态ID；将内部ID与其动画名称进行匹配；绑定成员路径。\n\n游戏自身的文件通过所有检查，因此列出的任何问题都来自编辑。"
+    },
+    {
+      "Key": "HAVOK_ProblemsView_None",
+      "Text": "未发现问题。"
+    },
+    {
+      "Key": "HAVOK_ProblemsView_Count",
+      "Text": "发现{0}个问题。"
+    },
+    {
+      "Key": "HAVOK_ProblemsView_Entry_TT",
+      "Text": "开启：{0}\n\n点击在大纲中显示它。"
+    },
+    {
+      "Key": "HAVOK_Validator_Index_Missing",
+      "Text": "{0}：没有{1}的索引{2}"
+    },
+    {
+      "Key": "HAVOK_Validator_Length_Mismatch",
+      "Text": "{0} 有 {1} 个条目，但 {2} 有 {3} 个"
+    },
+    {
+      "Key": "HAVOK_Validator_Duplicate_State_ID",
+      "Text": "状态ID {0} 被多个状态使用：{1}"
+    },
+    {
+      "Key": "HAVOK_Validator_Internal_ID_Missing",
+      "Text": "m_animationInternalId {0} 超出了动画名称的结尾范围 ({1})"
+    },
+    {
+      "Key": "HAVOK_Validator_Internal_ID_Mismatch",
+      "Text": "m_animationInternalId {0} 的值为 {1}，但 m_animationName 的值为 {2}"
+    },
+    {
+      "Key": "HAVOK_Validator_Binding_Path",
+      "Text": "绑定“{0}”未指向字段：{1}"
+    },
+    {
+      "Key": "HAVOK_Validator_Binding_Path_No_Field",
+      "Text": "{1} 上没有字段 {0}"
+    },
+    {
+      "Key": "HAVOK_Validator_Binding_Path_Not_List",
+      "Text": "{0} 不是一个列表"
+    },
+    {
+      "Key": "HAVOK_Validator_Binding_Path_Past_End",
+      "Text": "{0}:{1} 已经超出末尾 ({2} 条记录)"
+    },
+    {
+      "Key": "HAVOK_Validator_Binding_Path_Null",
+      "Text": "{0} 为空"
+    },
+    {
+      "Key": "HAVOK_BehaviorView_Tab_Outline",
+      "Text": "大纲"
+    },
+    {
+      "Key": "HAVOK_OutlineView_Back_TT",
+      "Text": "返回到之前选择的节点。"
+    },
+    {
+      "Key": "HAVOK_OutlineView_Forward_TT",
+      "Text": "再次前进。"
+    },
+    {
+      "Key": "HAVOK_OutlineView_Cycle",
+      "Text": "{0}（引用循环，不再继续绘制）"
+    },
+    {
+      "Key": "HAVOK_OutlineView_Shared",
+      "Text": "共享 x{0}"
+    },
+    {
+      "Key": "HAVOK_OutlineView_Shared_TT",
+      "Text": "此对象在{0}处被引用，因此会在每个引用位置显示。编辑它会在所有使用它的地方都发生变化。\n\n“已使用”列表显示了其使用情况。"
+    },
+    {
+      "Key": "HAVOK_UsedBy_Header",
+      "Text": "被 {0} 使用"
+    },
+    {
+      "Key": "HAVOK_UsedBy_Header_TT",
+      "Text": "引用所选对象的对象，以及每个对象保存该引用的字段。单击一项可在“大纲”中显示。"
+    },
+    {
+      "Key": "HAVOK_UsedBy_Show_In_Outline",
+      "Text": "以大纲形式显示"
+    },
+    {
+      "Key": "HAVOK_UsedBy_Show_In_Outline_TT",
+      "Text": "在“轮廓”选项卡中选择此对象，展开树状结构直至该对象。"
+    },
+    {
+      "Key": "HAVOK_UsedBy_Entry_Via_TT",
+      "Text": "大纲没有显示这个对象本身，所以显示的是它上面的节点：\n{0}"
+    },
+    {
+      "Key": "HAVOK_BehaviorView_No_Entry_Selected",
+      "Text": "未选择条目。"
+    },
+    {
+      "Key": "HAVOK_PropertyView_DisplayType_TT",
+      "Text": "属性如何显示。"
+    },
+    {
+      "Key": "HAVOK_BehaviorView_Display_Alias_Show",
+      "Text": "显示别名"
+    },
+    {
+      "Key": "HAVOK_BehaviorView_Display_Alias_Hide",
+      "Text": "隐藏别名"
+    },
+    {
+      "Key": "HAVOK_BehaviorView_Display_Alias_TT",
+      "Text": "在某些条目列表中切换别名。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "HAVOK_BehaviorIndex_Role_Event",
+      "Text": "事件"
+    },
+    {
+      "Key": "HAVOK_BehaviorIndex_Role_Variable",
+      "Text": "变量"
+    },
+    {
+      "Key": "HAVOK_BehaviorIndex_Role_Character_Property",
+      "Text": "角色属性"
+    },
+    {
+      "Key": "HAVOK_BehaviorIndex_Role_State",
+      "Text": "状态"
+    },
+    {
+      "Key": "HAVOK_BehaviorIndex_Role_Animation",
+      "Text": "动画"
+    },
+    {
+      "Key": "HAVOK_BehaviorIndex_None",
+      "Text": "无（-1）"
+    },
+    {
+      "Key": "HAVOK_BehaviorIndex_Unnamed",
+      "Text": "(未命名 {0})"
+    },
+    {
+      "Key": "HAVOK_BehaviorIndex_Missing",
+      "Text": "缺少 {0}（{1}）"
+    },
+    {
+      "Key": "HAVOK_BehaviorIndex_TT",
+      "Text": "这个{0}指的是什么。请在这里选择另一个，或者编辑上方行中的数字。"
+    },
+    {
+      "Key": "HAVOK_BehaviorIndex_Missing_TT",
+      "Text": "此文件中没有索引为{1}的{0}，因此游戏将无法找到它。"
+    },
+    {
+      "Key": "HAVOK_BehaviorIndex_Search_Hint",
+      "Text": "按名称或索引搜索..."
+    },
+    {
+      "Key": "HAVOK_BehaviorIndex_No_State_Machine",
+      "Text": "此对象上方未找到状态机。"
+    },
+    {
+      "Key": "HAVOK_BehaviorBinding_Label",
+      "Text": "注定"
+    },
+    {
+      "Key": "HAVOK_BehaviorBinding_TT",
+      "Text": "在行为运行时，变量绑定会设置此字段。\n\n成员路径：{0}\n索引：{1}\n位索引：{2}\n\n点击一个变量即可在“变量”选项卡中显示它。"
+    },
+    {
+      "Key": "HAVOK_VariableView_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "HAVOK_VariableView_Name_TT",
+      "Text": "该变量的名称，位于行为图变量名称中的索引{0}处。"
+    },
+    {
+      "Key": "HAVOK_VariableView_Info",
+      "Text": "信息"
+    },
+    {
+      "Key": "HAVOK_VariableView_Bounds",
+      "Text": "边界"
+    },
+    {
+      "Key": "HAVOK_VariableView_Initial_Value",
+      "Text": "初始值"
+    },
+    {
+      "Key": "HAVOK_VariableView_Initial_Value_TT",
+      "Text": "变量的初始字面值。对于向量和指针变量，这是其值在四元数或变体值列表中的索引。"
+    },
+    {
+      "Key": "HAVOK_VariableView_Bindings",
+      "Text": "绑定：{0}"
+    },
+    {
+      "Key": "HAVOK_VariableView_Bindings_TT",
+      "Text": "字段由此变量设置的对象。"
+    },
+    {
+      "Key": "HAVOK_VariableView_Bindings_Object",
+      "Text": "对象"
+    },
+    {
+      "Key": "HAVOK_VariableView_Bindings_Member",
+      "Text": "成员路径"
+    },
+    {
+      "Key": "HAVOK_VariableView_Bindings_Row_TT",
+      "Text": "点击在轮廓中显示对象。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Duplicate_Selector",
+      "Text": "复制选择器..."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Duplicate_State_Machine",
+      "Text": "重复的状态机..."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Duplicate_Generator_TT",
+      "Text": "复制此项目及其下方的所有内容。由状态持有的副本会在同一状态机中进入新状态；由选择器列表持有的副本则位于该列表的末尾。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_Selector",
+      "Text": "删除选择器..."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_State_Machine",
+      "Text": "删除状态机..."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_Generator_TT",
+      "Text": "将这一内容从所有存储它的地方移除。如果某个状态存储了它，那么该状态以及进入该状态的转换也会被删除。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Bind_Variable",
+      "Text": "绑定变量..."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Bind_Variable_TT",
+      "Text": "从行为变量中驱动该对象的其中一个字段。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Remove_Binding",
+      "Text": "移除绑定"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Remove_Binding_TT",
+      "Text": "阻止变量或字符属性影响此对象的字段。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Duplicate_Variable",
+      "Text": "变量重复..."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Duplicate_Variable_TT",
+      "Text": "在列表末尾添加所选变量的副本（类型、范围和初始值）。其绑定不会被复制。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_Variable",
+      "Text": "删除变量..."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_Variable_TT",
+      "Text": "移除所选变量及其绑定。该变量之后的变量向下移动一个索引，并且对它们的所有引用都会更新。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Binding_Label",
+      "Text": "{0} <- {1}"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Binding_Label_Character_Property",
+      "Text": "{0} <- 角色属性:{1}"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Object",
+      "Text": "对象：{0}"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_No_Bindable_Members",
+      "Text": "该对象没有变量可以驱动的领域。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Member",
+      "Text": "字段"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Member_TT",
+      "Text": "该变量所设置的字段。已绑定字段会显示其绑定状态。子对象内部的字段（例如 hands:0/controlData）可以在属性网格中进行绑定。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Pick_Variable",
+      "Text": "选择变量"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Variable_Type_Mismatch",
+      "Text": "{0} 变量可能不适用于 {1} 字段。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Rebind",
+      "Text": "此字段已绑定。其绑定将更改为此变量。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Cannot_Duplicate",
+      "Text": "这无法复制：{0}"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Cannot_Delete",
+      "Text": "无法删除：{0}"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Placement",
+      "Text": "复制到"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Some_Placements_Unsupported",
+      "Text": "未提供：{0}"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Name_Hint",
+      "Text": "名称"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Animation_ID",
+      "Text": "动画ID"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Animation_ID_TT",
+      "Text": "副本的m_animId。如果发生变化，选择器的剪辑将被复制并指向新的动画（类别相同）。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Retarget_Clips",
+      "Text": "其剪辑将被复制并指向动画 {0}。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_New_State_Name",
+      "Text": "新状态名称"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Appended_To_List",
+      "Text": "该副本位于列表末尾，因此其他条目保持其索引不变。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_Undo_Note",
+      "Text": "你可以撤销这个操作。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Variable",
+      "Text": "变量：{0}（索引 {1}，{2}）"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Duplicate_Variable_Note",
+      "Text": "副本被添加到索引 {0}。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_Variable_Bindings",
+      "Text": "{0} 个绑定被移除"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_And_More",
+      "Text": "...以及另外 {0} 项"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_Variable_Fields",
+      "Text": "引用它的 {0} 个字段将设为 -1"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_Variable_Shift",
+      "Text": "后面的{0}变量向下移动一个索引，与之相关的绑定也会更新"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_Variable_Warning",
+      "Text": "脚本（HKS）、其他行为文件以及游戏可能会按名称使用这个变量。这些没有被检查。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_From_List",
+      "Text": "已从 {0}（条目 {1}）移除"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_From_List_Shift",
+      "Text": "已从 {0} 移除（条目 {1}）。其后的 {2} 个条目均上移一位，因此指向它们的选择器索引会发生变化"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_State",
+      "Text": "状态 {0} 已从 {1} 中删除，同时有 {2} 个状态过渡进入它"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Placement_List",
+      "Text": "{0}的列表"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Placement_State",
+      "Text": "{1} 的状态为 {0}"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Placement_Not_Found",
+      "Text": "在 {0} 中找不到它"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Placement_Unsupported",
+      "Text": "它由 {0}.{1} 持有（仅支持状态和选择器列表）"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Placement_Shared_Wrapper",
+      "Text": "它位于{0}内部，在{1}个地方被使用"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Placement_Too_Deep",
+      "Text": "在其上方未找到任何状态或选择器列表"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_Clip_Animation_Name",
+      "Text": "剪辑的动画名称 {0} 不是 aXXX_YYYYYY，因此无法指向新 ID。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_Only_State",
+      "Text": "{0} 是其状态机唯一的状态。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_Start_State",
+      "Text": "{0} 是 {1} 的起始状态。请先更改起始状态。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_Not_Bindable",
+      "Text": "{0} 无法持有变量绑定。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_No_Variable",
+      "Text": "请选择一个变量。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Duplicate_Clip",
+      "Text": "重复剪辑..."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Duplicate_Clip_TT",
+      "Text": "将此片段复制到其选择器中的另一个类别（选择器的动画ID为aCCC_）。选择器的每个片段都有自己对应的类别。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Duplicate_Clip_Category_TT",
+      "Text": "副本的类别。它从选择器的最高类别之后开始；选择器已经拥有的类别无法使用。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_Clip",
+      "Text": "删除剪辑..."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_Clip_TT",
+      "Text": "从所有持有它的选择器中移除这个片段。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_Selected",
+      "Text": "删除选定的 {0}..."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_Leaves_Empty",
+      "Text": "{0} 没有生成器"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Clip_No_Selector",
+      "Text": "它未由选择器持有"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Selector_Combo",
+      "Text": "选择器"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Objects",
+      "Text": "{0} 个对象："
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Copy",
+      "Text": "复制"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Copy_Selected",
+      "Text": "复制所选的 {0}"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Copy_TT",
+      "Text": "复制以供粘贴。剪辑、选择器和状态机只能粘贴到其复制来源文件中。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Copy_Variable_TT",
+      "Text": "复制此变量以便粘贴。它可以粘贴到任何行为文件中。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Copied",
+      "Text": "已复制 {0} 个对象。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Paste",
+      "Text": "粘贴"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Paste_Count",
+      "Text": "粘贴({0})"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Paste_TT",
+      "Text": "剪辑会进入所选选择器（或所选剪辑的选择器）中其对应的类别，或下一个空闲类别。选择器和状态机会进入持有当前所选选择器或状态机的位置，放置方式与“复制”相同。变量会添加到变量列表末尾。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_Paste_Other_File",
+      "Text": "剪辑、选择器和状态机只能粘贴到它们被复制的文件中。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_Paste_Version",
+      "Text": "复制的变量来自不同的Havok版本。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_Paste_Clip_Target",
+      "Text": "{0}：选择一个选择器（CMSG）或片段以将片段粘贴到其中。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Error_Paste_Generator_Target",
+      "Text": "{0}：请选择一个选择器或状态机，以粘贴到其旁边。"
+    },
+    {
+      "Key": "HAVOK_Register_Title",
+      "Text": "在行为中注册"
+    },
+    {
+      "Key": "HAVOK_Register_Character",
+      "Text": "角色：{0}"
+    },
+    {
+      "Key": "HAVOK_Register_File",
+      "Text": "行为文件"
+    },
+    {
+      "Key": "HAVOK_Register_File_TT",
+      "Text": "其行为选择器将获得剪辑的行为文件。敌人的选择器通常位于共享的 c9997.hkx 中；玩家的选择器位于 c0000.hkx 中。"
+    },
+    {
+      "Key": "HAVOK_Register_Summary",
+      "Text": "{0} 动画：需要添加 {1} 个，已注册 {2} 个，{3} 个的选择器类别未被使用，{4} 个没有选择器。"
+    },
+    {
+      "Key": "HAVOK_Register_Show_Registered",
+      "Text": "显示已注册"
+    },
+    {
+      "Key": "HAVOK_Register_Show_No_Selector",
+      "Text": "显示没有选择器的动画"
+    },
+    {
+      "Key": "HAVOK_Register_Show_No_Selector_TT",
+      "Text": "此文件中没有任何选择器播放的动画（没有选择器具有其 ID）。这些动画需要新的状态和选择器，而“注册”不会创建它们。"
+    },
+    {
+      "Key": "HAVOK_Register_Include_Not_Admitted",
+      "Text": "同时添加到那些偏移类型不使用该类别的选择器中"
+    },
+    {
+      "Key": "HAVOK_Register_Include_Not_Admitted_TT",
+      "Text": "选择器根据其偏移类型所指定的类别进行播放（武器、剑术、魔法、休闲……）。默认情况下，只有当另一个具有相同偏移类型的选择器已经拥有该类别时，才会添加该类别。勾选此选项用于文件中的新类别，例如新的武器类别。"
+    },
+    {
+      "Key": "HAVOK_Register_Will_Add",
+      "Text": "添加片段：{0}"
+    },
+    {
+      "Key": "HAVOK_Register_Column_Animation",
+      "Text": "动画"
+    },
+    {
+      "Key": "HAVOK_Register_Column_Status",
+      "Text": "状态"
+    },
+    {
+      "Key": "HAVOK_Register_Column_Selectors",
+      "Text": "选择器（+ 添加，= 拥有，- 跳过）"
+    },
+    {
+      "Key": "HAVOK_Register_No_Animation_File_TT",
+      "Text": "{0} 不在角色的绑定中。你仍然可以添加该片段，但游戏将没有内容可以播放。"
+    },
+    {
+      "Key": "HAVOK_Register_Status_Add",
+      "Text": "添加剪辑"
+    },
+    {
+      "Key": "HAVOK_Register_Status_Add_TT",
+      "Text": "具有此动画 ID 的选择器缺少此类别的剪辑。"
+    },
+    {
+      "Key": "HAVOK_Register_Status_Registered",
+      "Text": "已注册"
+    },
+    {
+      "Key": "HAVOK_Register_Status_Registered_TT",
+      "Text": "每个使用此类别的选择器都已经拥有该片段。"
+    },
+    {
+      "Key": "HAVOK_Register_Status_Not_Admitted",
+      "Text": "类别未使用"
+    },
+    {
+      "Key": "HAVOK_Register_Status_Not_Admitted_TT",
+      "Text": "选择器具有此动画 ID，但此文件中，其偏移类型的选择器均没有此类别的剪辑，因此游戏可能永远不会选择它。勾选该行仍可添加。"
+    },
+    {
+      "Key": "HAVOK_Register_Status_No_Selector",
+      "Text": "没有选择器"
+    },
+    {
+      "Key": "HAVOK_Register_Status_No_Selector_TT",
+      "Text": "此文件中没有选择器具有此动画ID（没有剪辑的选择器将被忽略）。"
+    },
+    {
+      "Key": "HAVOK_Register_Selectors_TT",
+      "Text": "具有此动画ID的选择器："
+    },
+    {
+      "Key": "HAVOK_Register_Target_Has",
+      "Text": "具有剪辑"
+    },
+    {
+      "Key": "HAVOK_Register_Target_Add",
+      "Text": "已添加剪辑"
+    },
+    {
+      "Key": "HAVOK_Register_Target_Not_Admitted",
+      "Text": "跳过：没有 {0} 选择器使用类别 {1}（如果强制添加）"
+    },
+    {
+      "Key": "HAVOK_Register_Nothing",
+      "Text": "无需添加内容。"
+    },
+    {
+      "Key": "HAVOK_Register_Done",
+      "Text": "注册到行为：已为 {1} 添加 {0} 个剪辑（跳过 {2} 个）。"
+    },
+    {
+      "Key": "HAVOK_Register_No_Binder",
+      "Text": "在行为中注册：{0} 没有行为。"
+    },
+    {
+      "Key": "HAVOK_Register_No_Behavior_File",
+      "Text": "在行为中注册：{0} 的行为没有行为文件。"
+    },
+    {
+      "Key": "HAVOK_Select_No_Binder",
+      "Text": "Havok编辑器：没有名为{0}的绑定文件。"
+    },
+    {
+      "Key": "HAVOK_Select_No_File",
+      "Text": "Havok 编辑器：{1} 中没有名为 {0} 的文件。"
+    },
+    {
+      "Key": "HAVOK_BehaviorView_Tab_Events",
+      "Text": "事件"
+    },
+    {
+      "Key": "HAVOK_BehaviorCategory_Events_TT",
+      "Text": "行为的事件：每个事件的转换方向，以及发送或接收该事件的每个字段。在此处添加、重命名和删除事件。"
+    },
+    {
+      "Key": "HAVOK_EventView_Suffix_Notify",
+      "Text": "通知 x{0}"
+    },
+    {
+      "Key": "HAVOK_EventView_Suffix_Uses",
+      "Text": "x{0} 次使用"
+    },
+    {
+      "Key": "HAVOK_EventView_Filter_TT",
+      "Text": "该列表显示了哪些事件。"
+    },
+    {
+      "Key": "HAVOK_EventView_Filter_All",
+      "Text": "所有事件"
+    },
+    {
+      "Key": "HAVOK_EventView_Filter_All_TT",
+      "Text": "文件中的每个事件。"
+    },
+    {
+      "Key": "HAVOK_EventView_Filter_Used",
+      "Text": "已使用"
+    },
+    {
+      "Key": "HAVOK_EventView_Filter_Used_TT",
+      "Text": "此文件中过渡或另一个字段所引用的事件。"
+    },
+    {
+      "Key": "HAVOK_EventView_Filter_Unused",
+      "Text": "未使用"
+    },
+    {
+      "Key": "HAVOK_EventView_Filter_Unused_TT",
+      "Text": "本文件中没有任何内容提及的事件。尽管脚本（HKS）仍可能触发这些事件，因此删除它们并不一定安全。"
+    },
+    {
+      "Key": "HAVOK_EventView_Filter_Duplicates",
+      "Text": "重名"
+    },
+    {
+      "Key": "HAVOK_EventView_Filter_Duplicates_TT",
+      "Text": "文件中其他事件也使用了相同的名称的事件（游戏的DS3文件中有一些这样的事件）。"
+    },
+    {
+      "Key": "HAVOK_EventView_Duplicate_Tag",
+      "Text": "[重复名称]"
+    },
+    {
+      "Key": "HAVOK_EventView_Duplicate_TT",
+      "Text": "此文件中的另一个事件名称相同。任何通过名称触发该事件的操作都可能影响到这两个事件。"
+    },
+    {
+      "Key": "HAVOK_EventView_Copy_Name",
+      "Text": "复制名称"
+    },
+    {
+      "Key": "HAVOK_EventView_Copy_Name_TT",
+      "Text": "将所选事件的名称复制到剪贴板，每行一个。"
+    },
+    {
+      "Key": "HAVOK_EventView_No_Events",
+      "Text": "此文件没有事件。在《艾尔登法环》和《黑夜君临》中，角色自身的行为文件中没有任何事件：其事件位于绑定器的共享文件c9997.hkx中（玩家的事件位于c0000.hkx中）。"
+    },
+    {
+      "Key": "HAVOK_EventView_Open_Shared",
+      "Text": "打开 {0}"
+    },
+    {
+      "Key": "HAVOK_EventView_Open_Shared_TT",
+      "Text": "显示绑定器的共享行为文件，其中包含了事件。"
+    },
+    {
+      "Key": "HAVOK_EventView_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "HAVOK_EventView_Name_TT",
+      "Text": "事件名称。此文件中的字段按索引引用事件，因此重命名不会破坏引用。"
+    },
+    {
+      "Key": "HAVOK_EventView_Rename_Warning_TT",
+      "Text": "脚本（HKS）按名称处理事件，在《黑暗之魂3》中，绑定器的其他行为文件也按名称匹配事件。这些没有被选中，因此需要在重命名后手动更新它们。"
+    },
+    {
+      "Key": "HAVOK_EventView_Index",
+      "Text": "索引"
+    },
+    {
+      "Key": "HAVOK_EventView_Index_TT",
+      "Text": "该事件在行为图事件名称中的索引。引用该事件的字段持有此索引。"
+    },
+    {
+      "Key": "HAVOK_EventView_Info",
+      "Text": "信息"
+    },
+    {
+      "Key": "HAVOK_EventView_Info_TT",
+      "Text": "该事件的hkbEventInfo。其标志在游戏文件的每个事件中均为0。"
+    },
+    {
+      "Key": "HAVOK_EventView_Uses",
+      "Text": "使用：{0}"
+    },
+    {
+      "Key": "HAVOK_EventView_Uses_TT",
+      "Text": "此文件中所有指代该事件的字段：它触发的转换，以及发送或监听该事件的字段。"
+    },
+    {
+      "Key": "HAVOK_EventView_Unused",
+      "Text": "此文件中没有任何内容响应此事件。脚本仍可能触发它。"
+    },
+    {
+      "Key": "HAVOK_EventView_Uses_Kind",
+      "Text": "类型"
+    },
+    {
+      "Key": "HAVOK_EventView_Uses_Where",
+      "Text": "在哪里"
+    },
+    {
+      "Key": "HAVOK_EventView_Uses_Field",
+      "Text": "字段"
+    },
+    {
+      "Key": "HAVOK_EventView_Kind_Transition",
+      "Text": "过渡"
+    },
+    {
+      "Key": "HAVOK_EventView_Kind_Wildcard",
+      "Text": "任意状态"
+    },
+    {
+      "Key": "HAVOK_EventView_Kind_StateMachineField",
+      "Text": "机器"
+    },
+    {
+      "Key": "HAVOK_EventView_Kind_Notify",
+      "Text": "通知"
+    },
+    {
+      "Key": "HAVOK_EventView_Uses_Row_Transition_TT",
+      "Text": "点击显示该转换在大纲中的结果状态。右键点击删除该转换。"
+    },
+    {
+      "Key": "HAVOK_EventView_Uses_Row_TT",
+      "Text": "单击以在“大纲”中显示对象。右键单击可将字段设为 None。"
+    },
+    {
+      "Key": "HAVOK_EventView_Show_In_Outline",
+      "Text": "以大纲形式显示"
+    },
+    {
+      "Key": "HAVOK_EventView_Set_None",
+      "Text": "设置为 None"
+    },
+    {
+      "Key": "HAVOK_EventView_Set_None_TT",
+      "Text": "将此字段设置为-1，使其不再命名该事件。您可以撤销此操作。"
+    },
+    {
+      "Key": "HAVOK_EventView_Show_In_Events",
+      "Text": "在事件中显示"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Add_Event",
+      "Text": "添加事件..."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Add_Event_TT",
+      "Text": "在列表末尾添加一个事件，包含名称和带有标志0的事件信息，就像游戏文件中的其他事件一样。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Add_Event_Note",
+      "Text": "它位于索引 {0} 处。通过“添加过渡”功能为其添加过渡效果。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_Event",
+      "Text": "删除事件..."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_Events",
+      "Text": "删除 {0} 事件..."
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_Event_TT",
+      "Text": "移除所选事件及其转换，并将所有引用它们的其他字段设置为None。之后的事件会向下移动，且所有对它们的引用都会更新。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Event",
+      "Text": "事件：{0}（索引{1}）"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_Event_Transitions",
+      "Text": "其上的 {0} 个过渡将被移除"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_Event_Fields",
+      "Text": "另有 {0} 个引用它的字段被设为 None（-1）"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_Event_Machine_Field",
+      "Text": "状态机的返回、随机事件或下一个状态事件变为None。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_Event_Unused",
+      "Text": "此文件中没有涉及它的内容"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_Event_Shift",
+      "Text": "其后的 {0} 个事件将上移，引用它们的字段也会更新"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_Event_Warning",
+      "Text": "脚本（HKS）和其他行为文件可能按名称触发这些事件。这些未被选中。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_Transition",
+      "Text": "删除过渡"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_Transition_TT",
+      "Text": "移除此转换。您可以撤销此操作。一个没有转换的状态或机器会保持一个空列表，就像游戏文件中的情况一样。"
+    },
+    {
+      "Key": "HAVOK_Scope_File",
+      "Text": "文件"
+    },
+    {
+      "Key": "HAVOK_Scope_File_TT",
+      "Text": "所显示的行为文件。"
+    },
+    {
+      "Key": "HAVOK_Scope_Binder",
+      "Text": "绑定器"
+    },
+    {
+      "Key": "HAVOK_Scope_Binder_TT",
+      "Text": "所示行为文件中的每个行为。"
+    },
+    {
+      "Key": "HAVOK_Scope_Modified",
+      "Text": "已修改"
+    },
+    {
+      "Key": "HAVOK_Scope_Modified_TT",
+      "Text": "具有未保存更改的行为文件，以及已保存但与游戏副本不同或游戏中不存在的文件。"
+    },
+    {
+      "Key": "HAVOK_Scope_All",
+      "Text": "全部"
+    },
+    {
+      "Key": "HAVOK_Scope_All_TT",
+      "Text": "每个行为文件在每个行为中。每个文件都在后台读取，因此这需要一些时间。"
+    },
+    {
+      "Key": "HAVOK_Scope_Needs_File",
+      "Text": "打开一个行为文件以使用此范围。"
+    },
+    {
+      "Key": "HAVOK_Scan_Progress",
+      "Text": "阅读行为：{0} / {1}"
+    },
+    {
+      "Key": "HAVOK_Scan_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "HAVOK_Scan_Cancelled",
+      "Text": "已取消。结果不完整。"
+    },
+    {
+      "Key": "HAVOK_Scan_Capped",
+      "Text": "仅列出了前 {0} 个结果。"
+    },
+    {
+      "Key": "HAVOK_Scan_Failed_Files",
+      "Text": "无法读取 {0} 个文件（悬停查看列表）。"
+    },
+    {
+      "Key": "HAVOK_Scan_Failed",
+      "Text": "行为扫描因错误停止。"
+    },
+    {
+      "Key": "HAVOK_Scan_Result_TT",
+      "Text": "单击以显示。其他文件中的结果会先打开相应文件。"
+    },
+    {
+      "Key": "HAVOK_Scan_Target_Not_Found",
+      "Text": "在文件中找不到“{0}”。可能自搜索以来已被编辑；请再次运行搜索。"
+    },
+    {
+      "Key": "HAVOK_ProblemsView_Check_Scope_TT",
+      "Text": "检查范围内所有的行为文件。在编辑器中有未保存更改的文件会被检查；其他文件则按存储状态进行检查。"
+    },
+    {
+      "Key": "HAVOK_ProblemsView_Not_Run",
+      "Text": "点击检查以检查此范围内的文件。"
+    },
+    {
+      "Key": "HAVOK_ProblemsView_Count_Files",
+      "Text": "{1} 个文件中有 {0} 个问题"
+    },
+    {
+      "Key": "HAVOK_SearchView_Mode_TT",
+      "Text": "需要查找什么。"
+    },
+    {
+      "Key": "HAVOK_SearchView_Mode_Event",
+      "Text": "事件"
+    },
+    {
+      "Key": "HAVOK_SearchView_Mode_Event_TT",
+      "Text": "事件名称，以及每个事件的第一个过渡指向何处。"
+    },
+    {
+      "Key": "HAVOK_SearchView_Mode_Variable",
+      "Text": "变量"
+    },
+    {
+      "Key": "HAVOK_SearchView_Mode_Variable_TT",
+      "Text": "变量名称，以及其类型和使用它们的绑定数量。"
+    },
+    {
+      "Key": "HAVOK_SearchView_Mode_Animation",
+      "Text": "动画"
+    },
+    {
+      "Key": "HAVOK_SearchView_Mode_Animation_TT",
+      "Text": "按动画名称剪辑（a000_030000）。数字或完整的动画名称也能找到具有该动画ID的选择器。"
+    },
+    {
+      "Key": "HAVOK_SearchView_Mode_State",
+      "Text": "状态"
+    },
+    {
+      "Key": "HAVOK_SearchView_Mode_State_TT",
+      "Text": "状态名称，及其状态机和状态ID。"
+    },
+    {
+      "Key": "HAVOK_SearchView_Mode_Name",
+      "Text": "任意名称"
+    },
+    {
+      "Key": "HAVOK_SearchView_Mode_Name_TT",
+      "Text": "任何具有匹配m_name且类型正确的对象。"
+    },
+    {
+      "Key": "HAVOK_SearchView_Hint_Event",
+      "Text": "事件名称，例如 W_AttackRightLight1"
+    },
+    {
+      "Key": "HAVOK_SearchView_Hint_Variable",
+      "Text": "变量名"
+    },
+    {
+      "Key": "HAVOK_SearchView_Hint_Animation",
+      "Text": "动画，例如 a000_030000 或 30000"
+    },
+    {
+      "Key": "HAVOK_SearchView_Hint_State",
+      "Text": "状态名称"
+    },
+    {
+      "Key": "HAVOK_SearchView_Hint_Name",
+      "Text": "对象名称"
+    },
+    {
+      "Key": "HAVOK_SearchView_Exact",
+      "Text": "精确"
+    },
+    {
+      "Key": "HAVOK_SearchView_Exact_TT",
+      "Text": "匹配整个名称（忽略大小写），而不是匹配其中任意部分。"
+    },
+    {
+      "Key": "HAVOK_SearchView_Search",
+      "Text": "搜索"
+    },
+    {
+      "Key": "HAVOK_SearchView_Search_TT",
+      "Text": "在范围内搜索文件。"
+    },
+    {
+      "Key": "HAVOK_SearchView_Count",
+      "Text": "{0} 结果"
+    },
+    {
+      "Key": "HAVOK_SearchView_Unused",
+      "Text": "未使用"
+    },
+    {
+      "Key": "HAVOK_SearchView_Result_Event",
+      "Text": "事件 {0}（{1}）  {2}  [{3} 次使用]"
+    },
+    {
+      "Key": "HAVOK_SearchView_Result_Variable",
+      "Text": "变量 {0} ({1}, {2}) [{3} 个绑定]"
+    },
+    {
+      "Key": "HAVOK_SearchView_Result_Clip",
+      "Text": "剪辑 {0} ({1})"
+    },
+    {
+      "Key": "HAVOK_SearchView_Result_Selector",
+      "Text": "选择器 {0} [动画 {1}] 在 {2} 中"
+    },
+    {
+      "Key": "HAVOK_SearchView_Result_State",
+      "Text": "{0} › {1} [ID {2}]"
+    },
+    {
+      "Key": "HAVOK_SearchView_Result_Name",
+      "Text": "{0} {1}"
+    },
+    {
+      "Key": "HAVOK_Save_Problems",
+      "Text": "已保存 {0}，存在 {1} 个问题。请查看行为编辑器中的问题工具。"
+    },
+    {
+      "Key": "HAVOK_Tool_Scope_Header",
+      "Text": "范围"
+    },
+    {
+      "Key": "HAVOK_Tool_Scope_Header_TT",
+      "Text": "该工具适用于哪些行为文件。"
+    },
+    {
+      "Key": "HAVOK_Tool_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "HAVOK_Tool_Actions_Header_TT",
+      "Text": "在范围内对文件运行该工具。"
+    },
+    {
+      "Key": "HAVOK_Tool_Results_Header",
+      "Text": "结果"
+    },
+    {
+      "Key": "HAVOK_SearchTool_Header",
+      "Text": "搜索"
+    },
+    {
+      "Key": "HAVOK_SearchTool_Hint",
+      "Text": "在行为文件中查找事件、变量、动画、状态或任何命名对象。"
+    },
+    {
+      "Key": "HAVOK_SearchTool_Search_Header",
+      "Text": "搜索"
+    },
+    {
+      "Key": "HAVOK_SearchTool_Search_Header_TT",
+      "Text": "需要搜索的内容，以及匹配的文本。"
+    },
+    {
+      "Key": "HAVOK_SearchTool_Results_Header_TT",
+      "Text": "搜索结果。点击一个结果即可查看。如果结果在另一个文件中，会先打开该文件。"
+    },
+    {
+      "Key": "HAVOK_SearchTool_Not_Run",
+      "Text": "输入名称并单击“搜索”。"
+    },
+    {
+      "Key": "HAVOK_ProblemsTool_Header",
+      "Text": "问题"
+    },
+    {
+      "Key": "HAVOK_ProblemsTool_Hint",
+      "Text": "检查行为文件，查找导致游戏崩溃或无声失败的错误：指向空值的索引、不匹配的列表、重复的状态ID、裁剪动画ID以及绑定路径。"
+    },
+    {
+      "Key": "HAVOK_ProblemsTool_Results_Header_TT",
+      "Text": "发现的问题。点击一个以显示其对象。如果另一个文件中有问题，将先打开该文件。"
+    },
+    {
+      "Key": "HAVOK_NewAction_Template_Header",
+      "Text": "模板"
+    },
+    {
+      "Key": "HAVOK_NewAction_Template_Header_TT",
+      "Text": "复制新状态所需的来源：其选择器、片段、外出过渡以及通配符过渡。"
+    },
+    {
+      "Key": "HAVOK_NewAction_Template_State",
+      "Text": "状态：{0} [ID {1}]"
+    },
+    {
+      "Key": "HAVOK_NewAction_Template_Machine",
+      "Text": "状态机：{0}"
+    },
+    {
+      "Key": "HAVOK_NewAction_Template_Selector",
+      "Text": "选择器：{0} [anim {1}]"
+    },
+    {
+      "Key": "HAVOK_NewAction_New_Header",
+      "Text": "新动作"
+    },
+    {
+      "Key": "HAVOK_NewAction_New_Header_TT",
+      "Text": "新状态的名称、其选择器的名称以及其剪辑播放的动画ID。"
+    },
+    {
+      "Key": "HAVOK_NewAction_State_Name_Hint",
+      "Text": "状态名称"
+    },
+    {
+      "Key": "HAVOK_NewAction_State_Name_TT",
+      "Text": "新状态的名称。它将获得状态 ID {0}，即下一个可用 ID。"
+    },
+    {
+      "Key": "HAVOK_NewAction_Selector_Name_Hint",
+      "Text": "选择器名称"
+    },
+    {
+      "Key": "HAVOK_NewAction_Selector_Name_TT",
+      "Text": "新状态动画选择器的名称（CustomManualSelectorGenerator）。"
+    },
+    {
+      "Key": "HAVOK_NewAction_Anim_Id_TT",
+      "Text": "动画ID（m_animId）。复制的片段播放m_animId后跟这个ID，以保持每个片段的类别。"
+    },
+    {
+      "Key": "HAVOK_NewAction_Same_Anim_Id",
+      "Text": "这是模板的动画 ID，因此新状态将播放相同的动画。"
+    },
+    {
+      "Key": "HAVOK_NewAction_Anim_Id_Used",
+      "Text": "此文件中有{0}个其他选择器已使用此动画ID。"
+    },
+    {
+      "Key": "HAVOK_NewAction_Transition_Header",
+      "Text": "过渡"
+    },
+    {
+      "Key": "HAVOK_NewAction_Transition_Header_TT",
+      "Text": "如何进入新状态。"
+    },
+    {
+      "Key": "HAVOK_NewAction_Add_Wildcard",
+      "Text": "在事件上添加来自任意状态的转换"
+    },
+    {
+      "Key": "HAVOK_NewAction_Add_Wildcard_TT",
+      "Text": "在以下事件中，以通配符形式过渡到新状态，该过渡方式是从模板状态中复制的（包括其标志、效果和间隔）。"
+    },
+    {
+      "Key": "HAVOK_NewAction_Event_Header",
+      "Text": "事件"
+    },
+    {
+      "Key": "HAVOK_NewAction_Event_Header_TT",
+      "Text": "引发该动作的事件。"
+    },
+    {
+      "Key": "HAVOK_NewAction_Event_New",
+      "Text": "新事件"
+    },
+    {
+      "Key": "HAVOK_NewAction_Event_Existing",
+      "Text": "现有事件"
+    },
+    {
+      "Key": "HAVOK_NewAction_Event_Script_Note",
+      "Text": "通过名称触发脚本（HKS）。手动将其添加到角色的脚本中。"
+    },
+    {
+      "Key": "HAVOK_NewAction_Created",
+      "Text": "新动作：该动作在事件{0}时开始。将其添加到角色的脚本中（HKS）以使用它。"
+    },
+    {
+      "Key": "HAVOK_NewAction_Error_No_State_Selected",
+      "Text": "这个选择器不被状态持有。"
+    },
+    {
+      "Key": "HAVOK_NewAction_Menu",
+      "Text": "新建动作..."
+    },
+    {
+      "Key": "HAVOK_NewAction_Menu_TT",
+      "Text": "添加从此状态复制的动作：一个新的状态，播放新的动画，包含事件和进入该状态的过渡，作为一个撤销步骤。"
+    },
+    {
+      "Key": "HAVOK_NewAction_Title",
+      "Text": "新动作"
+    },
+    {
+      "Key": "HAVOK_NewAction_Error_Not_Selector",
+      "Text": "该状态扮演一个{0}角色，而不是动画选择器。"
+    },
+    {
+      "Key": "HAVOK_Changes_Header",
+      "Text": "更改"
+    },
+    {
+      "Key": "HAVOK_Changes_Hint",
+      "Text": "与游戏副本相比，打开的行为文件添加了什么、删除了什么或改变了什么，会随着你的编辑而更新。列表会显示相同的条目。你可以恢复已更改的值。"
+    },
+    {
+      "Key": "HAVOK_Changes_Reading_Game",
+      "Text": "阅读游戏的副本……"
+    },
+    {
+      "Key": "HAVOK_Changes_Updating",
+      "Text": "正在根据最新编辑进行更新..."
+    },
+    {
+      "Key": "HAVOK_Changes_Progress",
+      "Text": "{0} {1} ({2} 秒)"
+    },
+    {
+      "Key": "HAVOK_Changes_Progress_TT",
+      "Text": "读取游戏的副本文件以与这个文件进行比较（步骤 {0} 来自 {1}）。完成后会出现原始颜色。"
+    },
+    {
+      "Key": "HAVOK_Changes_Stage_ReadBinder",
+      "Text": "阅读游戏的设定"
+    },
+    {
+      "Key": "HAVOK_Changes_Stage_Decompress",
+      "Text": "正在解压"
+    },
+    {
+      "Key": "HAVOK_Changes_Stage_Parse",
+      "Text": "阅读游戏的"
+    },
+    {
+      "Key": "HAVOK_Changes_Stage_Index",
+      "Text": "对游戏进行索引"
+    },
+    {
+      "Key": "HAVOK_Changes_Stage_Compare",
+      "Text": "比较"
+    },
+    {
+      "Key": "HAVOK_Changes_Unavailable",
+      "Text": "无法读取此文件的游戏副本，因此无法列出其更改。"
+    },
+    {
+      "Key": "HAVOK_Changes_Not_In_Game",
+      "Text": "游戏中没有此文件的副本，所以全部都是新的。"
+    },
+    {
+      "Key": "HAVOK_Changes_Read_Failed",
+      "Text": "无法读取游戏的{0}副本。"
+    },
+    {
+      "Key": "HAVOK_Changes_Results_Header_TT",
+      "Text": "每个添加、移除或更改的事件、变量或对象。展开一个以查看其更改的字段。"
+    },
+    {
+      "Key": "HAVOK_Changes_None_Found",
+      "Text": "无更改：文件与游戏副本一致。"
+    },
+    {
+      "Key": "HAVOK_Changes_Summary",
+      "Text": "添加了 {0}，移除了 {1}，更改了 {2}"
+    },
+    {
+      "Key": "HAVOK_Changes_Filter_All",
+      "Text": "一切事物"
+    },
+    {
+      "Key": "HAVOK_Changes_Filter_Events",
+      "Text": "事件"
+    },
+    {
+      "Key": "HAVOK_Changes_Filter_Variables",
+      "Text": "变量"
+    },
+    {
+      "Key": "HAVOK_Changes_Filter_Objects",
+      "Text": "对象"
+    },
+    {
+      "Key": "HAVOK_Changes_Filter_Hint",
+      "Text": "按名称或类型筛选"
+    },
+    {
+      "Key": "HAVOK_Changes_Status_Added",
+      "Text": "[已添加]"
+    },
+    {
+      "Key": "HAVOK_Changes_Status_Removed",
+      "Text": "[已移除]"
+    },
+    {
+      "Key": "HAVOK_Changes_Status_Modified",
+      "Text": "[已更改]"
+    },
+    {
+      "Key": "HAVOK_Changes_Field_Count",
+      "Text": "{0} 字段"
+    },
+    {
+      "Key": "HAVOK_Changes_Row_TT",
+      "Text": "单击以显示。展开可查看已更改的字段。"
+    },
+    {
+      "Key": "HAVOK_Changes_Removed_TT",
+      "Text": "仅在游戏的副本中，因此此文件中没有内容显示。"
+    },
+    {
+      "Key": "HAVOK_Changes_Revert_Values",
+      "Text": "撤销值"
+    },
+    {
+      "Key": "HAVOK_Changes_Revert_Values_TT",
+      "Text": "将此条目中每个更改的值字段恢复为游戏的值，就像撤销一次操作一样。结构上的更改保持不变。"
+    },
+    {
+      "Key": "HAVOK_Changes_Revert",
+      "Text": "还原"
+    },
+    {
+      "Key": "HAVOK_Changes_Revert_TT",
+      "Text": "将此字段恢复为游戏的值。你可以撤销此操作。事件或变量字段会恢复到相同的名称。"
+    },
+    {
+      "Key": "HAVOK_Changes_Revert_Missing_TT",
+      "Text": "游戏中该字段的名称不再存在于此文件中，因此无法恢复该字段。"
+    },
+    {
+      "Key": "HAVOK_Changes_Structural",
+      "Text": "结构"
+    },
+    {
+      "Key": "HAVOK_Changes_Structural_TT",
+      "Text": "不同的引用或列表长度。这些项目会列出，但不会还原。"
+    },
+    {
+      "Key": "HAVOK_Changes_Entries",
+      "Text": "{0} 条记录"
+    },
+    {
+      "Key": "HAVOK_Changes_None",
+      "Text": "无"
+    },
+    {
+      "Key": "HAVOK_Script_Decompile_Failed",
+      "Text": "该脚本无法反编译。"
+    },
+    {
+      "Key": "HAVOK_Script_Read_Failed",
+      "Text": "无法读取动作脚本 {0}。"
+    },
+    {
+      "Key": "HAVOK_Script_None",
+      "Text": "此行为文件没有对应的动作脚本（没有以它或它的字符命名的脚本）。"
+    },
+    {
+      "Key": "HAVOK_Script_Loading",
+      "Text": "正在读取 {0}..."
+    },
+    {
+      "Key": "HAVOK_Script_Failed",
+      "Text": "{0} 无法读取：{1}"
+    },
+    {
+      "Key": "HAVOK_Script_Back_TT",
+      "Text": "返回上次跳转的来源位置。"
+    },
+    {
+      "Key": "HAVOK_Script_Pick_TT",
+      "Text": "与此行为文件相关的动作脚本：以其名称命名的那个，以及角色自身的脚本。"
+    },
+    {
+      "Key": "HAVOK_Script_From_Project",
+      "Text": "项目副本"
+    },
+    {
+      "Key": "HAVOK_Script_From_Game",
+      "Text": "游戏副本"
+    },
+    {
+      "Key": "HAVOK_Script_Decompiled",
+      "Text": "已反编译"
+    },
+    {
+      "Key": "HAVOK_Script_Decompiled_Annotated",
+      "Text": "反编译后，添加了注释"
+    },
+    {
+      "Key": "HAVOK_Script_Annotate",
+      "Text": "注释"
+    },
+    {
+      "Key": "HAVOK_Script_Annotate_TT",
+      "Text": "显示传递给env和act的编号，按名称显示（env(GetSpEffectID, 100）而不是env(1116, 100），就像社区中注释的脚本那样。这些名称列在脚本的顶部。没有已知名称的编号显示为未知，后面跟着编号。"
+    },
+    {
+      "Key": "HAVOK_Script_Annotations_Failed",
+      "Text": "无法读取脚本注释 {0}。"
+    },
+    {
+      "Key": "HAVOK_Script_Check",
+      "Text": "检查"
+    },
+    {
+      "Key": "HAVOK_Script_Checking",
+      "Text": "正在检查..."
+    },
+    {
+      "Key": "HAVOK_Script_Check_TT",
+      "Text": "加载并运行此脚本，就像游戏启动时一样，以查看它是否仍然有效：它会检查脚本编写中的错误，设置时出现的错误，函数被其他内容替换的情况，以及缺失的env或act数字。角色的其他脚本会像在游戏中一样先被加载。"
+    },
+    {
+      "Key": "HAVOK_Script_Checking_Name",
+      "Text": "正在检查 {0}..."
+    },
+    {
+      "Key": "HAVOK_Script_Check_Passed",
+      "Text": "检查通过：脚本已加载并设置了 {0} 个函数和 {1} 个 env/act 名称（{2} 秒）。"
+    },
+    {
+      "Key": "HAVOK_Script_Check_Failed",
+      "Text": "检查失败：{0}个错误，{1}个警告。游戏无法加载此脚本，因为它不存在。"
+    },
+    {
+      "Key": "HAVOK_Script_Check_Limits_TT",
+      "Text": "检查运行脚本中游戏加载时执行的部分。函数的内部操作仅在游戏中每一帧进行，使用游戏自身的数值，因此函数中的错误仍然只会在游戏中显示。"
+    },
+    {
+      "Key": "HAVOK_Script_Check_Close",
+      "Text": "关闭"
+    },
+    {
+      "Key": "HAVOK_Script_Check_At_Line",
+      "Text": "行 {0}：{1}"
+    },
+    {
+      "Key": "HAVOK_Script_Check_Internal",
+      "Text": "检查本身失败：{0}"
+    },
+    {
+      "Key": "HAVOK_Script_Check_Syntax",
+      "Text": "这里的脚本编写不正确：{0}"
+    },
+    {
+      "Key": "HAVOK_Script_Check_Runtime",
+      "Text": "脚本在加载时出错：{0}"
+    },
+    {
+      "Key": "HAVOK_Script_Check_Endless",
+      "Text": "脚本从未完成加载（似乎永远循环）。"
+    },
+    {
+      "Key": "HAVOK_Script_Check_Overwritten",
+      "Text": "{0} 是一个函数，但随后被 {1} 替换。在游戏中，任何对 {0} 的调用都会失败。"
+    },
+    {
+      "Key": "HAVOK_Script_Check_Undefined_ID",
+      "Text": "{0}({1}, ...) 使用了 {1}，而该内容未定义，因此游戏无法获得数字。"
+    },
+    {
+      "Key": "HAVOK_Script_Check_Not_Number_ID",
+      "Text": "{0}({1}, ...) 使用了 {1}，这是一个 {2}，而不是一个数字。"
+    },
+    {
+      "Key": "HAVOK_Script_Check_Game_Names",
+      "Text": "脚本使用了脚本未定义的名称，因此这些名称被认为是来自游戏的：{0}"
+    },
+    {
+      "Key": "HAVOK_Script_Check_Companion_Failed",
+      "Text": "以下随此脚本一同加载的脚本自身存在错误，因此它们定义的名称可能缺失：{0}"
+    },
+    {
+      "Key": "HAVOK_Script_Source_TT",
+      "Text": "脚本读取的位置：项目的副本或游戏的副本。编译后的脚本会显示反编译后的形式，行号指的是此文本。"
+    },
+    {
+      "Key": "HAVOK_Script_Reload",
+      "Text": "重新加载"
+    },
+    {
+      "Key": "HAVOK_Script_Reload_TT",
+      "Text": "在Smithbox外部修改后，再次阅读脚本。未保存的编辑脚本将保持原样。"
+    },
+    {
+      "Key": "HAVOK_Script_Edit",
+      "Text": "编辑"
+    },
+    {
+      "Key": "HAVOK_Script_Read",
+      "Text": "完成"
+    },
+    {
+      "Key": "HAVOK_Script_Edit_TT",
+      "Text": "编辑脚本文本。您的更改在您退出编辑器或按 Escape 键时会被应用，在编辑器中保存时会被写入项目。在编辑器中，Ctrl+Z 会逐字撤销您输入的内容，Ctrl+F 用于查找和替换。编译后的脚本会被保存为文本格式，游戏也会加载该文本。"
+    },
+    {
+      "Key": "HAVOK_Script_Unsaved",
+      "Text": "未保存"
+    },
+    {
+      "Key": "HAVOK_Script_Unsaved_TT",
+      "Text": "脚本已编辑完成。将其保存在编辑器中以便写入项目。"
+    },
+    {
+      "Key": "HAVOK_Script_Revert",
+      "Text": "还原"
+    },
+    {
+      "Key": "HAVOK_Script_Revert_TT",
+      "Text": "放弃对此脚本尚未保存的编辑。"
+    },
+    {
+      "Key": "HAVOK_Script_Saved",
+      "Text": "已保存动作脚本 {0}。"
+    },
+    {
+      "Key": "HAVOK_Script_Save_Failed",
+      "Text": "无法保存动作脚本 {0}。"
+    },
+    {
+      "Key": "HAVOK_Script_Save_Refused",
+      "Text": "未保存动作脚本 {0}：{1}"
+    },
+    {
+      "Key": "HAVOK_Script_Save_Incomplete",
+      "Text": "反编译器无法完整恢复 {0}，因此保存会丢失代码。修复缺失部分后，请从文本中删除反编译器的警告。"
+    },
+    {
+      "Key": "HAVOK_Script_Save_Unencodable",
+      "Text": "在行{1}、列{2}（{3}）处，{0}包含游戏无法识别的字符。"
+    },
+    {
+      "Key": "HAVOK_Script_Functions",
+      "Text": "功能({0})"
+    },
+    {
+      "Key": "HAVOK_Script_Functions_TT",
+      "Text": "跳转到函数的定义。"
+    },
+    {
+      "Key": "HAVOK_Script_Find_Hint",
+      "Text": "在脚本中查找"
+    },
+    {
+      "Key": "HAVOK_Script_Find_Count",
+      "Text": "{0} / {1}"
+    },
+    {
+      "Key": "HAVOK_EventView_Filter_NamedByScript",
+      "Text": "由脚本命名"
+    },
+    {
+      "Key": "HAVOK_EventView_Filter_NamedByScript_TT",
+      "Text": "由该文件的行为脚本命名的事件，例如在ExecEvent(\"W_...\")中。"
+    },
+    {
+      "Key": "HAVOK_EventView_Filter_NotNamedByScript",
+      "Text": "未由脚本命名"
+    },
+    {
+      "Key": "HAVOK_EventView_Filter_NotNamedByScript_TT",
+      "Text": "没有配对动作脚本名称的事件。游戏本身会触发许多此类事件（W_Damage、W_Death、W_Fall等），因此这并不意味着它们未被使用。"
+    },
+    {
+      "Key": "HAVOK_EventView_Script_Tag",
+      "Text": "[脚本]"
+    },
+    {
+      "Key": "HAVOK_EventView_Scripts_Loading",
+      "Text": "阅读动作脚本：{0}..."
+    },
+    {
+      "Key": "HAVOK_EventView_Scripts_Missing",
+      "Text": "脚本命名了此文件中没有的 {0} 个事件（悬停查看列表）"
+    },
+    {
+      "Key": "HAVOK_EventView_Scripts_Missing_TT",
+      "Text": "在配对动作脚本中出现的W_名称，但在此文件中没有事件。游戏自身的文件中有一些（占位符、剪辑内容以及共享的敌人脚本，这些脚本只使用某些字符来命名事件）。在重命名或删除后，新的名称会显示在这里。"
+    },
+    {
+      "Key": "HAVOK_EventView_Script_Mentions",
+      "Text": "在脚本中命名：{0}行"
+    },
+    {
+      "Key": "HAVOK_EventView_Script_Mentions_TT",
+      "Text": "成对动作脚本（{0}）中每一处命名此事件的行。单击其中一行可在“脚本”窗口中显示。"
+    },
+    {
+      "Key": "HAVOK_EventView_Script_Not_Named",
+      "Text": "没有配对动作脚本命名此事件。游戏仍可能自行触发它。"
+    },
+    {
+      "Key": "HAVOK_EventView_Script_Column_Line",
+      "Text": "行"
+    },
+    {
+      "Key": "HAVOK_EventView_Script_Column_Function",
+      "Text": "函数"
+    },
+    {
+      "Key": "HAVOK_EventView_Script_Column_Text",
+      "Text": "文本"
+    },
+    {
+      "Key": "HAVOK_EventView_Script_Mention_TT",
+      "Text": "在脚本窗口中显示这一行。"
+    },
+    {
+      "Key": "HAVOK_EventView_Rename_Script_TT",
+      "Text": "{0} 命名此事件。重命名后，请手动更新它们（脚本窗口为只读）。在《黑暗之魂 III》中，binder 的其他行为文件也会按名称匹配事件。"
+    },
+    {
+      "Key": "HAVOK_BehaviorActions_Delete_Event_Script",
+      "Text": "{0}在{1}行中提到了它。请更新脚本，否则当此文件不再包含相关内容时将会触发事件。"
+    },
+    {
+      "Key": "HAVOK_ScriptRow_Label",
+      "Text": "脚本函数"
+    },
+    {
+      "Key": "HAVOK_ScriptRow_Found",
+      "Text": "{0}:{1}"
+    },
+    {
+      "Key": "HAVOK_ScriptRow_Found_TT",
+      "Text": "{0} 的定义位置。单击可在脚本窗口中显示。"
+    },
+    {
+      "Key": "HAVOK_ScriptRow_Not_Found",
+      "Text": "在 {0} 中未定义"
+    },
+    {
+      "Key": "HAVOK_ScriptRow_Not_Found_TT",
+      "Text": "没有配对的动作脚本定义{0}。游戏的一些自身回调也没有被定义，所以这可能无害。"
+    },
+    {
+      "Key": "HAVOK_CrossPaste_Title",
+      "Text": "从另一个文件粘贴"
+    },
+    {
+      "Key": "HAVOK_CrossPaste_Source",
+      "Text": "来自 {0}：{1}"
+    },
+    {
+      "Key": "HAVOK_CrossPaste_Target",
+      "Text": "进入此文件，位置：{0}"
+    },
+    {
+      "Key": "HAVOK_CrossPaste_Error_Version",
+      "Text": "该副本来自{0}个文件，此文件为{1}。对象只能粘贴到相同Havok版本的文件中。"
+    },
+    {
+      "Key": "HAVOK_CrossPaste_Events_Header",
+      "Text": "此文件缺失事件({0})"
+    },
+    {
+      "Key": "HAVOK_CrossPaste_Events_Header_TT",
+      "Text": "粘贴的对象所使用、但此文件中没有同名事件的事件。勾选的事件会被添加；命名单未勾选事件的字段将设为 None。"
+    },
+    {
+      "Key": "HAVOK_CrossPaste_Variables_Header",
+      "Text": "此文件缺失变量({0})"
+    },
+    {
+      "Key": "HAVOK_CrossPaste_Variables_Header_TT",
+      "Text": "该文件未包含的已粘贴对象所使用的变量。勾选的变量会添加源代码的类型、范围和初始值；未勾选的变量绑定将被移除。"
+    },
+    {
+      "Key": "HAVOK_CrossPaste_None_Missing",
+      "Text": "没有。这个文件里全有。"
+    },
+    {
+      "Key": "HAVOK_CrossPaste_Notes_Header",
+      "Text": "另外"
+    },
+    {
+      "Key": "HAVOK_CrossPaste_Notes_Header_TT",
+      "Text": "这个粘贴物还做了什么来将对象放入这个文件中。"
+    },
+    {
+      "Key": "HAVOK_CrossPaste_Character_Properties",
+      "Text": "此文件中缺少的{0}个字符属性无法添加，因此与它们的绑定将被删除（悬停查看列表）。"
+    },
+    {
+      "Key": "HAVOK_CrossPaste_Animations",
+      "Text": "此文件的动画片段尚未播放：{0}（每个都有动画名称条目，该文件包含这些动画）"
+    },
+    {
+      "Key": "HAVOK_CrossPaste_Effects",
+      "Text": "按名称从此文件复用的转换效果：{0}（其余效果会被复制）"
+    },
+    {
+      "Key": "HAVOK_CrossPaste_Unticked_Note",
+      "Text": "事件和变量按名称匹配。整个粘贴操作只执行一步撤销。"
+    },
+    {
+      "Key": "HAVOK_CrossPaste_All",
+      "Text": "全部"
+    },
+    {
+      "Key": "HAVOK_CrossPaste_None",
+      "Text": "无"
+    },
+    {
+      "Key": "HAVOK_CrossPaste_Nothing",
+      "Text": "此处无法粘贴内容。"
+    },
+    {
+      "Key": "HAVOK_CrossPaste_Done",
+      "Text": "从另一个文件粘贴了 {0} 个对象，并添加了 {1} 个事件和 {2} 个变量。"
+    },
+    {
+      "Key": "HAVOK_GraphView_Highlight_Hint",
+      "Text": "高亮事件"
+    },
+    {
+      "Key": "HAVOK_GraphView_Highlight_TT",
+      "Text": "将名称包含此文本的事件及其导致的状态进行着色。这些事件的通用转换来自任意状态节点。"
+    },
+    {
+      "Key": "HAVOK_GraphView_Find_Hint",
+      "Text": "查找状态"
+    },
+    {
+      "Key": "HAVOK_GraphView_Find_TT",
+      "Text": "将图表居中显示在第一个名称包含此文本的状态上，并选择它。"
+    },
+    {
+      "Key": "HAVOK_GraphView_Find_Next_TT",
+      "Text": "下一个匹配的状态。"
+    },
+    {
+      "Key": "HAVOK_GraphView_Any_State",
+      "Text": "任意状态"
+    },
+    {
+      "Key": "HAVOK_GraphView_Any_Count",
+      "Text": "{0} 个通配符"
+    },
+    {
+      "Key": "HAVOK_BehaviorView_Tab_Modifiers",
+      "Text": "修改器"
+    },
+    {
+      "Key": "HAVOK_BehaviorCategory_Modifiers_TT",
+      "Text": "行为中的每个修改器（注视、脚部和手部 IK、关键帧骨骼、jiggler……以及修改器列表），及其持有者。可在此处启用、复制、删除和添加修改器。"
+    },
+    {
+      "Key": "HAVOK_Modifiers_All_Types",
+      "Text": "所有类型({0})"
+    },
+    {
+      "Key": "HAVOK_Modifiers_Type_Filter_TT",
+      "Text": "显示一种类型的修饰符。"
+    },
+    {
+      "Key": "HAVOK_Modifiers_None",
+      "Text": "此文件没有修改项。"
+    },
+    {
+      "Key": "HAVOK_Modifiers_Disabled_Tag",
+      "Text": "（已禁用）"
+    },
+    {
+      "Key": "HAVOK_Modifiers_Held_By",
+      "Text": "由 {0} 持有，位于 {1}"
+    },
+    {
+      "Key": "HAVOK_Modifiers_Enable",
+      "Text": "启用"
+    },
+    {
+      "Key": "HAVOK_Modifiers_Disable",
+      "Text": "禁用"
+    },
+    {
+      "Key": "HAVOK_Modifiers_Enable_TT",
+      "Text": "切换 m_enable。已禁用的修改器不会运行。此操作可撤消。"
+    },
+    {
+      "Key": "HAVOK_Modifiers_Duplicate",
+      "Text": "重复修饰符"
+    },
+    {
+      "Key": "HAVOK_Modifiers_Duplicate_TT",
+      "Text": "在其修改器列表中添加一个具有唯一名称的副本，位于其之后。你可以撤销此操作。"
+    },
+    {
+      "Key": "HAVOK_Modifiers_Delete",
+      "Text": "删除修饰符"
+    },
+    {
+      "Key": "HAVOK_Modifiers_Delete_TT",
+      "Text": "将其从所属修改器列表中移除。此操作可撤消。"
+    },
+    {
+      "Key": "HAVOK_Modifiers_Add",
+      "Text": "添加修饰符"
+    },
+    {
+      "Key": "HAVOK_Modifiers_Add_TT",
+      "Text": "在列表末尾添加一份{0}：这种类型的修改器，由游戏设置时创建，随时可以调整。"
+    },
+    {
+      "Key": "HAVOK_Modifiers_Show_In_Outline",
+      "Text": "以大纲形式显示"
+    },
+    {
+      "Key": "HAVOK_Modifiers_Error_Not_In_List",
+      "Text": "只有修改器列表中的修改器才能复制或删除。"
+    },
+    {
+      "Key": "HAVOK_Modifiers_Error_Generator_Holds",
+      "Text": "{0}直接使用这个修改器，因此删除它会导致生成器缺少一个。改为更改生成器的m_modifier。"
+    },
+    {
+      "Key": "HAVOK_OutlineView_Show_Modifiers",
+      "Text": "修改器"
+    },
+    {
+      "Key": "HAVOK_OutlineView_Show_Modifiers_TT",
+      "Text": "在它下方显示每个修改器生成器的修改器（修改器列表的条目在列表下方）。"
+    },
+    {
+      "Key": "HAVOK_Bookmarks_Header",
+      "Text": "书签"
+    },
+    {
+      "Key": "HAVOK_Bookmarks_Hint",
+      "Text": "在任何行为文件中你标记的状态、生成器、剪辑和修饰符（右键单击→标记）。标记会随项目保存，而不是保存在文件中。"
+    },
+    {
+      "Key": "HAVOK_Bookmarks_List_Header",
+      "Text": "书签({0})"
+    },
+    {
+      "Key": "HAVOK_Bookmarks_List_Header_TT",
+      "Text": "按文件分组，当前显示的文件排在最前。单击即可显示。其他文件中的书签会先打开该文件。"
+    },
+    {
+      "Key": "HAVOK_Bookmarks_None",
+      "Text": "尚未添加书签。右键点击状态、选择器、片段、状态机或修改器，然后选择书签。"
+    },
+    {
+      "Key": "HAVOK_Bookmarks_Remove_TT",
+      "Text": "移除此书签。"
+    },
+    {
+      "Key": "HAVOK_Bookmarks_Jump_TT",
+      "Text": "显示此 {0}。书签根据类型和名称找到其对象，因此对象改名后可能无法找到。"
+    },
+    {
+      "Key": "HAVOK_Bookmarks_Add",
+      "Text": "添加书签"
+    },
+    {
+      "Key": "HAVOK_Bookmarks_Remove",
+      "Text": "移除书签"
+    },
+    {
+      "Key": "HAVOK_Bookmarks_Add_TT",
+      "Text": "将此对象添加到书签工具中，以便从任何文件返回到它。与项目一起保留。"
+    },
+    {
+      "Key": "HAVOK_Bookmarks_Load_Failed",
+      "Text": "无法从{0}读取行为书签。"
+    },
+    {
+      "Key": "HAVOK_Bookmarks_Save_Failed",
+      "Text": "无法将行为书签保存到 {0}。"
+    },
+    {
+      "Key": "HAVOK_Hint_Categories_Used",
+      "Text": "此选择器播放的类别：{0}：{1}"
+    },
+    {
+      "Key": "HAVOK_Hint_Categories_Used_TT",
+      "Text": "选择器的剪辑类别（aCCC）。在游戏的文件中，一个选择器每个类别有一个剪辑，因此请选择一个未列出的类别。"
+    },
+    {
+      "Key": "HAVOK_Hint_Category_Taken",
+      "Text": "类别 {0} 已被占用：{1} 已经使用了它"
+    },
+    {
+      "Key": "HAVOK_Hint_Use",
+      "Text": "使用 {0}"
+    },
+    {
+      "Key": "HAVOK_Hint_Use_Category_TT",
+      "Text": "在选择器的最高优先级之后使用类别，就像“Duplicate”那样。"
+    },
+    {
+      "Key": "HAVOK_Hint_State_IDs",
+      "Text": "该机器有{0}种状态，ID最多为{1}"
+    },
+    {
+      "Key": "HAVOK_Hint_State_IDs_TT",
+      "Text": "在机器的最高ID之后出现的新状态，因此它永远不会与正在使用的状态冲突（游戏的ID并不总是按顺序排列或没有间隔）。"
+    },
+    {
+      "Key": "HAVOK_Merge_Header",
+      "Text": "合并"
+    },
+    {
+      "Key": "HAVOK_Merge_Hint",
+      "Text": "将另一个版本的行为文件（来自另一个模组）合并到项目中。仅其他文件所做的更改会被应用；两个文件不同修改的字段需要你解决冲突。它会合并事件、变量、值以及另一个文件添加到列表中的条目（状态、剪辑、修饰符、过渡、绑定等），以及其下方的对象、更改的引用以及另一个文件删除的内容。"
+    },
+    {
+      "Key": "HAVOK_Merge_Source_Header",
+      "Text": "他们的文件"
+    },
+    {
+      "Key": "HAVOK_Merge_Source_Header_TT",
+      "Text": "要合并的版本：一个未压缩的.hkx文件，或者一个包含行为文件的.behbnd.dcx文件。"
+    },
+    {
+      "Key": "HAVOK_Merge_Base_Header",
+      "Text": "基础"
+    },
+    {
+      "Key": "HAVOK_Merge_Base_Header_TT",
+      "Text": "两个文件共同的起始版本。每个文件的更改即其与基准版本的差异。"
+    },
+    {
+      "Key": "HAVOK_Merge_Base_Game",
+      "Text": "游戏的副本"
+    },
+    {
+      "Key": "HAVOK_Merge_Base_Game_TT",
+      "Text": "使用游戏自带的该文件副本作为基础。"
+    },
+    {
+      "Key": "HAVOK_Merge_Base_File",
+      "Text": "一个文件"
+    },
+    {
+      "Key": "HAVOK_Merge_Base_File_TT",
+      "Text": "使用所选文件作为基准，例如两个版本共同来源的模组发布版本。这样会排除它们共有的更改。"
+    },
+    {
+      "Key": "HAVOK_Merge_Base_Not_In_Game",
+      "Text": "游戏中没有此文件的副本。请选择基础文件。"
+    },
+    {
+      "Key": "HAVOK_Merge_Pick",
+      "Text": "选择文件..."
+    },
+    {
+      "Key": "HAVOK_Merge_Pick_TT",
+      "Text": "选择一个独立的 .hkx 或 behbnd 文件。会记住上次使用的文件夹。"
+    },
+    {
+      "Key": "HAVOK_Merge_No_File",
+      "Text": "未选择文件"
+    },
+    {
+      "Key": "HAVOK_Merge_Reading_File",
+      "Text": "读取文件中..."
+    },
+    {
+      "Key": "HAVOK_Merge_No_Behaviors",
+      "Text": "该文件没有行为文件。"
+    },
+    {
+      "Key": "HAVOK_Merge_Entry_TT",
+      "Text": "文件夹内的行为文件。首先选择文件名为“open”的那个。"
+    },
+    {
+      "Key": "HAVOK_Merge_Save_First",
+      "Text": "请先保存文件。合并将比较已保存的文件。"
+    },
+    {
+      "Key": "HAVOK_Merge_Analyze",
+      "Text": "分析"
+    },
+    {
+      "Key": "HAVOK_Merge_Analyze_TT",
+      "Text": "在后台读取基础文件、保存的文件和其他文件，然后确定要合并的内容。直到你点击应用之前，一切都不会改变。"
+    },
+    {
+      "Key": "HAVOK_Merge_Analyzing",
+      "Text": "正在分析……"
+    },
+    {
+      "Key": "HAVOK_Merge_Results_Header_TT",
+      "Text": "合并将执行的操作。除非由策略决定，否则每个冲突都需要选择一方（针对对象或逐字段选择）。"
+    },
+    {
+      "Key": "HAVOK_Merge_Stale",
+      "Text": "该文件在“分析”之后被编辑。再次“分析”。"
+    },
+    {
+      "Key": "HAVOK_Merge_Summary",
+      "Text": "从另一个文件中添加{0}事件、{1}变量和{2}字段；{4}对象中存在{3}冲突；{5}注释"
+    },
+    {
+      "Key": "HAVOK_Merge_Strategy_Ask",
+      "Text": "询问每个冲突"
+    },
+    {
+      "Key": "HAVOK_Merge_Strategy_PreferOurs",
+      "Text": "优先采用我方"
+    },
+    {
+      "Key": "HAVOK_Merge_Strategy_PreferTheirs",
+      "Text": "更喜欢他们的"
+    },
+    {
+      "Key": "HAVOK_Merge_Strategy_TT",
+      "Text": "当没有选择时，侧面冲突发生。在物体或场上选择了一个侧面时，总是会获胜。"
+    },
+    {
+      "Key": "HAVOK_Merge_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "HAVOK_Merge_Apply_TT",
+      "Text": "将合并操作应用于打开的文件，作为一个撤销步骤。使用“更改”和“问题”工具进行复查，然后保存。"
+    },
+    {
+      "Key": "HAVOK_Merge_Apply_Unresolved_TT",
+      "Text": "部分冲突尚未选择一方。请选择一方，或选择一种策略。"
+    },
+    {
+      "Key": "HAVOK_Merge_Apply_Stale_TT",
+      "Text": "该文件在“分析”之后被编辑。再次“分析”。"
+    },
+    {
+      "Key": "HAVOK_Merge_Nothing",
+      "Text": "其他文件没有进行此版本可以合并的更改。"
+    },
+    {
+      "Key": "HAVOK_Merge_Add_Events",
+      "Text": "要添加的事件({0})"
+    },
+    {
+      "Key": "HAVOK_Merge_Add_Variables",
+      "Text": "要添加的变量（{0}）"
+    },
+    {
+      "Key": "HAVOK_Merge_Notes",
+      "Text": "备注（{0}）"
+    },
+    {
+      "Key": "HAVOK_Merge_Notes_Hint",
+      "Text": "警告信息，以及合并无法引入的其他文件中的更改（例如，项目删除了其修改的对象）。请手动将这些内容导入，例如使用跨文件复制和粘贴功能。"
+    },
+    {
+      "Key": "HAVOK_Merge_Note_Kind_AddedObject",
+      "Text": "他们的文件添加的对象"
+    },
+    {
+      "Key": "HAVOK_Merge_Note_Kind_RemovedObject",
+      "Text": "另一个文件不再具有的对象（随其列表条目或引用一并移除）"
+    },
+    {
+      "Key": "HAVOK_Merge_Note_Kind_RemovedEvent",
+      "Text": "事件移除其文件"
+    },
+    {
+      "Key": "HAVOK_Merge_Note_Kind_RemovedVariable",
+      "Text": "文件中的变量被移除"
+    },
+    {
+      "Key": "HAVOK_Merge_Note_Kind_Structural",
+      "Text": "结构变化"
+    },
+    {
+      "Key": "HAVOK_Merge_Note_Kind_OursRemoved",
+      "Text": "在另一个文件中已更改、在我方已移除的对象（不受列表条目持有，因此不提供恢复）"
+    },
+    {
+      "Key": "HAVOK_Merge_Note_Kind_Ambiguous",
+      "Text": "重复的名称"
+    },
+    {
+      "Key": "HAVOK_Merge_Note_Kind_Duplicate",
+      "Text": "重复事件"
+    },
+    {
+      "Key": "HAVOK_Merge_Note_Kind_Other",
+      "Text": "其他"
+    },
+    {
+      "Key": "HAVOK_Merge_Note_Added_Objects",
+      "Text": "{0} {1}"
+    },
+    {
+      "Key": "HAVOK_Merge_Note_Removed_Objects",
+      "Text": "{0} {1}"
+    },
+    {
+      "Key": "HAVOK_Merge_Note_Removed_Event",
+      "Text": "{0}"
+    },
+    {
+      "Key": "HAVOK_Merge_Note_Removed_Variable",
+      "Text": "{0}"
+    },
+    {
+      "Key": "HAVOK_Merge_Note_Structural",
+      "Text": "{0} {1}：有 {2} 个无法匹配的差异（例如，在对象中两个文件都被替换了），未合并"
+    },
+    {
+      "Key": "HAVOK_Merge_Note_Ours_Removed_Object",
+      "Text": "{0} {1}：另一个文件更改了它，但项目文件中已不再具有它"
+    },
+    {
+      "Key": "HAVOK_Merge_Note_Ours_Removed_Variable",
+      "Text": "{0}：其他文件进行了修改，但项目的文件不再包含它"
+    },
+    {
+      "Key": "HAVOK_Merge_Note_Ambiguous",
+      "Text": "{0}：有多个{1}被命名为{2}。它们按顺序配对，这可能会配对错误的对象。"
+    },
+    {
+      "Key": "HAVOK_Merge_Note_Event_Copy",
+      "Text": "{0}：另一个文件添加了该事件名称的另一个副本，无法添加（添加时名称必须唯一）"
+    },
+    {
+      "Key": "HAVOK_Merge_Side_base",
+      "Text": "基础"
+    },
+    {
+      "Key": "HAVOK_Merge_Side_ours",
+      "Text": "项目文件"
+    },
+    {
+      "Key": "HAVOK_Merge_Side_theirs",
+      "Text": "他们的文件"
+    },
+    {
+      "Key": "HAVOK_Merge_Show_Conflicts",
+      "Text": "冲突"
+    },
+    {
+      "Key": "HAVOK_Merge_Show_Applied",
+      "Text": "从他们的文件中"
+    },
+    {
+      "Key": "HAVOK_Merge_Show_All",
+      "Text": "全部"
+    },
+    {
+      "Key": "HAVOK_Merge_None_Shown",
+      "Text": "没有任何内容符合筛选条件。"
+    },
+    {
+      "Key": "HAVOK_Merge_Item_Counts",
+      "Text": "{0} 个冲突，{1} 个来自另一个文件"
+    },
+    {
+      "Key": "HAVOK_Merge_Item_Applied_TT",
+      "Text": "只有另一个文件更改了这些字段，因此其值被应用了。点击显示对象。"
+    },
+    {
+      "Key": "HAVOK_Merge_Item_Conflict_TT",
+      "Text": "两个文件对这些字段的修改方式有所不同。请在这里为所有字段选择一方，或按以下每个字段选择。点击显示对象。"
+    },
+    {
+      "Key": "HAVOK_Merge_Column_Field",
+      "Text": "字段"
+    },
+    {
+      "Key": "HAVOK_Merge_Column_Base",
+      "Text": "基础"
+    },
+    {
+      "Key": "HAVOK_Merge_Column_Ours",
+      "Text": "我方"
+    },
+    {
+      "Key": "HAVOK_Merge_Column_Theirs",
+      "Text": "对方"
+    },
+    {
+      "Key": "HAVOK_Merge_Column_Take",
+      "Text": "采用"
+    },
+    {
+      "Key": "HAVOK_Merge_Choice_Item",
+      "Text": "对象的"
+    },
+    {
+      "Key": "HAVOK_Merge_Choice_Item_TT",
+      "Text": "采取为对象选择的策略。"
+    },
+    {
+      "Key": "HAVOK_Merge_Choice_Ours",
+      "Text": "我方"
+    },
+    {
+      "Key": "HAVOK_Merge_Choice_Ours_TT",
+      "Text": "保留项目的价值。"
+    },
+    {
+      "Key": "HAVOK_Merge_Choice_Theirs",
+      "Text": "它们的"
+    },
+    {
+      "Key": "HAVOK_Merge_Choice_Theirs_TT",
+      "Text": "使用其他文件的值。"
+    },
+    {
+      "Key": "HAVOK_Merge_Unresolved",
+      "Text": "未选择"
+    },
+    {
+      "Key": "HAVOK_Merge_Theirs_Only",
+      "Text": "它们的"
+    },
+    {
+      "Key": "HAVOK_Merge_Theirs_Only_TT",
+      "Text": "只有另一个文件更改了这个字段，因此其值被应用。"
+    },
+    {
+      "Key": "HAVOK_Merge_Applied",
+      "Text": "已合并。使用“更改与问题”功能进行审查，然后保存（撤销会撤销整个合并操作）。"
+    },
+    {
+      "Key": "HAVOK_Merge_Applied_Some",
+      "Text": "已合并，但有 {0} 个部分无法应用（见下文）。请使用“更改”和“问题”进行检查，然后保存。"
+    },
+    {
+      "Key": "HAVOK_Merge_Applied_None",
+      "Text": "无法应用任何内容（以下）。"
+    },
+    {
+      "Key": "HAVOK_Merge_Error_Read_Ours",
+      "Text": "项目的保存文件无法读取。"
+    },
+    {
+      "Key": "HAVOK_Merge_Error_Read_Theirs",
+      "Text": "另一个文件无法读取，或者没有这样的行为文件。"
+    },
+    {
+      "Key": "HAVOK_Merge_Error_Read_Base",
+      "Text": "无法读取基准，或其中没有此行为文件。"
+    },
+    {
+      "Key": "HAVOK_Merge_Error_Not_Behavior",
+      "Text": "其中一个文件不是行为图。"
+    },
+    {
+      "Key": "HAVOK_Merge_Error_Version",
+      "Text": "这些文件使用了不同的 Havok 版本（例如，来自另一款游戏的版本）。"
+    },
+    {
+      "Key": "HAVOK_Merge_Error_Failed",
+      "Text": "分析失败：{0}"
+    },
+    {
+      "Key": "HAVOK_Merge_Error_Missing_Variable",
+      "Text": "变量 {0} 已不在文件中。"
+    },
+    {
+      "Key": "HAVOK_Merge_Error_Missing_Object",
+      "Text": "{0} {1} 不再在文件中。"
+    },
+    {
+      "Key": "HAVOK_Merge_Error_Missing_Name",
+      "Text": "{0} 不在文件中"
+    },
+    {
+      "Key": "HAVOK_Merge_Error_Missing_State",
+      "Text": "状态机没有状态 {0}"
+    },
+    {
+      "Key": "HAVOK_Merge_Error_Fields",
+      "Text": "{0} {1}：无法设置 {2}"
+    },
+    {
+      "Key": "HAVOK_Merge_Summary_Inserts",
+      "Text": "添加其他文件添加的{1}列表条目中的{0}个"
+    },
+    {
+      "Key": "HAVOK_Merge_Inserts",
+      "Text": "需要添加的条目({0})"
+    },
+    {
+      "Key": "HAVOK_Merge_Inserts_Hint",
+      "Text": "将条目添加到另一个文件中的对象列表中。每个条目都会复制其下方的所有内容；项目已经拥有的对象（按类型和名称）将被重用而不是复制。取消勾选其中一个以将其排除在外。"
+    },
+    {
+      "Key": "HAVOK_Merge_Inserts_All",
+      "Text": "全部"
+    },
+    {
+      "Key": "HAVOK_Merge_Inserts_None",
+      "Text": "无"
+    },
+    {
+      "Key": "HAVOK_Merge_Insert_TT",
+      "Text": "放置在另一个文件中其前一个条目之后（即项目拥有的第一个条目）。"
+    },
+    {
+      "Key": "HAVOK_Merge_Insert_Append_TT",
+      "Text": "添加在末尾，因为其他字段是根据位置来引用此列表中的条目的。"
+    },
+    {
+      "Key": "HAVOK_Merge_Insert_State_TT",
+      "Text": "一个新的状态。如果项目的机器不使用它，它会保留自己的状态ID；否则它会采用最高ID之后的ID。切换到该状态时会进行更新。"
+    },
+    {
+      "Key": "HAVOK_Merge_Renumbered",
+      "Text": "状态 {0} 在 {1}：ID {2} 已被占用，因此变为 {3}"
+    },
+    {
+      "Key": "HAVOK_Merge_Error_Insert",
+      "Text": "{0} {1}：无法添加 {2}"
+    },
+    {
+      "Key": "HAVOK_Merge_Error_Import",
+      "Text": "{0} {1}: {2} 已添加，但是：{3}"
+    },
+    {
+      "Key": "HAVOK_Merge_Note_Removed_Entry",
+      "Text": "{0} {1}: {2} {3}"
+    },
+    {
+      "Key": "HAVOK_Merge_Note_AnimId",
+      "Text": "{0} 使用了动画 ID {1}，项目中也添加了 {2}，它们可能是一个 ID 下的不同动作"
+    },
+    {
+      "Key": "HAVOK_Merge_Note_Kind_RemovedEntry",
+      "Text": "另一个文件移除的列表条目"
+    },
+    {
+      "Key": "HAVOK_Merge_Note_Kind_AnimId",
+      "Text": "被游戏使用的动画ID"
+    },
+    {
+      "Key": "HAVOK_Merge_Removals",
+      "Text": "移除内容({0} 个来自 {1})"
+    },
+    {
+      "Key": "HAVOK_Merge_Removals_Hint",
+      "Text": "项目仍保留的其他文件所移除的内容。除非项目进行了更改，否则列表项会被勾选。事件和变量不会被勾选，因为未使用的项目不会造成任何伤害。"
+    },
+    {
+      "Key": "HAVOK_Merge_Removals_Event",
+      "Text": "事件"
+    },
+    {
+      "Key": "HAVOK_Merge_Removals_Variable",
+      "Text": "变量"
+    },
+    {
+      "Key": "HAVOK_Merge_Removal_Entry_TT",
+      "Text": "从列表中移除此条目。如果其他对象使用它，则该对象保留不变。"
+    },
+    {
+      "Key": "HAVOK_Merge_Removal_Event_TT",
+      "Text": "删除该事件（其名称的每个副本），如删除事件：与其相关的过渡将被移除，且其他包含该名称的字段将变为None。"
+    },
+    {
+      "Key": "HAVOK_Merge_Removal_Variable_TT",
+      "Text": "删除该变量，如“删除变量”：其绑定将被移除，且名称与该变量相关的其他字段将变为 None。"
+    },
+    {
+      "Key": "HAVOK_Merge_Removal_Ours_Changed",
+      "Text": "已在项目中更改"
+    },
+    {
+      "Key": "HAVOK_Merge_Removal_Ours_Changed_TT",
+      "Text": "该项目更改了此条目，因此除非你勾选它，否则不会删除。"
+    },
+    {
+      "Key": "HAVOK_Merge_Error_Remove",
+      "Text": "{0} {1}：无法移除 {2}"
+    },
+    {
+      "Key": "HAVOK_Merge_Insert_Ours_Removed",
+      "Text": "在项目中已移除"
+    },
+    {
+      "Key": "HAVOK_Merge_Insert_Ours_Removed_TT",
+      "Text": "项目移除了此条目，但另一个文件自基准版本以来更改了它。勾选可按另一个文件中的状态恢复它。"
+    },
+    {
+      "Key": "HAVOK_Merge_Reorders",
+      "Text": "订单({0} 个 {1})"
+    },
+    {
+      "Key": "HAVOK_Merge_Reorders_Hint",
+      "Text": "列出其他文件以不同顺序排列的内容（例如，按顺序尝试的过渡效果）。所有文件都拥有的条目会采用其他文件的排列顺序；只有单个文件拥有的条目则保持原样。"
+    },
+    {
+      "Key": "HAVOK_Merge_Reorder_TT",
+      "Text": "其他文件的顺序：\n{0}"
+    },
+    {
+      "Key": "HAVOK_Merge_Reorder_Ours_Changed",
+      "Text": "在项目中也已重新排序"
+    },
+    {
+      "Key": "HAVOK_Merge_Reorder_Ours_Changed_TT",
+      "Text": "该项目也重新排序了这些条目，因此除非您勾选，否则项目的顺序将保持不变。"
+    },
+    {
+      "Key": "HAVOK_Merge_Restore_Variables",
+      "Text": "项目移除的变量({0} 个来自 {1})"
+    },
+    {
+      "Key": "HAVOK_Merge_Restore_Variables_Hint",
+      "Text": "其他文件修改了这些变量，而该项目已将其移除。勾选一项以恢复其作为其他文件定义的状态。"
+    },
+    {
+      "Key": "HAVOK_Merge_Error_Reorder",
+      "Text": "{0} {1}：无法重新排序 {2}"
+    },
+    {
+      "Key": "HAVOK_Merge_Error_Variable_Part_None",
+      "Text": "另一个文件删除了它，而变量的信息和值无法被删除"
+    },
+    {
+      "Key": "HAVOK_Merge_Error_Variable_No_Bounds",
+      "Text": "该项目的文件没有变量边界（每个变量要么有一个，要么没有）"
+    },
+    {
+      "Key": "HAVOK_Templates_Header",
+      "Text": "模板"
+    },
+    {
+      "Key": "HAVOK_Templates_Hint",
+      "Text": "以一个可撤消步骤将游戏玩法模式应用于当前显示的行为文件：新动画类别（战灰、武器动作组、待机），或从原版复制的新状态（事件动画、NPC 攻击槽）。"
+    },
+    {
+      "Key": "HAVOK_Templates_Template_Header",
+      "Text": "模板"
+    },
+    {
+      "Key": "HAVOK_Templates_Template_Header_TT",
+      "Text": "模板为 JSON 文件。内置：\n{0}\n\n项目（同名文件会替换内置模板）：\n{1}"
+    },
+    {
+      "Key": "HAVOK_Templates_None",
+      "Text": "此游戏没有模板。"
+    },
+    {
+      "Key": "HAVOK_Templates_Project_Mark",
+      "Text": "（项目）"
+    },
+    {
+      "Key": "HAVOK_Templates_Needs_File",
+      "Text": "显示行为文件以使用模板。"
+    },
+    {
+      "Key": "HAVOK_Templates_Other_File",
+      "Text": "此模板适用于{0}，但显示的文件是{1}。"
+    },
+    {
+      "Key": "HAVOK_Templates_Reload",
+      "Text": "重新加载模板"
+    },
+    {
+      "Key": "HAVOK_Templates_Reload_TT",
+      "Text": "重新读取模板文件（在编辑模板或向项目添加模板之后）。"
+    },
+    {
+      "Key": "HAVOK_Templates_Inputs_Header",
+      "Text": "输入框"
+    },
+    {
+      "Key": "HAVOK_Templates_Inputs_Header_TT",
+      "Text": "新的动画类别，以及可选的要复制的类别。下方的预览会随着您的输入而更新；在您点击应用之前，一切保持不变。"
+    },
+    {
+      "Key": "HAVOK_Templates_Category",
+      "Text": "新建分类"
+    },
+    {
+      "Key": "HAVOK_Templates_Category_TT",
+      "Text": "新动画类别（名称中包含aCCC_），{0}到{1}。"
+    },
+    {
+      "Key": "HAVOK_Templates_Category_In_Use",
+      "Text": "{0} 已经在该模板的偏移类型下拥有 {1} 个剪辑。这些选择器将被跳过。"
+    },
+    {
+      "Key": "HAVOK_Templates_Reference",
+      "Text": "参考类别"
+    },
+    {
+      "Key": "HAVOK_Templates_Reference_TT",
+      "Text": "可选（-1表示无）：一个现有类别，新片段会复制其片段（播放模式，变量绑定）。使用“参考类别”源时，其动画可以整体复制。"
+    },
+    {
+      "Key": "HAVOK_Templates_Reference_Required_TT",
+      "Text": "要复制的现有类别。此模板的偏移类型中的每个选择器，当它执行其动画时，都会获得新类别的片段，该片段是从参考来源复制的。"
+    },
+    {
+      "Key": "HAVOK_Templates_Reference_Unused",
+      "Text": "{0} 在此模板的偏移类型下没有剪辑。"
+    },
+    {
+      "Key": "HAVOK_Templates_Reference_Same",
+      "Text": "参考就是新类别本身。"
+    },
+    {
+      "Key": "HAVOK_Templates_Source_Groups",
+      "Text": "动画组"
+    },
+    {
+      "Key": "HAVOK_Templates_Source_Groups_TT",
+      "Text": "这些组的动画正在下方进行计时。"
+    },
+    {
+      "Key": "HAVOK_Templates_Source_Reference",
+      "Text": "参考类别"
+    },
+    {
+      "Key": "HAVOK_Templates_Source_Reference_TT",
+      "Text": "在具有参考类别的选择器中，复制参考类别的每个动画：精确复制参考的注册位置。需要一个参考类别。"
+    },
+    {
+      "Key": "HAVOK_Templates_Groups_Header",
+      "Text": "动画组"
+    },
+    {
+      "Key": "HAVOK_Templates_Groups_Header_TT",
+      "Text": "要添加的动画集。悬停其中一个以查看其动画ID。"
+    },
+    {
+      "Key": "HAVOK_Templates_Preview_Header",
+      "Text": "预览"
+    },
+    {
+      "Key": "HAVOK_Templates_Preview_Header_TT",
+      "Text": "“应用”将添加的内容：每个动画一行，以及将获得其剪辑（+）或已具有其剪辑（=）的选择器。取消勾选某行可排除该动画。"
+    },
+    {
+      "Key": "HAVOK_Templates_Summary",
+      "Text": "{0} 动画：需要添加 {1} 个，已注册 {2} 个，{3} 没有选择器。将添加 {4} 个片段。"
+    },
+    {
+      "Key": "HAVOK_Templates_Show_Registered",
+      "Text": "显示已注册"
+    },
+    {
+      "Key": "HAVOK_Templates_Show_No_Selector",
+      "Text": "未使用选择器显示"
+    },
+    {
+      "Key": "HAVOK_Templates_Show_No_Selector_TT",
+      "Text": "此模板偏移类型的任何选择器都不会播放的动画。它们需要新状态，因此模板无法在此处添加它们。"
+    },
+    {
+      "Key": "HAVOK_Templates_Column_Animation",
+      "Text": "动画"
+    },
+    {
+      "Key": "HAVOK_Templates_Column_Status",
+      "Text": "状态"
+    },
+    {
+      "Key": "HAVOK_Templates_Column_Selectors",
+      "Text": "选择器"
+    },
+    {
+      "Key": "HAVOK_Templates_Status_Add",
+      "Text": "添加"
+    },
+    {
+      "Key": "HAVOK_Templates_Status_Add_TT",
+      "Text": "至少有一个选择器获取片段。"
+    },
+    {
+      "Key": "HAVOK_Templates_Status_Registered",
+      "Text": "已注册"
+    },
+    {
+      "Key": "HAVOK_Templates_Status_Registered_TT",
+      "Text": "每个选择器都已经拥有片段。"
+    },
+    {
+      "Key": "HAVOK_Templates_Status_No_Selector",
+      "Text": "没有选择器"
+    },
+    {
+      "Key": "HAVOK_Templates_Status_No_Selector_TT",
+      "Text": "此文件中的动画ID没有选择此模板的偏移类型。"
+    },
+    {
+      "Key": "HAVOK_Templates_Selectors_TT",
+      "Text": "+ 将获得剪辑，= 已具有剪辑"
+    },
+    {
+      "Key": "HAVOK_Templates_Target_Copy",
+      "Text": "添加了从{0}复制的片段"
+    },
+    {
+      "Key": "HAVOK_Templates_Notes_Header",
+      "Text": "应用后"
+    },
+    {
+      "Key": "HAVOK_Templates_Notes_Header_TT",
+      "Text": "模式在行为文件之外还需要什么其他内容？当模板被应用时，这也会写入日志。"
+    },
+    {
+      "Key": "HAVOK_Templates_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "HAVOK_Templates_Actions_Header_TT",
+      "Text": "以一个可撤消步骤将模板应用于当前显示的文件。"
+    },
+    {
+      "Key": "HAVOK_Templates_Apply",
+      "Text": "应用({0} 个剪辑)"
+    },
+    {
+      "Key": "HAVOK_Templates_Apply_TT",
+      "Text": "将勾选的行剪辑添加到所示的行为文件中。撤销操作会删除它们所有。"
+    },
+    {
+      "Key": "HAVOK_Templates_Nothing",
+      "Text": "无需补充。"
+    },
+    {
+      "Key": "HAVOK_Templates_Done",
+      "Text": "{0}：为 {2} 添加了 {1} 个剪辑（跳过 {3} 个）。"
+    },
+    {
+      "Key": "HAVOK_Templates_Error_No_Name",
+      "Text": "模板 {0} 没有名称。"
+    },
+    {
+      "Key": "HAVOK_Templates_Error_Kind",
+      "Text": "模板 {0}：未知类型 {1}（类别或状态）。"
+    },
+    {
+      "Key": "HAVOK_Templates_Error_State_Fields",
+      "Text": "模板 {0}：一个状态模板需要状态机和模板匹配。"
+    },
+    {
+      "Key": "HAVOK_Templates_Error_Event_Name",
+      "Text": "模板状态的事件 {0} 不持有其 ID {1}，因此无法命名新事件。"
+    },
+    {
+      "Key": "HAVOK_Templates_No_Machine",
+      "Text": "所示文件没有名为{0}的状态机。"
+    },
+    {
+      "Key": "HAVOK_Templates_No_Template_State",
+      "Text": "{0} 没有状态可复制：没有名称被指定为 {1}，其编号作为其选择器的动画ID，并且包含一个通配符。"
+    },
+    {
+      "Key": "HAVOK_Templates_State_Inputs_Header_TT",
+      "Text": "新状态的动画ID及其剪辑类别。下方的预览会在您输入时更新；直到您点击应用之前，没有任何变化。"
+    },
+    {
+      "Key": "HAVOK_Templates_First_Id",
+      "Text": "首个 ID"
+    },
+    {
+      "Key": "HAVOK_Templates_First_Id_TT",
+      "Text": "第一个新的动画ID（{0}到{1}）。就像模板状态的ID一样，它命名了状态、其选择器、其事件以及其剪辑。"
+    },
+    {
+      "Key": "HAVOK_Templates_Count",
+      "Text": "计数"
+    },
+    {
+      "Key": "HAVOK_Templates_Count_TT",
+      "Text": "要添加多少个状态，使用连续的ID（参见步骤）。"
+    },
+    {
+      "Key": "HAVOK_Templates_Step",
+      "Text": "步长"
+    },
+    {
+      "Key": "HAVOK_Templates_Step_TT",
+      "Text": "不同新ID之间的区别。"
+    },
+    {
+      "Key": "HAVOK_Templates_Clip_Category",
+      "Text": "剪辑类别"
+    },
+    {
+      "Key": "HAVOK_Templates_Clip_Category_TT",
+      "Text": "每个新状态剪辑的类别（名称中包含aCCC_）。新的选择器包含这个剪辑，是从模板中相同类别的剪辑（或其第一个剪辑）复制来的。"
+    },
+    {
+      "Key": "HAVOK_Templates_Template_State",
+      "Text": "复制自：{0}"
+    },
+    {
+      "Key": "HAVOK_Templates_Template_State_TT",
+      "Text": "每个新状态复制的原始状态：其选择器设置、其剪辑以及其通配符({0})，其ID被替换。列表显示了其剪辑的类别。"
+    },
+    {
+      "Key": "HAVOK_Templates_Category_Moved",
+      "Text": "{1} 没有 {0} 剪辑：其第一个剪辑被复制并移动到 {0}。"
+    },
+    {
+      "Key": "HAVOK_Templates_State_Preview_Header_TT",
+      "Text": "“What Apply”添加的内容：每个ID一个状态，包括其剪辑和其通配符的事件（+新，=已经存在于文件中并被重用）。取消勾选一行即可将其移除。"
+    },
+    {
+      "Key": "HAVOK_Templates_State_Summary",
+      "Text": "{0} 个状态：{1} 个待添加，{2} 个已在状态机中。"
+    },
+    {
+      "Key": "HAVOK_Templates_Column_State",
+      "Text": "状态"
+    },
+    {
+      "Key": "HAVOK_Templates_Column_Events",
+      "Text": "事件"
+    },
+    {
+      "Key": "HAVOK_Templates_State_Exists_TT",
+      "Text": "该机器已经有一个名为{0}的状态，因此被跳过了。"
+    },
+    {
+      "Key": "HAVOK_Templates_Id_In_Use_TT",
+      "Text": "此状态机的 {1} 个选择器已播放动画 {0}。"
+    },
+    {
+      "Key": "HAVOK_Templates_Events_TT",
+      "Text": "+ 一个新的事件，= 文件中现有的一个事件，该事件被通配符重复使用"
+    },
+    {
+      "Key": "HAVOK_Templates_Snippet_Header",
+      "Text": "脚本"
+    },
+    {
+      "Key": "HAVOK_Templates_Snippet_Header_TT",
+      "Text": "脚本需要新状态的功能，每个状态一个。这些功能在模板应用时也会被记录到日志中。"
+    },
+    {
+      "Key": "HAVOK_Templates_Copy_Snippet",
+      "Text": "复制"
+    },
+    {
+      "Key": "HAVOK_Templates_Copy_Snippet_TT",
+      "Text": "将脚本复制到剪贴板。"
+    },
+    {
+      "Key": "HAVOK_Templates_Apply_States",
+      "Text": "应用（{0} 个状态）"
+    },
+    {
+      "Key": "HAVOK_Templates_Apply_States_TT",
+      "Text": "将勾选的状态、它们的事件和通配符添加到所示的行为文件中。撤销操作会删除它们所有内容。"
+    },
+    {
+      "Key": "HAVOK_Templates_Done_States",
+      "Text": "{0}：向{2}添加了{1}状态（{3}个问题；请参阅日志）。"
+    },
+    {
+      "Key": "HAVOK_Templates_Error_Read",
+      "Text": "模板 {0} 无法读取：{1}"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Header",
+      "Text": "变量赋值"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Hint",
+      "Text": "一次性将变量链接到多个行为对象的字段，例如每个大剑剪辑的播放速度链接到一个SwingSpeed变量。然后脚本（HKS）可以通过名称更改该变量来控制字段，从而在游戏运行期间进行调节。首先找到这些对象，然后在“分配”选项卡中选择变量和字段。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Tab_Find",
+      "Text": "查找"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Tab_Find_TT",
+      "Text": "选择将获得变量的对象。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Tab_Assign",
+      "Text": "分配"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Tab_Assign_TT",
+      "Text": "选择变量和字段，查看预览，然后应用。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Scope_Header_TT",
+      "Text": "在哪些行为文件中查找。绑定器会打开显示的每个行为文件。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Target_Header",
+      "Text": "对象"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Target_Header_TT",
+      "Text": "要查找的对象种类。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Target_Clips",
+      "Text": "动画片段"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Target_Clips_TT",
+      "Text": "剪辑生成器：每个生成器播放一个动画。其播放速度是可以控制的常规参数。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Target_Selectors",
+      "Text": "动画选择器"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Target_Selectors_TT",
+      "Text": "选择器（CustomManualSelectorGenerator）：每个选择器选取其一个剪辑。动画筛选器可匹配其任意剪辑。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Target_AnyBindable",
+      "Text": "任何物体"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Target_AnyBindable_TT",
+      "Text": "任何可以对其字段链接变量（修改器、混合器、状态机等）的对象。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Type",
+      "Text": "类型"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Type_TT",
+      "Text": "仅那些类型名称包含此文本的对象，例如hkbBlenderGenerator。对于所有类型，请留空。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Type_Hint",
+      "Text": "类型名称，例如 Modifier"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Name_TT",
+      "Text": "仅名称包含此文本的对象。留空则匹配所有名称。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Name_Hint",
+      "Text": "对象名称"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Animation",
+      "Text": "动画"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Animation_TT",
+      "Text": "仅播放匹配动画的对象。用逗号分隔多个对象。* 匹配任意字符，? 匹配一个字符（a000_03* 匹配所有 a000_03xxxx 动画）。没有 * 或 ? 时，任何包含该文本的动画都匹配。对于每个动画留空。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Animation_Hint",
+      "Text": "例如 a000_03*、a000_04*"
+    },
+    {
+      "Key": "HAVOK_VarAssign_State_Machine",
+      "Text": "状态机"
+    },
+    {
+      "Key": "HAVOK_VarAssign_State_Machine_TT",
+      "Text": "仅包含名称包含此文本的状态机内的对象。若为空则适用于所有情况。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_State_Machine_Hint",
+      "Text": "状态机名称"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Options_Header_TT",
+      "Text": "文本筛选器的匹配方式。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Exact_TT",
+      "Text": "名称和状态机必须完全匹配整个名称（不区分大小写），而不是其中的任何部分。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Find_Actions_TT",
+      "Text": "查找对象，或清除过滤器。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Find",
+      "Text": "查找"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Find_TT",
+      "Text": "在范围内查找符合所有筛选条件的对象。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Clear_TT",
+      "Text": "清除筛选器和匹配项。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Conditions_Header",
+      "Text": "条件"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Conditions_Header_TT",
+      "Text": "仅字段符合所有条件的对象。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Condition_Field_Hint",
+      "Text": "字段，例如 playbackSpeed"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Condition_Field_TT",
+      "Text": "要检查的字段，带有或不带有 m_（m_playbackSpeed 或 playbackSpeed）。没有该字段的对象不匹配。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Condition_Value_Hint",
+      "Text": "值"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Condition_Value_TT",
+      "Text": "要比较的值。数字按数字比较，其他值按文本比较。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Condition_Remove_TT",
+      "Text": "移除此条件。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Condition_Add",
+      "Text": "添加条件"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Condition_Add_TT",
+      "Text": "在字段上添加条件。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Comparison_Equals",
+      "Text": "="
+    },
+    {
+      "Key": "HAVOK_VarAssign_Comparison_NotEquals",
+      "Text": "不等于"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Comparison_Less",
+      "Text": "<"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Comparison_Greater",
+      "Text": ">"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Comparison_Contains",
+      "Text": "包含"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Not_Run",
+      "Text": "设置过滤器然后点击查找。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Matches_Header",
+      "Text": "匹配项"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Matches_Header_TT",
+      "Text": "找到的对象。点击一个以显示它。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Matches",
+      "Text": "{0} 项匹配"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Matches_Files",
+      "Text": "{0} 个匹配项在 {1} 个 {2} 文件中的内容中"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Failed_Files",
+      "Text": "无法读取 {0} 个文件（悬停查看列表）。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Matches_Stale",
+      "Text": "自上次查找以来筛选条件已更改。请再次单击“查找”以更新匹配项。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Matches_Data_Stale",
+      "Text": "自进行查找以来，文件已发生变化（可能是编辑、撤销操作或其他文件显示）。在分配之前，请再次点击查找。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Assign_No_Matches",
+      "Text": "首先在“查找”选项卡中查找对象。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Variable_Header",
+      "Text": "变量"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Variable_Header_TT",
+      "Text": "要链接的变量。已经存在该名称变量的文件将使用它。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Variable_Hint",
+      "Text": "变量名称，例如SwingSpeed"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Variable_TT",
+      "Text": "该变量的名称，因为脚本使用它。名称区分大小写。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Variable_Pick_TT",
+      "Text": "选择当前显示文件的一个变量。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_New_Variable_Header",
+      "Text": "新变量"
+    },
+    {
+      "Key": "HAVOK_VarAssign_New_Variable_Header_TT",
+      "Text": "缺少该变量时使用的值。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Create_Missing",
+      "Text": "在缺失的地方创建"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Create_Missing_TT",
+      "Text": "将变量添加到每个没有它的文件。未勾选时，这些文件保持不变。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Variable_Type_TT",
+      "Text": "新变量的类型。它遵循下面选择的字段类型；速度为是一个实数（十进制数字）。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Initial_Value_TT",
+      "Text": "新变量的值在脚本更改之前保持不变。对于播放速度，1表示正常速度。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Member_Header",
+      "Text": "字段"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Member_Header_TT",
+      "Text": "该变量控制的每个对象的字段。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Member_TT",
+      "Text": "变量控制的字段。没有此字段的对象将被跳过。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Member_Some",
+      "Text": "{0} 拥有它"
+    },
+    {
+      "Key": "HAVOK_VarAssign_No_Members",
+      "Text": "这些匹配项没有变量可以控制的字段。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_When_Bound_Header",
+      "Text": "已链接"
+    },
+    {
+      "Key": "HAVOK_VarAssign_When_Bound_Header_TT",
+      "Text": "字段已链接到另一个变量时的处理方式。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_When_Bound_Skip",
+      "Text": "保留"
+    },
+    {
+      "Key": "HAVOK_VarAssign_When_Bound_Skip_TT",
+      "Text": "保留现有链接不变。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_When_Bound_Replace",
+      "Text": "替换"
+    },
+    {
+      "Key": "HAVOK_VarAssign_When_Bound_Replace_TT",
+      "Text": "将该字段链接到这个变量。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Assign_Actions_TT",
+      "Text": "应用下方预览。可一步撤消。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Apply",
+      "Text": "应用({0} 链接)"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Apply_TT",
+      "Text": "在需要的地方创建变量，并将其链接到标记为“链接”或“替换”的每个对象的字段。一次撤销操作可以撤销所有更改。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Applied",
+      "Text": "在{1}文件中的{3}被链接了{0}个对象，并在{2}文件中创建了它。{4}无法被链接。保存behbnd，然后从脚本中设置{3}。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Applied_None",
+      "Text": "没有可链接的内容。请查看下方原因。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Preview_Header",
+      "Text": "预览"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Preview_Header_TT",
+      "Text": "每个文件和对象将获得什么。点击一个对象以显示它。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Preview_Needs_Inputs",
+      "Text": "输入变量名称并选择字段。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Preview_Create",
+      "Text": "将创建 {0}（{1}）。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Preview_Exists",
+      "Text": "{0} ({1}) 已经存在 (#{2})。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Preview_Missing",
+      "Text": "{0} 不存在于此文件中，请选择缺失的部分进行创建。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Status_Bind",
+      "Text": "链接"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Status_Replace",
+      "Text": "替换"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Status_Already",
+      "Text": "已链接"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Status_SkipBound",
+      "Text": "保留"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Status_SkipNoMember",
+      "Text": "未使用该字段"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Status_SkipNoVariable",
+      "Text": "没有变量"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Status_SkipType",
+      "Text": "类型错误"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Error_No_Member",
+      "Text": "{0} 没有字段 {1}。"
+    },
+    {
+      "Key": "HAVOK_VarAssign_Error_No_Variable",
+      "Text": "{0}：该变量无法创建。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Header",
+      "Text": "批量编辑"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Hint",
+      "Text": "一次更改多个行为对象的字段，例如将每个大剑剪辑的播放速度乘以 1.2。先查找对象，再在“编辑”选项卡中设置更改。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Tab_Find",
+      "Text": "查找"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Tab_Find_TT",
+      "Text": "选择要更改的对象。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Tab_Edit",
+      "Text": "编辑"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Tab_Edit_TT",
+      "Text": "选择更改，检查它们，然后应用它们。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Scope_Header_TT",
+      "Text": "要在哪些行为文件中查找。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Category_Header",
+      "Text": "类别"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Category_Header_TT",
+      "Text": "要查找的对象种类。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Category_All",
+      "Text": "所有对象"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Category_All_TT",
+      "Text": "文件中的每个对象。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Category_Clips",
+      "Text": "动画片段"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Category_Clips_TT",
+      "Text": "播放一个动画的对象（hkbClipGenerator）。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Category_Selectors",
+      "Text": "动画选择器"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Category_Selectors_TT",
+      "Text": "在动画片段之间选择的对象（自定义手动选择生成器）。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Category_StateMachines",
+      "Text": "状态机"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Category_StateMachines_TT",
+      "Text": "状态机（hkbStateMachine）。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Category_States",
+      "Text": "状态"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Category_States_TT",
+      "Text": "状态机状态（hkbStateMachineStateInfo）。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Category_Generators",
+      "Text": "生成器"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Category_Generators_TT",
+      "Text": "产生姿态的所有元素：剪辑、选择器、混合器、状态机等。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Category_Modifiers",
+      "Text": "修改器"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Category_Modifiers_TT",
+      "Text": "调整姿态或发送事件的对象。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Type",
+      "Text": "类型"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Type_TT",
+      "Text": "仅那些类型名称包含此文本的对象，例如hkbBlenderGenerator。对于所有类型，请留空。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Type_Hint",
+      "Text": "输入名称，例如 Blender"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Name_TT",
+      "Text": "仅名称包含此文本的对象。留空则匹配所有名称。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Name_Hint",
+      "Text": "对象名称"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Animation",
+      "Text": "动画"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Animation_TT",
+      "Text": "仅播放匹配动画的对象。用逗号分隔多个对象。* 匹配任意字符，? 匹配一个字符（a000_03* 匹配所有 a000_03xxxx 动画）。没有 * 或 ? 时，任何包含该文本的动画都匹配。对于每个动画留空。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Animation_Hint",
+      "Text": "例如 a000_03*、a000_04*"
+    },
+    {
+      "Key": "HAVOK_MassEdit_State_Machine",
+      "Text": "状态机"
+    },
+    {
+      "Key": "HAVOK_MassEdit_State_Machine_TT",
+      "Text": "仅包含名称包含此文本的状态机内的对象。若为空则适用于所有情况。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_State_Machine_Hint",
+      "Text": "状态机名称"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Conditions_Header",
+      "Text": "条件"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Conditions_Header_TT",
+      "Text": "仅字段符合所有条件的对象。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Options_Header_TT",
+      "Text": "过滤器如何匹配。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Exact_TT",
+      "Text": "类型、名称和状态机必须完全匹配整个名称（不区分大小写），而不是其中的任何部分。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Find_Actions_TT",
+      "Text": "查找对象，或清除过滤器。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Find",
+      "Text": "查找"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Find_TT",
+      "Text": "查找与过滤器匹配的对象。在Binder范围内，behbnd的其他行为文件会优先加载。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Clear_TT",
+      "Text": "清除筛选器和匹配项。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Not_Run",
+      "Text": "设置过滤器然后点击查找。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Matches_Header",
+      "Text": "匹配项"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Matches_Header_TT",
+      "Text": "找到的对象。点击一个以显示它。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Matches",
+      "Text": "{0} 项匹配"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Matches_Files",
+      "Text": "{0} 个匹配项在 {1} 个 {2} 文件中的内容中"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Matches_Stale",
+      "Text": "自上次查找以来筛选条件已更改。请再次单击“查找”以更新匹配项。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Matches_Data_Stale",
+      "Text": "自进行查找以来，文件已发生变化（可能是编辑、撤销操作或其他文件显示）。在编辑之前，请再次点击查找。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Edit_No_Matches",
+      "Text": "首先在“查找”选项卡中找到需要更改的对象。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Steps_Header",
+      "Text": "步骤"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Steps_Header_TT",
+      "Text": "要执行的更改，按顺序应用于每个对象。对象要么应用所有步骤，要么在任一步骤无法应用时不做任何更改。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Step_Pick_Field",
+      "Text": "选择字段"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Step_Field_TT",
+      "Text": "要修改的字段。列表中包含找到的对象的字段。此处无法更改与其他对象的链接。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Step_Field_Filter_Hint",
+      "Text": "筛选器"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Step_Field_Count",
+      "Text": "（共 {0} 个）"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Step_Field_Type_TT",
+      "Text": "类型：{0}"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Step_Remove_TT",
+      "Text": "移除此步骤。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Step_Add",
+      "Text": "添加步骤"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Step_Add_TT",
+      "Text": "增加一步。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Skip_No_Field",
+      "Text": "没有字段 {0}"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Changes_Header",
+      "Text": "更改"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Changes_Header_TT",
+      "Text": "这些步骤将如何改变。在您点击应用之前，没有任何变化。点击一行即可显示其对象。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Changes_No_Steps",
+      "Text": "选择一个字段作为步骤，以查看它会如何变化。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Changes_Summary",
+      "Text": "将{2}文件中的{1}对象进行{0}次更改"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Changes_Unchanged",
+      "Text": "{0} 个对象已具有这些值。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Changes_Bound",
+      "Text": "{0} 项更改将应用于与变量关联的字段。在游戏中，变量会设置这些字段，因此新值仅在变量更改之前有效。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Change_Bound",
+      "Text": "（与变量关联）"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Changes_Skipped",
+      "Text": "{0} 个对象保持不变："
+    },
+    {
+      "Key": "HAVOK_MassEdit_Changes_Stale",
+      "Text": "自上次查找以来筛选条件已更改。请在应用前再次单击“查找”。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Apply_TT",
+      "Text": "进行更改。它们是一个撤销步骤，在保存游戏时会被保留。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Applied",
+      "Text": "在{1}文件中更改了{0}个对象。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Applied_Stale",
+      "Text": "{0}个对象被遗留下，因为它们在查找后发生了变化。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Applied_Save",
+      "Text": "保存以保留更改。撤消可还原全部更改。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Applied_Find_Again",
+      "Text": "再次点击查找以进行更多修改。"
+    },
+    {
+      "Key": "HAVOK_MassEdit_Applied_Log",
+      "Text": "大规模编辑：在{1}文件中更改了{0}个对象，{2}未被修改，因为它们已经发生了变化。"
+    },
+    {
+      "Key": "HAVOK_Script_Name_Official",
+      "Text": "日文字符串名称"
+    },
+    {
+      "Key": "HAVOK_Script_Name_Official_TT",
+      "Text": "将传递给env的日文名称和作为文本的角色名称替换为它们的注释名称（例如，env(\"特殊効果IDを取得\", 100)变为env(HasSpEffect, 100)）。游戏以相同的方式读取。脚本中尚未定义的名称列在脚本顶部。没有英文名称的日文名称保持不变。\n\n在此脚本中调用：{0}"
+    },
+    {
+      "Key": "HAVOK_Script_Name_Official_Log",
+      "Text": "在{1}中命名了{0}个日文环境/动作字符串。在编辑器中保存以保留更改。"
+    },
+    {
+      "Key": "HAVOK_Completion_Event",
+      "Text": "此行为的事件 {0}"
+    },
+    {
+      "Key": "HAVOK_Completion_Variable",
+      "Text": "此行为的变量 {0}"
+    },
+    {
+      "Key": "HAVOK_Completion_Function",
+      "Text": "函数中的{0}，第{1}行"
+    },
+    {
+      "Key": "HAVOK_Completion_Env",
+      "Text": "条件：环境（{0}，...）"
+    },
+    {
+      "Key": "HAVOK_Completion_Act",
+      "Text": "命令：执行( {0}, ... )"
+    },
+    {
+      "Key": "HAVOK_Completion_Takes",
+      "Text": "占用：{0}"
+    },
+    {
+      "Key": "HAVOK_Completion_Returns",
+      "Text": "返回：{0}"
+    },
+    {
+      "Key": "HAVOK_Completion_Official",
+      "Text": "官方名称：{0}"
+    },
+    {
+      "Key": "HAVOK_Completion_Not_Handled",
+      "Text": "游戏忽略此ID。"
+    },
+    {
+      "Key": "HAVOK_Completion_Inserts_Id",
+      "Text": "此脚本未定义名称，因此插入其 ID。"
+    }
+  ]
+}

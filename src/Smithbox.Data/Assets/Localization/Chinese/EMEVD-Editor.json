@@ -1,0 +1,2336 @@
+{
+  "Entries": [
+    {
+      "Key": "EMEVD_Editor_Stub",
+      "Text": "EMEVD 编辑器"
+    },
+    {
+      "Key": "EMEVD_Window_Files",
+      "Text": "文件"
+    },
+    {
+      "Key": "EMEVD_Window_Events",
+      "Text": "事件"
+    },
+    {
+      "Key": "EMEVD_Window_Script",
+      "Text": "脚本"
+    },
+    {
+      "Key": "EMEVD_Window_Properties",
+      "Text": "属性"
+    },
+    {
+      "Key": "EMEVD_Window_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "EMEVD_View_Toggle_Tools",
+      "Text": "工具窗口"
+    },
+    {
+      "Key": "EMEVD_View_Toggle_Tools_TT",
+      "Text": "显示工具窗口：搜索、使用方、命令面板和问题。"
+    },
+    {
+      "Key": "EMEVD_Event_Menu",
+      "Text": "事件"
+    },
+    {
+      "Key": "EMEVD_Event_New",
+      "Text": "新事件"
+    },
+    {
+      "Key": "EMEVD_Event_New_TT",
+      "Text": "在所选事件之后，向所选文件添加一个空事件。"
+    },
+    {
+      "Key": "EMEVD_Event_New_Hint",
+      "Text": "在 {0} 中新建一个空事件。在 Initialize Event 调用它之前不会运行（事件 0 和 50 由游戏调用）。"
+    },
+    {
+      "Key": "EMEVD_Event_Duplicate",
+      "Text": "复制事件"
+    },
+    {
+      "Key": "EMEVD_Event_Duplicate_TT",
+      "Text": "将选中的事件及其所有指令和参数复制到其之后的下一个空闲ID中。"
+    },
+    {
+      "Key": "EMEVD_Event_Duplicated",
+      "Text": "EMEVD编辑器：将事件 {0} 复制为 {1}。"
+    },
+    {
+      "Key": "EMEVD_Event_Change_Id",
+      "Text": "更改事件 ID"
+    },
+    {
+      "Key": "EMEVD_Event_Change_Id_TT",
+      "Text": "重新编号所选事件，并可选地，在启动该事件的同一文件中的初始化事件调用。"
+    },
+    {
+      "Key": "EMEVD_Event_Change_Id_Hint",
+      "Text": "在{1}中重新编号事件{0}。"
+    },
+    {
+      "Key": "EMEVD_Event_Change_Id_Common",
+      "Text": "这是常见文件：其他文件也可以启动此事件，它们的调用不会发生变化。使用“使用方”工具来查找它们。"
+    },
+    {
+      "Key": "EMEVD_Event_Delete",
+      "Text": "删除事件"
+    },
+    {
+      "Key": "EMEVD_Event_Delete_TT",
+      "Text": "移除所选事件（按Ctrl+Z可恢复）。对其的调用保持不变，并记录在日志中。"
+    },
+    {
+      "Key": "EMEVD_Event_Deleted_Called",
+      "Text": "EMEVD编辑器：已删除事件{0}。此文件中的{1}初始化事件调用仍然会启动它。"
+    },
+    {
+      "Key": "EMEVD_Event_Id_Header",
+      "Text": "事件 ID"
+    },
+    {
+      "Key": "EMEVD_Event_Id_Header_TT",
+      "Text": "0 到 4294967295 之间的整数，且文件中的其他事件未使用。"
+    },
+    {
+      "Key": "EMEVD_Event_Id_Invalid",
+      "Text": "输入一个从0到4294967295之间的整数。"
+    },
+    {
+      "Key": "EMEVD_Event_Id_Taken",
+      "Text": "事件 {0} 已存在于此文件中。"
+    },
+    {
+      "Key": "EMEVD_Event_Calls_Header",
+      "Text": "调用"
+    },
+    {
+      "Key": "EMEVD_Event_Calls_Header_TT",
+      "Text": "此文件中通过 ID 启动事件的 Initialize Event 行。不计入从参数获取 ID 的调用。"
+    },
+    {
+      "Key": "EMEVD_Event_Update_Calls",
+      "Text": "更新此文件中的 {0} 调用"
+    },
+    {
+      "Key": "EMEVD_Event_Update_Calls_TT",
+      "Text": "也在同一撤销步骤中更改那些调用的事件ID。"
+    },
+    {
+      "Key": "EMEVD_Event_Create",
+      "Text": "创建"
+    },
+    {
+      "Key": "EMEVD_Event_Create_TT",
+      "Text": "添加事件并选择它。"
+    },
+    {
+      "Key": "EMEVD_Event_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "EMEVD_Event_Apply_TT",
+      "Text": "更改 ID（可一步撤销）。"
+    },
+    {
+      "Key": "EMEVD_Event_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "EMEVD_Event_Cancel_TT",
+      "Text": "关闭而不做任何更改。"
+    },
+    {
+      "Key": "EMEVD_Scan_Progress_Header",
+      "Text": "进展"
+    },
+    {
+      "Key": "EMEVD_Scan_Progress_Header_TT",
+      "Text": "已搜索的文件。尚未打开的文件会在搜索到达时被读取。"
+    },
+    {
+      "Key": "EMEVD_Scan_Status",
+      "Text": "目前已找到 {0} 个。"
+    },
+    {
+      "Key": "EMEVD_Scan_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "EMEVD_Scan_Cancel_TT",
+      "Text": "停止搜索。保留目前已找到的结果。"
+    },
+    {
+      "Key": "EMEVD_Scan_Failed",
+      "Text": "EMEVD编辑器：对{0}的搜索失败。"
+    },
+    {
+      "Key": "EMEVD_Scan_Results_Running",
+      "Text": "到目前为止，{0} 用于 {1}。"
+    },
+    {
+      "Key": "EMEVD_Scan_Results_Done",
+      "Text": "为 {1} 找到 {0} 个。"
+    },
+    {
+      "Key": "EMEVD_Scan_Hit_Line",
+      "Text": "{0}：事件 {1}，行 {2}"
+    },
+    {
+      "Key": "EMEVD_Scan_Hit_Event",
+      "Text": "{0}：事件 {1}"
+    },
+    {
+      "Key": "EMEVD_Scan_Hit_TT",
+      "Text": "点击前往那里。在脚本窗口中按退格键返回。"
+    },
+    {
+      "Key": "EMEVD_CalledByTool_Header",
+      "Text": "使用方"
+    },
+    {
+      "Key": "EMEVD_CalledByTool_Hint",
+      "Text": "初始化事件调用了启动所选事件。游戏首先会在调用文件中查找该事件，然后是在common_func中，最后是在common中。因此，地图事件只能从其自身的文件中启动，而通用事件则可以从任何文件中启动。"
+    },
+    {
+      "Key": "EMEVD_CalledByTool_No_Event",
+      "Text": "选择一个事件。"
+    },
+    {
+      "Key": "EMEVD_CalledByTool_Event_Header",
+      "Text": "事件"
+    },
+    {
+      "Key": "EMEVD_CalledByTool_Event_Header_TT",
+      "Text": "列出调用者的事件，以及在哪里寻找它们。"
+    },
+    {
+      "Key": "EMEVD_CalledByTool_Scope_File",
+      "Text": "事件 {0}：正在搜索 {1}（其所属文件）。"
+    },
+    {
+      "Key": "EMEVD_CalledByTool_Scope_All",
+      "Text": "事件 {0} 在 {1}：任何文件都可以启动它，因此每个文件都进行了搜索。"
+    },
+    {
+      "Key": "EMEVD_CalledByTool_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "EMEVD_CalledByTool_Actions_Header_TT",
+      "Text": "搜索每个文件也会读取尚未打开的文件，这需要一些时间。"
+    },
+    {
+      "Key": "EMEVD_CalledByTool_Find",
+      "Text": "查找调用"
+    },
+    {
+      "Key": "EMEVD_CalledByTool_Find_TT",
+      "Text": "搜索所有事件文件，查找启动此事件的调用。"
+    },
+    {
+      "Key": "EMEVD_CalledByTool_Subject",
+      "Text": "调用事件 {0}"
+    },
+    {
+      "Key": "EMEVD_CalledByTool_Results_Header",
+      "Text": "调用"
+    },
+    {
+      "Key": "EMEVD_CalledByTool_Results_Header_TT",
+      "Text": "每个启动事件的初始化事件行。从参数中获取ID的调用并未列出：该ID仅在事件运行时才可知。"
+    },
+    {
+      "Key": "EMEVD_SearchTool_Header",
+      "Text": "搜索"
+    },
+    {
+      "Key": "EMEVD_SearchTool_Hint",
+      "Text": "查找任意参数中包含某个值（事件标志、实体 ID、Param 行…）的指令、某种指令，或同时符合两者。布局未标明哪些参数是标志或实体，因此可搜索数值以查看其使用位置。"
+    },
+    {
+      "Key": "EMEVD_SearchTool_Value_Header",
+      "Text": "值"
+    },
+    {
+      "Key": "EMEVD_SearchTool_Value_Header_TT",
+      "Text": "一个整数，或者以0x开头的十六进制数。留空以列出以下指令的每种使用情况。由参数设置的参数将被跳过，因为它们的存储值是一个占位符。"
+    },
+    {
+      "Key": "EMEVD_SearchTool_Value_Invalid",
+      "Text": "“{0}”不是一个整数。"
+    },
+    {
+      "Key": "EMEVD_SearchTool_Match_Floats",
+      "Text": "匹配十进制参数也适用"
+    },
+    {
+      "Key": "EMEVD_SearchTool_Match_Floats_TT",
+      "Text": "同时匹配等于该数值的 f32 参数。例如，10 可找到等待 10.0 秒的指令。"
+    },
+    {
+      "Key": "EMEVD_SearchTool_Instruction_Header",
+      "Text": "说明"
+    },
+    {
+      "Key": "EMEVD_SearchTool_Instruction_Header_TT",
+      "Text": "仅此指令：其密钥（例如2003[66]）或其名称的一部分。留空以便搜索所有指令。"
+    },
+    {
+      "Key": "EMEVD_SearchTool_Scope_Header",
+      "Text": "范围"
+    },
+    {
+      "Key": "EMEVD_SearchTool_Scope_Header_TT",
+      "Text": "搜索位置。“每个文件”会在后台读取尚未打开的文件。"
+    },
+    {
+      "Key": "EMEVD_SearchTool_Scope_Event",
+      "Text": "选定的事件"
+    },
+    {
+      "Key": "EMEVD_SearchTool_Scope_File",
+      "Text": "选定的文件"
+    },
+    {
+      "Key": "EMEVD_SearchTool_Scope_AllFiles",
+      "Text": "所有文件"
+    },
+    {
+      "Key": "EMEVD_SearchTool_No_Scope",
+      "Text": "选择要搜索的文件（或事件）。"
+    },
+    {
+      "Key": "EMEVD_SearchTool_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "EMEVD_SearchTool_Actions_Header_TT",
+      "Text": "在任一框中按回车键也会进行搜索。"
+    },
+    {
+      "Key": "EMEVD_SearchTool_Search",
+      "Text": "搜索"
+    },
+    {
+      "Key": "EMEVD_SearchTool_Search_TT",
+      "Text": "使用上述值和指令进行搜索。"
+    },
+    {
+      "Key": "EMEVD_SearchTool_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "EMEVD_SearchTool_Clear_TT",
+      "Text": "清除这些框和结果。"
+    },
+    {
+      "Key": "EMEVD_SearchTool_Subject_Value",
+      "Text": "值 {0}"
+    },
+    {
+      "Key": "EMEVD_SearchTool_Subject_Instruction",
+      "Text": "“{0}”"
+    },
+    {
+      "Key": "EMEVD_SearchTool_Subject_Both",
+      "Text": "在‘{1}’中的值{0}"
+    },
+    {
+      "Key": "EMEVD_SearchTool_Results_Header",
+      "Text": "结果"
+    },
+    {
+      "Key": "EMEVD_SearchTool_Results_Header_TT",
+      "Text": "每条匹配的行，都带有保存该值的参数。"
+    },
+    {
+      "Key": "EMEVD_ToolWindow_View_Toggle_Search",
+      "Text": "搜索"
+    },
+    {
+      "Key": "EMEVD_ToolWindow_View_Toggle_Mass_Edit",
+      "Text": "批量编辑"
+    },
+    {
+      "Key": "EMEVD_ToolWindow_View_Toggle_Templates",
+      "Text": "模板"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Header",
+      "Text": "模板"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Hint",
+      "Text": "可直接使用的事件模式，带待填写字段。内置模板是 FromSoftware 在此游戏的许多事件中重复使用的模式；字段是各副本之间不同的值。可从所选内容或整个事件保存自己的模板。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_List_Header",
+      "Text": "模板"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_List_Header_TT",
+      "Text": "当前项目的模板，然后是按类别划分的内置模板。类别来自指令名称，仅作为指导。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_None",
+      "Text": "此游戏没有模板。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Project_Category",
+      "Text": "项目"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Selected_Header",
+      "Text": "模板"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Selected_Header_TT",
+      "Text": "所选模板及其来源。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Size",
+      "Text": "{0} 行，{1} 个字段，{2} 个参数"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Source_BuiltIn",
+      "Text": "摘自{0}。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Source_Project",
+      "Text": "从{0}中保存下来。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Go_Source",
+      "Text": "转到源事件"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Go_Source_TT",
+      "Text": "打开该模板的来源事件，以查看其上下文。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Archive",
+      "Text": "移除模板"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Archive_TT",
+      "Text": "将此模板从列表中移除。其文件被移动到其旁边的归档文件夹中，并未被删除。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fields_Header",
+      "Text": "字段"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fields_Header_TT",
+      "Text": "要填写的值。每个值都会写入使用它的每一行。初始值为源事件的值。\n\n为字段选择“范围”“列表”或“计数器”，即可为每个值插入一份模板副本，一步完成。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_No_Fields",
+      "Text": "此模板没有字段：它按原样插入。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Field_TT",
+      "Text": "默认 {0}。已写入 {1} 参数，位于模板行 {2}。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Defaults",
+      "Text": "重置字段"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Defaults_TT",
+      "Text": "将所有字段重置为源事件的值。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Insert_Header",
+      "Text": "插入"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Insert_Header_TT",
+      "Text": "将模板中的字段填写完整，可以插入到所选块之后的行中，或者作为新的事件。两者都是一步撤销操作，无论范围生成多少副本。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Bad_Field",
+      "Text": "字段 {0} 不是有效的数字。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_New_Id_Hint",
+      "Text": "新事件ID"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_New_Id_TT",
+      "Text": "“作为新事件插入”所创建事件的 ID。初始值为所选事件之后的下一个空闲 ID。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Insert_Lines",
+      "Text": "在选中内容之后插入"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Insert_Lines_TT",
+      "Text": "将模板的行插入到底部选定的块之后（或者当事件标题被选中时插入到顶部），就像粘贴一样。模板的事件参数与其行一起提供，因此请确保它们与此事件的参数相匹配。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Insert_Event",
+      "Text": "插入为新事件"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Insert_Event_TT",
+      "Text": "在所选事件之后，使用上述 ID 将模板作为新事件插入。仍需由 Initialize Event 或游戏自身的构造函数事件启动它。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Insert_What",
+      "Text": "插入模板 {0}"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Need_Event",
+      "Text": "选择要插入模板行数的事件。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Save_Header",
+      "Text": "另存为模板"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Save_Header_TT",
+      "Text": "将此事件的各行保存为项目模板。每个引用其他对象（实体、标志、Param 行、文本或地图）的参数都会成为字段。值相同的参数共享一个字段。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Save_Need_Event",
+      "Text": "选择要保存行数据的事件。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Save_Name_Hint",
+      "Text": "模板名称"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Save_Name_TT",
+      "Text": "列表中显示的名称，以及 .smithbox/Project/EMEVD/Templates 下的文件名称。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Save_Exists",
+      "Text": "名为 {0} 的项目模板已存在。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Save_Selection",
+      "Text": "保存 {0} 行选中的内容"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Save_Selection_TT",
+      "Text": "保存选定的行，按文件顺序，包含写入这些行的事件参数。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Save_Event",
+      "Text": "保存整个事件"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Save_Event_TT",
+      "Text": "保存所选事件的所有行，包括其 Rest 行为和参数。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Saved_Description",
+      "Text": "从{0}事件{1}中获救。{2}。"
+    },
+    {
+      "Key": "EMEVD_Templates_Failed_Load",
+      "Text": "EMEVD编辑器：无法读取模板 {0}。"
+    },
+    {
+      "Key": "EMEVD_Templates_Failed_Save",
+      "Text": "EMEVD编辑器：未能保存模板{0}。"
+    },
+    {
+      "Key": "EMEVD_Templates_Failed_Archive",
+      "Text": "EMEVD 编辑器：移除模板 {0} 失败。"
+    },
+    {
+      "Key": "EMEVD_Templates_Saved",
+      "Text": "EMEVD编辑器：将模板{0}保存到{1}。"
+    },
+    {
+      "Key": "EMEVD_Templates_Archived",
+      "Text": "EMEVD编辑器：将模板{0}移动到{1}。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Header",
+      "Text": "批量编辑"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Hint",
+      "Text": "同时替换许多指令中的值，例如跨地图使用的事件标志或实体ID。先预览所有更改；应用操作将它们作为一个撤销步骤完成。跳过计数、 goto 标签以及由事件参数指定的值永远不会改变。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_No_Bank",
+      "Text": "此项目未加载任何事件文件。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Find_Header",
+      "Text": "查找"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Find_Header_TT",
+      "Text": "要查找的值，或一系列值。整数或0x十六进制；-1在无符号参数中也会找到4294967295。浮点参数不会发生变化。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_From_Hint",
+      "Text": "价值（或范围起始值）"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_From_TT",
+      "Text": "要查找的值。如果下方设置了结束值，则查找从此值到结束值之间的所有值。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_To_Hint",
+      "Text": "超出范围（可选）"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_To_TT",
+      "Text": "留空以仅查找上述值。设置为查找范围，例如用于通过“添加”移动一组标志。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Only_Header",
+      "Text": "仅"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Only_Header_TT",
+      "Text": "限制要更改的参数，避免将作为标志使用的数值在实体或时间参数中也被更改。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Role_TT",
+      "Text": "仅涉及此类内容的参数（来自指令布局）。任何匹配的整数参数都进行更改。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Role_Any",
+      "Text": "任何参数"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Role_None",
+      "Text": "没有已知作用的参数"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Role_Entity",
+      "Text": "地图实体"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Role_EventFlag",
+      "Text": "事件标志"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Role_Param",
+      "Text": "参数行"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Role_Text",
+      "Text": "文本条目"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Role_MapId",
+      "Text": "地图 ID"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Role_MapPart",
+      "Text": "地图ID部分"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Param_Hint",
+      "Text": "参数名称（可选），例如 SpEffectParam"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Param_TT",
+      "Text": "仅此参数的行ID。对于参数依赖于另一个参数的情况（即物品ID及其物品类型），则指该行中它所引用的参数。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Instruction_Hint",
+      "Text": "指令（可选），例如 2003[66] 或 Set Event Flag"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Instruction_TT",
+      "Text": "仅此指令的行：其关键部分，或其名称的一部分。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Call_Targets",
+      "Text": "包含初始化事件目标"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Call_Targets_TT",
+      "Text": "同时更改初始化事件开始的事件ID。默认情况下关闭：要重新编号事件，请使用更改事件ID，这也会更新事件本身。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Change_Header",
+      "Text": "更改"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Change_Header_TT",
+      "Text": "每个被认为有价值的东西都变成了现实。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Op_TT",
+      "Text": "设置后会在所有地方写入相同的值。将每个值增加一定的量（负数表示减少），同时保持数值范围有序。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Op_Set",
+      "Text": "设置为"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Op_Add",
+      "Text": "添加"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Set_Hint",
+      "Text": "新值"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Add_Hint",
+      "Text": "要添加的金额（负数表示减去）"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Operand_TT",
+      "Text": "整数或0x十六进制。不符合参数类型的值会被列出但不会被更改。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Scope_Header_TT",
+      "Text": "在哪里进行更改：选定的事件、选定的文件或所有事件文件。尚未打开的文件会被读取以进行预览。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Need_From",
+      "Text": "输入要查找的值。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Need_Operand",
+      "Text": "输入新值，或要添加的金额。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Bad_Range",
+      "Text": "范围的末端低于其起始点。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Actions_Header_TT",
+      "Text": "预览，查看列表，然后应用。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Preview",
+      "Text": "预览"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Preview_TT",
+      "Text": "列出这将会产生的所有变化，而不做任何修改。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Apply",
+      "Text": "应用 {0} 更改"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Apply_TT",
+      "Text": "将已进行的更改作为一步撤销操作进行更改（Ctrl+Z会撤销所有更改）。跳过自预览以来编辑的值。保存时会写入已更改的文件。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Clear_TT",
+      "Text": "清除预览。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Subject_Set",
+      "Text": "{0} 设置为 {1}"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Subject_Add",
+      "Text": "{0} 加上 {1}"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Applied",
+      "Text": "EMEVD编辑器：批量编辑更改了{1}文件中的{0}值。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Stale",
+      "Text": "EMEVD 编辑器：自预览以来有 {0} 个值被编辑，已跳过。重新预览以包含这些值。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Changes_Header",
+      "Text": "更改"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Changes_Header_TT",
+      "Text": "每个计划中的变更。取消勾选一个变更以将其移除；点击一行以进入该变更。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Changes_Running",
+      "Text": "目前{0}在{1}文件中发生了{2}次更改..."
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Changes_Done",
+      "Text": "{1} 个文件中更改了 {0} 个值（{2}）。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Out_Of_Range",
+      "Text": "{0} 值不符合其参数的类型，因此不会发生变化。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Include_All",
+      "Text": "包含全部"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Include_All_TT",
+      "Text": "每次更改时都会触发。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Include_None",
+      "Text": "全不包含"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Include_None_TT",
+      "Text": "取消勾选所有更改，这样你只能勾选你想要的那些。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Row_Include_TT",
+      "Text": "在应用时进行此更改。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Row_Out_Of_Range_TT",
+      "Text": "新值不符合此参数的类型，因此无法更改。"
+    },
+    {
+      "Key": "EMEVD_MassEditTool_Doesnt_Fit",
+      "Text": "{0}（无法容纳于 {1}）"
+    },
+    {
+      "Key": "EMEVD_ToolWindow_View_Toggle_Called_By",
+      "Text": "调用方"
+    },
+    {
+      "Key": "EMEVD_ToolWindow_View_Toggle_Palette",
+      "Text": "命令面板"
+    },
+    {
+      "Key": "EMEVD_ToolWindow_View_Toggle_Problems",
+      "Text": "问题"
+    },
+    {
+      "Key": "EMEVD_Edit_Op_Up",
+      "Text": "向上移动"
+    },
+    {
+      "Key": "EMEVD_Edit_Op_Down",
+      "Text": "向下移动"
+    },
+    {
+      "Key": "EMEVD_Edit_Op_Copy",
+      "Text": "复制"
+    },
+    {
+      "Key": "EMEVD_Edit_Op_Cut",
+      "Text": "剪切"
+    },
+    {
+      "Key": "EMEVD_Edit_Op_Paste",
+      "Text": "粘贴"
+    },
+    {
+      "Key": "EMEVD_Edit_Op_Duplicate",
+      "Text": "复制"
+    },
+    {
+      "Key": "EMEVD_Edit_Op_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "EMEVD_Edit_Op_Delete_TT",
+      "Text": "删除所选块。当一个C块及其内部的所有内容被删除时，当没有其他跳转到达该位置时， goto的关闭标签也会被删除。"
+    },
+    {
+      "Key": "EMEVD_Edit_Op_Move",
+      "Text": "移动"
+    },
+    {
+      "Key": "EMEVD_Edit_Op_Insert",
+      "Text": "插入 {0}"
+    },
+    {
+      "Key": "EMEVD_Edit_Skip_Overflow",
+      "Text": "第 {0} 行的跳转需要计数 {1}，超出其计数参数所能表示的范围"
+    },
+    {
+      "Key": "EMEVD_Edit_Op_Wrap_Menu",
+      "Text": "包裹中"
+    },
+    {
+      "Key": "EMEVD_Edit_Op_Wrap_TT",
+      "Text": "在选定的块前面添加一个新的跳过或跳转指令，使其成为一个仅在未跳跃时运行的C块。跳过的计数由系统设定；跳转指令在块之后获得一个新的标签。新指令的其他参数从默认值开始，因此接下来设置其条件。"
+    },
+    {
+      "Key": "EMEVD_Edit_Op_Wrap_Skip",
+      "Text": "跳过"
+    },
+    {
+      "Key": "EMEVD_Edit_Op_Wrap_Goto",
+      "Text": "前往"
+    },
+    {
+      "Key": "EMEVD_Edit_Op_Wrap",
+      "Text": "包裹在{0}中"
+    },
+    {
+      "Key": "EMEVD_Edit_Wrap_Not_Adjacent",
+      "Text": "选择同一块内相邻的块。"
+    },
+    {
+      "Key": "EMEVD_Edit_Wrap_Failed",
+      "Text": "EMEVD编辑器：无法包围选择区域。其块在单个块内并不相邻，跳转到或跳过它们之外的区域会进入这些块，或者没有空闲的标签ID。"
+    },
+    {
+      "Key": "EMEVD_Edit_Copied",
+      "Text": "EMEVD 编辑器：已复制 {0} 条指令。"
+    },
+    {
+      "Key": "EMEVD_Edit_Refused",
+      "Text": "EMEVD编辑器：{0} 未完成，因为它会添加：{1}。"
+    },
+    {
+      "Key": "EMEVD_PaletteTool_Header",
+      "Text": "命令面板"
+    },
+    {
+      "Key": "EMEVD_PaletteTool_Hint",
+      "Text": "双击一个指令，将其插入到底部选定的块之后。或者将其拖动到脚本窗口上：拖到某个块的前面进行插入，拖到C块的底部进行插入到该块的末尾，或者拖到事件头标进行插入到顶部。其参数从默认值开始。"
+    },
+    {
+      "Key": "EMEVD_PaletteTool_No_Layouts",
+      "Text": "此游戏的指令布局未加载。"
+    },
+    {
+      "Key": "EMEVD_PaletteTool_No_Event",
+      "Text": "选择要插入的事件。"
+    },
+    {
+      "Key": "EMEVD_PaletteTool_Instructions_Header",
+      "Text": "指令"
+    },
+    {
+      "Key": "EMEVD_PaletteTool_Instructions_Header_TT",
+      "Text": "游戏中布局中的每个指令，按类别分类。按名称或键过滤，例如2003[66]。"
+    },
+    {
+      "Key": "EMEVD_PaletteTool_Item_TT",
+      "Text": "{0}\n布局：{1}\n原版使用次数：{2}"
+    },
+    {
+      "Key": "EMEVD_ProblemsTool_Header",
+      "Text": "问题"
+    },
+    {
+      "Key": "EMEVD_ProblemsTool_Hint",
+      "Text": "检查所选文件的每个事件，每当文件发生变化时再次运行。点击问题以查看该问题。原始文件也有一些这样的问题（比如进入从未定义的标签，调用传递的参数少于事件读取的参数），所以它们并不总是错误。拒绝那些会在现有行中添加问题的编辑。"
+    },
+    {
+      "Key": "EMEVD_ProblemsTool_No_File",
+      "Text": "选择一个文件进行检查。"
+    },
+    {
+      "Key": "EMEVD_ProblemsTool_Summary_Header",
+      "Text": "摘要"
+    },
+    {
+      "Key": "EMEVD_ProblemsTool_Summary_Header_TT",
+      "Text": "所选文件中各类问题的数量。"
+    },
+    {
+      "Key": "EMEVD_ProblemsTool_None",
+      "Text": "在{0}中未找到问题。"
+    },
+    {
+      "Key": "EMEVD_ProblemsTool_Count",
+      "Text": "{0} 在 {1} 中出现问题：{2}。"
+    },
+    {
+      "Key": "EMEVD_ProblemsTool_List_Header",
+      "Text": "问题"
+    },
+    {
+      "Key": "EMEVD_ProblemsTool_List_Header_TT",
+      "Text": "按事件和行列出所有问题。可按事件 ID 或问题类型筛选。"
+    },
+    {
+      "Key": "EMEVD_ProblemsTool_Where_Line",
+      "Text": "事件 {0}，行 {1}"
+    },
+    {
+      "Key": "EMEVD_ProblemsTool_Where_Event",
+      "Text": "事件 {0}"
+    },
+    {
+      "Key": "EMEVD_Problem_SkipPastEnd",
+      "Text": "跳过结尾部分"
+    },
+    {
+      "Key": "EMEVD_Problem_SkipPastEnd_TT",
+      "Text": "跳转计数超出了事件的最后一行。"
+    },
+    {
+      "Key": "EMEVD_Problem_GotoNoLabel",
+      "Text": "无标签的goto语句"
+    },
+    {
+      "Key": "EMEVD_Problem_GotoNoLabel_TT",
+      "Text": "没有带有此编号的标签出现在goto之后。"
+    },
+    {
+      "Key": "EMEVD_Problem_ParamNoInstruction",
+      "Text": "没有指令的参数"
+    },
+    {
+      "Key": "EMEVD_Problem_ParamNoInstruction_TT",
+      "Text": "事件参数指向事件中不存在的指令索引。"
+    },
+    {
+      "Key": "EMEVD_Problem_ParamNotOnArg",
+      "Text": "参数未使用其参数"
+    },
+    {
+      "Key": "EMEVD_Problem_ParamNotOnArg_TT",
+      "Text": "一个事件参数写入的位置不在参数的起始位置，或者超出了指令参数的范围。"
+    },
+    {
+      "Key": "EMEVD_Problem_Undecoded",
+      "Text": "未解码的指令"
+    },
+    {
+      "Key": "EMEVD_Problem_Undecoded_TT",
+      "Text": "没有布局可解码此指令的字节。"
+    },
+    {
+      "Key": "EMEVD_Problem_CallTooFewArgs",
+      "Text": "参数太少"
+    },
+    {
+      "Key": "EMEVD_Problem_CallTooFewArgs_TT",
+      "Text": "初始化事件传递的参数字节数（传递的/需要的）少于其事件参数读取的数量。"
+    },
+    {
+      "Key": "EMEVD_Problem_UnallocatedFlag",
+      "Text": "游戏未存储该标志"
+    },
+    {
+      "Key": "EMEVD_Problem_OwnFlagUnallocated",
+      "Text": "自身标志未由游戏存储"
+    },
+    {
+      "Key": "EMEVD_Problem_OwnFlagUnallocated_TT",
+      "Text": "这行代码触发了一个事件，该事件会检查其自身的标志（目标事件标志类型：事件ID + 槽号），但游戏并不存储该标志（事件ID + 槽号，或者对于常见的事件，是地图的5xxx标志）。该事件无法记录其已结束，因此每次重新加载后都会再次运行。"
+    },
+    {
+      "Key": "EMEVD_Problem_OwnFlagShared",
+      "Text": "与另一个事件共享的自身标志"
+    },
+    {
+      "Key": "EMEVD_Problem_OwnFlagShared_TT",
+      "Text": "这行代码显示了它开始的事件与文件中另一个事件相同的标志（事件ID和槽位与另一个事件的ID重叠，或者一个通用事件的5xxx标志在1000行之后重复）。当任一事件结束时，另一个事件会认为自己的标志仍然有效。"
+    },
+    {
+      "Key": "EMEVD_Problem_UnallocatedFlag_TT",
+      "Text": "游戏未分配此事件标志：读取结果始终为关闭，设置它也不起作用。"
+    },
+    {
+      "Key": "EMEVD_View_Toggle_Structured",
+      "Text": "结构化视图"
+    },
+    {
+      "Key": "EMEVD_View_Toggle_Structured_TT",
+      "Text": "显示跳过和到达的C块，这些C块持有它们跳跃过的线条，包括 Else 部分，并在流的上方显示评估它们的条件。关闭后可以看到每一行都是平的，每次跳跃都作为边距中的括号显示。无论哪种方式，文件都是相同的。"
+    },
+    {
+      "Key": "EMEVD_View_Toggle_Arg_Names",
+      "Text": "参数名称"
+    },
+    {
+      "Key": "EMEVD_View_Toggle_Arg_Names_TT",
+      "Text": "在块中于每个参数值前显示参数名。关闭后每行可容纳更多值。"
+    },
+    {
+      "Key": "EMEVD_Comments_Toggle",
+      "Text": "注释"
+    },
+    {
+      "Key": "EMEVD_Comments_Toggle_TT",
+      "Text": "在方块旁边显示评论气泡。评论是您自己的笔记：它们不会保存到EMEVD中，而是保存在.smithbox/Project/EMEVD/Comments目录下与项目一起。"
+    },
+    {
+      "Key": "EMEVD_Comment_Add",
+      "Text": "添加评论"
+    },
+    {
+      "Key": "EMEVD_Comment_Edit",
+      "Text": "编辑注释"
+    },
+    {
+      "Key": "EMEVD_Comment_Remove",
+      "Text": "移除注释"
+    },
+    {
+      "Key": "EMEVD_Comment_Add_TT",
+      "Text": "关于这个块的一个说明，它显示在旁边的气泡中。它保存在项目中，不在EMEVD中，并且随着块的移动而移动。虽然文件有未保存的更改，但评论更改会在文件保存时写入。"
+    },
+    {
+      "Key": "EMEVD_Comment_Hint",
+      "Text": "点击保留，按Esc丢弃"
+    },
+    {
+      "Key": "EMEVD_Comment_Bubble_TT",
+      "Text": "{0}\n\n单击编辑；右键单击移除。"
+    },
+    {
+      "Key": "EMEVD_Comments_Failed_Load",
+      "Text": "[EMEVD Editor] {0} 中的评论无法读取。"
+    },
+    {
+      "Key": "EMEVD_Comments_Failed_Save",
+      "Text": "[EMEVD Editor] 评论无法写入到 {0}。"
+    },
+    {
+      "Key": "EMEVD_View_Toggle_Inline_MustSub",
+      "Text": "必须实施的子事件"
+    },
+    {
+      "Key": "EMEVD_View_Toggle_Inline_MustSub_TT",
+      "Text": "将每个 Call MustSubEvent 显示为其运行的 SpEffectMustSub 事件，并填入调用的值。单击值可编辑调用。关闭后可查看调用本身。"
+    },
+    {
+      "Key": "EMEVD_View_Collapse_All",
+      "Text": "折叠所有方块"
+    },
+    {
+      "Key": "EMEVD_View_Collapse_All_TT",
+      "Text": "将所选事件的每个C块和开关折叠到其标题处。"
+    },
+    {
+      "Key": "EMEVD_View_Expand_All",
+      "Text": "展开所有块"
+    },
+    {
+      "Key": "EMEVD_View_Expand_All_TT",
+      "Text": "展开所选事件的所有 C 块和 switch。"
+    },
+    {
+      "Key": "EMEVD_Data_Failed_Load_Layouts",
+      "Text": "EMEVD编辑器：未能读取指令布局{0}。"
+    },
+    {
+      "Key": "EMEVD_Data_Setup_Primary_Bank_PASS",
+      "Text": "EMEVD编辑器：找到{0}个事件文件。"
+    },
+    {
+      "Key": "EMEVD_Data_Setup_Primary_Bank_FAIL",
+      "Text": "EMEVD编辑器：未能列出事件文件。"
+    },
+    {
+      "Key": "EMEVD_Data_Log_Failed_to_Find_File",
+      "Text": "EMEVD 编辑器：找不到 {0}。"
+    },
+    {
+      "Key": "EMEVD_Data_Log_Failed_to_Read_File",
+      "Text": "EMEVD编辑器：未能读取{0}。"
+    },
+    {
+      "Key": "EMEVD_Data_Log_Failed_to_Read_Emeld",
+      "Text": "EMEVD编辑器：无法读取{0}中的事件名称。事件显示时没有名称。"
+    },
+    {
+      "Key": "EMEVD_Data_Log_Failed_to_Write_File",
+      "Text": "EMEVD编辑器：未能写入{0}。仍有未保存的更改。"
+    },
+    {
+      "Key": "EMEVD_Menubar_Save_TT",
+      "Text": "将所有有未保存更改的事件文件写入项目文件夹，并采用与游戏文件相同的压缩方式。未编辑的文件保持不变。"
+    },
+    {
+      "Key": "EMEVD_Edit_Not_A_Number",
+      "Text": "EMEVD编辑器：'{0}' 不是一个数字。请输入一个整数，或者以 0x 开头的十六进制数。"
+    },
+    {
+      "Key": "EMEVD_Edit_Out_Of_Range",
+      "Text": "EMEVD编辑器：{0}不符合此参数范围（从{1}到{2}）。"
+    },
+    {
+      "Key": "EMEVD_Edit_Enum_Unnamed",
+      "Text": "{0}：（未知值）"
+    },
+    {
+      "Key": "EMEVD_Edit_Hex_Invalid",
+      "Text": "EMEVD 编辑器：“{0}”不是完整字节数的十六进制数据。"
+    },
+    {
+      "Key": "EMEVD_Edit_Raw_TT",
+      "Text": "没有布局解码此指令，因此您直接编辑其字节。长度保持不变。"
+    },
+    {
+      "Key": "EMEVD_Edit_Raw_Length",
+      "Text": "EMEVD编辑器：该指令有{0}字节的参数。请输入 exactly 那么多。"
+    },
+    {
+      "Key": "EMEVD_Edit_Rest_TT",
+      "Text": "当玩家休息时，事件会发生什么：继续运行，从顶部重新开始，或者结束。"
+    },
+    {
+      "Key": "EMEVD_Edit_Flow_Arg_Warning",
+      "Text": "此指令会跳转：更改其跳转计数或标签会改变运行的行。括号会随编辑更新。"
+    },
+    {
+      "Key": "EMEVD_Edit_Slot",
+      "Text": "参数"
+    },
+    {
+      "Key": "EMEVD_Edit_Slot_None",
+      "Text": "（无：存储值）"
+    },
+    {
+      "Key": "EMEVD_Edit_Slot_TT",
+      "Text": "事件开始参数，在事件开始时写入此值。如果参数为空，则使用文件中存储的值。"
+    },
+    {
+      "Key": "EMEVD_Edit_Slot_New",
+      "Text": "新槽位 {0}"
+    },
+    {
+      "Key": "EMEVD_Edit_Slot_New_TT",
+      "Text": "在事件的最后一个插槽之后添加一个插槽。每个启动此事件的初始化事件都必须为其传递一个值，否则游戏将读取其给定的参数。"
+    },
+    {
+      "Key": "EMEVD_FileList_Header",
+      "Text": "事件文件"
+    },
+    {
+      "Key": "EMEVD_FileList_Header_TT",
+      "Text": "项目的 .emevd 文件。common 保存了在所有地方运行的事件；common_func 保存了其他文件以 Initialize Common Event 开头的共享事件；每个地图文件保存了该地图的事件。当首次选择文件时，文件会被读取。"
+    },
+    {
+      "Key": "EMEVD_FileList_No_Files",
+      "Text": "事件文件夹中未找到 .emevd 文件。"
+    },
+    {
+      "Key": "EMEVD_FileList_Event_Count",
+      "Text": "{0} 事件"
+    },
+    {
+      "Key": "EMEVD_FileList_In_Project_TT",
+      "Text": "该项目拥有自己的一份该文件副本。"
+    },
+    {
+      "Key": "EMEVD_EventList_Header",
+      "Text": "事件"
+    },
+    {
+      "Key": "EMEVD_EventList_Header_TT",
+      "Text": "通过ID筛选选定的文件事件。名称来自文件旁边的.emeld，仅适用于DS1、DS1R、BB和The Duskbloods。按ID或名称进行筛选。"
+    },
+    {
+      "Key": "EMEVD_EventList_No_File",
+      "Text": "选择一个文件。"
+    },
+    {
+      "Key": "EMEVD_EventList_Not_Loaded",
+      "Text": "无法读取文件。"
+    },
+    {
+      "Key": "EMEVD_EventList_Event_Info",
+      "Text": "({0})"
+    },
+    {
+      "Key": "EMEVD_Alias_Menu",
+      "Text": "别名"
+    },
+    {
+      "Key": "EMEVD_Alias_Menu_File_TT",
+      "Text": "设置此文件的别名，存储在项目的地图名称别名中。要删除它，请留空名称并确认。"
+    },
+    {
+      "Key": "EMEVD_Alias_Menu_Event_TT",
+      "Text": "设置此事件的别名，该别名存储在项目的“Events aliases”文件中，文件编号为id。该别名会替换列表中事件的.emld名称。要删除它，请保持名称为空并确认。"
+    },
+    {
+      "Key": "EMEVD_Alias_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "EMEVD_Alias_Emeld_Name",
+      "Text": "名称：{0}"
+    },
+    {
+      "Key": "EMEVD_Alias_Confirm",
+      "Text": "确认"
+    },
+    {
+      "Key": "EMEVD_Alias_Confirm_TT",
+      "Text": "将别名保存到项目的别名文件夹。编辑后离开名称字段（按 Enter 或单击其他位置）也会保存；按 Escape 放弃编辑。"
+    },
+    {
+      "Key": "EMEVD_Alias_Removed",
+      "Text": "（已移除）"
+    },
+    {
+      "Key": "EMEVD_Alias_Log_Updated",
+      "Text": "别名 {0}：{1}"
+    },
+    {
+      "Key": "EMEVD_Script_Header",
+      "Text": "脚本"
+    },
+    {
+      "Key": "EMEVD_Script_Header_TT",
+      "Text": "所选事件以块的形式呈现，每条指令一个。\n点击某个值进行编辑或将其链接到事件参数。拖动块以移动它（C块随其主体移动），或右键点击进行复制、粘贴、复制、移动或删除；Alt+上/下键移动它，Ctrl+Z撤销操作，Ctrl+S保存文件。\nCtrl+点击可以添加或移除选中的块，Shift+点击或Shift+上/下键可以选择范围，而Ctrl+A则选择整个事件；编辑和拖动块后，会对所有选中的块生效。\n蓝色六边形是条件，橙色方块控制流程，红色方块结束事件，紫色方块开始其他事件，而其他颜色则是按类别的命令。\n一个跳过或跳转会覆盖整个块，这是一个包含它所跳过的行的C块（它们仅在未跳转时运行），并且当主体结束时通过跳过某个行来结束。跳转到包含块末尾被标记为退出。一系列跳转到不嵌套的标签是开关：其其他跳转，当没有跳转时的默认部分，然后每个标签一个情况。点击块的插入点（或按左/右键）可以折叠或展开它。条件位于等待、跳过、结束或跳转的上方，由一条条带连接。\n那些不嵌套的跳跃会在左侧保留一个括号：跳过橙色，进入蓝色，当它们跑过活动的终点或错过标签时变为红色。\n黄色药丸是事件参数：其值来自启动该事件时提供的参数。\n通过上下移动选择范围，按Enter键或双击触发初始化事件，按Backspace键返回。"
+    },
+    {
+      "Key": "EMEVD_Script_No_Event",
+      "Text": "选择一个事件。"
+    },
+    {
+      "Key": "EMEVD_Script_Else",
+      "Text": "否则"
+    },
+    {
+      "Key": "EMEVD_Script_Case",
+      "Text": "案例"
+    },
+    {
+      "Key": "EMEVD_Script_Default",
+      "Text": "默认"
+    },
+    {
+      "Key": "EMEVD_Script_Default_TT",
+      "Text": "开关的默认部分：当其所有目标都不跳跃时运行的内容。在此处放置一个块，将其添加到默认部分的开始处。"
+    },
+    {
+      "Key": "EMEVD_Script_Switch",
+      "Text": "switch"
+    },
+    {
+      "Key": "EMEVD_Script_Collapsed",
+      "Text": "{0} 行被隐藏"
+    },
+    {
+      "Key": "EMEVD_Script_Drag",
+      "Text": "移动 {0}"
+    },
+    {
+      "Key": "EMEVD_Script_Drag_Many",
+      "Text": "移动选定的行 {0}"
+    },
+    {
+      "Key": "EMEVD_Properties_Many",
+      "Text": "已选择{0}行"
+    },
+    {
+      "Key": "EMEVD_Properties_Many_TT",
+      "Text": "块编辑（移动、复制、剪切、创建副本、删除、拖动）会作用于所有选中行。选中的 C 块包含其主体，因此主体内的行只计一次。下方字段显示最后单击的行。"
+    },
+    {
+      "Key": "EMEVD_Script_Foot_TT",
+      "Text": "这个C块的最后部分。在此处放置一个块，将其添加到块的最后部分。"
+    },
+    {
+      "Key": "EMEVD_Script_Exit",
+      "Text": "退出 {0} 个块"
+    },
+    {
+      "Key": "EMEVD_Script_Chip_TT",
+      "Text": "{0}：点击编辑"
+    },
+    {
+      "Key": "EMEVD_Script_Back_TT",
+      "Text": "返回跳转前所在的事件（Backspace）。"
+    },
+    {
+      "Key": "EMEVD_Filter_Hint",
+      "Text": "过滤块..."
+    },
+    {
+      "Key": "EMEVD_Filter_TT",
+      "Text": "按名称和值过滤块：指令名称和ID（例如2000[00]），参数名称和值，参数槽位以及Initialize Event开始的事件。不匹配的块将被灰色显示；当内部的一条规则匹配时，折叠的块保持亮显。\n\n使用 {0} 来要求在一个块中包含多个术语，并使用 {1} 来匹配多个术语中的任何一个。"
+    },
+    {
+      "Key": "EMEVD_Filter_Go_To",
+      "Text": "前往"
+    },
+    {
+      "Key": "EMEVD_Filter_Go_To_TT",
+      "Text": "选择下一个与筛选条件匹配的块，必要时循环到第一个，并展开隐藏它的已折叠块。在筛选器中按 Enter 作用相同。"
+    },
+    {
+      "Key": "EMEVD_Filter_Matches",
+      "Text": "{0} 与游戏不匹配"
+    },
+    {
+      "Key": "EMEVD_Script_Summary",
+      "Text": "{0} 条指令，{1} 个参数"
+    },
+    {
+      "Key": "EMEVD_Script_Undecoded",
+      "Text": "{0} 未解码"
+    },
+    {
+      "Key": "EMEVD_Script_Undecoded_TT",
+      "Text": "没有布局的指令，或字节不符合其任何形式的指令。它们显示为原始字节。原版文件没有此类指令，因此它们来自模组或布局缺失。"
+    },
+    {
+      "Key": "EMEVD_Script_Bad_Params",
+      "Text": "{0} 个错误的参数"
+    },
+    {
+      "Key": "EMEVD_Script_Bad_Params_TT",
+      "Text": "指向没有指令的事件参数，或者指向不是参数开始的字节。游戏会将值写入错误的位置。"
+    },
+    {
+      "Key": "EMEVD_Script_Broken_Spans",
+      "Text": "{0} 不匹配的跳跃次数"
+    },
+    {
+      "Key": "EMEVD_Script_Broken_Spans_TT",
+      "Text": "超出事件末尾的跳转，或之后没有匹配标签的 Goto。显示为红色括号。\n原版文件中也存在一些（例如《艾尔登法环》公共事件 715 跳转到从未定义的标签 1），因此不一定是错误。尚未确认游戏会如何处理它们。"
+    },
+    {
+      "Key": "EMEVD_Script_Hat_Title",
+      "Text": "事件 {0}"
+    },
+    {
+      "Key": "EMEVD_Script_Hat_Rest",
+      "Text": "在休息时：{0}"
+    },
+    {
+      "Key": "EMEVD_Script_Hat_Params",
+      "Text": "参数"
+    },
+    {
+      "Key": "EMEVD_Script_Hat_TT",
+      "Text": "事件标题。点击在属性窗口中查看其参数。"
+    },
+    {
+      "Key": "EMEVD_Script_Layer",
+      "Text": "层 {0}"
+    },
+    {
+      "Key": "EMEVD_Script_Call_Missing",
+      "Text": "（事件未找到）"
+    },
+    {
+      "Key": "EMEVD_Script_Inline_Via",
+      "Text": "通过 {0}"
+    },
+    {
+      "Key": "EMEVD_Script_Inline_Sets",
+      "Text": "在MustSub事件中设置{0}"
+    },
+    {
+      "Key": "EMEVD_Script_Inline_Fixed_TT",
+      "Text": "{0}：由 SpEffectMustSub 中的 {1} 固定，所有对它的调用共享"
+    },
+    {
+      "Key": "EMEVD_Script_Inline_TT",
+      "Text": "{0} {1}，由MustSub活动{2}运行。\n显示在{3} {4}的位置上（视图 > 必须显示的事件）\n双击以打开MustSub事件。"
+    },
+    {
+      "Key": "EMEVD_Script_Block_TT",
+      "Text": "{0} {1}\n类别：{2}\n布局：{3}"
+    },
+    {
+      "Key": "EMEVD_Script_Block_No_Layout_TT",
+      "Text": "{0}\n此指令没有布局：显示为原始字节。"
+    },
+    {
+      "Key": "EMEVD_Script_Block_Call_TT",
+      "Text": "双击或按 Enter 转到其启动的事件。"
+    },
+    {
+      "Key": "EMEVD_Rest_Default",
+      "Text": "继续运行"
+    },
+    {
+      "Key": "EMEVD_Rest_Restart",
+      "Text": "重启"
+    },
+    {
+      "Key": "EMEVD_Rest_End",
+      "Text": "终点"
+    },
+    {
+      "Key": "EMEVD_Properties_Header",
+      "Text": "属性"
+    },
+    {
+      "Key": "EMEVD_Properties_Header_TT",
+      "Text": "所选指令的布局和参数；选中事件头时，则显示事件头的参数。"
+    },
+    {
+      "Key": "EMEVD_Properties_Nothing",
+      "Text": "选择一个事件或指令。"
+    },
+    {
+      "Key": "EMEVD_Properties_Event_ID",
+      "Text": "事件 ID"
+    },
+    {
+      "Key": "EMEVD_Properties_Event_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "EMEVD_Properties_Event_Rest",
+      "Text": "在休息时"
+    },
+    {
+      "Key": "EMEVD_Properties_Event_Instructions",
+      "Text": "指令"
+    },
+    {
+      "Key": "EMEVD_Properties_Event_Parameters",
+      "Text": "参数"
+    },
+    {
+      "Key": "EMEVD_Properties_Parameter_Table",
+      "Text": "参数"
+    },
+    {
+      "Key": "EMEVD_Properties_Parameter_Table_TT",
+      "Text": "当事件开始时，每个参数将事件起始参数的字节（槽位X<偏移量>_<大小>）复制到一条指令的参数中。"
+    },
+    {
+      "Key": "EMEVD_Properties_Col_Slot",
+      "Text": "插槽"
+    },
+    {
+      "Key": "EMEVD_Properties_Col_Line",
+      "Text": "说明"
+    },
+    {
+      "Key": "EMEVD_Properties_Col_Target",
+      "Text": "字节"
+    },
+    {
+      "Key": "EMEVD_Properties_Col_Arg",
+      "Text": "参数"
+    },
+    {
+      "Key": "EMEVD_Properties_Col_Type",
+      "Text": "类型"
+    },
+    {
+      "Key": "EMEVD_Properties_Col_Value",
+      "Text": "值"
+    },
+    {
+      "Key": "EMEVD_Properties_Col_Meaning",
+      "Text": "含义"
+    },
+    {
+      "Key": "EMEVD_Properties_Param_No_Arg",
+      "Text": "（不是参数开始）"
+    },
+    {
+      "Key": "EMEVD_Properties_Line",
+      "Text": "行"
+    },
+    {
+      "Key": "EMEVD_Properties_Key",
+      "Text": "说明"
+    },
+    {
+      "Key": "EMEVD_Properties_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "EMEVD_Properties_Unnamed",
+      "Text": "（未命名）"
+    },
+    {
+      "Key": "EMEVD_Properties_No_Layout",
+      "Text": "（无布局）"
+    },
+    {
+      "Key": "EMEVD_Properties_Japanese_Name",
+      "Text": "发行版名称"
+    },
+    {
+      "Key": "EMEVD_Properties_Class",
+      "Text": "类别"
+    },
+    {
+      "Key": "EMEVD_Properties_Confidence",
+      "Text": "布局"
+    },
+    {
+      "Key": "EMEVD_Properties_Source",
+      "Text": "定义来自"
+    },
+    {
+      "Key": "EMEVD_Properties_Exe",
+      "Text": "游戏 Exe"
+    },
+    {
+      "Key": "EMEVD_Properties_Name_Source",
+      "Text": "名称证据"
+    },
+    {
+      "Key": "EMEVD_Properties_Uses",
+      "Text": "原版用途"
+    },
+    {
+      "Key": "EMEVD_Properties_Layer",
+      "Text": "图层遮罩"
+    },
+    {
+      "Key": "EMEVD_Properties_Raw",
+      "Text": "原始字节"
+    },
+    {
+      "Key": "EMEVD_Properties_Arg_Optional_TT",
+      "Text": "可选：某些原始版本的使用在此参数之前结束。"
+    },
+    {
+      "Key": "EMEVD_Properties_Arg_Inferred_TT",
+      "Text": "推断：不在任何发布的定义中，但可以从游戏的数据中推算出来。"
+    },
+    {
+      "Key": "EMEVD_Properties_Arg_Param_TT",
+      "Text": "当事件开始时，由事件参数设置。该文件此处包含{0}。"
+    },
+    {
+      "Key": "EMEVD_Properties_Enum_Unknown",
+      "Text": "（不是已知值）"
+    },
+    {
+      "Key": "EMEVD_Properties_Call_Missing",
+      "Text": "事件 {0} 不在此文件、common_func 或 common 中。"
+    },
+    {
+      "Key": "EMEVD_Properties_Call_Go",
+      "Text": "前往 {0}：{1}"
+    },
+    {
+      "Key": "EMEVD_Properties_Search_Hint",
+      "Text": "搜索..."
+    },
+    {
+      "Key": "EMEVD_Properties_Search_TT",
+      "Text": "仅显示与条件匹配的详细信息、参数和参数。参数通过名称、发货名称或类型进行匹配；详细信息通过标签或值进行匹配。\n以+连接的术语必须全部匹配，以|连接的术语如果有的话则匹配，而以!开头的术语则必须不匹配。"
+    },
+    {
+      "Key": "EMEVD_Properties_Section_TT",
+      "Text": "双击以显示或隐藏此部分。"
+    },
+    {
+      "Key": "EMEVD_Properties_Section_Details",
+      "Text": "详细信息"
+    },
+    {
+      "Key": "EMEVD_Properties_Section_Details_TT",
+      "Text": "该指令是什么，其布局来自何处，以及原版游戏使用它的频率是多少。"
+    },
+    {
+      "Key": "EMEVD_Properties_Section_Event_TT",
+      "Text": "事件的 ID、名称、Rest 行为和大小。"
+    },
+    {
+      "Key": "EMEVD_Properties_Section_Args",
+      "Text": "参数"
+    },
+    {
+      "Key": "EMEVD_Properties_Section_Args_TT",
+      "Text": "指令的参数。每个值下面都标注了其含义或所指的内容。"
+    },
+    {
+      "Key": "EMEVD_Properties_Section_Raw_TT",
+      "Text": "文件中存储的指令参数字节数。"
+    },
+    {
+      "Key": "EMEVD_Picker_Hint_TT",
+      "Text": "右键单击转到该条目，或从列表中选择另一个。"
+    },
+    {
+      "Key": "EMEVD_Picker_Go_To",
+      "Text": "转到 {0}"
+    },
+    {
+      "Key": "EMEVD_Picker_Title",
+      "Text": "从{0}中选择"
+    },
+    {
+      "Key": "EMEVD_Picker_Filter_Hint",
+      "Text": "搜索..."
+    },
+    {
+      "Key": "EMEVD_Picker_Filter_TT",
+      "Text": "仅显示其ID或名称与条件匹配的条目。用+连接的术语必须全部匹配，用|连接的术语只要有一个匹配即可，而以!开头的术语则不得匹配。\n点击一个条目以将其ID写入参数中。"
+    },
+    {
+      "Key": "EMEVD_Picker_Count",
+      "Text": "{0} 条 {1} 条记录"
+    },
+    {
+      "Key": "EMEVD_Picker_No_Param",
+      "Text": "未加载 {0}：打开参数编辑器以列出其行。"
+    },
+    {
+      "Key": "EMEVD_Picker_No_Text",
+      "Text": "{0} 未加载：打开文本编辑器以列出其条目。"
+    },
+    {
+      "Key": "EMEVD_Picker_No_Map_File",
+      "Text": "常见文件没有地图，因此没有实体列表：输入实体ID。"
+    },
+    {
+      "Key": "EMEVD_Picker_Map_Not_Loaded",
+      "Text": "在地图编辑器中加载 {0} 以列出其实体。"
+    },
+    {
+      "Key": "EMEVD_Picker_Load_Map",
+      "Text": "在地图编辑器中加载 {0}"
+    },
+    {
+      "Key": "EMEVD_Picker_Load_Map_TT",
+      "Text": "在地图编辑器中加载地图。加载完成后再次右键点击该参数。"
+    },
+    {
+      "Key": "EMEVD_Picker_Flags_Title",
+      "Text": "命名的事件标志"
+    },
+    {
+      "Key": "EMEVD_Picker_No_Flags",
+      "Text": "该项目没有要列出的事件标志别名。"
+    },
+    {
+      "Key": "EMEVD_Picker_Maps_Title",
+      "Text": "项目的地图"
+    },
+    {
+      "Key": "EMEVD_Picker_No_Maps",
+      "Text": "项目的地图列表未加载。"
+    },
+    {
+      "Key": "EMEVD_Role_None",
+      "Text": "无"
+    },
+    {
+      "Key": "EMEVD_Role_Entity",
+      "Text": "地图实体"
+    },
+    {
+      "Key": "EMEVD_Role_EventFlag",
+      "Text": "事件标志"
+    },
+    {
+      "Key": "EMEVD_Role_EventFlag_Own_Offset",
+      "Text": "事件标志：此事件的自身标志（事件ID + 槽位）+ {0}"
+    },
+    {
+      "Key": "EMEVD_Role_EventFlag_Event_Id",
+      "Text": "事件标志：在《艾尔登法环》中，目标类型事件ID对应标志0，因此它并非真正的标志（常规游戏中从未使用）"
+    },
+    {
+      "Key": "EMEVD_Role_Param",
+      "Text": "参数行"
+    },
+    {
+      "Key": "EMEVD_Role_Text",
+      "Text": "文本条目"
+    },
+    {
+      "Key": "EMEVD_Role_MapId",
+      "Text": "地图ID"
+    },
+    {
+      "Key": "EMEVD_Role_MapPart",
+      "Text": "地图ID的一部分"
+    },
+    {
+      "Key": "EMEVD_Role_Source_TT",
+      "Text": "{0}，来自{1}：参考版本使用导入的参考EMEDFs中的参数类型；已发货版本使用游戏自己的日语参数名称。"
+    },
+    {
+      "Key": "EMEVD_Role_Set_By_Parameter",
+      "Text": "{0}，由事件参数设置"
+    },
+    {
+      "Key": "EMEVD_Role_Entity_None",
+      "Text": "没有实体"
+    },
+    {
+      "Key": "EMEVD_Role_Entity_Kinds",
+      "Text": "地图实体：{0}"
+    },
+    {
+      "Key": "EMEVD_Role_Param_Unknown",
+      "Text": "参数行（参数取决于一个没有布局名称的值）"
+    },
+    {
+      "Key": "EMEVD_Role_Param_None",
+      "Text": "{0}：无"
+    },
+    {
+      "Key": "EMEVD_Role_Param_Row",
+      "Text": "{0}行{1}"
+    },
+    {
+      "Key": "EMEVD_Role_Param_Named",
+      "Text": "{0}行{1}：{2}"
+    },
+    {
+      "Key": "EMEVD_Role_Text_None",
+      "Text": "{0}：无"
+    },
+    {
+      "Key": "EMEVD_Role_Text_Id",
+      "Text": "{0} 条目 {1}"
+    },
+    {
+      "Key": "EMEVD_Role_Text_Entry",
+      "Text": "{0}：{1}"
+    },
+    {
+      "Key": "EMEVD_Role_Map",
+      "Text": "地图 {0}"
+    },
+    {
+      "Key": "EMEVD_Role_Link_Entity_TT",
+      "Text": "在地图编辑器中显示实体 {0}（加载 {1}）。"
+    },
+    {
+      "Key": "EMEVD_Role_Link_Entity_Search_TT",
+      "Text": "此文件不属于任何地图，因此实体所属地图未知。改为在所有事件文件中搜索 {0}。"
+    },
+    {
+      "Key": "EMEVD_Role_Link_Flag_TT",
+      "Text": "搜索每个事件文件中的事件标志{0}。"
+    },
+    {
+      "Key": "EMEVD_Role_Link_Flag_Esd_TT",
+      "Text": "在ESD编辑器中对每个ESD（对话和角色脚本）的事件标志{0}进行搜索。"
+    },
+    {
+      "Key": "EMEVD_Role_Link_Param_TT",
+      "Text": "在参数编辑器中打开 {0} 的第 {1} 行。"
+    },
+    {
+      "Key": "EMEVD_Role_Link_Text_TT",
+      "Text": "在文本编辑器中打开 {0} 条目 {1}。"
+    },
+    {
+      "Key": "EMEVD_Role_Link_Map_TT",
+      "Text": "在地图编辑器中加载 {0}。"
+    },
+    {
+      "Key": "EMEVD_Confidence_Own_TT",
+      "Text": "游戏自身的发货定义。"
+    },
+    {
+      "Key": "EMEVD_Confidence_Shared_TT",
+      "Text": "另一款游戏的定义适用于所有原版用法，而《血源诅咒》和《黑暗血源》对此也达成一致。非常可能正确。"
+    },
+    {
+      "Key": "EMEVD_Confidence_Borrowed_TT",
+      "Text": "另一款游戏的定义符合所有原版用法。数据可证明布局正确；名称仅为建议，因为同一 ID 在另一款游戏中可能是不同指令。"
+    },
+    {
+      "Key": "EMEVD_Confidence_Exe_TT",
+      "Text": "布局基于游戏 exe 读取参数的方式。它没有预置名称。"
+    },
+    {
+      "Key": "EMEVD_Confidence_Inferred_TT",
+      "Text": "没有定义符合：布局仅从原始数据中推断得出。它没有名称。"
+    },
+    {
+      "Key": "EMEVD_Confidence_Reference_TT",
+      "Text": "布局和名称来自参考定义。它们与每个原版版本的使用方式逐字节匹配，且游戏可执行文件不会与它们相矛盾。"
+    },
+    {
+      "Key": "EMEVD_Window_Code",
+      "Text": "代码"
+    },
+    {
+      "Key": "EMEVD_View_Toggle_Code",
+      "Text": "代码窗口"
+    },
+    {
+      "Key": "EMEVD_View_Toggle_Code_TT",
+      "Text": "将选中的 EMEVD 文件显示为可阅读并以文本编辑的脚本。点击脚本外部时应用编辑。"
+    },
+    {
+      "Key": "EMEVD_Code_No_File",
+      "Text": "选择 EMEVD 文件以将其作为脚本查看。"
+    },
+    {
+      "Key": "EMEVD_Code_Events",
+      "Text": "{0} 事件"
+    },
+    {
+      "Key": "EMEVD_Code_Edit",
+      "Text": "脚本编辑：{0} 个事件已更改，{1} 个已添加，{2} 个已移除"
+    },
+    {
+      "Key": "EMEVD_Code_Not_Applied",
+      "Text": "未应用"
+    },
+    {
+      "Key": "EMEVD_Code_Not_Applied_TT",
+      "Text": "脚本中有一些更改尚未包含在文件中。这些更改会在您退出脚本、保存、撤销或选择其他文件时生效。"
+    },
+    {
+      "Key": "EMEVD_Code_Problem",
+      "Text": "行 {0}，列 {1}：{2}"
+    },
+    {
+      "Key": "EMEVD_Code_Problem_TT",
+      "Text": "由于这个问题，脚本未应用。修复后，点击退出脚本以应用。点击此处进入该行。"
+    },
+    {
+      "Key": "EMEVD_Code_Warning",
+      "Text": "行 {0}：{1}"
+    },
+    {
+      "Key": "EMEVD_Code_Discarded",
+      "Text": "对 {0} 的脚本更改未应用，因为第 {1} 行有问题：{2}"
+    },
+    {
+      "Key": "EMEVD_Code_Inexact",
+      "Text": "此文件无法以脚本形式直接显示，因此该脚本为只读。"
+    },
+    {
+      "Key": "EMEVD_Code_Inexact_TT",
+      "Text": "重新读取脚本无法还原此文件的精确内容，因此编辑它可能会改变你未改动的部分。请改为在脚本窗口中编辑此文件。\n\n详情：{0}"
+    },
+    {
+      "Key": "EMEVD_Code_Inexact_Detail",
+      "Text": "会有 {0} 个事件发生变化，{1} 条注释发生变化。"
+    },
+    {
+      "Key": "EMEVD_Code_Hover_Id",
+      "Text": "{0}, {1}"
+    },
+    {
+      "Key": "EMEVD_Code_Hover_Confidence",
+      "Text": "布局：{0}"
+    },
+    {
+      "Key": "EMEVD_Code_Hover_Value",
+      "Text": "{0}: {1}"
+    },
+    {
+      "Key": "EMEVD_Code_Hover_Step",
+      "Text": "事件 {0}（{1}），作为 {2}"
+    },
+    {
+      "Key": "EMEVD_Code_Hover_Passed",
+      "Text": "传递给 {0}，由 {1} 使用：{2}"
+    },
+    {
+      "Key": "EMEVD_Code_Hover_Passed_Plain",
+      "Text": "传递给事件 {0}（{1}），作为 {2}，该事件没有已知的用法含义。"
+    },
+    {
+      "Key": "EMEVD_Code_Hover_More",
+      "Text": "以及另外 {0} 个"
+    },
+    {
+      "Key": "EMEVD_Code_Hover_Slot",
+      "Text": "{0}：事件参数"
+    },
+    {
+      "Key": "EMEVD_Code_Hover_Slot_Desc",
+      "Text": "由启动此事件的对象设置：取其初始化事件传入值中从字节 {0} 开始的 {1} 个字节。"
+    },
+    {
+      "Key": "EMEVD_Code_Hover_Slot_Used",
+      "Text": "被 {1} 用作 {0}（{2}）"
+    },
+    {
+      "Key": "EMEVD_Code_Hover_Slot_Unused",
+      "Text": "此事件没有已知的用法含义。"
+    },
+    {
+      "Key": "EMEVD_Code_Hover_Caller",
+      "Text": "事件 {0} 传入 {1}"
+    },
+    {
+      "Key": "EMEVD_Code_Help_TT",
+      "Text": "作为脚本的文件。每个事件以 event <id> <rest behaviour>: 开头（default、restart 或 end），其指令以缩进形式跟随其后。\n\n一条指令写作 Name(args)；没有名称的指令写作 i<bank>_<id>(args)。值可以是数字（0x 表示十六进制），或者当参数有命名值时使用名称（On、Off、Main……）。X0_4 表示事件在字节 0 处、长度为 4 字节的参数：即事件启动时的初始值。\n\n覆盖整行的 skip 写作一个块：该 skip 行以 : 结尾并省略行数，被跳过的行缩进在其下方。其后的 else: 保存改为执行的行。skip 计数中的 break 会跳转到所在块的末尾（break 2：跳出两层块）；对于带 else 的块，其末尾是 else 部分的起始处。标签在后面的 goto 也是一个块，结束于其标签处。switch: 保存一组 goto；其后跟随 default: 和 case: 块，每个 case 以其标签开头。块的行数在应用脚本时计算；其他 skip 保留所写的行数。\n\nraw(bank, id, \"bytes\") 是在无法按名称书写时原样保留存储的指令。指令后加 layer <n> 设置其层。\n\n事件或指令上方以 # 开头的注释行是该块的注释。事件行后的注释显示其名称：请在事件窗口中重命名事件，因为编辑它不会改变任何内容。其他注释不会被保留。\n\n点击脚本外部时应用编辑。在脚本内按 Ctrl+Z 撤销输入。Ctrl+点击初始化事件的 event ID 可跳转到该事件。将鼠标停留在值上可查看它指向的内容（地图实体、文本、参数行、flag 或地图），初始化事件传入其所启动事件的值也是如此；停留在 X0_4 上可查看事件将它用作什么，以及此文件为它传入了什么。移动光标会选中所在的事件与指令。"
+    },
+    {
+      "Key": "EMEVD_Code_Bad_Indent",
+      "Text": "缩进与周围的行不匹配。"
+    },
+    {
+      "Key": "EMEVD_Code_Empty_Block",
+      "Text": "以 : 结尾的行需要在其下方有缩进的行。空块请写 pass。"
+    },
+    {
+      "Key": "EMEVD_Code_No_Events",
+      "Text": "脚本没有事件，因此应用它将清空文件。请撤销删除操作（Ctrl+Z）。"
+    },
+    {
+      "Key": "EMEVD_Code_Duplicate_Event",
+      "Text": "事件 {0} 被重复写入。"
+    },
+    {
+      "Key": "EMEVD_Code_Expected_Event",
+      "Text": "此处应为一个事件（event <id> <rest behaviour>:）。"
+    },
+    {
+      "Key": "EMEVD_Code_Bad_Event",
+      "Text": "事件写作 event <id> <rest behaviour>:，其中 rest behaviour 为 default、restart 或 end。"
+    },
+    {
+      "Key": "EMEVD_Code_Nested_Event",
+      "Text": "事件不能位于另一个事件内部：请不缩进书写。"
+    },
+    {
+      "Key": "EMEVD_Code_Bad_Number",
+      "Text": "“{0}”不是有效的数字。"
+    },
+    {
+      "Key": "EMEVD_Code_Bad_Rest",
+      "Text": "“{0}”不是 rest behaviour。请使用 default、restart 或 end。"
+    },
+    {
+      "Key": "EMEVD_Code_Bad_Statement",
+      "Text": "这一行不是脚本能理解的内容。"
+    },
+    {
+      "Key": "EMEVD_Code_Stray",
+      "Text": "“{0}”必须遵循其所属的块。"
+    },
+    {
+      "Key": "EMEVD_Code_Expected_Instruction",
+      "Text": "此处应为一条指令，写作 Name(args)。"
+    },
+    {
+      "Key": "EMEVD_Code_Bad_Layer",
+      "Text": "指令后只能跟随 layer <number>。"
+    },
+    {
+      "Key": "EMEVD_Code_Unknown_Instruction",
+      "Text": "“{0}”不是此游戏的指令。"
+    },
+    {
+      "Key": "EMEVD_Code_No_Layout",
+      "Text": "{0} 没有已知的布局。请写作 raw(bank, id, \"bytes\")。"
+    },
+    {
+      "Key": "EMEVD_Code_Arg_Count",
+      "Text": "{0} 在这里需要 {1} 个参数，而不是 {2} 个。"
+    },
+    {
+      "Key": "EMEVD_Code_Empty_Arg",
+      "Text": "缺少参数。"
+    },
+    {
+      "Key": "EMEVD_Code_Out_Of_Range",
+      "Text": "“{0}”不符合此参数范围（{1}: {2} 到 {3}）。"
+    },
+    {
+      "Key": "EMEVD_Code_Not_Integer",
+      "Text": "这里的“{0}”必须是一个整数。"
+    },
+    {
+      "Key": "EMEVD_Code_Unknown_Value",
+      "Text": "“{0}”不是{1}的值。"
+    },
+    {
+      "Key": "EMEVD_Code_No_Enum",
+      "Text": "“{0}”不是数字，且{1}没有命名的值。"
+    },
+    {
+      "Key": "EMEVD_Code_Not_Skip",
+      "Text": "{0} 无法开始 skip 块：只有 skip 指令可以，且需省略其行数。"
+    },
+    {
+      "Key": "EMEVD_Code_Not_Block",
+      "Text": "{0} 无法开始一个块：只有 skip 或 goto 指令可以。"
+    },
+    {
+      "Key": "EMEVD_Code_Bad_Skip_Else",
+      "Text": "skip 块的 else 必须是简单的 else: 或 {0}()。"
+    },
+    {
+      "Key": "EMEVD_Code_Bad_Goto_Else",
+      "Text": "goto 块的 else 必须是 else {0}(<label>):"
+    },
+    {
+      "Key": "EMEVD_Code_Goto_Else_Jump",
+      "Text": "goto 块的 else 需要跳过它的跳转：写作 else {0}(<label>):"
+    },
+    {
+      "Key": "EMEVD_Code_Break_Here",
+      "Text": "break 只能用作 skip 的行数。"
+    },
+    {
+      "Key": "EMEVD_Code_Break_Too_Far",
+      "Text": "break {0} 跳出的块数超过本行所在的块数（连同事件本身共 {1} 层）。"
+    },
+    {
+      "Key": "EMEVD_Code_Skip_Overflow",
+      "Text": "此 skip 将覆盖 {0} 行，超过其计数（{1}）所能容纳的范围。"
+    },
+    {
+      "Key": "EMEVD_Code_Switch_Lines",
+      "Text": "switch 只包含其 goto 行（以及它们所测试的条件）。"
+    },
+    {
+      "Key": "EMEVD_Code_Switch_Goto",
+      "Text": "switch 必须以 goto 开头。"
+    },
+    {
+      "Key": "EMEVD_Code_Switch_No_Case",
+      "Text": "switch 后至少需要一个 case:。"
+    },
+    {
+      "Key": "EMEVD_Code_Case_Label",
+      "Text": "case 必须以它跳转到的标签开头。"
+    },
+    {
+      "Key": "EMEVD_Code_Raw_Form",
+      "Text": "原始指令写作 raw(bank, id, \"bytes in hex\")。"
+    },
+    {
+      "Key": "EMEVD_Code_Bad_Hex",
+      "Text": "字节必须是十六进制数字，每个字节两个。"
+    },
+    {
+      "Key": "EMEVD_Code_Raw_Param",
+      "Text": "原始指令的参数写作 X<source>_<size>@<byte>。"
+    },
+    {
+      "Key": "EMEVD_Code_Goto_No_Label",
+      "Text": "此 goto 的标签 {0} 在其后任何位置都找不到。"
+    },
+    {
+      "Key": "EMEVD_Code_Skip_Past_End",
+      "Text": "此 skip 超出了事件的末尾。"
+    },
+    {
+      "Key": "EMEVD_Code_Internal",
+      "Text": "无法将脚本还原为正确的顺序。请附上脚本报告此问题。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_Mode_TT",
+      "Text": "此字段的填充方式：一个值，或每个模板副本一个值。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_Mode_Value",
+      "Text": "值"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_Mode_Value_TT",
+      "Text": "一个值，每个副本都相同。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_Mode_Range",
+      "Text": "范围"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_Mode_Range_TT",
+      "Text": "从第一个值到最后一个值（按步长递增）的每个值。每个值一份副本。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_Mode_List",
+      "Text": "列表"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_Mode_List_TT",
+      "Text": "您按顺序输入的值。每个值一个副本。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_Mode_Counter",
+      "Text": "计数器"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_Mode_Counter_TT",
+      "Text": "从起始值开始递增，每份副本一步。用于与另一字段的范围相配合的值，例如槽位编号或对应的 flag。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_From",
+      "Text": "从"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_From_TT",
+      "Text": "第一个值。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_To",
+      "Text": "到"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_To_TT",
+      "Text": "最后的值，在步长到达时包含在内。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_Step",
+      "Text": "步长"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_Step_TT",
+      "Text": "每份副本增加多少。使用负步长可递减。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_Start",
+      "Text": "开始"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_Start_TT",
+      "Text": "第一个副本中的值。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_Counter_Step_TT",
+      "Text": "每份副本在起始值上增加多少。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_List_Hint",
+      "Text": "1000, 1002, 1005"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_List_TT",
+      "Text": "值用逗号或空格分隔。允许使用 0x 十六进制表示。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_Preview",
+      "Text": "插入 {0} 份副本（{1} 行）。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_Values",
+      "Text": "{0}: {1}"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_No_Copies",
+      "Text": "填充操作不创建副本。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_Only_Entities",
+      "Text": "仅 {0} 中的实体"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_Only_Entities_TT",
+      "Text": "跳过那些不属于此地图中任何实体的 {0} 值，这样就不会有行指向不存在的实体。其他具有范围或列表的字段也会跳过相同的副本，计数器则持续计数而不会出现间隔。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_Kind_TT",
+      "Text": "仅保留此类实体。敌人涵盖游戏中的所有敌人类型。\n\n《黑暗之魂2》将敌人放置于生成器参数中，而不是地图上，因此敌人无法在那里找到任何东西。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_Kind_All",
+      "Text": "所有类型"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_Kind_Enemies",
+      "Text": "敌人"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_Map_Not_Loaded",
+      "Text": "在地图编辑器中加载 {0}，仅保留此地图中实体的ID。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_Skipped",
+      "Text": "已跳过 {0} 个值：不是 {1} 中的实体。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Fill_No_Entities",
+      "Text": "{0} 的值在 {1} 中都不是所选类型的实体。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Insert_What_Copies",
+      "Text": "插入模板 {0}（{1} 份副本）"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Insert_Events",
+      "Text": "插入为新事件"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Hazard",
+      "Text": "这些副本在一次事件中不会安全重复：{0} 插入为新事件会使每个副本对应一个事件。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Hazard_Labels",
+      "Text": "模板中含有 goto 标签，重复副本会造成标签重复。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Hazard_Ends",
+      "Text": "模板可以结束事件，因此较晚的副本可能永远不会运行。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Hazard_Waits",
+      "Text": "模板根据条件进行等待，因此每个副本都等待其之前的副本。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Per_Copy",
+      "Text": "每个副本一个事件（{0}个事件）"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Per_Copy_TT",
+      "Text": "“插入为新事件”会为每份副本创建独立的事件，ID 从上方事件的空闲 ID 依次顺延。否则所有副本都放在同一个新事件中。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Per_Copy_Forced_TT",
+      "Text": "此模板的行在一次事件中不会安全重复，因此每个副本都有自己独立的事件。"
+    },
+    {
+      "Key": "EMEVD_TemplatesTool_Per_Copy_Ids",
+      "Text": "事件 ID {0} 到 {1}。"
+    },
+    {
+      "Key": "EMEVD_Cog_Jump_To_Selection",
+      "Text": "跳转到所选位置"
+    },
+    {
+      "Key": "EMEVD_FileList_Jump_TT",
+      "Text": "将列表滚动到所选文件。"
+    },
+    {
+      "Key": "EMEVD_FileList_Show_Counts",
+      "Text": "显示事件计数"
+    },
+    {
+      "Key": "EMEVD_FileList_Show_Counts_TT",
+      "Text": "显示每个已加载文件的事件数量。"
+    },
+    {
+      "Key": "EMEVD_FileList_Show_Aliases",
+      "Text": "显示别名"
+    },
+    {
+      "Key": "EMEVD_FileList_Show_Aliases_TT",
+      "Text": "显示每个文件的别名。"
+    },
+    {
+      "Key": "EMEVD_EventList_Jump_TT",
+      "Text": "将列表滚动到所选事件。"
+    },
+    {
+      "Key": "EMEVD_EventList_Show_Counts",
+      "Text": "显示行数统计"
+    },
+    {
+      "Key": "EMEVD_EventList_Show_Counts_TT",
+      "Text": "显示每个事件的指令数量。"
+    },
+    {
+      "Key": "EMEVD_EventList_Show_Aliases",
+      "Text": "显示别名"
+    },
+    {
+      "Key": "EMEVD_EventList_Show_Aliases_TT",
+      "Text": "显示每个事件的别名（或 .emeld 名称）。"
+    },
+    {
+      "Key": "EMEVD_Script_Back",
+      "Text": "返回"
+    },
+    {
+      "Key": "EMEVD_Properties_Show_Type_Column",
+      "Text": "显示类型列"
+    },
+    {
+      "Key": "EMEVD_Properties_Show_Type_Column_TT",
+      "Text": "将每个参数的类型显示在其自己的列中。"
+    },
+    {
+      "Key": "EMEVD_Role_Entity_Named",
+      "Text": "地图实体：{0}（{1}）"
+    }
+  ]
+}

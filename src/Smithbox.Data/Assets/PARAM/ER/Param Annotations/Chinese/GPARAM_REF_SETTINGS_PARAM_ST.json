@@ -1,0 +1,33 @@
+{
+  "Param": "GPARAM_REF_SETTINGS_PARAM_ST",
+  "Type": "GPARAM_REF_SETTINGS_PARAM_ST",
+  "Name": "GPARAM_REF_SETTINGS_PARAM_ST",
+  "Description": "允许一个遗产地图使用另一个地图的GPARAM文件（光照和天气图形文件）。行ID是地图的区域和区块的编号（m30_01 → 30010000）；地图ID的其余部分被忽略。原版行都是遗产地图：每个地下城使用m30_00的文件，并且一些DLC地图也以相同方式共享文件。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "在网络测试构建中遗漏了行。游戏中似乎未使用（原版：每行均关闭）。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "RefTargetMapId",
+      "Name": "GPARAM 源地图 ID",
+      "Description": "地图的GPARAM文件被加载，而不是地图自身的文件，数值为（m30_00 → 30000000）。仅使用了区域和区块。世界中的目标区域（m60及其他）使地图使用世界GPARAM处理。-1：地图自身的文件。"
+    },
+    {
+      "Field": "Reserve",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

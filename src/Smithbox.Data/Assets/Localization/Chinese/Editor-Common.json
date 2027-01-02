@@ -1,6 +1,10 @@
 {
   "Entries": [
     {
+      "Key": "EDITOR_Help_Button_TT",
+      "Text": "单击查看此功能的说明及使用方法。"
+    },
+    {
       "Key": "EDITOR_Short_Project_Type_Undefined",
       "Text": "未定义"
     },
@@ -49,12 +53,24 @@
       "Text": "NR"
     },
     {
+      "Key": "EDITOR_Short_Project_Type_DB",
+      "Text": "数据库"
+    },
+    {
+      "Key": "EDITOR_Short_Project_Type_DB_NT",
+      "Text": "DB NT"
+    },
+    {
       "Key": "EDITOR_List_Filter_Exact_Match_TT",
       "Text": "启用后，筛选器将忽略部分匹配。"
     },
     {
       "Key": "EDITOR_List_Filter_Input_TT",
-      "Text": "输入搜索词以筛选此列表。\n\n作为 AND 运算的术语使用 {0} 字符分隔。\n\n作为 OR 运算的术语使用 {1} 字符分隔。"
+      "Text": "输入词语以筛选此列表。\n\n用 {0} 分隔多个词语，可同时匹配所有词语（AND）。\n\n用 {1} 分隔多个词语，可匹配其中任一词语（OR）。\n\n在词语前加 ! 可排除匹配项（例如 c1000{0}!c1000_9000）。\n\n在按原版状态为条目着色的列表中，modified 和 added 分别仅显示已修改或新增的条目，并可与其他词语组合（例如 modified{0}c1000）。"
+    },
+    {
+      "Key": "EDITOR_Search_Size_Toggle_TT",
+      "Text": "最小化或展开搜索栏。"
     },
     {
       "Key": "EDITOR_Add_New_View",
@@ -81,6 +97,22 @@
       "Text": "关闭视图"
     },
     {
+      "Key": "EDITOR_Add_Viewport",
+      "Text": "添加视口"
+    },
+    {
+      "Key": "EDITOR_Add_Axis_Viewports",
+      "Text": "添加顶部、正面和右侧视口"
+    },
+    {
+      "Key": "EDITOR_Add_Axis_Viewports_TT",
+      "Text": "添加三个正交视口，从上方看，沿着+Z和沿着-X，位于活动视口的焦点处，并保持相同的比例。将它们停靠在其旁边，以形成四视图布局。"
+    },
+    {
+      "Key": "EDITOR_Close_Viewport",
+      "Text": "关闭当前视口"
+    },
+    {
       "Key": "EDITOR_Menubar_Header_File",
       "Text": "文件"
     },
@@ -101,8 +133,80 @@
       "Text": "选项"
     },
     {
-      "Key": "EDITOR_Menubar_Action_Save",
-      "Text": "保存"
+      "Key": "EDITOR_Options_Tools_Header",
+      "Text": "工具"
+    },
+    {
+      "Key": "EDITOR_ToolSections_Dropdown_TT",
+      "Text": "要显示的工具。工具按类别分组。"
+    },
+    {
+      "Key": "EDITOR_ToolSections_Category_TT",
+      "Text": "双击以显示或隐藏此类别中的工具。"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Selection",
+      "Text": "选择"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Search",
+      "Text": "搜索与编辑"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Validation",
+      "Text": "验证"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Browse",
+      "Text": "浏览"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Preview",
+      "Text": "预览"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Viewport",
+      "Text": "视口"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Rows",
+      "Text": "行"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Data",
+      "Text": "数据"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Organization",
+      "Text": "组织"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Game_Memory",
+      "Text": "游戏内存"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Simulation",
+      "Text": "模拟"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Animation",
+      "Text": "动画"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_General",
+      "Text": "常规"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Authoring",
+      "Text": "创作"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Transform",
+      "Text": "变换"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Rendering",
+      "Text": "渲染"
     },
     {
       "Key": "EDITOR_Menubar_Action_Undo",
@@ -131,6 +235,310 @@
     {
       "Key": "EDITOR_Menubar_Action_Paste",
       "Text": "粘贴"
+    },
+    {
+      "Key": "EDITOR_Editor_Is_Loading",
+      "Text": "编辑器加载中..."
+    },
+    {
+      "Key": "EDITOR_Fault_Title",
+      "Text": "{0} 因错误停止了"
+    },
+    {
+      "Key": "EDITOR_Fault_Body",
+      "Text": "Smithbox 的其余部分仍然可以正常使用，你在这个编辑器和其他编辑器中的修改会被保留。你在这里做的最后一项操作可能还没有完成，所以在保存之前请检查一下。重新尝试可以再次打开编辑器。"
+    },
+    {
+      "Key": "EDITOR_Fault_Crash_Log",
+      "Text": "详细信息在崩溃日志中：{0}"
+    },
+    {
+      "Key": "EDITOR_Fault_No_Crash_Log",
+      "Text": "无法写入崩溃日志。请使用“复制错误详细信息”保存这些信息。"
+    },
+    {
+      "Key": "EDITOR_Fault_Retry",
+      "Text": "重试"
+    },
+    {
+      "Key": "EDITOR_Fault_Retry_TT",
+      "Text": "再次打开编辑器。如果仍然出现相同的错误，这个面板就会再次出现。"
+    },
+    {
+      "Key": "EDITOR_Fault_Copy",
+      "Text": "复制错误详情"
+    },
+    {
+      "Key": "EDITOR_Fault_Copy_TT",
+      "Text": "复制错误及其发生位置，用于错误报告。"
+    },
+    {
+      "Key": "EDITOR_Fault_Open_Folder",
+      "Text": "打开崩溃日志文件夹"
+    },
+    {
+      "Key": "EDITOR_Fault_Open_Folder_TT",
+      "Text": "打开包含崩溃日志的文件夹。"
+    },
+    {
+      "Key": "EDITOR_Fault_Log",
+      "Text": "{0} 因错误停止，并显示错误面板，直到“重试”。崩溃日志：{1}"
+    },
+    {
+      "Key": "EDITOR_Menubar_Manual_Save_Output_TT",
+      "Text": "选择手动保存要写入的文件。"
+    },
+    {
+      "Key": "EDITOR_Menubar_Manual_Save_Output",
+      "Text": "手动保存的输出"
+    },
+    {
+      "Key": "EDITOR_Menubar_Auto_Save_Output",
+      "Text": "自动保存输出"
+    },
+    {
+      "Key": "EDITOR_Menubar_Auto_Save_Output_TT",
+      "Text": "选择自动保存要写入的文件。"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_FMG",
+      "Text": "FMG"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_FMG_TT",
+      "Text": "启用后，保存会写入文本文件。"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_PARAM",
+      "Text": "参数"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_PARAM_TT",
+      "Text": "启用后，保存会写入参数文件。"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_FLVER",
+      "Text": "FLVER"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_FLVER_TT",
+      "Text": "启用时，保存会写入FLVER文件。"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_MTD",
+      "Text": "MTD"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_MTD_TT",
+      "Text": "启用后，保存会写入材质文件。"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_MATBIN",
+      "Text": "MATBIN"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_MATBIN_TT",
+      "Text": "启用后，保存会写入材质二进制文件。"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_MSB",
+      "Text": "地图"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_MSB_TT",
+      "Text": "启用时，保存会写入地图文件。"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_BTL",
+      "Text": "灯光"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_BTL_TT",
+      "Text": "启用后，保存会写入光线绑定文件。"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_CollisionHKX",
+      "Text": "碰撞"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_CollisionHKX_TT",
+      "Text": "启用后，保存时会写入碰撞绑定文件。"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_NavmeshHKX",
+      "Text": "导航网格"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_NavmeshHKX_TT",
+      "Text": "启用后，保存会写入navmesh绑定文件。"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_AIP",
+      "Text": "入侵点"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_AIP_TT",
+      "Text": "启用后，保存会写入入侵点文件。"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_NVA",
+      "Text": "导航网格"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_NVA_TT",
+      "Text": "启用后，保存会写入navmesh绑定文件。"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_BTAB",
+      "Text": "光照图集"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_BTAB_TT",
+      "Text": "启用后，保存时会写入光照图集绑定文件。"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_BTPB",
+      "Text": "光照探针"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_BTPB_TT",
+      "Text": "启用时，保存会写入光探针绑定文件。"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_HKX",
+      "Text": "HKX"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_HKX_TT",
+      "Text": "启用后，保存会写入Havok文件。"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_ACB",
+      "Text": "资产配置"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_ACB_TT",
+      "Text": "启用后，保存会写入资产配置文件。"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_GPARAM",
+      "Text": "GPARAM"
+    },
+    {
+      "Key": "EDITOR_SaveOutput_GPARAM_TT",
+      "Text": "启用后，保存会写入图形参数文件。"
+    },
+    {
+      "Key": "EDITOR_Options_Header_Editor_Display",
+      "Text": "编辑器显示类型"
+    },
+    {
+      "Key": "EDITOR_Options_EditorDisplay_Action_Windows",
+      "Text": "窗口"
+    },
+    {
+      "Key": "EDITOR_Options_EditorDisplay_Action_Windows_TT",
+      "Text": "将编辑器显示为一组单独的窗口。"
+    },
+    {
+      "Key": "EDITOR_Options_EditorDisplay_Action_TabbedPanels",
+      "Text": "标签面板"
+    },
+    {
+      "Key": "EDITOR_Options_EditorDisplay_Action_TabbedPanels_TT",
+      "Text": "将编辑器显示为三个带选项卡区域的主面板。"
+    },
+    {
+      "Key": "EDITOR_Window_RightPanel",
+      "Text": "右侧面板"
+    },
+    {
+      "Key": "EDITOR_Window_LeftPanel",
+      "Text": "左侧面板"
+    },
+    {
+      "Key": "EDITOR_Window_CenterPanel",
+      "Text": "中央面板"
+    },
+    {
+      "Key": "EDITOR_Vanilla_Modified_TT",
+      "Text": "已修改：与游戏数据不同。"
+    },
+    {
+      "Key": "EDITOR_Vanilla_Added_TT",
+      "Text": "已添加：游戏的数据中不包含此内容。"
+    },
+    {
+      "Key": "EDITOR_Vanilla_NoVanilla_TT",
+      "Text": "游戏的数据没有此项目的副本可供比较。"
+    },
+    {
+      "Key": "EDITOR_ToolSections_Filter_No_Match",
+      "Text": "没有工具与搜索结果匹配。"
+    },
+    {
+      "Key": "EDITOR_ToolCategory_Placement",
+      "Text": "放置"
+    },
+    {
+      "Key": "EDITOR_Tool_Search",
+      "Text": "搜索"
+    },
+    {
+      "Key": "EDITOR_Search_Tab_Local",
+      "Text": "本地"
+    },
+    {
+      "Key": "EDITOR_Search_Tab_Global",
+      "Text": "全局"
+    },
+    {
+      "Key": "EDITOR_Invalid_File_Name",
+      "Text": "“{0}”不能用作文件名。请移除\\ / : * ? < > |等字符，然后尝试再次输入。"
+    },
+    {
+      "Key": "DEV_Tool_Failed",
+      "Text": "开发者工具：{0} 失败：{1}"
+    },
+    {
+      "Key": "EDITOR_List_Value_Not_Applied",
+      "Text": "从列表中选择的值无法应用。其类型可能与字段的类型不匹配。"
+    },
+    {
+      "Key": "EDITOR_Field_Input_Failed",
+      "Text": "某个字段的值无法显示或编辑。其类型可能与字段的定义不匹配。"
+    },
+    {
+      "Key": "EDITOR_Fault_Log_Recovered",
+      "Text": "{0} 发生错误并恢复，未关闭。导致该错误的操作可能未完成。崩溃日志：{1}"
+    },
+    {
+      "Key": "EDITOR_Alias_Display",
+      "Text": "显示别名"
+    },
+    {
+      "Key": "EDITOR_Alias_Display_TT",
+      "Text": "在此列表中，显示每个条目的名称后的别名。"
+    },
+    {
+      "Key": "EDITOR_Alias_Truncate",
+      "Text": "截断别名"
+    },
+    {
+      "Key": "EDITOR_Alias_Truncate_TT",
+      "Text": "在窗口边缘缩短长别名。悬浮鼠标时查看全部缩短的别名。"
+    },
+    {
+      "Key": "EDITOR_View_Reset_Layout",
+      "Text": "重置布局"
+    },
+    {
+      "Key": "EDITOR_View_Reset_Layout_TT",
+      "Text": "将此编辑器的窗口恢复到初始位置。已关闭的窗口仍保持关闭。"
+    },
+    {
+      "Key": "EDITOR_View_Reset_Layout_None_TT",
+      "Text": "此编辑器没有可恢复的初始布局。"
     }
   ]
 }

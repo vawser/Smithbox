@@ -1,0 +1,128 @@
+{
+  "Entries": [
+    {
+      "Key": "TEXVIEW_Cog_Container_Copy_As",
+      "Text": "复制为"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Container_Export_TPFs",
+      "Text": "导出所有 TPF"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Container_Export_Textures",
+      "Text": "导出所有纹理"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Container_Show_Low_Detail",
+      "Text": "显示低细节度文件"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Container_Show_Low_Detail_TT",
+      "Text": "列出文件的低细节度版本（名称带有_l）。"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Container_Aliases",
+      "Text": "别名"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Container_Aliases_Characters",
+      "Text": "角色"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Container_Aliases_Characters_TT",
+      "Text": "在它之后显示每个角色文件的名称，例如它所属的敌人。"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Container_Aliases_Assets",
+      "Text": "资源"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Container_Aliases_Assets_TT",
+      "Text": "在每個资源或对象文件的名称之后显示名称。"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Container_Aliases_Parts",
+      "Text": "部件"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Container_Aliases_Parts_TT",
+      "Text": "在它之后显示每个部件文件的名称，例如它所属的护甲或武器。"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Tpf_Export_TPF",
+      "Text": "导出 TPF 文件"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Tpf_Export_Textures",
+      "Text": "导出所有纹理"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Viewer_Zoom_In",
+      "Text": "放大"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Viewer_Zoom_In_TT",
+      "Text": "放大纹理。你也可以按住 Ctrl 键并滚动鼠标滚轮。"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Viewer_Zoom_Out",
+      "Text": "缩小视图"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Viewer_Zoom_Out_TT",
+      "Text": "从纹理中放大。你也可以按住 Ctrl 键并滚动鼠标滚轮。"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Viewer_Zoom_Reset",
+      "Text": "重置缩放"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Viewer_Zoom_Reset_TT",
+      "Text": "以100%的比例显示纹理。快捷方式：{0}"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Viewer_Export_TT",
+      "Text": "将当前选中的纹理导出到导出文件夹：{0}"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Layout_Refresh_Used_By",
+      "Text": "刷新使用方"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Layout_Snap",
+      "Text": "快照"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Movie_Actual_Size",
+      "Text": "实际大小（1:1）"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Movie_Actual_Size_TT",
+      "Text": "将舞台显示到100%，保持视图中的中间位置。"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Movie_Show_Bounds",
+      "Text": "显示边界"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Movie_Show_Bounds_TT",
+      "Text": "在舞台上显示每个图像、形状和文本字段的大纲。"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Movie_Show_Text",
+      "Text": "显示文本"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Movie_Show_Text_TT",
+      "Text": "在舞台上绘制电影的文本字段。"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Movie_Show_All",
+      "Text": "全部显示"
+    },
+    {
+      "Key": "TEXVIEW_Cog_Movie_Hide_All",
+      "Text": "隐藏全部"
+    }
+  ]
+}

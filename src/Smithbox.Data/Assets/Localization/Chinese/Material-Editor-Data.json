@@ -1,0 +1,72 @@
+{
+  "Entries": [
+    {
+      "Key": "MAT_Data_Setup_Material_Display_Config_PASS",
+      "Text": "设置材质显示配置。"
+    },
+    {
+      "Key": "MAT_Data_Setup_Material_Display_Config_FAIL",
+      "Text": "未能设置材质显示配置。"
+    },
+    {
+      "Key": "MAT_Data_Setup_Primary_Bank_PASS",
+      "Text": "设置主库。"
+    },
+    {
+      "Key": "MAT_Data_Setup_Primary_Bank_FAIL",
+      "Text": "设置主库失败。"
+    },
+    {
+      "Key": "MAT_Data_Log_Failed_to_Read_MTD",
+      "Text": "无法读取 MTD 文件：{0}"
+    },
+    {
+      "Key": "MAT_Data_Log_Failed_to_Read_File",
+      "Text": "无法读取文件：{0}"
+    },
+    {
+      "Key": "MAT_Data_Deserialize_Shader_Table_FAIL",
+      "Text": "无法读取材质着色器表：{0}"
+    },
+    {
+      "Key": "MAT_Data_Deserialize_Reloader_Offsets_FAIL",
+      "Text": "无法读取材质加载器偏移量：{0}"
+    },
+    {
+      "Key": "MAT_Data_Log_Failed_to_Find_File",
+      "Text": "无法找到文件：{0}"
+    },
+    {
+      "Key": "MAT_Data_Log_Failed_to_Write_MTD",
+      "Text": "无法写入 MTD 文件：{0}"
+    },
+    {
+      "Key": "MAT_Data_Log_Failed_to_Write_File",
+      "Text": "无法写入文件：{0}"
+    },
+    {
+      "Key": "MAT_Data_Log_Failed_to_Read_MATBIN",
+      "Text": "无法读取 MATBIN 文件：{0}"
+    },
+    {
+      "Key": "MAT_Data_Log_Failed_to_Write_MATBIN",
+      "Text": "无法写入 MATBIN 文件：{0}"
+    },
+    {
+      "Key": "MAT_Data_Setup_Material_Meta_PASS",
+      "Text": "为“{0}”设置材质元数据。"
+    },
+    {
+      "Key": "MAT_Data_Setup_Material_Meta_FAIL",
+      "Text": "未能为‘{0}’设置材质元数据。"
+    },
+    {
+      "Key": "MAT_Data_Deserialize_Material_Meta_FAIL",
+      "Text": "无法读取材质元数据文件：{0}"
+    },
+    {
+      "Key": "MAT_Data_Binder_Structure_Changed",
+      "Text": "添加、移除或重命名材质"
+    }
+  ]
+}

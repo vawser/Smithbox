@@ -1,0 +1,184 @@
+{
+  "Entries": [
+    {
+      "Key": "TEXT_TextReplacement_Header_Search_Filter",
+      "Text": "搜索筛选器"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Header_Search_Filter_TT",
+      "Text": "用于筛选的搜索词。\n支持正则表达式。"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Header_Replacement_Filter",
+      "Text": "替换词"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Header_Replacement_Filter_TT",
+      "Text": "替换每个过滤结果中匹配文本的术语。\n支持正则表达式。"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Header_Filter_Type",
+      "Text": "筛选类型"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Header_Filter_Type_TT",
+      "Text": "搜索哪种文本类别。"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Filter_Type_TT",
+      "Text": "用于搜索的筛选类型。"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Header_Match_Type",
+      "Text": "匹配类型"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Header_Match_Type_TT",
+      "Text": "在文本输入中，要与哪个部分匹配。"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Match_Type_TT",
+      "Text": "文本条目中要匹配的部分。"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Header_Options",
+      "Text": "选项"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Header_Options_TT",
+      "Text": ""
+    },
+    {
+      "Key": "TEXT_TextReplacement_Checkbox_Ignore_Case",
+      "Text": "忽略大小写"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Checkbox_Ignore_Case_TT",
+      "Text": "使用不区分大小写的正则表达式匹配。"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Checkbox_Multiline_Regex",
+      "Text": "使用多行正则"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Checkbox_Multiline_Regex_TT",
+      "Text": "多行正则表达式模式：^和$匹配任意行的开始和结束，而不仅仅是整个字符串的开始和结束。"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Checkbox_Singleline_Regex",
+      "Text": "使用单行正则"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Checkbox_Singleline_Regex_TT",
+      "Text": "单行正则表达式模式：点（.）匹配所有字符，包括\\n。"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Checkbox_Ignore_Pattern_Whitespace",
+      "Text": "忽略模式空白"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Checkbox_Ignore_Pattern_Whitespace_TT",
+      "Text": "移除模式中未转义的空白，并允许使用 # 标记注释。这不会影响字符类、数字量词或标记单个正则表达式元素开头的标记中的空白。"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Header_Actions",
+      "Text": "操作"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Header_Actions_TT",
+      "Text": ""
+    },
+    {
+      "Key": "TEXT_TextReplacement_Action_Preview_Edit",
+      "Text": "预览编辑"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Action_Preview_Edit_TT",
+      "Text": "生成编辑预览列表。"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Action_Clear_Preview",
+      "Text": "清除预览"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Action_Clear_Preview_TT",
+      "Text": "清除预览列表。"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Apply_Replacement",
+      "Text": "应用替换"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Apply_Replacement_TT",
+      "Text": "将替换术语正则表达式应用于预览列表中的所有条目。"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Header_Preview_List",
+      "Text": "预览列表"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Header_Preview_List_TT",
+      "Text": "搜索过滤器所做的编辑。"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Preview_List_Hint",
+      "Text": "将受影响的条目："
+    },
+    {
+      "Key": "TEXT_TextReplacement_Already_Searched",
+      "Text": "没有与筛选器匹配的文本条目。"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Invalid_Regex_Search",
+      "Text": "搜索过滤器正则表达式无效。"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Regex_Timeout",
+      "Text": "搜索模式匹配时间过长而被停止，因此没有进行任何更改。简化该模式（如(a+)+这样的嵌套重复是常见原因）。"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Invalid_Regex_Replace",
+      "Text": "替换过滤器正则表达式无效。"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Preview_Count",
+      "Text": "{0} 个条目将被更改。"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Preview_Selected_Count",
+      "Text": "选择了{1}个中的{0}个进行更改。"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Select_All",
+      "Text": "全选"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Select_All_TT",
+      "Text": "在预览列表中检查每个条目，以便应用所有更改。"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Select_None",
+      "Text": "全不选"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Select_None_TT",
+      "Text": "取消选中预览列表中的每个条目，以便您只选中需要更改的条目。"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Include_TT",
+      "Text": "应用替换时更改此条目。"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Preview_Entry_TT",
+      "Text": "替换前：\n{0}\n\n替换后：\n{1}"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Applied",
+      "Text": "已替换 {0} 条目中的文本。再次预览以查看是否有剩余匹配项。"
+    },
+    {
+      "Key": "TEXT_TextReplacement_Preview_Required",
+      "Text": "先预览编辑内容。仅应用预览列表中条目的更改。"
+    }
+  ]
+}

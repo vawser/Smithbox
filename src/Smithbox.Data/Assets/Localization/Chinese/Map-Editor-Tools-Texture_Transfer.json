@@ -1,0 +1,284 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_ToolWindow_View_Toggle_Texture_Transfer",
+      "Text": "纹理传输"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Description",
+      "Text": "找到所选地图的地图碎片和对象使用的、但地图纹理绑定器中没有的地图纹理，然后从有这些纹理的绑定器中复制它们。在从其他区域引入地图碎片或对象后非常有用。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_No_Map",
+      "Text": "加载地图并在地图列表中选择它。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Map_Header",
+      "Text": "地图"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Map_Header_TT",
+      "Text": "需要检查的地图，以及将其纹理绑定到其中的纹理绑定器。这些绑定器由该区域的所有地图共享（在《黑暗之魂2》中，每张地图使用一个绑定器）。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Map",
+      "Text": "{0}，{1}的绑定器"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Targets",
+      "Text": "目标绑定器：{0}"
+    },
+    {
+      "Key": "MAP_TextureTransfer_No_Target",
+      "Text": "此地图所在区域在项目或游戏数据中没有地图贴图绑定包，因此没有可添加到的目标。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Scope_Header",
+      "Text": "范围"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Scope_Header_TT",
+      "Text": "地图的哪些部分被检查了。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Selection_Only",
+      "Text": "仅选定的部分"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Selection_Only_TT",
+      "Text": "仅检查选中的地图块和物体，而不是地图中的所有地图块和物体。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Actions_Header_TT",
+      "Text": "扫描读取了地图各个部分及物体的模型以及每个地图纹理绑定器中的名称。未保存的地图更改也被包含在内，因为这些部分来自已加载的地图。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Scan",
+      "Text": "扫描"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Scan_TT",
+      "Text": "找到地图使用的纹理，这些纹理其绑定器未保存。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Clear_TT",
+      "Text": "清除扫描结果。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_No_Parts",
+      "Text": "没有地图碎片或物体可供检查。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Stale",
+      "Text": "这些结果是针对{0}的。请再次扫描选定的地图。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Summary_Header",
+      "Text": "摘要"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Summary_Header_TT",
+      "Text": "纹理按照名称进行匹配，就像游戏所做的那样。在使用地图的纹理之前，会先使用对象自身的纹理（在其objbnd中）。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Summary",
+      "Text": "{1} 个模型使用的 {0} 张贴图：{2} 张在此地图的绑定包中，{3} 张在物体自己的贴图中，{4} 张缺失，{5} 张未在任何地图绑定包中找到。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Missing_Header",
+      "Text": "缺失"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Missing_Header_TT",
+      "Text": "该地图的绑定器未包含纹理，但另一张地图的绑定器包含。首先选择纹理路径所指向的源；如果有多个，可以选择另一个。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_None_Missing",
+      "Text": "每个地图使用的纹理都保存在该地图的绑定文件中。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Checked",
+      "Text": "已勾选 {0}/{1}。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Add_Checked",
+      "Text": "添加已检查项({0})"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Add_Checked_TT",
+      "Text": "将已检查的纹理复制到此地图的绑定文件夹中。如果源纹理有低细节版本（name_l），也会一并复制。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Check_All",
+      "Text": "检查所有"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Check_All_TT",
+      "Text": "勾选筛选器显示的每张贴图。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Check_None",
+      "Text": "取消全部选中"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Check_None_TT",
+      "Text": "取消选中过滤器显示的每一个纹理。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Row_Check_TT",
+      "Text": "添加此纹理。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Row_TT",
+      "Text": "使用者：{0}\n\n{1}"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Row_Source_TT",
+      "Text": "复制自 {0}"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Row_Sources_TT",
+      "Text": "{0}个绑定器可以容纳这个纹理。第一个是通过路径命名的绑定器。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Source_Preferred",
+      "Text": "{0}（路径）"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Not_Found_Header",
+      "Text": "未找到"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Not_Found_Header_TT",
+      "Text": "没有地图纹理绑定器持有的纹理。主要包括：游戏未提供的镜面 (_s) 贴图、光照贴图、系统纹理以及占位符。这些无法转移。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Not_Found_Count",
+      "Text": "{0} 个纹理。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Problems_Header",
+      "Text": "问题"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Problems_Header_TT",
+      "Text": "无法读取的模型或绑定包。它们也会列在日志中。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Problems_Count",
+      "Text": "{0} 个问题。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Problem_Binder",
+      "Text": "无法读取{0}的文件名称。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Problem_Binder_Error",
+      "Text": "无法读取 {0}：{1}"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Problem_Model",
+      "Text": "未找到 {0}（{1}）的模型。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Problem_Model_Error",
+      "Text": "无法读取{0}的模型：{1}"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Progress_Header",
+      "Text": "进展"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Scanning",
+      "Text": "扫描"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Adding",
+      "Text": "正在添加贴图"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Cancel_TT",
+      "Text": "停止扫描或添加。中途停止的添加会在纹理编辑器中留下未保存的纹理更改。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Cancelled",
+      "Text": "已取消。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Failed",
+      "Text": "失败：{0}"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Confirm_Title",
+      "Text": "添加贴图"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Confirm",
+      "Text": "将 {0} 个纹理复制到 {1} 的绑定包中（{2}？）。每个纹理放入最小的绑定包中，然后立即将绑定包写入项目。要取消操作，请在纹理编辑器中删除已添加的 TPF 文件。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Confirm_Edits",
+      "Text": "目标绑定器有未保存的纹理编辑器更改。它们已与其一起保存。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Confirm_Add",
+      "Text": "添加"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Confirm_Add_TT",
+      "Text": "复制纹理并编写绑定文件。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Confirm_Cancel_TT",
+      "Text": "关闭而不添加任何内容。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Added",
+      "Text": "添加了{0}个纹理和{1}个低细节版本，并编写了{2}个绑定文件。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Added_Skipped",
+      "Text": "{0} 已经放在文件夹里了。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Added_Errors",
+      "Text": "{0} 个错误。查看日志。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Error_No_Bank",
+      "Text": "贴图编辑器的数据尚未加载。请稍后重试。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Error_Target",
+      "Text": "无法加载目标绑定器{0}。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Error_Source",
+      "Text": "无法从{1}中读取{0}：{2}"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Error_Not_In_Source",
+      "Text": "{0} 不在 {1} 中。"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Error_Tpf",
+      "Text": "无法读取 TPF {0}：{1}"
+    },
+    {
+      "Key": "MAP_TextureTransfer_Error_Save",
+      "Text": "无法写入 {0}。"
+    }
+  ]
+}

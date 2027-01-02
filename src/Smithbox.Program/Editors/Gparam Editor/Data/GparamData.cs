@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using StudioCore.Application;
+using StudioCore.Editors.Common;
 using StudioCore.Editors.ParamEditor;
 using StudioCore.Logger;
 using StudioCore.Utilities;
@@ -95,66 +96,100 @@ public class GparamData : IDisposable
     {
         await Task.Yield();
 
-        GparamAnnotationLanguages = new();
+        var resolver = LocalizedAssets.CreateForProjectPath(Project.Descriptor.ProjectPath);
+        var game = ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType);
 
-        // Build the language list first
-        var sourcefile = Path.Join(AppContext.BaseDirectory, "Assets", "GPARAM", "Annotation Languages.json");
+        // Build the language list first (base registration, plus any project additions)
+        var languages = new GparamAnnotationLanguages();
 
-        if (Path.Exists(sourcefile))
+        async Task ReadRegistration(string path)
         {
-            var file = await File.ReadAllTextAsync(sourcefile);
+            if (string.IsNullOrEmpty(path) || !File.Exists(path))
+                return;
+
             try
             {
-                GparamAnnotationLanguages = JsonSerializer.Deserialize(file, GparamEditorJsonSerializerContext.Default.GparamAnnotationLanguages);
+                var file = await File.ReadAllTextAsync(path);
+                var loaded = JsonSerializer.Deserialize(file, GparamEditorJsonSerializerContext.Default.GparamAnnotationLanguages);
+
+                if (loaded?.Languages == null)
+                    return;
+
+                foreach (var lang in loaded.Languages)
+                {
+                    if (lang == null || string.IsNullOrEmpty(lang.Name))
+                        continue;
+
+                    var existing = languages.Languages.FirstOrDefault(e =>
+                        string.Equals(e.Name, lang.Name, StringComparison.OrdinalIgnoreCase));
+
+                    if (existing == null)
+                        languages.Languages.Add(lang);
+                    else if (!string.IsNullOrEmpty(lang.Folder))
+                        existing.Folder = lang.Folder;
+                }
             }
             catch (Exception e)
             {
-                Smithbox.LogError(this, 
-                    LOC.Get("GPARAM_Data_Failed_Deserialize_GPARAM_Annotation_Langs", sourcefile), e);
+                Smithbox.LogError(this, LOC.Get("GPARAM_Data_Failed_Deserialize_GPARAM_Annotation_Langs", path), e);
             }
         }
-        else
-        {
-            // Default to English if the file is missing
-            var english = new GparamAnnotationLanguageEntry();
-            english.Name = "English";
-            english.Folder = "English";
 
-            GparamAnnotationLanguages.Languages.Add(english);
+        await ReadRegistration(resolver.ResolveBasePath("GPARAM/Annotation Languages.json"));
+        await ReadRegistration(resolver.ResolveProjectRootPath(".smithbox/Assets/GPARAM/Annotation Languages.json"));
+
+        if (!languages.Languages.Any(e => string.Equals(e.Name, LocalizedAssetResolver.EnglishFolder, StringComparison.OrdinalIgnoreCase)))
+        {
+            languages.Languages.Add(new GparamAnnotationLanguageEntry
+            {
+                Name = LocalizedAssetResolver.EnglishFolder,
+                Folder = LocalizedAssetResolver.EnglishFolder,
+            });
         }
 
         // Then build the annotations
-        Annotations = new();
+        var annotations = new GparamAnnotations();
 
-        foreach (var lang in GparamAnnotationLanguages.Languages)
+        foreach (var lang in languages.Languages)
         {
             var paramList = new GparamAnnotationList();
-            Annotations.Entries.Add(lang, paramList);
+            annotations.Entries.Add(lang, paramList);
 
-            var sourceFolder = Path.Join(AppContext.BaseDirectory, "Assets", "GPARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Gparam Annotations", lang.Folder);
+            if (string.IsNullOrEmpty(lang.Folder))
+                continue;
 
-            if (Path.Exists(sourceFolder))
+            var currentRelative = $"GPARAM/{game}/Gparam Annotations/{lang.Folder}";
+            var defaultRelative = $"GPARAM/{game}/Gparam Annotations/{LocalizedAssetResolver.EnglishFolder}";
+            var directories = resolver.GetCandidates(currentRelative, currentRelative, defaultRelative, defaultRelative);
+
+            // Low priority first: base English → project English → base language → project language
+            foreach (var directory in LocalizedAssetResolver.MergeOrder(directories))
             {
-                foreach (var entry in Directory.EnumerateFiles(sourceFolder))
+                if (!Directory.Exists(directory.Path))
+                    continue;
+
+                foreach (var entry in Directory.EnumerateFiles(directory.Path))
                 {
-                    var file = await File.ReadAllTextAsync(entry);
                     try
                     {
+                        var file = await File.ReadAllTextAsync(entry);
                         var layout = JsonSerializer.Deserialize(file, GparamEditorJsonSerializerContext.Default.GparamAnnotationEntry);
 
-                        if (!Annotations.Entries[lang].Params.Any(e => e.Name == layout.Name))
-                        {
-                            Annotations.Entries[lang].Params.Add(layout);
-                        }
+                        if (layout == null)
+                            continue;
+
+                        LocalizedDataMerge.MergeGparamAnnotationEntries(paramList.Params, new[] { layout });
                     }
                     catch (Exception e)
                     {
-                        Smithbox.LogError(this,
-                            LOC.Get("GPARAM_Data_Failed_Deserialize_GPARAM_Annotation", entry), e);
+                        Smithbox.LogError(this, LOC.Get("GPARAM_Data_Failed_Deserialize_GPARAM_Annotation", entry), e);
                     }
                 }
             }
         }
+
+        GparamAnnotationLanguages = languages;
+        Annotations = annotations;
 
         return true;
     }
@@ -164,31 +199,39 @@ public class GparamData : IDisposable
     {
         await Task.Yield();
 
-        Enums = new();
+        var resolver = LocalizedAssets.CreateForProjectPath(Project.Descriptor.ProjectPath);
+        var game = ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType);
+        var enums = new GparamEnums();
 
-        var sourceFolder = Path.Join(AppContext.BaseDirectory, "Assets", "GPARAM", ProjectUtils.GetGameDirectory(Project.Descriptor.ProjectType), "Gparam Enums");
-
-        if (Path.Exists(sourceFolder))
+        async Task ReadFolder(string folder)
         {
-            foreach (var entry in Directory.EnumerateFiles(sourceFolder))
+            if (string.IsNullOrEmpty(folder) || !Directory.Exists(folder))
+                return;
+
+            foreach (var entry in Directory.EnumerateFiles(folder))
             {
-                var file = await File.ReadAllTextAsync(entry);
                 try
                 {
+                    var file = await File.ReadAllTextAsync(entry);
                     var layout = JsonSerializer.Deserialize(file, GparamEditorJsonSerializerContext.Default.GparamEnumEntry);
 
-                    if (!Enums.List.Any(e => e.Key == layout.Key))
-                    {
-                        Enums.List.Add(layout);
-                    }
+                    if (layout == null || string.IsNullOrEmpty(layout.Key))
+                        continue;
+
+                    LocalizedDataMerge.MergeGparamEnumEntries(enums.List, new[] { layout });
                 }
                 catch (Exception e)
                 {
-                    Smithbox.LogError(this,
-                        LOC.Get("GPARAM_Data_Failed_Deserialize_GPARAM_Enum", entry), e);
+                    Smithbox.LogError(this, LOC.Get("GPARAM_Data_Failed_Deserialize_GPARAM_Enum", entry), e);
                 }
             }
         }
+
+        // Base first, then the project's entries merged over it by key and language node
+        await ReadFolder(resolver.ResolveBasePath($"GPARAM/{game}/Gparam Enums"));
+        await ReadFolder(resolver.ResolveProjectRootPath($".smithbox/Assets/GPARAM/{game}/Gparam Enums"));
+
+        Enums = enums;
 
         return true;
     }

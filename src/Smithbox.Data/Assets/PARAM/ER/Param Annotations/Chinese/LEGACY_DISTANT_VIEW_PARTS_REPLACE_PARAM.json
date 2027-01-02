@@ -1,0 +1,103 @@
+{
+  "Param": "LEGACY_DISTANT_VIEW_PARTS_REPLACE_PARAM",
+  "Type": "LEGACY_DISTANT_VIEW_PARTS_REPLACE_PARAM",
+  "Name": "LEGACY_DISTANT_VIEW_PARTS_REPLACE_PARAM",
+  "Description": "当世界状态发生变化时，会在远程视图地图中交换资源。当加载远程视图地图时（旧版mAA_BB_00_99或主世界m60_00_00_99），目标地图ID对应的每一行都会执行以下操作：当该行的世界状态为开启时，显示其目标资源，隐藏源资源；当状态为关闭时，则相反。",
+  "Fields": [
+    {
+      "Field": "TargetMapId",
+      "Name": "目标地图ID",
+      "Description": "适用于该行的远距离视图地图，以数字表示（m10_00_00_99 → 10000099，主世界 m60_00_00_99 → 60000099）。"
+    },
+    {
+      "Field": "TargetEventId",
+      "Name": "世界状态ID",
+      "Description": "切换swap的世界状态为300、310、311、312或330（当游戏的世界状态列表包含它时）或302（单独的世界状态切换）。其他值：该行在swap过程中被忽略。0：区域行（参见有限地图区域字段）。"
+    },
+    {
+      "Field": "SrcAssetId",
+      "Name": "替换源资源资产ID",
+      "Description": "当世界状态开启时隐藏单一资产，在关闭时显示，如AEG编号所示（AEG299_045 → 299045）。与源部件ID一起使用。-1：无。"
+    },
+    {
+      "Field": "SrcAssetPartsNo",
+      "Name": "替换源资产部分ID",
+      "Description": "源资产的部件编号（AEG299_045_0000 → 0）。-1：无。"
+    },
+    {
+      "Field": "DstAssetId",
+      "Name": "替换目标资产ID",
+      "Description": "当世界状态开启时显示单个资产，当世界状态关闭时隐藏，如AEG编号所示（AEG299_201 → 299201）。与目标部分ID一起使用。-1：无。"
+    },
+    {
+      "Field": "DstAssetPartsNo",
+      "Name": "替换目标资产部分ID",
+      "Description": "目标资产的部件编号（AEG299_201_0000 → 0）。-1：无。"
+    },
+    {
+      "Field": "SrcAssetIdRangeMin",
+      "Name": "替换源资源资产ID - 最小范围",
+      "Description": "在世界状态开启时隐藏，状态关闭时显示的一系列资产ID的开始。-1（在最小值或最大值中）：无范围。"
+    },
+    {
+      "Field": "SrcAssetIdRangeMax",
+      "Name": "替换源资源资产ID - 最大范围",
+      "Description": "源资产ID范围结束。-1：无范围。"
+    },
+    {
+      "Field": "DstAssetIdRangeMin",
+      "Name": "替换目标资产ID - 最小范围",
+      "Description": "在世界状态开启时显示一系列资产ID，而在状态关闭时隐藏。-1（在最小值或最大值中）：无范围。999999：无目标范围，且源范围仅在状态开启时隐藏（在状态关闭时保持原样）。"
+    },
+    {
+      "Field": "DstAssetIdRangeMax",
+      "Name": "替换目标资产ID - 最大范围",
+      "Description": "目的地资源ID范围结束。-1：无范围；999999：参见Min字段。"
+    },
+    {
+      "Field": "LimitedMapRegionId0",
+      "Name": "有限的地图区域ID [0]",
+      "Description": "区域行（世界状态ID 0）：最多四个地图区域ID中的一个，该行的资源限制在此范围内。-1：未使用。原版：未使用。"
+    },
+    {
+      "Field": "LimitedMapRegionId1",
+      "Name": "有限的地图区域ID [1]",
+      "Description": "区域行（世界状态ID 0）：最多四个地图区域ID中的一个，该行的资源限制在此范围内。-1：未使用。原版：未使用。"
+    },
+    {
+      "Field": "LimitedMapRegionId2",
+      "Name": "有限的地图区域ID [2]",
+      "Description": "区域行（世界状态ID 0）：最多四个地图区域ID中的一个，该行的资源限制在此范围内。-1：未使用。原版：未使用。"
+    },
+    {
+      "Field": "LimitedMapRegionId3",
+      "Name": "有限的地图区域ID [3]",
+      "Description": "区域行（世界状态ID 0）：最多四个地图区域ID中的一个，该行的资源限制在此范围内。-1：未使用。原版：未使用。"
+    },
+    {
+      "Field": "reserve",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "LimitedMapRegionAssetId",
+      "Name": "有限的地图区域资产ID",
+      "Description": "区域行（世界状态ID 0）：该资源仅限于上述地图区域，以AEG编号表示（AEG123_456 → 123456）。与部分ID一起使用。-1：无。原版：未使用。"
+    },
+    {
+      "Field": "LimitedMapRegioAssetPartsNo",
+      "Name": "有限的地图区域部件ID",
+      "Description": "区域行数：有限资源的部件编号（AEG123_456_0000 → 0）。-1：无。原版：未使用。"
+    },
+    {
+      "Field": "LimitedMapRegioAssetIdRangeMin",
+      "Name": "有限的地图区域资产ID - 范围最小值",
+      "Description": "区域行数：仅限于上述地图区域的资产ID范围。-1：无范围。原版：未使用。"
+    },
+    {
+      "Field": "LimitedMapRegioAssetIdRangeMax",
+      "Name": "有限的地图区域资产ID - 最大范围",
+      "Description": "区域行数：有限资产ID范围的结束。-1：无范围。原版：未使用。"
+    }
+  ]
+}

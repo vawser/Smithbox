@@ -1,0 +1,32 @@
+{
+  "Entries": [
+    {
+      "Key": "PREF_Tab_Time_Act_Editor",
+      "Text": "时间动作编辑器"
+    },
+    {
+      "Key": "PREF_Category_TimeActEditor_Event_Graph",
+      "Text": "事件图"
+    },
+    {
+      "Key": "PREF_Category_TimeActEditor_Event_Display",
+      "Text": "事件显示"
+    },
+    {
+      "Key": "PREF_TimeActEditor_Event_Marker_Size",
+      "Text": "效果和声音标记大小"
+    },
+    {
+      "Key": "PREF_TimeActEditor_Event_Marker_Size_TT",
+      "Text": "在视口中缩放效果和声音标记。攻击和子弹始终显示其真实大小。"
+    },
+    {
+      "Key": "PREF_TimeActEditor_Graph_Frame_Width",
+      "Text": "帧宽度"
+    },
+    {
+      "Key": "PREF_TimeActEditor_Graph_Frame_Width_TT",
+      "Text": "事件图中帧的宽度，以像素为单位，在缩放之前。"
+    }
+  ]
+}

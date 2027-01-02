@@ -1,0 +1,44 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Break_Data_Task_PASS",
+      "Text": "Break Data 生成完成。"
+    },
+    {
+      "Key": "MAP_Break_Data_Task_FAIL",
+      "Text": "数据生成失败。"
+    },
+    {
+      "Key": "MAP_Break_Data_Building_Templates",
+      "Text": "正在读取模板的原始数据。第一次读取可能需要一些时间。"
+    },
+    {
+      "Key": "MAP_Break_Data_Template_Skipped",
+      "Text": "跳过了原版中断数据 {0}：{1}"
+    },
+    {
+      "Key": "MAP_Break_Data_No_Maps",
+      "Text": "没有可生成 Break Data 的地图。请先加载地图。"
+    },
+    {
+      "Key": "MAP_Break_Data_No_MSB",
+      "Text": "跳过了{0}的Break数据：找不到其最高有效位。"
+    },
+    {
+      "Key": "MAP_Break_Data_Unsaved_Map",
+      "Text": "{0} 有未保存的更改，这些更改未包含在其断点数据中。保存地图并重新生成。"
+    },
+    {
+      "Key": "MAP_Break_Data_Map_PASS",
+      "Text": "生成了{0}的Break数据：{1}个对象保留了其原始数据，而{2}从其模型中获取了副本。"
+    },
+    {
+      "Key": "MAP_Break_Data_Map_FAIL",
+      "Text": "无法生成 {0} 的 Break Data。"
+    },
+    {
+      "Key": "MAP_Break_Data_Generated",
+      "Text": "生成的数据中断：{0} 张 {1} 张地图已更改。"
+    }
+  ]
+}

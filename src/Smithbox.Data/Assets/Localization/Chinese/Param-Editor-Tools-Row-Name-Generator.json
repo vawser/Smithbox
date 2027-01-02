@@ -1,0 +1,380 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_RowNameGen_Hint",
+      "Text": "按行与其链接的内容命名：它们自己的文本输入、使用它们的行、它们指向的行和文本，以及项目别名。对于没有行名称的修改规则非常有用。生成功能会显示预览；直到您点击应用之前，一切都不会改变。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Header_Sources",
+      "Text": "源"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Header_Sources_TT",
+      "Text": "名称可能来自何处。首先尝试使用行本身的文本输入，然后按“优先引用传入引用”的顺序处理引用，最后使用别名。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Source_Param_Rules",
+      "Text": "参数规则"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Source_Param_Rules_TT",
+      "Text": "不使用以下来源，而是按各自的规则为以下参数命名：\nAtkParam：行为（玩家或 NPC 侧），否则为使用它的子弹。\nBehaviorParam：时间动作和行为状态（Time Acts 和 Behaviors）。\nBullet：发射它的行为，否则为生成它的子弹。\nAttackElementCorrectParam：按伤害类型启用的补正。\nEquipMtrlSetParam 和 ItemLotParam：列出的物品及数量。\nGameAreaParam：defeatBossFlagId 的别名。\nMagic：具有相同 ID 的物品。\nNpcParam：nameId，否则为行 ID 的角色别名。\nNpcThinkParam：具有相同 ID 的 NpcParam 行，否则为角色别名。\nResistCorrectParam：使用它的 NpcParam 字段。\nShopLineupParam：equipId 的物品。\nSwordArtsParam：textId 的文本。\nCharaInitParam：使用它的 BaseChrSelectMenuParam 行。\nAssetEnvironmentGeometryParam：行 ID 的资产别名（1003 = aeg001_003），否则不命名。\nBuddyStoneParam、CutsceneGparamTimeParam、CutsceneGparamWeatherParam、CutsceneMapIdParam、CutSceneTextureLoadParam、MapDefaultInfoParam、MapGdRegionInfoParam、PlayRegionParam、RollingObjLotParam：行 ID 前 4 位数字的地图别名（1000 = m10_00）。\nMapGridCreateHeightDetailLimitInfo：currentGridBlockId 的地图别名。\nChrModelParam：行 ID 前 4 位数字的角色别名。\nMapNameTexParam：mapNameId 的文本（负 ID 使用其正数）。\nRideParam 和 ThrowParam：攻击者与防御者的角色别名，例如 \"玩家 - 托雷特\"。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Option_ItemLot_Map",
+      "Text": "物品批次地图前缀"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Option_ItemLot_Map_TT",
+      "Text": "对于行ID为8位或更多位数的地图（如10000100 = m10_00，风暴之盾城堡），项目名称应以该地图的别名开头，例如“风暴之盾城堡 - 金纹[1]”。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Source_Row_Text",
+      "Text": "行文本"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Source_Row_Text_TT",
+      "Text": "使用该行的自有文本条目，例如与其 ID 相同的武器或物品名称。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Source_Animations",
+      "Text": "时间动作与表现"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Source_Animations_TT",
+      "Text": "在动画的时间动作事件使用它们的行之后，出现未使用的名称BehaviorParam和BehaviorParam_PC：即播放动画的角色（或武器）和Havok行为状态，例如“Crucible Knight - Attack3000”或“Longsword - AttackRightLight1”。这些行使用的攻击和子弹通过传入的引用来命名。角色的属性文件和行为文件会在后台第一次读取时加载；未保存的时间动作和行为编辑器编辑不会包含在内。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Source_Incoming",
+      "Text": "传入的引用"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Source_Incoming_TT",
+      "Text": "使用引用此行的行名称，例如攻击以使用它的子弹命名。有多行引用它时，使用其中大多数行共有的名称。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Source_Text_Refs",
+      "Text": "文本参考"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Source_Text_Refs_TT",
+      "Text": "使用指向文本输入的第一个字段的文本。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Source_Param_Refs",
+      "Text": "参数引用"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Source_Param_Refs_TT",
+      "Text": "使用此行字段指向的第一个已命名行的名称，例如物品批次以其第一个物品命名。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Source_Aliases",
+      "Text": "别名"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Source_Aliases_TT",
+      "Text": "使用第一个包含字符、事件标志、过场动画、电影、粒子或声音ID的字段的项目别名。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Header_Options",
+      "Text": "选项"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Header_Options_TT",
+      "Text": "名称的选择和书写方式。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Option_Only_Unnamed",
+      "Text": "仅未命名的行"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Option_Only_Unnamed_TT",
+      "Text": "仅为没有名称的行命名。关闭后也会替换现有名称。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Option_Chain",
+      "Text": "生成链名称"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Option_Chain_TT",
+      "Text": "再次运行查询，以便为某一行生成的名称可以命名与之关联的行，例如武器、然后行为，然后是攻击。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Option_Prefer_Incoming",
+      "Text": "优先处理传入引用"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Option_Prefer_Incoming_TT",
+      "Text": "先尝试引用某行的行，再尝试它引用的行和文本。通常更适合攻击、子弹和效果；对于物品批次和商店请关闭。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Option_Source_Label",
+      "Text": "包含来源标签"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Option_Source_Label_TT",
+      "Text": "添加名称的来源，例如“火球（子弹）”或“卢恩圆弧（物品1）”。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Option_Animation_ID",
+      "Text": "包含动画ID"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Option_Animation_ID_TT",
+      "Text": "在行为状态后添加动画，例如 \"熔炉骑士 - 攻击3000 [a000_003000]\"。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Action_Reread_Animations",
+      "Text": "重新阅读时间动作"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Action_Reread_Animations_TT",
+      "Text": "忘记到目前为止读到的时间动作，接下来在“时间动作”或“行为编辑器”中保存更改后再次读取它们。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Progress",
+      "Text": "阅读时间动作和动作：{0} / {1} ({2})"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Action_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Action_Cancel_TT",
+      "Text": "停止读取且不生成。已读取的角色会保留，供下次“生成”使用。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Header_Generate",
+      "Text": "生成"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Header_Generate_TT",
+      "Text": "选择生成名称的行。结果如下所示预览。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Action_Selected_Rows",
+      "Text": "选中的行"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Action_Selected_Rows_TT",
+      "Text": "为选定的行生成名称。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Action_Selected_Param",
+      "Text": "选中参数"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Action_Selected_Param_TT",
+      "Text": "为所选参数中的每一行生成名称。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Action_All_Params",
+      "Text": "所有参数"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Action_All_Params_TT",
+      "Text": "为每个参数中的每一行生成名称。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Header_Preview",
+      "Text": "预览"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Header_Preview_TT",
+      "Text": "将要应用的名称。点击一项以进入其行；悬停它以查看名称的来源。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Preview_None",
+      "Text": "无法为这些行生成名称。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Preview_Summary",
+      "Text": "已生成 {0} 个名称，涉及 {1} 个参数。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Preview_Old_Name",
+      "Text": "当前名称：{0}"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Action_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Action_Apply_TT",
+      "Text": "在预览中重命名这些行。这可以一步完成。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Action_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Action_Clear_TT",
+      "Text": "取消预览，不更改任何名称。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Column_Param",
+      "Text": "参数"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Column_ID",
+      "Text": "ID"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Column_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Column_Source",
+      "Text": "来源"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Source_Short_Row_Text",
+      "Text": "行文本"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Source_Short_Animation",
+      "Text": "时间动作"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Source_Short_Param_Rule",
+      "Text": "参数规则"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Detail_Same_Id",
+      "Text": "具有相同ID的{0}行({1})。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Detail_Character_Id",
+      "Text": "行ID属于角色{0}。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Detail_Item_List",
+      "Text": "该行列出的{0}项。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Detail_Scaling",
+      "Text": "按伤害类型列出的已启用补正标记。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Detail_Field_Usage",
+      "Text": "使用此行的 {0} 字段（{1} 使用）。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Detail_Asset_Id",
+      "Text": "行ID为资产{0}。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Detail_Map_Id",
+      "Text": "ID名称映射为{0}。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Detail_Character_Pair",
+      "Text": "角色 {0} 和 {1}。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Name_No_Scaling",
+      "Text": "无缩放"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Detail_Animation",
+      "Text": "由 {0} 动画 {1}（裁判 ID {2}）使用。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Detail_Animation_Count",
+      "Text": "{0} 动画使用了它。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Log_Reading_Animations",
+      "Text": "生成行名称：正在读取 {0} 个角色的时间动作和行为。完成后将生成名称。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Log_Cancelled",
+      "Text": "生成行名称操作已被取消。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Log_Animation_Read_Failed",
+      "Text": "生成行名称失败：无法读取{0}的时间动作或行为。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Log_Animation_Load_Failed",
+      "Text": "生成行名称：未能读取时间动作。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Source_Short_Incoming",
+      "Text": "引用方"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Source_Short_Text_Ref",
+      "Text": "文本参考"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Source_Short_Param_Ref",
+      "Text": "参数参考"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Source_Short_Alias",
+      "Text": "别名"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Detail_Row_Text",
+      "Text": "行自身的文本条目。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Detail_Incoming",
+      "Text": "被 {0} 行 {1} ({2}) 引用。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Detail_Incoming_Count",
+      "Text": "{0} 行引用了这一行。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Detail_Param_Ref",
+      "Text": "{0} 点在 {1} 行 {2}。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Detail_Text_Ref",
+      "Text": "{0} 指向 {1} 文本 {2}。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Detail_Alias",
+      "Text": "{0} 包含 {1} 别名 {2}。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Menu_Header",
+      "Text": "生成"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Menu_Selected_Param_TT",
+      "Text": "使用“生成行名称”工具中的选项为所选参数生成并应用名称。可以撤销操作。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Menu_All_Params_TT",
+      "Text": "使用“生成行名称”工具中的选项为每个参数生成并应用名称。可以撤销操作。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Context_Action",
+      "Text": "生成名称"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Context_Action_TT",
+      "Text": "使用“生成行名”工具中的选项，根据链接为选定的行命名。可以撤销操作。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Log_Failed",
+      "Text": "无法生成行名称。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Log_None",
+      "Text": "无法生成行名称。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Log_Applied",
+      "Text": "已生成 {0} 个行名称，涉及 {1} 个参数。"
+    },
+    {
+      "Key": "PARAM_RowNameGen_Log_Not_Applied",
+      "Text": "生成的行名未被应用。"
+    }
+  ]
+}

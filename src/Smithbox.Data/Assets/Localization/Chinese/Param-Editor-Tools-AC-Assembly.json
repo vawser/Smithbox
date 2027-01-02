@@ -1,0 +1,324 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_AcAssembly_Header",
+      "Text": "AC 组装"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Hint",
+      "Text": "编辑所选CharaInitParam行的设计文件：该文件位于param/asmparam/asmparam.designbnd，其名称由行的assemDataID决定。在游戏中，该设计会覆盖该行的装备字段，从而设置AC的部件、名称和涂装。更改会保存在params中（或通过保存设计），并且你可以撤销这些更改。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Select_Row",
+      "Text": "选择一个 CharaInitParam 行。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Row",
+      "Text": "行：{0} {1}"
+    },
+    {
+      "Key": "PARAM_AcAssembly_AssemDataID",
+      "Text": "assemDataID: {0}"
+    },
+    {
+      "Key": "PARAM_AcAssembly_No_AssemDataID",
+      "Text": "这一行没有设计，因为其assemDataID未设置。请在下方创建一个，或者将这一行指向现有的设计。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_No_Design",
+      "Text": "asmparam.designbnd 中没有设计文件 {0}。一些原版行（例如 800 到 807）指向其中不存在的设计。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_File",
+      "Text": "文件：{0}（{1}，组装版本{2}）"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Uncompressed",
+      "Text": "未压缩"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Header_Create",
+      "Text": "创建设计"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Header_Create_TT",
+      "Text": "为此行添加一个从模板设计复制的设计文件。如果该行没有 assemDataID，则将其设置为新设计的 ID。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_New_ID",
+      "Text": "设计ID"
+    },
+    {
+      "Key": "PARAM_AcAssembly_New_ID_TT",
+      "Text": "新设计文件的ID，写入该行的assemDataID中。传统设计大多使用其行的ID，因此当ID空闲时建议使用它；否则，就使用其后的下一个空闲ID。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_New_ID_Invalid",
+      "Text": "设计ID必须高于0。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_New_ID_Exists",
+      "Text": "此 ID 已有设计：{0}。请选择另一个 ID 来创建新设计，或将行链接到此设计。编辑共享设计会更改使用它的每一行。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Link",
+      "Text": "链接到设计"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Link_TT",
+      "Text": "将行的assemDataID设置为此设计，无需创建文件。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Create_Link_TT",
+      "Text": "从模板创建设计文件，部件取自该行的装备字段，并将该行的 assemDataID 设为此设计文件。一次撤销即可还原这两处更改。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Template_TT",
+      "Text": "要复制的设计。保留其名称、涂装、贴花和标记，并将其部件替换为行中的装备字段。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Create",
+      "Text": "创建设计"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Create_TT",
+      "Text": "从模板中创建设计文件，使用行中的装备字段中的部分。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Filter_Hint",
+      "Text": "筛选..."
+    },
+    {
+      "Key": "PARAM_AcAssembly_Header_Names",
+      "Text": "名称"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Header_Names_TT",
+      "Text": "存储在设计中的名称。较旧的设计没有数据名称。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_AcName",
+      "Text": "AC名称"
+    },
+    {
+      "Key": "PARAM_AcAssembly_AcName_TT",
+      "Text": "《艾尔登法环》的名称（AcName部分）。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_DataName",
+      "Text": "数据名称"
+    },
+    {
+      "Key": "PARAM_AcAssembly_DataName_TT",
+      "Text": "该设计的数据名称（数据名称部分）。传统设计通常将其用作标签。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Header_Parts",
+      "Text": "部件"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Header_Parts_TT",
+      "Text": "设计中的组装部分中的部件。输入一个ID，或者从列表中选择一行。用鼠标中键点击一个部件以在新视图中打开其行。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Slot_RightArm",
+      "Text": "R-臂单元"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Slot_LeftArm",
+      "Text": "左臂组件"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Slot_RightBack",
+      "Text": "R-Back 单元"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Slot_LeftBack",
+      "Text": "L-后单位"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Slot_Head",
+      "Text": "头部"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Slot_Core",
+      "Text": "核心"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Slot_Arms",
+      "Text": "手臂"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Slot_Legs",
+      "Text": "腿"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Slot_Booster",
+      "Text": "增强剂"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Slot_Fcs",
+      "Text": "FCS"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Slot_Generator",
+      "Text": "生成器"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Slot_Expansion",
+      "Text": "扩展包"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Part_ID_TT",
+      "Text": "{0} 行 ID。-1 使该位置保持空位。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Pick_TT",
+      "Text": "选择一行。中键单击可在新视图中打开此行。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Empty",
+      "Text": "（空）"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Missing_Row",
+      "Text": "没有这样的行"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Fill_From_Row",
+      "Text": "从行填充部件"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Fill_From_Row_TT",
+      "Text": "根据行的装备字段设置部件：equip_Wep_Right/Left 对应手臂组件，equip_Bolt/Arrow 对应右/左背部组件，以及 equip_Helm、equip_Armer、equip_Gaunt、equip_Leg、equip_Booster_Main、equip_Fcs、equip_Generator 和 equip_AssaultDrive。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Other_Slots",
+      "Text": "其他插槽"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Other_Slots_TT",
+      "Text": "存储的Assemble值使用情况未知。在原始设计中，第12和13个槽位存放着BackRail武器装载器行（299300和299100），而第7和14个槽位为空。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Slot_Index",
+      "Text": "槽位 {0}"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Header_Coloring",
+      "Text": "着色"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Header_Coloring_TT",
+      "Text": "设计 Coloring 部分中的涂装：14 条记录，每条包含六种颜色。每条记录对应的涂装部件尚未映射。在原版设计中，记录 6、7、9 和 10 几乎总是默认灰色。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Coloring_Record",
+      "Text": "记录 {0}"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Coloring_Record_TT",
+      "Text": "要编辑的着色记录。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Color_Main",
+      "Text": "主要"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Color_Sub",
+      "Text": "副色"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Color_Support",
+      "Text": "支持"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Color_Optional",
+      "Text": "可选"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Color_Joint",
+      "Text": "联合"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Color_Device",
+      "Text": "设备"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Extra_Colors",
+      "Text": "其他颜色"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Extra_Colors_TT",
+      "Text": "记录中还有四种额外的颜色，位于偏移48处。它们的含义未知。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Extra_Color",
+      "Text": "颜色 {0}"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Copy_Record_To_All",
+      "Text": "将记录复制到所有记录"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Copy_Record_To_All_TT",
+      "Text": "将整个记录（包括颜色和其他值）复制到另外13个中。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Save",
+      "Text": "保存设计"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Save_TT",
+      "Text": "将 asmparam.designbnd 写入项目。保存参数也会实现这一功能。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Unsaved",
+      "Text": "未保存的更改"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Saved",
+      "Text": "已保存 {0}。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Action_Create",
+      "Text": "AC 组装：创建设计 {0}"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Action_Link",
+      "Text": "AC 组装：将行 {0} 链接到设计 {1}"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Action_Name",
+      "Text": "AC 组装：重命名设计 {0}"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Action_Part",
+      "Text": "AC 组装：更改设计中的部件 {0}"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Action_Fill",
+      "Text": "AC 组装：从行填充设计 {0}"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Action_Coloring",
+      "Text": "AC 组装：更改设计颜色 {0}"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Error_No_Binder",
+      "Text": "在项目或游戏数据中找不到 {0}。"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Error_Read_Binder",
+      "Text": "无法读取 asmparam.designbnd：{0}"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Error_Write_Binder",
+      "Text": "无法写入 asmparam.designbnd: {0}"
+    },
+    {
+      "Key": "PARAM_AcAssembly_Error_Read_Design",
+      "Text": "无法读取 {0}：{1}"
+    }
+  ]
+}

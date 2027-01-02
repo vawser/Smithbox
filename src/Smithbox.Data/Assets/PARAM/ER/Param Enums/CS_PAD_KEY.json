@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "CS_PAD_KEY"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "CS手柄按键"
     }
   ],
   "Options": []

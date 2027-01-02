@@ -1,0 +1,232 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_Tools_Header_Tools",
+      "Text": "工具"
+    },
+    {
+      "Key": "PARAM_Tools_Header_Data_Comparison",
+      "Text": "数据比较"
+    },
+    {
+      "Key": "PARAM_Tools_Header_Data_Transfer",
+      "Text": "数据传输"
+    },
+    {
+      "Key": "PARAM_Tools_Header_Row_Names",
+      "Text": "行名称"
+    },
+    {
+      "Key": "PARAM_Tools_Header_Memory",
+      "Text": "内存"
+    },
+    {
+      "Key": "PARAM_Tools_Header_View",
+      "Text": "查看"
+    },
+    {
+      "Key": "PARAM_Tools_View_Sort_Rows",
+      "Text": "排序行"
+    },
+    {
+      "Key": "PARAM_Tools_View_Row_Names",
+      "Text": "行名称"
+    },
+    {
+      "Key": "PARAM_Tools_View_Data_Transfer",
+      "Text": "数据传输"
+    },
+    {
+      "Key": "PARAM_Tools_View_Data_Comparison",
+      "Text": "数据比较"
+    },
+    {
+      "Key": "PARAM_Tools_View_Data_Finders",
+      "Text": "数据查找器"
+    },
+    {
+      "Key": "PARAM_Tools_View_Param_Upgrader",
+      "Text": "参数升级器"
+    },
+    {
+      "Key": "PARAM_Tools_View_Param_Merger",
+      "Text": "参数合并"
+    },
+    {
+      "Key": "PARAM_Tools_View_Param_Delta_Patcher",
+      "Text": "参数增量补丁器"
+    },
+    {
+      "Key": "PARAM_Tools_View_Param_Reloader",
+      "Text": "参数重载器"
+    },
+    {
+      "Key": "PARAM_Tools_View_Item_Gib",
+      "Text": "物品生成"
+    },
+    {
+      "Key": "PARAM_Tools_View_Mass_Edit",
+      "Text": "批量编辑"
+    },
+    {
+      "Key": "PARAM_Tools_View_Param_List_Categories",
+      "Text": "参数列表分类"
+    },
+    {
+      "Key": "PARAM_Tools_View_Pin_Groups",
+      "Text": "固定组"
+    },
+    {
+      "Key": "PARAM_Tools_View_Modified_Filter",
+      "Text": "已修改筛选器"
+    },
+    {
+      "Key": "PARAM_Tools_Header_Data_Finders",
+      "Text": "搜索"
+    },
+    {
+      "Key": "PARAM_Tools_Header_Mass_Edit",
+      "Text": "批量编辑"
+    },
+    {
+      "Key": "PARAM_Tools_View_Row_Name_Manipulation",
+      "Text": "行名称操作"
+    },
+    {
+      "Key": "PARAM_MapPattern_Header",
+      "Text": "地图模式"
+    },
+    {
+      "Key": "PARAM_MapPattern_None",
+      "Text": "没有批次结果行具有模式ID。"
+    },
+    {
+      "Key": "PARAM_MapPattern_Pattern_Header",
+      "Text": "模式"
+    },
+    {
+      "Key": "PARAM_MapPattern_Pattern_Header_TT",
+      "Text": "地图模式是一种可能的会话布局：在 LotResultPlayAreaParam、LotResultMapPatternFlag、LotResultSmallBaseAndSpot 和 ManualMapPattern 中具有同一模式 ID 的行。"
+    },
+    {
+      "Key": "PARAM_MapPattern_Filter_Hint",
+      "Text": "过滤模式"
+    },
+    {
+      "Key": "PARAM_MapPattern_Filter_TT",
+      "Text": "仅显示其ID或名称包含此文本的模式。"
+    },
+    {
+      "Key": "PARAM_MapPattern_Combo_TT",
+      "Text": "用于显示的模式，以其首个命名的批次结果行命名。"
+    },
+    {
+      "Key": "PARAM_MapPattern_Summary_Header",
+      "Text": "摘要"
+    },
+    {
+      "Key": "PARAM_MapPattern_Summary_Header_TT",
+      "Text": "该模式的地形变化和黑夜王，以及它在每个参数中的行数。"
+    },
+    {
+      "Key": "PARAM_MapPattern_Shifting_Earth",
+      "Text": "移动地球：{0}"
+    },
+    {
+      "Key": "PARAM_MapPattern_Nightlord",
+      "Text": "《夜王》：{0}"
+    },
+    {
+      "Key": "PARAM_MapPattern_Counts",
+      "Text": "{0} 个游戏区域行，{1} 个旗帜行，{2} 个站点，{3} 个手动行"
+    },
+    {
+      "Key": "PARAM_MapPattern_Play_Area_Header",
+      "Text": "游玩区域"
+    },
+    {
+      "Key": "PARAM_MapPattern_Play_Area_Header_TT",
+      "Text": "该模式的 LotResultPlayAreaParam 行：其游戏区域和 Boss。点击一行可跳转至该行。"
+    },
+    {
+      "Key": "PARAM_MapPattern_Flags_Header",
+      "Text": "修改器"
+    },
+    {
+      "Key": "PARAM_MapPattern_Flags_Header_TT",
+      "Text": "该模式中的LotResultMapPatternFlag行：每行一个修改器，例如Shifting Earth（10到15）或事件，以及该事件设置的标志。点击一行即可进入该行。"
+    },
+    {
+      "Key": "PARAM_MapPattern_Event_Flag",
+      "Text": "事件标志 {0}"
+    },
+    {
+      "Key": "PARAM_MapPattern_Sites_Header",
+      "Text": "地点"
+    },
+    {
+      "Key": "PARAM_MapPattern_Sites_Header_TT",
+      "Text": "该图案的LotResultSmallBaseAndSpot行：每个连接点处放置的小基座及其变化形式。"
+    },
+    {
+      "Key": "PARAM_MapPattern_No_Sites",
+      "Text": "这种模式没有放置小基地。"
+    },
+    {
+      "Key": "PARAM_MapPattern_Column_Attach",
+      "Text": "附加点"
+    },
+    {
+      "Key": "PARAM_MapPattern_Column_Base",
+      "Text": "小型据点"
+    },
+    {
+      "Key": "PARAM_MapPattern_Column_Variation",
+      "Text": "变量"
+    },
+    {
+      "Key": "PARAM_MapPattern_Column_Row",
+      "Text": "行"
+    },
+    {
+      "Key": "PARAM_MapPattern_Attach_TT",
+      "Text": "点击查找附着点的区域（在 {0} 中搜索）并在地图编辑器中显示它。"
+    },
+    {
+      "Key": "PARAM_MapPattern_Row_TT",
+      "Text": "转到这一行。"
+    },
+    {
+      "Key": "PARAM_MapPattern_Clone_Header",
+      "Text": "克隆"
+    },
+    {
+      "Key": "PARAM_MapPattern_Clone_Header_TT",
+      "Text": "将整个模式复制到新的模式ID中，作为自定义模式的起始。"
+    },
+    {
+      "Key": "PARAM_MapPattern_Clone_Target",
+      "Text": "新模式ID"
+    },
+    {
+      "Key": "PARAM_MapPattern_Clone_Target_TT",
+      "Text": "副本获得的模式ID。每复制一行，都会获得其参数中的下一个空闲行ID。"
+    },
+    {
+      "Key": "PARAM_MapPattern_Clone_Taken",
+      "Text": "模式 {0} 已存在。请选择未使用的模式 ID。"
+    },
+    {
+      "Key": "PARAM_MapPattern_Clone",
+      "Text": "克隆模式"
+    },
+    {
+      "Key": "PARAM_MapPattern_Clone_TT",
+      "Text": "将模式 {0} 的每一行复制到模式 {1} 中，只需一步撤销操作。"
+    },
+    {
+      "Key": "PARAM_MapPattern_Clone_History",
+      "Text": "将地图模式 {0} 克隆到 {1}"
+    }
+  ]
+}

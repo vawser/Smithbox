@@ -1,0 +1,618 @@
+{
+  "Param": "BULLET_PARAM_ST",
+  "Type": "BULLET_PARAM_ST",
+  "Name": "BULLET_PARAM_ST",
+  "Description": "投射物和其他生成的攻击：它们的运动、撞击球体、效果和声音，以及它们生成的子弹。伤害来自引用的AtkParam行。发射器每次发射会发射一定数量的子弹；子弹在飞行过程中可以链接到命中子弹ID和生成间隔子弹ID。",
+  "Fields": [
+    {
+      "Field": "atkId_Bullet",
+      "Name": "攻击参数ID",
+      "Description": "AtkParam行用于指定子弹的伤害和命中属性。命中球体来自子弹的命中半径字段，而不是AtkParam。"
+    },
+    {
+      "Field": "sfxId_Bullet",
+      "Name": "投射物特效ID",
+      "Description": "子弹进入此状态时所施加的效果。-1：无。具有“SFX被子子弹继承”属性的父属性会将其效果传递给子子弹。"
+    },
+    {
+      "Field": "sfxId_Hit",
+      "Name": "命中特效ID",
+      "Description": "子弹击中时播放的效果。-1：无。如果“击中”特效被固定到目标上，则它会附加到被击中的角色或物体上。如果“击中”特效在角色/物体击中时被禁用，或者在水面上时被忽略，则不会在角色和物体被击中时播放效果。"
+    },
+    {
+      "Field": "sfxId_Flick",
+      "Name": "弹开特效ID",
+      "Description": "角色弹开子弹时，替代命中特效播放的特效。-1：无。"
+    },
+    {
+      "Field": "life",
+      "Name": "持续时间",
+      "Description": "子弹在这种状态下持续的时间，以秒为单位。负数（-1）：无时间限制。持续时间 - 随机范围：增加随机额外时间。"
+    },
+    {
+      "Field": "dist",
+      "Name": "衰减范围",
+      "Description": "子弹超出范围的距离：此时适用“超出范围”的重力与加速度，伤害开始下降（严格来说，超过此距离后）。该数值根据武器的射程加成和射程提升效果进行缩放（参见射程提升效果乘数）。此外，如果解锁后的目标距离值为-1，则代表未锁定时的瞄准距离。"
+    },
+    {
+      "Field": "shootInterval",
+      "Name": "射击间隔",
+      "Description": "发射间隔：当发射器持续时，它会每隔一段时间再次发射子弹。0：一次性发射。"
+    },
+    {
+      "Field": "gravityInRange",
+      "Name": "重力：范围内",
+      "Description": "在“衰减范围”内的向下加速度，单位为 m/s²。负值会向上推动。"
+    },
+    {
+      "Field": "gravityOutRange",
+      "Name": "重力：范围外",
+      "Description": "穿过衰减范围后的向下加速度，单位为m/s²。给出飞行结束时的下降幅度。"
+    },
+    {
+      "Field": "hormingStopRange",
+      "Name": "追踪停止范围",
+      "Description": "一旦子弹距离目标达到这么多米以内，归航功能就会完全关闭，这样就可以在近距离时躲避。0：归航永远不会停止。当闪光效果激活时，将使用PlayerCommonParam的闪光效果停止范围。"
+    },
+    {
+      "Field": "initVellocity",
+      "Name": "初始速度",
+      "Description": "起始速度以米/秒为单位。也是榴弹炮子弹的优选发射速度（弹道计算类型1）。"
+    },
+    {
+      "Field": "accelInRange",
+      "Name": "加速度：范围内",
+      "Description": "在“衰减范围”内沿飞行方向的加速度，单位为 m/s²。负值会使子弹减速。仅在“加速延迟”之后开始。"
+    },
+    {
+      "Field": "accelOutRange",
+      "Name": "加速度：范围外",
+      "Description": "穿过衰减范围后的飞行方向加速度，单位为m/s²。负值表示子弹减速。"
+    },
+    {
+      "Field": "maxVellocity",
+      "Name": "最大速度",
+      "Description": "速度上限以米/秒为单位，在最小速度之后应用。0表示真正的上限（没有速度），而不是“无限”。"
+    },
+    {
+      "Field": "minVellocity",
+      "Name": "最小速度",
+      "Description": "最小速度以米/秒为单位。首先将速度提升到这个最小值，然后由最大速度限制。"
+    },
+    {
+      "Field": "accelTime",
+      "Name": "加速延迟",
+      "Description": "子弹开始飞行后几秒，在加速生效之前（类似火箭的法术）。0：立即加速。"
+    },
+    {
+      "Field": "homingBeginDist",
+      "Name": "追踪开始距离",
+      "Description": "子弹在开始归航前行进的距离，以米为单位。"
+    },
+    {
+      "Field": "hitRadius",
+      "Name": "初始命中半径",
+      "Description": "子弹进入此状态时的命中球体半径，单位：米。"
+    },
+    {
+      "Field": "hitRadiusMax",
+      "Name": "最终命中半径",
+      "Description": "命中球体在“半径扩散时间”内增长到的半径，单位为米。负值（-1）：保持“初始命中半径”。"
+    },
+    {
+      "Field": "spreadTime",
+      "Name": "半径扩散时间",
+      "Description": "击中球体从初始半径线性增长到最终半径所需的秒数。在增长过程中，球体每秒更新约六次。0：无增长，球体保持初始击中半径。"
+    },
+    {
+      "Field": "expDelay",
+      "Name": "扩展延迟",
+      "Description": "游戏中似乎未使用。每个原版行都是0。"
+    },
+    {
+      "Field": "hormingOffsetRange",
+      "Name": "目标点散射",
+      "Description": "散射子弹瞄准和追踪的目标点：X 和 Z 分别随机偏移，范围为 ±此值的一半，单位为米，且该点保持固定而不再追踪目标。0：瞄准目标本身。适用于跟随类型 0、3 或 4。原版：流星和追踪齐射。"
+    },
+    {
+      "Field": "dmgHitRecordLifeTime",
+      "Name": "共享打击列表持续时间",
+      "Description": "共享命中列表持续有效（参见是否使用共享命中列表；具有附加效果类型的子弹也会获得一个）。在列表持续有效的期间，已被该组子弹击中的目标不能被再次击中。0：列表不会超时。"
+    },
+    {
+      "Field": "externalForce",
+      "Name": "子弹方向外力",
+      "Description": "每帧都沿初始水平射击方向推进。它不会按帧时间缩放。只有高于0的值适用。原版：仅适用于Warhawk（0.05）。"
+    },
+    {
+      "Field": "spEffectIDForShooter",
+      "Name": "射手特殊效果ID",
+      "Description": "发射器每次齐射时施加给射击者的 SpEffect。原版使用 0 表示无。"
+    },
+    {
+      "Field": "autoSearchNPCThinkID",
+      "Name": "漏斗模式（高于0）",
+      "Description": "任何高于0的值都会使这成为一个漏斗子弹：它会被注册到漏斗目标系统，并且对于跟随类型1，它会被放置在射击者周围的环中（漏斗形态半径和高度）。对于玩家射击者，漏斗数量来自智力值（最多14:1，15-18:2，19-24:3，25-30:4，31+:5），除非设置了“忽略智力”的漏斗数量。只有“高于0”才重要；ID本身不会作为NpcThinkParam行使用。"
+    },
+    {
+      "Field": "HitBulletID",
+      "Name": "命中子弹ID",
+      "Description": "当此子弹击中或过期时生成子弹，如果启动条件类型允许的话。-1：无。"
+    },
+    {
+      "Field": "spEffectId0",
+      "Name": "目标特殊效果ID [0]",
+      "Description": "子弹命中目标时，随攻击一起施加到所命中对象上的 SpEffect。五个栏位之一。-1 或 0：无。"
+    },
+    {
+      "Field": "spEffectId1",
+      "Name": "目标特殊效果ID [1]",
+      "Description": "子弹命中目标时，随攻击一起施加到所命中对象上的 SpEffect。五个栏位之一。-1 或 0：无。"
+    },
+    {
+      "Field": "spEffectId2",
+      "Name": "目标特殊效果ID [2]",
+      "Description": "子弹命中目标时，随攻击一起施加到所命中对象上的 SpEffect。五个栏位之一。-1 或 0：无。"
+    },
+    {
+      "Field": "spEffectId3",
+      "Name": "目标特殊效果ID [3]",
+      "Description": "子弹命中目标时，随攻击一起施加到所命中对象上的 SpEffect。五个栏位之一。-1 或 0：无。"
+    },
+    {
+      "Field": "spEffectId4",
+      "Name": "目标特殊效果ID [4]",
+      "Description": "子弹命中目标时，随攻击一起施加到所命中对象上的 SpEffect。五个栏位之一。-1 或 0：无。"
+    },
+    {
+      "Field": "numShoot",
+      "Name": "子弹数量",
+      "Description": "每次击球时同时发射子弹。每发子弹的角度由发射角度间隔乘以i和发射高度间隔乘以i决定。对于玩家发射的漏斗形子弹，情报系统会设定数量（参见漏斗模式）。"
+    },
+    {
+      "Field": "homingAngle",
+      "Name": "追踪角度",
+      "Description": "达到归航起始距离后，向目标的最大转向速率以每秒度数计算。0：无归航。当闪光效果激活时，使用PlayerCommonParam的闪光覆盖角度代替。"
+    },
+    {
+      "Field": "shootAngle",
+      "Name": "发射角度",
+      "Description": "水平发射角度以度为单位，加上瞄准方向。仅适用于发射器源类型0和2。"
+    },
+    {
+      "Field": "shootAngleInterval",
+      "Name": "发射角度间隔",
+      "Description": "齐射中每发子弹增加的额外水平角度，单位为度：第 i 发子弹以“发射角度 + i × 此值”发射。"
+    },
+    {
+      "Field": "shootAngleXInterval",
+      "Name": "发射仰角间隔",
+      "Description": "每次连射中弹的额外上升角度，以度为单位：发射弹i时的上升角度加上i乘以此值。"
+    },
+    {
+      "Field": "damageDamp",
+      "Name": "伤害衰减%：物理",
+      "Description": "过去衰减范围，物理伤害每秒下降这么多百分比，最低为0。"
+    },
+    {
+      "Field": "spelDamageDamp",
+      "Name": "伤害衰减%：魔力",
+      "Description": "过去衰减范围，魔法伤害每秒下降这么多百分比，降至0。"
+    },
+    {
+      "Field": "fireDamageDamp",
+      "Name": "伤害衰减%：火",
+      "Description": "超出“衰减范围”后，火焰伤害每秒下降此百分比，直至 0。"
+    },
+    {
+      "Field": "thunderDamageDamp",
+      "Name": "伤害衰减%：雷",
+      "Description": "过去衰减范围，闪电伤害每秒下降这么多百分比，最终降至0。"
+    },
+    {
+      "Field": "staminaDamp",
+      "Name": "伤害衰减%：精力",
+      "Description": "过去衰减范围，精力伤害每秒下降这么多百分比，最低降至0。"
+    },
+    {
+      "Field": "knockbackDamp",
+      "Name": "伤害衰减%：击退",
+      "Description": "过去衰减范围，击退效果每秒下降这么多百分比，降至0。"
+    },
+    {
+      "Field": "shootAngleXZ",
+      "Name": "发射仰角",
+      "Description": "相对水平面的发射仰角，单位为度（-90 到 90）。仅适用于发射器源类型 0 和 2。"
+    },
+    {
+      "Field": "lockShootLimitAng",
+      "Name": "锁定方向限制角度",
+      "Description": "发布时，子弹最多转向目标多少度。0：不转向目标。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "prevVelocityDirRate",
+      "Name": "前一速度方向比率",
+      "Description": "对于贴地子弹（遵循类型4），当子弹击中墙壁时：前一次方向的一部分会混合到新的方向上，因此子弹会沿着墙壁滑动。原版：5行Bayle中100%。"
+    },
+    {
+      "Field": "atkAttribute",
+      "Name": "攻击属性",
+      "Description": "覆盖攻击的物理伤害类型。254：保留 AtkParam 的值。"
+    },
+    {
+      "Field": "spAttribute",
+      "Name": "特殊属性",
+      "Description": "覆盖攻击的特殊属性。254：保持AtkParam的值。"
+    },
+    {
+      "Field": "Material_AttackType",
+      "Name": "材质攻击类型",
+      "Description": "覆盖用于击中声音和效果的攻击类型。254：保持攻击的值。"
+    },
+    {
+      "Field": "Material_AttackMaterial",
+      "Name": "材质攻击材质",
+      "Description": "覆盖用于命中声音和效果的攻击材质。254：保持攻击的值。"
+    },
+    {
+      "Field": "isPenetrateChr",
+      "Name": "是否穿透角色",
+      "Description": "开启：子弹穿过角色而不是在角色处终止，仍会对角色造成伤害。"
+    },
+    {
+      "Field": "isPenetrateObj",
+      "Name": "是否穿透物体",
+      "Description": "开启时：子弹会穿透动态且可破坏的资产，而不是在它们上停止。静态资产被视为地图（属于穿透地图）。"
+    },
+    {
+      "Field": "pad_old",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "mayRemoteDetonate",
+      "Name": "可否远程引爆",
+      "Description": "开启时：当子弹进入具有附着效果类型6（远程引爆）的弹道时，子弹结束。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "launchConditionType",
+      "Name": "发射条件类型",
+      "Description": "当Hit Bullet ID子节点出现时：0和3总是（命中或到期）；1出现在水面上；2出现在水面上或沼泽地；4出现在被击中的角色上或到期时；5出现在被击中的地图或物体上；6在被吸收时（附加效果类型5）；超过6则永远不会出现。根据子弹当前状态进行读取。"
+    },
+    {
+      "Field": "FollowType",
+      "Name": "跟随类型",
+      "Description": "子弹移动的方式。0：无。1：射击者的虚拟多边形。2：射击者的双脚，一一对应。3：目标点（锁定目标，或前方瞄准点）。4：无；子弹紧贴地面。5：射击者身体的中间部分。"
+    },
+    {
+      "Field": "EmittePosType",
+      "Name": "发射源类型",
+      "Description": "子弹的生成位置。0：射击者的虚拟多边形。1：射击者周围（发射器源半径）。2：具有水平方向的虚拟多边形（流星）。3：在目标处或附近。4：在最近的敌人周围（发射器源半径）。5：链状子弹的父子弹。6：存储的位置。射击角度仅适用于0和2。"
+    },
+    {
+      "Field": "isAttackSFX",
+      "Name": "命中 SFX 是否附着于目标",
+      "Description": "当角色或物体被击中时，冲击音效会附加到被击中的对象上并与其保持关联（箭头卡在目标上）。然后会跳过冲击声音和击中时生成的资产。地图中的击中效果保持不变。"
+    },
+    {
+      "Field": "isEndlessHit",
+      "Name": "是否连续命中",
+      "Description": "设置子弹攻击时的连续命中标志。其确切效果尚未确定。"
+    },
+    {
+      "Field": "isPenetrateMap",
+      "Name": "是否穿透地图",
+      "Description": "开启时：子弹穿过地图和静态资源，而不是在它们上停止。地板仍然会阻止它。"
+    },
+    {
+      "Field": "isHitBothTeam",
+      "Name": "是否命中双方",
+      "Description": "游戏中似乎未使用：未发现任何效果，但原版在许多子弹上设置了此值。"
+    },
+    {
+      "Field": "isUseSharedHitList",
+      "Name": "是否使用共享命中列表",
+      "Description": "开启时：由同一个发射器发射的该ID的所有子弹（一组射击，或重复射击）共享一个命中列表，因此每个目标会被整个组击中一次。该列表持续时间为共享命中列表持续时间。"
+    },
+    {
+      "Field": "isUseMultiDmyPolyIfPlace",
+      "Name": "使用多个Dummy Poly放置",
+      "Description": "游戏中似乎未使用：未找到效果，尽管原版设置了一些子弹。"
+    },
+    {
+      "Field": "isHitOtherBulletForceEraseA",
+      "Name": "被擦除场抹去",
+      "Description": "开启：带有附加效果类型 4（消除子弹）的子弹会使此子弹终止，并播放其命中特效。"
+    },
+    {
+      "Field": "isHitOtherBulletForceEraseB",
+      "Name": "被吸收场吸收",
+      "Description": "开启时：子弹被具有附着效果类型5的子弹吸收：它在不产生命中效果的情况下结束，并被视为被吸收（发射条件类型6）。原版：卡利亚和黄金突击队可以吸收的法术。"
+    },
+    {
+      "Field": "isHitForceMagic",
+      "Name": "被力场推动",
+      "Description": "开启：带有附加效果类型 1（风障等）的子弹会推开此子弹。"
+    },
+    {
+      "Field": "isIgnoreSfxIfHitWater",
+      "Name": "忽略水后的地图命中",
+      "Description": "开启后：从子弹第一次接触水开始，其地图不会产生任何影响效果、声音或资源，不会生成Hit Bullet ID，也不会结束游戏。原版中未使用。"
+    },
+    {
+      "Field": "isIgnoreMoveStateIfHitWater",
+      "Name": "忽略水面撞击",
+      "Description": "开启：忽略水面命中，不产生命中特效、声音或资产，不设置 Hit Bullet ID，子弹继续飞行。对于应对水作出反应的子弹（发射条件类型 1 或 2），请保持关闭。"
+    },
+    {
+      "Field": "isHitDarkForceMagic",
+      "Name": "被黑暗力场推动",
+      "Description": "开启时：子弹被具有附着效果类型3的子弹推开（魔法式排斥屏障）。"
+    },
+    {
+      "Field": "dmgCalcSide",
+      "Name": "伤害计算侧",
+      "Description": "旨在选择在多人游戏中哪个玩家的机器计算伤害。它被复制到子弹的攻击中，但并未找到效果。每个原版行都是0；保持为0。"
+    },
+    {
+      "Field": "isEnableAutoHoming",
+      "Name": "是否启用自动追踪",
+      "Description": "开启：射击者未锁定时，子弹自行选择目标。取决于游戏全局设置（很可能是“自动锁定目标”选项）。"
+    },
+    {
+      "Field": "isSyncBulletCulcDumypolyPos",
+      "Name": "重新计算同步子弹的放置位置",
+      "Description": "对于通过网络同步创建的子弹：会重新计算从射击者的虚拟多边形开始的放置位置，而不是使用同步的发射器放置位置。"
+    },
+    {
+      "Field": "isOwnerOverrideInitAngle",
+      "Name": "子子弹使用射击者的方向",
+      "Description": "在链式子弹上设置：开启时，起始方向取自射击角色，而非父子弹。"
+    },
+    {
+      "Field": "isInheritSfxToChild",
+      "Name": "子子弹是否继承特效",
+      "Description": "设置在父对象上：其连锁子弹接管了父对象的子弹效果。"
+    },
+    {
+      "Field": "darkDamageDamp",
+      "Name": "伤害衰减%：圣",
+      "Description": "过去衰减范围，神圣伤害每秒下降这么多百分比，降至0。"
+    },
+    {
+      "Field": "bulletSfxDeleteType_byHit",
+      "Name": "子弹特效删除类型 - 命中时",
+      "Description": "子弹击中后效果如何结束：0表示停止其发射器（现有粒子结束），1表示删除它。"
+    },
+    {
+      "Field": "bulletSfxDeleteType_byLifeDead",
+      "Name": "子弹特效删除类型 - 过期时",
+      "Description": "持续时间耗尽时子弹特效的结束方式：0 停止其发射器（现有粒子继续播放直至结束），1 删除特效。"
+    },
+    {
+      "Field": "targetYOffsetRange",
+      "Name": "目标垂直偏移",
+      "Description": "发射时和归航过程中将目标点提高这么多米（负数则降低）。这是一个固定的偏移量，不是随机范围。"
+    },
+    {
+      "Field": "shootAngleYMaxRandom",
+      "Name": "随机发射角度 - 最大",
+      "Description": "子弹的随机水平扩散角度为：每个子弹的角度变化幅度可达该值的±一半。"
+    },
+    {
+      "Field": "shootAngleXMaxRandom",
+      "Name": "随机仰角 - 最大",
+      "Description": "随机仰角分布范围以度为单位：每发子弹的仰角变化幅度可达该值的±一半。"
+    },
+    {
+      "Field": "intervalCreateBulletId",
+      "Name": "间隔子弹：子弹 ID",
+      "Description": "子弹在持续期间不断在这个位置生成（轨迹，滴落）。-1：关闭。需要间隔子弹：最大间隔不能为0。"
+    },
+    {
+      "Field": "intervalCreateTimeMin",
+      "Name": "间隔子弹：最小间隔",
+      "Description": "间隔出现之间的最短距离，以秒为单位。每个间隔在最小值和最大值之间随机分布。"
+    },
+    {
+      "Field": "intervalCreateTimeMax",
+      "Name": "间隔子弹：最大间隔",
+      "Description": "间隔出现之间的最长间隔，以秒为单位。间隔出现间隔为0回合。"
+    },
+    {
+      "Field": "predictionShootObserveTime",
+      "Name": "预判射击观察时间",
+      "Description": "引导目标：该目标使用目标在此多秒内平均速度。0：无引导。"
+    },
+    {
+      "Field": "intervalCreateWaitTime",
+      "Name": "间隔子弹：启动延迟",
+      "Description": "子弹创建后，到开始间隔生成前的秒数。"
+    },
+    {
+      "Field": "sfxPostureType",
+      "Name": "特效姿态类型",
+      "Description": "赋予此子弹产生的效果和连锁子弹的朝向。0：子弹自身的朝向。1：水平朝向（世界坐标向上）；发射方向也会随之水平。2：表面命中法线。"
+    },
+    {
+      "Field": "createLimitGroupId",
+      "Name": "创建限制组ID",
+      "Description": "在 BulletCreateLimitParam 中用于共享上限的集合：当集合达到上限时，其中最旧的子弹将被移除，同时新的子弹仍会被创建。0：无集合。"
+    },
+    {
+      "Field": "pad5",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "isInheritSpeedToChild",
+      "Name": "子子弹是否继承速度",
+      "Description": "在父子弹上设置：其链式子弹以父子弹当前速度开始，而不是自身的初始速度。"
+    },
+    {
+      "Field": "isDisableHitSfx_byChrAndObj",
+      "Name": "命中角色/物体时是否禁用特效",
+      "Description": "开启时：子弹击中角色或物体时没有影响效果、影响声音或撞击资源。地图碰撞仍然会触发这些效果。"
+    },
+    {
+      "Field": "isCheckWall_byCenterRay",
+      "Name": "是否由中心射线检查墙壁",
+      "Description": "游戏中似乎未使用：未找到效果，尽管原版设置了一些子弹。"
+    },
+    {
+      "Field": "isHitFlare",
+      "Name": "被闪光场终结",
+      "Description": "开启：带有附加效果类型 2（Flare）的子弹（例如月亮魔法）会使此子弹终止。"
+    },
+    {
+      "Field": "isUseBulletWallFilter",
+      "Name": "是否使用子弹墙壁过滤器",
+      "Description": "开启时：子弹的地图检查使用不同的碰撞过滤器（用于只有子弹可见的碰撞）。原版中未使用。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "isDisableAiProjectileDodge",
+      "Name": "禁用AI投射物闪避",
+      "Description": "开启后：敌方AI不会注意到这发子弹，因此不会躲避或反应。"
+    },
+    {
+      "Field": "isNonDependenceMagicForFunnleNum",
+      "Name": "浮游弹数量不受智力影响",
+      "Description": "开启时：玩家发射的子弹使用子弹计数，而非基于智力的计数（详见漏斗模式）。"
+    },
+    {
+      "Field": "isAiInterruptShootNoDamageBullet",
+      "Name": "即使没有伤害，AI也会做出反应",
+      "Description": "开启后：即使攻击没有造成伤害，敌方AI也会注意到这发子弹。关闭后，只有造成伤害的子弹才会被注意到。"
+    },
+    {
+      "Field": "randomCreateRadius",
+      "Name": "发射源半径",
+      "Description": "发射器源类型 1（射击者周围）和 4（最近敌人周围）的半径，单位为米。"
+    },
+    {
+      "Field": "followOffset_BaseHeight",
+      "Name": "漏斗形云高度",
+      "Description": "使用跟随类型1将子弹漏斗化：子弹被放置在射手周围的环的高度，以米为单位。"
+    },
+    {
+      "Field": "assetNo_Hit",
+      "Name": "命中时生成的资产",
+      "Description": "在子弹击中的位置创建的资产，带有撞击效果。数字是资产名称的位数：AEG999_999 = 999999。-1或0：无。"
+    },
+    {
+      "Field": "lifeRandomRange",
+      "Name": "持续时间 - 随机范围",
+      "Description": "为“持续时间”随机增加 0 到此值之间的秒数。仅在“持续时间”不为负数时生效。"
+    },
+    {
+      "Field": "homingAngleX",
+      "Name": "追踪角度：X",
+      "Description": "游戏中似乎未使用。归航在每一个轴上都使用归航角度。"
+    },
+    {
+      "Field": "ballisticCalcType",
+      "Name": "弹道计算类型",
+      "Description": "0：子弹沿瞄准方向发射。1：榴弹炮：发射高度和速度被计算以击中目标，符合榴弹炮的限制；使用重力：在射程内。"
+    },
+    {
+      "Field": "attachEffectType",
+      "Name": "附加效果类型",
+      "Description": "该子弹在飞行时会对其他子弹施加影响。1：推开，2：结束，3：推开，4：清除，5：吸收，6：远程引爆。只有具有相应标志的子弹才会受到影响（被力场推开，被闪光场结束，被暗力场推开，被清除场清除，被吸收场吸收，可以远程引爆）。"
+    },
+    {
+      "Field": "seId_Bullet1",
+      "Name": "投射物 SE ID [1]",
+      "Description": "子弹进入此状态时播放的声音（声音类型s）。-1：无。"
+    },
+    {
+      "Field": "seId_Bullet2",
+      "Name": "投射物SE ID [2]",
+      "Description": "子弹进入此状态时播放的第二种声音（声音类型s）。-1：无。"
+    },
+    {
+      "Field": "seId_Hit",
+      "Name": "命中 SE ID",
+      "Description": "子弹撞击时播放的声音（声音类型s）。-1：无。"
+    },
+    {
+      "Field": "seId_Flick",
+      "Name": "排斥SE ID",
+      "Description": "当角色击退子弹时播放的声音（声音类型s）。-1：无。"
+    },
+    {
+      "Field": "howitzerShootAngleXMin",
+      "Name": "榴弹炮 - 发射仰角限制 - 最小",
+      "Description": "曲射子弹：以基础瞄准俯仰角为基准的最低发射仰角，单位为度（限制在 ±90 内）。"
+    },
+    {
+      "Field": "howitzerShootAngleXMax",
+      "Name": "榴弹炮 - 发射仰角限制 - 最大",
+      "Description": "榴弹发射器子弹：相对于基础瞄准角度的最高发射仰角（限制在±90度之间）。"
+    },
+    {
+      "Field": "howitzerInitMinVelocity",
+      "Name": "榴弹炮 - 初始最小速度",
+      "Description": "榴弹炮子弹：弹射速度的最低值，用于弧线求解器。"
+    },
+    {
+      "Field": "howitzerInitMaxVelocity",
+      "Name": "榴弹炮 - 初始最大速度",
+      "Description": "榴弹炮子弹：弧线求解器可能使用的最高发射速度（单位：米/秒）。"
+    },
+    {
+      "Field": "sfxId_ForceErase",
+      "Name": "强制消除 SFX ID",
+      "Description": "当子弹被终结或被其他子弹的场域吸收时播放的效果。-1：无。"
+    },
+    {
+      "Field": "bulletSfxDeleteType_byForceErase",
+      "Name": "子弹特效删除类型 - 强制消除时",
+      "Description": "子弹被另一颗子弹的场吸收时，子弹效果如何结束：0表示停止其发射器（现有粒子结束），1表示删除它。"
+    },
+    {
+      "Field": "pad3",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "followDmypoly_forSfxPose",
+      "Name": "SFX 朝向 Dummy Poly",
+      "Description": "子弹飞行时，其方向是从射击角色上的这个虚拟多边形获取的。-1：关闭。"
+    },
+    {
+      "Field": "followOffset_Radius",
+      "Name": "漏斗形排列半径",
+      "Description": "使用跟随类型1将子弹漏斗化：子弹放置于射手周围的环的半径，以米为单位。"
+    },
+    {
+      "Field": "spBulletDistUpRate",
+      "Name": "射程提升效果倍率",
+      "Description": "虽然射击器有一个范围增强的SpEffect（状态信息444），但有效的衰减范围会乘以这个值。默认值为1；0（原版版410行）则将其减少到零。"
+    },
+    {
+      "Field": "nolockTargetDist",
+      "Name": "未锁定时目标范围",
+      "Description": "当未锁定时，子弹瞄准前方此多米米远的一个点。-1：使用衰减范围。0：无目标点。"
+    },
+    {
+      "Field": "pad4",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

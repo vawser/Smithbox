@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "CHARA_INIT_WEP_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "角色初始化武器类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Weapon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "武器"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Custom Weapon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "自定义武器"
         }
       ]
     }

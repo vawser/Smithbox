@@ -1,0 +1,108 @@
+{
+  "Param": "MAP_NAME_TEX_PARAM_ST_DLC02",
+  "Type": "MAP_NAME_TEX_PARAM_ST_DLC02",
+  "Name": "MAP_NAME_TEX_PARAM_ST_DLC02",
+  "Description": "幽影之地各部分（m61；主世界使用MapNameTexParam）的地名以及BGM/环境音地点。游戏读取玩家所在的1024米图块的地图信息纹理（256 × 256像素，每像素4米，北方朝上）：玩家脚下像素的绿色通道即行ID（0–255）。每行可以为整个区域设置一组值，也可以按玩家高度将其分为低处和高处（Separate by High and Low Altitudes）。该数值没有对应行：无地名，也无声音地点。除非数据版本为2或更高，否则游戏会忽略此Param（游戏原版：2）。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "srcR",
+      "Name": "源图像颜色：红色",
+      "Description": "在绘制的源地图图像中，该区域的颜色为红色。只有转换工具使用它：游戏读取转换后的纹理，其像素中包含行ID。游戏中似乎未使用。"
+    },
+    {
+      "Field": "srcG",
+      "Name": "源图像颜色：绿色",
+      "Description": "在绘制的源地图图像中，该区域的颜色为绿色。只有转换工具使用它：游戏读取转换后的纹理，其像素中包含行ID。游戏中似乎未使用。"
+    },
+    {
+      "Field": "srcB",
+      "Name": "源图像颜色：蓝色",
+      "Description": "在绘制的源地图图像中，该区域的颜色为蓝色。只有转换工具使用它：游戏读取转换后的纹理，其像素中包含行ID。游戏中似乎未使用。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "mapNameId",
+      "Name": "地点名称ID",
+      "Description": "该区域的地名文本，由地名横幅显示；该文本为绝对值，符号选择取决于横幅出现时的情况。负数：当玩家从名称不同的区域进入时每次都会显示。正数：仅当自上次重置以来未显示地名横幅时显示，因此从有名称的邻近区域进入时不会显示任何内容。0：无名称。同时也是默认存档位置名称（MapPieceTexParam_m61）。仅在“分离高海拔和低海拔”选项关闭时使用。"
+    },
+    {
+      "Field": "BgmPlaceInfo",
+      "Name": "BGM地点",
+      "Description": "该区域的背景音乐位置；它替代了地图的MapDefaultInfoParam背景音乐位置。游戏设置的声音覆盖仍然优先生效。999：未设置，使用地图的值。仅在“高低海拔分离”选项关闭时使用。"
+    },
+    {
+      "Field": "EnvPlaceInfo",
+      "Name": "环境音效位置",
+      "Description": "该区域的环境音效位置；它替代了地图的MapDefaultInfoParam环境音效位置。游戏设置的音效覆盖仍然优先生效。999：未设置，使用地图的值。仅在“高低海拔分离”选项关闭时使用。"
+    },
+    {
+      "Field": "isUseHeightInfo",
+      "Name": "按高低海拔区分",
+      "Description": "开启时：该行使用其低海拔和高海拔字段，由玩家的身高决定是否超过高/低海拔边界高度，而普通地点名称ID、背景音乐地点和环境声音地点将被忽略。关闭时：普通字段生效，低/高字段将被忽略。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "borderHeight",
+      "Name": "高/低海拔边界高度",
+      "Description": "启用Separate by High and Low Altitudes时，用于划分区域的整数米高度。玩家高度是其在幽影之地地图自身坐标中的垂直位置：高于此值时应用High Altitude字段，等于或低于此值时应用Low Altitude字段。可以为负数（游戏原版分行上为-200至530）。"
+    },
+    {
+      "Field": "pad3",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "mapNameIdLowPlace",
+      "Name": "低空：放置名称ID",
+      "Description": "当玩家位于或低于边界高度时使用的地点名称ID（用高和低高度分开表示）；与地点名称ID相同的规定。0：无名称。"
+    },
+    {
+      "Field": "mapNameIdHighPlace",
+      "Name": "高海拔：地名ID",
+      "Description": "当玩家身高超过边界高度时使用的地点名称ID（以高和低高度分开标注）；与地点名称ID相同的规定。0：无名称。"
+    },
+    {
+      "Field": "BgmPlaceInfoLowPlace",
+      "Name": "低空：BGM地点",
+      "Description": "当玩家位于或低于边界高度时，BGM Place被使用（通过High和Low Altitudes进行区分）。999：未设置，使用地图的值。"
+    },
+    {
+      "Field": "BgmPlaceInfoHighPlace",
+      "Name": "高海拔：BGM地点",
+      "Description": "当玩家位于边界高度以上时，BGM Place被使用（用High和Low Altitudes分隔）。999：未设置，使用地图的值。"
+    },
+    {
+      "Field": "EnvPlaceInfoLowPlace",
+      "Name": "低空：环境音效位置",
+      "Description": "当玩家位于或低于边界高度时，环境音效会被使用（通过高海拔和低海拔分开显示）。999：未设置，使用地图的值。"
+    },
+    {
+      "Field": "EnvPlaceInfoHighPlace",
+      "Name": "高海拔：环境音地点",
+      "Description": "当玩家位于边界高度以上时，环境音效会被使用（用高海拔和低海拔分开表示）。999：未设置，使用地图的值。"
+    }
+  ]
+}

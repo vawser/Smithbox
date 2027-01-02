@@ -1,0 +1,28 @@
+{
+  "Entries": [
+    {
+      "Key": "MAPDAT_CategoryView_Toggle_Empty_Hide",
+      "Text": "隐藏空的基础分类"
+    },
+    {
+      "Key": "MAPDAT_CategoryView_Toggle_Empty_Show",
+      "Text": "显示空的基础分类"
+    },
+    {
+      "Key": "MAPDAT_CategoryView_Toggle_Empty_TT",
+      "Text": "切换空基础类别。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "MAPDAT_CategoryView_Toggle_Empty_Sub_Hide",
+      "Text": "隐藏空的子分类"
+    },
+    {
+      "Key": "MAPDAT_CategoryView_Toggle_Empty_Sub_Show",
+      "Text": "显示空的子分类"
+    },
+    {
+      "Key": "MAPDAT_CategoryView_Toggle_Empty_Sub_TT",
+      "Text": "切换空子类别。\n\n当前模式：\n{0}"
+    }
+  ]
+}

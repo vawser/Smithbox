@@ -1,0 +1,564 @@
+{
+  "Entries": [
+    {
+      "Key": "TAE_Merge_Header",
+      "Text": "合并"
+    },
+    {
+      "Key": "TAE_Merge_Hint",
+      "Text": "将另一个 Mod 的时间行为更改带入此项目，同时保留你的更改。每个源都会与游戏副本比较：仅对方更改的内容会采用，仅你更改的内容会保留，双方更改同一内容时由你选择。两个 Mod 修改同一动画的不同事件时可以合并。应用后的整个操作可一步撤销。"
+    },
+    {
+      "Key": "TAE_Merge_From_File_Action",
+      "Text": "从文件合并..."
+    },
+    {
+      "Key": "TAE_Merge_From_File_Action_TT",
+      "Text": "将另一个模组的动画绑定合并到选定的源文件中，同时保留你的更改。打开合并工具对文件进行分析；在应用之前一切保持不变。"
+    },
+    {
+      "Key": "TAE_Merge_Source_Header",
+      "Text": "目标项目"
+    },
+    {
+      "Key": "TAE_Merge_Source_Header_TT",
+      "Text": "合并的另一方来自何处。"
+    },
+    {
+      "Key": "TAE_Merge_Source_Project",
+      "Text": "项目"
+    },
+    {
+      "Key": "TAE_Merge_Source_Project_TT",
+      "Text": "同一游戏的另一个 Smithbox 项目。仅读取其自身文件夹中的 anibnd。"
+    },
+    {
+      "Key": "TAE_Merge_Source_Folder",
+      "Text": "模组文件夹"
+    },
+    {
+      "Key": "TAE_Merge_Source_Folder_TT",
+      "Text": "模组的文件夹：存放chr（或chr本身，或其内部的文件夹）的文件夹。该项目路径下的每个anibnd都会被合并；该项目没有的角色anibnd可以添加。"
+    },
+    {
+      "Key": "TAE_Merge_Source_File",
+      "Text": "文件"
+    },
+    {
+      "Key": "TAE_Merge_Source_File_TT",
+      "Text": "一个附件或容器，与其文件名称匹配；或者一个.tae文件，作为同名的时间动作合并到选定的源文件中。单个文件不会带来任何片段：请使用文件夹来存放这些片段。"
+    },
+    {
+      "Key": "TAE_Merge_Browse_Folder",
+      "Text": "浏览文件夹"
+    },
+    {
+      "Key": "TAE_Merge_Browse_Folder_TT",
+      "Text": "选择模组文件夹。"
+    },
+    {
+      "Key": "TAE_Merge_Browse_File",
+      "Text": "浏览文件"
+    },
+    {
+      "Key": "TAE_Merge_Browse_File_TT",
+      "Text": "选择一种文件类型、容器或 .tae 文件。"
+    },
+    {
+      "Key": "TAE_Merge_No_Path",
+      "Text": "尚未选择任何内容。"
+    },
+    {
+      "Key": "TAE_Merge_No_Projects",
+      "Text": "未列出此游戏的其他项目。"
+    },
+    {
+      "Key": "TAE_Merge_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "TAE_Merge_Options_Header_TT",
+      "Text": "更改选项会清除分析。"
+    },
+    {
+      "Key": "TAE_Merge_Conflict_Label",
+      "Text": "当两者改变了相同的内容时，请从以下开始："
+    },
+    {
+      "Key": "TAE_Merge_Conflict_Label_TT",
+      "Text": "每个冲突的初始选项。应用前仍可逐项更改。"
+    },
+    {
+      "Key": "TAE_Merge_Conflict_Keep_Mine",
+      "Text": "保留当前"
+    },
+    {
+      "Key": "TAE_Merge_Conflict_Keep_Mine_TT",
+      "Text": "每一次冲突都始于你的冲突。"
+    },
+    {
+      "Key": "TAE_Merge_Conflict_Take_Theirs",
+      "Text": "拿上他们的"
+    },
+    {
+      "Key": "TAE_Merge_Conflict_Take_Theirs_TT",
+      "Text": "每个冲突都初始选择对方的。"
+    },
+    {
+      "Key": "TAE_Merge_Conflict_Ask_Each",
+      "Text": "逐个询问"
+    },
+    {
+      "Key": "TAE_Merge_Conflict_Ask_Each_TT",
+      "Text": "未确定冲突：应用将在您选择每个选项之前等待。"
+    },
+    {
+      "Key": "TAE_Merge_Include_Removals",
+      "Text": "勾选“对方已删除”"
+    },
+    {
+      "Key": "TAE_Merge_Include_Removals_TT",
+      "Text": "开始时勾选对方删除的时间行为、动画和事件，使应用时也在此处删除它们。你更改过对方所删内容的位置绝不会勾选。"
+    },
+    {
+      "Key": "TAE_Merge_Include_Clips",
+      "Text": "包含片段"
+    },
+    {
+      "Key": "TAE_Merge_Include_Clips_TT",
+      "Text": "同时比较不同来源的HKX片段，全部是动画形式。这些片段永远不会被移除。对于大型角色来说，处理时间会更长。"
+    },
+    {
+      "Key": "TAE_Merge_Actions_Header",
+      "Text": "合并"
+    },
+    {
+      "Key": "TAE_Merge_Analysing",
+      "Text": "正在分析..."
+    },
+    {
+      "Key": "TAE_Merge_Analyse",
+      "Text": "分析"
+    },
+    {
+      "Key": "TAE_Merge_Analyse_TT",
+      "Text": "将源代码与本项目及游戏的文件进行比较。目前没有任何变化。"
+    },
+    {
+      "Key": "TAE_Merge_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "TAE_Merge_Apply_TT",
+      "Text": "将勾选的更改作为一个撤销步骤应用。自分析以来所做的任何编辑都保持不变。"
+    },
+    {
+      "Key": "TAE_Merge_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "TAE_Merge_Clear_TT",
+      "Text": "放弃调查。"
+    },
+    {
+      "Key": "TAE_Merge_Unresolved_Hint",
+      "Text": "还有 {0} 个冲突需要选择，之后才能应用。"
+    },
+    {
+      "Key": "TAE_Merge_Undo_Hint",
+      "Text": "撤销步骤会进入此视图的历史记录。它会改变此处未打开的源文件；这些文件会保留在内存中，并会被“保存全部”操作写入。"
+    },
+    {
+      "Key": "TAE_Merge_Analysis_Failed",
+      "Text": "时间动作合并：分析失败：{0}"
+    },
+    {
+      "Key": "TAE_Merge_Report_Applied",
+      "Text": "将 {0} 应用于 {1} 源。"
+    },
+    {
+      "Key": "TAE_Merge_Report_Added",
+      "Text": "已将 {0} 个源添加到项目。再次分析以合并到其中。"
+    },
+    {
+      "Key": "TAE_Merge_Report_Stale",
+      "Text": "{0} 发生了变化，因为这些变化是在分析之后才被编辑的。"
+    },
+    {
+      "Key": "TAE_Merge_Report_Problems",
+      "Text": "{0} 个问题：查看日志。"
+    },
+    {
+      "Key": "TAE_Merge_Plan_Header",
+      "Text": "审阅"
+    },
+    {
+      "Key": "TAE_Merge_Plan_Header_TT",
+      "Text": "取消勾选不需要的内容；为每个冲突选择“我的”或“对方的”。"
+    },
+    {
+      "Key": "TAE_Merge_Plan_Summary",
+      "Text": "{0}：有{1}个来源需要合并（+{2}已添加，~{3}已更改，!{4}存在冲突，-{5}已被它们移除，{7}片段）；{6}相同。"
+    },
+    {
+      "Key": "TAE_Merge_Plan_Empty",
+      "Text": "没有需要合并的内容：源代码没有对这个项目做任何更改，该项目已经不存在这样的内容。"
+    },
+    {
+      "Key": "TAE_Merge_Problems_Header",
+      "Text": "问题 ({0})"
+    },
+    {
+      "Key": "TAE_Merge_Problems_Header_TT",
+      "Text": "未纳入合并的内容及原因。"
+    },
+    {
+      "Key": "TAE_Merge_More",
+      "Text": "……以及{0}更多。"
+    },
+    {
+      "Key": "TAE_Merge_Unmatched",
+      "Text": "仅在源文件({0}）中："
+    },
+    {
+      "Key": "TAE_Merge_Unmatched_TT",
+      "Text": "此项目中的角色绑定没有来源。勾选它们以将其添加到项目中。"
+    },
+    {
+      "Key": "TAE_Merge_Cannot_Add_TT",
+      "Text": "只能添加来自项目或 Mod 文件夹的角色 anibnd。"
+    },
+    {
+      "Key": "TAE_Merge_Add_Sources",
+      "Text": "将 {0} 个来源添加到项目中"
+    },
+    {
+      "Key": "TAE_Merge_Add_Sources_TT",
+      "Text": "将勾选的组件及其拆分组件原样复制到该项目的文件夹中，并列出它们。此操作不可撤销。"
+    },
+    {
+      "Key": "TAE_Merge_Add_Confirm_Title",
+      "Text": "添加来源"
+    },
+    {
+      "Key": "TAE_Merge_Add_Confirm_Text",
+      "Text": "将 {0} 个 anibnd（及其拆分 anibnd）复制到此项目的文件夹？此操作无法撤销。"
+    },
+    {
+      "Key": "TAE_Merge_Add_Confirm_Yes",
+      "Text": "添加"
+    },
+    {
+      "Key": "TAE_Merge_Add_Confirm_No",
+      "Text": "取消"
+    },
+    {
+      "Key": "TAE_Merge_Keep_All_Mine",
+      "Text": "全部保留我的版本"
+    },
+    {
+      "Key": "TAE_Merge_Keep_All_Mine_TT",
+      "Text": "为每种冲突选择你自己的。"
+    },
+    {
+      "Key": "TAE_Merge_Take_All_Theirs",
+      "Text": "夺取他们的所有东西"
+    },
+    {
+      "Key": "TAE_Merge_Take_All_Theirs_TT",
+      "Text": "为每个冲突选择对方的。"
+    },
+    {
+      "Key": "TAE_Merge_Filter_TT",
+      "Text": "这改变了表格列表。"
+    },
+    {
+      "Key": "TAE_Merge_Filter_All",
+      "Text": "全部"
+    },
+    {
+      "Key": "TAE_Merge_Filter_Added",
+      "Text": "已添加"
+    },
+    {
+      "Key": "TAE_Merge_Filter_Changed",
+      "Text": "已更改"
+    },
+    {
+      "Key": "TAE_Merge_Filter_Conflicts",
+      "Text": "冲突"
+    },
+    {
+      "Key": "TAE_Merge_Filter_Unresolved",
+      "Text": "未决定的冲突"
+    },
+    {
+      "Key": "TAE_Merge_Filter_Removed",
+      "Text": "对方已删除"
+    },
+    {
+      "Key": "TAE_Merge_Filter_Clips",
+      "Text": "片段"
+    },
+    {
+      "Key": "TAE_Merge_Source_Tick_TT",
+      "Text": "取消勾选以将此来源排除在合并之外。"
+    },
+    {
+      "Key": "TAE_Merge_Source_Row",
+      "Text": "{0}  +{1} ~{2} !{3} -{4}"
+    },
+    {
+      "Key": "TAE_Merge_Select_Source",
+      "Text": "选择一个来源以查看其更改。"
+    },
+    {
+      "Key": "TAE_Merge_No_Items",
+      "Text": "不得进行此类更改。"
+    },
+    {
+      "Key": "TAE_Merge_Column_Take",
+      "Text": "采用"
+    },
+    {
+      "Key": "TAE_Merge_Column_Entry",
+      "Text": "条目"
+    },
+    {
+      "Key": "TAE_Merge_Column_Kind",
+      "Text": "更改"
+    },
+    {
+      "Key": "TAE_Merge_Column_Vanilla",
+      "Text": "游戏"
+    },
+    {
+      "Key": "TAE_Merge_Column_Mine",
+      "Text": "我的"
+    },
+    {
+      "Key": "TAE_Merge_Column_Theirs",
+      "Text": "它们的"
+    },
+    {
+      "Key": "TAE_Merge_Choice_Mine",
+      "Text": "我的"
+    },
+    {
+      "Key": "TAE_Merge_Choice_Theirs",
+      "Text": "它们的"
+    },
+    {
+      "Key": "TAE_Merge_Removed_Mine_Changed_TT",
+      "Text": "你在游戏版本更新后进行了更改，所以没有勾选。"
+    },
+    {
+      "Key": "TAE_Merge_Entry_TT",
+      "Text": "{0}\n单击以在编辑器中显示。"
+    },
+    {
+      "Key": "TAE_Merge_Entry_Header",
+      "Text": "{0} > （标头）"
+    },
+    {
+      "Key": "TAE_Merge_Entry_Properties",
+      "Text": "{0} > {1} > （属性）"
+    },
+    {
+      "Key": "TAE_Merge_Entry_Events",
+      "Text": "{0} > {1} > （事件）"
+    },
+    {
+      "Key": "TAE_Merge_Entry_Clip",
+      "Text": "{0}（剪辑）"
+    },
+    {
+      "Key": "TAE_Merge_Entry_Timing",
+      "Text": " （计时）"
+    },
+    {
+      "Key": "TAE_Merge_Entry_Content",
+      "Text": " 内容"
+    },
+    {
+      "Key": "TAE_Merge_Kind_Added",
+      "Text": "已添加"
+    },
+    {
+      "Key": "TAE_Merge_Kind_Changed",
+      "Text": "已更改"
+    },
+    {
+      "Key": "TAE_Merge_Kind_Conflict",
+      "Text": "冲突"
+    },
+    {
+      "Key": "TAE_Merge_Kind_RemovedByThem",
+      "Text": "对方已删除"
+    },
+    {
+      "Key": "TAE_Merge_Reason_Both_Changed",
+      "Text": "你们两个都进行了不同的修改。"
+    },
+    {
+      "Key": "TAE_Merge_Reason_Both_Added",
+      "Text": "你们都分别添加了它，而游戏却没有可以用来比较的内容。"
+    },
+    {
+      "Key": "TAE_Merge_Reason_Deleted_Changed",
+      "Text": "你删除了它；对方更改了它。"
+    },
+    {
+      "Key": "TAE_Merge_Reason_Groups_Changed",
+      "Text": "一方移除了或重新排序了游戏的事件组，因此事件无法逐一合并：将一方的事件整体处理。"
+    },
+    {
+      "Key": "TAE_Merge_Absent",
+      "Text": "-"
+    },
+    {
+      "Key": "TAE_Merge_End_Infinite",
+      "Text": "直到最后"
+    },
+    {
+      "Key": "TAE_Merge_Side_TimeAct",
+      "Text": "{0} 个动画"
+    },
+    {
+      "Key": "TAE_Merge_Side_Events",
+      "Text": "{0} 事件，{1} 组"
+    },
+    {
+      "Key": "TAE_Merge_Side_Imports",
+      "Text": "导入 {0}"
+    },
+    {
+      "Key": "TAE_Merge_Side_Clip",
+      "Text": "{0} 字节"
+    },
+    {
+      "Key": "TAE_Merge_Side_Clip_Imported",
+      "Text": "已导入，{0} 字节"
+    },
+    {
+      "Key": "TAE_Merge_Side_Clip_Stored",
+      "Text": "存储"
+    },
+    {
+      "Key": "TAE_Merge_Side_Group_Only",
+      "Text": "（另一个小组）"
+    },
+    {
+      "Key": "TAE_Merge_Undo_Name",
+      "Text": "来自{0}的时间动作合并"
+    },
+    {
+      "Key": "TAE_History_Merge_TimeAct",
+      "Text": "合并到 {0}（{1} 项更改）"
+    },
+    {
+      "Key": "TAE_Merge_Applied",
+      "Text": "来自{0}的时间动作合并：{1}个更改应用于{2}个源。"
+    },
+    {
+      "Key": "TAE_Merge_Stale",
+      "Text": "时间动作合并：{0} 处的变化被遗漏了，因为这些变化是在分析之后才被编辑的：{1}"
+    },
+    {
+      "Key": "TAE_Merge_Unresolved",
+      "Text": "时间动作合并：{0} 冲突未解决，因此你的方获胜。"
+    },
+    {
+      "Key": "TAE_Merge_Source_Added",
+      "Text": "时间行为合并：已将 {0} 添加到项目（{1} 个文件）。"
+    },
+    {
+      "Key": "TAE_Merge_Problem_Cannot_Add",
+      "Text": "{0} 无法添加：只能添加来自项目或模组文件夹中的字符。"
+    },
+    {
+      "Key": "TAE_Merge_Problem_Clips_Read_Failed",
+      "Text": "{0} 的片段无法进行比较，因此没有进行合并。{1}"
+    },
+    {
+      "Key": "TAE_Merge_Problem_Exists",
+      "Text": "{0} 已经存在于项目中，因此未被添加。"
+    },
+    {
+      "Key": "TAE_Merge_Problem_Write_Failed",
+      "Text": "无法写入 {0}。{1}"
+    },
+    {
+      "Key": "TAE_Merge_Problem_Ambiguous_Source",
+      "Text": "{0} 在此项目中与多个来源匹配，因此被跳过。"
+    },
+    {
+      "Key": "TAE_Merge_Problem_Duplicate_Animation",
+      "Text": "{0}：这个动画ID在某一侧出现超过一次，因此被排除在合并之外。"
+    },
+    {
+      "Key": "TAE_Merge_Problem_Duplicate_TimeAct",
+      "Text": "{0} 在 {1} 中出现了多次，因此只使用了第一次。"
+    },
+    {
+      "Key": "TAE_Merge_Problem_Format_Mismatch",
+      "Text": "{0} 使用另一种时间行为格式或字节序（{1}），因此已排除。请使用移植工具处理来自其他游戏的时间行为。"
+    },
+    {
+      "Key": "TAE_Merge_Problem_Merge_Failed",
+      "Text": "{0} 无法合并：{1}"
+    },
+    {
+      "Key": "TAE_Merge_Problem_No_Matching_Time_Act",
+      "Text": "{0} 在 {1} 中没有同名的时间动作。"
+    },
+    {
+      "Key": "TAE_Merge_Problem_No_Project_Folder",
+      "Text": "{0} 没有项目文件夹 ({1})，因此没有内容可以合并。"
+    },
+    {
+      "Key": "TAE_Merge_Problem_No_Selected_Source",
+      "Text": "{0} 是单个时间行为：请先选择它要并入的源。"
+    },
+    {
+      "Key": "TAE_Merge_Problem_No_Sources",
+      "Text": "在此项目的路径下，{0} 中没有找到任何 anibnd。"
+    },
+    {
+      "Key": "TAE_Merge_Problem_No_Time_Acts",
+      "Text": "{0} 不占用时间动作。"
+    },
+    {
+      "Key": "TAE_Merge_Problem_Not_Found",
+      "Text": "未找到{0}。"
+    },
+    {
+      "Key": "TAE_Merge_Problem_Not_Time_Act",
+      "Text": "{0} 不是时间行为（.tae）文件。"
+    },
+    {
+      "Key": "TAE_Merge_Problem_Other_Game",
+      "Text": "{0} 是 {1} 的一个项目，不是这个游戏。"
+    },
+    {
+      "Key": "TAE_Merge_Problem_Project_Not_Loaded",
+      "Text": "{0} 无法加载。"
+    },
+    {
+      "Key": "TAE_Merge_Problem_Read_Failed",
+      "Text": "无法读取 {0}。{1}"
+    },
+    {
+      "Key": "TAE_Merge_Problem_Selected_Source_Not_Open",
+      "Text": "{0} 尚未打开：请先在时间行为编辑器中打开它，再将时间行为合并到其中。"
+    },
+    {
+      "Key": "TAE_Merge_Problem_Using_Selected_Source",
+      "Text": "正在将自身合并到选定的源 {0} 中，作为其时间动作 {1}。"
+    },
+    {
+      "Key": "TAE_Merge_Problem_Vanilla_Unreadable",
+      "Text": "游戏的{0}副本无法读取，因此将其合并时未包含它：双方的所有差异均视为变更。{1}"
+    }
+  ]
+}

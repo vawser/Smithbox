@@ -1,0 +1,153 @@
+{
+  "Param": "ACTIONBUTTON_PARAM_ST",
+  "Type": "ACTIONBUTTON_PARAM_ST",
+  "Name": "ACTIONBUTTON_PARAM_ST",
+  "Description": "交互提示（“打开”、“交谈”、“拾起物品”）：玩家必须站立的区域、朝向检查、显示的文本以及隐藏或使其变灰的条件。由物体（ObjActParam）、角色、物品和其他来源注册；当有多个提示可用时，它们按类别排序。",
+  "Fields": [
+    {
+      "Field": "regionType",
+      "Name": "地区类型",
+      "Description": "玩家必须处于的区域形状。0 圆柱体：半径、区域角度、高度和底部高度偏移。1 棱柱体：位于伪多面体1前面的盒子（深度、宽度、高度、底部高度偏移）。2 胶囊体：位于伪多面体1和2之间的线的半径范围内（高度和朝向未选中）。其他值：从未显示。"
+    },
+    {
+      "Field": "category",
+      "Name": "类别（优先级）",
+      "Description": "提示组。仅保留每个类别最近的提示，并且类别按固定优先级排序，最高优先级的为：0、1、14、2、3、4、5、6和7、12、13、8到10、11；优先级相同的则取较近的。15及以上：从不显示。原版：0表示丢失的卢恩，2表示地面上的材料和物品，3表示拾取物品，4表示交谈，5表示打开/调查/拉动拉杆，7表示召唤记号，8表示血迹，10表示消息，12表示骑乘。"
+    },
+    {
+      "Field": "padding1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "dummyPoly1",
+      "Name": "虚拟多边形1",
+      "Description": "在注册对象的模型上放置区域的虚拟多边形，使用其位置和朝向。-1或未找到：对象自身的位置和朝向（胶囊需要两个虚拟多边形）。"
+    },
+    {
+      "Field": "dummyPoly2",
+      "Name": "虚拟多边形2",
+      "Description": "仅胶囊：胶囊线的第二端。-1或未找到：提示信息从未显示。"
+    },
+    {
+      "Field": "radius",
+      "Name": "半径",
+      "Description": "圆柱体和胶囊：水平半径以米为单位（胶囊：两个假人点之间的直线距离）。"
+    },
+    {
+      "Field": "angle",
+      "Name": "区域角度",
+      "Description": "仅限圆柱体：玩家必须从假人多边形正面向下的两侧，以180度为中心范围内移动。180：全部范围。"
+    },
+    {
+      "Field": "depth",
+      "Name": "深度",
+      "Description": "仅限棱镜视角：该盒子在假人多边形1前方延伸的距离，以米为单位。玩家必须位于假人多边形前方，并且在其面对的方向上距离更近。"
+    },
+    {
+      "Field": "width",
+      "Name": "宽度",
+      "Description": "仅棱镜可见：盒子宽度的一半，以米为单位；盒子在假人多边形对面线的每一侧延伸到的距离。"
+    },
+    {
+      "Field": "height",
+      "Name": "高度",
+      "Description": "圆柱和棱柱：区域的高度，以米为单位，从底部测量（假人多边形高度加上底部高度偏移）。"
+    },
+    {
+      "Field": "baseHeightOffset",
+      "Name": "底部高度偏移",
+      "Description": "圆柱和棱镜：将区域底部相对于虚拟多边形提升（正）或降低（负）多少，单位为米。原版行通常将区域起始位置略低于虚拟多边形（-0.25到-1）。"
+    },
+    {
+      "Field": "angleCheckType",
+      "Name": "面对检查类型",
+      "Description": "圆柱和棱镜：如何根据朝向角度容差检查玩家的朝向。0点：玩家必须朝向区域中心（虚拟多边形）。1线：玩家必须逆着虚拟多边形的朝向站立。其他值：不显示。"
+    },
+    {
+      "Field": "padding2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "allowAngle",
+      "Name": "面对角度容差",
+      "Description": "圆柱和棱柱：玩家的朝向可能与“朝向检查类型”要求的方向有多大的偏差（度数）。180：任何朝向。"
+    },
+    {
+      "Field": "spotDummyPoly",
+      "Name": "动作点假人模型",
+      "Description": "游戏中似乎未使用（原版设置为26行，主要是拉杆和尸体提示）。"
+    },
+    {
+      "Field": "textBoxType",
+      "Name": "文本框类型",
+      "Description": "提示框样式。仅存在0（操作按钮），原版始终使用0；存储于提示框中，未找到效果。"
+    },
+    {
+      "Field": "padding3",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "padding5",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "isInvalidForRide",
+      "Name": "骑行时无效。",
+      "Description": "如果设置，当玩家骑着Torrent时，提示信息将被隐藏。同时，也会停止Riding Override ID的生效。"
+    },
+    {
+      "Field": "isGrayoutForRide",
+      "Name": "骑行时显示为灰色。",
+      "Description": "如果设置，提示信息将显示为灰色，玩家在骑乘潮汐时无法使用。同时，也会停止骑乘Override ID的效果。"
+    },
+    {
+      "Field": "isInvalidForCrouching",
+      "Name": "蹲伏时无效。",
+      "Description": "如果设置，当玩家蹲下时提示会隐藏。"
+    },
+    {
+      "Field": "isGrayoutForCrouching",
+      "Name": "蹲下时显示为灰色。",
+      "Description": "如果设置，提示信息将以灰色显示（并且无法使用），当玩家蹲下时。"
+    },
+    {
+      "Field": "padding4",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "textId",
+      "Name": "文本ID",
+      "Description": "动作按钮文本（FMG）条目显示在提示上。"
+    },
+    {
+      "Field": "invalidFlag",
+      "Name": "隐藏事件标志",
+      "Description": "事件标志：当它处于开启状态时，提示信息隐藏。0或-1：无。"
+    },
+    {
+      "Field": "grayoutFlag",
+      "Name": "灰色显示事件标志",
+      "Description": "事件标志：当它处于开启状态时，提示信息会显示为灰色，无法使用。0或-1：无。"
+    },
+    {
+      "Field": "overrideActionButtonIdForRide",
+      "Name": "骑乘超越ID",
+      "Description": "当玩家骑在Torrent上时，ActionButtonParam这一行会被用来代替当前行（其区域、文本和条件）。如果这一行设置了骑乘标志，则忽略当前行。-1：无。"
+    },
+    {
+      "Field": "execInvalidTime",
+      "Name": "使用后冷却时间",
+      "Description": "使用提示后，它将在这么多秒内保持不可用。负数表示其来源保持注册时它不会恢复（一次性操作的原版-1）。0表示立即再次可用。"
+    },
+    {
+      "Field": "padding6",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

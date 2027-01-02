@@ -1,0 +1,88 @@
+{
+  "Param": "CUTSCENE_MAP_ID_PARAM_ST",
+  "Type": "CUTSCENE_MAP_ID_PARAM_ST",
+  "Name": "CUTSCENE_MAP_ID_PARAM_ST",
+  "Description": "过场动画的地图设置。行ID = 过场动画ID (s10_00_0010 → 10000010); 没有独立行的过场动画使用行0。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "在网络测试构建中遗漏了行。游戏中似乎未使用（原版在大多数行上设置为未使用，这些行正常工作）。"
+    },
+    {
+      "Field": "disableParam_Debug",
+      "Name": "禁用参数 - 调试",
+      "Description": "标记了仅用于调试的行。游戏中似乎未使用（每个原版行均关闭）。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "PlayMapId",
+      "Name": "播放地图ID",
+      "Description": "将过场动画的播放映射为8位数字（m60_49_53_00 → 60495300）。0：来自过场动画ID（sAA_BB → mAA_BB_00_00）。在多人游戏中，如果玩家没有此映射，且所有需要地图ID的加载都已完成，或者当前地图为野外地图（m50–m88）而此映射不是（或相反），那么该玩家无法播放过场动画；如果此处为0，则多人游戏中的任何玩家都无法播放。"
+    },
+    {
+      "Field": "RequireMapId0",
+      "Name": "需要地图ID 0。",
+      "Description": "必须为多人游戏中的玩家加载额外的地图以播放过场动画（参见播放地图ID），该编号为8位数字。0：无。每个原版行上都有0。"
+    },
+    {
+      "Field": "RequireMapId1",
+      "Name": "需要地图ID 1。",
+      "Description": "作为要求的地图ID为0。"
+    },
+    {
+      "Field": "RequireMapId2",
+      "Name": "需要地图ID 2。",
+      "Description": "作为要求的地图ID为0。"
+    },
+    {
+      "Field": "RefCamPosHitPartsID",
+      "Name": "加载相机碰撞ID",
+      "Description": "加载时，过场动画的摄像机位置与游戏地图的碰撞点距离为hNNNNNN。-1：无。"
+    },
+    {
+      "Field": "reserved_2_old",
+      "Name": "",
+      "Description": "填充（旧版 regulation 布局）。"
+    },
+    {
+      "Field": "GparamCopyMapId",
+      "Name": "GPARAM 复制地图ID",
+      "Description": "地图ID（8位，m20_01_00_00 → 20010000）已通过，同时传递了过场动画的设置；0：无。其效果未被追踪（日文注释：当地图的绘制设置允许时，过场动画的GPARAM也会添加到此地图中）。原版：仅过场动画61440000，其中20010000。"
+    },
+    {
+      "Field": "reserved_2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "ClientDisableViewTimeForProgress",
+      "Name": "游客进度条时间",
+      "Description": "经过过场动画的设置后，花费了几秒钟；这可能是多人在线玩家在无法播放过场动画时，进度条在屏幕上显示的时间长度（参见播放地图ID）。原版0–114秒（大多数行30秒）。"
+    },
+    {
+      "Field": "reserved",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "HitParts_0",
+      "Name": "等待碰撞 [0]",
+      "Description": "加载过场动画时等待的播放地图的碰撞区域编号（其碰撞区域会添加到过场动画的加载列表中）。-1：无。"
+    },
+    {
+      "Field": "HitParts_1",
+      "Name": "等待碰撞 [1]",
+      "Description": "作为碰撞等待状态 [0]。每个原版行为 -1。"
+    }
+  ]
+}

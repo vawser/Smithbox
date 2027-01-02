@@ -1,0 +1,52 @@
+{
+  "Entries": [
+    {
+      "Key": "MAT_Cog_Full_Paths",
+      "Text": "显示完整路径"
+    },
+    {
+      "Key": "MAT_Cog_Full_Paths_TT",
+      "Text": "显示每个材料的完整路径，而不是其简称。"
+    },
+    {
+      "Key": "MAT_Cog_Modified_Only",
+      "Text": "仅已修改"
+    },
+    {
+      "Key": "MAT_Cog_Kinds",
+      "Text": "种类"
+    },
+    {
+      "Key": "MAT_Cog_Kinds_Active",
+      "Text": "种类（{0}）"
+    },
+    {
+      "Key": "MAT_Cog_Community_Names",
+      "Text": "社区字段名称"
+    },
+    {
+      "Key": "MAT_Cog_Community_Names_TT",
+      "Text": "显示字段的社区名称而非内部名称。"
+    },
+    {
+      "Key": "MAT_Cog_Type_Column",
+      "Text": "显示类型列"
+    },
+    {
+      "Key": "MAT_Cog_Type_Column_TT",
+      "Text": "显示一列显示每个字段的类型。"
+    },
+    {
+      "Key": "MAT_Cog_Texture_Previews",
+      "Text": "显示纹理预览"
+    },
+    {
+      "Key": "MAT_Cog_Texture_Previews_TT",
+      "Text": "在每个纹理路径下方显示预览。"
+    },
+    {
+      "Key": "MAT_Cog_Revert_Not_Modified_TT",
+      "Text": "所选材质与游戏中的相同，或者游戏没有该名称的材质。"
+    }
+  ]
+}

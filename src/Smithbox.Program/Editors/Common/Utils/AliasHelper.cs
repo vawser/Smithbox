@@ -92,6 +92,20 @@ public static class AliasHelper
     private static int AnimationAliasCount;
     private static Dictionary<string, AliasEntry> AnimationAliasIndex;
 
+    static AliasHelper()
+    {
+        // The alias lists are replaced when the project or UI language changes
+        LocalizedAssets.Changed += InvalidateCache;
+    }
+
+    /// <summary>Drops the cached animation alias index (called when aliases are reloaded or the language changes).</summary>
+    public static void InvalidateCache()
+    {
+        AnimationAliasSource = null;
+        AnimationAliasCount = 0;
+        AnimationAliasIndex = null;
+    }
+
     /// <summary>
     /// Gets the alias of an animation, such as a000_003000. The aliases of a character are stored under its name
     /// (c0000_a000_003000) and go first, then those of the characters it shares its animations with (c2041 plays

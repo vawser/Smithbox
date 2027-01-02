@@ -1,0 +1,308 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_SearchTool_Local_Hint",
+      "Text": "按类型、名称、字段和值在已加载的地图中查找地图对象。"
+    },
+    {
+      "Key": "MAP_SearchTool_Global_Hint",
+      "Text": "根据类型、名称、字段和值在项目中的每个地图中查找地图对象。未加载的地图在读取以进行搜索时不会加载。"
+    },
+    {
+      "Key": "MAP_SearchTool_Unsupported",
+      "Text": "该项目的地图无法读取。"
+    },
+    {
+      "Key": "MAP_SearchTool_No_Map",
+      "Text": "选择一张已加载的地图进行搜索。"
+    },
+    {
+      "Key": "MAP_SearchTool_No_Loaded_Maps",
+      "Text": "未加载任何地图。"
+    },
+    {
+      "Key": "MAP_SearchTool_Scope",
+      "Text": "范围"
+    },
+    {
+      "Key": "MAP_SearchTool_Scope_TT",
+      "Text": "要搜索的地图。"
+    },
+    {
+      "Key": "MAP_SearchTool_Scope_Selected_Map",
+      "Text": "所选地图"
+    },
+    {
+      "Key": "MAP_SearchTool_Scope_Selected_Map_TT",
+      "Text": "在地图内容中选择的地图。"
+    },
+    {
+      "Key": "MAP_SearchTool_Scope_Loaded_Maps",
+      "Text": "加载地图"
+    },
+    {
+      "Key": "MAP_SearchTool_Scope_Loaded_Maps_TT",
+      "Text": "每个地图都加载在这个视图中。"
+    },
+    {
+      "Key": "MAP_SearchTool_Map",
+      "Text": "地图"
+    },
+    {
+      "Key": "MAP_SearchTool_Map_TT",
+      "Text": "要搜索的地图 ID 或地图名称。留空则搜索所有地图。\n\n在词项之间使用 | 可匹配其中任一项，使用 + 可匹配所有项。"
+    },
+    {
+      "Key": "MAP_SearchTool_Category",
+      "Text": "类别"
+    },
+    {
+      "Key": "MAP_SearchTool_Category_TT",
+      "Text": "选择要搜索的MSB列表。"
+    },
+    {
+      "Key": "MAP_SearchTool_Category_All",
+      "Text": "全部"
+    },
+    {
+      "Key": "MAP_SearchTool_Category_Parts",
+      "Text": "部件"
+    },
+    {
+      "Key": "MAP_SearchTool_Category_Regions",
+      "Text": "区域"
+    },
+    {
+      "Key": "MAP_SearchTool_Category_Events",
+      "Text": "事件"
+    },
+    {
+      "Key": "MAP_SearchTool_Category_Part",
+      "Text": "部件"
+    },
+    {
+      "Key": "MAP_SearchTool_Category_Region",
+      "Text": "区域"
+    },
+    {
+      "Key": "MAP_SearchTool_Category_Event",
+      "Text": "事件"
+    },
+    {
+      "Key": "MAP_SearchTool_Type",
+      "Text": "类型"
+    },
+    {
+      "Key": "MAP_SearchTool_Type_TT",
+      "Text": "地图对象的类型，例如Enemy、Asset、SpawnPoint或Treasure。如果为空，则表示任何类型。\n\n使用 | 在术语之间匹配其中任何一个，使用 + 匹配所有它们。"
+    },
+    {
+      "Key": "MAP_SearchTool_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "MAP_SearchTool_Name_TT",
+      "Text": "地图对象的名称，或它所放置的模型的别名。如果为空，则保留任何名称。\n\n使用 | 在术语之间匹配其中任何一个，使用 + 匹配所有它们。"
+    },
+    {
+      "Key": "MAP_SearchTool_Field",
+      "Text": "字段"
+    },
+    {
+      "Key": "MAP_SearchTool_Field_TT",
+      "Text": "要搜索的字段，包括其名称、路径（如EntityGroupIDs[2]或Unk1.CharaInitID）或社区名称。如果提供值，则搜索所有字段。\n\n有字段或值时，每个匹配的字段都是结果；没有两者时，每个地图对象都是结果。"
+    },
+    {
+      "Key": "MAP_SearchTool_Field_Pick_TT",
+      "Text": "拾取所选地图对象的一个字段。"
+    },
+    {
+      "Key": "MAP_SearchTool_Field_Pick_No_Selection",
+      "Text": "选择部分、区域或事件以挑选其字段之一。"
+    },
+    {
+      "Key": "MAP_SearchTool_Field_Pick_Hint",
+      "Text": "字段 {0} ({1})及其值。"
+    },
+    {
+      "Key": "MAP_SearchTool_Value",
+      "Text": "值"
+    },
+    {
+      "Key": "MAP_SearchTool_Value_TT",
+      "Text": "要搜索的值。数字按数字进行比较，因此1会找到1.0。将向量写成由逗号分隔的数字；单个数字会匹配其所有组成部分。\n\n根据选项的名称或值搜索枚举字段。"
+    },
+    {
+      "Key": "MAP_SearchTool_Value_Low_Hint",
+      "Text": "从"
+    },
+    {
+      "Key": "MAP_SearchTool_Value_High_Hint",
+      "Text": "到"
+    },
+    {
+      "Key": "MAP_SearchTool_Value_Between_TT",
+      "Text": "范围的端点，包括在内。任一端点可以为空。"
+    },
+    {
+      "Key": "MAP_SearchTool_Comparison_Contains",
+      "Text": "包含"
+    },
+    {
+      "Key": "MAP_SearchTool_Comparison_Between",
+      "Text": "介于"
+    },
+    {
+      "Key": "MAP_SearchTool_Comparison_Contains_TT",
+      "Text": "该值包含文本。使用“Exact”时，必须等于该文本。"
+    },
+    {
+      "Key": "MAP_SearchTool_Comparison_Equals_TT",
+      "Text": "该值等于这个。"
+    },
+    {
+      "Key": "MAP_SearchTool_Comparison_Not_Equals_TT",
+      "Text": "该值不等于这个。"
+    },
+    {
+      "Key": "MAP_SearchTool_Comparison_Less_TT",
+      "Text": "值小于此值。对于向量，任一分量符合即可。"
+    },
+    {
+      "Key": "MAP_SearchTool_Comparison_Less_Or_Equal_TT",
+      "Text": "该值小于或等于此值。对于向量，任何分量都算数。"
+    },
+    {
+      "Key": "MAP_SearchTool_Comparison_Greater_TT",
+      "Text": "该值大于此值。对于向量，任何分量都算数。"
+    },
+    {
+      "Key": "MAP_SearchTool_Comparison_Greater_Or_Equal_TT",
+      "Text": "该值大于或等于此值。对于向量，任何分量都算数。"
+    },
+    {
+      "Key": "MAP_SearchTool_Comparison_Between_TT",
+      "Text": "值位于范围内。对于向量，任一分量符合即可。"
+    },
+    {
+      "Key": "MAP_SearchTool_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "MAP_SearchTool_Options_Header_TT",
+      "Text": "输入如何匹配。"
+    },
+    {
+      "Key": "MAP_SearchTool_Exact",
+      "Text": "精确"
+    },
+    {
+      "Key": "MAP_SearchTool_Exact_TT",
+      "Text": "输入必须完全匹配整个文本，而不仅仅是其中的部分。"
+    },
+    {
+      "Key": "MAP_SearchTool_Ignore_Dummies",
+      "Text": "忽略虚拟物体"
+    },
+    {
+      "Key": "MAP_SearchTool_Ignore_Dummies_TT",
+      "Text": "排除虚拟部件，如DummyEnemy和DummyAsset。"
+    },
+    {
+      "Key": "MAP_SearchTool_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAP_SearchTool_Actions_Header_TT",
+      "Text": "在编辑后离开输入字段，或者在其内按回车键，也会触发搜索。"
+    },
+    {
+      "Key": "MAP_SearchTool_Search",
+      "Text": "搜索"
+    },
+    {
+      "Key": "MAP_SearchTool_Search_TT",
+      "Text": "使用上述输入进行搜索。"
+    },
+    {
+      "Key": "MAP_SearchTool_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "MAP_SearchTool_Clear_TT",
+      "Text": "清除输入和结果。"
+    },
+    {
+      "Key": "MAP_SearchTool_Progress_Header",
+      "Text": "进展"
+    },
+    {
+      "Key": "MAP_SearchTool_Progress_Header_TT",
+      "Text": "搜索了多少张地图。"
+    },
+    {
+      "Key": "MAP_SearchTool_Progress",
+      "Text": "{0} / {1} 张地图"
+    },
+    {
+      "Key": "MAP_SearchTool_Searching",
+      "Text": "正在搜索 {0}..."
+    },
+    {
+      "Key": "MAP_SearchTool_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "MAP_SearchTool_Cancel_TT",
+      "Text": "停止搜索。保留目前已找到的结果。"
+    },
+    {
+      "Key": "MAP_SearchTool_Failed",
+      "Text": "地图搜索失败。"
+    },
+    {
+      "Key": "MAP_SearchTool_Map_Failed",
+      "Text": "未能搜索地图{0}。"
+    },
+    {
+      "Key": "MAP_SearchTool_Results_Header",
+      "Text": "结果"
+    },
+    {
+      "Key": "MAP_SearchTool_Results_Header_TT",
+      "Text": "每条结果按以下格式列出：地图、对象名称 <别名> [类别：类型]，然后是字段及其值。单击一条结果即可选中它，必要时会先加载其地图。"
+    },
+    {
+      "Key": "MAP_SearchTool_Results",
+      "Text": "{0} 结果。"
+    },
+    {
+      "Key": "MAP_SearchTool_Results_Truncated",
+      "Text": "前 {0} 个结果。缩小搜索范围以查看其余内容。"
+    },
+    {
+      "Key": "MAP_SearchTool_Results_Filtered",
+      "Text": "（显示 {0} 个）"
+    },
+    {
+      "Key": "MAP_SearchTool_Jump_TT",
+      "Text": "选择此地图对象，必要时会先加载其地图。"
+    },
+    {
+      "Key": "MAP_SearchTool_Send_To_Mass_Edit",
+      "Text": "发送进行大规模编辑"
+    },
+    {
+      "Key": "MAP_SearchTool_Send_To_Mass_Edit_TT",
+      "Text": "在大规模编辑中查找这些地图对象，以便一次性编辑或删除它们。一个字段和值就构成了一个条件。"
+    },
+    {
+      "Key": "MAP_SearchTool_Copy_Results",
+      "Text": "复制结果"
+    },
+    {
+      "Key": "MAP_SearchTool_Copy_Results_TT",
+      "Text": "将显示的结果复制到剪贴板，每行一条。"
+    }
+  ]
+}

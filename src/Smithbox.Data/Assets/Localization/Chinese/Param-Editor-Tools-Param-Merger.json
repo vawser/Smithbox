@@ -1,0 +1,20 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_Merger_Header",
+      "Text": "合并"
+    },
+    {
+      "Key": "PARAM_Merger_Hint",
+      "Text": "合并规则文件和其他Smithbox项目。Smithbox会自动合并每个源代码的更改，并将任何冲突标记为需要解决的冲突。将结果导入此项目，保存为增量补丁，或构建新的规则文件。\n要合并一个并非规则文件的模组，请先为其创建一个Smithbox项目；然后它就会显示为项目源文件。"
+    },
+    {
+      "Key": "PARAM_Merge_Tab_Mods",
+      "Text": "模组"
+    },
+    {
+      "Key": "PARAM_Merge_Tab_Patches",
+      "Text": "补丁"
+    }
+  ]
+}

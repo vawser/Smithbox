@@ -1,0 +1,212 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_History_Menu",
+      "Text": "历史记录"
+    },
+    {
+      "Key": "MODEL_History_Menu_TT",
+      "Text": "打开历史工具：加载的模型的撤销历史记录，以及保留其历史的模型。"
+    },
+    {
+      "Key": "MODEL_ToolWindow_View_Toggle_History",
+      "Text": "历史记录"
+    },
+    {
+      "Key": "MODEL_History_Tool_Header",
+      "Text": "编辑历史记录"
+    },
+    {
+      "Key": "MODEL_History_Tool_Hint",
+      "Text": "已加载模型的撤销历史记录，最旧的一端在前。点击某一步可以回到之前的状态，或者点击已标记为灰色（已撤销）的步数可以重新执行到该步。你切换离开的模型其历史记录会保留在这里，因此切换回来后可以再次撤销。"
+    },
+    {
+      "Key": "MODEL_History_Tool_Steps_Header",
+      "Text": "步骤（{0} 个，共 {1} 个）"
+    },
+    {
+      "Key": "MODEL_History_Tool_Steps_Header_TT",
+      "Text": "已执行的步骤，以及以灰色显示的已撤销步骤。高亮步骤表示模型的当前状态。"
+    },
+    {
+      "Key": "MODEL_History_Tool_Empty",
+      "Text": "尚未对 {0} 进行编辑。"
+    },
+    {
+      "Key": "MODEL_History_Tool_No_Model",
+      "Text": "加载模型以查看其历史记录。"
+    },
+    {
+      "Key": "MODEL_History_Tool_Step_Undo_TT",
+      "Text": "撤销此步骤以及从此时到最新版本的{0}步骤。"
+    },
+    {
+      "Key": "MODEL_History_Tool_Step_Redo_TT",
+      "Text": "重做直到并包含此步骤在内的 {0} 个步骤。"
+    },
+    {
+      "Key": "MODEL_History_Tool_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MODEL_History_Tool_Actions_Header_TT",
+      "Text": "撤销或重做一步操作。"
+    },
+    {
+      "Key": "MODEL_History_Tool_Undo",
+      "Text": "撤销"
+    },
+    {
+      "Key": "MODEL_History_Tool_Undo_TT",
+      "Text": "撤销：{0}"
+    },
+    {
+      "Key": "MODEL_History_Tool_Redo",
+      "Text": "重做"
+    },
+    {
+      "Key": "MODEL_History_Tool_Redo_TT",
+      "Text": "重做：{0}"
+    },
+    {
+      "Key": "MODEL_History_Tool_Nothing_TT",
+      "Text": "无可执行操作。"
+    },
+    {
+      "Key": "MODEL_History_Tool_Kept_Header",
+      "Text": "保留模型({0}个来自{1})"
+    },
+    {
+      "Key": "MODEL_History_Tool_Kept_Header_TT",
+      "Text": "在视图中切换离开的模型保留其历史记录。它们会留在内存中（包含其可绘制对象，不在视口内），直到再次加载、卸载或丢弃，以保持在限制范围内。保存的模型会在未保存的模型之前被丢弃， oldest first。丢弃模型只会丢失其历史记录；未保存的编辑内容则会被保留。"
+    },
+    {
+      "Key": "MODEL_History_Tool_Kept_Limit_TT",
+      "Text": "这个视图保留了多少个模型及其历史记录。0表示没有保留任何记录，因此切换模型会清除历史记录。"
+    },
+    {
+      "Key": "MODEL_History_Tool_Kept_None",
+      "Text": "无。编辑一个模型后再加载另一个模型，第一个模型会保留在此处。"
+    },
+    {
+      "Key": "MODEL_History_Tool_Kept_Steps",
+      "Text": "{0} 步"
+    },
+    {
+      "Key": "MODEL_History_Tool_Kept_Row_TT",
+      "Text": "{0} 撤销和重做步骤被保留。* 标记表示未保存的编辑。"
+    },
+    {
+      "Key": "MODEL_History_Tool_Kept_Load",
+      "Text": "加载"
+    },
+    {
+      "Key": "MODEL_History_Tool_Kept_Load_TT",
+      "Text": "在此重新加载模型，包括其历史和选择。"
+    },
+    {
+      "Key": "MODEL_History_Tool_Kept_Forget",
+      "Text": "移除"
+    },
+    {
+      "Key": "MODEL_History_Tool_Kept_Forget_TT",
+      "Text": "放弃模型的历史记录并释放其内存。"
+    },
+    {
+      "Key": "MODEL_History_Tool_Kept_Forget_Unsaved_TT",
+      "Text": "放弃模型的历史记录并释放其内存。未保存的编辑内容会被保留，仍然可以保存；只有撤销操作会丢失。"
+    },
+    {
+      "Key": "MODEL_FileList_History_Kept",
+      "Text": "[{0} 步保留]"
+    },
+    {
+      "Key": "MODEL_History_Restored",
+      "Text": "{0}：已恢复其 {1} 个历史步骤。"
+    },
+    {
+      "Key": "MODEL_History_Dropped_Limit",
+      "Text": "{0}：放弃了其{1}步历史记录，以遵守保留模型限制（历史工具）。"
+    },
+    {
+      "Key": "MODEL_History_Dropped_Other_View",
+      "Text": "{0}：由于它加载在另一个视图中，因此放弃了其保存在视图{2}中的{1}步历史记录。"
+    },
+    {
+      "Key": "MODEL_History_Step_Other",
+      "Text": "编辑"
+    },
+    {
+      "Key": "MODEL_History_Transform",
+      "Text": "转换 {0}"
+    },
+    {
+      "Key": "MODEL_History_Set_Field",
+      "Text": "设置 {1} 的 {0}"
+    },
+    {
+      "Key": "MODEL_History_Fields",
+      "Text": "{0} 个字段"
+    },
+    {
+      "Key": "MODEL_History_Field_Unnamed",
+      "Text": "列表项"
+    },
+    {
+      "Key": "MODEL_History_Compound",
+      "Text": "{0}（+{1}更多）"
+    },
+    {
+      "Key": "MODEL_History_Delete",
+      "Text": "删除 {0}"
+    },
+    {
+      "Key": "MODEL_History_Duplicate",
+      "Text": "复制 {0}"
+    },
+    {
+      "Key": "MODEL_History_Reorder",
+      "Text": "重新排序 {0}"
+    },
+    {
+      "Key": "MODEL_History_Add",
+      "Text": "添加 {0}"
+    },
+    {
+      "Key": "MODEL_History_Add_Entry",
+      "Text": "在 {1} 的 {0} 中添加一个条目"
+    },
+    {
+      "Key": "MODEL_History_Remove_Entry",
+      "Text": "从{0}中的{1}移除一条记录"
+    },
+    {
+      "Key": "MODEL_History_Reparent",
+      "Text": "在{1}下方移动{0}"
+    },
+    {
+      "Key": "MODEL_History_Top_Level",
+      "Text": "顶级级别"
+    },
+    {
+      "Key": "MODEL_History_Objects",
+      "Text": "{0} 个对象"
+    },
+    {
+      "Key": "MODEL_History_Unnamed",
+      "Text": "（未命名）"
+    },
+    {
+      "Key": "MODEL_History_Dummy",
+      "Text": "虚拟项 {0}"
+    },
+    {
+      "Key": "MODEL_History_Mesh",
+      "Text": "网格 {0}"
+    },
+    {
+      "Key": "MODEL_History_Mesh_Removed",
+      "Text": "一个已移除的网格"
+    }
+  ]
+}

@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "SP_EFFECT_USELIMIT_CATEGORY"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "特殊效果使用限制类别"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Apply First [10000]"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先应用 [10000]"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Apply First (Damage Level Change)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先应用（伤害等级变化）"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Persist through Death"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "死亡后持续"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Apply First [10002]"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先应用 [10002]"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Apply Highest (Category Priority) [1000]"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "应用最高（类别优先级）[1000]"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Apply Highest (Category Priority) [1001]"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "应用最高（类别优先级）[1001]"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Apply First (Blood Loss)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先应用（出血）"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Apply First (Poison)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先应用（中毒）"
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "Apply First (Scarlet Rot)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先应用（猩红腐败）"
         }
       ]
     },
@@ -103,6 +147,10 @@
         {
           "Language": "English",
           "Text": "Apply First (Frostbite)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先应用（冻伤）"
         }
       ]
     },
@@ -112,6 +160,10 @@
         {
           "Language": "English",
           "Text": "Apply First (Damage Level Change) + Persist through Death"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先应用（伤害等级变化）+ 死亡后持续"
         }
       ]
     },
@@ -121,6 +173,10 @@
         {
           "Language": "English",
           "Text": "Apply First (Damage Level Change) + Persist through Death + Apply First [10002]"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先应用（伤害等级变化）+ 死亡后持续 + 优先应用 [10002]"
         }
       ]
     },
@@ -130,6 +186,10 @@
         {
           "Language": "English",
           "Text": "Apply First (Damage Level Change) + Apply First [10002]"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先应用（伤害等级变化）+ 优先应用 [10002]"
         }
       ]
     },
@@ -139,6 +199,10 @@
         {
           "Language": "English",
           "Text": "Apply First [10006]"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先应用 [10006]"
         }
       ]
     },
@@ -148,6 +212,10 @@
         {
           "Language": "English",
           "Text": "Apply First (Death Blight)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先应用（死亡咒死）"
         }
       ]
     },
@@ -157,6 +225,10 @@
         {
           "Language": "English",
           "Text": "Apply First (Sleep)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先应用（睡眠）"
         }
       ]
     },
@@ -166,6 +238,10 @@
         {
           "Language": "English",
           "Text": "Apply First (Madness)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "优先应用（发狂）"
         }
       ]
     }

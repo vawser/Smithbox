@@ -1,0 +1,116 @@
+{
+  "Entries": [
+    {
+      "Key": "GAMELINK_Offsets_Read_Failed",
+      "Text": "无法读取游戏链接偏移量：{0}"
+    },
+    {
+      "Key": "GAMELINK_State_Waiting",
+      "Text": "尚未连接。"
+    },
+    {
+      "Key": "GAMELINK_State_Not_Supported",
+      "Text": "此游戏不支持连接到正在运行的游戏。"
+    },
+    {
+      "Key": "GAMELINK_State_Not_Running",
+      "Text": "游戏（{0}）未运行。"
+    },
+    {
+      "Key": "GAMELINK_State_Attached",
+      "Text": "连接到 {0}（进程 {1}）。"
+    },
+    {
+      "Key": "GAMELINK_State_Open_Failed",
+      "Text": "无法打开游戏进程（错误 {0}）。EAC 可能正在运行，或者 Smithbox 可能需要与游戏相同的权限。"
+    },
+    {
+      "Key": "GAMELINK_World_Header",
+      "Text": "世界"
+    },
+    {
+      "Key": "GAMELINK_World_Reload",
+      "Text": "重新加载世界"
+    },
+    {
+      "Key": "GAMELINK_World_Reload_TT",
+      "Text": "保存，然后重新加载同一存档，无需返回标题界面。"
+    },
+    {
+      "Key": "GAMELINK_World_Reload_No_Save_TT",
+      "Text": "重新加载游戏的最后保存文件，但不返回标题界面。游戏没有先保存。"
+    },
+    {
+      "Key": "GAMELINK_World_No_Save_Warning",
+      "Text": "这个游戏无法从这里保存。重新加载世界会加载其最后的存档，因此从那时以来的任何进度都会丢失。"
+    },
+    {
+      "Key": "GAMELINK_World_Running",
+      "Text": "重新构建世界……"
+    },
+    {
+      "Key": "GAMELINK_World_Done",
+      "Text": "{0} 已保存；正在重新加载世界。"
+    },
+    {
+      "Key": "GAMELINK_World_Done_No_Save",
+      "Text": "{0} 正在加载最后一次保存的数据。"
+    },
+    {
+      "Key": "GAMELINK_World_Unavailable",
+      "Text": "无法重新加载世界：此版本中未找到游戏的加载请求。"
+    },
+    {
+      "Key": "GAMELINK_World_No_Save",
+      "Text": "无法重新加载世界：没有加载存档。"
+    },
+    {
+      "Key": "GAMELINK_World_Busy",
+      "Text": "无法重新加载世界：已有一项加载待处理。"
+    },
+    {
+      "Key": "GAMELINK_World_Save_Not_Taken",
+      "Text": "游戏在10秒内没有保存，因此世界没有重新加载。请检查是否有世界正在加载。"
+    },
+    {
+      "Key": "GAMELINK_World_Load_Not_Taken",
+      "Text": "游戏在10秒内没有开始加载，因此请求被撤回。"
+    },
+    {
+      "Key": "GAMELINK_World_Failed",
+      "Text": "无法重新加载世界：{0}"
+    },
+    {
+      "Key": "GAMELINK_QuitOut",
+      "Text": "退出至标题界面"
+    },
+    {
+      "Key": "GAMELINK_QuitOut_TT",
+      "Text": "现在退出到标题屏幕。然后选择继续以重新加载。"
+    },
+    {
+      "Key": "GAMELINK_QuitOut_Running",
+      "Text": "退出……"
+    },
+    {
+      "Key": "GAMELINK_QuitOut_Done",
+      "Text": "{0} 退出到标题屏幕。选择继续以重新加载。"
+    },
+    {
+      "Key": "GAMELINK_QuitOut_Not_Taken",
+      "Text": "游戏在 5 秒内未响应退出请求，因此已撤回该请求。请检查是否已加载世界。"
+    },
+    {
+      "Key": "GAMELINK_QuitOut_Not_In_World",
+      "Text": "无法退出：游戏的菜单尚未设置。"
+    },
+    {
+      "Key": "GAMELINK_QuitOut_Unavailable",
+      "Text": "无法退出：此版本中未找到游戏的退出请求。"
+    },
+    {
+      "Key": "GAMELINK_QuitOut_Failed",
+      "Text": "无法退出：{0}"
+    }
+  ]
+}

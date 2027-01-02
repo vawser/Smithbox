@@ -1,0 +1,1038 @@
+{
+  "Param": "FACE_RANGE_PARAM_ST",
+  "Type": "FACE_RANGE_PARAM_ST",
+  "Name": "FACE_RANGE_PARAM_ST",
+  "Description": "FaceParam的字节值范围。仅读取第1行（字节0的值）和第2行（字节255的值）；一个FaceParam字节b的计算方式为第1行 + (第2行 - 第1行) × b / 255，因此第2行低于第1行会反转滑块。涵盖颜色、外观、身体比例、年龄、性别、肖像以及FaceGen形状和纹理控制，不包括不对称控制或模型ID。",
+  "Fields": [
+    {
+      "Field": "face_partsId",
+      "Name": "面部模型 - 肌肉结构，骨骼结构，年龄",
+      "Description": "游戏中似乎未使用：FaceParam模型ID保持不变。"
+    },
+    {
+      "Field": "skin_color_R",
+      "Name": "改变皮肤颜色R",
+      "Description": "FaceParam \"Alter Skin Color R\"的范围：第1行保存值为字节0，第2行保存值为字节255，其他字节按线性比例分布（原版0.1到0.9）。"
+    },
+    {
+      "Field": "skin_color_G",
+      "Name": "皮肤颜色更改 G",
+      "Description": "FaceParam \"Alter Skin Color G\" 的範圍：第1行保存值為0字节，第2行保存值為255字节，其他字节按線性比例分配（原版範圍為0.1到0.9）。"
+    },
+    {
+      "Field": "skin_color_B",
+      "Name": "改变皮肤颜色B",
+      "Description": "FaceParam \"Alter Skin Color B\"的范围：第1行保存值为byte 0，第2行保存值为byte 255，其他字节按线性比例分布（原版0.1到0.9）。"
+    },
+    {
+      "Field": "skin_gloss",
+      "Name": "皮肤特性 - 皮肤光泽度",
+      "Description": "“FaceParam”参数“Skin Features - Skin Luster”的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在原版0到1之间。"
+    },
+    {
+      "Field": "skin_pores",
+      "Name": "皮肤特性 - 毛孔",
+      "Description": "“皮肤特性 - 毛孔”面参数范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版从0到1）。"
+    },
+    {
+      "Field": "face_beard",
+      "Name": "面部毛发 - 胡须",
+      "Description": "“面部毛发 - 胡须”FaceParam的范围：第1行保存值为字节0，第2行保存值为字节255，其他字节按线性顺序分布（原版从0到1）。"
+    },
+    {
+      "Field": "face_aroundEye",
+      "Name": "皮肤特性 - 黑眼圈",
+      "Description": "“皮肤特性 - 黑眼圈”参数的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在原版0到1之间。"
+    },
+    {
+      "Field": "face_aroundEyeColor_R",
+      "Name": "皮肤特性 - 深色圆圈颜色R",
+      "Description": "FaceParam“Skin Features - Dark Circle Color R”的范围：第1行保存字节0的值，第2行保存字节255的值，其余字节按线性顺序分布在原版-1到3之间。"
+    },
+    {
+      "Field": "face_aroundEyeColor_G",
+      "Name": "皮肤特性 - 深色圆圈颜色G",
+      "Description": "FaceParam“Skin Features - Dark Circle Color G”的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在原版-1到3之间。"
+    },
+    {
+      "Field": "face_aroundEyeColor_B",
+      "Name": "皮肤特性 - 深色圆圈颜色B",
+      "Description": "FaceParam“Skin Features - Dark Circle Color B”的范围：第1行保存字节0的值，第2行保存字节255的值，其余字节按线性顺序分布在原版-1到3之间。"
+    },
+    {
+      "Field": "face_cheek",
+      "Name": "化妆品 - 脸颊",
+      "Description": "“Cosmetics - Cheeks”面参数的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版从0到1）。"
+    },
+    {
+      "Field": "face_cheekColor_R",
+      "Name": "化妆品 - 脸颊颜色R",
+      "Description": "FaceParam“Cosmetics - Cheek Color R”的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版0到3）。"
+    },
+    {
+      "Field": "face_cheekColor_G",
+      "Name": "化妆品 - 脸颊颜色G",
+      "Description": "FaceParam“Cosmetics - Cheek Color G”的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版0到3）。"
+    },
+    {
+      "Field": "face_cheekColor_B",
+      "Name": "化妆品 - 脸颊颜色B",
+      "Description": "FaceParam“Cosmetics - Cheek Color B”的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版0到3）。"
+    },
+    {
+      "Field": "face_eyeLine",
+      "Name": "化妆品 - 眼线笔",
+      "Description": "“Cosmetics - Eyeliner”参数的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在地图范围内（原版0到20）。"
+    },
+    {
+      "Field": "face_eyeLineColor_R",
+      "Name": "化妆品 - 眼线笔颜色选择",
+      "Description": "FaceParam“Cosmetics - Eyeliner Color R”的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版从0到0.4）。"
+    },
+    {
+      "Field": "face_eyeLineColor_G",
+      "Name": "化妆品 - 眼线笔颜色 G",
+      "Description": "FaceParam“Cosmetics - Eyeliner Color G”的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版从0到0.4）。"
+    },
+    {
+      "Field": "face_eyeLineColor_B",
+      "Name": "化妆品 - 眼线笔颜色",
+      "Description": "“Cosmetics - Eyeliner Color B”面参数的范围：第1行保存值为字节0，第2行保存值为字节255，其他字节按线性顺序分布（原版从0到0.4）。"
+    },
+    {
+      "Field": "face_eyeShadowDown",
+      "Name": "化妆品 - 眼影（较低）",
+      "Description": "“Cosmetics - Eyeshadow (Lower)”的FaceParam参数范围：第1行存储字节0的值，第2行存储字节255的值，其他字节按线性顺序分布在地图范围内（原版从0到1）。"
+    },
+    {
+      "Field": "face_eyeShadowDownColor_R",
+      "Name": "化妆品 - 眼影（低光）颜色R",
+      "Description": "FaceParam“Cosmetics - Eyeshadow (Lower) Color R”的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版从0到0.4）。"
+    },
+    {
+      "Field": "face_eyeShadowDownColor_G",
+      "Name": "化妆品 - 眼影（低色号）G",
+      "Description": "FaceParam“Cosmetics - Eyeshadow (Lower) Color G”的范围：第1行保存值为字节0，第2行保存值为字节255，其他字节按线性顺序分布（原版从0到0.4）。"
+    },
+    {
+      "Field": "face_eyeShadowDownColor_B",
+      "Name": "化妆品 - 眼影（低饱和度）颜色B",
+      "Description": "FaceParam“Cosmetics - Eyeshadow (Lower) Color B”的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版从0到0.4）。"
+    },
+    {
+      "Field": "face_eyeShadowUp",
+      "Name": "化妆品 - 眼影（上妆）",
+      "Description": "“Cosmetics - Eyeshadow (Upper)”参数的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在地图范围内（原版从0到1）。"
+    },
+    {
+      "Field": "face_eyeShadowUpColor_R",
+      "Name": "化妆品 - 眼影（上）颜色R",
+      "Description": "FaceParam“Cosmetics - Eyeshadow (Upper) Color R”的范围：第1行存储字节0的值，第2行存储字节255的值，其他字节按线性顺序分布（原版-1到0.7）。"
+    },
+    {
+      "Field": "face_eyeShadowUpColor_G",
+      "Name": "化妆品 - 眼影（上）颜色G",
+      "Description": "FaceParam“Cosmetics - Eyeshadow (Upper) Color G”的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版-1到0.7）。"
+    },
+    {
+      "Field": "face_eyeShadowUpColor_B",
+      "Name": "化妆品 - 眼影（上）颜色B",
+      "Description": "FaceParam“Cosmetics - Eyeshadow (Upper) Color B”的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版-1到0.7）。"
+    },
+    {
+      "Field": "face_lip",
+      "Name": "化妆品 - 口红",
+      "Description": "“化妆品 - 口红”面额的范围：第1行保存值为字节0，第2行保存值为字节255，其他字节按线性顺序分布（原版从0到1）。"
+    },
+    {
+      "Field": "face_lipColor_R",
+      "Name": "化妆品 - 口红颜色选择",
+      "Description": "FaceParam“Cosmetics - Lipstick Color R”的范围：第1行保存值为字节0，第2行保存值为字节255，其他字节按线性顺序分布（原版0到0.4）。"
+    },
+    {
+      "Field": "face_lipColor_G",
+      "Name": "化妆品 - 口红颜色G",
+      "Description": "FaceParam“Cosmetics - Lipstick Color G”的范围：第1行保存值为字节0，第2行保存值为字节255，其他字节按线性顺序分布（原版从0到0.4）。"
+    },
+    {
+      "Field": "face_lipColor_B",
+      "Name": "化妆品 - 口红颜色B",
+      "Description": "“Cosmetics - Lipstick Color B”面参数的范围：第1行保存值为字节0，第2行保存值为字节255，其他字节按线性比例分布（原版0到0.4）。"
+    },
+    {
+      "Field": "body_hair",
+      "Name": "改变身体 - 身体毛发",
+      "Description": "FaceParam“Alter Body - Body Hair”的范围：第1行保存值为字节0，第2行保存值为字节255，其他字节按线性方式分布在原版范围内（-0.25到1）。"
+    },
+    {
+      "Field": "body_hairColor_R",
+      "Name": "改变身体 - 体毛颜色R",
+      "Description": "FaceParam“Alter Body - Body Hair Color R”的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性比例分布（原版0.1到1）。"
+    },
+    {
+      "Field": "body_hairColor_G",
+      "Name": "改变身体 - 体毛颜色 G",
+      "Description": "FaceParam“Alter Body - Body Hair Color G”的范围：第1行保存值为字节0，第2行保存值为字节255，其他字节按线性比例分布（原版0.1到1）。"
+    },
+    {
+      "Field": "body_hairColor_B",
+      "Name": "改变身体 - 体毛颜色B",
+      "Description": "FaceParam“Alter Body - Body Hair Color B”的范围：第1行保存值为字节0，第2行保存值为字节255，其他字节按线性比例分布（原版0.1到1）。"
+    },
+    {
+      "Field": "eye_partsId",
+      "Name": "眼睛 - 眼睛模型",
+      "Description": "游戏中似乎未使用：FaceParam模型ID保持不变。"
+    },
+    {
+      "Field": "eyeR_irisColor_R",
+      "Name": "眼睛 - 右虹膜颜色R",
+      "Description": "FaceParam“Eyes - Right Iris Color R”的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版从0到1）。"
+    },
+    {
+      "Field": "eyeR_irisColor_G",
+      "Name": "眼睛 - 右虹膜颜色G",
+      "Description": "FaceParam \"Eyes - Right Iris Color G\"的范围：第1行存储字节0的值，第2行存储字节255的值，其他字节按线性顺序分布（原版从0到1）。"
+    },
+    {
+      "Field": "eyeR_irisColor_B",
+      "Name": "眼睛 - 右虹膜颜色B",
+      "Description": "“Eyes - Right Iris Color B”面参数范围：第1行存储字节0的值，第2行存储字节255的值，其他字节按线性顺序分布（原版从0到1）。"
+    },
+    {
+      "Field": "eyeR_irisScale",
+      "Name": "眼睛 - 右虹膜大小",
+      "Description": "“Eyes - Right Iris Size”参数的取值范围：第1行存储字节0的值，第2行存储字节255的值，其他字节按线性顺序分布（原版2到0.9）。"
+    },
+    {
+      "Field": "eyeR_cataract",
+      "Name": "眼睛 - 右眼模糊",
+      "Description": "“Eyes - Right Eye Clouding”参数的范围：第1行存储字节0的值，第2行存储字节255的值，其他字节按线性顺序分布在原版0到1之间。"
+    },
+    {
+      "Field": "eyeR_cataractColor_R",
+      "Name": "眼睛 - 右眼模糊颜色R",
+      "Description": "FaceParam“Eyes - Right Eye Clouding Color R”的范围：第1行存储字节0的值，第2行存储字节255的值，其他字节按线性顺序分布在地图中（原版从0到1）。"
+    },
+    {
+      "Field": "eyeR_cataractColor_G",
+      "Name": "眼睛 - 右眼模糊颜色G",
+      "Description": "FaceParam“Eyes - Right Eye Clouding Color G”的範圍：第1行保存值為byte 0，第2行保存值為byte 255，其餘字节按線性順序分配（原版從0到1）。"
+    },
+    {
+      "Field": "eyeR_cataractColor_B",
+      "Name": "眼睛 - 右眼模糊颜色B",
+      "Description": "“Eyes - Right Eye Clouding Color B”参数范围的数值分布如下：第1行存储字节0的值，第2行存储字节255的值，其他字节按线性顺序分布在原版0到1之间。"
+    },
+    {
+      "Field": "eyeR_scleraColor_R",
+      "Name": "眼睛 - 右眼白色颜色R",
+      "Description": "FaceParam“Eyes - Right Eye White Color R”的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性比例分布（原版0.1到1）。"
+    },
+    {
+      "Field": "eyeR_scleraColor_G",
+      "Name": "眼睛 - 右眼白色颜色G",
+      "Description": "“Eyes - Right Eye White Color G”参数范围：第1行存储字节0的值，第2行存储字节255的值，其他字节按线性比例分布（原版0.1到1）。"
+    },
+    {
+      "Field": "eyeR_scleraColor_B",
+      "Name": "眼睛 - 右眼白色颜色B",
+      "Description": "“Eyes - Right Eye White Color B”面参数范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性比例分布（原版0.1到1）。"
+    },
+    {
+      "Field": "eyeR_irisDistance",
+      "Name": "眼睛 - 右眼位置",
+      "Description": "“Eyes - Right Eye Position”参数的范围：第1行存储字节0的值，第2行存储字节255的值，其他字节按线性分布（原版-0.3到0.3）。"
+    },
+    {
+      "Field": "eyeL_irisColor_R",
+      "Name": "眼睛 - 左眼虹膜颜色R",
+      "Description": "FaceParam“Eyes - Left Iris Color R”的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版从0到1）。"
+    },
+    {
+      "Field": "eyeL_irisColor_G",
+      "Name": "眼睛 - 左眼虹膜颜色G",
+      "Description": "“Eyes - Left Iris Color G”参数范围：第1行保存值为0字节，第2行保存值为255字节，其他字节按线性顺序分布（原版从0到1）。"
+    },
+    {
+      "Field": "eyeL_irisColor_B",
+      "Name": "眼睛 - 左眼虹膜颜色B",
+      "Description": "“Eyes - Left Iris Color B”面参数范围：第1行存储值为字节0，第2行存储值为字节255，其他字节按线性顺序分布（原版从0到1）。"
+    },
+    {
+      "Field": "eyeL_irisScale",
+      "Name": "眼睛 - 左眼虹膜大小",
+      "Description": "“Eyes - Left Iris Size”参数的范围：第1行存储值为字节0，第2行存储值为字节255，其他字节按线性顺序分布（原版2到0.9）。"
+    },
+    {
+      "Field": "eyeL_cataract",
+      "Name": "眼睛 - 左眼模糊",
+      "Description": "“Eyes - Left Eye Clouding”参数的范围：第1行存储字节0的值，第2行存储字节255的值，其他字节按线性顺序分布在原版0到1之间。"
+    },
+    {
+      "Field": "eyeL_cataractColor_R",
+      "Name": "眼睛 - 左眼模糊颜色R",
+      "Description": "FaceParam“Eyes - Left Eye Clouding Color R”的范围：第1行存储值为字节0，第2行存储值为字节255，其他字节按线性顺序分布在原版0到1之间。"
+    },
+    {
+      "Field": "eyeL_cataractColor_G",
+      "Name": "眼睛 - 左眼模糊颜色G",
+      "Description": "“Eyes - Left Eye Clouding Color G”参数的范围：第1行存储值为字节0，第2行存储值为字节255，其他字节按线性顺序分布在原版0到1之间。"
+    },
+    {
+      "Field": "eyeL_cataractColor_B",
+      "Name": "眼睛 - 左眼模糊颜色B",
+      "Description": "“Eyes - Left Eye Clouding Color B”参数范围的数值分布如下：第1行存储字节0的值，第2行存储字节255的值，其他字节按线性顺序分布在原版0到1之间。"
+    },
+    {
+      "Field": "eyeL_scleraColor_R",
+      "Name": "眼睛 - 左眼白色颜色R",
+      "Description": "FaceParam“Eyes - Left Eye White Color R”的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性比例分布（原版0.1到1）。"
+    },
+    {
+      "Field": "eyeL_scleraColor_G",
+      "Name": "眼睛 - 左眼白色颜色G",
+      "Description": "“Eyes - Left Eye White Color G”参数的范围：第1行存储字节0的值，第2行存储字节255的值，其他字节按线性比例分布（原版0.1到1）。"
+    },
+    {
+      "Field": "eyeL_scleraColor_B",
+      "Name": "眼睛 - 左眼白色颜色B",
+      "Description": "“Eyes - Left Eye White Color B”参数范围：第1行存储字节0的值，第2行存储字节255的值，其他字节按线性比例分布（原版0.1到1）。"
+    },
+    {
+      "Field": "eyeL_irisDistance",
+      "Name": "眼睛 - 左眼位置",
+      "Description": "“Eyes - Left Eye Position”参数的范围：第1行存储字节0的值，第2行存储字节255的值，其他字节按线性分布（原版-0.3到0.3）。"
+    },
+    {
+      "Field": "hair_partsId",
+      "Name": "头发 - 头发模型",
+      "Description": "游戏中似乎未使用：FaceParam模型ID保持不变。"
+    },
+    {
+      "Field": "hair_color_R",
+      "Name": "头发 - 头发颜色R",
+      "Description": "FaceParam \"Hair - Hair Color R\"的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版从0到0.8）。"
+    },
+    {
+      "Field": "hair_color_G",
+      "Name": "头发 - 头发颜色G",
+      "Description": "FaceParam \"Hair - Hair Color G\"的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节以线性方式分布（原版从0到0.8）。"
+    },
+    {
+      "Field": "hair_color_B",
+      "Name": "头发 - 头发颜色B",
+      "Description": "FaceParam“Hair - Hair Color B”的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节以线性方式分布（原版从0到0.8）。"
+    },
+    {
+      "Field": "hair_shininess",
+      "Name": "头发 - 光泽",
+      "Description": "FaceParam“Hair - Luster”的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性比例分布（原版为0.1到0.7）。"
+    },
+    {
+      "Field": "hair_rootBlack",
+      "Name": "头发 - 根黑暗",
+      "Description": "FaceParam“Hair - Root Darkness”的范围：第1行保存值为字节0，第2行保存值为字节255，其他字节按线性顺序分布（原版从0到1）。"
+    },
+    {
+      "Field": "hair_whiteDensity",
+      "Name": "头发 - 白色头发",
+      "Description": "FaceParam“Hair - White Hairs”的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版从0到1）。"
+    },
+    {
+      "Field": "beard_partsId",
+      "Name": "面部毛发 - 胡须模型",
+      "Description": "游戏中似乎未使用：FaceParam模型ID保持不变。"
+    },
+    {
+      "Field": "beard_color_R",
+      "Name": "面部毛发 - 胡须颜色选项",
+      "Description": "“面部毛发 - 胡须颜色R”参数范围：第1行存储值为字节0，第2行存储值为字节255，其他字节按线性比例分布（原版从0到0.8）。"
+    },
+    {
+      "Field": "beard_color_G",
+      "Name": "面部毛发 - 胡须颜色G",
+      "Description": "“面部毛发 - 胡须颜色G”参数范围：第1行存储值为字节0，第2行存储值为字节255，其他字节按线性比例分布（原版从0到0.8）。"
+    },
+    {
+      "Field": "beard_color_B",
+      "Name": "面部毛发 - 胡须颜色B",
+      "Description": "“面部毛发 - 胡须颜色B”参数范围的数值范围：第1行存储值为字节0，第2行存储值为字节255，其他字节按线性比例分布（原版从0到0.8）。"
+    },
+    {
+      "Field": "beard_shininess",
+      "Name": "面部毛发 - 光泽",
+      "Description": "“面部毛发 - 光泽”FaceParam的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性比例分布（原版0.1到0.7）。"
+    },
+    {
+      "Field": "beard_rootBlack",
+      "Name": "面部毛发 - 根部黑暗",
+      "Description": "“面部毛发 - 根部暗色”参数范围的数值范围：第1行存储值为字节0，第2行存储值为字节255，其他字节按线性顺序分布在原版0到1之间。"
+    },
+    {
+      "Field": "beard_whiteDensity",
+      "Name": "面部毛发 - 白毛",
+      "Description": "“面部毛发 - 白毛”参数范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版从0到1）。"
+    },
+    {
+      "Field": "eyebrow_partsId",
+      "Name": "眉毛 - 眉毛模型",
+      "Description": "游戏中似乎未使用：FaceParam模型ID保持不变。"
+    },
+    {
+      "Field": "eyebrow_color_R",
+      "Name": "眉毛 - 眉毛颜色R",
+      "Description": "FaceParam“Eyebrows - Brow Color R”的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版从0到0.8）。"
+    },
+    {
+      "Field": "eyebrow_color_G",
+      "Name": "眉毛 - 眉毛颜色G",
+      "Description": "FaceParam“Eyebrows - Brow Color G”的範圍：第1行保存值為byte 0，第2行保存值為byte 255，其餘byte按線性比例分配（原版從0到0.8）。"
+    },
+    {
+      "Field": "eyebrow_color_B",
+      "Name": "眉毛 - 眉毛颜色B",
+      "Description": "FaceParam \"Eyebrows - Brow Color B\"的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版从0到0.8）。"
+    },
+    {
+      "Field": "eyebrow_shininess",
+      "Name": "眉毛 - 光泽",
+      "Description": "“Eyebrows - Luster”参数的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性比例分布（原版0.1到0.7）。"
+    },
+    {
+      "Field": "eyebrow_rootBlack",
+      "Name": "眉毛 - 根之黑暗",
+      "Description": "“Eyebrows - Root Darkness”参数的范围：第1行存储字节0的值，第2行存储字节255的值，其他字节按线性顺序分布在地图中（原版从0到1）。"
+    },
+    {
+      "Field": "eyebrow_whiteDensity",
+      "Name": "眉毛 - 白发",
+      "Description": "“眉毛 - 白毛”参数范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在地图中（原版从0到1）。"
+    },
+    {
+      "Field": "eyelash_partsId",
+      "Name": "睫毛 - 睫毛模型",
+      "Description": "游戏中似乎未使用：FaceParam模型ID保持不变。"
+    },
+    {
+      "Field": "eyelash_color_R",
+      "Name": "睫毛 - 睫毛颜色R",
+      "Description": "FaceParam“Eyelashes - Eyelash Color R”的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在地图中（原版从0到0.8）。"
+    },
+    {
+      "Field": "eyelash_color_G",
+      "Name": "睫毛 - 睫毛颜色G",
+      "Description": "FaceParam“Eyelashes - Eyelash Color G”的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版从0到0.8）。"
+    },
+    {
+      "Field": "eyelash_color_B",
+      "Name": "睫毛 - 睫毛颜色B",
+      "Description": "“Eyelashes - Eyelash Color B”面参数范围：第1行存储值为字节0，第2行存储值为字节255，其他字节按线性比例分布（原版从0到0.8）。"
+    },
+    {
+      "Field": "accessories_partsId",
+      "Name": "眼罩 - 眼罩模型",
+      "Description": "游戏中似乎未使用：FaceParam模型ID保持不变。"
+    },
+    {
+      "Field": "accessories_color_R",
+      "Name": "眼罩 - 眼罩颜色选择",
+      "Description": "FaceParam“Eyepatch - Eyepatch Color R”的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性比例分布（原版0.1到0.8）。"
+    },
+    {
+      "Field": "accessories_color_G",
+      "Name": "眼罩 - 眼罩颜色G",
+      "Description": "FaceParam“Eyepatch - Eyepatch Color G”的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性比例分布（原版0.1到0.8）。"
+    },
+    {
+      "Field": "accessories_color_B",
+      "Name": "眼罩 - 眼罩颜色B",
+      "Description": "“Eyepatch - Eyepatch Color B”面参数的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性比例分布（原版0.1到0.8）。"
+    },
+    {
+      "Field": "decal_partsId",
+      "Name": "刺青/标记 - 设计",
+      "Description": "游戏中似乎未使用：FaceParam模型ID保持不变。"
+    },
+    {
+      "Field": "decal_posX",
+      "Name": "调整刺青/标记 - 水平位置",
+      "Description": "“Tweak Tattoo/Mark - Position (Horiz.)”参数的范围：第1行保存字节0的值，第2行保存字节255的值，地图之间的字节数值呈线性分布（原版-0.4到0.4）。"
+    },
+    {
+      "Field": "decal_posY",
+      "Name": "调整刺青/标记 - 垂直位置。",
+      "Description": "“Tweak Tattoo/Mark - Position (Vert.)”参数的范围：第1行保存字节0的值，第2行保存字节255的值，地图之间的字节值呈线性分布（原版-0.4到0.4）。"
+    },
+    {
+      "Field": "decal_angle",
+      "Name": "调整刺青/标记 - 角度",
+      "Description": "“Tweak Tattoo/Mark - Angle”参数的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版-3.14到3.14）。"
+    },
+    {
+      "Field": "decal_scale",
+      "Name": "调整刺青/标记 - 扩展",
+      "Description": "“Tweak Tattoo/Mark - Expansion”参数的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性比例分配（原版4到1）。"
+    },
+    {
+      "Field": "decal_color_R",
+      "Name": "刺青/标记 - 刺青/标记颜色R",
+      "Description": "“刺青/标记 - 刺青/标记颜色R”参数范围的数值范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在地图范围内（原版从0到1）。"
+    },
+    {
+      "Field": "decal_color_G",
+      "Name": "刺青/标记 - 刺青/标记颜色G",
+      "Description": "“刺青/标记 - 刺青/标记颜色G”的FaceParam参数范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在地图中（原版从0到1）。"
+    },
+    {
+      "Field": "decal_color_B",
+      "Name": "刺青/标记 - 刺青/标记颜色B",
+      "Description": "“刺青/标记 - 刺青/标记颜色B”的FaceParam参数范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在地图中（原版从0到1）。"
+    },
+    {
+      "Field": "decal_gloss",
+      "Name": "调整刺青/标记 - 光泽",
+      "Description": "“Tweak Tattoo/Mark - Gloss”面参数范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版从0到1）。"
+    },
+    {
+      "Field": "decal_mirror",
+      "Name": "调整刺青/标记 - 翻转",
+      "Description": "“Tweak Tattoo/Mark - Flip”参数范围的行1存储字节0的值，行2存储字节255的值，中间的字节以线性方式分布（原版从0到1）。"
+    },
+    {
+      "Field": "chrBodyScaleHead",
+      "Name": "改变身体 - 头部",
+      "Description": "“Alter Body - Head”参数的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在原版-1到1之间。"
+    },
+    {
+      "Field": "chrBodyScaleBreast",
+      "Name": "改变身体 - 胸部",
+      "Description": "“Alter Body - Chest”面参数范围：第1行存储值为字节0，第2行存储值为字节255，其他字节按线性顺序分布在原版-1到1之间。"
+    },
+    {
+      "Field": "chrBodyScaleAbdomen",
+      "Name": "改变身体 - 腹部",
+      "Description": "“Alter Body - Abdomen”参数的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在原版-1到1之间。"
+    },
+    {
+      "Field": "chrBodyScaleArm",
+      "Name": "改变身体 - 手臂",
+      "Description": "“Alter Body - Arms”参数的范围：第1行存储字节0的值，第2行存储字节255的值，其他字节按线性顺序分布（原版-1到1）。用于双臂。"
+    },
+    {
+      "Field": "chrBodyScaleLeg",
+      "Name": "改变身体 - 腿部",
+      "Description": "“Alter Body - Legs”参数的范围：第1行存储字节0的值，第2行存储字节255的值，其他字节按线性顺序分布（原版-1到1）。用于两条腿。"
+    },
+    {
+      "Field": "age",
+      "Name": "调整面部模板 - 表面年龄",
+      "Description": "“调整面部模板 - 表面年龄”的参数范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性比例分布（原版为15到60）。"
+    },
+    {
+      "Field": "gender",
+      "Name": "调整面部模板 - 面部美学",
+      "Description": "“调整面部模板 - 面部美学”参数“FaceParam”的范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在原版-4到4之间。"
+    },
+    {
+      "Field": "caricatureGeometry",
+      "Name": "调整面部模板 - 形成强调",
+      "Description": "“调整面部模板 - 形成强调”的FaceParam范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版0到2）。"
+    },
+    {
+      "Field": "caricatureTexture",
+      "Name": "调整面部模板 - 纹理强调",
+      "Description": "“调整面部模板 - 纹理强调”的FaceParam参数范围：第1行保存字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版0到2）。转换后的值永远不会应用于面部。"
+    },
+    {
+      "Field": "faceGeoData00",
+      "Name": "布劳岭 - 布劳岭高度",
+      "Description": "形状控制 00（“Brow Ridge - 高/低”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，地图之间的字节以线性方式分布（原版10到-10）。"
+    },
+    {
+      "Field": "faceGeoData01",
+      "Name": "布劳岭 - 内布劳岭",
+      "Description": "形状控制 01（“Brow Ridge Inner - 向下/向上”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，地图之间的字节以线性方式分布（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData02",
+      "Name": "布罗岭 - 外布罗岭",
+      "Description": "形状控制 02（“Brow Ridge 外部 - 向上/向下”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，地图之间的字节以线性方式分布（原版10到-10）。"
+    },
+    {
+      "Field": "faceGeoData03",
+      "Name": "脸颊 - 脸颊骨高度",
+      "Description": "形状控制 03（“脸颊骨 - 低/高”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性方式分布在地图范围内（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData04",
+      "Name": "脸颊 - 脸颊骨深度",
+      "Description": "形状控制 04（“脸颊骨 - 浅/突出”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序填充（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData05",
+      "Name": "脸颊 - 脸颊骨宽度",
+      "Description": "形状控制 05（“脸颊骨 - 薄/宽”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性方式分布在地图范围内（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData06",
+      "Name": "脸颊 - 脸颊骨突出",
+      "Description": "形状控制 06（“脸颊 - 凹 / 凸”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在地图范围内（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData07",
+      "Name": "脸颊 - 脸颊",
+      "Description": "形状控制 07（“脸颊 - 圆形 / 瘦削”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，地图之间的字节以线性方式分布（原版10到-10）。"
+    },
+    {
+      "Field": "faceGeoData08",
+      "Name": "下巴 - 下巴位置",
+      "Description": "形状控制 08（“下巴-前/后”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在地图范围内（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData09",
+      "Name": "下巴长度",
+      "Description": "形状控制 09（“下巴 - 发音 / 凹陷”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，地图之间的字节以线性方式分布（原版10到-10）。"
+    },
+    {
+      "Field": "faceGeoData10",
+      "Name": "Chin - Chin 突出部分",
+      "Description": "形状控制 10（“下巴-缩回/突出”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，地图之间的字节以线性方式分布（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData11",
+      "Name": "Chin - Chin深度",
+      "Description": "形状控制 11（“下巴 - 浅/深”）：第 1 行保存 FaceParam 字节 0 的值，第 2 行保存字节 255 的值，其他字节按线性方式分布在地图范围内（原版 -10 到 10）。"
+    },
+    {
+      "Field": "faceGeoData12",
+      "Name": "Chin - Chin 尺寸",
+      "Description": "形状控制 12（“下巴 - 小/大”）：第 1 行保存 FaceParam 字节 0 的值，第 2 行保存字节 255 的值，其他字节按线性顺序分布在地图范围内（原版 -10 到 10）。"
+    },
+    {
+      "Field": "faceGeoData13",
+      "Name": "Chin - Chin 高度",
+      "Description": "形状控制 13（“下巴 - 高/矮”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序填充（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData14",
+      "Name": "Chin - Chin 宽度",
+      "Description": "形状控制 14（“宽/窄下巴”）：第 1 行保存 FaceParam 字节 0 的值，第 2 行保存字节 255 的值，其他字节按线性顺序分布（原版为 10 到 -10）。"
+    },
+    {
+      "Field": "faceGeoData15",
+      "Name": "眼睛 - 眼睛位置",
+      "Description": "形状控制 15（“眼睛 - 向下/向上”）：第 1 行保存 FaceParam 字节 0 的值，第 2 行保存字节 255 的值，其他字节按线性方式分布在地图范围内（原版 -10 到 10）。"
+    },
+    {
+      "Field": "faceGeoData16",
+      "Name": "眼睛 - 眼睛大小",
+      "Description": "形状控制 16（“眼睛 - 小/大”）：第 1 行保存 FaceParam 字节 0 的值，第 2 行保存字节 255 的值，其他字节按线性顺序分布在地图范围内（原版 -10 到 10）。"
+    },
+    {
+      "Field": "faceGeoData17",
+      "Name": "眼睛 - 眼睛倾斜",
+      "Description": "形状控制17（“眼睛 - 向内/向外倾斜”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序保存（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData18",
+      "Name": "眼睛 - 眼睛间距",
+      "Description": "形状控制 18（“眼睛分开/合拢”）：第 1 行保存 FaceParam 字节 0 的值，第 2 行保存字节 255 的值，地图之间的字节以线性方式分布（原版 10 到 -10）。"
+    },
+    {
+      "Field": "faceGeoData19",
+      "Name": "面部平衡 - 鼻子大小",
+      "Description": "形状控制19（“脸部 - 眉毛-鼻子-下巴比例”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版10到-10）。"
+    },
+    {
+      "Field": "faceGeoData20",
+      "Name": "面部平衡 - 鼻子/额头比例",
+      "Description": "形状控制 20（“脸-额头-鼻子比例”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序填充（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData21",
+      "Name": "隐藏形态 - 面部重/轻",
+      "Description": "形状控制 21（“面部 - 厚重/轻盈”）：第 1 行保存 FaceParam 字节 0 的值，第 2 行保存字节 255 的值，其他字节按线性顺序分配（原版 0 到 0）。在 0 到 0 的范围内，该控制没有效果。"
+    },
+    {
+      "Field": "faceGeoData22",
+      "Name": "面部平衡 - 面部突出",
+      "Description": "形状控制 22（“面部 - 圆形/瘦削”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版10到-10）。"
+    },
+    {
+      "Field": "faceGeoData23",
+      "Name": "面部平衡 - 垂直面部比例",
+      "Description": "形状控制 23（“脸 - 高/矮”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版为10到-10）。"
+    },
+    {
+      "Field": "faceGeoData24",
+      "Name": "面部平衡 - 面部特征倾斜",
+      "Description": "形状控制 24（“正面/背面”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在地图中（原版为10到-10）。"
+    },
+    {
+      "Field": "faceGeoData25",
+      "Name": "面部平衡 - 水平面部比例",
+      "Description": "形状控制 25（“宽/窄脸”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版10到-10）。"
+    },
+    {
+      "Field": "faceGeoData26",
+      "Name": "隐藏形状 - 额头小/大",
+      "Description": "形状控制 26（“前额 - 小/大”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版0到0）。在0到0的范围内，该控制没有效果。"
+    },
+    {
+      "Field": "faceGeoData27",
+      "Name": "前额/额骨 - 前额深度",
+      "Description": "形状控制 27（“前额 - 高/矮”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在地图范围内（原版-5到5）。"
+    },
+    {
+      "Field": "faceGeoData28",
+      "Name": "前额/额骨 - 前额突出",
+      "Description": "形状控制 28（“前额 - 向前/向后倾斜”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版5到-5）。"
+    },
+    {
+      "Field": "faceGeoData29",
+      "Name": "隐藏形状 - 头部细长/宽大",
+      "Description": "隐藏形状控制的范围29（“头部 - 细长/宽大”）。游戏不应用该控制，因此这没有效果。"
+    },
+    {
+      "Field": "faceGeoData30",
+      "Name": "下颌 - 下颌突出",
+      "Description": "形状控制 30（“下颌 - 缩回/突出”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，地图之间的字节以线性方式分布（原版 -10到10）。"
+    },
+    {
+      "Field": "faceGeoData31",
+      "Name": "颌部 - 颌部宽度",
+      "Description": "形状控制 31（“下颌 - 宽/窄”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版5到-5）。"
+    },
+    {
+      "Field": "faceGeoData32",
+      "Name": "下颌 - 下颌",
+      "Description": "形状控制 32（“颌颈 - 坡度高/低”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性方式分布在地图中（原版5到-5）。"
+    },
+    {
+      "Field": "faceGeoData33",
+      "Name": "颌部 - 颌部轮廓",
+      "Description": "形状控制 33（“下颌线 - 凹面/凸面”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序填充（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData34",
+      "Name": "嘴唇 - 嘴唇形状",
+      "Description": "形状控制 34（“嘴 - 张开的/紧闭的”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版10到-10）。"
+    },
+    {
+      "Field": "faceGeoData35",
+      "Name": "嘴唇 - 嘴唇大小",
+      "Description": "形状控制 35（“开心/悲伤的嘴”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版为10到-10）。"
+    },
+    {
+      "Field": "faceGeoData36",
+      "Name": "嘴唇 - 嘴唇丰满度",
+      "Description": "形状控制 36（“嘴 - 嘴唇收缩/膨胀”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序填充（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData37",
+      "Name": "嘴唇 - 口型表情",
+      "Description": "形状控制 37（“嘴 - 嘴唇大/小”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版10到-10）。"
+    },
+    {
+      "Field": "faceGeoData38",
+      "Name": "嘴唇 - 唇部突出",
+      "Description": "形状控制 38（“嘴 - 嘴唇撅起/收回”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，地图之间的字节以线性方式分布（原版10到-10）。"
+    },
+    {
+      "Field": "faceGeoData39",
+      "Name": "嘴唇 - 唇部厚度",
+      "Description": "形状控制 39（“嘴 - 嘴唇薄/厚”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序填充（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData40",
+      "Name": "嘴 - 嘴部突出",
+      "Description": "形状控制 40（“嘴部 - 突出/收回”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，地图之间的字节以线性方式分布（原版10到-10）。"
+    },
+    {
+      "Field": "faceGeoData41",
+      "Name": "嘴 - 嘴倾斜",
+      "Description": "形状控制 41（“嘴 - 向上/向下倾斜”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，地图之间的字节以线性方式分布（原版10到-10）。"
+    },
+    {
+      "Field": "faceGeoData42",
+      "Name": "嘴 - 咬合",
+      "Description": "形状控制 42（“嘴部 - 反颌/深颌”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在地图范围内（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData43",
+      "Name": "嘴 - 嘴的位置",
+      "Description": "形状控制 43（“上/下嘴”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版10到-10）。"
+    },
+    {
+      "Field": "faceGeoData44",
+      "Name": "嘴 - 嘴宽",
+      "Description": "形状控制 44（“嘴 - 宽/窄”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版10到-10）。"
+    },
+    {
+      "Field": "faceGeoData45",
+      "Name": "嘴与下巴距离",
+      "Description": "形状控制 45（“嘴与下巴的距离 - 短/长”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性方式分布在地图范围内（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData46",
+      "Name": "鼻脊 - 鼻脊深度",
+      "Description": "形状控制 46（“鼻子 - 桥浅/深”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性方式分布在地图范围内（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData47",
+      "Name": "鼻脊 - 鼻脊长度",
+      "Description": "形状控制 47（“鼻梁短/长”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分配（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData48",
+      "Name": "鼻梁 - 鼻部位置",
+      "Description": "形状控制 48（“鼻子 - 向下/向上”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分配（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData49",
+      "Name": "鼻梁 - 鼻尖高度",
+      "Description": "形状控制 49（“鼻子 - 扁平/尖”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版为10到-10）。"
+    },
+    {
+      "Field": "faceGeoData50",
+      "Name": "鼻孔 - 鼻孔倾斜",
+      "Description": "形状控制 50（“鼻子 - 鼻孔向下/向上”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性方式分布在地图范围内（-10到10的原版值）。"
+    },
+    {
+      "Field": "faceGeoData51",
+      "Name": "鼻孔 - 鼻孔大小",
+      "Description": "形状控制51（“鼻子 - 鼻孔小/大”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分配（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData52",
+      "Name": "鼻孔 - 鼻孔宽度",
+      "Description": "形状控制 52（“鼻子 - 鼻孔宽/窄”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版10到-10）。"
+    },
+    {
+      "Field": "faceGeoData53",
+      "Name": "鼻梁 - 鼻部突出",
+      "Description": "形状控制 53（“鼻子 - 区域凹面/凸面”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序填充（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData54",
+      "Name": "前额/额骨 - 鼻梁高度",
+      "Description": "形状控制 54（“鼻子 - 向下/向上倾斜”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性方式分布在地图范围内（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData55",
+      "Name": "前额/头皮 - 桥突突出1",
+      "Description": "形状控制 55（“鼻子 - 销售浅/深”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性方式分布（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData56",
+      "Name": "前额/头盖骨 - 桥突突出2",
+      "Description": "形状控制 56（“鼻子 - 销售浅/深”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序填充（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData57",
+      "Name": "前额/头皮 - 鼻梁宽度",
+      "Description": "形状控制 57（“鼻子 - 销售宽度”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序填充（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData58",
+      "Name": "鼻梁 - 鼻高",
+      "Description": "形状控制 58（“鼻子 - 短/长”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData59",
+      "Name": "鼻脊 - 鼻斜",
+      "Description": "形状控制 59（“鼻子 - 向下/向上”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性方式分布在地图范围内（原版-10到10）。"
+    },
+    {
+      "Field": "faceGeoData60",
+      "Name": "隐藏形态 - 寺庙细长/宽大",
+      "Description": "隐藏形状控制的范围为60（“神殿 - 细长/宽厚”）。游戏并未应用该控制，因此这没有效果。"
+    },
+    {
+      "Field": "faceTexData00",
+      "Name": "面部纹理 - 胡须发红/苍白",
+      "Description": "纹理控制范围00（“胡须 - 红润/苍白”）。游戏不应用该控制，因此这没有效果。"
+    },
+    {
+      "Field": "faceTexData01",
+      "Name": "面部纹理 - 胡须明暗",
+      "Description": "纹理控制范围 01（“胡须 - 浅色/深色”）。游戏不应用该控制，因此这没有效果。"
+    },
+    {
+      "Field": "faceTexData02",
+      "Name": "面部纹理 - 胡须脸颊明暗",
+      "Description": "纹理控制范围02（“胡须 - 脸颊浅色/深色”）。游戏不应用该控制，因此这没有效果。"
+    },
+    {
+      "Field": "faceTexData03",
+      "Name": "面部纹理 - 胡须圆形光/暗",
+      "Description": "纹理控制范围 03（“胡须 - 圆形光/暗”）。游戏不应用该控制，因此这没有效果。"
+    },
+    {
+      "Field": "faceTexData04",
+      "Name": "面部纹理 - 胡须光/暗",
+      "Description": "纹理控制范围04（“胡须 - 光/暗山羊胡子”）。游戏不应用该控制，因此这没有效果。"
+    },
+    {
+      "Field": "faceTexData05",
+      "Name": "面部纹理 - 胡须八字须明暗",
+      "Description": "纹理控制范围05（“胡须 - 小胡子浅色/深色”）。游戏不应用该控制，因此这没有效果。"
+    },
+    {
+      "Field": "faceTexData06",
+      "Name": "面部纹理 - 脸颊腮红浅色/红色",
+      "Description": "纹理控制 06（“脸颊红晕 - 浅色/红色”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性方式分布在地图范围内（原版-10到10）。"
+    },
+    {
+      "Field": "faceTexData07",
+      "Name": "面部纹理 - 眼窝有淤伤/发红",
+      "Description": "纹理控制 07（“眼窝 - 淤伤/明亮”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在地图范围内（原版-10到10）。"
+    },
+    {
+      "Field": "faceTexData08",
+      "Name": "面部纹理 - 眼窝深色/浅色",
+      "Description": "纹理控制 08（“眼窝 - 深色/浅色”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在地图范围内（原版-10到10）。"
+    },
+    {
+      "Field": "faceTexData09",
+      "Name": "面部纹理 - 眉毛深色/浅色",
+      "Description": "纹理控制范围 09（“眉毛 - 深色/浅色”）。游戏不应用该控制，因此这没有效果。"
+    },
+    {
+      "Field": "faceTexData10",
+      "Name": "面部纹理 - 眉毛低/高",
+      "Description": "纹理控制范围10（“眉毛 - 低/高”）。游戏不应用该控制，因此这没有效果。"
+    },
+    {
+      "Field": "faceTexData11",
+      "Name": "面部纹理 - 眉毛粗/细",
+      "Description": "纹理控制范围11（“眉毛 - 浓/淡”）。游戏不应用该控制，因此这没有效果。"
+    },
+    {
+      "Field": "faceTexData12",
+      "Name": "面部纹理 - 眉毛非常细/粗",
+      "Description": "纹理控制范围12（“眉毛 - 非常细/厚”）。游戏不应用该控制，因此这没有效果。"
+    },
+    {
+      "Field": "faceTexData13",
+      "Name": "面部纹理 - 眉毛明暗调整",
+      "Description": "纹理控制范围13（“眉毛 - 较浅光线/暗光”）。游戏不应用该控制，因此这没有效果。"
+    },
+    {
+      "Field": "faceTexData14",
+      "Name": "面部纹理 - 眉毛外部明暗",
+      "Description": "纹理控制范围14（“眉毛 - 外部光/暗”）。游戏不应用该控制，因此这没有效果。"
+    },
+    {
+      "Field": "faceTexData15",
+      "Name": "面部纹理 - 眉毛上部分深色/浅色",
+      "Description": "纹理控制范围15（“眉毛 - 上深/浅”）。游戏不应用该控制，因此这没有效果。"
+    },
+    {
+      "Field": "faceTexData16",
+      "Name": "面部纹理 - 眉毛的亮度修复，调整明暗程度",
+      "Description": "纹理控制范围16（“眉毛 - 亮度下方修复光/暗”）。游戏不应用该控制，因此这没有效果。"
+    },
+    {
+      "Field": "faceTexData17",
+      "Name": "面部纹理 - 内光下的眉毛修复明暗",
+      "Description": "纹理控制范围17（“眉毛 - 内在柔和度修复 亮/暗”）。游戏未应用该控制，因此此选项无效。"
+    },
+    {
+      "Field": "faceTexData18",
+      "Name": "面部纹理 - 眼睑明暗",
+      "Description": "纹理控制 18（“眼睑 - 亮/暗”）：第 1 行保存 FaceParam 字节 0 的值，第 2 行保存字节 255 的值，中间字节按线性分布（原版 10 到 -10）。"
+    },
+    {
+      "Field": "faceTexData19",
+      "Name": "面部纹理 - 眼睑苍白/红色",
+      "Description": "纹理控制 19（“眼睑 - 苍白/红色”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在地图范围内（原版-10到10）。"
+    },
+    {
+      "Field": "faceTexData20",
+      "Name": "面部纹理 - 眼线明暗",
+      "Description": "纹理控制 20（“眼线 - 浅色/深色”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在地图中（原版为10到-10）。"
+    },
+    {
+      "Field": "faceTexData21",
+      "Name": "面部纹理 - 眼影明暗",
+      "Description": "纹理控制 21（“眼影 - 亮/暗”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版为10到-10）。"
+    },
+    {
+      "Field": "faceTexData22",
+      "Name": "面部纹理 - 眼白暗/亮",
+      "Description": "纹理控制范围22（“眼睛白色 - 暗/亮”）。游戏不应用该控制，因此这没有效果。"
+    },
+    {
+      "Field": "faceTexData23",
+      "Name": "面部纹理 - 眼睛为深棕色/浅蓝色",
+      "Description": "纹理控制范围23（“眼睛 - 深棕色/浅蓝色”）。游戏不应用该控制，因此这没有效果。"
+    },
+    {
+      "Field": "faceTexData24",
+      "Name": "面部纹理 - 眼睛为深棕色/浅棕色",
+      "Description": "纹理控制范围24（“眼睛 - 深棕色/浅棕色”）。游戏不应用该控制，因此这没有效果。"
+    },
+    {
+      "Field": "faceTexData25",
+      "Name": "面部纹理 - 嘴唇发红/苍白",
+      "Description": "纹理控制 25（“嘴唇 - 发红/苍白”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布（原版0到0）。在0到0的范围内，该控制没有效果。"
+    },
+    {
+      "Field": "faceTexData26",
+      "Name": "面部纹理 - 口红深红/浅蓝",
+      "Description": "纹理控制 26（“口红 - 深红/浅蓝”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在地图中（原版为10到-10）。"
+    },
+    {
+      "Field": "faceTexData27",
+      "Name": "面部纹理 - 口红深蓝色/浅红色",
+      "Description": "纹理控制 27（“口红 - 深蓝/浅红”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在地图范围内（原版-10到10）。"
+    },
+    {
+      "Field": "faceTexData28",
+      "Name": "面部纹理 - 鼻唇线明暗",
+      "Description": "纹理控制 28（“鼻唇线 - 亮色/暗色”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在原版10到-10之间。"
+    },
+    {
+      "Field": "faceTexData29",
+      "Name": "面部纹理 - 纳雷斯小/大",
+      "Description": "纹理控制 29（“纳雷斯 - 小/大”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在地图中（原版0到10）。"
+    },
+    {
+      "Field": "faceTexData30",
+      "Name": "面部纹理 - 鼻子苍白/红色",
+      "Description": "纹理控制 30（“鼻子 - 苍白/红色”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在地图范围内（原版-10到10）。"
+    },
+    {
+      "Field": "faceTexData31",
+      "Name": "面部纹理 - 皮肤发红/苍白",
+      "Description": "纹理控制 31（“皮肤 - 发红/苍白”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在地图中（原版为10到-10）。"
+    },
+    {
+      "Field": "faceTexData32",
+      "Name": "面部纹理 - 肤色深色/浅色",
+      "Description": "纹理控制 32（“皮肤色调 - 深色/浅色”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，中间字节按线性分布（原版 -0.5到0.5）。"
+    },
+    {
+      "Field": "faceTexData33",
+      "Name": "面部纹理 - 皮肤色调为橙色/蓝色",
+      "Description": "纹理控制 33（“皮肤色调 - 橙色/蓝色”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在原版-2到2之间。"
+    },
+    {
+      "Field": "faceTexData34",
+      "Name": "面部纹理 - 皮肤色调为紫色/黄色",
+      "Description": "纹理控制 34（“皮肤色调 - 紫色/黄色”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在原版-4到5之间。"
+    },
+    {
+      "Field": "faceTexData35",
+      "Name": "面部纹理 - 皮肤色调红色/绿色",
+      "Description": "纹理控制 35（“皮肤色调 - 红色/绿色”）：第1行保存FaceParam字节0的值，第2行保存字节255的值，其他字节按线性顺序分布在原版-2到2之间。"
+    },
+    {
+      "Field": "burn_scar",
+      "Name": "改变身体 - 燃烧痕迹",
+      "Description": "“Alter Body - Burn Marks”面参数范围：第1行存储字节0的值，第2行存储字节255的值，其他字节按线性顺序分布在原版0到1之间。"
+    }
+  ]
+}

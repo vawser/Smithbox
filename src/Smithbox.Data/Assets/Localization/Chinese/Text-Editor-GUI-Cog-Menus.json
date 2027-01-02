@@ -1,0 +1,108 @@
+{
+  "Entries": [
+    {
+      "Key": "TEXT_CogMenu_TT",
+      "Text": "此面板的选项。"
+    },
+    {
+      "Key": "TEXT_CogMenu_Filter_Modified",
+      "Text": "按修改时间筛选"
+    },
+    {
+      "Key": "TEXT_CogMenu_Filter_Modified_TT",
+      "Text": "仅显示与原版不同的物品。再次点击清除筛选。"
+    },
+    {
+      "Key": "TEXT_CogMenu_Filter_Added",
+      "Text": "按已添加筛选"
+    },
+    {
+      "Key": "TEXT_CogMenu_Filter_Added_TT",
+      "Text": "仅显示仅存在于此项目中的条目。再次点击清除筛选。"
+    },
+    {
+      "Key": "TEXT_CogMenu_Show_Deleted",
+      "Text": "显示已删除的条目"
+    },
+    {
+      "Key": "TEXT_CogMenu_Show_Deleted_TT",
+      "Text": "列出这个项目不再拥有的原版条目，以便您可以还原它们。再次点击返回到正常列表。"
+    },
+    {
+      "Key": "TEXT_CogMenu_Focus_Selection",
+      "Text": "聚焦选择"
+    },
+    {
+      "Key": "TEXT_CogMenu_Select_All",
+      "Text": "全选"
+    },
+    {
+      "Key": "TEXT_CogMenu_Name_Display",
+      "Text": "名称显示"
+    },
+    {
+      "Key": "TEXT_CogMenu_Name_Display_Internal",
+      "Text": "内部"
+    },
+    {
+      "Key": "TEXT_CogMenu_Name_Display_Internal_TT",
+      "Text": "显示游戏自身的文件名。"
+    },
+    {
+      "Key": "TEXT_CogMenu_Name_Display_Community",
+      "Text": "社区"
+    },
+    {
+      "Key": "TEXT_CogMenu_Name_Display_Community_TT",
+      "Text": "显示社区选定的可读名称。"
+    },
+    {
+      "Key": "TEXT_CogMenu_Container_List",
+      "Text": "容器列表"
+    },
+    {
+      "Key": "TEXT_CogMenu_File_List",
+      "Text": "文件列表"
+    },
+    {
+      "Key": "TEXT_CogMenu_Entry_List",
+      "Text": "条目列表"
+    },
+    {
+      "Key": "TEXT_CogMenu_Display_Null_Entries",
+      "Text": "显示空条目"
+    },
+    {
+      "Key": "TEXT_CogMenu_Display_Null_Entries_TT",
+      "Text": "显示没有文本的条目。"
+    },
+    {
+      "Key": "TEXT_CogMenu_Contents",
+      "Text": "内容"
+    },
+    {
+      "Key": "TEXT_CogMenu_Show_Text_Preview",
+      "Text": "显示文本预览"
+    },
+    {
+      "Key": "TEXT_CogMenu_Show_Text_Preview_TT",
+      "Text": "在每个文本框下方显示包裹预览，标记标签变暗，<font color>文本以其颜色显示。"
+    },
+    {
+      "Key": "TEXT_CogMenu_Wrap_Text",
+      "Text": "包装文本"
+    },
+    {
+      "Key": "TEXT_CogMenu_Wrap_Text_TT",
+      "Text": "在文本框中，将长行包裹在其宽度内，而不是横向滚动。仅显示部分换行：文本不会添加换行符。"
+    },
+    {
+      "Key": "TEXT_CogMenu_Show_Reference",
+      "Text": "显示引用列"
+    },
+    {
+      "Key": "TEXT_CogMenu_Reference_Source",
+      "Text": "引用来源"
+    }
+  ]
+}

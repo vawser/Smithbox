@@ -1,0 +1,40 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Lighting_Failed_Read_GPARAM",
+      "Text": "无法读取地图照明相关的GPARAM {0}。"
+    },
+    {
+      "Key": "MAP_Lighting_Failed_Read_LUT",
+      "Text": "无法读取地图照明用的颜色分级LUTs {0}。"
+    },
+    {
+      "Key": "MAP_Lighting_Timezone_Morning",
+      "Text": "早晨"
+    },
+    {
+      "Key": "MAP_Lighting_Timezone_Noon_A",
+      "Text": "正午 A"
+    },
+    {
+      "Key": "MAP_Lighting_Timezone_Noon_B",
+      "Text": "中午B"
+    },
+    {
+      "Key": "MAP_Lighting_Timezone_Evening",
+      "Text": "晚上"
+    },
+    {
+      "Key": "MAP_Lighting_Timezone_Night",
+      "Text": "夜晚"
+    },
+    {
+      "Key": "MAP_Lighting_Timezone_Deep_Night_A",
+      "Text": "深夜A"
+    },
+    {
+      "Key": "MAP_Lighting_Timezone_Deep_Night_B",
+      "Text": "深夜B"
+    }
+  ]
+}

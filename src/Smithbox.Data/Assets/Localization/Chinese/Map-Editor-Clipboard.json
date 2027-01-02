@@ -1,0 +1,60 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Clipboard_Paste_Count",
+      "Text": "粘贴({0})"
+    },
+    {
+      "Key": "MAP_Clipboard_Paste_Active_TT",
+      "Text": "将复制的地图对象粘贴到当前地图中({0})。\n\n快捷方式：{1}"
+    },
+    {
+      "Key": "MAP_Clipboard_Copy_Menu_TT",
+      "Text": "复制所选的地图对象。该副本由每个视图共享，因此你可以将其粘贴到另一个视图中。"
+    },
+    {
+      "Key": "MAP_Clipboard_Paste_Into",
+      "Text": "粘贴到"
+    },
+    {
+      "Key": "MAP_Clipboard_Paste_Into_TT",
+      "Text": "将复制的地图对象粘贴到它们原来的地图中，或者粘贴到任何已加载的地图中。"
+    },
+    {
+      "Key": "MAP_Clipboard_Paste_Here",
+      "Text": "在此处粘贴 {0}"
+    },
+    {
+      "Key": "MAP_Clipboard_Paste_Here_TT",
+      "Text": "将复制的地图对象粘贴到{0}中。"
+    },
+    {
+      "Key": "MAP_Clipboard_Paste_Source_One",
+      "Text": "粘贴到来源地图（{0}）"
+    },
+    {
+      "Key": "MAP_Clipboard_Paste_Source_Many",
+      "Text": "粘贴到源地图（{0}张地图）中"
+    },
+    {
+      "Key": "MAP_Clipboard_Paste_Source_TT",
+      "Text": "将每个复制的对象粘贴到它原来的地图中：{0}。从不再加载的地图中复制的对象将被跳过。"
+    },
+    {
+      "Key": "MAP_Clipboard_Paste_Source_Unloaded_TT",
+      "Text": "物体来源的地图未加载：{0}。"
+    },
+    {
+      "Key": "MAP_Clipboard_Source_Not_Loaded",
+      "Text": "{0} 个复制的对象未粘贴，因为其来源地图未加载。"
+    },
+    {
+      "Key": "MAP_Clipboard_History_Paste",
+      "Text": "将 {0} 粘贴到 {1} 中"
+    },
+    {
+      "Key": "MAP_Clipboard_History_Paste_Source",
+      "Text": "将 {0} 粘贴到源地图中"
+    }
+  ]
+}

@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "MAGIC_MOTION_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "魔法动作类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Head Clutch"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "抱头"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Raise Front, then Quick Cast"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "前举，然后快速施放"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Raise Front, then Cast"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "前举，然后施放"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Raise Side, then Cast"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "侧举，然后施放"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Magic Bow Cast"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "魔法弓施放"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Float, then Curl Up"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "漂浮，然后蜷缩"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Spell Stream"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "法术流"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Raise Up, then Cast"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "上举，然后施放"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Raise Side and Quick Cast"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "侧举并快速施放"
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "Hold, then Thrust"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "持握，然后突刺"
         }
       ]
     },
@@ -103,6 +147,10 @@
         {
           "Language": "English",
           "Text": "Enchant - Weapon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "附魔 - 武器"
         }
       ]
     },
@@ -112,6 +160,10 @@
         {
           "Language": "English",
           "Text": "Enchant - Shield"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "附魔 - 盾牌"
         }
       ]
     },
@@ -121,6 +173,10 @@
         {
           "Language": "English",
           "Text": "Enchant - Raise Weapon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "附魔 - 举起武器"
         }
       ]
     },
@@ -130,6 +186,10 @@
         {
           "Language": "English",
           "Text": "Raise Arms and Slam"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "举起手臂并砸下"
         }
       ]
     },
@@ -139,6 +199,10 @@
         {
           "Language": "English",
           "Text": "Slam, then Hold"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "砸下，然后持握"
         }
       ]
     },
@@ -148,6 +212,10 @@
         {
           "Language": "English",
           "Text": "Side Swish"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "侧挥"
         }
       ]
     },
@@ -157,6 +225,10 @@
         {
           "Language": "English",
           "Text": "Raise, Charge, then Grab"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "举起、蓄力，然后抓取"
         }
       ]
     },
@@ -166,6 +238,10 @@
         {
           "Language": "English",
           "Text": "Hold Sidewards, then Release"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "侧持，然后释放"
         }
       ]
     },
@@ -175,6 +251,10 @@
         {
           "Language": "English",
           "Text": "Frontal Swish"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "正面挥动"
         }
       ]
     },
@@ -184,6 +264,10 @@
         {
           "Language": "English",
           "Text": "Raise Arms, then Frontal Swing"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "举起手臂，然后正面挥击"
         }
       ]
     },
@@ -193,6 +277,10 @@
         {
           "Language": "English",
           "Text": "Emit from Hand"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "从手部发出"
         }
       ]
     },
@@ -202,6 +290,10 @@
         {
           "Language": "English",
           "Text": "Lift Pose, then Wide Slam"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "抬起姿势，然后大范围砸下"
         }
       ]
     },
@@ -211,6 +303,10 @@
         {
           "Language": "English",
           "Text": "Hold, then Hand Flick"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "持握，然后挥手"
         }
       ]
     },
@@ -220,6 +316,10 @@
         {
           "Language": "English",
           "Text": "Raise Front, then Smooth Cast"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "前举，然后流畅施放"
         }
       ]
     },
@@ -229,6 +329,10 @@
         {
           "Language": "English",
           "Text": "Raise Above, then Fancy Slash"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "上举，然后华丽斩击"
         }
       ]
     },
@@ -238,6 +342,10 @@
         {
           "Language": "English",
           "Text": "Cross Arms, then Explode"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "交叉手臂，然后爆炸"
         }
       ]
     },
@@ -247,6 +355,10 @@
         {
           "Language": "English",
           "Text": "Cross Arms, then Float and Explode"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "交叉手臂，然后漂浮并爆炸"
         }
       ]
     },
@@ -256,6 +368,10 @@
         {
           "Language": "English",
           "Text": "Side Hold, then Slam into Chest"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "侧持，然后砸向胸部"
         }
       ]
     },
@@ -265,6 +381,10 @@
         {
           "Language": "English",
           "Text": "Quick Enchant"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "快速附魔"
         }
       ]
     },
@@ -274,6 +394,10 @@
         {
           "Language": "English",
           "Text": "Hold Head"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "抱头"
         }
       ]
     },
@@ -283,6 +407,10 @@
         {
           "Language": "English",
           "Text": "Kneel, Hold Head"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "跪地，抱头"
         }
       ]
     },
@@ -292,6 +420,10 @@
         {
           "Language": "English",
           "Text": "Kneel, Hold Head, then Stand and Raise Hand"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "跪地，抱头，然后站起举手"
         }
       ]
     },
@@ -301,6 +433,10 @@
         {
           "Language": "English",
           "Text": "Swing Back, then Focused Slash"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "后摆，然后集中斩击"
         }
       ]
     },
@@ -310,6 +446,10 @@
         {
           "Language": "English",
           "Text": "Swing Back and Hunch, then Heavy Slash"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "后摆并驼背，然后重斩"
         }
       ]
     },
@@ -319,6 +459,10 @@
         {
           "Language": "English",
           "Text": "Frontal Low Slash"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "正面低斩"
         }
       ]
     },
@@ -328,6 +472,10 @@
         {
           "Language": "English",
           "Text": "Hand to Ground, then Swipe Up"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "手触地，然后上扫"
         }
       ]
     },
@@ -337,6 +485,10 @@
         {
           "Language": "English",
           "Text": "Swing Back High, then Erupt Ground"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "高后摆，然后地面喷发"
         }
       ]
     },
@@ -346,6 +498,10 @@
         {
           "Language": "English",
           "Text": "Focus Front, then Raise Hand Up"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "前聚焦，然后举手向上"
         }
       ]
     },
@@ -355,6 +511,10 @@
         {
           "Language": "English",
           "Text": "Swing Back, then Jump and Slash"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "后摆，然后跳跃斩击"
         }
       ]
     },
@@ -364,6 +524,10 @@
         {
           "Language": "English",
           "Text": "Swing Back, then Jump and Slash (Lightning)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "后摆，然后跳跃斩击（雷）"
         }
       ]
     },
@@ -373,6 +537,10 @@
         {
           "Language": "English",
           "Text": "Raise Hands, then Lower and Emit"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "举手，然后放下并发射"
         }
       ]
     },
@@ -382,6 +550,10 @@
         {
           "Language": "English",
           "Text": "Golden Order Stance, Right Arm Out"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "黄金律法架势，右臂伸出"
         }
       ]
     },
@@ -391,6 +563,10 @@
         {
           "Language": "English",
           "Text": "Dragon Breath, Emit Forward"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "龙息，向前发射"
         }
       ]
     },
@@ -400,6 +576,10 @@
         {
           "Language": "English",
           "Text": "Dragon Breath, Emit Sweeping"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "龙息，横扫发射"
         }
       ]
     },
@@ -409,6 +589,10 @@
         {
           "Language": "English",
           "Text": "Float, then Dragon Claw Slam"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "漂浮，然后龙爪砸击"
         }
       ]
     },
@@ -418,6 +602,10 @@
         {
           "Language": "English",
           "Text": "Float, then Dragon Slam"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "漂浮，然后龙砸击"
         }
       ]
     },
@@ -427,6 +615,10 @@
         {
           "Language": "English",
           "Text": "Dragon Roar"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "龙吼"
         }
       ]
     },
@@ -436,6 +628,10 @@
         {
           "Language": "English",
           "Text": "Hold, then Multiple Slams"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "持握，然后多次砸击"
         }
       ]
     },
@@ -445,6 +641,10 @@
         {
           "Language": "English",
           "Text": "Hold, Charge, then Stomp"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "持握、蓄力，然后踏地"
         }
       ]
     },
@@ -454,6 +654,10 @@
         {
           "Language": "English",
           "Text": "Hold, then Body Emit"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "持握，然后身体发射"
         }
       ]
     },
@@ -463,6 +667,10 @@
         {
           "Language": "English",
           "Text": "Stance, then Raise Hand (Lightning)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "架势，然后举手（雷）"
         }
       ]
     },
@@ -472,6 +680,10 @@
         {
           "Language": "English",
           "Text": "Raise Arms Crossed, then Step Release"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "交叉举手，然后踏步释放"
         }
       ]
     },
@@ -481,6 +693,10 @@
         {
           "Language": "English",
           "Text": "Emit Frenzy from Eyes"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "从眼睛发射癫火"
         }
       ]
     },
@@ -490,6 +706,10 @@
         {
           "Language": "English",
           "Text": "Lesser Dragon Breath"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "次级龙息"
         }
       ]
     },
@@ -499,6 +719,10 @@
         {
           "Language": "English",
           "Text": "Step Forward, then Spin Tail"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "前踏，然后旋转尾巴"
         }
       ]
     },
@@ -508,6 +732,10 @@
         {
           "Language": "English",
           "Text": "Low Stance, then Quick Shield Bash"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "低架势，然后快速盾击"
         }
       ]
     },
@@ -517,6 +745,10 @@
         {
           "Language": "English",
           "Text": "Low Hold, then Raise and Release"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "低持，然后举起并释放"
         }
       ]
     },
@@ -526,6 +758,10 @@
         {
           "Language": "English",
           "Text": "Side Hold, then Smooth Release"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "侧持，然后流畅释放"
         }
       ]
     },
@@ -535,6 +771,10 @@
         {
           "Language": "English",
           "Text": "Swing Back, then Slow Forward Release"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "后摆，然后缓慢前释放"
         }
       ]
     },
@@ -544,6 +784,10 @@
         {
           "Language": "English",
           "Text": "Swing Back, then Slam Hammer"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "后摆，然后砸锤"
         }
       ]
     },
@@ -553,6 +797,10 @@
         {
           "Language": "English",
           "Text": "Forward Hold, then Quick Cast"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "前持，然后快速施放"
         }
       ]
     },
@@ -562,6 +810,10 @@
         {
           "Language": "English",
           "Text": "Side Hold, then Quick Slash"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "侧持，然后快速斩击"
         }
       ]
     },
@@ -571,6 +823,10 @@
         {
           "Language": "English",
           "Text": "Raise Above, then Erupt Chest"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "上举，然后胸部喷发"
         }
       ]
     },
@@ -580,6 +836,10 @@
         {
           "Language": "English",
           "Text": "Raise Above, then Front Slam"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "上举，然后正面砸击"
         }
       ]
     },
@@ -589,6 +849,10 @@
         {
           "Language": "English",
           "Text": "Raise Forward, then Back Swing"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "前举，然后后摆"
         }
       ]
     },
@@ -598,6 +862,10 @@
         {
           "Language": "English",
           "Text": "Carian Retaliation"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "卡利亚式奉还"
         }
       ]
     },
@@ -607,6 +875,10 @@
         {
           "Language": "English",
           "Text": "Golden Order Stance: Balance Scales Motion"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "黄金律法架势：天平动作"
         }
       ]
     },
@@ -616,6 +888,10 @@
         {
           "Language": "English",
           "Text": "Raise Arms Crossed in Front, then Emit"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "前方交叉举手，然后发射"
         }
       ]
     },
@@ -625,6 +901,10 @@
         {
           "Language": "English",
           "Text": "Clutch Head, then Emit Frenzy"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "抱头，然后发射癫火"
         }
       ]
     },
@@ -634,6 +914,10 @@
         {
           "Language": "English",
           "Text": "Clutch Head, then Explode Frenzy"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "抱头，然后爆发癫火"
         }
       ]
     },
@@ -643,6 +927,10 @@
         {
           "Language": "English",
           "Text": "Clutch Head, then Writhe"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "抱头，然后扭动"
         }
       ]
     },
@@ -652,6 +940,10 @@
         {
           "Language": "English",
           "Text": "Wide Arms, then Crouch and Emit Upwards"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "张开手臂，然后蹲下向上发射"
         }
       ]
     },
@@ -661,6 +953,10 @@
         {
           "Language": "English",
           "Text": "Swing Back, then Hand Upwards"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "后摆，然后手向上"
         }
       ]
     },
@@ -670,6 +966,10 @@
         {
           "Language": "English",
           "Text": "Stagger Hand Up, then Front Sweep"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "踉跄举手，然后前扫"
         }
       ]
     },
@@ -679,6 +979,10 @@
         {
           "Language": "English",
           "Text": "Claw Motions"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "爪动作"
         }
       ]
     },
@@ -688,6 +992,10 @@
         {
           "Language": "English",
           "Text": "Raise Hand, then Swish"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "举手，然后挥动"
         }
       ]
     },
@@ -697,6 +1005,10 @@
         {
           "Language": "English",
           "Text": "Crouch, then Leap and Throw Dual Spears (Lightning)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "蹲下，然后跃起投掷双矛（雷）"
         }
       ]
     },
@@ -706,6 +1018,10 @@
         {
           "Language": "English",
           "Text": "Hand to Ground, then Swipe Up"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "手触地，然后上扫"
         }
       ]
     },
@@ -715,6 +1031,10 @@
         {
           "Language": "English",
           "Text": "Erupt from Chest, then Stride Forward"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "胸部喷发，然后向前跨步"
         }
       ]
     },
@@ -724,6 +1044,10 @@
         {
           "Language": "English",
           "Text": "Hold Above, then Slam Down"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "上持，然后向下砸"
         }
       ]
     },
@@ -733,6 +1057,10 @@
         {
           "Language": "English",
           "Text": "Raise Hand, then Swish"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "举手，然后挥动"
         }
       ]
     },
@@ -742,6 +1070,10 @@
         {
           "Language": "English",
           "Text": "Raise Above, then Lower and Burst"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "上举，然后放下并爆发"
         }
       ]
     },
@@ -751,6 +1083,10 @@
         {
           "Language": "English",
           "Text": "Hands Foward, then Explode"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "双手向前，然后爆炸"
         }
       ]
     },
@@ -760,6 +1096,10 @@
         {
           "Language": "English",
           "Text": "Hand to Head, then Flick Wrist"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "手触头，然后弹腕"
         }
       ]
     },
@@ -769,6 +1109,10 @@
         {
           "Language": "English",
           "Text": "Raise Hand, then Wide Swish"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "举手，然后大范围挥动"
         }
       ]
     },
@@ -778,6 +1122,10 @@
         {
           "Language": "English",
           "Text": "Side Hold, Sweep Front"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "侧持，前扫"
         }
       ]
     },
@@ -787,6 +1135,10 @@
         {
           "Language": "English",
           "Text": "Side Hold, Sweep Above"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "侧持，上扫"
         }
       ]
     },
@@ -796,6 +1148,10 @@
         {
           "Language": "English",
           "Text": "Raise Hand, then Swish"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "举手，然后挥动"
         }
       ]
     },
@@ -805,6 +1161,10 @@
         {
           "Language": "English",
           "Text": "Hand to Head, then Thrust Up"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "手触头，然后上刺"
         }
       ]
     },
@@ -814,6 +1174,10 @@
         {
           "Language": "English",
           "Text": "Enchnat - Weapon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "附魔 - 武器"
         }
       ]
     },
@@ -823,6 +1187,10 @@
         {
           "Language": "English",
           "Text": "Side Hold, Sweep Front"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "侧持，前扫"
         }
       ]
     },
@@ -832,6 +1200,10 @@
         {
           "Language": "English",
           "Text": "Hand to Head, then Hunch"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "手触头，然后驼背"
         }
       ]
     },
@@ -841,6 +1213,10 @@
         {
           "Language": "English",
           "Text": "Hold Above, then Slam"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "上持，然后砸"
         }
       ]
     },
@@ -850,6 +1226,10 @@
         {
           "Language": "English",
           "Text": "Sweep Back, then Spinning Slash"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "后扫，然后旋转斩"
         }
       ]
     },
@@ -859,6 +1239,10 @@
         {
           "Language": "English",
           "Text": "Side Hold, Cast Forward"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "侧持，向前施放"
         }
       ]
     },
@@ -868,6 +1252,10 @@
         {
           "Language": "English",
           "Text": "Raise Hand, then Quick Swish"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "举手，然后快速挥动"
         }
       ]
     },
@@ -877,6 +1265,10 @@
         {
           "Language": "English",
           "Text": "Swing Back, then Jump and Slam"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "后摆，然后跳跃砸击"
         }
       ]
     },
@@ -886,6 +1278,10 @@
         {
           "Language": "English",
           "Text": "Hold Above, then Slam"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "上持，然后砸"
         }
       ]
     },
@@ -895,6 +1291,10 @@
         {
           "Language": "English",
           "Text": "Hold Above, then Slam"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "上持，然后砸"
         }
       ]
     },
@@ -904,6 +1304,10 @@
         {
           "Language": "English",
           "Text": "Hunch, then Floating Leap and Slam"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "驼背，然后漂浮跃起砸击"
         }
       ]
     },
@@ -913,6 +1317,10 @@
         {
           "Language": "English",
           "Text": "Magma Breath"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "熔岩吐息"
         }
       ]
     },
@@ -922,6 +1330,10 @@
         {
           "Language": "English",
           "Text": "Raise Hand, then Quick Swish"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "举手，然后快速挥动"
         }
       ]
     }

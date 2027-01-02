@@ -1,0 +1,593 @@
+{
+  "Param": "CHARACTER_INIT_PARAM",
+  "Type": "CHARACTER_INIT_PARAM",
+  "Name": "CHARACTER_INIT_PARAM",
+  "Description": "玩家角色的初始装备：初始职业（3000+种）、纪念品（2400–2499）、角色创建面部预设（3100+种）以及NPC玩家（入侵者、召唤物及NPC幻影）。一行数据包含属性、装备、库存、法术、手势、药剂，对于NPC玩家，还包括面部、声音和体型。",
+  "Fields": [
+    {
+      "Field": "baseRec_mp",
+      "Name": "基础FP恢复时间",
+      "Description": "游戏中似乎未使用。原版：0。"
+    },
+    {
+      "Field": "baseRec_sp",
+      "Name": "基础精力恢复时间",
+      "Description": "游戏中似乎未使用。原版：0。"
+    },
+    {
+      "Field": "red_Falldam",
+      "Name": "着陆时造成的伤害减少",
+      "Description": "游戏中似乎未使用。原版：0。"
+    },
+    {
+      "Field": "soul",
+      "Name": "卢恩",
+      "Description": "开始时持有的卢恩数量有限，上限为999,999,999；负值则视为0。"
+    },
+    {
+      "Field": "equip_Wep_Right",
+      "Name": "装备武器：右手主武器",
+      "Description": "武器被赋予并装备在右手槽1中。当武器参数类型为右手主武器时，为EquipParamWeapon ID；当武器参数类型为右手主武器且武器参数类型为1时，为EquipParamCustomWeapon ID。-1则装备给无武器角色。"
+    },
+    {
+      "Field": "equip_Subwep_Right",
+      "Name": "装备武器：右手副武器",
+      "Description": "武器被放置在右手第二插槽中。为EquipParamWeapon ID，或者当武器参数类型为右手副手时，为EquipParamCustomWeapon ID。-1配置为无武器状态。"
+    },
+    {
+      "Field": "equip_Wep_Left",
+      "Name": "装备武器：左手主武器",
+      "Description": "给予并装备在左手栏位 1 的武器。为 EquipParamWeapon ID；当“武器参数类型 - 左手主武器”为 1 时，则为 EquipParamCustomWeapon ID。-1 装备空手。"
+    },
+    {
+      "Field": "equip_Subwep_Left",
+      "Name": "装备武器：左手副武器",
+      "Description": "武器被放置在左手第二插槽中。当武器参数类型为左手次要插槽时，为EquipParamWeapon ID；当为EquipParamCustomWeapon ID时，为EquipParamCustomWeapon ID。-1参数适用于无武器状态。"
+    },
+    {
+      "Field": "equip_Helm",
+      "Name": "装备防具：头部",
+      "Description": "头部插槽中已提供并装备了护甲（EquipParamProtector ID）。-1 则装备了裸头部件（10000）。"
+    },
+    {
+      "Field": "equip_Armer",
+      "Name": "装备防具：胸部",
+      "Description": "在胸甲插槽中给予并装备的护甲（EquipParamProtector ID）。-1装备裸胸甲片（10100）。"
+    },
+    {
+      "Field": "equip_Gaunt",
+      "Name": "装备防具：手臂",
+      "Description": "给予并装备在手臂栏位的防具（EquipParamProtector ID）。-1 装备裸臂部件（10200）。"
+    },
+    {
+      "Field": "equip_Leg",
+      "Name": "装备防具：腿部",
+      "Description": "在腿部插槽中提供并装备了护甲（EquipParamProtector ID）。-1 则装备了裸露的腿部部件（10300）。"
+    },
+    {
+      "Field": "equip_Arrow",
+      "Name": "装备弹药：箭矢主",
+      "Description": "箭头被赋予并装备在箭头槽1中（EquipParamWeapon ID），计数来自Arrow Primary Count。除非ID和计数都高于0，否则不会装备任何东西。"
+    },
+    {
+      "Field": "equip_Bolt",
+      "Name": "装备弹药：弩箭主",
+      "Description": "子弹被放入第1个子弹槽中（装备武器参数ID），数量来自子弹主计数。除非ID和数量都大于0，否则不会装备任何东西。"
+    },
+    {
+      "Field": "equip_SubArrow",
+      "Name": "装备弹药：箭矢副",
+      "Description": "给予并装备在箭矢栏位 2 的箭矢（EquipParamWeapon ID），数量取自“副箭数量”。只有 ID 和数量都大于 0 时才会装备。"
+    },
+    {
+      "Field": "equip_SubBolt",
+      "Name": "装备弹药：弩箭副",
+      "Description": "在武器参数ID为2的武器槽中装备了弩箭，数量来自弩箭次要计数。除非ID和计数都大于0，否则不会装备任何东西。"
+    },
+    {
+      "Field": "equip_Accessory01",
+      "Name": "装备的护符：插槽1",
+      "Description": "在护符插槽1中给予并装备护符（装备参数附件ID）。-1表示插槽为空；第五个插槽始终为空。在追忆行中，高于0的第一个护符是追忆，并将其放入第一个空闲插槽中。"
+    },
+    {
+      "Field": "equip_Accessory02",
+      "Name": "已装备护符：栏位 2",
+      "Description": "在护符插槽2中给予并装备了护符（EquipParamAccessory ID）。-1表示该插槽为空。在追忆行中，高于0的第一个护符即为追忆。"
+    },
+    {
+      "Field": "equip_Accessory03",
+      "Name": "装备的护符：第3插槽",
+      "Description": "在护符插槽3中给予并装备了护符（EquipParamAccessory ID）。-1表示该插槽为空。在追忆行中，高于0的第一个护符即为追忆。"
+    },
+    {
+      "Field": "equip_Accessory04",
+      "Name": "已装备护符：栏位 4",
+      "Description": "在护符插槽4中给予并装备了护符（EquipParamAccessory ID）。-1表示该插槽为空。在追忆行中，高于0的第一个护符即为追忆。"
+    },
+    {
+      "Field": "pad8_old",
+      "Name": "",
+      "Description": "填充（《黄金树之影》庇佑等级之前的版本）。"
+    },
+    {
+      "Field": "scadutreeBlessing",
+      "Name": "幽影树庇佑",
+      "Description": "开始幽影树庇佑等级。"
+    },
+    {
+      "Field": "reveredSpiritAshBlessing",
+      "Name": "骨灰庇佑",
+      "Description": "初始骨灰庇佑等级。"
+    },
+    {
+      "Field": "pad8",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "elixir_material00",
+      "Name": "Physick Tear：第1个插槽",
+      "Description": "给予并混入灵药圣杯瓶第一个槽位的结晶露滴（EquipParamGoods ID）。除非物品是灵药圣杯瓶露滴，否则忽略。-1：无。"
+    },
+    {
+      "Field": "elixir_material01",
+      "Name": "灵药露滴：栏位 2",
+      "Description": "将结晶露滴给予并混合到灵药圣杯瓶的 灵药圣杯瓶 的第二个插槽中（EquipParamGoods ID）。除非该物品是灵药圣杯瓶的结晶露滴，否则将被忽略。-1：无。"
+    },
+    {
+      "Field": "elixir_material02",
+      "Name": "Physick Tear：第3个插槽",
+      "Description": "游戏中似乎未使用：这个烧瓶有两个插槽，只有前两个被读取。设置为8个原版行。"
+    },
+    {
+      "Field": "equip_Spell_01",
+      "Name": "已记忆法术：栏位 1",
+      "Description": "法术被放置在内存槽1中（魔法ID）；在新角色上它也会被添加到库存中。此槽位的法术默认被选中。-1：无。"
+    },
+    {
+      "Field": "equip_Spell_02",
+      "Name": "记忆祷告：第2位槽位",
+      "Description": "法术放置在内存槽2中（魔法ID）；在新角色上也会添加到库存中。-1：无。"
+    },
+    {
+      "Field": "equip_Spell_03",
+      "Name": "已记忆法术：栏位 3",
+      "Description": "法术放置在内存槽3中（魔法ID）；在新角色上也会添加到库存中。-1：无。"
+    },
+    {
+      "Field": "equip_Spell_04",
+      "Name": "记忆祷告：第4位槽位",
+      "Description": "法术放置在内存槽4中（魔法ID）；在新角色上也会添加到库存中。-1：无。"
+    },
+    {
+      "Field": "equip_Spell_05",
+      "Name": "已记忆法术：栏位 5",
+      "Description": "法术放置在内存槽5中（魔法ID）；在新角色上也会添加到库存中。-1：无。"
+    },
+    {
+      "Field": "equip_Spell_06",
+      "Name": "记忆祷告：第6位槽位",
+      "Description": "法术放置在内存槽6中（魔法ID）；在新角色上也会添加到库存中。-1：无。"
+    },
+    {
+      "Field": "equip_Spell_07",
+      "Name": "已记忆法术：栏位 7",
+      "Description": "法术放置在内存槽7中（魔法ID）；在新角色上也会添加到库存中。-1：无。"
+    },
+    {
+      "Field": "item_01",
+      "Name": "快速物品：第1插槽",
+      "Description": "在游戏开始时提供的物品（EquipParamGoods ID），其数量来自快速物品：槽位1数量，并放置在快速物品槽位1中。容器（龟裂壶、仪式壶、香水瓶）仅添加到库存中。当ID为-1或数量为0时，忽略这些容器。在追忆行中，只有当行中没有护符时，才会提供数量大于0的第一个物品。"
+    },
+    {
+      "Field": "item_02",
+      "Name": "快捷道具：栏位 2",
+      "Description": "在开始时提供的物品（EquipParamGoods ID），数量来自快速物品：槽位2数量，并放置在快速物品槽位2中。容器（龟裂壶、仪式壶、香水瓶）仅添加到库存中。当ID为-1或数量为0时，将被忽略。"
+    },
+    {
+      "Field": "item_03",
+      "Name": "快速物品：第3插槽",
+      "Description": "在开始时提供的物品（EquipParamGoods ID），数量取自快速物品：槽位 3 数量，并放置在快速物品槽位 3 中。容器（龟裂壶、仪式壶、香水瓶）仅添加到库存中。当ID为-1或数量为0时，将被忽略。"
+    },
+    {
+      "Field": "item_04",
+      "Name": "快捷道具：栏位 4",
+      "Description": "在开始时提供的物品（EquipParamGoods ID），数量取自快速物品：槽位 4 数量，并放置在快速物品槽位 4 中。容器（龟裂壶、仪式壶、香水瓶）仅添加到库存中。当ID为-1或数量为0时，将被忽略。"
+    },
+    {
+      "Field": "item_05",
+      "Name": "快速物品：第5个插槽",
+      "Description": "在开始时提供的物品（EquipParamGoods ID），数量取自快速物品：槽位 5 数量，并放置在快速物品槽位 5 中。容器（龟裂壶、仪式壶、香水瓶）仅添加到库存中。当ID为-1或数量为0时，将被忽略。"
+    },
+    {
+      "Field": "item_06",
+      "Name": "快捷道具：栏位 6",
+      "Description": "在开始时提供的物品（EquipParamGoods ID），数量取自快速物品：槽位 6 数量，并放置在快速物品槽位 6 中。容器（龟裂壶、仪式壶、香水瓶）仅添加到库存中。当ID为-1或数量为0时，将被忽略。"
+    },
+    {
+      "Field": "item_07",
+      "Name": "快速物品：第7插槽",
+      "Description": "在开始时提供的物品（EquipParamGoods ID），数量取自快速物品：槽位 7 数量，并放置在快速物品槽位 7 中。容器（龟裂壶、仪式壶、香水瓶）仅添加到库存中。当ID为-1或数量为0时，将被忽略。"
+    },
+    {
+      "Field": "item_08",
+      "Name": "快捷道具：栏位 8",
+      "Description": "在开始时提供的物品（EquipParamGoods ID），数量取自快速物品：槽位 8 数量，并放置在快速物品槽位 8 中。容器（龟裂壶、仪式壶、香水瓶）仅添加到库存中。当ID为-1或数量为0时，将被忽略。"
+    },
+    {
+      "Field": "item_09",
+      "Name": "快速物品：第9个插槽",
+      "Description": "在开始时提供的物品（EquipParamGoods ID），数量取自快速物品：槽位 9 数量，并放置在快速物品槽位 9 中。容器（龟裂壶、仪式壶、香水瓶）仅添加到库存中。当ID为-1或数量为0时，将被忽略。"
+    },
+    {
+      "Field": "item_10",
+      "Name": "快捷道具：栏位 10",
+      "Description": "在开始时提供的物品（EquipParamGoods ID），数量取自快速物品：槽位 10 数量，并放置在快速物品槽位 10 中。容器（龟裂壶、仪式壶、香水瓶）仅添加到库存中。当ID为-1或数量为0时，将被忽略。"
+    },
+    {
+      "Field": "npcPlayerFaceGenId",
+      "Name": "面部预设",
+      "Description": "将“FaceParam”行应用于角色的面部。0或-1保留当前面部：类行使用-1，因此角色创建时设定的面部保持不变。面部预设行（3100+）指向它们自己的“FaceParam”行。"
+    },
+    {
+      "Field": "npcPlayerThinkId",
+      "Name": "NPC玩家 - 思考ID",
+      "Description": "游戏中似乎未使用。原版：0。"
+    },
+    {
+      "Field": "baseHp",
+      "Name": "基础HP",
+      "Description": "游戏中似乎未使用：生命值是根据活力计算的。原版：0。"
+    },
+    {
+      "Field": "baseMp",
+      "Name": "基础FP",
+      "Description": "游戏中似乎未使用：FP由Mind计算。原版：0。"
+    },
+    {
+      "Field": "baseSp",
+      "Name": "基础精力",
+      "Description": "游戏中似乎未使用：精力是根据精力计算的。原版：0。"
+    },
+    {
+      "Field": "arrowNum",
+      "Name": "装备弹药：箭矢主数量",
+      "Description": "为“主要箭矢”给予的箭矢数量。0 不给予。"
+    },
+    {
+      "Field": "boltNum",
+      "Name": "装备弹药：弩箭主数量",
+      "Description": "为Bolt Primary提供的拉杆数量。0表示没有。"
+    },
+    {
+      "Field": "subArrowNum",
+      "Name": "装备弹药：箭矢副数量",
+      "Description": "为“Arrow Secondary”提供的箭数量。0表示没有。"
+    },
+    {
+      "Field": "subBoltNum",
+      "Name": "装备弹药：弩箭副数量",
+      "Description": "为Bolt Secondary提供的拉杆数量。0表示没有。"
+    },
+    {
+      "Field": "pad4",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "soulLv",
+      "Name": "等级",
+      "Description": "起始等级。它未根据属性进行验证，因此请保持其与属性一致。"
+    },
+    {
+      "Field": "baseVit",
+      "Name": "生命力",
+      "Description": "初始活力。"
+    },
+    {
+      "Field": "baseWil",
+      "Name": "注意",
+      "Description": "初始集中力。"
+    },
+    {
+      "Field": "baseEnd",
+      "Name": "精力",
+      "Description": "起始精力。"
+    },
+    {
+      "Field": "baseStr",
+      "Name": "力气",
+      "Description": "起始强度。"
+    },
+    {
+      "Field": "baseDex",
+      "Name": "灵巧",
+      "Description": "开始敏捷。"
+    },
+    {
+      "Field": "baseMag",
+      "Name": "智力",
+      "Description": "初始智力。"
+    },
+    {
+      "Field": "baseFai",
+      "Name": "信仰",
+      "Description": "开始信仰。"
+    },
+    {
+      "Field": "baseLuc",
+      "Name": "感应",
+      "Description": "开始施放法术。"
+    },
+    {
+      "Field": "baseHeroPoint",
+      "Name": "人性",
+      "Description": "来自早期游戏的遗留物。已保存其属性，但在《艾尔登法环》中未发现任何效果。原版：2或0。"
+    },
+    {
+      "Field": "baseDurability",
+      "Name": "体力",
+      "Description": "早期游戏的遗留内容。与属性一起存储，但未发现在《艾尔登法环》中有任何效果。原版：大多为 50 或 0。"
+    },
+    {
+      "Field": "itemNum_01",
+      "Name": "快速物品：第1插槽数量",
+      "Description": "“快速物品”有多少个可以分配给第1个槽位。0表示没有分配。"
+    },
+    {
+      "Field": "itemNum_02",
+      "Name": "快速物品：第2插槽数量",
+      "Description": "给予“快捷道具：栏位 2”的数量。0 不给予。"
+    },
+    {
+      "Field": "itemNum_03",
+      "Name": "快速物品：第3插槽，数量1个",
+      "Description": "将快速物品分配到第3插槽的数量。0表示不分配任何。"
+    },
+    {
+      "Field": "itemNum_04",
+      "Name": "快速物品：第4个插槽",
+      "Description": "给予“快捷道具：栏位 4”的数量。0 不给予。"
+    },
+    {
+      "Field": "itemNum_05",
+      "Name": "快速物品：第5个插槽",
+      "Description": "“快速物品”有多少个可以放置在第5个槽位中。0表示没有。"
+    },
+    {
+      "Field": "itemNum_06",
+      "Name": "快速物品：第6个插槽",
+      "Description": "给予“快捷道具：栏位 6”的数量。0 不给予。"
+    },
+    {
+      "Field": "itemNum_07",
+      "Name": "快速物品：第7插槽数量",
+      "Description": "快速物品有多少：第7个槽位分配。0表示不分配。"
+    },
+    {
+      "Field": "itemNum_08",
+      "Name": "快速物品：第8插槽，数量",
+      "Description": "给予“快捷道具：栏位 8”的数量。0 不给予。"
+    },
+    {
+      "Field": "itemNum_09",
+      "Name": "快速物品：第9个插槽",
+      "Description": "快速物品有多少：放在第9个槽位。0表示没有。"
+    },
+    {
+      "Field": "itemNum_10",
+      "Name": "快速物品：第10个插槽",
+      "Description": "给予“快捷道具：栏位 10”的数量。0 不给予。"
+    },
+    {
+      "Field": "pad5",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "gestureId0",
+      "Name": "装备手势：插槽1",
+      "Description": "手势放置在手势槽1中（手势参数ID）。没有手势参数行的ID，例如-1，会使该槽空置。"
+    },
+    {
+      "Field": "gestureId1",
+      "Name": "已装备肢体动作：栏位 2",
+      "Description": "手势放置在手势槽2中（手势参数ID）。没有手势参数行的ID，例如-1，会使该槽空置。"
+    },
+    {
+      "Field": "gestureId2",
+      "Name": "装备手势：第3插槽",
+      "Description": "手势放置在手势槽位3中（手势参数ID）。没有手势参数行的ID，例如-1，会使该槽位保持空位。"
+    },
+    {
+      "Field": "gestureId3",
+      "Name": "已装备肢体动作：栏位 4",
+      "Description": "手势放置在手势槽4中（手势参数ID）。一个没有手势参数行的ID，例如-1，会使该槽空置。"
+    },
+    {
+      "Field": "gestureId4",
+      "Name": "装备手势：5号插槽",
+      "Description": "手势放置在手势槽5中（手势参数ID）。一个没有手势参数行的ID，例如-1，会使该槽为空。"
+    },
+    {
+      "Field": "gestureId5",
+      "Name": "已装备肢体动作：栏位 6",
+      "Description": "手势放置在手势槽6中（手势参数ID）。一个没有手势参数行的ID，例如-1，会使该槽为空。"
+    },
+    {
+      "Field": "gestureId6",
+      "Name": "装备手势：7号插槽",
+      "Description": "手势放置在手势槽7中（手势参数ID）。没有手势参数行的ID，例如-1，会使该槽空置。"
+    },
+    {
+      "Field": "npcPlayerType",
+      "Name": "NPC玩家 - 类型",
+      "Description": "设置 NPC 玩家生成时的角色类型：0 为默认，1–3 选择其他类型。原版：始终为 0。"
+    },
+    {
+      "Field": "npcPlayerDrawType",
+      "Name": "NPC玩家 - 绘制类型",
+      "Description": "从这一行生成的角色的绘制类型，替代其原本会获得的类型。原版：始终为0。"
+    },
+    {
+      "Field": "npcPlayerSex",
+      "Name": "体型",
+      "Description": "体型：1 = 体型A，0 = 体型B。决定适用哪些护甲模型和面部面具。原版中：类别为1；体型B的面部预设和大约490个NPC玩家行为0。"
+    },
+    {
+      "Field": "vowType",
+      "Name": "誓约",
+      "Description": "该角色起始时处于誓约状态（0：无）。艾尔登法环没有誓约状态；原版始终为0。"
+    },
+    {
+      "Field": "isSyncTarget",
+      "Name": "是否为同步目标",
+      "Description": "将角色标记为网络发送/接收目标（适用于复制的NPC玩家）。设置在61个原版行上，例如20001。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "pad6",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "wepParamType_Right1",
+      "Name": "武器参数类型 - 右手主武器",
+      "Description": "哪个参数指的是右主要武器ID：0 = EquipParamWeapon，1 = EquipParamCustomWeapon（一种预设武器及其升级版本，由NPC玩家使用）。"
+    },
+    {
+      "Field": "wepParamType_Right2",
+      "Name": "武器参数类型 - 右手副武器",
+      "Description": "右副武器ID指的是哪个参数：0 = EquipParamWeapon，1 = EquipParamCustomWeapon（一种预设武器，具有升级功能，由NPC玩家使用）。"
+    },
+    {
+      "Field": "wepParamType_Right3",
+      "Name": "武器参数类型 - 右手第三武器",
+      "Description": "右三级武器ID指的是哪个参数：0 = EquipParamWeapon，1 = EquipParamCustomWeapon（一种预设武器，具有升级功能，由NPC玩家使用）。"
+    },
+    {
+      "Field": "wepParamType_Left1",
+      "Name": "武器参数类型 - 左手主武器",
+      "Description": "“左手主武器”的武器 ID 所引用的参数：0 = EquipParamWeapon，1 = EquipParamCustomWeapon（预设了强化等级和战灰的武器，供 NPC 玩家使用）。"
+    },
+    {
+      "Field": "wepParamType_Left2",
+      "Name": "武器参数类型 - 左手副武器",
+      "Description": "左侧辅助武器ID指的是哪个参数：0 = EquipParamWeapon，1 = EquipParamCustomWeapon（一种预设武器，具有升级功能，由NPC玩家使用）。"
+    },
+    {
+      "Field": "wepParamType_Left3",
+      "Name": "武器参数类型 - 左手第三武器",
+      "Description": "左侧第三级武器ID指的是哪个参数：0 = EquipParamWeapon，1 = EquipParamCustomWeapon（一种预设武器，其升级和《灰烬之战》相关，由NPC玩家使用）。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "equip_Subwep_Right3",
+      "Name": "装备武器：右手第三武器",
+      "Description": "给予并装备在右手栏位 3 的武器。为 EquipParamWeapon ID；当“武器参数类型 - 右手第三武器”为 1 时，则为 EquipParamCustomWeapon ID。-1 装备空手。"
+    },
+    {
+      "Field": "equip_Subwep_Left3",
+      "Name": "装备武器：左手第三武器",
+      "Description": "武器被放置在左手第三插槽中。当武器参数类型为“左手第三级”时，为EquipParamWeapon ID，或者为EquipParamCustomWeapon ID。-1参数适用于无武器状态。"
+    },
+    {
+      "Field": "pad3",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "secondaryItem_01",
+      "Name": "包袋物品：第1个插槽",
+      "Description": "开局给予的道具（EquipParamGoods ID），数量取自“随身包道具：栏位 1 数量”，并放入随身包栏位 1。容器（龟裂壶、仪式壶、调香瓶）只会加入物品栏。ID 为 -1 或数量为 0 时忽略。"
+    },
+    {
+      "Field": "secondaryItem_02",
+      "Name": "包袋物品：第2插槽",
+      "Description": "在开始时提供的物品（EquipParamGoods ID），数量取自随身包槽位 2 的数量，并放入随身包槽位 2。容器（龟裂壶、仪式壶、香水瓶）只会加入库存。ID 为 -1 或数量为 0 时忽略。"
+    },
+    {
+      "Field": "secondaryItem_03",
+      "Name": "包袋物品：第3个插槽",
+      "Description": "开局给予的道具（EquipParamGoods ID），数量取自“随身包道具：栏位 3 数量”，并放入随身包栏位 3。容器（龟裂壶、仪式壶、调香瓶）只会加入物品栏。ID 为 -1 或数量为 0 时忽略。"
+    },
+    {
+      "Field": "secondaryItem_04",
+      "Name": "包袋物品：第4个插槽",
+      "Description": "在开始时提供的物品（EquipParamGoods ID），数量来自随身包物品：第4个槽位，并放置在随身包第4个槽位。容器（龟裂壶、仪式壶、香水瓶）仅添加到库存中。当ID为-1或数量为0时，将被忽略。"
+    },
+    {
+      "Field": "secondaryItem_05",
+      "Name": "包袋物品：第5个插槽",
+      "Description": "开局给予的道具（EquipParamGoods ID），数量取自“随身包道具：栏位 5 数量”，并放入随身包栏位 5。容器（龟裂壶、仪式壶、调香瓶）只会加入物品栏。ID 为 -1 或数量为 0 时忽略。"
+    },
+    {
+      "Field": "secondaryItem_06",
+      "Name": "包袋物品：第6个插槽",
+      "Description": "在开始时提供的物品（EquipParamGoods ID），数量来自随身包物品：第6个槽位，并放置在随身包第6个槽位。容器（龟裂壶、仪式壶、香水瓶）仅添加到库存中。当ID为-1或数量为0时，将被忽略。"
+    },
+    {
+      "Field": "secondaryItemNum_01",
+      "Name": "包袋物品：第1个插槽数量",
+      "Description": "给予“随身包道具：栏位 1”的数量。0 不给予。"
+    },
+    {
+      "Field": "secondaryItemNum_02",
+      "Name": "包袋物品：第2个插槽",
+      "Description": "有多少个随身包物品可以放入第2个插槽。0表示没有放入。"
+    },
+    {
+      "Field": "secondaryItemNum_03",
+      "Name": "包袋物品：第3个插槽",
+      "Description": "给予“随身包道具：栏位 3”的数量。0 不给予。"
+    },
+    {
+      "Field": "secondaryItemNum_04",
+      "Name": "包袋物品：第4个插槽",
+      "Description": "有多少个随身包物品：放在第4个槽位。0表示没有。"
+    },
+    {
+      "Field": "secondaryItemNum_05",
+      "Name": "包袋物品：第5个插槽",
+      "Description": "给予“随身包道具：栏位 5”的数量。0 不给予。"
+    },
+    {
+      "Field": "secondaryItemNum_06",
+      "Name": "包袋物品：第6个插槽",
+      "Description": "有多少个随身包物品：放在第6个槽位。0表示没有。"
+    },
+    {
+      "Field": "HpEstMax",
+      "Name": "深红 圣杯瓶 分配",
+      "Description": "分配给红露滴圣杯瓶的使用次数。-1 保持当前分配。原版职业：3。"
+    },
+    {
+      "Field": "MpEstMax",
+      "Name": "天蓝 圣杯瓶 分配",
+      "Description": "分配给蔚蓝泪之圣杯瓶的圣杯瓶充能。-1保持当前分配。原版等级：1。"
+    },
+    {
+      "Field": "pad7",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "voiceType",
+      "Name": "语音类型",
+      "Description": "角色使用的语音。NPC 玩家有自己的数值（例如 101 对应白面具梵雷）；职业行使用 0。"
+    },
+    {
+      "Field": "reserve",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

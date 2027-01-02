@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "UnequipCrossbowBolt_HandType"
+    },
+    {
+      "Language": "Chinese",
+      "Text": ""
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "-1: Both Hands"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "-1:双手"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "0: Left Hand"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "0:左手"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "1: Right Hand"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "1:右手"
         }
       ]
     }

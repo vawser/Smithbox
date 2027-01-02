@@ -1,0 +1,320 @@
+{
+  "Entries": [
+    {
+      "Key": "VIEWPORT_GridConfig_Header",
+      "Text": "网格配置"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Primary_Grid_Header",
+      "Text": "主网格"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Primary_Grid_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Secondary_Grid_Header",
+      "Text": "次网格"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Secondary_Grid_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Tertiary_Grid_Header",
+      "Text": "三级网格"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Tertiary_Grid_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Toggle_Grid_Visibility",
+      "Text": "切换网格可见性"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Toggle_Grid_Visibility_TT",
+      "Text": "显示或隐藏所选网格。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Grid_Position_Header",
+      "Text": "网格位置"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Grid_Position_Header_TT",
+      "Text": "网格的位置。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Position_X",
+      "Text": "X"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Position_X_TT",
+      "Text": "网格在X轴上的位置。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Position_Y",
+      "Text": "Y"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Position_Y_TT",
+      "Text": "网格在Y轴上的位置。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Position_Z",
+      "Text": "Z"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Position_Z_TT",
+      "Text": "网格在Z轴上的位置。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Grid_Rotation_Header",
+      "Text": "网格旋转"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Grid_Rotation_Header_TT",
+      "Text": "网格的旋转。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Rotation_X",
+      "Text": "X"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Rotation_X_TT",
+      "Text": "网格在X轴上的旋转。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Rotation_Y",
+      "Text": "Y"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Rotation_Y_TT",
+      "Text": "网格绕 Y 轴的旋转。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Rotation_Z",
+      "Text": "Z"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Rotation_Z_TT",
+      "Text": "网格在Z轴上的旋转。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Grids_Header",
+      "Text": "网格"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Grids_Header_TT",
+      "Text": "此编辑器的网格。勾选网格以显示，单击其名称可在下方编辑。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Selector_Visible_TT",
+      "Text": "在视口中显示此网格。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Selector_Grid_TT",
+      "Text": "编辑这个网格。在拖动小工具时按住Ctrl键，可以使其精确对准正在编辑的网格。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Selector_Moving_TT",
+      "Text": "这个小装置正在移动这个网格。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Selector_Snap_TT",
+      "Text": "拖动 Gizmo 时按住 Ctrl 可吸附到此网格。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Width_Label",
+      "Text": "宽度：{0}"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Follow_Camera",
+      "Text": "跟随相机"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Follow_Camera_TT",
+      "Text": "保持此网格的绘制部分在相机下方居中，这样无论你移动多远，它都不会耗尽。然后，网格大小决定了它从相机开始能延伸多远。\n\n线条和轴线保持网格位置所确定的位置，并且对齐功能保持不变。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Placement_Header",
+      "Text": "网格放置"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Placement_Header_TT",
+      "Text": "在视口中移动和旋转网格。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Move_Grid",
+      "Text": "移动网格"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Stop_Move_Grid",
+      "Text": "停止移动网格"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Move_Grid_TT",
+      "Text": "切换网格移动模式。启用时，视口 Gizmo 会放在此网格的中心，并移动或旋转网格而非所选对象。\n\n使用 Gizmo 的平移和旋转模式在移动与旋转之间切换。网格移动无法撤销。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Move_Grid_To_Selection",
+      "Text": "将网格移动到选择区域"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Move_Grid_To_Selection_TT",
+      "Text": "将此网格的中心移动到选择位置。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Align_Grid_To_Selection",
+      "Text": "将网格对齐到选择区域"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Align_Grid_To_Selection_TT",
+      "Text": "旋转此网格以匹配所选对象的旋转。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Reset_Grid_Position",
+      "Text": "重置位置"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Reset_Grid_Position_TT",
+      "Text": "将这个网格移动到世界原点。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Reset_Grid_Rotation",
+      "Text": "重置旋转"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Action_Reset_Grid_Rotation_TT",
+      "Text": "清除此网格的旋转。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Move_Grid_Hidden_Warning",
+      "Text": "这个网格是隐藏的，所以小工具正在移动选择范围。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Color_Header",
+      "Text": "网格颜色"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Color_Header_TT",
+      "Text": "网格的颜色。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Color_Input_TT",
+      "Text": "网格的颜色。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Square_Size_Header",
+      "Text": "网格方格大小"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Square_Size_Header_TT",
+      "Text": "网格方格的大小。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Square_Size_Input_TT",
+      "Text": "一个网格方块的大小。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Size",
+      "Text": "网格大小"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Size_TT",
+      "Text": "网格的大小。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Size_Input_TT",
+      "Text": "网格中心每侧上的网格方块数量。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Shared_Header",
+      "Text": "所有网格"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Shared_Header_TT",
+      "Text": "每个编辑器中所有网格共享的设置。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Major_Line_Interval",
+      "Text": "主要线间隔"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Major_Line_Interval_TT",
+      "Text": "主要线条之间网格方格的数量。主要线条绘制得更亮，并且比其他线条更远处仍然可见。\n\n将设置为0或1以禁用主要线条。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Display_Axis_Lines",
+      "Text": "显示轴线"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Display_Axis_Lines_TT",
+      "Text": "通过其中心用红色绘制网格的X轴，用蓝色绘制Z轴，这样在旋转后其方向仍然可见。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Opacity",
+      "Text": "不透明度"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Opacity_TT",
+      "Text": "网格线的不透明度。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Hidden_Opacity",
+      "Text": "隐藏时不透明度"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Hidden_Opacity_TT",
+      "Text": "显示隐藏在几何图形后面的网格部分，其不透明度为网格的此比例。\n\n设置为0即可正常隐藏它们。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Line_Width",
+      "Text": "线条宽度"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Line_Width_TT",
+      "Text": "调整网格线的宽度。当值为1时，线宽为1像素；主要线为1.5，轴线为2。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Fade_Distance",
+      "Text": "淡出距离"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Fade_Distance_TT",
+      "Text": "摄像机距离网格完全消失的距离。渐隐从这个距离的一半开始。\n\n设置为0以禁用渐隐效果。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_Actions_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_View_Primary_Grid_Action",
+      "Text": "查看主网格"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_View_Primary_Grid_Action_TT",
+      "Text": "显示主网格的配置。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_View_Secondary_Grid_Action",
+      "Text": "显示辅助网格"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_View_Secondary_Grid_Action_TT",
+      "Text": "显示次级网格的配置。"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_View_Tertiary_Grid_Action",
+      "Text": "查看三级网格"
+    },
+    {
+      "Key": "VIEWPORT_GridConfig_View_Tertiary_Grid_Action_TT",
+      "Text": "显示三级网格的配置。"
+    }
+  ]
+}

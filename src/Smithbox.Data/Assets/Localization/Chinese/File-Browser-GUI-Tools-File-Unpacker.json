@@ -1,0 +1,224 @@
+{
+  "Entries": [
+    {
+      "Key": "FILE_FileUnpacker_Hint",
+      "Text": "从数据档案中解压所有游戏文件。"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Unpack_Dir_Header",
+      "Text": "解包目录"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Unpack_Dir_Header_TT",
+      "Text": "游戏文件要解包到的文件夹。"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Unpack_Hint",
+      "Text": "设置解压文件夹..."
+    },
+    {
+      "Key": "FILE_FileUnpacker_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Actions_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "FILE_FileUnpacker_Set_Unpack_Dir",
+      "Text": "设置解包目录"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Set_Unpack_Dir_TT",
+      "Text": "设置游戏文件解压到的文件夹。"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Unpack",
+      "Text": "解包游戏文件"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Unpack_TT",
+      "Text": "开始解包。"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Delete",
+      "Text": "删除已解包的游戏文件"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Delete_TT",
+      "Text": "删除解包器在解包文件夹中创建的文件。原本已存在的文件绝不会改动。"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Selective_Unpack_Header",
+      "Text": "选择性解包"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Selective_Unpack_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "FILE_FileUnpacker_Selective_Select_All",
+      "Text": "全选"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Selective_Select_All_TT",
+      "Text": "每文件夹检查一次以进行选择性解压。"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Selective_Select_None",
+      "Text": "全不选"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Selective_Select_None_TT",
+      "Text": "取消选中每个文件夹以进行选择性解包。"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Selective_Toggle_All",
+      "Text": "全部切换"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Selective_Toggle_All_TT",
+      "Text": "切换所有选择性解包复选框。"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Unpacking_Status",
+      "Text": "正在解包... {0} / {1} 个文件"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Cancel_Unpack",
+      "Text": "取消"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Cancel_Unpack_TT",
+      "Text": "取消解包。"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Deleting_Status",
+      "Text": "正在删除... {0} / {1} 个文件"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Cancel_Delete",
+      "Text": "取消"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Cancel_Delete_TT",
+      "Text": "取消删除。"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Failed_Unpack_Header",
+      "Text": "解包失败"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Failed_Unpack_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "FILE_FileUnpacker_Select_Unpack_Dir",
+      "Text": "选择解包目录"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Unpack_Dir_Not_Set",
+      "Text": "解压文件夹未设置。"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Game_Data_Already_Unpacked",
+      "Text": "游戏文件已在解包中。"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Game_Files_Being_Deleted",
+      "Text": "游戏文件已在删除中。"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Failed_Folder_Delete",
+      "Text": "无法删除文件夹：{0}"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Failed_File_Write",
+      "Text": "无法写入文件：{0}"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Failed_Unpack_Entry",
+      "Text": "无法添加此条目。"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Unpack_Cancelled",
+      "Text": "解包已取消。"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Delete_Cancelled",
+      "Text": "删除已取消。"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Failed_Deserialize_File_Dict",
+      "Text": "读取文件字典失败：{0}"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Failed_Read_File_Dict",
+      "Text": "读取文件字典失败：{0}"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Root_Files",
+      "Text": "/ （数据根目录下的文件）"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Delete_Confirm",
+      "Text": "删除解包器在以下位置创建的 {0} 个文件：\n{1}\n\n只有解包清单中列出的文件会被删除。文件夹只有在为空时才会被移除。\n\n此操作无法撤销。继续吗？"
+    },
+    {
+      "Key": "FILE_FileUnpacker_No_Manifest",
+      "Text": "在 {0} 中未找到解包清单。未删除任何内容：只能删除解包器创建的文件（记录在其清单中）。"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Manifest_Read_Failed",
+      "Text": "无法读取解包清单：{0}"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Manifest_Write_Failed",
+      "Text": "写入解包清单失败：{0}"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Invalid_Path",
+      "Text": "路径解算在解包文件夹之外。"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Invalid_Path_Delete",
+      "Text": "已跳过解包文件夹之外的清单条目：{0}"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Failed_File_Delete",
+      "Text": "删除文件失败：{0}"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Unpack_Failed",
+      "Text": "解压到{0}因错误停止。"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Delete_Failed",
+      "Text": "从{0}中删除因错误而停止。"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Unpack_Summary",
+      "Text": "解包完成，用时 {4}：写入 {0} 个，{1} 个已存在（跳过），{2} 个失败。文件夹：{3}"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Unpack_Summary_Cancelled",
+      "Text": "在{4}之后取消解包：已写入{0}，已存在{1}（跳过），{2}失败。文件夹：{3}"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Threads",
+      "Text": "并行文件"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Threads_TT",
+      "Text": "同时要解压多少文件？在SSD上越高越快；在硬盘上，通常2到4个最好。"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Delete_Summary",
+      "Text": "删除完成：已删除 {0} 个文件，移除 {1} 个空文件夹，{2} 个失败。文件夹：{3}"
+    },
+    {
+      "Key": "FILE_FileUnpacker_Delete_Summary_Cancelled",
+      "Text": "已删除的取消操作：{0} 个文件被删除，{1} 个空文件夹被移除，{2} 个失败。文件夹：{3}"
+    }
+  ]
+}

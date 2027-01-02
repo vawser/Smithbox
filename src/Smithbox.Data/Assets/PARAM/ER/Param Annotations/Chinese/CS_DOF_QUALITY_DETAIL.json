@@ -1,0 +1,28 @@
+{
+  "Param": "CS_DOF_QUALITY_DETAIL",
+  "Type": "CS_DOF_QUALITY_DETAIL",
+  "Name": "CS_DOF_QUALITY_DETAIL",
+  "Description": "“景深”选项各等级的景深设置。从系统参数加载，而非 regulation.bin。文件顺序中的前 5 行依次为关闭、低、中、高和最高等级；行 ID 会被忽略，后续行不会被读取。如果数据版本不是 1，则整个参数都会被忽略。",
+  "Fields": [
+    {
+      "Field": "enabled",
+      "Name": "景深启用。",
+      "Description": "此关卡开启深度景深效果。原版：仅在关闭行上关闭。"
+    },
+    {
+      "Field": "dmy",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "forceHiResoBlur",
+      "Name": "强制高分辨率模糊",
+      "Description": "覆盖场景的高分辨率模糊设置：-1强制关闭，0保持场景设置，1强制开启。原版：-1最高为中等，0为高，1为最高。"
+    },
+    {
+      "Field": "maxBlurLevel",
+      "Name": "最大模糊等级",
+      "Description": "将模糊质量等级设置为：2为最高质量，1低一个等级，0最低。由场景设定的较低等级保持不变。原版：0关闭和最低等级，1中等，2最高等级和最大质量。"
+    }
+  ]
+}

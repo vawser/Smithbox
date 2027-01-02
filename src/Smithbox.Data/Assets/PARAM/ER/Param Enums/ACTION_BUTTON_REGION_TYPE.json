@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ACTION_BUTTON_REGION_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "动作按钮区域类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Cylinder"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "圆柱体"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Prism"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "棱柱"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Capsule"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "胶囊"
         }
       ]
     }

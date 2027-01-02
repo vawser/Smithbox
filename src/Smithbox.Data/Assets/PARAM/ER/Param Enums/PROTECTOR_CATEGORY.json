@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "PROTECTOR_CATEGORY"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "防具类别"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Head"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "头部"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Body"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "身体"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Arms"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "手臂"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Legs"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "腿部"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Hair"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "头发"
         }
       ]
     }

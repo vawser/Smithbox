@@ -14,6 +14,11 @@
           "Key": "PARAM_Language_Japanese",
           "Name": "Japanese",
           "Folder": "Japanese"
+        },
+        {
+          "Key": "PARAM_Language_SimplifiedChinese",
+          "Name": "Chinese",
+          "Folder": "Chinese"
         }
     ]
 }

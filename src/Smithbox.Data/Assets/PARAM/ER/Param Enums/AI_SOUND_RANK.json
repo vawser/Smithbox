@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "AI_SOUND_RANK"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "AI声音等级"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Normal Sound"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "普通声音"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Important Sound"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "重要声音"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Threat Sound"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "威胁声音"
         }
       ]
     },
@@ -40,12 +56,20 @@
         {
           "Language": "English",
           "Text": "Auditory Hallucination (Not Heard)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "听觉幻觉（未听到）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "No AI listens for this rank."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "没有AI会监听这个等级。"
         }
       ]
     },
@@ -55,6 +79,10 @@
         {
           "Language": "English",
           "Text": "Soul Coin"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "灵魂钱币"
         }
       ]
     },
@@ -64,6 +92,10 @@
         {
           "Language": "English",
           "Text": "Soul Coin (Immortality)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "灵魂钱币（不死）"
         }
       ]
     },
@@ -73,6 +105,10 @@
         {
           "Language": "English",
           "Text": "Soul Coin (Beast Type)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "灵魂钱币（兽型）"
         }
       ]
     },
@@ -82,12 +118,20 @@
         {
           "Language": "English",
           "Text": "Sound Behavior ID"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "声音行为ID"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Only heard by characters whose NpcThinkParam Sound Behavior IDs include this sound behaviour ID."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "只有那些NpcThinkParam声音行为ID包含此声音行为的角色才能听到。"
         }
       ]
     },
@@ -97,6 +141,10 @@
         {
           "Language": "English",
           "Text": "Unknown"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知"
         }
       ]
     },
@@ -106,6 +154,10 @@
         {
           "Language": "English",
           "Text": "Unknown"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知"
         }
       ]
     }

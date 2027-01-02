@@ -1,0 +1,504 @@
+{
+  "Entries": [
+    {
+      "Key": "GPARAM_Transfer_Kind_Gparam",
+      "Text": "GPARAM"
+    },
+    {
+      "Key": "GPARAM_Transfer_Kind_Group",
+      "Text": "组"
+    },
+    {
+      "Key": "GPARAM_Transfer_Kind_Field",
+      "Text": "字段"
+    },
+    {
+      "Key": "GPARAM_Transfer_Kind_Values",
+      "Text": "值"
+    },
+    {
+      "Key": "GPARAM_Transfer_Parse_Empty",
+      "Text": "没有数据可供读取。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Parse_Not_Json",
+      "Text": "数据不是有效的 JSON。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Parse_Unknown",
+      "Text": "这些数据不是GPARAM、组、字段或值导出。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Parse_Invalid",
+      "Text": "数据无法读取：{0}"
+    },
+    {
+      "Key": "GPARAM_Transfer_Parse_Newer_Version",
+      "Text": "这些数据是由较新版本的Smithbox生成的（格式版本{0}；此版本可读取到{1}）。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Parse_No_Items",
+      "Text": "数据中没有可应用的内容。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Parse_Item_Invalid",
+      "Text": "数据中包含无法读取的 {0}。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Need_File",
+      "Text": "首先选择一个GPARAM文件。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Need_Group",
+      "Text": "先选择一个组。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Need_Field",
+      "Text": "请先选择一个字段。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Need_Values",
+      "Text": "先选择一个或多个值。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Warning_Other_Game",
+      "Text": "数据来自{0}，但该项目是{1}。请在游戏中检查结果。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Describe_Gparam",
+      "Text": "替换了 {0} 的内容。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Describe_Keyed",
+      "Text": "已将 {0} 数据应用到 {3}：替换 {1} 项，新增 {2} 项。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Describe_Values_Replace",
+      "Text": "在{1}中替换了{0}值。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Describe_Values_Append",
+      "Text": "在{1}的末尾添加了{0}个值。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Describe_Values_Insert",
+      "Text": "将 {0} 个值插入到 {1} 中，位于 ID {2} 之后。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Field_Need_Group",
+      "Text": "数据是一个字段。请选择要放入其中的组。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Values_Need_Field",
+      "Text": "这些数据是数值。选择字段将它们放入。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Values_Wrong_Type",
+      "Text": "值为{0}，但{1}包含{2}个值。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Values_Count_Mismatch",
+      "Text": "数据包含 {0} 个值，但已选择 {1} 个。请选择与数据相同数量的值来替换它们。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Duplicate_Keys",
+      "Text": "数据中多次出现相同的 {0} 键。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Nothing_Missing",
+      "Text": "数据中的每个{0}都已在{1}中，无需添加。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Describe_Add_Missing",
+      "Text": "将 {0} 数据应用于 {3}：{1} 已添加，{2} 因已存在而跳过。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Replace_Selected_One",
+      "Text": "替换所选需要一个 {0}，但数据包含 {1}。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Replace_Selected_Key_Used",
+      "Text": "{0} 已存在键为 {2} 的 {1}。请改用“匹配键”替换该条目。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Describe_Replace_Selected",
+      "Text": "在{2}中将{0}替换为{1}。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Values_Duplicate_Ids",
+      "Text": "该数据在一天中的同一时间持有相同的ID值多次，因此无法通过ID进行匹配。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Describe_Values_By_Id",
+      "Text": "将值应用于{2}，通过ID：{0}个ID被替换，{1}个被添加（每个都包含其所有关键帧）。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Mode_File_ReplaceAll",
+      "Text": "全部替换"
+    },
+    {
+      "Key": "GPARAM_Transfer_Mode_File_Merge",
+      "Text": "合并组"
+    },
+    {
+      "Key": "GPARAM_Transfer_Mode_Keyed_MatchKey",
+      "Text": "匹配密钥"
+    },
+    {
+      "Key": "GPARAM_Transfer_Mode_Keyed_AddMissing",
+      "Text": "仅添加缺失项"
+    },
+    {
+      "Key": "GPARAM_Transfer_Mode_Keyed_ReplaceSelected",
+      "Text": "替换所选项"
+    },
+    {
+      "Key": "GPARAM_Transfer_Mode_Values_InsertAfter",
+      "Text": "在选中内容之后插入"
+    },
+    {
+      "Key": "GPARAM_Transfer_Mode_Values_ReplaceSelection",
+      "Text": "替换选择项"
+    },
+    {
+      "Key": "GPARAM_Transfer_Mode_Values_ReplaceById",
+      "Text": "匹配ID"
+    },
+    {
+      "Key": "GPARAM_Transfer_Mode_File_ReplaceAll_TT",
+      "Text": "用粘贴的 GPARAM 替换所选文件中的每个组。操作前会询问。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Mode_File_Merge_TT",
+      "Text": "替换过去粘贴的GPARAM中包含的组，添加文件缺失的组，保留其余的组。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Mode_Keyed_MatchKey_TT",
+      "Text": "用相同的键替换该条目，如果没有，则添加它。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Mode_Keyed_AddMissing_TT",
+      "Text": "仅添加键缺失的条目。现有条目保持不变。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Mode_Keyed_ReplaceSelected_TT",
+      "Text": "在原位置用粘贴的条目替换所选条目，即使两者的键不同。仅接受一个条目。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Mode_Values_InsertAfter_TT",
+      "Text": "在最后一个选中值之后插入值，如果没有选中值，则插入到末尾。如果某个ID在一天中的某个时间已有值，则该值会被重新编号；同一ID在另一时间会被添加为关键帧。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Mode_Values_ReplaceSelection_TT",
+      "Text": "按顺序替换所选值。选择与已复制数量相同的值。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Mode_Values_ReplaceById_TT",
+      "Text": "将所有ID的值（其时间段的关键帧）替换为粘贴的值，或者如果字段没有该ID，则按ID顺序插入它们。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Copied",
+      "Text": "已将 {0} 复制到剪贴板（{1} 项）。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Clipboard_Not_Payload",
+      "Text": "剪贴板中未保存GPARAM数据：{0}"
+    },
+    {
+      "Key": "GPARAM_Transfer_Copy_Action_Gparam",
+      "Text": "复制GPARAM"
+    },
+    {
+      "Key": "GPARAM_Transfer_Copy_Action_Group",
+      "Text": "复制组"
+    },
+    {
+      "Key": "GPARAM_Transfer_Copy_Action_Field",
+      "Text": "复制字段"
+    },
+    {
+      "Key": "GPARAM_Transfer_Copy_Action_Values",
+      "Text": "复制值"
+    },
+    {
+      "Key": "GPARAM_Transfer_Copy_Action_TT",
+      "Text": "复制到剪贴板，以便粘贴到这个或另一个GPARAM中。这些数据是JSON文本，因此你也可以将其粘贴到文本编辑器中。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Action",
+      "Text": "粘贴"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Action_TT",
+      "Text": "将剪贴板中的内容粘贴到正确的位置：将GPARAM或组粘贴到选定的文件中，将字段粘贴到选定的组中，将值粘贴到选定的字段中。\n\n默认模式：\n{0}"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Special_Action",
+      "Text": "选择性粘贴..."
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Special_Action_TT",
+      "Text": "选择如何粘贴剪贴板，并先预览结果。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Special_Title",
+      "Text": "特殊粘贴"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Special_Hint",
+      "Text": "结果取决于选择。当此窗口打开时，你可以在列表中进行更改。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Special_Clipboard_Header",
+      "Text": "数据"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Special_Clipboard_Header_TT",
+      "Text": "将要粘贴的内容，在此窗口打开时读取。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Special_Mode_Header",
+      "Text": "模式"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Special_Mode_Header_TT",
+      "Text": "数据如何放置。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Special_Save_Default",
+      "Text": "使用此模式进行粘贴"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Special_Save_Default_TT",
+      "Text": "将这种模式设置为粘贴和Ctrl+V用于此类数据的默认模式。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Special_Result_Header",
+      "Text": "结果"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Special_Result_Header_TT",
+      "Text": "粘贴将对当前选择执行的操作。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Special_Apply",
+      "Text": "粘贴"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Special_Apply_TT",
+      "Text": "以所选模式粘贴。您可以撤销此操作。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Special_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "GPARAM_Transfer_Paste_Special_Cancel_TT",
+      "Text": "关闭而不粘贴。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Source_Unknown",
+      "Text": "来源未知"
+    },
+    {
+      "Key": "GPARAM_Transfer_Describe_Payload",
+      "Text": "类型：{0}\n条目数：{1}\n取自：{2}（{3}）\n读取自：{4}"
+    },
+    {
+      "Key": "GPARAM_Transfer_Describe_Payload_Legacy",
+      "Text": "来自旧版 Smithbox 的出口版本。其来源未记录。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Confirm_Title",
+      "Text": "替换 GPARAM"
+    },
+    {
+      "Key": "GPARAM_Transfer_Confirm_Text",
+      "Text": "将{0}中的每个组替换为{1}中的组吗？\n\n这可以撤销。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Confirm_Apply",
+      "Text": "替换"
+    },
+    {
+      "Key": "GPARAM_Transfer_Confirm_Apply_TT",
+      "Text": "替换文件内容。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Confirm_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "GPARAM_Transfer_Confirm_Cancel_TT",
+      "Text": "保持文件原样。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Export_Action_Gparam",
+      "Text": "将GPARAM导出到文件..."
+    },
+    {
+      "Key": "GPARAM_Transfer_Export_Action_Group",
+      "Text": "将组导出到文件中..."
+    },
+    {
+      "Key": "GPARAM_Transfer_Export_Action_Field",
+      "Text": "将字段导出到文件..."
+    },
+    {
+      "Key": "GPARAM_Transfer_Export_Action_Values",
+      "Text": "将值导出到文件中..."
+    },
+    {
+      "Key": "GPARAM_Transfer_Export_Action_TT",
+      "Text": "将其保存为JSON文件，以便分享或保留。它包含与“复制”相同的数据。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Import_Action",
+      "Text": "从文件导入..."
+    },
+    {
+      "Key": "GPARAM_Transfer_Import_Action_TT",
+      "Text": "打开导出的 JSON 文件（GPARAM、组、字段或值），并选择如何将其应用到所选内容。也支持旧版 Smithbox 的导出。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Dialog_Export",
+      "Text": "导出 GPARAM JSON 格式"
+    },
+    {
+      "Key": "GPARAM_Transfer_Import_Title",
+      "Text": "从文件导入"
+    },
+    {
+      "Key": "GPARAM_Transfer_Origin_Clipboard",
+      "Text": "剪贴板"
+    },
+    {
+      "Key": "GPARAM_Transfer_Origin_File",
+      "Text": "文件 {0}"
+    },
+    {
+      "Key": "GPARAM_Transfer_Dialog_Import",
+      "Text": "选择 GPARAM JSON"
+    },
+    {
+      "Key": "GPARAM_Transfer_File_Read_Failed",
+      "Text": "无法读取 {0}。"
+    },
+    {
+      "Key": "GPARAM_Transfer_File_Not_Payload",
+      "Text": "{0} 无法导入：{1}"
+    },
+    {
+      "Key": "GPARAM_Transfer_File_Write_Failed",
+      "Text": "无法导出到 {0}。"
+    },
+    {
+      "Key": "GPARAM_Transfer_File_Written",
+      "Text": "已导出 {0}：{1}"
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_Hint",
+      "Text": "加载一次数据，然后将其应用到所需的所有文件、组或字段上：在列表中选择每个目标并点击应用。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_Data_Header",
+      "Text": "数据"
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_Data_Header_TT",
+      "Text": "此面板所保存的数据。它会保留到你清除或替换它为止，无论在此期间你复制了什么。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_No_Data",
+      "Text": "未加载任何内容。请从列表中选择一些内容，并从剪贴板加载，或者加载一个已导出的文件。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_Load_Clipboard",
+      "Text": "从剪贴板加载"
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_Load_Clipboard_TT",
+      "Text": "保留剪贴板的内容：通过Copy GPARAM、Group、Field或Values复制的数据。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_Load_File",
+      "Text": "从文件加载..."
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_Load_File_TT",
+      "Text": "保留导出JSON文件的数据。从旧版本Smithbox导出的数据同样有效。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_Clear_TT",
+      "Text": "清除当前保留的数据。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_Items_Header",
+      "Text": "物品 ({0})"
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_Items_Header_TT",
+      "Text": "这些数据包含什么内容。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_Item_Group",
+      "Text": "{0} ({1}): {2} 个字段"
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_Item_Field",
+      "Text": "{0}（{1}）：{2}，{3} 个值"
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_Item_Value",
+      "Text": "ID {0}：{1}"
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_Mode_Header",
+      "Text": "模式"
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_Mode_Header_TT",
+      "Text": "数据如何放置。粘贴操作对这类数据使用相同的设置。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_Result_Header",
+      "Text": "结果"
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_Result_Header_TT",
+      "Text": "“Apply”将对当前选择做什么。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_Apply_TT",
+      "Text": "将数据应用到当前选择。此操作可以撤销。数据会继续保留，因此可在其他位置再次应用。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_Save",
+      "Text": "保存到文件..."
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_Save_TT",
+      "Text": "将保存的数据保存到JSON文件中。"
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_Copy_Json",
+      "Text": "复制到剪贴板"
+    },
+    {
+      "Key": "GPARAM_Transfer_Panel_Copy_Json_TT",
+      "Text": "将持有的数据复制到剪贴板，以便将其粘贴到列表中或文本编辑器中。"
+    }
+  ]
+}

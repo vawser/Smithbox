@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "NPC_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "NPC类型"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Enemy (Default)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "敌人 (默认)"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "The character keeps the type set by its map placement."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "该角色保留其地图位置所设定的类型。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Character Type 7"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "角色类型7"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "For characters placed as map character type 5, changes their internal character type to 7. Retail uses it for bosses and for some NPCs such as Blaidd and the Talk Dummy."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "对于被放置为地图角色类型5的角色，将其内部角色类型改为7。原版使用它来代表首领和某些NPC，如布莱泽和说话的假人。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Character Type 9"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "角色类型9"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "For characters placed as map character type 5, changes their internal character type to 9."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "对于被放置为地图角色类型5的角色，将其内部角色类型改为9。"
         }
       ]
     }

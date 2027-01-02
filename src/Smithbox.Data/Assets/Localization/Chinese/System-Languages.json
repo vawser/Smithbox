@@ -5,12 +5,12 @@
       "Text": "英语"
     },
     {
-      "Key": "SYS_Language_Chinese",
-      "Text": "中文"
-    },
-    {
       "Key": "SYS_Language_Test",
       "Text": "试验"
+    },
+    {
+      "Key": "SYS_Language_Chinese",
+      "Text": "简体中文"
     }
   ]
 }

@@ -1,0 +1,368 @@
+{
+  "Param": "POSTURE_CONTROL_PARAM_WEP_RIGHT_ST",
+  "Type": "POSTURE_CONTROL_PARAM_WEP_RIGHT_ST",
+  "Name": "POSTURE_CONTROL_PARAM_WEP_RIGHT_ST",
+  "Description": "右手武器或双手武器的武器姿态扭曲。Row ID = 姿态类型 × 100 + 武器的姿态控制ID（右手）；姿态类型通常为0，骑乘灵马时为1，处于隐身状态时为2。每个aNNN组由当前武器动作类别决定：右手武器单手动作ID时，或双手武器双手动作ID时；没有组的类别（1, 4–9, 11）不会产生扭曲，缺失的行则得0。数值为最大扭曲值：行为脚本通过当前动画的TimeAct事件设定的权重来缩放这些数值，并逐步接近结果（每秒最多90%）。",
+  "Fields": [
+    {
+      "Field": "a000_rightArmFB",
+      "Name": "右臂 - 正面/背面",
+      "Description": "右臂前后扭转。结合胸甲的价值（PostureControlParam_Pro）：数值较大的那个会被使用。单手持武器时，使用双持武器或骑乘时，右臂会前后移动；双手持武器时，会同时提升或降低双臂。当当前武器动作类别为0时使用。扭转幅度；原版使用整数。0表示无扭转。"
+    },
+    {
+      "Field": "a000_rightWristFB",
+      "Name": "右腕 - 正面/背面",
+      "Description": "右腕前弯/后弯。当当前武器动作类别为0时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a000_rightWristIO",
+      "Name": "右腕 - 内侧/外侧",
+      "Description": "右腕内侧/外侧扭转。当当前武器动作类别为0时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a000_rightWeaponRotation",
+      "Name": "[a000] 右侧武器旋转",
+      "Description": "右手武器的扭转。在当前武器动作类别为 0 时使用。扭转量；游戏原版使用整数。0 表示不扭转。"
+    },
+    {
+      "Field": "a000_leftArmFB",
+      "Name": "左臂 - 正面/背面",
+      "Description": "左臂前后扭转仅在使用此武器时生效（否则使用左武器的PostureControlParam_WepLeft值）。结合胸甲的数值，数值较大的那个会被使用。行为脚本仅在使用双持武器或骑马时应用左臂前后扭转，因此在正常双持姿势下无效。当当前武器动作类别为0时触发扭转。扭转幅度；原版使用整数。0表示无扭转。"
+    },
+    {
+      "Field": "a000_leftWristFB",
+      "Name": "左腕 - 正面/背面",
+      "Description": "左腕向前/向后弯曲，仅当此武器为双手持时（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为0时使用。扭曲程度；原版使用整数。0表示无扭曲。"
+    },
+    {
+      "Field": "a000_leftWristIO",
+      "Name": "左腕 - 内侧/外侧",
+      "Description": "左腕内旋/外旋，仅当此武器为双手持时生效（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为0时使用。旋转幅度；原版使用整数。0表示无旋转。"
+    },
+    {
+      "Field": "a000_lefttWeaponRotation",
+      "Name": "[a000] 左侧武器旋转",
+      "Description": "左武器扭转仅在双手持握时生效（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为0时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a002_rightArmFB",
+      "Name": "右臂 - 正面/背面",
+      "Description": "右臂前后扭转。结合胸甲的价值（PostureControlParam_Pro）：数值较大的那个会被使用。单手持武器时，使用双持武器或骑乘时，右臂会前后移动；双手持武器时，会同时提升或降低双臂。当当前武器动作类别为2时使用。扭转幅度；原版使用整数。0表示无扭转。"
+    },
+    {
+      "Field": "a002_rightWristFB",
+      "Name": "右腕 - 正面/背面",
+      "Description": "右腕前弯/后弯。当当前武器动作类别为2时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a002_rightWristIO",
+      "Name": "右腕 - 内侧/外侧",
+      "Description": "右腕内侧/外侧扭转。当当前武器动作类别为2时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a002_rightWeaponRotation",
+      "Name": "[a002] 右侧武器旋转",
+      "Description": "右手武器的扭转动作。当当前武器动作类别为2时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a002_leftArmFB",
+      "Name": "左臂 - 正面/背面",
+      "Description": "左臂前后扭转仅在持此武器时生效（否则使用左武器的PostureControlParam_WepLeft值）。结合胸甲的数值，使用幅度较大的那个。行为脚本仅在使用双持武器或骑马时应用左臂前后扭转，因此在正常持双持武器姿态时无效。仅在当前武器动作类别为2时使用。扭转幅度；原版使用整数。0表示无扭转。"
+    },
+    {
+      "Field": "a002_leftWristFB",
+      "Name": "左腕 - 正面/背面",
+      "Description": "左腕向前/向后弯曲，仅当此武器为双手持时（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为2时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a002_leftWristIO",
+      "Name": "左腕 - 内侧/外侧",
+      "Description": "左腕内旋/外旋，仅在该武器为双手持持时生效（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为2时生效。旋转幅度；原版使用整数表示。0表示无旋转。"
+    },
+    {
+      "Field": "a002_lefttWeaponRotation",
+      "Name": "[a002] 左侧武器旋转",
+      "Description": "左武器扭转仅在双手持握时生效（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为2时生效。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a003_rightArmFB",
+      "Name": "右臂 - 正面/背面",
+      "Description": "右臂前后扭转。结合胸甲的价值（PostureControlParam_Pro）：数值较大的那个会被使用。单手持武器时，使用双持武器或骑乘时，右臂会前后移动；双手持武器时，会同时提升或降低双臂。当当前武器动作类别为3时使用。扭转幅度；原版使用整数。0表示无扭转。"
+    },
+    {
+      "Field": "a003_rightWristFB",
+      "Name": "右腕 - 正面/背面",
+      "Description": "右腕前弯/后弯。当活跃武器动作类别为3时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a003_rightWristIO",
+      "Name": "右腕 - 内侧/外侧",
+      "Description": "右腕内侧/外侧扭转。当当前武器动作类别为3时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a003_rightWeaponRotation",
+      "Name": "[a003] 右武器旋转",
+      "Description": "右手武器的扭转。在当前武器动作类别为 3 时使用。扭转量；游戏原版使用整数。0 表示不扭转。"
+    },
+    {
+      "Field": "a003_leftArmFB",
+      "Name": "左臂 - 正面/背面",
+      "Description": "左臂前后扭转仅在使用此武器时生效（否则使用左武器的PostureControlParam_WepLeft值）。结合胸甲的数值，数值较大的那个会被使用。行为脚本仅在使用双持武器或骑马时应用左臂前后扭转，因此在正常双持姿势下无效。仅在当前武器动作类别为3时使用。扭转幅度；原版使用整数。0表示无扭转。"
+    },
+    {
+      "Field": "a003_leftWristFB",
+      "Name": "左腕 - 正面/背面",
+      "Description": "左腕向前/向后弯曲，仅当此武器为双手持时（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为3时使用。扭曲程度；原版使用整数表示。0表示无扭曲。"
+    },
+    {
+      "Field": "a003_leftWristIO",
+      "Name": "左腕 - 内侧/外侧",
+      "Description": "左腕内旋/外旋，仅在该武器为双手持持时生效（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为3时生效。旋转幅度；原版使用整数表示。0表示无旋转。"
+    },
+    {
+      "Field": "a003_lefttWeaponRotation",
+      "Name": "[a003] 左侧武器旋转",
+      "Description": "左武器扭转仅在双手持握时生效（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为3时生效。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a010_rightArmFB",
+      "Name": "右臂 - 正面/背面",
+      "Description": "右臂前后扭转。结合胸甲的价值（PostureControlParam_Pro）：数值较大的那个会被使用。单手持武器时，使用双持武器或骑乘时，右臂会前后移动；双手持武器时，会同时提升或降低双臂。当当前武器动作类别为10时使用。扭转幅度；原版使用整数。0表示无扭转。"
+    },
+    {
+      "Field": "a010_rightWristFB",
+      "Name": "右腕 - 正面/背面",
+      "Description": "右腕前弯/后弯。当活跃武器动作类别为10时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a010_rightWristIO",
+      "Name": "右腕 - 内侧/外侧",
+      "Description": "右腕内侧/外侧扭转。当活跃武器动作类别为10时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a010_rightWeaponRotation",
+      "Name": "[a010] 右侧武器旋转",
+      "Description": "右手武器的扭转动作。当当前武器动作类别为10时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a010_leftArmFB",
+      "Name": "左臂 - 正面/背面",
+      "Description": "左臂前后扭转仅在持双持武器时生效（否则使用左武器的PostureControlParam_WepLeft值）。结合胸甲的数值，数值较大的那个会被使用。行为脚本仅在使用配对武器或骑马时应用左臂前后扭转，因此在正常双持姿势下无效。仅在当前武器动作类别为10时使用。扭转幅度；原版使用整数。0表示无扭转。"
+    },
+    {
+      "Field": "a010_leftWristFB",
+      "Name": "左腕 - 正面/背面",
+      "Description": "左腕向前/向后弯曲，仅当此武器为双手持时（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为10时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a010_leftWristIO",
+      "Name": "左腕 - 内侧/外侧",
+      "Description": "左腕内旋/外旋，仅在该武器为双手持持时生效（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为10时生效。旋转幅度；原版使用整数表示。0表示无旋转。"
+    },
+    {
+      "Field": "a010_lefttWeaponRotation",
+      "Name": "[a010] 左侧武器旋转",
+      "Description": "左武器扭转仅在双手持握时生效（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为10时生效。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a012_rightArmFB",
+      "Name": "右臂 - 正面/背面",
+      "Description": "右臂前后扭转。结合胸甲的价值（PostureControlParam_Pro）：数值较大的那个会被使用。单手持武器时，使用双持武器或骑乘时，右臂会前后移动；双手持武器时，会同时提升或降低双臂。当当前武器动作类别为12时使用。扭转幅度；原版使用整数。0表示无扭转。"
+    },
+    {
+      "Field": "a012_rightWristFB",
+      "Name": "右腕 - 正面/背面",
+      "Description": "右腕前弯/后弯。当活跃武器动作类别为12时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a012_rightWristIO",
+      "Name": "右腕 - 内侧/外侧",
+      "Description": "右腕内侧/外侧扭转。当活跃武器动作类别为12时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a012_rightWeaponRotation",
+      "Name": "[a012] 右侧武器旋转",
+      "Description": "右手武器的扭转。在当前武器动作类别为 12 时使用。扭转量；游戏原版使用整数。0 表示不扭转。"
+    },
+    {
+      "Field": "a012_leftArmFB",
+      "Name": "左臂 - 正面/背面",
+      "Description": "左臂前后扭转仅在持双持武器时生效（否则使用左武器的PostureControlParam_WepLeft值）。结合胸甲的数值，数值较大的那个会被使用。行为脚本仅在使用双持武器或骑马时应用左臂前后扭转，因此在正常双持姿势下无效。仅在当前武器动作类别为12时使用。扭转幅度；原版使用整数。0表示无扭转。"
+    },
+    {
+      "Field": "a012_leftWristFB",
+      "Name": "[a012] 左腕 - 前/后",
+      "Description": "左腕向前/向后弯曲，仅在此武器为双手持持时（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为12时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a012_leftWristIO",
+      "Name": "左腕 - 内侧/外侧",
+      "Description": "左腕内旋/外旋，仅在该武器为双手持持时生效（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为12时生效。旋转幅度；原版使用整数表示。0表示无旋转。"
+    },
+    {
+      "Field": "a012_lefttWeaponRotation",
+      "Name": "[a012] 左武器旋转",
+      "Description": "左武器扭转仅在双手持握时生效（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为12时生效。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a013_rightArmFB",
+      "Name": "右臂 - 正面/背面",
+      "Description": "右臂前后扭转。结合胸甲的价值（PostureControlParam_Pro）：数值较大的那个会被使用。单手持武器时，使用双持武器或骑乘时，右臂会前后移动；双手持武器时，会同时提升或降低双臂。当当前武器动作类别为13时使用。扭转幅度；原版使用整数。0表示无扭转。"
+    },
+    {
+      "Field": "a013_rightWristFB",
+      "Name": "右腕 - 正面/背面",
+      "Description": "右腕前弯/后弯。当活跃武器动作类别为13时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a013_rightWristIO",
+      "Name": "右腕 - 内侧/外侧",
+      "Description": "右腕内侧/外侧扭转。当活跃武器动作类别为13时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a013_rightWeaponRotation",
+      "Name": "[a013] 右侧武器旋转",
+      "Description": "右手武器的扭转动作。当当前武器动作类别为13时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a013_leftArmFB",
+      "Name": "左臂 - 正面/背面",
+      "Description": "左臂前后扭转仅在持双持武器时生效（否则使用左武器的PostureControlParam_WepLeft值）。结合胸甲的数值，使用幅度较大的那个。行为脚本仅在使用配对武器或骑马时应用左臂前后扭转，因此在正常双持姿势下无效。在当前武器动作类别为13时使用。扭转幅度；原版使用整数。0表示无扭转。"
+    },
+    {
+      "Field": "a013_leftWristFB",
+      "Name": "左腕 - 正面/背面",
+      "Description": "左腕向前/向后弯曲，仅当此武器为双手持时（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为13时使用。扭曲程度；原版使用整数表示。0表示无扭曲。"
+    },
+    {
+      "Field": "a013_leftWristIO",
+      "Name": "左腕 - 内侧/外侧",
+      "Description": "左腕内旋/外旋，仅当此武器为双手持时生效（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为13时使用。旋转幅度；原版使用整数表示。0表示无旋转。"
+    },
+    {
+      "Field": "a013_lefttWeaponRotation",
+      "Name": "[a013] 左武器旋转",
+      "Description": "左武器扭转仅在双手持握时生效（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为13时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a014_rightArmFB",
+      "Name": "右臂 - 正面/背面",
+      "Description": "右臂前后扭转。结合胸甲的价值（PostureControlParam_Pro）：数值较大的那个会被使用。单手持武器时，使用双持武器或骑乘时，右臂会前后移动；双手持武器时，会同时提升或降低双臂。当当前武器动作类别为14时使用。扭转幅度；原版使用整数。0表示无扭转。"
+    },
+    {
+      "Field": "a014_rightWristFB",
+      "Name": "右腕 - 正面/背面",
+      "Description": "右腕前弯/后弯。当活跃武器动作类别为14时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a014_rightWristIO",
+      "Name": "右腕 - 内侧/外侧",
+      "Description": "右腕内侧/外侧扭转。当活跃武器动作类别为14时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a014_rightWeaponRotation",
+      "Name": "[a014] 右侧武器旋转",
+      "Description": "右手武器的扭转。在当前武器动作类别为 14 时使用。扭转量；游戏原版使用整数。0 表示不扭转。"
+    },
+    {
+      "Field": "a014_leftArmFB",
+      "Name": "左臂 - 正面/背面",
+      "Description": "左臂前后扭转仅在使用此武器时生效（否则使用左武器的PostureControlParam_WepLeft值）。结合胸甲的数值，数值较大的那个会被使用。行为脚本仅在使用双持武器或骑马时应用左臂前后扭转，因此在正常双持姿势下无效。仅在当前武器动作类别为14时使用。扭转幅度；原版使用整数。0表示无扭转。"
+    },
+    {
+      "Field": "a014_leftWristFB",
+      "Name": "左腕 - 正面/背面",
+      "Description": "左腕向前/向后弯曲，仅当此武器为双手持时（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为14时使用。扭曲程度；原版使用整数表示。0表示无扭曲。"
+    },
+    {
+      "Field": "a014_leftWristIO",
+      "Name": "左腕 - 内侧/外侧",
+      "Description": "左腕内旋/外旋，仅在该武器为双手持持时生效（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为14时生效。旋转幅度；原版使用整数表示。0表示无旋转。"
+    },
+    {
+      "Field": "a014_lefttWeaponRotation",
+      "Name": "[a014] 左武器旋转",
+      "Description": "左武器扭转仅在双手持握时生效（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为14时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a015_rightArmFB",
+      "Name": "右臂 - 正面/背面",
+      "Description": "右臂前后扭转。结合胸甲的价值（PostureControlParam_Pro）：数值较大的那个会被使用。单手持武器时，使用双持武器或骑乘时，右臂会前后移动；双手持武器时，会同时提升或降低双臂。当当前武器动作类别为15时使用。扭转幅度；原版使用整数。0表示无扭转。"
+    },
+    {
+      "Field": "a015_rightWristFB",
+      "Name": "右腕 - 正面/背面",
+      "Description": "右腕前弯/后弯。当活跃武器动作类别为15时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a015_rightWristIO",
+      "Name": "右腕 - 内侧/外侧",
+      "Description": "右腕内侧/外侧扭转。当当前武器动作类别为15时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a015_rightWeaponRotation",
+      "Name": "[a015] 右侧武器旋转",
+      "Description": "右手武器的扭转动作。当当前武器动作类别为15时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a015_leftArmFB",
+      "Name": "左臂 - 正面/背面",
+      "Description": "左臂前后扭转仅在持此武器时生效（否则使用左武器的PostureControlParam_WepLeft值）。结合胸甲的数值，使用幅度较大的那个。行为脚本仅在使用双持武器或骑马时应用左臂前后扭转，因此在正常持双持武器姿态时无效。仅在当前武器动作类别为15时使用。扭转幅度；原版使用整数。0表示无扭转。"
+    },
+    {
+      "Field": "a015_leftWristFB",
+      "Name": "左腕 - 正面/背面",
+      "Description": "左腕向前/向后弯曲，仅当此武器为双手持时（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为15时使用。扭曲程度；原版使用整数表示。0表示无扭曲。"
+    },
+    {
+      "Field": "a015_leftWristIO",
+      "Name": "左腕 - 内侧/外侧",
+      "Description": "左腕内旋/外旋，仅在该武器为双手持持时生效（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为15时生效。旋转幅度；原版使用整数表示。0表示无旋转。"
+    },
+    {
+      "Field": "a015_lefttWeaponRotation",
+      "Name": "[a015] 左武器旋转",
+      "Description": "左武器扭转仅在双手持握时生效（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为15时生效。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a016_rightArmFB",
+      "Name": "右臂 - 正面/背面",
+      "Description": "右臂前后扭转。结合胸甲的价值（PostureControlParam_Pro）：数值较大的那个会被使用。单手持武器时，使用双持武器或骑乘时，右臂会前后移动；双手持武器时，会同时提升或降低双臂。当当前武器动作类别为16时使用。扭转幅度；原版使用整数。0表示无扭转。"
+    },
+    {
+      "Field": "a016_rightWristFB",
+      "Name": "右腕 - 正面/背面",
+      "Description": "右腕前弯/后弯。当活跃武器动作类别为16时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a016_rightWristIO",
+      "Name": "右腕 - 内侧/外侧",
+      "Description": "右腕内侧/外侧扭转。当活跃武器动作类别为16时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a016_rightWeaponRotation",
+      "Name": "[a016] 右侧武器旋转",
+      "Description": "右手武器的扭转。在当前武器动作类别为 16 时使用。扭转量；游戏原版使用整数。0 表示不扭转。"
+    },
+    {
+      "Field": "a016_leftArmFB",
+      "Name": "左臂 - 正面/背面",
+      "Description": "左臂前后扭转仅在持此武器时生效（否则使用左武器的PostureControlParam_WepLeft值）。结合胸甲的数值，数值较大的那个会被使用。行为脚本仅在使用双持武器或骑马时应用左臂前后扭转，因此在正常持双持武器姿态时无效。仅在当前武器动作类别为16时使用。扭转幅度；原版使用整数。0表示无扭转。"
+    },
+    {
+      "Field": "a016_leftWristFB",
+      "Name": "左腕 - 正面/背面",
+      "Description": "左腕向前/向后弯曲，仅当此武器为双手持时（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为16时使用。扭转程度；原版使用整数表示。0表示无扭转。"
+    },
+    {
+      "Field": "a016_leftWristIO",
+      "Name": "左腕 - 内侧/外侧",
+      "Description": "左腕内旋/外旋，仅在该武器为双手持持时生效（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为16时生效。旋转幅度；原版使用整数表示。0表示无旋转。"
+    },
+    {
+      "Field": "a016_lefttWeaponRotation",
+      "Name": "[a016] 左武器旋转",
+      "Description": "左武器扭转仅在双手持握时生效（否则使用PostureControlParam_WepLeft）。当当前武器动作类别为16时生效。扭转程度；原版使用整数表示。0表示无扭转。"
+    }
+  ]
+}

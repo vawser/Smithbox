@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ASSET_NAVIMESH_FLAG_APPLY_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "资产导航网格标志应用类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Type 0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型0"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Type 1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型1"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Type 2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型2"
         }
       ]
     }

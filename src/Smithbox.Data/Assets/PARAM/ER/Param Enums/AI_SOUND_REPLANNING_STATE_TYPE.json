@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "AI_SOUND_REPLANNING_STATE_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "AI声音重新规划状态类型"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Rarely Replan"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "很少重新规划"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Replans only when the NPC is in neither of two AI states."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "仅在该NPC不处于两种AI状态之一时才会重新计划。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Sometimes Replan"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "有时重新规划"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Also replans during the first of those states."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在那些状态中的第一个期间也会重新规划。"
         }
       ]
     },
@@ -43,6 +63,10 @@
         {
           "Language": "English",
           "Text": "Always Replan"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "始终重新规划"
         }
       ]
     }

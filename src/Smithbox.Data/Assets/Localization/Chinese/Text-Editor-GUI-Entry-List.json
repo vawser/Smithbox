@@ -1,0 +1,96 @@
+{
+  "Entries": [
+    {
+      "Key": "TEXT_EntryList_Select_FMG_First",
+      "Text": "选择一个 FMG 以查看其条目。"
+    },
+    {
+      "Key": "TEXT_EntryList_Header_Entries",
+      "Text": "条目"
+    },
+    {
+      "Key": "TEXT_EntryList_Header_Entries_TT",
+      "Text": ""
+    },
+    {
+      "Key": "TEXT_EntryList_Focus_Selection_TT",
+      "Text": "滚动到选定的条目。\n动作快捷方式：{0}\n弹出快捷方式：{1}"
+    },
+    {
+      "Key": "TEXT_DeleteConfirm_Title",
+      "Text": "删除条目"
+    },
+    {
+      "Key": "TEXT_DeleteConfirm_Message",
+      "Text": "删除所选的 {0} 项？"
+    },
+    {
+      "Key": "TEXT_DeleteConfirm_Message_Associated",
+      "Text": "要删除 {0} 个所选条目和 {1} 个关联条目（链接文件中的标题、概要、描述或效果文本）吗？"
+    },
+    {
+      "Key": "TEXT_DeleteConfirm_Undo_Hint",
+      "Text": "你可以使用 {0} 来撤销此操作。"
+    },
+    {
+      "Key": "TEXT_DeleteConfirm_Action_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "TEXT_DeleteConfirm_Action_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "TEXT_EntryList_Filter_Commands_TT",
+      "Text": "按ID或文本进行筛选。\n\n特殊过滤器：\n  修改过的条目——其文本与原始版本不同（或为新添加的内容）。\n  仅存在于此项目中的唯一条目。\n\n行颜色使用相同的两类：唯一和修改过的条目各自有自己对应的颜色（在界面颜色设置中设定）。"
+    },
+    {
+      "Key": "TEXT_EntryList_Column_Header_ID",
+      "Text": "ID"
+    },
+    {
+      "Key": "TEXT_EntryList_Column_Header_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "TEXT_EntryList_Drag_Drop_Text",
+      "Text": "条目 {0}"
+    },
+    {
+      "Key": "TEXT_ContainerList_Context_Action_Create",
+      "Text": "创建"
+    },
+    {
+      "Key": "TEXT_ContainerList_Context_Action_Duplicate",
+      "Text": "复制"
+    },
+    {
+      "Key": "TEXT_ContainerList_Context_Action_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "TEXT_EntryList_NullEntries_Hidden",
+      "Text": "隐藏"
+    },
+    {
+      "Key": "TEXT_EntryList_NullEntries_Visible",
+      "Text": "可见"
+    },
+    {
+      "Key": "TEXT_EntryList_NullEntries_Hint",
+      "Text": "切换空文本条目。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "TEXT_EntryList_Select_All_TT",
+      "Text": "选择所有条目。"
+    },
+    {
+      "Key": "TEXT_ContainerList_Context_Action_Copy_Text",
+      "Text": "复制 ID 和文本"
+    },
+    {
+      "Key": "TEXT_ContainerList_Context_Action_Copy_Text_TT",
+      "Text": "将所选条目的 ID 和文本复制到剪贴板。"
+    }
+  ]
+}

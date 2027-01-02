@@ -1,0 +1,32 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_MaskToggler_Header",
+      "Text": "面具"
+    },
+    {
+      "Key": "MODEL_MaskToggler_Hint",
+      "Text": "通过选择 NpcParam 条目，快速切换模型遮罩组合。"
+    },
+    {
+      "Key": "MODEL_MaskToggler_Invalid_Project",
+      "Text": "此工具不支持此项目类型。"
+    },
+    {
+      "Key": "MODEL_MaskToggler_No_Param_Editor",
+      "Text": "启用参数编辑器以使用此工具。"
+    },
+    {
+      "Key": "MODEL_MaskToggler_No_Model",
+      "Text": "首先加载模型以使用此工具。"
+    },
+    {
+      "Key": "MODEL_MaskToggler_No_Npc_Param",
+      "Text": "找不到关联的 NpcParam 条目。"
+    },
+    {
+      "Key": "MODEL_MaskToggler_Invalid_Mask_ID",
+      "Text": "无法读取掩码ID：{0}"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "Param": "SOUND_AUTO_REVERB_EVALUATION_DIST_PARAM_ST",
+  "Type": "SOUND_AUTO_REVERB_EVALUATION_DIST_PARAM_ST",
+  "Name": "SOUND_AUTO_REVERB_EVALUATION_DIST_PARAM_ST",
+  "Description": "自动混响的评估距离。游戏向听者周围发射射线，并将碰撞点保留一段时间。前六行（按行位置；游戏原版 ID 0–5）分别把各自接受的点转换为一个评估距离（米，取最近 30 次更新的平均值），SoundAutoReverbSelectParam 通过“评估距离 A/B”检查这些值。",
+  "Fields": [
+    {
+      "Field": "NoHitDist",
+      "Name": "无伤害距离",
+      "Description": "在此距离（米）或更远处的碰撞点被视为未击中点。低于0：无效。"
+    },
+    {
+      "Field": "isCollectNoHitPoint",
+      "Name": "包含无击中碰撞点。",
+      "Description": "接受无击中点数：未击中任何目标的射线（按最大射线长度计算）或在无击中距离或更远处的点数。"
+    },
+    {
+      "Field": "isCollectOutdoorPoint",
+      "Name": "包含户外碰撞点。",
+      "Description": "在室外碰撞中接受点数（未标记为室内的碰撞）。"
+    },
+    {
+      "Field": "isCollectFloorPoint",
+      "Name": "包含地面碰撞点。",
+      "Description": "接受地面点数（表面足够平坦以作为地面计算）。"
+    },
+    {
+      "Field": "distValCalcType",
+      "Name": "评估距离计算类型",
+      "Description": "接受的分数如何转化为距离。0：所有分数的平均值。1：最远点的平均值（参见最远点计数和最远点忽略）。其他值：无距离。"
+    },
+    {
+      "Field": "enableLifeTime",
+      "Name": "最大年龄点",
+      "Description": "仅接受比此年龄更小的玩家。低于0：所有保留的积分。积分无论如何都会在普通寿命结束后失效，因此较大的数值没有效果。"
+    },
+    {
+      "Field": "maxDistRecordNum",
+      "Name": "最远点计数",
+      "Description": "计算类型1：保留的最远点数量（至少10个）。"
+    },
+    {
+      "Field": "ignoreDistNumForMax",
+      "Name": "最远的分数被忽略。",
+      "Description": "计算类型1：最远的距离（此距离+1）保留的点不计入平均值，因此0仅计算最远的距离的点。"
+    }
+  ]
+}

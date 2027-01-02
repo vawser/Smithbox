@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "RAIN_BLOCKING_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "雨水阻挡类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "No cut-off"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "不切断"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Block short distance"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "阻挡短距离"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Block long distance"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "阻挡长距离"
         }
       ]
     }

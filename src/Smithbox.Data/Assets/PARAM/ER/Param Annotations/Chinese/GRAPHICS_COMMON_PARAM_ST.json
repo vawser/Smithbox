@@ -1,0 +1,28 @@
+{
+  "Param": "GRAPHICS_COMMON_PARAM_ST",
+  "Type": "GRAPHICS_COMMON_PARAM_ST",
+  "Name": "GRAPHICS_COMMON_PARAM_ST",
+  "Description": "贴花的全局图形设置。仅第0行被使用。",
+  "Fields": [
+    {
+      "Field": "hitBulletDecalOffset_HitIns",
+      "Name": "子弹命中贴图 - 表面偏移",
+      "Description": "米。子弹撞击后的贴花会沿着表面法线放置在距离撞击点较远的位置，因此不会与表面发生碰撞。原版：0.05。"
+    },
+    {
+      "Field": "reserved02",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "charaWetDecalFadeRange",
+      "Name": "角色湿式贴花褪色范围",
+      "Description": "米。当角色的湿润清除贴纸时使用的模糊宽度（血液等）；由角色湿润更新传递给贴纸系统。原版：0.6。"
+    },
+    {
+      "Field": "reserved04",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

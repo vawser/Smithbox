@@ -121,6 +121,78 @@
       "Text": "在视口中，这将切换当前选中的视口对象的渲染类型。"
     },
     {
+      "Key": "KEY_Viewport_View_Top",
+      "Text": "顶视图"
+    },
+    {
+      "Key": "KEY_Viewport_View_Top_TT",
+      "Text": "直接向下看向视口，保持焦点在视野内。"
+    },
+    {
+      "Key": "KEY_Viewport_View_Bottom",
+      "Text": "底部视图"
+    },
+    {
+      "Key": "KEY_Viewport_View_Bottom_TT",
+      "Text": "直接向上看向视口，保持焦点在视野内。"
+    },
+    {
+      "Key": "KEY_Viewport_View_Front",
+      "Text": "前视图"
+    },
+    {
+      "Key": "KEY_Viewport_View_Front_TT",
+      "Text": "在视口中沿-Z方向查看，保持焦点在视野内。"
+    },
+    {
+      "Key": "KEY_Viewport_View_Back",
+      "Text": "后视图"
+    },
+    {
+      "Key": "KEY_Viewport_View_Back_TT",
+      "Text": "在视口中查看-Z方向，保持焦点在视野内。"
+    },
+    {
+      "Key": "KEY_Viewport_View_Right",
+      "Text": "右视图"
+    },
+    {
+      "Key": "KEY_Viewport_View_Right_TT",
+      "Text": "在视口中沿-X方向查看，保持焦点在视野内。"
+    },
+    {
+      "Key": "KEY_Viewport_View_Left",
+      "Text": "左侧视图"
+    },
+    {
+      "Key": "KEY_Viewport_View_Left_TT",
+      "Text": "在视口中沿+X方向查看，保持焦点在视野内。"
+    },
+    {
+      "Key": "KEY_Viewport_Snap_View_To_Axis",
+      "Text": "视图对齐到坐标轴"
+    },
+    {
+      "Key": "KEY_Viewport_Snap_View_To_Axis_TT",
+      "Text": "将视口相机旋转到最接近其视图方向的世界轴方向。"
+    },
+    {
+      "Key": "KEY_Viewport_Cycle_View_Mode",
+      "Text": "循环视图模式"
+    },
+    {
+      "Key": "KEY_Viewport_Cycle_View_Mode_TT",
+      "Text": "在透视、正交和斜角视图模式之间切换视口。"
+    },
+    {
+      "Key": "KEY_Viewport_Toggle_Slice",
+      "Text": "切换切片视图"
+    },
+    {
+      "Key": "KEY_Viewport_Toggle_Slice_TT",
+      "Text": "在正视图或斜视图中，仅绘制焦点周围的一定深度范围。"
+    },
+    {
       "Key": "KEY_Save",
       "Text": "保存"
     },
@@ -249,6 +321,14 @@
       "Text": "选中条目时，这将在用户屏幕中央聚焦该条目。"
     },
     {
+      "Key": "KEY_Find",
+      "Text": "查找"
+    },
+    {
+      "Key": "KEY_Find_TT",
+      "Text": "打开查找弹出菜单。"
+    },
+    {
       "Key": "KEY_Reorder_Up",
       "Text": "上移"
     },
@@ -327,6 +407,150 @@
     {
       "Key": "KEY_MapEditor_Duplicate_To_Map_TT",
       "Text": "打开\"复制到地图\"菜单。"
+    },
+    {
+      "Key": "KEY_MapEditor_CollisionEditor_Raise",
+      "Text": "碰撞编辑器：抬升笔刷"
+    },
+    {
+      "Key": "KEY_MapEditor_CollisionEditor_Raise_TT",
+      "Text": "在编辑碰撞时，将碰撞编辑器画笔切换为“提升”。"
+    },
+    {
+      "Key": "KEY_MapEditor_CollisionEditor_Lower",
+      "Text": "碰撞编辑器：较低画笔"
+    },
+    {
+      "Key": "KEY_MapEditor_CollisionEditor_Lower_TT",
+      "Text": "在编辑碰撞时，将碰撞编辑器画笔切换为较低值。"
+    },
+    {
+      "Key": "KEY_MapEditor_CollisionEditor_Drag",
+      "Text": "碰撞编辑器：拖动笔刷"
+    },
+    {
+      "Key": "KEY_MapEditor_CollisionEditor_Drag_TT",
+      "Text": "在编辑碰撞时，将碰撞编辑器画笔切换到拉杆模式。"
+    },
+    {
+      "Key": "KEY_MapEditor_CollisionEditor_Smooth",
+      "Text": "碰撞编辑器：平滑画笔"
+    },
+    {
+      "Key": "KEY_MapEditor_CollisionEditor_Smooth_TT",
+      "Text": "在编辑碰撞时，将碰撞编辑器画笔切换为平滑模式。"
+    },
+    {
+      "Key": "KEY_MapEditor_CollisionEditor_Paint_Material",
+      "Text": "碰撞编辑器：绘制材质"
+    },
+    {
+      "Key": "KEY_MapEditor_CollisionEditor_Paint_Material_TT",
+      "Text": "在绘制碰撞材质时，将碰撞编辑器画笔切换到绘画模式。"
+    },
+    {
+      "Key": "KEY_MapEditor_CollisionEditor_Pick_Material",
+      "Text": "碰撞编辑器：选择材质"
+    },
+    {
+      "Key": "KEY_MapEditor_CollisionEditor_Pick_Material_TT",
+      "Text": "在绘制碰撞材质时，将碰撞编辑器画笔切换到“拾取”模式。拾取会选取被点击面的材质。"
+    },
+    {
+      "Key": "KEY_MapEditor_CollisionEditor_Select_Material",
+      "Text": "碰撞编辑器：选择面"
+    },
+    {
+      "Key": "KEY_MapEditor_CollisionEditor_Select_Material_TT",
+      "Text": "在绘制碰撞材质时，将碰撞编辑器画笔切换到“选择”模式。选择模式会选中被点击的面，这样你就可以编辑其碰撞材质ID。"
+    },
+    {
+      "Key": "KEY_MapEditor_NavigationEditor_Raise",
+      "Text": "导航编辑器：提升画笔"
+    },
+    {
+      "Key": "KEY_MapEditor_NavigationEditor_Raise_TT",
+      "Text": "在导航编辑器的编辑选项卡中编辑导航网格顶点时，将刷子切换到“提升”模式。"
+    },
+    {
+      "Key": "KEY_MapEditor_NavigationEditor_Lower",
+      "Text": "导航编辑器：降低笔刷"
+    },
+    {
+      "Key": "KEY_MapEditor_NavigationEditor_Lower_TT",
+      "Text": "在导航编辑器的编辑选项卡中编辑导航网格顶点时，将刷子切换到较低档位。"
+    },
+    {
+      "Key": "KEY_MapEditor_NavigationEditor_Drag",
+      "Text": "导航编辑器：拖动画笔"
+    },
+    {
+      "Key": "KEY_MapEditor_NavigationEditor_Drag_TT",
+      "Text": "在导航编辑器的编辑选项卡中编辑导航网格顶点时，将刷子切换到拖动模式。"
+    },
+    {
+      "Key": "KEY_MapEditor_NavigationEditor_Smooth",
+      "Text": "导航编辑器：平滑笔刷"
+    },
+    {
+      "Key": "KEY_MapEditor_NavigationEditor_Smooth_TT",
+      "Text": "在导航编辑器的编辑选项卡中编辑导航网格顶点时，将刷子切换到平滑模式。"
+    },
+    {
+      "Key": "KEY_MapEditor_FirstPerson_Jump",
+      "Text": "第一人称：跳跃"
+    },
+    {
+      "Key": "KEY_MapEditor_FirstPerson_Jump_TT",
+      "Text": "在第一人称模式下行走时跳跃。行走使用视口移动键。"
+    },
+    {
+      "Key": "KEY_MapEditor_FirstPerson_Run",
+      "Text": "第一人称：奔跑"
+    },
+    {
+      "Key": "KEY_MapEditor_FirstPerson_Run_TT",
+      "Text": "持握时运行，在第三人称行走时。"
+    },
+    {
+      "Key": "KEY_MapEditor_FirstPerson_Release",
+      "Text": "第一人称：释放鼠标 / 退出"
+    },
+    {
+      "Key": "KEY_MapEditor_FirstPerson_Release_TT",
+      "Text": "以第一人称行走时，将鼠标释放到编辑器中并暂停。在暂停状态下再次点击返回第一人称模式。在视口中点击继续行走。"
+    },
+    {
+      "Key": "KEY_MapEditor_FirstPerson_Noclip",
+      "Text": "第一人称：穿墙飞行"
+    },
+    {
+      "Key": "KEY_MapEditor_FirstPerson_Noclip_TT",
+      "Text": "以第一人称行走时，可以切换飞行以穿越墙壁。在无限制区域，玩家会飞向摄像机所看到的方向，跳跃则会使玩家上升。关闭此功能会将玩家从当前位置落下，如果空间允许的话。"
+    },
+    {
+      "Key": "KEY_MapEditor_FirstPerson_Teleport",
+      "Text": "第一人称：传送"
+    },
+    {
+      "Key": "KEY_MapEditor_FirstPerson_Teleport_TT",
+      "Text": "以第一人称行走时，将玩家移动到准星指向的位置：要么指向地面，要么如果准星指向墙壁，则指向下方的地面。"
+    },
+    {
+      "Key": "KEY_LuaEditor_FirstPerson_Roll",
+      "Text": "Lua 编辑器第一人称：翻滚"
+    },
+    {
+      "Key": "KEY_LuaEditor_FirstPerson_Roll_TT",
+      "Text": "在 Lua 编辑器第一人称模式中以目标身份行走时，朝移动方向滚动。AI 看到滚动动作是因为第一人称工具设置的。"
+    },
+    {
+      "Key": "KEY_LuaEditor_FirstPerson_Estus",
+      "Text": "Lua编辑器第一人称模式：Estus"
+    },
+    {
+      "Key": "KEY_LuaEditor_FirstPerson_Estus_TT",
+      "Text": "在 Lua 编辑器第一人称模式下作为目标行走时，饮用一个估计药剂瓶。AI 将其视为第一人称工具设置的内容（默认使用道具）。"
     },
     {
       "Key": "KEY_MapEditor_Rotate_X_Axis",
@@ -798,7 +1022,7 @@
     },
     {
       "Key": "KEY_MapEditor_Show_All_Display_Groups_TT",
-      "Text": "显示显示组工具中的所有显示组。"
+      "Text": "显示组工具中的所有显示组。"
     },
     {
       "Key": "KEY_MapEditor_Select_Display_Group_Highlights",
@@ -831,6 +1055,14 @@
     {
       "Key": "KEY_MapEditor_Deselect_All_TT",
       "Text": "清除选择。"
+    },
+    {
+      "Key": "KEY_MapEditor_Create_Map_Group_Entry",
+      "Text": "创建新地图内容组"
+    },
+    {
+      "Key": "KEY_MapEditor_Create_Map_Group_Entry_TT",
+      "Text": "从选中内容中创建一个新的地图内容组。"
     },
     {
       "Key": "KEY_ModelEditor_Select_Primitives_Only",
@@ -977,6 +1209,14 @@
       "Text": "切换文本条目创建器菜单。"
     },
     {
+      "Key": "KEY_TextEditor_Paste_As_New_Entries",
+      "Text": "粘贴为新条目"
+    },
+    {
+      "Key": "KEY_TextEditor_Paste_As_New_Entries_TT",
+      "Text": "将复制的文本条目粘贴为新的条目，每个条目都位于其自身之后的下一个空闲ID位置。"
+    },
+    {
       "Key": "KEY_TextEditor_Configurable_Duplicate",
       "Text": "切换可配置复制"
     },
@@ -1023,6 +1263,214 @@
     {
       "Key": "KEY_CaptureThumbnailImage_TT",
       "Text": "基于当前视口捕获缩略图。"
+    },
+    {
+      "Key": "KEY_HavokEditor_Navigate_Back",
+      "Text": "向后导航"
+    },
+    {
+      "Key": "KEY_HavokEditor_Navigate_Back_TT",
+      "Text": "在Havok编辑器的行为大纲中，返回到之前选择的节点。"
+    },
+    {
+      "Key": "KEY_HavokEditor_Navigate_Forward",
+      "Text": "向前导航"
+    },
+    {
+      "Key": "KEY_HavokEditor_Navigate_Forward_TT",
+      "Text": "在Havok编辑器的行为大纲中，再次前进。"
+    },
+    {
+      "Key": "KEY_ProjectileEditor_Toggle_Playback",
+      "Text": "切换播放"
+    },
+    {
+      "Key": "KEY_ProjectileEditor_Toggle_Playback_TT",
+      "Text": "在投射物编辑器的视口中，播放或暂停模拟。"
+    },
+    {
+      "Key": "KEY_AnimationEditor_Zero_Key_First_Frame",
+      "Text": "第一帧时键值为零"
+    },
+    {
+      "Key": "KEY_AnimationEditor_Zero_Key_First_Frame_TT",
+      "Text": "在动画编辑器中，为选中的骨骼在剪辑的第一帧添加一个零键（无偏移）。"
+    },
+    {
+      "Key": "KEY_AnimationEditor_Zero_Key_Current_Frame",
+      "Text": "在当前帧将关键帧归零"
+    },
+    {
+      "Key": "KEY_AnimationEditor_Zero_Key_Current_Frame_TT",
+      "Text": "在动画编辑器中，为选定骨骼在播放帧添加一个零键（无偏移）。"
+    },
+    {
+      "Key": "KEY_AnimationEditor_Zero_Key_Last_Frame",
+      "Text": "最后一帧的零键"
+    },
+    {
+      "Key": "KEY_AnimationEditor_Zero_Key_Last_Frame_TT",
+      "Text": "在动画编辑器中，为选中的骨骼在片段的最后一帧添加一个零键（无偏移）。"
+    },
+    {
+      "Key": "KEY_AnimationEditor_Apply_Key_First_Frame",
+      "Text": "在首帧应用关键帧"
+    },
+    {
+      "Key": "KEY_AnimationEditor_Apply_Key_First_Frame_TT",
+      "Text": "在动画编辑器中，使用“骨骼”工具中的“旋转和移动”字段，将选中的骨骼键控到剪辑的第一帧。"
+    },
+    {
+      "Key": "KEY_AnimationEditor_Apply_Key_Current_Frame",
+      "Text": "在当前帧应用关键帧"
+    },
+    {
+      "Key": "KEY_AnimationEditor_Apply_Key_Current_Frame_TT",
+      "Text": "在动画编辑器中，使用“骨骼”工具的“旋转和移动”字段，将选定的骨骼键控到播放帧上。"
+    },
+    {
+      "Key": "KEY_AnimationEditor_Apply_Key_Last_Frame",
+      "Text": "在末帧应用关键帧"
+    },
+    {
+      "Key": "KEY_AnimationEditor_Apply_Key_Last_Frame_TT",
+      "Text": "在动画编辑器中，使用“骨骼”工具中的“旋转和移动”字段，将选中的骨骼键控到剪辑的最后一帧。"
+    },
+    {
+      "Key": "KEY_AnimationEditor_Copy_Pose",
+      "Text": "复制姿态"
+    },
+    {
+      "Key": "KEY_AnimationEditor_Copy_Pose_TT",
+      "Text": "在动画编辑器中，复制每个键控骨骼（以及根骨骼）在播放帧的偏移量。"
+    },
+    {
+      "Key": "KEY_AnimationEditor_Paste_Offsets",
+      "Text": "粘贴偏移"
+    },
+    {
+      "Key": "KEY_AnimationEditor_Paste_Offsets_TT",
+      "Text": "在动画编辑器中，通过骨骼名称，在选定片段的播放帧处键入复制的偏移量。"
+    },
+    {
+      "Key": "KEY_CutsceneEditor_Deselect",
+      "Text": "取消选择"
+    },
+    {
+      "Key": "KEY_CutsceneEditor_Deselect_TT",
+      "Text": "在过场动画编辑器中，从当前选中的位置后退：停止在视口中选择位置，然后取消选择相机键，再取消选择事件（返回到过场动画的属性）。"
+    },
+    {
+      "Key": "KEY_MapEditor_Camera_Record_Toggle",
+      "Text": "录制摄像机：开始/停止片段"
+    },
+    {
+      "Key": "KEY_MapEditor_Camera_Record_Toggle_TT",
+      "Text": "当记录摄像机工具的记录模式开启时，开始记录视口摄像机的移动，再次按下按钮以停止并保存片段。"
+    },
+    {
+      "Key": "KEY_Save_All",
+      "Text": "全部保存"
+    },
+    {
+      "Key": "KEY_Save_All_TT",
+      "Text": "保存所有有未保存更改的编辑器。"
+    },
+    {
+      "Key": "KEY_Open_Command_Palette",
+      "Text": "快速打开"
+    },
+    {
+      "Key": "KEY_Open_Command_Palette_TT",
+      "Text": "搜索编辑器、参数、行、地图和文本，并跳转到所选项目。"
+    },
+    {
+      "Key": "KEY_Navigate_Back",
+      "Text": "后退"
+    },
+    {
+      "Key": "KEY_Navigate_Back_TT",
+      "Text": "在任何编辑器中返回上一个链接跳转前的位置。"
+    },
+    {
+      "Key": "KEY_Navigate_Forward",
+      "Text": "前进"
+    },
+    {
+      "Key": "KEY_Navigate_Forward_TT",
+      "Text": "后退后再次前进。"
+    },
+    {
+      "Key": "KEY_Switch_Editor_1",
+      "Text": "切换到编辑器 1"
+    },
+    {
+      "Key": "KEY_Switch_Editor_1_TT",
+      "Text": "显示编辑器栏中从上往下数第 1 个位置的编辑器。"
+    },
+    {
+      "Key": "KEY_Switch_Editor_2",
+      "Text": "切换到编辑器 2"
+    },
+    {
+      "Key": "KEY_Switch_Editor_2_TT",
+      "Text": "显示编辑器栏中从上往下数第 2 个位置的编辑器。"
+    },
+    {
+      "Key": "KEY_Switch_Editor_3",
+      "Text": "切换到编辑器 3"
+    },
+    {
+      "Key": "KEY_Switch_Editor_3_TT",
+      "Text": "显示编辑器栏中从上往下数第 3 个位置的编辑器。"
+    },
+    {
+      "Key": "KEY_Switch_Editor_4",
+      "Text": "切换到编辑器 4"
+    },
+    {
+      "Key": "KEY_Switch_Editor_4_TT",
+      "Text": "显示编辑器栏中从上往下数第 4 个位置的编辑器。"
+    },
+    {
+      "Key": "KEY_Switch_Editor_5",
+      "Text": "切换到编辑器 5"
+    },
+    {
+      "Key": "KEY_Switch_Editor_5_TT",
+      "Text": "显示编辑器栏中从上往下数第 5 个位置的编辑器。"
+    },
+    {
+      "Key": "KEY_Switch_Editor_6",
+      "Text": "切换到编辑器 6"
+    },
+    {
+      "Key": "KEY_Switch_Editor_6_TT",
+      "Text": "显示编辑器栏中从上往下数第 6 个位置的编辑器。"
+    },
+    {
+      "Key": "KEY_Switch_Editor_7",
+      "Text": "切换到编辑器 7"
+    },
+    {
+      "Key": "KEY_Switch_Editor_7_TT",
+      "Text": "显示编辑器栏中从上往下数第 7 个位置的编辑器。"
+    },
+    {
+      "Key": "KEY_Switch_Editor_8",
+      "Text": "切换到编辑器 8"
+    },
+    {
+      "Key": "KEY_Switch_Editor_8_TT",
+      "Text": "显示编辑器栏中从上往下数第 8 个位置的编辑器。"
+    },
+    {
+      "Key": "KEY_Switch_Editor_9",
+      "Text": "切换到编辑器 9"
+    },
+    {
+      "Key": "KEY_Switch_Editor_9_TT",
+      "Text": "显示编辑器栏中从上往下数第 9 个位置的编辑器。"
     }
   ]
 }

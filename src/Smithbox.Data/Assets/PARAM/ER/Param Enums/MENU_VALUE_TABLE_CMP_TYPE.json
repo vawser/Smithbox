@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "MENU_VALUE_TABLE_CMP_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "菜单值表比较类型"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Equal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "相等"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Matches when the value equals the row value."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "当值等于行值时匹配。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "At Least"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "至少"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Matches when the value is at least the row value."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "当值至少等于行值时匹配。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Always"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "始终"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Always matches."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "始终匹配。"
         }
       ]
     }

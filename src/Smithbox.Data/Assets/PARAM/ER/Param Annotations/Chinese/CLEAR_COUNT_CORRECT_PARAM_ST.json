@@ -1,0 +1,168 @@
+{
+  "Param": "CLEAR_COUNT_CORRECT_PARAM_ST",
+  "Type": "CLEAR_COUNT_CORRECT_PARAM_ST",
+  "Name": "CLEAR_COUNT_CORRECT_PARAM_ST",
+  "Description": "带有“Is NG+ Scaling”的 SpEffect 使用 NG+ 轮次缩放。行 ID 即通关次数，上限为 7：0 首次游玩，1 为 NG+，……7 为 NG+7 及以后。在《黄金树之影》区域的地图中改用 100-107 行（原版数值与 0-7 一致）。每个比率都会乘以对应的 SpEffect 值；比率小于等于 0 时该值按 1 计算（无效果），行 0 正是借此在首次游玩时关闭 NG+ 效果。",
+  "Fields": [
+    {
+      "Field": "MaxHpRate",
+      "Name": "最大生命值倍数",
+      "Description": "将NG+缩放的SpEffects的最大生命值比率进行倍数增加。为0或更低：该比率将被忽略（x1）。"
+    },
+    {
+      "Field": "MaxMpRate",
+      "Name": "最大FP倍率",
+      "Description": "将NG+缩放的SpEffects的最大FP率乘以此值。为0或更低时：该比率将被忽略（乘以1）。"
+    },
+    {
+      "Field": "MaxStaminaRate",
+      "Name": "最大精力乘数",
+      "Description": "将NG+缩放的SpEffects的最大体力率乘以此数值。为0或更低时：该数值将被忽略（乘以1）。"
+    },
+    {
+      "Field": "PhysicsAttackRate",
+      "Name": "攻击倍率：物理",
+      "Description": "将NG+缩放的SpEffects的物理攻击力提升率进行倍数计算。值为0或更低时：该提升率将被忽略（x1）。"
+    },
+    {
+      "Field": "SlashAttackRate",
+      "Name": "攻击倍率：斩击",
+      "Description": "将NG+缩放的SpEffects的斩击攻击力提升倍率乘以此数值。为0或更低时：该倍率将被忽略（x1）。"
+    },
+    {
+      "Field": "BlowAttackRate",
+      "Name": "攻击倍率：打击",
+      "Description": "将NG+缩放的SpEffects的攻击力提升率进行倍数增加。值为0或更低时：该提升率将被忽略（x1）。"
+    },
+    {
+      "Field": "ThrustAttackRate",
+      "Name": "攻击倍率：穿透",
+      "Description": "将NG+缩放的SpEffects的穿刺攻击力提升倍率相乘。值为0或更低时：该倍率将被忽略（x1）。"
+    },
+    {
+      "Field": "NeturalAttackRate",
+      "Name": "攻击倍率：标准",
+      "Description": "将标准（中性）攻击力提升率乘以NG+缩放的SpEffects。值为0或更低时：该提升率将被忽略（x1）。"
+    },
+    {
+      "Field": "MagicAttackRate",
+      "Name": "攻击倍率：魔法",
+      "Description": "将NG+缩放的SpEffects的魔法攻击力提升倍率相乘。值为0或更低时：该倍率将被忽略（x1）。"
+    },
+    {
+      "Field": "FireAttackRate",
+      "Name": "攻击倍率：火焰",
+      "Description": "将NG+缩放的SpEffects的火攻击力提升倍率相乘。值为0或更低时：该倍率将被忽略（x1）。"
+    },
+    {
+      "Field": "ThunderAttackRate",
+      "Name": "攻击倍率：闪电",
+      "Description": "将NG+缩放的SpEffects的闪电攻击力提升倍率进行倍数计算。0或更低：该倍率将被忽略（x1）。"
+    },
+    {
+      "Field": "DarkAttackRate",
+      "Name": "攻击倍率：神圣",
+      "Description": "将NG+缩放的SpEffects的神圣攻击力提升倍率进行相乘。值为0或更低时：该倍率将被忽略（x1）。"
+    },
+    {
+      "Field": "PhysicsDefenseRate",
+      "Name": "防御倍率：物理",
+      "Description": "将NG+缩放的SpEffects的物理防御率进行倍数增加。0或更低：该防御率将被忽略（x1）。"
+    },
+    {
+      "Field": "MagicDefenseRate",
+      "Name": "防御倍率：魔法",
+      "Description": "将NG+缩放的SpEffects的魔法防御率乘以该数值。为0或更低时：该防御率将被忽略（x1）。"
+    },
+    {
+      "Field": "FireDefenseRate",
+      "Name": "防御倍率：火焰",
+      "Description": "将NG+缩放的SpEffects的火防御率乘以该数值。为0或更低时：该防御率将被忽略（x1）。"
+    },
+    {
+      "Field": "ThunderDefenseRate",
+      "Name": "防御倍率：闪电",
+      "Description": "将闪电防御率乘以NG+缩放的SpEffects。值为0或更低时：该防御率将被忽略（x1）。"
+    },
+    {
+      "Field": "DarkDefenseRate",
+      "Name": "防御倍率：神圣",
+      "Description": "将神圣防御率乘以NG+缩放的SpEffects。为0或更低时：该防御率将被忽略（x1）。"
+    },
+    {
+      "Field": "StaminaAttackRate",
+      "Name": "精力攻击倍率",
+      "Description": "将NG+缩放的SpEffects的精力攻击率乘以一定数值。为0或更低时：该比率将被忽略（x1）。"
+    },
+    {
+      "Field": "SoulRate",
+      "Name": "卢恩掉落倍率",
+      "Description": "将卢恩（灵魂）的NG+效果缩放率乘以此数值。为0或更低时：该缩放率将被忽略（x1）。"
+    },
+    {
+      "Field": "PoisionResistRate",
+      "Name": "抵抗倍数：毒药",
+      "Description": "将NG+缩放的SpEffects的毒抗率乘以该数值。为0或更低时：该数值将被忽略（乘以1）。"
+    },
+    {
+      "Field": "DiseaseResistRate",
+      "Name": "抵抗系数：猩红旋转",
+      "Description": "将NG+缩放的SpEffects的猩红腐烂抗性率乘以一定数值。为0或更低时：该抗性率将被忽略（乘以1）。"
+    },
+    {
+      "Field": "BloodResistRate",
+      "Name": "抵抗系数：血液损失",
+      "Description": "将NG+缩放的SpEffects的血损抗性率乘以该数值。为0或更低时：该抗性率将被忽略（乘以1）。"
+    },
+    {
+      "Field": "CurseResistRate",
+      "Name": "抵抗系数：死亡枯萎",
+      "Description": "将NG+缩放的SpEffects的死亡枯萎抗性率乘以一定数值。为0或更低时：该抗性率将被忽略（乘以1）。"
+    },
+    {
+      "Field": "FreezeResistRate",
+      "Name": "抵抗系数：霜冻效应",
+      "Description": "将NG+缩放的SpEffects的霜冻抗性率乘以该数值。为0或更低时：该抗性率将被忽略（乘以1）。"
+    },
+    {
+      "Field": "BloodDamageRate",
+      "Name": "疾病伤害倍率：失血量",
+      "Description": "将NG+缩放的SpEffects的血损伤害修正值乘以此数值（血损触发对角色造成的HP伤害）。0或更低：忽略（x1）。"
+    },
+    {
+      "Field": "SuperArmorDamageRate",
+      "Name": "力量伤害倍率",
+      "Description": "乘以 NG+ 周目缩放 SpEffect 的韧性伤害承受倍率。0 或更低：忽略该倍率（×1）。原版每周目都会降低它（NG+2 为 0.95，NG+7 降至 0.6）。"
+    },
+    {
+      "Field": "FreezeDamageRate",
+      "Name": "疾病伤害倍率：霜冻",
+      "Description": "将NG+缩放的SpEffects的霜冻伤害修正值乘以1。为0或更低：忽略（x1）。"
+    },
+    {
+      "Field": "SleepResistRate",
+      "Name": "抵抗倍数：睡眠",
+      "Description": "将NG+缩放的SpEffects的睡眠抗性率增加。0或更低：该比率将被忽略（x1）。"
+    },
+    {
+      "Field": "MadnessResistRate",
+      "Name": "抵抗倍数：疯狂",
+      "Description": "将NG+缩放的SpEffects的疯狂抗性率乘以该数值。为0或更低时：该抗性率将被忽略（x1）。"
+    },
+    {
+      "Field": "SleepDamageRate",
+      "Name": "疾病伤害倍率：睡眠",
+      "Description": "将睡眠效果对HP的伤害按NG+的缩放比例乘以SpEffects。游戏将其应用于SpEffects的冰冻伤害修正，因为睡眠伤害使用该值。0或更低：忽略（x1）。"
+    },
+    {
+      "Field": "MadnessDamageRate",
+      "Name": "疾病伤害倍率：疯狂",
+      "Description": "将NG+缩放的SpEffects的疯狂伤害修正值乘以1。为0或更低：忽略（x1）。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

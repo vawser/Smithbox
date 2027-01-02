@@ -1,0 +1,120 @@
+{
+  "Entries": [
+    {
+      "Key": "UNSAVED_Header",
+      "Text": "未保存的更改"
+    },
+    {
+      "Key": "UNSAVED_Message_Exit",
+      "Text": "有未保存的更改。要在 Smithbox 关闭前保存吗？"
+    },
+    {
+      "Key": "UNSAVED_Message_Unload",
+      "Text": "项目“{0}”有未保存的更改。在卸载之前先保存吗？"
+    },
+    {
+      "Key": "UNSAVED_Message_Reload",
+      "Text": "项目“{0}”有未保存的更改。在重新加载之前请保存它们吗？"
+    },
+    {
+      "Key": "UNSAVED_Message_Remove",
+      "Text": "项目“{0}”有未保存的更改。在删除之前请保存它们吗？"
+    },
+    {
+      "Key": "UNSAVED_Save_Incomplete",
+      "Text": "部分更改无法保存，已列在下方。详情请查看日志。"
+    },
+    {
+      "Key": "UNSAVED_Editor_Entry",
+      "Text": "{0} ({1})"
+    },
+    {
+      "Key": "UNSAVED_Saving",
+      "Text": "正在保存..."
+    },
+    {
+      "Key": "UNSAVED_Action_Save_All",
+      "Text": "保存全部"
+    },
+    {
+      "Key": "UNSAVED_Action_Save_All_TT",
+      "Text": "保存列出的所有更改，然后继续。如有任何保存失败，此提示将保持打开。"
+    },
+    {
+      "Key": "UNSAVED_Action_Discard_Exit",
+      "Text": "退出无需保存"
+    },
+    {
+      "Key": "UNSAVED_Action_Discard_Unload",
+      "Text": "未保存就卸载"
+    },
+    {
+      "Key": "UNSAVED_Action_Discard_Reload",
+      "Text": "不保存的情况下重新加载"
+    },
+    {
+      "Key": "UNSAVED_Action_Discard_Remove",
+      "Text": "不保存并移除"
+    },
+    {
+      "Key": "UNSAVED_Action_Discard_TT",
+      "Text": "继续并丢弃列出的更改。"
+    },
+    {
+      "Key": "UNSAVED_Action_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "UNSAVED_Action_Cancel_TT",
+      "Text": "保留更改内容，不要继续。"
+    },
+    {
+      "Key": "UNSAVED_Save_Failed_Log",
+      "Text": "{0} 未能保存其未保存的更改。"
+    },
+    {
+      "Key": "UNSAVED_Check_Failed",
+      "Text": "无法检查 {0} 是否有未保存的更改。"
+    },
+    {
+      "Key": "UNSAVED_Check_Failed_Exit",
+      "Text": "未能检查未保存的更改，因此Smithbox在未经询问的情况下关闭了。"
+    },
+    {
+      "Key": "UNSAVED_Configuration",
+      "Text": "项目配置"
+    },
+    {
+      "Key": "UNSAVED_Configuration_File",
+      "Text": "设置尚未在更新时应用（保存时未重新加载项目）"
+    },
+    {
+      "Key": "UNSAVED_Metadata_Aliases",
+      "Text": "项目别名"
+    },
+    {
+      "Key": "UNSAVED_Metadata_Enums",
+      "Text": "项目参数枚举"
+    },
+    {
+      "Key": "UNSAVED_Metadata_Enums_File",
+      "Text": "参数枚举（保存到项目）"
+    },
+    {
+      "Key": "UNSAVED_Map_Load_List",
+      "Text": "加载列表"
+    },
+    {
+      "Key": "UNSAVED_Map_Entry_File_List",
+      "Text": "进入文件列表"
+    },
+    {
+      "Key": "UNSAVED_Map_Parts_Token_ID_List",
+      "Text": "部件令牌ID列表"
+    },
+    {
+      "Key": "UNSAVED_Map_AI_Thread_Info",
+      "Text": "AI 线程信息"
+    }
+  ]
+}

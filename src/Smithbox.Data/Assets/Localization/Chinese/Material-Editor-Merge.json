@@ -1,0 +1,476 @@
+{
+  "Entries": [
+    {
+      "Key": "MAT_Merge_Header",
+      "Text": "合并"
+    },
+    {
+      "Key": "MAT_Merge_Hint",
+      "Text": "将来自另一个项目的材质、材质文件或JSON导出文件引入此项目。每种材质都会与游戏自身的材质进行比较，因此只保留源文件发生更改的部分，而保留您的编辑内容。审核计划，然后将其作为一个撤销步骤应用。在您保存之前，没有任何内容被保存。"
+    },
+    {
+      "Key": "MAT_Merge_Menu",
+      "Text": "合并"
+    },
+    {
+      "Key": "MAT_Merge_Menu_TT",
+      "Text": "在工具窗口中打开合并。"
+    },
+    {
+      "Key": "MAT_Merge_Source_Header",
+      "Text": "来源"
+    },
+    {
+      "Key": "MAT_Merge_Source_Header_TT",
+      "Text": "要合并的材质的来源。"
+    },
+    {
+      "Key": "MAT_Merge_Source_Project",
+      "Text": "另一个项目"
+    },
+    {
+      "Key": "MAT_Merge_Source_Project_TT",
+      "Text": "同一游戏的项目。只有其自身文件夹中的材质文件夹被读取：其他所有文件夹都是游戏的，因此没有需要合并的内容。"
+    },
+    {
+      "Key": "MAT_Merge_Source_MaterialFile",
+      "Text": "材质或文件夹文件"
+    },
+    {
+      "Key": "MAT_Merge_Source_MaterialFile_TT",
+      "Text": "单独的 .mtd 或 .matbin，与同名的您的材质匹配；或整个绑定包（.mtdbnd、.matbinbnd），其中每个材质与您同名文件绑定包中的材质匹配。支持压缩和未压缩文件。"
+    },
+    {
+      "Key": "MAT_Merge_Source_JsonExport",
+      "Text": "JSON 导出"
+    },
+    {
+      "Key": "MAT_Merge_Source_JsonExport_TT",
+      "Text": "以JSON格式 exported（导出或复制为JSON），与您记录的名称的材质相匹配；或者从Export Modified as JSON中选取的材质，每种材质都放回其原来的绑定器中。"
+    },
+    {
+      "Key": "MAT_Merge_No_Projects",
+      "Text": "没有其他该游戏的项目。请在项目编辑器中添加一个。"
+    },
+    {
+      "Key": "MAT_Merge_No_Path",
+      "Text": "未选择文件"
+    },
+    {
+      "Key": "MAT_Merge_Browse_Material",
+      "Text": "浏览..."
+    },
+    {
+      "Key": "MAT_Merge_Browse_Material_TT",
+      "Text": "选择一个.mtd或.matbin文件，或者一个材质绑定文件。"
+    },
+    {
+      "Key": "MAT_Merge_Browse_Json",
+      "Text": "浏览..."
+    },
+    {
+      "Key": "MAT_Merge_Browse_Json_TT",
+      "Text": "选择材质 JSON 导出文件。"
+    },
+    {
+      "Key": "MAT_Merge_Source_Read_Failed",
+      "Text": "文件无法读取：{0}"
+    },
+    {
+      "Key": "MAT_Merge_Source_Not_Material",
+      "Text": "该文件不是MTD、MATBIN或它们的绑定文件。"
+    },
+    {
+      "Key": "MAT_Merge_Source_Not_Json",
+      "Text": "该文件不是材质JSON导出或设置。"
+    },
+    {
+      "Key": "MAT_Merge_Source_Bad_Param",
+      "Text": "导出内容的参数 {0} 的类型或值不符合要求。"
+    },
+    {
+      "Key": "MAT_Merge_Source_Project_Not_Loaded",
+      "Text": "项目无法加载。"
+    },
+    {
+      "Key": "MAT_Merge_Source_No_Project_Folder",
+      "Text": "项目文件夹不存在：{0}"
+    },
+    {
+      "Key": "MAT_Merge_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "MAT_Merge_Options_Header_TT",
+      "Text": "该计划默认设置。之后您可以更改每种材质的选择。"
+    },
+    {
+      "Key": "MAT_Merge_Conflict_Mode",
+      "Text": "当双方更改了同一项时："
+    },
+    {
+      "Key": "MAT_Merge_Conflict_Mode_TT",
+      "Text": "冲突时的默认处理：参数、采样器或纹理，你和源代码对它们的修改方式不同。"
+    },
+    {
+      "Key": "MAT_Merge_Conflict_Mode_KeepMine",
+      "Text": "保留我的"
+    },
+    {
+      "Key": "MAT_Merge_Conflict_Mode_KeepMine_TT",
+      "Text": "在每次冲突中保持你的价值不变；它们的其他变化仍然会被合并。"
+    },
+    {
+      "Key": "MAT_Merge_Conflict_Mode_TakeTheirs",
+      "Text": "采用源版本"
+    },
+    {
+      "Key": "MAT_Merge_Conflict_Mode_TakeTheirs_TT",
+      "Text": "在每次冲突中获取它们的价值。"
+    },
+    {
+      "Key": "MAT_Merge_Conflict_Mode_Skip",
+      "Text": "跳过该材质"
+    },
+    {
+      "Key": "MAT_Merge_Conflict_Mode_Skip_TT",
+      "Text": "将存在冲突的材质保持原样，逐一决定如何处理。"
+    },
+    {
+      "Key": "MAT_Merge_Include_Additions",
+      "Text": "添加新材质"
+    },
+    {
+      "Key": "MAT_Merge_Include_Additions_TT",
+      "Text": "仅添加源文件拥有的材质。关闭后，它们会被列出但被跳过。"
+    },
+    {
+      "Key": "MAT_Merge_Include_Removals",
+      "Text": "删除他们删除的材质"
+    },
+    {
+      "Key": "MAT_Merge_Include_Removals_TT",
+      "Text": "删除其他项目从其文件夹中删除的游戏材质。您修改的材质默认不会被删除。"
+    },
+    {
+      "Key": "MAT_Merge_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MAT_Merge_Actions_Header_TT",
+      "Text": "“分析”会生成计划而不更改任何内容。“应用”会将其作为一次撤销步骤执行。"
+    },
+    {
+      "Key": "MAT_Merge_Analyse",
+      "Text": "分析"
+    },
+    {
+      "Key": "MAT_Merge_Analysing",
+      "Text": "正在分析..."
+    },
+    {
+      "Key": "MAT_Merge_Analyse_TT",
+      "Text": "将源代码与你的材质和游戏代码进行比较，并列出合并会产生的效果。"
+    },
+    {
+      "Key": "MAT_Merge_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "MAT_Merge_Apply_TT",
+      "Text": "将计划中所有未跳过且未受阻的内容作为一次撤销步骤合并。分析后您编辑过的材质会保持不变。"
+    },
+    {
+      "Key": "MAT_Merge_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "MAT_Merge_Clear_TT",
+      "Text": "放弃计划。"
+    },
+    {
+      "Key": "MAT_Merge_Plan_Header",
+      "Text": "计划"
+    },
+    {
+      "Key": "MAT_Merge_Plan_Header_TT",
+      "Text": "双击材质可以打开它。"
+    },
+    {
+      "Key": "MAT_Merge_Not_Run",
+      "Text": "请选择来源并按“分析”。"
+    },
+    {
+      "Key": "MAT_Merge_Plan_Summary",
+      "Text": "{0} 添加，{1} 由他们更改，{2} 由双方更改，{3} 冲突，{4} 由他们删除。{5} 不需要任何内容。"
+    },
+    {
+      "Key": "MAT_Merge_Plan_Skipped",
+      "Text": "{0} 未合并（悬停查看原因）"
+    },
+    {
+      "Key": "MAT_Merge_Target_Binder",
+      "Text": "将新文件 {0} 添加到："
+    },
+    {
+      "Key": "MAT_Merge_Target_Binder_TT",
+      "Text": "当来源未指明新材质属于哪个绑定包时，新材质将进入此绑定包。"
+    },
+    {
+      "Key": "MAT_Merge_No_Binder",
+      "Text": "没有绑定器"
+    },
+    {
+      "Key": "MAT_Merge_Filter_TT",
+      "Text": "仅显示部分材质。"
+    },
+    {
+      "Key": "MAT_Merge_Filter_All",
+      "Text": "全部"
+    },
+    {
+      "Key": "MAT_Merge_Filter_Conflicts",
+      "Text": "冲突"
+    },
+    {
+      "Key": "MAT_Merge_Filter_Additions",
+      "Text": "添加内容"
+    },
+    {
+      "Key": "MAT_Merge_Filter_Changes",
+      "Text": "更改"
+    },
+    {
+      "Key": "MAT_Merge_Filter_Removals",
+      "Text": "删除"
+    },
+    {
+      "Key": "MAT_Merge_Filter_Blocked",
+      "Text": "被阻挡"
+    },
+    {
+      "Key": "MAT_Merge_Name_Filter",
+      "Text": "按名称过滤"
+    },
+    {
+      "Key": "MAT_Merge_All_Conflicts_Mine",
+      "Text": "所有冲突：保留我的"
+    },
+    {
+      "Key": "MAT_Merge_All_Conflicts_Mine_TT",
+      "Text": "在每次冲突中保持你的价值，并跳过那些只能整体获取的材质。"
+    },
+    {
+      "Key": "MAT_Merge_All_Conflicts_Theirs",
+      "Text": "所有冲突：拿走他们的"
+    },
+    {
+      "Key": "MAT_Merge_All_Conflicts_Theirs_TT",
+      "Text": "在每次冲突中考虑它们的价值，以及那些无法逐条合并的整个材质。"
+    },
+    {
+      "Key": "MAT_Merge_Column_Kind",
+      "Text": "类型"
+    },
+    {
+      "Key": "MAT_Merge_Column_Material",
+      "Text": "材质"
+    },
+    {
+      "Key": "MAT_Merge_Column_Choice",
+      "Text": "做"
+    },
+    {
+      "Key": "MAT_Merge_Item_TT",
+      "Text": "在 {0}。双击以打开您的材质。"
+    },
+    {
+      "Key": "MAT_Merge_Name_Taken_Short",
+      "Text": "（名称已占用）"
+    },
+    {
+      "Key": "MAT_Merge_Blocked_Short",
+      "Text": "被阻止了"
+    },
+    {
+      "Key": "MAT_Merge_Kind_Add",
+      "Text": "添加"
+    },
+    {
+      "Key": "MAT_Merge_Kind_Add_TT",
+      "Text": "只有来源拥有此材质。"
+    },
+    {
+      "Key": "MAT_Merge_Kind_Change",
+      "Text": "已更改"
+    },
+    {
+      "Key": "MAT_Merge_Kind_Change_TT",
+      "Text": "只有来源更改了此材质：采用源版本。"
+    },
+    {
+      "Key": "MAT_Merge_Kind_Combine",
+      "Text": "两者都已更改"
+    },
+    {
+      "Key": "MAT_Merge_Kind_Combine_TT",
+      "Text": "你和来源改变了不同的内容：两者都被保留了下来。"
+    },
+    {
+      "Key": "MAT_Merge_Kind_Conflict",
+      "Text": "冲突"
+    },
+    {
+      "Key": "MAT_Merge_Kind_Conflict_TT",
+      "Text": "您和来源以不同方式更改了同一项。"
+    },
+    {
+      "Key": "MAT_Merge_Kind_Removed",
+      "Text": "已删除"
+    },
+    {
+      "Key": "MAT_Merge_Kind_Removed_TT",
+      "Text": "另一个项目从其文件夹中删除了这款游戏的材质。"
+    },
+    {
+      "Key": "MAT_Merge_Reason_BothChanged",
+      "Text": "你和来源对相同的参数、采样器或纹理进行了不同的修改。请在下方选择每个条目。"
+    },
+    {
+      "Key": "MAT_Merge_Reason_BothAdded",
+      "Text": "您和来源都添加了此名称的材质，但内容不同。请在下方逐项选择。"
+    },
+    {
+      "Key": "MAT_Merge_Reason_ShaderChanged",
+      "Text": "你和来源都改变了着色器。材质的参数属于其着色器，因此只能整体获取或跳过。"
+    },
+    {
+      "Key": "MAT_Merge_Reason_RepeatedNames",
+      "Text": "参数、采样器或纹理名称出现两次，因此无法匹配条目。只能整体选取或跳过。"
+    },
+    {
+      "Key": "MAT_Merge_Reason_DeletedByMe",
+      "Text": "你删除了这个游戏素材，而来源方已经修改了它。请把它们拿回去重新添加。"
+    },
+    {
+      "Key": "MAT_Merge_Reason_ChangedByMe",
+      "Text": "另一个项目删除了此材质，但您更改了它。除非您选择“删除”，否则会保留它。"
+    },
+    {
+      "Key": "MAT_Merge_Choice_Merge",
+      "Text": "合并"
+    },
+    {
+      "Key": "MAT_Merge_Choice_Add",
+      "Text": "添加"
+    },
+    {
+      "Key": "MAT_Merge_Choice_Take",
+      "Text": "采用源版本"
+    },
+    {
+      "Key": "MAT_Merge_Choice_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "MAT_Merge_Choice_Theirs",
+      "Text": "拿走他们的全部"
+    },
+    {
+      "Key": "MAT_Merge_Choice_AddNumbered",
+      "Text": "添加为新的（编号）"
+    },
+    {
+      "Key": "MAT_Merge_Choice_Skip",
+      "Text": "跳过"
+    },
+    {
+      "Key": "MAT_Merge_Detail_Header",
+      "Text": "{0}"
+    },
+    {
+      "Key": "MAT_Merge_Detail_Header_TT",
+      "Text": "每个与游戏、您和源代码不同的标题字段、参数、采样器或纹理。双击某个条目即可在您的材质中找到它。"
+    },
+    {
+      "Key": "MAT_Merge_Name_Taken",
+      "Text": "您的项目已经在另一个文件夹或文件夹中包含了{0}（{1}）。模型会根据名称查找材质，因此同一个名称的两个模型无法同时被使用：可以将其合并到您的项目中，或者将它们添加在编号名称下，或者跳过。"
+    },
+    {
+      "Key": "MAT_Merge_Blocked",
+      "Text": "合并后的材质有错误，因此不会应用。请选择其他方式，或跳过它。"
+    },
+    {
+      "Key": "MAT_Merge_Column_Entry",
+      "Text": "条目"
+    },
+    {
+      "Key": "MAT_Merge_Column_Change",
+      "Text": "更改"
+    },
+    {
+      "Key": "MAT_Merge_Column_Vanilla",
+      "Text": "游戏"
+    },
+    {
+      "Key": "MAT_Merge_Column_Mine",
+      "Text": "我的"
+    },
+    {
+      "Key": "MAT_Merge_Column_Theirs",
+      "Text": "源版本"
+    },
+    {
+      "Key": "MAT_Merge_Column_Use",
+      "Text": "使用"
+    },
+    {
+      "Key": "MAT_Merge_Entry_Add",
+      "Text": "已添加"
+    },
+    {
+      "Key": "MAT_Merge_Entry_Change",
+      "Text": "已更改"
+    },
+    {
+      "Key": "MAT_Merge_Entry_Remove",
+      "Text": "已移除"
+    },
+    {
+      "Key": "MAT_Merge_Entry_Conflict",
+      "Text": "冲突"
+    },
+    {
+      "Key": "MAT_Merge_Side_Mine",
+      "Text": "我的"
+    },
+    {
+      "Key": "MAT_Merge_Side_Theirs",
+      "Text": "它们的"
+    },
+    {
+      "Key": "MAT_Merge_Absent",
+      "Text": "（无）"
+    },
+    {
+      "Key": "MAT_Merge_Log_Analysed",
+      "Text": "来自{0}的材质合并：{1}需要添加，{2}已被修改，{3}已被双方修改，{4}存在冲突，{5}已被删除，{6}不需要修改。"
+    },
+    {
+      "Key": "MAT_Merge_Log_Skipped",
+      "Text": "材质合并：{0} 未合并：{1}"
+    },
+    {
+      "Key": "MAT_Merge_Log_Source_Failed",
+      "Text": "材质合并无法读取 {0}：{1}"
+    },
+    {
+      "Key": "MAT_Merge_Log_Analysis_Failed",
+      "Text": "“材质合并”无法分析 {0}。"
+    },
+    {
+      "Key": "MAT_Merge_Applied",
+      "Text": "合并后：{0} 已更改，{1} 已添加，{2} 已删除。{3} 保持不变（自分析以来未修改），{4} 未应用（错误，或没有绑定项可添加）。"
+    }
+  ]
+}

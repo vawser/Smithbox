@@ -1,0 +1,31 @@
+{
+  "ID": "ColorGrading[Yebis]",
+  "Name": "色彩调色",
+  "Description": "使用查找表（LUTs）进行颜色分级，以重新映射场景颜色，以实现艺术或电影效果。支持随时间在分级配置文件之间实现平滑过渡。",
+  "Fields": [
+    {
+      "ID": "Yebis-ColorGrading-Enable",
+      "Name": "启用色彩分级",
+      "Description": "启用或禁用颜色分级通道。当禁用时，场景将以没有基于LUT的颜色调整的方式显示。",
+      "Type": "IntField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "Yebis-LutSourceId",
+      "Name": "查找表源标识符",
+      "Description": "颜色分级LUT纹理的标识符。定义了应用于最终图像的颜色转换。",
+      "Type": "IntField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "ColorGrading FadeTime",
+      "Name": "褪色时间",
+      "Description": "从当前lut过渡到新lut的持续时间（以秒为单位），以实现颜色分级预设之间的平滑过渡。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    }
+  ]
+}

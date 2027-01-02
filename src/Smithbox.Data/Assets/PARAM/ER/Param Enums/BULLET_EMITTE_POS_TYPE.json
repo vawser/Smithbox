@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "Emit Position"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "发射位置"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Dummy Poly"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "虚拟多边形"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Created at the shooter's emit dummy poly. Shot angles apply."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在射击游戏的发射假人多边形中创建。射击角度适用。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Around Shooter"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "关于射击游戏"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Created at a random point around the shooter within Random Create Radius."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在随机创建半径内的射击者周围随机位置创建。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Dummy Poly (Levelled)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "Dummy 多边形 (水平)"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Created at the dummy poly with a level orientation (up = world up). Shot angles apply. Used for meteors."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在虚拟多边形中创建，具有水平方向定位（上方向为世界向上）。射击角度适用。用于流星。"
         }
       ]
     },
@@ -58,12 +86,20 @@
         {
           "Language": "English",
           "Text": "At Target"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在Target"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Created relative to a nearby enemy or the target; falls back to the bullet origin."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "相对于附近的敌人或目标创建；返回到子弹起源位置。"
         }
       ]
     },
@@ -73,12 +109,20 @@
         {
           "Language": "English",
           "Text": "Around Nearest Enemy"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "靠近最近的敌人"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Created at a random point around the nearest enemy within Random Create Radius."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在随机创建半径内的最近敌人周围随机位置创建。"
         }
       ]
     },
@@ -88,12 +132,20 @@
         {
           "Language": "English",
           "Text": "Parent Bullet"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "父子弹"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "For child bullets: created at the parent bullet instead of the hit location."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "对于子子弹：在父子弹处创建，而不是在命中位置。"
         }
       ]
     },
@@ -103,12 +155,20 @@
         {
           "Language": "English",
           "Text": "Stored Placement"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "存储的位置"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Created from a placement stored on the bullet (above and behind the target in vanilla use); otherwise at the dummy poly."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "从存储在子弹上的位置创建（在普通使用中位于目标上方和后方）；否则位于虚拟多边形处。"
         }
       ]
     }

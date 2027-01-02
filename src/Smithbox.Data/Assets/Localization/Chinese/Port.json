@@ -1,0 +1,240 @@
+{
+  "Entries": [
+    {
+      "Key": "PORT_No_Projects_Of_Type",
+      "Text": "没有 {0} 项目。请先在项目编辑器中创建一个。"
+    },
+    {
+      "Key": "PORT_Col_Name",
+      "Text": "名称"
+    },
+    {
+      "Key": "PORT_Col_Project_Folder",
+      "Text": "项目文件夹"
+    },
+    {
+      "Key": "PORT_Col_Game_Folder",
+      "Text": "游戏文件夹"
+    },
+    {
+      "Key": "PORT_Refresh_Projects",
+      "Text": "刷新项目列表"
+    },
+    {
+      "Key": "PORT_Refresh_Projects_TT",
+      "Text": "重新读取已存储的项目，以包含此窗口打开期间在 Smithbox 中创建的项目。"
+    },
+    {
+      "Key": "PORT_Need_Input",
+      "Text": "选择输入项目。"
+    },
+    {
+      "Key": "PORT_Need_Output",
+      "Text": "选择一个输出项目。"
+    },
+    {
+      "Key": "PORT_Missing_Game_Folder",
+      "Text": "{0}：游戏文件夹{1}不存在。"
+    },
+    {
+      "Key": "PORT_Missing_Project_Folder",
+      "Text": "{0}：项目文件夹 {1} 不存在。"
+    },
+    {
+      "Key": "PORT_Same_Folder",
+      "Text": "输入和输出项目使用相同的文件夹。"
+    },
+    {
+      "Key": "PORT_No_Oodle",
+      "Text": "{0} 中没有 Oodle 库（oo2core）：没有它游戏文件无法读取。"
+    },
+    {
+      "Key": "PORT_Missing_Asset",
+      "Text": "缺少移植数据：{0}"
+    },
+    {
+      "Key": "PORT_Project_Read_Failed",
+      "Text": "无法读取项目文件 {0}。"
+    },
+    {
+      "Key": "PORT_Reading_Maps",
+      "Text": "阅读两个项目的地图……"
+    },
+    {
+      "Key": "PORT_Read_Maps_Failed",
+      "Text": "无法读取所选项目的地图。"
+    },
+    {
+      "Key": "PORT_DS3_Map",
+      "Text": "《黑暗之魂3》地图"
+    },
+    {
+      "Key": "PORT_ER_Map",
+      "Text": "ER 地图"
+    },
+    {
+      "Key": "PORT_NR_Map",
+      "Text": "NR 地图"
+    },
+    {
+      "Key": "PORT_DB_NT_Map",
+      "Text": "Duskbloods 地图"
+    },
+    {
+      "Key": "PORT_SDT_Map",
+      "Text": "《只狼》地图"
+    },
+    {
+      "Key": "PORT_BB_Map",
+      "Text": "血源诅咒地图"
+    },
+    {
+      "Key": "PORT_DS1R_Map",
+      "Text": "《黑暗之魂》重制版地图"
+    },
+    {
+      "Key": "PORT_Target_Map",
+      "Text": "目标地图"
+    },
+    {
+      "Key": "PORT_Pick_Map",
+      "Text": "（选择一张地图）"
+    },
+    {
+      "Key": "PORT_Offset",
+      "Text": "偏移"
+    },
+    {
+      "Key": "PORT_Offset_TT",
+      "Text": "加到每个移植部件的位置上，使移植地图远离目标地图自身的内容（例如，放在其下方远处）。"
+    },
+    {
+      "Key": "PORT_Clear_Target",
+      "Text": "清除现有的地图内容"
+    },
+    {
+      "Key": "PORT_Clear_Target_TT",
+      "Text": "在添加移植前，先从目标地图的 MSB 中移除其原版地图部件、碰撞、连接碰撞、资产、敌人与假人，以及放置它们的事件。玩家出生点与项目新增内容会保留。关闭此选项再次运行移植，会恢复先前移除的内容。在依靠自身碰撞切换渲染内容的地图中（如《黑夜君临》的据点、m10_00），清除它们可能导致移植来的资产与玩家不可见。"
+    },
+    {
+      "Key": "PORT_Collision",
+      "Text": "移植碰撞"
+    },
+    {
+      "Key": "PORT_Collision_TT",
+      "Text": "在 ER 地图的 binder 中，将 DS3 地图的 h 和 l 碰撞重建为艾尔登法环碰撞，重新映射碰撞表面，并添加其碰撞部件。"
+    },
+    {
+      "Key": "PORT_Collision_TT_ER_NR",
+      "Text": "将《艾尔登法环》地图的h和l碰撞部分复制到目标地图的绑定文件中，同时添加《黑夜君临时》中《艾尔登法环》中未重新映射的少数表面部分，并添加其碰撞部件。"
+    },
+    {
+      "Key": "PORT_Collision_TT_NR_ER",
+      "Text": "将NR地图的h和l碰撞部分复制到目标地图的绑定文件中，并将《艾尔登法环》中缺失的Nightreign表面重新映射，同时添加其碰撞部分。"
+    },
+    {
+      "Key": "PORT_Collision_TT_DB_NT_ER",
+      "Text": "将Duskbloods地图的h和l碰撞部分复制到目标地图的绑定文件中，并将Elden Ring中缺少的少数表面设置为默认表面，然后添加其碰撞部分。"
+    },
+    {
+      "Key": "PORT_Collision_TT_SDT_ER",
+      "Text": "在目标地图的 binder 中，将只狼地图的 h 和 l 碰撞重建为艾尔登法环碰撞，把只狼表面设为最接近的艾尔登法环表面（只狼表面本身不具备燃烧、腐败或中毒效果时，不会新增这些效果），并添加其碰撞部件。"
+    },
+    {
+      "Key": "PORT_Collision_TT_BB_ER",
+      "Text": "在目标地图的绑定文件中，将《血源诅咒》的h和l碰撞效果重建为《艾尔登法环》的碰撞效果，并将《血源诅咒》的表面设置为最接近《艾尔登法环》的表面（那些不会燃烧、腐烂或中毒的表面除外；其中毒和血液表面变为普通的浅层液体），并添加其碰撞部件。"
+    },
+    {
+      "Key": "PORT_Collision_TT_DS1R_ER",
+      "Text": "在目标地图的绑定文件中，将《黑暗之魂》的h和l碰撞效果重建为《艾尔登法环》的碰撞效果，其表面设置为与《艾尔登法环》最接近的表面（熔岩仍然会燃烧，深毒沼泽仍然会中毒；其他表面不会造成伤害），并添加其碰撞部件。"
+    },
+    {
+      "Key": "PORT_Objects",
+      "Text": "移植对象"
+    },
+    {
+      "Key": "PORT_Objects_TT",
+      "Text": "将 DS3 地图的静态和可破坏物体移植为艾尔登法环资产，包括模型、纹理、物理效果（含破坏状态），并在参数编辑器中为每个物体添加一条资产参数行。不包括动画和布料物体。"
+    },
+    {
+      "Key": "PORT_Objects_ER_NR",
+      "Text": "移植资产"
+    },
+    {
+      "Key": "PORT_Objects_TT_ER_NR",
+      "Text": "将《艾尔登法环》地图的资产重新命名：包括模型、纹理、物理效果、损坏状态以及动画，并从《艾尔登法环》的参数编辑器中复制出一行资产参数进行添加。由于事件没有被移植，因此事件开始的动画将不会播放。"
+    },
+    {
+      "Key": "PORT_Objects_NR_ER",
+      "Text": "移植资产"
+    },
+    {
+      "Key": "PORT_Objects_TT_NR_ER",
+      "Text": "以新名称移植 NR 地图的资产：其模型、纹理、物理效果、破坏状态和动画，并在参数编辑器中为每个资产添加一条从黑夜君临复制的资产参数行。由事件启动的动画不会播放，因为事件不会被移植。"
+    },
+    {
+      "Key": "PORT_Objects_DB_NT_ER",
+      "Text": "移植资产"
+    },
+    {
+      "Key": "PORT_Objects_TT_DB_NT_ER",
+      "Text": "将Duskbloods地图的资产，包括其预制资产所基于的素材，以新名称进行移植：包括模型、纹理、物理效果、损坏状态以及动画，并从Duskbloods的Param Editor中复制出每一行资产参数。由于事件未被移植，因此事件启动时的动画将不会播放。"
+    },
+    {
+      "Key": "PORT_Objects_BB_ER",
+      "Text": "移植对象"
+    },
+    {
+      "Key": "PORT_Objects_TT_BB_ER",
+      "Text": "将血源诅咒地图的静态和可破坏物体移植为艾尔登法环资产，包括模型、纹理、物理效果（含破坏状态），并在参数编辑器中为每个物体添加一条资产参数行。不包括动画和布料物体。"
+    },
+    {
+      "Key": "PORT_Objects_DS1R_ER",
+      "Text": "移植对象"
+    },
+    {
+      "Key": "PORT_Objects_TT_DS1R_ER",
+      "Text": "将《黑暗之魂》的静态和可破坏对象作为《艾尔登法环》的资产移植：包括它们的模型、纹理、物理效果（包括破坏状态；每个碰撞形状都成为凸包，因为《艾尔登法环》以这种方式存储它们）以及每个静态对象参数编辑器中的一行资产信息。动画对象除外。"
+    },
+    {
+      "Key": "PORT_Breakables",
+      "Text": "可破坏物体"
+    },
+    {
+      "Key": "PORT_Breakables_TT",
+      "Text": "开启：可破坏物体保留其破坏状态，并像在源游戏中一样破坏。关闭：将其移植为普通静态物体（完整模型及其碰撞、一条静态资产参数行）。"
+    },
+    {
+      "Key": "PORT_LightShell",
+      "Text": "遮光外壳"
+    },
+    {
+      "Key": "PORT_LightShell_TT",
+      "Text": "将移植后的地图包裹在一个不会投阴影的透明框中，这样太阳和天空就不会照亮它，就像《艾尔登法环》的地下城一样。这个框以30米的边缘覆盖移植后的碰撞区域。"
+    },
+    {
+      "Key": "PORT_Run",
+      "Text": "地图"
+    },
+    {
+      "Key": "PORT_Run_TT",
+      "Text": "写入 {0}。上次移植的文件会被替换，因此可以再次运行。"
+    },
+    {
+      "Key": "PORT_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "PORT_Finished",
+      "Text": "完成：{0} 次检查失败，{1} 个警告。"
+    },
+    {
+      "Key": "PORT_Finished_With_Failures",
+      "Text": "问题解决完毕：{0} 次检查失败，{1} 个警告。请查看下方的日志。"
+    },
+    {
+      "Key": "PORT_Report_At",
+      "Text": "报告：{0}"
+    }
+  ]
+}

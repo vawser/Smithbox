@@ -1,0 +1,20 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_MapList_Window_Menu",
+      "Text": "附加视图"
+    },
+    {
+      "Key": "MAP_MapList_Display_World_Map",
+      "Text": "显示世界地图"
+    },
+    {
+      "Key": "MAP_MapList_Display_Map_Information",
+      "Text": "显示地图信息视图"
+    },
+    {
+      "Key": "MAP_MapList_Display_Map_Data",
+      "Text": "显示地图数据视图"
+    }
+  ]
+}

@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "NPC_HITSTOP_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "NPC命中停顿类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "No Hit Stop"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无命中停顿"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Partial Hit Stop"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "部分命中停顿"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Hit Stop"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "命中停顿"
         }
       ]
     }

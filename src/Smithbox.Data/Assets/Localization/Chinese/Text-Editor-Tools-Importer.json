@@ -1,0 +1,192 @@
+{
+  "Entries": [
+    {
+      "Key": "TEXT_Importer_Header_Import_Text",
+      "Text": "导入文本"
+    },
+    {
+      "Key": "TEXT_Importer_Header_Append",
+      "Text": "追加"
+    },
+    {
+      "Key": "TEXT_Importer_Header_Append_TT",
+      "Text": "添加ID缺失的条目。现有条目将不会更改。"
+    },
+    {
+      "Key": "TEXT_Importer_Action_From_External_File",
+      "Text": "从外部文件"
+    },
+    {
+      "Key": "TEXT_Importer_Header_Replace",
+      "Text": "替换"
+    },
+    {
+      "Key": "TEXT_Importer_Header_Replace_TT",
+      "Text": "添加缺失条目并更新现有条目的文本，不会移除任何内容。"
+    },
+    {
+      "Key": "TEXT_Importer_No_Exported_Text",
+      "Text": "尚无已导出的文本。"
+    },
+    {
+      "Key": "TEXT_Importer_Stored_Text_Key_Collision",
+      "Text": "尝试使用现有的键添加存储文本：{0}"
+    },
+    {
+      "Key": "TEXT_Importer_Source_TT",
+      "Text": "从 {0} 导出 ({1})。"
+    },
+    {
+      "Key": "TEXT_Importer_Source_Unknown_TT",
+      "Text": "源容器未被记录（由旧版本导出）。"
+    },
+    {
+      "Key": "TEXT_Importer_Container_Mismatch",
+      "Text": "{0} 导出自 {1}，但正在导入 {2}。仅导入 ID 和名称均匹配的文本文件。"
+    },
+    {
+      "Key": "TEXT_Importer_Import_Result",
+      "Text": "导入 {0}：添加了 {1} 条记录，修改了 {2} 条记录。"
+    },
+    {
+      "Key": "TEXT_Importer_No_Matching_FMG",
+      "Text": "导入的 {0}：其中没有文本文件与所选文本文件（按ID和名称）匹配。"
+    },
+    {
+      "Key": "TEXT_Importer_Failed_JSON_String_Deserialization",
+      "Text": "无法读取JSON字符串。"
+    },
+    {
+      "Key": "TEXT_Importer_Stored_File_Skipped",
+      "Text": "已跳过存储的文本文件 {0}：无法将其读取为存储文本 JSON。"
+    },
+    {
+      "Key": "TEXT_Importer_Failed_JSON_File_Deserialization",
+      "Text": "无法读取JSON文件：{0}。"
+    },
+    {
+      "Key": "TEXT_Importer_Select_Stored_JSON",
+      "Text": "选择已存储文本 JSON"
+    },
+    {
+      "Key": "TEXT_Importer_Invalid_Selected_File",
+      "Text": "所选文件无效。"
+    },
+    {
+      "Key": "TEXT_Importer_Action_From_Clipboard",
+      "Text": "从剪贴板"
+    },
+    {
+      "Key": "TEXT_Importer_Action_From_Clipboard_TT",
+      "Text": "导入复制到剪贴板的文本导出内容，例如来自“数据传输”面板的“导出输出”。"
+    },
+    {
+      "Key": "TEXT_Importer_Clipboard_Empty",
+      "Text": "剪贴板为空。"
+    },
+    {
+      "Key": "TEXT_Importer_Clipboard_Not_Export",
+      "Text": "剪贴板中未保存文本导出（来自数据传输的导出输出或导出的文本文件）。"
+    },
+    {
+      "Key": "TEXT_Importer_Clipboard_Name",
+      "Text": "剪贴板"
+    },
+    {
+      "Key": "TEXT_ImportPreview_Title",
+      "Text": "导入预览"
+    },
+    {
+      "Key": "TEXT_ImportPreview_Header",
+      "Text": "将 {0} 导入 {1}（{2}，范围：{3}）。"
+    },
+    {
+      "Key": "TEXT_ImportPreview_Container_Mismatch",
+      "Text": "此导出来自{0}，而非{1}。只有符合ID和名称匹配的文本文件才会被收录。"
+    },
+    {
+      "Key": "TEXT_ImportPreview_No_Match",
+      "Text": "在导出中，没有符合范围要求的文本文件（按ID和名称）。将不会导入任何内容。"
+    },
+    {
+      "Key": "TEXT_ImportPreview_Summary",
+      "Text": "添加了{0}，更改了{1}，保留了{2}，{3}已经相同。"
+    },
+    {
+      "Key": "TEXT_ImportPreview_Kept_Hint",
+      "Text": "导出内容中有 {0} 个现有条目的文本不同，但“追加”会保留其原样。使用“替换”可更新它们。"
+    },
+    {
+      "Key": "TEXT_ImportPreview_Nothing_To_Do",
+      "Text": "无需更改：该项目已经包含此文本。"
+    },
+    {
+      "Key": "TEXT_ImportPreview_Undo_Hint",
+      "Text": "导入是一个动作：用 {0} 撤销它。"
+    },
+    {
+      "Key": "TEXT_ImportPreview_Unmatched",
+      "Text": "在导出中，{0}文本文件在范围内没有匹配到内容，因此被跳过。悬停查看列表。"
+    },
+    {
+      "Key": "TEXT_ImportPreview_Option_Preview",
+      "Text": "预览导入"
+    },
+    {
+      "Key": "TEXT_ImportPreview_Option_Preview_TT",
+      "Text": "在每次文本导入前显示此预览。关闭时，导入会立即生效（但仍可撤销）。"
+    },
+    {
+      "Key": "TEXT_ImportPreview_Action_Apply",
+      "Text": "导入"
+    },
+    {
+      "Key": "TEXT_ImportPreview_Action_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "TEXT_ImportPreview_Column_Text_File",
+      "Text": "文本文件"
+    },
+    {
+      "Key": "TEXT_ImportPreview_Column_Added",
+      "Text": "已添加"
+    },
+    {
+      "Key": "TEXT_ImportPreview_Column_Changed",
+      "Text": "已更改"
+    },
+    {
+      "Key": "TEXT_ImportPreview_Column_Kept",
+      "Text": "保留"
+    },
+    {
+      "Key": "TEXT_ImportPreview_Column_Identical",
+      "Text": "相同"
+    },
+    {
+      "Key": "TEXT_ImportPreview_Row_Added",
+      "Text": "+ {0}"
+    },
+    {
+      "Key": "TEXT_ImportPreview_Row_Changed",
+      "Text": "~ {0}"
+    },
+    {
+      "Key": "TEXT_ImportPreview_Row_Kept",
+      "Text": "= {0}（保留）"
+    },
+    {
+      "Key": "TEXT_ImportPreview_Row_Change_TT",
+      "Text": "当前：\n{0}\n\n导出文件中：\n{1}"
+    },
+    {
+      "Key": "TEXT_ImportPreview_More_Rows",
+      "Text": "...以及另外 {0} 项"
+    },
+    {
+      "Key": "TEXT_ImportPreview_Empty_Text",
+      "Text": "（空）"
+    }
+  ]
+}

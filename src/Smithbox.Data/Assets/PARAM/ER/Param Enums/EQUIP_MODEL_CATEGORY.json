@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "EQUIP_MODEL_CATEGORY"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "装备模型类别"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Arms"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "手臂"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Body"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "身体"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Hair"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "头发"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Head"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "头部"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Legs"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "腿部"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Weapon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "武器"
         }
       ]
     }

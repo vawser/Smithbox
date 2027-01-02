@@ -1,0 +1,53 @@
+{
+  "Param": "WEATHER_LOT_TEX_PARAM_ST",
+  "Type": "WEATHER_LOT_TEX_PARAM_ST",
+  "Name": "WEATHER_LOT_TEX_PARAM_ST",
+  "Description": "开放世界各区域的天气抽选（m60；m61 使用 WeatherLotTexParam_m61）。游戏读取玩家所在的 1024 m 地块的地图信息纹理（256 × 256 像素，每像素 4 m，上方为北）：玩家脚下像素的蓝色通道即行 ID（0–255）。该值没有对应行：此参数不进行天气抽选。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "游戏中似乎未使用。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "srcR",
+      "Name": "源图像颜色：红色",
+      "Description": "在绘制的源地图图像中，该区域的颜色为红色。只有转换工具使用它：游戏读取转换后的纹理，其像素中包含行ID。游戏中似乎未使用。"
+    },
+    {
+      "Field": "srcG",
+      "Name": "源图像颜色：绿色",
+      "Description": "在绘制的源地图图像中，该区域的颜色为绿色。只有转换工具使用它：游戏读取转换后的纹理，其像素中包含行ID。游戏中似乎未使用。"
+    },
+    {
+      "Field": "srcB",
+      "Name": "源图像颜色：蓝色",
+      "Description": "在绘制的源地图图像中，该区域的颜色为蓝色。只有转换工具使用它：游戏读取转换后的纹理，其像素中包含行ID。游戏中似乎未使用。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "weatherLogId",
+      "Name": "天气批次ID",
+      "Description": "此区域使用的WeatherLotParam行。仅当没有MSB天气区域包含玩家且玩家的地图没有自己的WeatherLotParam行时适用。ID为99,999,999以上、以0结尾的ID，按WeatherLotParam的描述从ID到ID+9依次选择。-1或缺少WeatherLotParam行：未使用。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

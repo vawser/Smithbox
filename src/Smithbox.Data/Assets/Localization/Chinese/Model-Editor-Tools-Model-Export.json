@@ -1,0 +1,244 @@
+{
+  "Entries": [
+    {
+      "Key": "MODEL_ModelExport_Hint",
+      "Text": "将 FLVER 模型导出为 OBJ。"
+    },
+    {
+      "Key": "MODEL_FlverSelection_Tab_Objects",
+      "Text": "对象"
+    },
+    {
+      "Key": "MODEL_FlverSelection_Tab_Assets",
+      "Text": "资源"
+    },
+    {
+      "Key": "MODEL_FlverSelection_MapPieces",
+      "Text": "地图部件"
+    },
+    {
+      "Key": "MODEL_FlverSelection_Filter_TT",
+      "Text": "筛选模型列表条目。"
+    },
+    {
+      "Key": "MODEL_FlverSelection_Failed_FLVER_Read",
+      "Text": "无法读取 FLVER 文件：{0}"
+    },
+    {
+      "Key": "MODEL_FlverSelection_Failed_FLVER_Find",
+      "Text": "无法找到 FLVER 文件：{0}"
+    },
+    {
+      "Key": "MODEL_FlverSelection_Failed_Binder_Read",
+      "Text": "无法读取 binder 文件：{0}"
+    },
+    {
+      "Key": "MODEL_FlverSelection_Failed_Binder_Find",
+      "Text": "无法找到 binder 文件：{0}"
+    },
+    {
+      "Key": "MODEL_ModelExport_Select_Current_Flver_Action",
+      "Text": "选择当前版本"
+    },
+    {
+      "Key": "MODEL_ModelExport_Select_Current_Flver_Action_TT",
+      "Text": "选择已加载的FLVER。"
+    },
+    {
+      "Key": "MODEL_ModelExport_Select_Flver_Action",
+      "Text": "从列表中选择FLVER"
+    },
+    {
+      "Key": "MODEL_ModelExport_Select_Flver_Action_TT",
+      "Text": "打开 FLVER 选择列表。"
+    },
+    {
+      "Key": "MODEL_ModelExport_Flver_Meshes_Header",
+      "Text": "FLVER 网格"
+    },
+    {
+      "Key": "MODEL_ModelExport_Flver_Meshes_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "MODEL_ModelExport_Select_All_Meshes",
+      "Text": "全选"
+    },
+    {
+      "Key": "MODEL_ModelExport_Select_No_Meshes",
+      "Text": "全不选"
+    },
+    {
+      "Key": "MODEL_ModelExport_Flver_Mesh_Entry",
+      "Text": "网格：{0}：{1} [{2}]"
+    },
+    {
+      "Key": "MODEL_ModelExport_Flver_Current_Source_FLVER",
+      "Text": "源 FLVER：{0}"
+    },
+    {
+      "Key": "MODEL_ModelExport_Flver_Current_Source_FLVER_None",
+      "Text": "未设置源 FLVER。"
+    },
+    {
+      "Key": "MODEL_ModelExport_Action_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "MODEL_ModelExport_Action_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "MODEL_ModelExport_GenerateOBJ_Action",
+      "Text": "生成 OBJ"
+    },
+    {
+      "Key": "MODEL_ModelExport_GenerateOBJ_Action_TT",
+      "Text": ""
+    },
+    {
+      "Key": "MODEL_ModelExport_SetOutputDirectory",
+      "Text": "设置输出目录"
+    },
+    {
+      "Key": "MODEL_ModelExport_SetOutputDirectory_TT",
+      "Text": ""
+    },
+    {
+      "Key": "MODEL_ModelExport_OpenOutputDirectory",
+      "Text": "打开输出目录"
+    },
+    {
+      "Key": "MODEL_ModelExport_OpenOutputDirectory_TT",
+      "Text": ""
+    },
+    {
+      "Key": "MODEL_ModelExport_Select_Output_Destination",
+      "Text": "选择输出目录"
+    },
+    {
+      "Key": "MODEL_Output_Dir_Hint",
+      "Text": "输入输出文件夹..."
+    },
+    {
+      "Key": "MODEL_Exported_OBJ",
+      "Text": "导出的 OBJ 文件：{0}"
+    },
+    {
+      "Key": "MODEL_ModelExport_UseColMaterials",
+      "Text": "使用碰撞材质"
+    },
+    {
+      "Key": "MODEL_ModelExport_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "MODEL_ModelExport_Options_Header_TT",
+      "Text": ""
+    },
+    {
+      "Key": "MODEL_ModelExport_ColBuilder_Submit",
+      "Text": "提交"
+    },
+    {
+      "Key": "MODEL_ModelExport_Error_Empty_Output_Directory",
+      "Text": "未设置输出文件夹。"
+    },
+    {
+      "Key": "MODEL_ModelExport_Output_Directory_Name",
+      "Text": "输出目录"
+    },
+    {
+      "Key": "MODEL_ModelExport_Error_Directory_Not_Set",
+      "Text": "{0} 未设置。"
+    },
+    {
+      "Key": "MODEL_ModelExport_Error_Invalid_Directory_Path",
+      "Text": "{0} 路径无效：{1}。检查其中是否有 “< > | * ? 或错误的冒号。"
+    },
+    {
+      "Key": "MODEL_ModelExport_Error_Missing_Directory",
+      "Text": "{0} 不存在：{1}"
+    },
+    {
+      "Key": "MODEL_ModelExport_Error_Write_Failed",
+      "Text": "无法写入OBJ文件：{0}"
+    },
+    {
+      "Key": "MODEL_ModelExport_Error_No_Source_FLVER",
+      "Text": "源FLVER未设置。"
+    },
+    {
+      "Key": "MODEL_ModelExport_FlipOBJUVs",
+      "Text": "在 OBJ 中翻转 UVs"
+    },
+    {
+      "Key": "MODEL_ModelExport_Mirror_Header",
+      "Text": "镜像"
+    },
+    {
+      "Key": "MODEL_ModelExport_Mirror_Header_TT",
+      "Text": "在应用向前和向上轴之后，否定OBJ中选定的轴。面缠绕会自动校正。"
+    },
+    {
+      "Key": "MODEL_ModelExport_Mirror_X",
+      "Text": "X"
+    },
+    {
+      "Key": "MODEL_ModelExport_Mirror_Y",
+      "Text": "Y"
+    },
+    {
+      "Key": "MODEL_ModelExport_Mirror_Z",
+      "Text": "Z"
+    },
+    {
+      "Key": "MODEL_ModelExport_ForwardAxis_Header",
+      "Text": "前轴"
+    },
+    {
+      "Key": "MODEL_ModelExport_ForwardAxis_Header_TT",
+      "Text": "将FLVER的+Z轴写入到OBJ轴上。"
+    },
+    {
+      "Key": "MODEL_ModelExport_UpAxis_Header",
+      "Text": "向上轴"
+    },
+    {
+      "Key": "MODEL_ModelExport_UpAxis_Header_TT",
+      "Text": "FLVER 的 +Y 轴要写入到 OBJ 的哪个轴。"
+    },
+    {
+      "Key": "MODEL_ModelExport_Axis_PosX",
+      "Text": "+X"
+    },
+    {
+      "Key": "MODEL_ModelExport_Axis_NegX",
+      "Text": "-X"
+    },
+    {
+      "Key": "MODEL_ModelExport_Axis_PosY",
+      "Text": "+Y"
+    },
+    {
+      "Key": "MODEL_ModelExport_Axis_NegY",
+      "Text": "-Y"
+    },
+    {
+      "Key": "MODEL_ModelExport_Axis_PosZ",
+      "Text": "+Z"
+    },
+    {
+      "Key": "MODEL_ModelExport_Axis_NegZ",
+      "Text": "-Z"
+    },
+    {
+      "Key": "MODEL_ModelExport_Error_Invalid_Axes",
+      "Text": "前轴与上轴不能是相同的轴。"
+    },
+    {
+      "Key": "MODEL_ModelExport_UseSingleColMat",
+      "Text": "使用单一碰撞材质"
+    }
+  ]
+}

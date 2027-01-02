@@ -1,0 +1,88 @@
+{
+  "Param": "BUDDY_STONE_PARAM_ST",
+  "Type": "BUDDY_STONE_PARAM_ST",
+  "Name": "BUDDY_STONE_PARAM_ST",
+  "Description": "骨灰召唤区域：每一行对应一块重生纪念碑石（召唤柱）。通过石体的实体ID可以找到该行。当玩家在石体的区域内时（在石体的激活距离内，或覆盖区域内），可以使用骨灰；在那里召唤出的灵魂会获得石体的SpEffect并设置其标志。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "游戏中似乎未使用。原版设置为第287行，共304行。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "talkChrEntityId",
+      "Name": "石质实体ID",
+      "Description": "地图中石头的实体ID。游戏通过此值来定位这一行（而不是通过行ID），激活距离也是从这个实体开始计算的。原版行使用与行ID相同的数值。"
+    },
+    {
+      "Field": "eliminateTargetEntityId",
+      "Name": "击败目标列表实体ID",
+      "Description": "召唤灵魂攻击的敌人的实体或组ID；游戏会检查这些敌人中是否有任何一个在石头的激活距离内存活，并将该ID传递给召唤出的灵魂。0或-1：无。"
+    },
+    {
+      "Field": "summonedEventFlagId",
+      "Name": "召唤事件标志ID",
+      "Description": "在此石碑召唤灵魂时开启的事件标志。石碑的对话脚本也可读取。0 或 -1：无。"
+    },
+    {
+      "Field": "isSpecial",
+      "Name": "是否为特殊石碑",
+      "Description": "仅返回用于脚本处理；没有其他读取器。每行原版为0。"
+    },
+    {
+      "Field": "pad1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "buddyId",
+      "Name": "同伴ID",
+      "Description": "返回给对话脚本的 BuddyParam ID；没有其他读取方。原版所有行均为 0。"
+    },
+    {
+      "Field": "dopingSpEffectId",
+      "Name": "应用的特殊效果ID",
+      "Description": "该石头的每次召唤都会应用SpEffect效果（当灵魂被移回玩家身边时会重新应用）。-1：无。许多行上的原版为298000。"
+    },
+    {
+      "Field": "activateRange",
+      "Name": "激活距离",
+      "Description": "召唤区域半径（米，从石头直线距离）：玩家在此距离内可以召唤（当激活区域实体ID设置为覆盖时，此距离将被替换为该区域）。超出此距离后，直到距离此距离加上15米为警告区。这也是精灵分配给其AI的活跃范围，除非设置了覆盖返回范围。大多数行上的原版值为999。"
+    },
+    {
+      "Field": "overwriteReturnRange",
+      "Name": "覆盖返回范围",
+      "Description": "用于精灵AI的活跃范围（米），代替激活距离。-1：使用激活距离。"
+    },
+    {
+      "Field": "overwriteActivateRegionEntityId",
+      "Name": "覆盖激活区域实体ID",
+      "Description": "替代“激活距离”作为召唤区域的地图区域实体 ID：玩家位于其中时可召唤。0 或 -1：使用“激活距离”。"
+    },
+    {
+      "Field": "warnRegionEntityId",
+      "Name": "警告区域实体ID",
+      "Description": "用作警告区域的地图区域的实体ID（在召唤区域之外，即将离开该区域）。0或-1：警告区域位于召唤区域15米范围内。"
+    },
+    {
+      "Field": "pad3",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

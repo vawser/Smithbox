@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "SP_EFFECT_CHANGE_TEAM_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "特殊效果改变队伍类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Live"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "活体"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "White Ghost"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "白灵"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Black Ghost"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "黑灵"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Grey Ghost"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "灰灵"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Wandering Ghost"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "流浪鬼魂"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Enemy"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "敌人"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Boss"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "首领"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Ally"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "友方"
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "Hostile Ally"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "敌对友方"
         }
       ]
     },
@@ -103,6 +147,10 @@
         {
           "Language": "English",
           "Text": "Decoy"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "诱饵"
         }
       ]
     },
@@ -112,6 +160,10 @@
         {
           "Language": "English",
           "Text": "Decoy-like"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类诱饵"
         }
       ]
     },
@@ -121,6 +173,10 @@
         {
           "Language": "English",
           "Text": "Battle Ally"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "战斗友方"
         }
       ]
     },
@@ -130,6 +186,10 @@
         {
           "Language": "English",
           "Text": "Invader"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "入侵者"
         }
       ]
     },
@@ -139,6 +199,10 @@
         {
           "Language": "English",
           "Text": "Neutral"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "中立"
         }
       ]
     },
@@ -148,6 +212,10 @@
         {
           "Language": "English",
           "Text": "Charmed"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "魅惑"
         }
       ]
     },
@@ -157,6 +225,10 @@
         {
           "Language": "English",
           "Text": "Invader"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "入侵者"
         }
       ]
     },
@@ -166,6 +238,10 @@
         {
           "Language": "English",
           "Text": "Invader"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "入侵者"
         }
       ]
     },
@@ -175,6 +251,10 @@
         {
           "Language": "English",
           "Text": "Invader"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "入侵者"
         }
       ]
     },
@@ -184,6 +264,10 @@
         {
           "Language": "English",
           "Text": "Host"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "主机"
         }
       ]
     },
@@ -193,6 +277,10 @@
         {
           "Language": "English",
           "Text": "Co-op"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "合作"
         }
       ]
     },
@@ -202,6 +290,10 @@
         {
           "Language": "English",
           "Text": "Hostile"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "敌对"
         }
       ]
     },
@@ -211,6 +303,10 @@
         {
           "Language": "English",
           "Text": "Wandering Phantom"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "流浪幻影"
         }
       ]
     },
@@ -220,6 +316,10 @@
         {
           "Language": "English",
           "Text": "Enemy 1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "敌人1"
         }
       ]
     },
@@ -229,6 +329,10 @@
         {
           "Language": "English",
           "Text": "Enemy 2 "
+        },
+        {
+          "Language": "Chinese",
+          "Text": "敌人2"
         }
       ]
     },
@@ -238,6 +342,10 @@
         {
           "Language": "English",
           "Text": "Strong Enemy"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "强敌"
         }
       ]
     },
@@ -247,6 +355,10 @@
         {
           "Language": "English",
           "Text": "Friendly NPC"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "友好NPC"
         }
       ]
     },
@@ -256,6 +368,10 @@
         {
           "Language": "English",
           "Text": "Hostile NPC"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "敌对NPC"
         }
       ]
     },
@@ -265,6 +381,10 @@
         {
           "Language": "English",
           "Text": "Co-op NPC"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "合作NPC"
         }
       ]
     },
@@ -274,6 +394,10 @@
         {
           "Language": "English",
           "Text": "Indiscriminate"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无差别"
         }
       ]
     },
@@ -283,6 +407,10 @@
         {
           "Language": "English",
           "Text": "Object"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "物体"
         }
       ]
     },
@@ -292,6 +420,10 @@
         {
           "Language": "English",
           "Text": "Co-op Mad Phantom"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "合作疯狂幻影"
         }
       ]
     },
@@ -301,6 +433,10 @@
         {
           "Language": "English",
           "Text": "Invader Mad Phantom"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "入侵者疯狂幻影"
         }
       ]
     },
@@ -310,6 +446,10 @@
         {
           "Language": "English",
           "Text": "Arch Enemy Team"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大敌队伍"
         }
       ]
     },
@@ -319,6 +459,10 @@
         {
           "Language": "English",
           "Text": "Spirit Summon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "骨灰召唤"
         }
       ]
     },
@@ -328,6 +472,10 @@
         {
           "Language": "English",
           "Text": "Unknown"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知"
         }
       ]
     },
@@ -337,6 +485,10 @@
         {
           "Language": "English",
           "Text": "Unknown"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知"
         }
       ]
     },
@@ -346,6 +498,10 @@
         {
           "Language": "English",
           "Text": "Unknown"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知"
         }
       ]
     },
@@ -355,6 +511,10 @@
         {
           "Language": "English",
           "Text": "Unknown"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知"
         }
       ]
     },
@@ -364,6 +524,10 @@
         {
           "Language": "English",
           "Text": "Unknown"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知"
         }
       ]
     },
@@ -373,6 +537,10 @@
         {
           "Language": "English",
           "Text": "Unknown"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知"
         }
       ]
     },
@@ -382,6 +550,10 @@
         {
           "Language": "English",
           "Text": "Unknown"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知"
         }
       ]
     },
@@ -391,6 +563,10 @@
         {
           "Language": "English",
           "Text": "Unknown"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知"
         }
       ]
     }

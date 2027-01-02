@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "Index"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "索引"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "1: 0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": ""
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "2: 0x02000045 or 0x02000049"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "2: 0x02000045 或 0x02000049"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "3: 0x02000042"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "3: 0x02000042"
         }
       ]
     },
@@ -39,6 +55,10 @@
       "Names": [
         {
           "Language": "English",
+          "Text": "4: 0x02000012"
+        },
+        {
+          "Language": "Chinese",
           "Text": "4: 0x02000012"
         }
       ]

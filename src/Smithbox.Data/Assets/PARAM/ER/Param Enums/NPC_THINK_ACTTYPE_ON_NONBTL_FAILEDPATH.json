@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "NPC_THINK_ACTTYPE_ON_NONBTL_FAILEDPATH"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "NPC思考_非战斗路径失败时动作类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Stay"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "保持"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Walk Around"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "四处走动"
         }
       ]
     }

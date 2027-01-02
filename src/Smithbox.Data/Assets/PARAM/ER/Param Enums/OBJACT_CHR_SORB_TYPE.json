@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "OBJACT_CHR_SORB_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "物体动作角色吸附类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Set to Dummypoly's rotation"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "设置为 Dummypoly 的旋转"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Face towards Dummypoly's position"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "面向 Dummypoly 的位置"
         }
       ]
     }

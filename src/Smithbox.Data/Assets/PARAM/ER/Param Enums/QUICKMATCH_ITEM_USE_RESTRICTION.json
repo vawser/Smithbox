@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "QUICKMATCH_ITEM_USE_RESTRICTION"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "快速匹配道具使用限制"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Always Allowed"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "始终允许"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Prohibited In Duel"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "决斗中禁止"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Prohibited In United Combat"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "联合战斗中禁止使用"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Prohibited In Combat Ordeal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在战斗考验中受到禁止"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Prohibited In Duel and Combat Ordeal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在决斗与战斗试炼中禁用"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Prohibited In Duel and United Combat"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "在决斗和联合战斗中被禁止"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "Prohibited In United Combat and Combat Ordeal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "联合战斗和大乱斗中禁止使用"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Prohibited In All Modes"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "所有模式下均被禁止"
         }
       ]
     }

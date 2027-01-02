@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "ACTION_BUTTON_CATEGORY"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "动作按钮类别"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "0: Lost Runes / System"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "0:丢失的卢恩/系统"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "1: Confirm"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "1: 确认"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "2: Materials / Ground Items"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "2: 材质/地面物品"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -58,12 +86,20 @@
         {
           "Language": "English",
           "Text": "3: Pick Up Item"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "3: 拾取物品"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -73,12 +109,20 @@
         {
           "Language": "English",
           "Text": "4: Talk"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "4: 交谈"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -88,12 +132,20 @@
         {
           "Language": "English",
           "Text": "5: Open / Examine / Levers"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "5: 打开 / 调查 / 操作拉杆"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -103,12 +155,20 @@
         {
           "Language": "English",
           "Text": "6: Own Summon Sign"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "6: 自有召唤记号"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -118,12 +178,20 @@
         {
           "Language": "English",
           "Text": "7: Summon Signs"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "7:召唤记号"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -133,12 +201,20 @@
         {
           "Language": "English",
           "Text": "8: Bloodstains"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "8: 血迹"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -148,12 +224,20 @@
         {
           "Language": "English",
           "Text": "9: Own Message"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "9: 自己的讯息"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -163,12 +247,20 @@
         {
           "Language": "English",
           "Text": "10: Read Message"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "10: 读取消息"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -178,12 +270,20 @@
         {
           "Language": "English",
           "Text": "11: Talk (Special)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "11: 谈话（特别）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -193,12 +293,20 @@
         {
           "Language": "English",
           "Text": "12: Ride"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "12: 乘坐"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -208,12 +316,20 @@
         {
           "Language": "English",
           "Text": "13: Unused"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "13: 未使用"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "No retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无原版用途。"
         }
       ]
     },
@@ -223,12 +339,20 @@
         {
           "Language": "English",
           "Text": "14: Map / Other"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "14: 地图/其他"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     }

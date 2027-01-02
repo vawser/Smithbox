@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "SP_EFFECT_WET_CONDITION_DEPTH"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "特殊效果潮湿条件深度"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Full Body"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "全身"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Lower Body"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "下半身"
         }
       ]
     }

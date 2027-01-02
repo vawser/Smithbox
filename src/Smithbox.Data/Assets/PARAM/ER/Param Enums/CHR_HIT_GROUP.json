@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "CHR_HIT_GROUP"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "角色命中组"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Group 0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "组0"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Group 2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "组2"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Group 3"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "组3"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Group 4"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "组4"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "Group 5"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "组5"
         }
       ]
     }

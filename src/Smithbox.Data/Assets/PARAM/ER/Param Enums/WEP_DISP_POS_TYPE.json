@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "WEP_DISP_POS_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "武器显示位置类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Right Hand"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "右手"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Left Hand"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "左手"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Unknown"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "未知"
         }
       ]
     },
@@ -39,13 +55,21 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Sheathed"
+          "Text": "Sheathed (Retail)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "入鞘"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
-          "Text": "Its effect is not known."
+          "Text": "Used by retail for sheathed weapons; not traced."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "其效果未知。"
         }
       ]
     }

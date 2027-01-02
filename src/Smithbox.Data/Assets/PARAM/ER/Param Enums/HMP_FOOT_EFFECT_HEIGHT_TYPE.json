@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "HMP_FOOT_EFFECT_HEIGHT_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "HMP脚部效果高度类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "No Change"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "不变"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Force to Reflective Surface Height"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "强制为反射面高度"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Force to Character Height"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "强制为角色高度"
         }
       ]
     }

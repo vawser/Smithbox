@@ -1,3 +1,4 @@
+﻿using StudioCore.Interface;
 using System.Text.Json;
 
 namespace StudioCore.Editors.LuaEditor;
@@ -30,7 +31,25 @@ public sealed class LuaAiMethods
 
     public IReadOnlyDictionary<string, Entry> Methods => ByName;
 
-    /// <summary>The notes (read once, from any thread); empty when the file is missing or broken</summary>
+    static LuaAiMethods()
+    {
+        // Project or language switches change which notes file is resolved
+        LocalizedAssets.Changed += Invalidate;
+    }
+
+    /// <summary>Drops the cached notes (project switch, language switch).</summary>
+    public static void Invalidate()
+    {
+        lock (CacheLock)
+        {
+            Cached = null;
+        }
+    }
+
+    /// <summary>
+    /// The notes (read once, from any thread); empty when the file is missing or broken. Resolved against the
+    /// selected project and UI language: project current language → base current language → project flat → base English.
+    /// </summary>
     public static LuaAiMethods Load()
     {
         lock (CacheLock)
@@ -38,29 +57,37 @@ public sealed class LuaAiMethods
             if (Cached != null)
                 return Cached;
 
-            var result = new LuaAiMethods();
-            var path = Path.Join(AppContext.BaseDirectory, "Assets", "LUA", "AI Methods.json");
-            if (File.Exists(path))
+            Cached = Load(LocalizedAssets.Create());
+            return Cached;
+        }
+    }
+
+    /// <summary>Testable overload resolving against an explicit resolver (never cached).</summary>
+    public static LuaAiMethods Load(LocalizedAssetResolver resolver)
+    {
+        var result = new LuaAiMethods();
+        var candidates = resolver.GetSubfolderLanguageCandidates("LUA/AI Methods.json");
+        var path = resolver.ResolveFirstExisting(candidates);
+
+        if (!string.IsNullOrEmpty(path) && File.Exists(path))
+        {
+            try
             {
-                try
+                var data = JsonSerializer.Deserialize<FileData>(File.ReadAllText(path),
+                    new JsonSerializerOptions { ReadCommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
+                foreach (var e in data?.Methods ?? new())
                 {
-                    var data = JsonSerializer.Deserialize<FileData>(File.ReadAllText(path),
-                        new JsonSerializerOptions { ReadCommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
-                    foreach (var e in data?.Methods ?? new())
-                    {
-                        if (!string.IsNullOrEmpty(e.Name))
-                            result.ByName.TryAdd(e.Name, e);
-                    }
-                }
-                catch (Exception e)
-                {
-                    Smithbox.LogError(typeof(LuaAiMethods), LOC.Get("LUA_AI_Methods_Load_Failed", path), e);
+                    if (!string.IsNullOrEmpty(e.Name))
+                        result.ByName.TryAdd(e.Name, e);
                 }
             }
-
-            Cached = result;
-            return result;
+            catch (Exception e)
+            {
+                Smithbox.LogError(typeof(LuaAiMethods), LOC.Get("LUA_AI_Methods_Load_Failed", path), e);
+            }
         }
+
+        return result;
     }
 
     /// <summary>Whether a note lists a game (by its ProjectType name)</summary>

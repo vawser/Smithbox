@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "GX_TEXTURE_FILTER"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "GX纹理过滤"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Level 0"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "等级 0"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Lowest; name unverified."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "最低；名称未确认。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Level 1"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "等级1"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Name unverified."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "名称未确认。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Level 2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "等级2"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Name unverified."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "名称未确认。"
         }
       ]
     },
@@ -58,12 +86,20 @@
         {
           "Language": "English",
           "Text": "Level 3"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "等级3"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Best; name unverified."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "最佳；名称未确认。"
         }
       ]
     }

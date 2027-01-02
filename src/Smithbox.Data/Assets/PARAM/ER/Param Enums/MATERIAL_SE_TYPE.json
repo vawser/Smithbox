@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "MATERIAL_SE_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "材质音效类型"
     }
   ],
   "Options": [
@@ -13,12 +17,20 @@
         {
           "Language": "English",
           "Text": "Stone Pavement"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "石路"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -28,12 +40,20 @@
         {
           "Language": "English",
           "Text": "Stone Pavement 2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "石路2"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -43,12 +63,20 @@
         {
           "Language": "English",
           "Text": "Dirt"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "泥土"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -58,12 +86,20 @@
         {
           "Language": "English",
           "Text": "Timber"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "木材"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -73,12 +109,20 @@
         {
           "Language": "English",
           "Text": "Grass"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "草"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -88,12 +132,20 @@
         {
           "Language": "English",
           "Text": "Gravel"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "碎石"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -103,12 +155,20 @@
         {
           "Language": "English",
           "Text": "Magma"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "岩浆"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -118,12 +178,20 @@
         {
           "Language": "English",
           "Text": "Wood"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "木头"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -133,12 +201,20 @@
         {
           "Language": "English",
           "Text": "Swamp"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "沼泽"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -148,12 +224,20 @@
         {
           "Language": "English",
           "Text": "Stone Pavement 3"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "石路3"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -163,12 +247,20 @@
         {
           "Language": "English",
           "Text": "Iron"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "铁"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -178,12 +270,20 @@
         {
           "Language": "English",
           "Text": "Flesh and Blood"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "血肉"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -193,12 +293,20 @@
         {
           "Language": "English",
           "Text": "Sand"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "沙子"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -208,12 +316,20 @@
         {
           "Language": "English",
           "Text": "Bone"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "骨头"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -223,12 +339,20 @@
         {
           "Language": "English",
           "Text": "Ash"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "灰烬"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -238,12 +362,20 @@
         {
           "Language": "English",
           "Text": "Stone Pavement 4"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "石路4"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -253,12 +385,20 @@
         {
           "Language": "English",
           "Text": "Cloth"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "布"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -268,12 +408,20 @@
         {
           "Language": "English",
           "Text": "Fallen Leaves"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "落叶"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -283,12 +431,20 @@
         {
           "Language": "English",
           "Text": "Iron 2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "铁 2"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -298,12 +454,20 @@
         {
           "Language": "English",
           "Text": "Puddle"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "水坑"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -313,12 +477,20 @@
         {
           "Language": "English",
           "Text": "Water"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "水"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -328,12 +500,20 @@
         {
           "Language": "English",
           "Text": "Water 2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "水2"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -343,12 +523,20 @@
         {
           "Language": "English",
           "Text": "Poison Swamp"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "毒沼"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -358,12 +546,20 @@
         {
           "Language": "English",
           "Text": "Poison Swamp 2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "毒沼2"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -373,12 +569,20 @@
         {
           "Language": "English",
           "Text": "Poison Swamp 3"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "毒沼3"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -388,12 +592,20 @@
         {
           "Language": "English",
           "Text": "Poison Swamp Puddle"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "毒沼水坑"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -403,12 +615,20 @@
         {
           "Language": "English",
           "Text": "Water 3"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "水 3"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -418,12 +638,20 @@
         {
           "Language": "English",
           "Text": "Carpet"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "地毯"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -433,12 +661,20 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Also the default when a material has no SeMaterialConvertParam row."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "当某种材料没有SeMaterialConvertParam行时，这也是默认设置。"
         }
       ]
     },
@@ -448,12 +684,20 @@
         {
           "Language": "English",
           "Text": "Stone Pavement 5"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "石路5"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -463,12 +707,20 @@
         {
           "Language": "English",
           "Text": "Stone Pavement 6"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "石板路 6"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -478,12 +730,20 @@
         {
           "Language": "English",
           "Text": "Stone Pavement 7"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "石铺路7"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -493,12 +753,20 @@
         {
           "Language": "English",
           "Text": "Stone Pavement 8"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "石铺路8"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -508,12 +776,20 @@
         {
           "Language": "English",
           "Text": "Stone Pavement 9"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "石铺路9"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -523,12 +799,20 @@
         {
           "Language": "English",
           "Text": "Flesh and Blood 2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "血肉 2"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -538,12 +822,20 @@
         {
           "Language": "English",
           "Text": "Poison Swamp Puddle 2"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "毒沼水坑2"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -553,12 +845,20 @@
         {
           "Language": "English",
           "Text": "Poison Swamp 4"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "毒沼4"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -568,12 +868,20 @@
         {
           "Language": "English",
           "Text": "Poison Swamp 5"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "毒沼5"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -583,12 +891,20 @@
         {
           "Language": "English",
           "Text": "Poison Swamp 6"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "毒沼 6"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -598,12 +914,20 @@
         {
           "Language": "English",
           "Text": "Stone Pavement 10"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "石路 10"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -613,12 +937,20 @@
         {
           "Language": "English",
           "Text": "Stone Pavement 11"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "石铺路 11"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -628,12 +960,20 @@
         {
           "Language": "English",
           "Text": "Stone Pavement 12"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "石铺路12"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -643,12 +983,20 @@
         {
           "Language": "English",
           "Text": "Snow"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "雪"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -658,12 +1006,20 @@
         {
           "Language": "English",
           "Text": "Mud"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "泥泞"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -673,12 +1029,20 @@
         {
           "Language": "English",
           "Text": "Ice"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "冰"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -688,12 +1052,20 @@
         {
           "Language": "English",
           "Text": "Scarlet Rot Swamp"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "猩红腐败沼泽"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -703,12 +1075,20 @@
         {
           "Language": "English",
           "Text": "Poison Swamp 7"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "毒沼 7"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -718,12 +1098,20 @@
         {
           "Language": "English",
           "Text": "Poison Swamp 8"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "毒沼8"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -733,12 +1121,20 @@
         {
           "Language": "English",
           "Text": "Lake of Rot"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "腐败湖"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -748,12 +1144,20 @@
         {
           "Language": "English",
           "Text": "Iron Weapon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "铁制武器"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -763,12 +1167,20 @@
         {
           "Language": "English",
           "Text": "Mercury"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "水银"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -778,12 +1190,20 @@
         {
           "Language": "English",
           "Text": "Wood Weapon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "木制武器"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -793,12 +1213,20 @@
         {
           "Language": "English",
           "Text": "Flesh Weapon"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "肉身武器"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -808,12 +1236,20 @@
         {
           "Language": "English",
           "Text": "Iron Shield"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "铁盾"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -823,12 +1259,20 @@
         {
           "Language": "English",
           "Text": "Wood Shield"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "木盾"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -838,12 +1282,20 @@
         {
           "Language": "English",
           "Text": "Iron Armor"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "铁甲"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -853,12 +1305,20 @@
         {
           "Language": "English",
           "Text": "Chain Mail"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "链甲"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -868,12 +1328,20 @@
         {
           "Language": "English",
           "Text": "Leather Armor"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "皮革铠甲"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -883,12 +1351,20 @@
         {
           "Language": "English",
           "Text": "Flesh"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "肉体"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -898,12 +1374,20 @@
         {
           "Language": "English",
           "Text": "Flesh Weakness"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "肉体弱点"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -913,12 +1397,20 @@
         {
           "Language": "English",
           "Text": "Flesh Weakness (Huge)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "肉体弱点（巨大）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -928,12 +1420,20 @@
         {
           "Language": "English",
           "Text": "Heavy Iron"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "重铁"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -943,12 +1443,20 @@
         {
           "Language": "English",
           "Text": "Cloth Armor"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "布甲"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -958,12 +1466,20 @@
         {
           "Language": "English",
           "Text": "Rune"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "卢恩"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -973,12 +1489,20 @@
         {
           "Language": "English",
           "Text": "Rune Weakness"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "卢恩弱点"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -988,12 +1512,20 @@
         {
           "Language": "English",
           "Text": "Soft Stone"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "软石"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -1003,12 +1535,20 @@
         {
           "Language": "English",
           "Text": "Stone"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "石头"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -1018,12 +1558,20 @@
         {
           "Language": "English",
           "Text": "Mud Body"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "泥身"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -1033,12 +1581,20 @@
         {
           "Language": "English",
           "Text": "Lava Weakness"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "熔岩弱点"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -1048,12 +1604,20 @@
         {
           "Language": "English",
           "Text": "Lava"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "熔岩"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -1063,12 +1627,20 @@
         {
           "Language": "English",
           "Text": "Spirit"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "灵体"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -1078,12 +1650,20 @@
         {
           "Language": "English",
           "Text": "Crystal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "水晶"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -1093,12 +1673,20 @@
         {
           "Language": "English",
           "Text": "Bone Body"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "骨骼身体"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -1108,12 +1696,20 @@
         {
           "Language": "English",
           "Text": "Carapace"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "甲壳"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -1123,12 +1719,20 @@
         {
           "Language": "English",
           "Text": "Spirit Weakness"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "灵体弱点"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -1138,12 +1742,20 @@
         {
           "Language": "English",
           "Text": "Stone Shield"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "石盾"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -1153,12 +1765,20 @@
         {
           "Language": "English",
           "Text": "Wood Body"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "木制身体"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -1168,12 +1788,20 @@
         {
           "Language": "English",
           "Text": "Heavy Iron Shield"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "重型铁盾"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -1183,12 +1811,20 @@
         {
           "Language": "English",
           "Text": "White Ghost"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "白色幽灵"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -1198,12 +1834,20 @@
         {
           "Language": "English",
           "Text": "Shadow"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "阴影"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -1213,12 +1857,20 @@
         {
           "Language": "English",
           "Text": "Ghost Guard"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "幽灵守卫"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -1228,12 +1880,20 @@
         {
           "Language": "English",
           "Text": "None (Character)"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无（角色）"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -1243,12 +1903,20 @@
         {
           "Language": "English",
           "Text": "Old Metal"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "旧金属"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -1258,12 +1926,20 @@
         {
           "Language": "English",
           "Text": "Shadow Weakness"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "阴影弱点"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -1273,12 +1949,20 @@
         {
           "Language": "English",
           "Text": "Spirit General"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "精神将军"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -1288,12 +1972,20 @@
         {
           "Language": "English",
           "Text": "Spirit General Weakness"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "灵族将军弱点"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -1303,12 +1995,20 @@
         {
           "Language": "English",
           "Text": "Dried Flesh"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "干枯血肉"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -1318,12 +2018,20 @@
         {
           "Language": "English",
           "Text": "Shell / Body Fluid"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "外壳/体液"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     },
@@ -1333,12 +2041,20 @@
         {
           "Language": "English",
           "Text": "Rotten Weakness"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "腐烂的弱点"
         }
       ],
       "Descriptions": [
         {
           "Language": "English",
           "Text": "Named from retail use."
+        },
+        {
+          "Language": "Chinese",
+          "Text": "根据原版使用命名。"
         }
       ]
     }

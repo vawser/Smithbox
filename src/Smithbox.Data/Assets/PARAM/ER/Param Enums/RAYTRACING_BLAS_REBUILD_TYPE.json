@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "RAYTRACING_BLAS_REBUILD_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "RAYTRACING_BLAS_REBUILD_TYPE"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Default"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "默认"
         }
       ]
     },
@@ -21,7 +29,11 @@
       "Names": [
         {
           "Language": "English",
-          "Text": "Flexible Geometry"
+          "Text": "Type 4"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "灵活几何体"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Type 5"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "类型5"
         }
       ]
     }

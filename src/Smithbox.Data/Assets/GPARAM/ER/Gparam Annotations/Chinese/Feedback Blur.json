@@ -1,0 +1,55 @@
+{
+  "ID": "FeedBackBlur-Editor[Yebis]",
+  "Name": "反馈模糊编辑器[Yebis]",
+  "Description": "通过混合当前帧与之前的帧来应用时间反馈模糊效果。用于创建运动轨迹、残影效果或基于累积历史产生的风格化幽灵效果。",
+  "Fields": [
+    {
+      "ID": "Yebis-FeedBackBlur-Enable",
+      "Name": "启用反馈模糊效果",
+      "Description": "启用或禁用反馈模糊效果。当禁用时，不应用任何时间累积或运动持久性。",
+      "Type": "IntField",
+      "Enum": null,
+      "IsBoolean": true
+    },
+    {
+      "ID": "Yebis-FeedbackWeight",
+      "Name": "反馈权重",
+      "Description": "控制前一帧有多少内容被混合到当前帧中。数值越高，持久性和拖尾长度增加，但可能会导致更强的残影效果。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Yebis-Feedback UnitTimeInSeconds",
+      "Name": "反馈时间因子",
+      "Description": "用于规范反馈累积的时间因素（以秒为单位）。控制模糊随时间衰减的速度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Object-FeedbackBlurRate",
+      "Name": "对象反馈模糊率",
+      "Description": "控制移动物体对反馈模糊效果的贡献强度。数值越高，运动痕迹的强度越大。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Object-FeedbackBlurFallOff",
+      "Name": "对象反馈模糊衰减",
+      "Description": "根据物体运动或距离决定模糊效果消失的速度。数值越高，衰减越快。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    },
+    {
+      "ID": "Object-FeedbackBlurPower",
+      "Name": "对象反馈模糊能力",
+      "Description": "应用于模糊累积的指数，决定了效果随时间积累的强度。",
+      "Type": "FloatField",
+      "Enum": null,
+      "IsBoolean": false
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "Entries": [
+    {
+      "Key": "MAT_Tools_Header_View",
+      "Text": "查看"
+    },
+    {
+      "Key": "MAT_Tools_Data_Transfer",
+      "Text": "数据传输"
+    },
+    {
+      "Key": "MAT_Tools_Header_Tools",
+      "Text": "工具"
+    }
+  ]
+}

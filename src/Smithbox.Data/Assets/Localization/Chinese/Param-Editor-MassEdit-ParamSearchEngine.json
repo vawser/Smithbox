@@ -1,0 +1,44 @@
+{
+  "Entries": [
+    {
+      "Key": "PARAM_PSE_Modified_TT",
+      "Text": "选择那些与原版版本有所不同或添加了新内容的参数。忽略行名称。"
+    },
+    {
+      "Key": "PARAM_PSE_Param_Hint_1",
+      "Text": "参数名称（正则表达式）"
+    },
+    {
+      "Key": "PARAM_PSE_Param_TT",
+      "Text": "选择所有名称与给定正则表达式匹配的参数。"
+    },
+    {
+      "Key": "PARAM_PSE_AuxParam_Hint_1",
+      "Text": "parambank 名称"
+    },
+    {
+      "Key": "PARAM_PSE_AuxParam_Hint_2",
+      "Text": "参数名称（正则表达式）"
+    },
+    {
+      "Key": "PARAM_PSE_AuxParam_TT",
+      "Text": "从给定的规则或参数中选择名称与给定正则表达式匹配的参数。"
+    },
+    {
+      "Key": "PARAM_PSE_ParamType_Hint_1",
+      "Text": "参数类型（正则表达式）"
+    },
+    {
+      "Key": "PARAM_PSE_ParamType_TT",
+      "Text": "选择参数类型与给定正则表达式匹配的所有参数。"
+    },
+    {
+      "Key": "PARAM_PSE_Default_Hint_1",
+      "Text": "参数名称（正则表达式）"
+    },
+    {
+      "Key": "PARAM_PSE_Default_TT",
+      "Text": "选择名称与给定正则表达式匹配的所有参数。"
+    }
+  ]
+}

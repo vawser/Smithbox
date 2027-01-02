@@ -1,4 +1,4 @@
-# Project
+﻿# Project
 Smithbox is a all purpose editor for FromSoftware games. 
 It provides a database-like model for editing game data, and 3D editors for maps and models.
 
@@ -27,6 +27,9 @@ Do not read a file over ~40 KB whole. Grep for the heading, symbol or field firs
 For C# code, prefer the vs-semantic tools (search_symbols, go_to_definition, find_references) over reading whole files.
 Large generated files (Havok `Autogen/`, `SoulsFmg.Data.cs`, `obj/`) are never read whole; grep them.
 For broad questions that span many files, delegate the search to an Explore agent and keep only its conclusion.
+
+# Localization
+Localized assets, the project/base layer priority and fallback rules, and how to add a new localizable resource are documented in Documentation/Localization.md.
 
 # Plans
 Create planning and analysis markdown (.MD) files in the Smithbox/Claude/Documentation folder.

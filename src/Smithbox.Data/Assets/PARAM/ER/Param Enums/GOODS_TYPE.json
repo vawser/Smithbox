@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "GOODS_TYPE"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "道具类型"
     }
   ],
   "Options": [
@@ -13,6 +17,10 @@
         {
           "Language": "English",
           "Text": "Normal Item"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "普通道具"
         }
       ]
     },
@@ -22,6 +30,10 @@
         {
           "Language": "English",
           "Text": "Key Item"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "关键道具"
         }
       ]
     },
@@ -31,6 +43,10 @@
         {
           "Language": "English",
           "Text": "Crafting Material"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "制作材料"
         }
       ]
     },
@@ -40,6 +56,10 @@
         {
           "Language": "English",
           "Text": "Remembrance"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "追忆"
         }
       ]
     },
@@ -49,6 +69,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -58,6 +82,10 @@
         {
           "Language": "English",
           "Text": "Sorcery"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "魔法"
         }
       ]
     },
@@ -67,6 +95,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -76,6 +108,10 @@
         {
           "Language": "English",
           "Text": "Spirit Summon - Lesser"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "骨灰召唤 - 低级"
         }
       ]
     },
@@ -85,6 +121,10 @@
         {
           "Language": "English",
           "Text": "Spirit Summon - Greater"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "骨灰召唤 - 高级"
         }
       ]
     },
@@ -94,6 +134,10 @@
         {
           "Language": "English",
           "Text": "Wondrous Physick"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "灵药"
         }
       ]
     },
@@ -103,6 +147,10 @@
         {
           "Language": "English",
           "Text": "Wondrous Physick Tear"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "灵药露滴"
         }
       ]
     },
@@ -112,6 +160,10 @@
         {
           "Language": "English",
           "Text": "Pot/Bottle Container"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "壶/瓶容器"
         }
       ]
     },
@@ -121,6 +173,10 @@
         {
           "Language": "English",
           "Text": "Info Item"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "信息道具"
         }
       ]
     },
@@ -130,6 +186,10 @@
         {
           "Language": "English",
           "Text": "None"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "无"
         }
       ]
     },
@@ -139,6 +199,10 @@
         {
           "Language": "English",
           "Text": "Reinforcement Material"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "强化材料"
         }
       ]
     },
@@ -148,6 +212,10 @@
         {
           "Language": "English",
           "Text": "Great Rune"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "大卢恩"
         }
       ]
     },
@@ -157,6 +225,10 @@
         {
           "Language": "English",
           "Text": "Incantation"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "祷告"
         }
       ]
     },
@@ -166,6 +238,10 @@
         {
           "Language": "English",
           "Text": "Self Buff - Sorcery"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "自身增益 - 魔法"
         }
       ]
     },
@@ -175,6 +251,10 @@
         {
           "Language": "English",
           "Text": "Self Buff - Incantation"
+        },
+        {
+          "Language": "Chinese",
+          "Text": "自身增益 - 祷告"
         }
       ]
     }

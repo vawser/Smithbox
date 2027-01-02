@@ -4,6 +4,10 @@
     {
       "Language": "English",
       "Text": "DefaultKeyAssignPrioritySuppression"
+    },
+    {
+      "Language": "Chinese",
+      "Text": "默认按键分配优先级抑制"
     }
   ],
   "Options": []

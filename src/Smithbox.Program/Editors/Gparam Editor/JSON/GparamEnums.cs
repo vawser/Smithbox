@@ -1,4 +1,5 @@
 ﻿using StudioCore.Application;
+using StudioCore.Editors.Common;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -36,14 +37,8 @@ public class GparamEnumEntry
     {
         var curLang = CFG.Current.GparamEditor.GparamEditor_Annotation_Language;
 
-        if (Names.Any(e => e.Language == curLang))
-        {
-            var name = Names.FirstOrDefault(e => e.Language == curLang);
-
-            return name.Text;
-        }
-
-        return "";
+        // Current language, then English (a project may only carry some of the language nodes)
+        return LocalizedDataMerge.GetLocalizedText(Names, curLang);
     }
 
     public GparamEnumEntry Clone(GparamEnumEntry entry)
@@ -76,14 +71,8 @@ public class GparamEnumOption : IComparable
     {
         var curLang = CFG.Current.GparamEditor.GparamEditor_Annotation_Language;
 
-        if (Names.Any(e => e.Language == curLang))
-        {
-            var name = Names.FirstOrDefault(e => e.Language == curLang);
-
-            return name.Text;
-        }
-
-        return "";
+        // Current language, then English (a project may only carry some of the language nodes)
+        return LocalizedDataMerge.GetLocalizedText(Names, curLang);
     }
 
     public GparamEnumOption Clone(GparamEnumOption entry)

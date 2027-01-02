@@ -1,0 +1,163 @@
+{
+  "Param": "KNOCKBACK_PARAM_ST",
+  "Type": "KNOCKBACK_PARAM_ST",
+  "Name": "KNOCKBACK_PARAM_ST",
+  "Description": "角色受到攻击时产生的击退效果的时机。攻击决定了击退的方向和距离；当伤害或防御反应开始产生击退时，该反应的行条目会指定距离如何变化：在完全速度时间内以全速前进，然后在减速时间内逐渐减速至停止。总距离保持不变，因此速度等于距离除以（完全速度时间 + 减速时间的一半）。玩家使用身体护甲的击退参数ID（原版：行1），NPC使用NpcParam击退参数ID（原版：行0）。",
+  "Fields": [
+    {
+      "Field": "damage_Min_ContTime",
+      "Name": "最小伤害 - 全速时间",
+      "Description": "在减速开始之前，击打会以全速移动，产生最小伤害反应。"
+    },
+    {
+      "Field": "damage_S_ContTime",
+      "Name": "小伤害 - 全速时间",
+      "Description": "小伤害反应时以全速持续几秒。"
+    },
+    {
+      "Field": "damage_M_ContTime",
+      "Name": "中等伤害 - 全速时间",
+      "Description": "全速反应时长为几秒，用于中等伤害。"
+    },
+    {
+      "Field": "damage_L_ContTime",
+      "Name": "大伤害 - 全速时间",
+      "Description": "大伤害反应时以全速持续几秒。"
+    },
+    {
+      "Field": "damage_BlowS_ContTime",
+      "Name": "小型吹散——全速时间",
+      "Description": "以全速进行几秒钟的小爆发反应。"
+    },
+    {
+      "Field": "damage_BlowM_ContTime",
+      "Name": "中等程度的吹散效果——全速时间",
+      "Description": "以全速进行中等爆发反应的时间。"
+    },
+    {
+      "Field": "damage_Strike_ContTime",
+      "Name": "猛击伤害 - 全速时间",
+      "Description": "进行猛击反应时以全速持续几秒。"
+    },
+    {
+      "Field": "damage_Uppercut_ContTime",
+      "Name": "发射伤害 - 全速时间",
+      "Description": "发射时全速的秒数（上钩反应）。"
+    },
+    {
+      "Field": "damage_Push_ContTime",
+      "Name": "推击伤害 - 全速时间",
+      "Description": "推动反应时以全速持续几秒。"
+    },
+    {
+      "Field": "damage_Breath_ContTime",
+      "Name": "呼吸伤害 - 全速时间",
+      "Description": "呼吸反应以全速运行几秒。原版中每一行都保持为0。"
+    },
+    {
+      "Field": "damage_HeadShot_ContTime",
+      "Name": "爆头伤害 - 全速时间",
+      "Description": "头部射击反应时以全速运行几秒。原版中每一行都保持为0。"
+    },
+    {
+      "Field": "guard_S_ContTime",
+      "Name": "小型卫兵 - 全速时间",
+      "Description": "小守卫以全速反应的时间（被阻挡的攻击）。"
+    },
+    {
+      "Field": "guard_L_ContTime",
+      "Name": "大型守卫 - 全速时间",
+      "Description": "大护甲反应以全速持续几秒。"
+    },
+    {
+      "Field": "guard_LL_ContTime",
+      "Name": "非常大的守卫 - 全速时间",
+      "Description": "非常大的守卫反应需要全速运行几秒。"
+    },
+    {
+      "Field": "guardBrake_ContTime",
+      "Name": "护甲破坏 - 全速时间",
+      "Description": "护卫休息反应时以全速运行几秒。"
+    },
+    {
+      "Field": "damage_Min_DecTime",
+      "Name": "最小伤害 - 减速时间",
+      "Description": "用于最小伤害反应的击打减速从全速线性减缓至停止的秒数。0：在全速时间结束时突然停止。"
+    },
+    {
+      "Field": "damage_S_DecTime",
+      "Name": "小伤害 - 减速时间",
+      "Description": "小型伤害反应有数秒的线性减速。"
+    },
+    {
+      "Field": "damage_M_DecTime",
+      "Name": "中等伤害 - 减速时间",
+      "Description": "中等伤害反应有数秒的线性减速。"
+    },
+    {
+      "Field": "damage_L_DecTime",
+      "Name": "大伤害 - 减速时间",
+      "Description": "大型伤害反应有数秒的线性减速。"
+    },
+    {
+      "Field": "damage_BlowS_DecTime",
+      "Name": "小型吹散效果 - 减速时间",
+      "Description": "小型爆炸反应的线性减速时间。"
+    },
+    {
+      "Field": "damage_BlowM_DecTime",
+      "Name": "中等减速时间 - 减速时间",
+      "Description": "中等爆炸反应的线性减速时间。"
+    },
+    {
+      "Field": "damage_Strike_DecTime",
+      "Name": "猛击伤害 - 减速时间",
+      "Description": "击打反应出现线性减速几秒。"
+    },
+    {
+      "Field": "damage_Uppercut_DecTime",
+      "Name": "启动伤害 - 减速时间",
+      "Description": "启动反应出现线性减速几秒（上钩拳）。"
+    },
+    {
+      "Field": "damage_Push_DecTime",
+      "Name": "推力伤害 - 减速时间",
+      "Description": "推动反应有数秒的线性减速。"
+    },
+    {
+      "Field": "damage_Breath_DecTime",
+      "Name": "呼吸伤害 - 减速时间",
+      "Description": "呼吸反应的线性减速时间减少几秒。原版在每一行中均保持为0。"
+    },
+    {
+      "Field": "damage_HeadShot_DecTime",
+      "Name": "爆头伤害 - 减速时间",
+      "Description": "爆头反应有几秒的线性减速。原版在每一行中均保持为0。"
+    },
+    {
+      "Field": "guard_S_DecTime",
+      "Name": "小型守卫 - 减速时间",
+      "Description": "小型守卫的线性减速反应时间缩短了几秒（被阻挡击中）。"
+    },
+    {
+      "Field": "guard_L_DecTime",
+      "Name": "大型护盾 - 减速时间",
+      "Description": "大型守卫反应的线性减速时间。"
+    },
+    {
+      "Field": "guard_LL_DecTime",
+      "Name": "非常大的防护装置 - 减速时间",
+      "Description": "大型护甲反应的线性减速时间。"
+    },
+    {
+      "Field": "guardBrake_DecTime",
+      "Name": "护盾破坏 - 减速时间",
+      "Description": "守卫突破反应有数秒的线性减速。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

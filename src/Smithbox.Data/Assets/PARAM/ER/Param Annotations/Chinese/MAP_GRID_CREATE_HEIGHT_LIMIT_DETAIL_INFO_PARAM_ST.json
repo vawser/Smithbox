@@ -1,0 +1,203 @@
+{
+  "Param": "MAP_GRID_CREATE_HEIGHT_LIMIT_DETAIL_INFO_PARAM_ST",
+  "Type": "MAP_GRID_CREATE_HEIGHT_LIMIT_DETAIL_INFO_PARAM_ST",
+  "Name": "MAP_GRID_CREATE_HEIGHT_LIMIT_DETAIL_INFO_PARAM_ST",
+  "Description": "当玩家处于特定的地图网格块时，将列出的LOD2块标记为高地或低地。每个加载的块会根据此状态在高低版本之间切换其资源；当玩家移动到不同行数的块时，此状态会更新。这与MapGridCreateHeightLimitInfoParam不同（后者根据玩家的身高决定网格是否加载）。原版：仅m61（暗影之地）。",
+  "Fields": [
+    {
+      "Field": "currentGridBlockId",
+      "Name": "当前网格块ID",
+      "Description": "此行生效时玩家必须所在的区块，采用8位数字AAXXYYLL（m61_48_48_00：61484800，m61_24_24_01：61242401）。先尝试玩家的LOD0区块，然后尝试其LOD1和LOD2父区块，因此LOD0行优先于重叠的LOD1或LOD2行。如果多行具有相同值，则使用第一行。"
+    },
+    {
+      "Field": "targetGridId00",
+      "Name": "目标 LOD2 网格 00",
+      "Description": "此行设置的LOD2块，为4位数字XXYY（m61_11_11_02: 1111）；其高低状态为Is High Place 00。0：空插槽。如果某个已加载的块的LOD2块未列出，则视为低状态。"
+    },
+    {
+      "Field": "targetGridId01",
+      "Name": "目标 LOD2 网格 01",
+      "Description": "此行设置的LOD2区块，采用4位数字XXYY（m61_11_11_02：1111）；其高/低状态为Is High Place 01。0：空槽。已加载区块若未列出其LOD2区块，则计为低处。"
+    },
+    {
+      "Field": "targetGridId02",
+      "Name": "目标 LOD2 网格 02",
+      "Description": "此行设置的LOD2块为4位数字XXYY（m61_11_11_02: 1111）；其高低状态为Is High Place 02。0：空插槽。如果某个已加载的块的LOD2块未列出，则视为低状态。"
+    },
+    {
+      "Field": "targetGridId03",
+      "Name": "目标 LOD2 网格 03",
+      "Description": "此行设置的LOD2区块，采用4位数字XXYY（m61_11_11_02：1111）；其高/低状态为Is High Place 03。0：空槽。已加载区块若未列出其LOD2区块，则计为低处。"
+    },
+    {
+      "Field": "targetGridId04",
+      "Name": "目标 LOD2 网格 04",
+      "Description": "此行设置的LOD2块，为4位数字XXYY（m61_11_11_02: 1111）；其高低状态为Is High Place 04。0：空插槽。如果某个已加载的块的LOD2块未列出，则视为低状态。"
+    },
+    {
+      "Field": "targetGridId05",
+      "Name": "目标 LOD2 网格 05",
+      "Description": "此行设置的LOD2区块，采用4位数字XXYY（m61_11_11_02：1111）；其高/低状态为Is High Place 05。0：空槽。已加载区块若未列出其LOD2区块，则计为低处。"
+    },
+    {
+      "Field": "targetGridId06",
+      "Name": "目标 LOD2 网格 06",
+      "Description": "此行设置的LOD2块为4位数字XXYY（m61_11_11_02: 1111）；其高低状态为Is High Place 06。0：空插槽。如果某个已加载的块的LOD2块未列出，则视为低状态。"
+    },
+    {
+      "Field": "targetGridId07",
+      "Name": "目标 LOD2 网格 07",
+      "Description": "此行设置的LOD2区块，采用4位数字XXYY（m61_11_11_02：1111）；其高/低状态为Is High Place 07。0：空槽。已加载区块若未列出其LOD2区块，则计为低处。"
+    },
+    {
+      "Field": "targetGridId08",
+      "Name": "目标 LOD2 网格 08",
+      "Description": "此行设置的LOD2块为4位数字XXYY（m61_11_11_02: 1111）；其高低状态为Is High Place 08。0表示空插槽。如果某个已加载的块的LOD2块未列出，则视为低状态。"
+    },
+    {
+      "Field": "targetGridId09",
+      "Name": "目标 LOD2 网格 09",
+      "Description": "此行设置的LOD2区块，采用4位数字XXYY（m61_11_11_02：1111）；其高/低状态为Is High Place 09。0：空槽。已加载区块若未列出其LOD2区块，则计为低处。"
+    },
+    {
+      "Field": "targetGridId10",
+      "Name": "目标 LOD2 网格 10",
+      "Description": "此行设置的LOD2块，为4位数字XXYY（m61_11_11_02: 1111）；其高低状态为Is High Place 10。0：空插槽。如果某个已加载的块的LOD2块未列出，则视为低状态。"
+    },
+    {
+      "Field": "targetGridId11",
+      "Name": "目标 LOD2 网格 11",
+      "Description": "此行设置的LOD2区块，采用4位数字XXYY（m61_11_11_02：1111）；其高/低状态为Is High Place 11。0：空槽。已加载区块若未列出其LOD2区块，则计为低处。"
+    },
+    {
+      "Field": "targetGridId12",
+      "Name": "目标 LOD2 网格 12",
+      "Description": "此行设置的LOD2块，为4位数字XXYY（m61_11_11_02: 1111）；其高低状态为Is High Place 12。0：空插槽。如果某个已加载的块的LOD2块未列出，则视为低状态。"
+    },
+    {
+      "Field": "targetGridId13",
+      "Name": "目标 LOD2 网格 13",
+      "Description": "此行设置的LOD2区块，采用4位数字XXYY（m61_11_11_02：1111）；其高/低状态为Is High Place 13。0：空槽。已加载区块若未列出其LOD2区块，则计为低处。"
+    },
+    {
+      "Field": "targetGridId14",
+      "Name": "目标 LOD2 网格 14",
+      "Description": "此行设置的LOD2块，为4位数字XXYY（m61_11_11_02: 1111）；其高低状态为Is High Place 14。0：空插槽。如果某个已加载的块的LOD2块未列出，则视为低状态。"
+    },
+    {
+      "Field": "targetGridId15",
+      "Name": "目标 LOD2 网格 15",
+      "Description": "此行设置的LOD2区块，采用4位数字XXYY（m61_11_11_02：1111）；其高/低状态为Is High Place 15。0：空槽。已加载区块若未列出其LOD2区块，则计为低处。"
+    },
+    {
+      "Field": "targetGridId16",
+      "Name": "目标 LOD2 网格 16",
+      "Description": "此行设置的LOD2块，为4位数字XXYY（m61_11_11_02: 1111）；其高低状态为Is High Place 16。0：空插槽。如果某个已加载的块的LOD2块未列出，则视为低状态。"
+    },
+    {
+      "Field": "targetGridId17",
+      "Name": "目标 LOD2 网格 17",
+      "Description": "此行设置的LOD2区块，采用4位数字XXYY（m61_11_11_02：1111）；其高/低状态为Is High Place 17。0：空槽。已加载区块若未列出其LOD2区块，则计为低处。"
+    },
+    {
+      "Field": "reservedGrid",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "isHeightPlace00",
+      "Name": "高地：目标网格00",
+      "Description": "1：当玩家处于当前区块时，目标LOD2网格00为高地；0：低地。其区块相应地显示其高或低资源版本。"
+    },
+    {
+      "Field": "isHeightPlace01",
+      "Name": "是否为高处：目标网格01",
+      "Description": "1：当玩家处于当前区块时，目标LOD2网格01为高地；0：低地。其区块相应地显示其高或低资源版本。"
+    },
+    {
+      "Field": "isHeightPlace02",
+      "Name": "高地：目标网格02",
+      "Description": "1：当玩家处于当前区块时，目标LOD2网格02为高地；0：低地。其区块相应地显示其高或低资源版本。"
+    },
+    {
+      "Field": "isHeightPlace03",
+      "Name": "是否为高处：目标网格03",
+      "Description": "1：当玩家处于当前区块时，目标LOD2网格03为高地；0：低地。其区块相应地显示其高或低资源版本。"
+    },
+    {
+      "Field": "isHeightPlace04",
+      "Name": "是否为高地：目标网格 04",
+      "Description": "1：当玩家处于当前区块时，目标LOD2网格04为高地；0：低地。其区块相应地显示其高或低资源版本。"
+    },
+    {
+      "Field": "isHeightPlace05",
+      "Name": "是否为高处：目标网格05",
+      "Description": "1：当玩家处于当前区块时，目标LOD2网格05为高地；0：低地。其区块相应地显示其高或低资源版本。"
+    },
+    {
+      "Field": "isHeightPlace06",
+      "Name": "是否为高地：目标网格 06",
+      "Description": "1：当玩家处于当前区块时，目标LOD2网格06为高地；0：低地。其区块相应地显示其高或低资源版本。"
+    },
+    {
+      "Field": "isHeightPlace07",
+      "Name": "是否为高处：目标网格07",
+      "Description": "1：当玩家处于当前区块时，目标LOD2网格07为高地；0：低地。其区块相应地显示其高或低资源版本。"
+    },
+    {
+      "Field": "isHeightPlace08",
+      "Name": "是否为高地：目标网格 08",
+      "Description": "1：当玩家处于当前区块时，目标LOD2网格08为高地；0：低地。其区块相应地显示其高或低资源版本。"
+    },
+    {
+      "Field": "isHeightPlace09",
+      "Name": "是否为高处：目标网格09",
+      "Description": "1：当玩家处于当前区块时，目标LOD2网格09为高地；0：低地。其区块相应地显示其高或低资源版本。"
+    },
+    {
+      "Field": "isHeightPlace10",
+      "Name": "高地：目标网格10",
+      "Description": "1：当玩家处于当前区块时，目标LOD2网格10为高地；0：低地。其区块相应地显示其高地或低地资源版本。"
+    },
+    {
+      "Field": "isHeightPlace11",
+      "Name": "是否为高处：目标网格11",
+      "Description": "1：当玩家处于当前区块时，目标LOD2网格11为高地；0：低地。其区块相应地显示其高地或低地资源版本。"
+    },
+    {
+      "Field": "isHeightPlace12",
+      "Name": "High Place: 目标网格 12",
+      "Description": "1：当玩家处于当前区块时，目标LOD2网格12为高地；0：低地。其区块相应地显示其高或低资源版本。"
+    },
+    {
+      "Field": "isHeightPlace13",
+      "Name": "是否为高处：目标网格13",
+      "Description": "1：当玩家处于当前区块时，目标LOD2网格13为高地；0：低地。其区块相应地显示其高或低资源版本。"
+    },
+    {
+      "Field": "isHeightPlace14",
+      "Name": "High Place: 目标网格14",
+      "Description": "1：当玩家处于当前区块时，目标LOD2网格14为高地；0：低地。其区块相应地显示其高或低资源版本。"
+    },
+    {
+      "Field": "isHeightPlace15",
+      "Name": "是否为高处：目标网格15",
+      "Description": "1：当玩家处于当前区块时，目标LOD2网格15为高地；0：低地。其区块相应地显示其高或低资源版本。"
+    },
+    {
+      "Field": "isHeightPlace16",
+      "Name": "是否为高地：目标网格 16",
+      "Description": "1：当玩家处于当前区块时，目标LOD2网格16为高地；0：低地。其区块相应地显示其高地或低地资源版本。"
+    },
+    {
+      "Field": "isHeightPlace17",
+      "Name": "是否为高处：目标网格17",
+      "Description": "1：当玩家处于当前区块时，目标LOD2网格17为高地；0：低地。其区块相应地显示其高或低资源版本。"
+    },
+    {
+      "Field": "reservedFlag",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

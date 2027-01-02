@@ -1,0 +1,16 @@
+{
+  "Entries": [
+    {
+      "Key": "COMMON_Data_Setup_Havok_Meta_PASS",
+      "Text": "为“{0}”设置Havok元参数。"
+    },
+    {
+      "Key": "COMMON_Data_Setup_Havok_Meta_FAIL",
+      "Text": "未能为“{0}”设置Havok元数据。"
+    },
+    {
+      "Key": "COMMON_Data_Deserialize_Havok_Meta_FAIL",
+      "Text": "无法读取Havok元文件：{0}"
+    }
+  ]
+}

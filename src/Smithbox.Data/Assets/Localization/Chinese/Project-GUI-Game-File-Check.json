@@ -1,0 +1,140 @@
+{
+  "Entries": [
+    {
+      "Key": "PROJECT_GameRead_Window_Title",
+      "Text": "游戏文件检查"
+    },
+    {
+      "Key": "PROJECT_GameRead_Hint",
+      "Text": "保存的文件可能会导致游戏出现问题。游戏无法加载的文件会被保留，直到您决定处理。其他所有内容都已保存，并在此列出，以便您了解在游戏中可能遇到的问题。"
+    },
+    {
+      "Key": "PROJECT_GameRead_Summary_Header",
+      "Text": "摘要"
+    },
+    {
+      "Key": "PROJECT_GameRead_Summary_Header_TT",
+      "Text": "每个文件最后一次保存的内容。"
+    },
+    {
+      "Key": "PROJECT_GameRead_Summary_None",
+      "Text": "自项目加载以来保存的文件中没有发现问题。"
+    },
+    {
+      "Key": "PROJECT_GameRead_Summary_Held",
+      "Text": "未保存，因为游戏会拒绝或崩溃在：{0}"
+    },
+    {
+      "Key": "PROJECT_GameRead_Summary_Saved",
+      "Text": "{0} 个文件因以下问题保存失败。"
+    },
+    {
+      "Key": "PROJECT_GameRead_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "PROJECT_GameRead_Actions_Header_TT",
+      "Text": "决定被保留的文件会发生什么。"
+    },
+    {
+      "Key": "PROJECT_GameRead_Dont_Save",
+      "Text": "不要保存"
+    },
+    {
+      "Key": "PROJECT_GameRead_Dont_Save_TT",
+      "Text": "将文件保持原样留在磁盘上。您的编辑内容在编辑器中保持打开状态，您可以修复问题并再次保存。"
+    },
+    {
+      "Key": "PROJECT_GameRead_Save_Anyway",
+      "Text": "无论如何保存"
+    },
+    {
+      "Key": "PROJECT_GameRead_Save_Anyway_TT",
+      "Text": "将文件按保存时的样子复制，在项目重新加载之前不要再次保存。除非您再次保存，否则编辑器可能仍显示它们为未保存状态。"
+    },
+    {
+      "Key": "PROJECT_GameRead_Close",
+      "Text": "关闭"
+    },
+    {
+      "Key": "PROJECT_GameRead_Close_TT",
+      "Text": "关闭此窗口。当保存文件发现新问题时会再次打开。"
+    },
+    {
+      "Key": "PROJECT_GameRead_List_Header",
+      "Text": "问题"
+    },
+    {
+      "Key": "PROJECT_GameRead_List_Header_TT",
+      "Text": "被保留的文件优先处理。一旦文件保存而未被列出，则不再显示问题。"
+    },
+    {
+      "Key": "PROJECT_GameRead_Show_Notes",
+      "Text": "显示笔记"
+    },
+    {
+      "Key": "PROJECT_GameRead_Show_Notes_TT",
+      "Text": "同时列出游戏处理的特殊情况，例如它忽略的值。"
+    },
+    {
+      "Key": "PROJECT_GameRead_Column_Effect",
+      "Text": "效果"
+    },
+    {
+      "Key": "PROJECT_GameRead_Column_File",
+      "Text": "文件"
+    },
+    {
+      "Key": "PROJECT_GameRead_Column_Problem",
+      "Text": "问题"
+    },
+    {
+      "Key": "PROJECT_GameRead_Severity_Fatal",
+      "Text": "无法加载"
+    },
+    {
+      "Key": "PROJECT_GameRead_Severity_Fatal_TT",
+      "Text": "游戏拒绝该文件，或者很可能会因此崩溃。"
+    },
+    {
+      "Key": "PROJECT_GameRead_Severity_Wrong",
+      "Text": "看起来不正确"
+    },
+    {
+      "Key": "PROJECT_GameRead_Severity_Wrong_TT",
+      "Text": "游戏加载了文件，但其中的某些内容无法按预期运行。"
+    },
+    {
+      "Key": "PROJECT_GameRead_Severity_Notice",
+      "Text": "注意"
+    },
+    {
+      "Key": "PROJECT_GameRead_Severity_Notice_TT",
+      "Text": "不寻常，但游戏能够应对它。"
+    },
+    {
+      "Key": "PROJECT_GameRead_Problem_TT",
+      "Text": "{0}\n\n规则：{1}"
+    },
+    {
+      "Key": "PROJECT_GameRead_Problem_More_TT",
+      "Text": "{0}\n\n规则：{1}，在此文件中断开{2}次。仅列出第一次的{3}。"
+    },
+    {
+      "Key": "PROJECT_GameRead_Held",
+      "Text": "{0} 未保存，因为游戏无法加载它：{1} 请查看游戏文件检查窗口。"
+    },
+    {
+      "Key": "PROJECT_GameRead_Log_Found",
+      "Text": "游戏文件检查：{0}存在{1}个阻止其加载的问题，{2}个在游戏中看起来不正确，以及{3}条备注。"
+    },
+    {
+      "Key": "PROJECT_GameRead_Log_Check_Failed",
+      "Text": "游戏文件检查无法检查{0}。它未经过检查就保存了。"
+    },
+    {
+      "Key": "PROJECT_GameRead_Log_Save_Failed",
+      "Text": "保存 {0} 失败"
+    }
+  ]
+}

@@ -1,0 +1,620 @@
+{
+  "Entries": [
+    {
+      "Key": "GPARAM_MassEditTool_Header",
+      "Text": "批量编辑"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Hint",
+      "Text": "找到值行、字段或组，然后一次性编辑、删除或复制它们。在“查找”选项卡中找到它们，然后在“编辑”选项卡中选择要执行的操作，该选项卡会显示应用之前的所有更改。整个编辑操作只执行一步撤销。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Tab_Find",
+      "Text": "查找"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Tab_Find_TT",
+      "Text": "选择要执行的操作。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Tab_Edit",
+      "Text": "编辑"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Tab_Edit_TT",
+      "Text": "选择如何处理匹配项，审阅更改并应用。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_No_File",
+      "Text": "选择文件，或使用所有文件范围。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Scope_Header",
+      "Text": "范围"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Scope_Header_TT",
+      "Text": "在哪里寻找匹配项。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Scope_No_Group",
+      "Text": "选择一个组以使用此范围。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Scope_No_Field",
+      "Text": "选择一个字段以使用此范围。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Scope_No_Values",
+      "Text": "选择一个或多个值以使用此范围。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Scope_Selected_Values",
+      "Text": "选定值"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Scope_Selected_Values_TT",
+      "Text": "值列表中已选的值。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Scope_Selected_Field",
+      "Text": "选定字段"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Scope_Selected_Field_TT",
+      "Text": "所选字段中的每个值。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Scope_Selected_Group",
+      "Text": "选定组"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Scope_Selected_Group_TT",
+      "Text": "所选组中的每个字段。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Scope_Selected_File",
+      "Text": "所选文件"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Scope_Selected_File_TT",
+      "Text": "所选文件中的每个组。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Scope_All_Files",
+      "Text": "所有文件"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Scope_All_Files_TT",
+      "Text": "项目中的每个文件。查找时会读取未打开的文件，应用编辑时会打开这些文件。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Target_Header",
+      "Text": "目标"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Target_Header_TT",
+      "Text": "该批量编辑操作作用于什么。值可以被编辑、删除或复制；字段和组可以被删除。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Target_Values",
+      "Text": "值"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Target_Fields",
+      "Text": "字段"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Target_Groups",
+      "Text": "组"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_File",
+      "Text": "文件"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_File_TT",
+      "Text": "匹配文件名称或别名。所有文件均留空。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Group",
+      "Text": "组"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Group_TT",
+      "Text": "匹配组的内部或注释名称。所有组均留空。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Field",
+      "Text": "字段"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Field_TT",
+      "Text": "匹配字段的内部或注释名称。所有字段均留空。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Conditions_Header",
+      "Text": "条件"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Conditions_Header_TT",
+      "Text": "值行的条件。每个条件比较一行的值、ID 或时刻。一行必须满足所有条件；空条件会被忽略。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Condition_Value_Hint",
+      "Text": "任何值"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Condition_Add",
+      "Text": "添加条件"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Condition_Add_TT",
+      "Text": "添加另一个条件，即行也必须满足该条件。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Condition_Remove_TT",
+      "Text": "移除此条件。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Options_Header",
+      "Text": "选项"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Options_Header_TT",
+      "Text": "输入如何匹配。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Actions_Header",
+      "Text": "操作"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Actions_Header_TT",
+      "Text": "找到匹配项，或者重新开始。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Find",
+      "Text": "查找"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Find_TT",
+      "Text": "查找符合范围、目标、筛选器和条件的所有内容。匹配项会列在下方，随后可在“编辑”选项卡中编辑。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Clear",
+      "Text": "清除"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Clear_TT",
+      "Text": "清除输入和匹配项。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Matches_Header",
+      "Text": "匹配项"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Matches_Header_TT",
+      "Text": "这将影响什么编辑。点击比赛即可跳转到该比赛。过滤器会缩小列表，但不改变被影响的内容。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Matches_Values",
+      "Text": "{1} 个字段中的 {0} 个值"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Matches_Fields",
+      "Text": "{0} 个字段"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Matches_Groups",
+      "Text": "{0} 组"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Matches_Files",
+      "Text": "跨 {0} 个文件"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Matches_Stale",
+      "Text": "自上次查找以来，输入或选择已更改。编辑前请重新查找。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Edit_No_Matches",
+      "Text": "首先在“查找”选项卡中找到匹配项。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Edit_Finding",
+      "Text": "目前仍在寻找匹配项({0})……"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Action_Header",
+      "Text": "动作"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Action_Header_TT",
+      "Text": "要对匹配项执行的操作。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Action_Edit",
+      "Text": "编辑"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Action_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Action_Duplicate",
+      "Text": "复制"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Steps_Header",
+      "Text": "步骤"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Steps_Header_TT",
+      "Text": "每一步都会改变每匹配行中的一个部分。步骤按顺序进行，每一步都是前一步的结果。一行要么被每一步改变，要么保持不变。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Step_Pick_Field",
+      "Text": "选择字段..."
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Step_Field_TT",
+      "Text": "此步骤要更改的每行部分。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Step_Remove_TT",
+      "Text": "移除此步骤。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Step_Add",
+      "Text": "添加步骤"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Step_Add_TT",
+      "Text": "添加另一个步骤，在上述步骤之后应用。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Step_Value_Hint",
+      "Text": "值..."
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Step_Factor_Hint",
+      "Text": "因素..."
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Step_Pick_Value",
+      "Text": "选择一个数值..."
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Step_Value_TT",
+      "Text": "该值在行的类型中：一个数字、true或false、文本，或者枚举选项的名称或值。对于向量和颜色，用逗号分隔组件（颜色格式为R、G、B、A）。对于向量或颜色的算术运算，每个组件提供一个数字，或者每个组件一个数字。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Step_Number_TT",
+      "Text": "一个数字。ID 会舍入为整数。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Field_Value",
+      "Text": "值"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Field_Value_TT",
+      "Text": "该行的数值。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Field_Component_1",
+      "Text": "价值：X / R"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Field_Component_2",
+      "Text": "价值：Y / G"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Field_Component_3",
+      "Text": "值：Z / B"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Field_Component_4",
+      "Text": "价值：W / A"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Field_Component_TT",
+      "Text": "向量或颜色值的一个组成部分。其值不是向量或颜色，或者组件数量较少的行将被跳过。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Field_ID",
+      "Text": "ID"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Field_ID_TT",
+      "Text": "该行的 ID。一个 ID 在每个时刻有一个值（其关键帧），因此如果新 ID 在该行对应的时刻已有值，则会跳过该行。更改某个 ID 的所有关键帧的 ID 会移动整条曲线。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Field_Time_Of_Day",
+      "Text": "时间段"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Field_Time_Of_Day_TT",
+      "Text": "这一行的日期时间。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Operator_Set",
+      "Text": "设置"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Operator_Set_TT",
+      "Text": "将该字段设置为该值。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Operator_Add",
+      "Text": "添加"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Operator_Add_TT",
+      "Text": "将数字添加到字段。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Operator_Subtract",
+      "Text": "减去"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Operator_Subtract_TT",
+      "Text": "从字段中减去该数字。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Operator_Multiply",
+      "Text": "乘以"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Operator_Multiply_TT",
+      "Text": "将字段乘以此系数。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Operator_Divide",
+      "Text": "除以"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Operator_Divide_TT",
+      "Text": "将田地按该因子划分。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Operator_At_Least",
+      "Text": "至少"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Operator_At_Least_TT",
+      "Text": "如果字段小于此数字，则将其提升到此数字。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Operator_At_Most",
+      "Text": "最多"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Operator_At_Most_TT",
+      "Text": "如果数值高于该数值，则将该字段降低至该数值。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Operator_Toggle",
+      "Text": "切换"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Operator_Toggle_TT",
+      "Text": "翻转布尔值，或将数字 0 变为 1、将任何其他数字变为 0。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Value_True",
+      "Text": "确实"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Value_False",
+      "Text": "假"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Changes_Header",
+      "Text": "更改"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Changes_Header_TT",
+      "Text": "此编辑将做出的所有更改。单击一项可跳转到其所在行。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Changes_No_Steps",
+      "Text": "添加一个步骤并选择其字段以查看更改。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Changes_Summary",
+      "Text": "{0} 在 {2} 字段中变为 {1} 个值。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Changes_Unchanged",
+      "Text": "这些步骤未更改 {0} 处的匹配项。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Changes_Skipped",
+      "Text": "将跳过 {0} 个匹配项："
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Changes_Skipped_More",
+      "Text": "……以及{0}更多。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Changes_Stale",
+      "Text": "自“查找”以来输入或选择内容已发生变化。在应用之前再次进行“查找”。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Apply",
+      "Text": "应用"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Apply_TT",
+      "Text": "将列出的每个更改视为一个操作，该操作可以通过一次撤销来撤销。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Applied",
+      "Text": "已编辑 {0} 个值。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Applied_Stale",
+      "Text": "自“查找”以来，{0} 匹配项已更改或不再存在，因此被跳过。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Applied_Save_All",
+      "Text": "该编辑操作会影响除所选文件之外的其他文件。使用 {0} 来保存所有文件。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Applied_Find_Again",
+      "Text": "再次查找以进行另一项编辑。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Applied_Log",
+      "Text": "批量编辑已应用于 {0} 个目标（{1} 个已过期）。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Deletions_Header",
+      "Text": "删除"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Deletions_Header_TT",
+      "Text": "删除将移除什么内容。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Delete_Nothing",
+      "Text": "没有需要删除的匹配项。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Delete_Summary_Values",
+      "Text": "将删除 {1} 个字段中的 {0} 个值。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Delete_Summary_Fields",
+      "Text": "{0} 个字段将被删除，包括它们的值。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Delete_Summary_Groups",
+      "Text": "{0} 组将被删除，包括它们的字段和值。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Delete",
+      "Text": "删除"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Delete_TT",
+      "Text": "将每场比赛一次性删除，这一操作可以一次性撤销。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Delete_Confirm_Title",
+      "Text": "删除匹配项"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Delete_Confirm_Fields",
+      "Text": "删除 {0} 字段及其所有值？"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Delete_Confirm_Groups",
+      "Text": "删除 {0} 组及其所有字段和值？"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Delete_Cancel",
+      "Text": "取消"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Delete_Cancel_TT",
+      "Text": "保持匹配状态不变。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Deleted_Values",
+      "Text": "已删除 {0} 个值。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Deleted_Fields",
+      "Text": "已删除 {0} 个字段。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Deleted_Groups",
+      "Text": "已删除 {0} 组。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Duplicate_Offset_Header",
+      "Text": "ID 偏移"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Duplicate_Offset_Header_TT",
+      "Text": "每个副本采用其原值的 ID 加上此偏移量，并保持相同时刻。如果该 ID 在此时刻已有值，副本将采用下一个空闲 ID。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Duplicate_Offset_Hint",
+      "Text": "偏移..."
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Duplicate_Invalid_Offset",
+      "Text": "偏移量必须是一个整数。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Duplicates_Header",
+      "Text": "重复"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Duplicates_Header_TT",
+      "Text": "复制操作将添加的所有副本及其新 ID。单击一项可跳转到其复制的值。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Duplicate_Summary",
+      "Text": "{0} 个值将被重复。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Duplicate_Moved",
+      "Text": "{0}份副本将使用下一个空闲的ID，因为在它们被分配时，偏移ID已经有一个值了。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Duplicate",
+      "Text": "复制"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Duplicate_TT",
+      "Text": "将每个匹配值在原值之后添加一个副本，作为一个动作，单个撤销可以撤销这个动作。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Duplicated",
+      "Text": "已复制 {0} 个值。"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Skip_ID_Taken",
+      "Text": "该字段的另一个值在时间 {1} 时已经具有 ID {0}"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Skip_Invalid_Value",
+      "Text": "“{0}”不是有效的{1}值"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Skip_Invalid_Number",
+      "Text": "“{0}”不是一个数字"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Skip_Not_Number",
+      "Text": "值不是数字、向量或颜色"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Skip_Not_Vector",
+      "Text": "该值不是向量或颜色"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Skip_Not_Toggle",
+      "Text": "该值无法切换"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Skip_No_Component",
+      "Text": "该值没有组件 {0}，只有 {1}"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Skip_Component_Count",
+      "Text": "为包含 {1} 个分量的值提供了 {0} 个数字"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Skip_Divide_By_Zero",
+      "Text": "除以零"
+    },
+    {
+      "Key": "GPARAM_MassEditTool_Skip_Out_Of_Range",
+      "Text": "{0} 超出 {1} 的范围"
+    }
+  ]
+}

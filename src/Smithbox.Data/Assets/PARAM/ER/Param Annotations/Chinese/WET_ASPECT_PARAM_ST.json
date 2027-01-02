@@ -1,0 +1,73 @@
+{
+  "Param": "WET_ASPECT_PARAM_ST",
+  "Type": "WET_ASPECT_PARAM_ST",
+  "Name": "WET_ASPECT_PARAM_ST",
+  "Description": "通过SpEffectVfxParam的湿漉漉外观类型选择出的角色外观。该行在角色的材质中转化为三个着色器参数（湿漉漉的漫反射颜色、湿漉漉的反射率、湿漉漉的光泽），并根据SpEffect的湿漉漉程度逐渐减弱或增强。第0行为None。",
+  "Fields": [
+    {
+      "Field": "baseColorR",
+      "Name": "基础颜色：R",
+      "Description": "湿润表面的红色颜色范围（0–255）。"
+    },
+    {
+      "Field": "baseColorG",
+      "Name": "基础颜色：G",
+      "Description": "湿润表面的绿色颜色范围（0–255）。"
+    },
+    {
+      "Field": "baseColorB",
+      "Name": "基础颜色：B",
+      "Description": "湿润表面的蓝色色调（0–255）。"
+    },
+    {
+      "Field": "reserve_0",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "baseColorA",
+      "Name": "基础颜色覆盖率",
+      "Description": "湿润颜色取代表面颜色的强度（0–1）。0：颜色不变。"
+    },
+    {
+      "Field": "metallic",
+      "Name": "金属质的",
+      "Description": "湿润表面的金属值（0–255）。"
+    },
+    {
+      "Field": "reserve_1",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "reserve_2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "reserve_3",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "metallicRate",
+      "Name": "金属覆盖率",
+      "Description": "湿金属值的替代程度（0–1）如何强？0：不变。"
+    },
+    {
+      "Field": "shininessRate",
+      "Name": "光泽覆盖率",
+      "Description": "表面湿润感取代自身表面的程度（0–1）。0：不变。原版湿润等级使用0.7。"
+    },
+    {
+      "Field": "shininess",
+      "Name": "光泽度",
+      "Description": "湿润表面的光泽度（0–255）。数值越高，光泽度越高。"
+    },
+    {
+      "Field": "reserve_4",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}

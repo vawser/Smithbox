@@ -1,0 +1,28 @@
+{
+  "Param": "WWISE_VALUE_TO_STR_CONVERT_PARAM_ST",
+  "Type": "WWISE_VALUE_TO_STR_CONVERT_PARAM_ST",
+  "Name": "WWISE_VALUE_TO_STR_CONVERT_PARAM_ST",
+  "Description": "将游戏数值（行 ID）转换为 Wwise switch 或 state 值名称（Param String），该名称经哈希后设置到声音上。此格式的每个参数对应一个组。在 Switch_ 参数中，无对应行的值使用第 0 行（无第 0 行：空名称）。AttackType：攻击的物理类型（0 Cut 对应 Slash（斩击），1 Pierce 对应 Pierce（突刺），2 Hit 对应 Strike（打击）和 Standard（普通）；命中音效不会产生 3 Rub）。DamageAmount：0 为小伤害命中，1 为大伤害命中。DeffensiveMaterial：被命中目标的防御（SE）材质（地图命中使用 material % 100）；当目标具有第二材质（既非 0 也非 139）时，行号为 material × 1000 + second material；材质小于等于 0 或为 139 时，不播放命中音效。角色移动和接触音效所用的此值也由角色自身的防御材质设置。HitStop：0 关闭，1 开启，2 攻击被弹开。OffensiveMaterial：攻击的材质；材质为 6，或对应行的字符串为 _006_None 时，不播放命中音效。AttackStrength：攻击的音效强度。GrassHitType：0 未接触草地，1 接触草地。PlayerShoes：腿甲的 Foot Material SE；当该值为 139 时，改用腿甲的 Defence Material - SE [1]。PlayerEquipmentTops / PlayerEquipmentBottoms：铠甲 / 腿甲的 Defence Material - SE [1]。PlayerVoiceType：角色的语音类型。EnvPlaceType：玩家所在区域的地点类型，在其变化时设置为环境音状态（无对应行：状态保持不变）。BgmBossChrIdConv：为 Set Boss BGM 事件指令选择 Boss 音乐。查找其 ID（0–999999；原版中为 Boss 的角色编号 × 100，例如 c4730 对应 473000），并将该行的字符串与 10000000 + N 各行进行匹配，这些行列出 Boss 音乐名称（10000000 None、10000001 _BgmSilent、10000009 c4730、…）；随后按指令的状态（start、heat up、stop）使用 Boss 音乐 N。无对应行，或字符串不在该列表中：Boss 音乐保持不变。ID 900000 根据地图类型选择小型地牢音乐（catacombs＝地下墓地，caves＝洞窟，tunnels＝坑道，DLC catacombs＝DLC 地下墓地，gaol＝监牢）。11000000 + N 各行列出地图音乐名称（Bgm_000_Green、…）。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "游戏中似乎未使用（每行的原版值为0，除了BgmBossChrIdConv，那里大多数行的数值为1）。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "填充1",
+      "Description": "填充。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "填充2",
+      "Description": "填充。"
+    },
+    {
+      "Field": "ParamStr",
+      "Name": "Wwise 切换或状态名称",
+      "Description": "Wwise为这一行的游戏值设置了切换或状态值。它已被哈希处理，因此必须与声音库中的值名称完全匹配（例如_0_Cut、_106_Iron、Boots、Env_100_Castle）。最多包含31个字符。"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "Entries": [
+    {
+      "Key": "TEXT_FileList_Header_Files",
+      "Text": "文件"
+    },
+    {
+      "Key": "TEXT_FileList_Header_Files_TT",
+      "Text": ""
+    },
+    {
+      "Key": "TEXT_FileList_Toggle_Grouped_Display",
+      "Text": "分组显示"
+    },
+    {
+      "Key": "TEXT_FileList_Toggle_Individual_Display",
+      "Text": "单独显示"
+    },
+    {
+      "Key": "TEXT_FileList_Toggle_Display_Type_TT",
+      "Text": "在显示所有文件与将文件按共同文件分组之间切换。\n\n当前模式：\n{0}"
+    },
+    {
+      "Key": "TEXT_FileList_ListHeader_General",
+      "Text": "通用"
+    },
+    {
+      "Key": "TEXT_FileList_ListHeader_Menu",
+      "Text": "菜单"
+    },
+    {
+      "Key": "TEXT_FileList_ListHeader_Title",
+      "Text": "标题"
+    },
+    {
+      "Key": "TEXT_FileList_ListHeader_Summary",
+      "Text": "概要"
+    },
+    {
+      "Key": "TEXT_FileList_ListHeader_Description",
+      "Text": "描述"
+    },
+    {
+      "Key": "TEXT_FileList_ListHeader_Effect",
+      "Text": "效果"
+    },
+    {
+      "Key": "TEXT_FileList_ListHeader_Unsorted",
+      "Text": "未排序"
+    },
+    {
+      "Key": "TEXT_FileList_ListHeader_Base",
+      "Text": "基础"
+    },
+    {
+      "Key": "TEXT_FileList_ListHeader_DLC1",
+      "Text": "DLC 1"
+    },
+    {
+      "Key": "TEXT_FileList_ListHeader_DLC2",
+      "Text": "DLC 2"
+    },
+    {
+      "Key": "TEXT_FileList_Base_Priority_TT",
+      "Text": "这个FMG对新内容的优先级最高，所以请始终在此处添加新内容。"
+    },
+    {
+      "Key": "TEXT_FileList_DLC1_Priority_TT",
+      "Text": "此FMG包含DLC 1条目。在此处编辑它们。\n\n不要向此FMG添加新条目：在基础FMG中具有相同ID的任何条目具有优先权。"
+    },
+    {
+      "Key": "TEXT_FileList_DLC2_Priority_TT",
+      "Text": "此 FMG 包含 DLC 2 条目。请在此编辑。\n\n不要向此 FMG 添加新条目：基础或 DLC 1 FMG 中任何具有相同 ID 的条目都会优先生效。"
+    },
+    {
+      "Key": "TEXT_FileList_Context_Header_Information",
+      "Text": "信息"
+    },
+    {
+      "Key": "TEXT_ContainerList_Context_ID",
+      "Text": "ID：{0}"
+    },
+    {
+      "Key": "TEXT_ContainerList_Context_Name",
+      "Text": "名称：{0}"
+    }
+  ]
+}

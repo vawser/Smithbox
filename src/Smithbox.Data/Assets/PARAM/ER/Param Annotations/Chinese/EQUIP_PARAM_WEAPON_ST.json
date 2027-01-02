@@ -1,0 +1,1388 @@
+{
+  "Param": "EQUIP_PARAM_WEAPON_ST",
+  "Type": "EQUIP_PARAM_WEAPON_ST",
+  "Name": "EQUIP_PARAM_WEAPON_ST",
+  "Description": "武器、盾牌、触媒、箭和弩箭。ID 的末两位是强化等级：游戏读取将 ID 向下取整到 100 后对应的行，以及 ReinforceParamWeapon 中 reinforceTypeId + 等级对应的行。质变在武器的 10000 区块内以 100 为间隔：当对应行存在时，更改质变会使 ID 移动（新质变 − 旧质变）× 100，否则保留原 ID。",
+  "Fields": [
+    {
+      "Field": "disableParam_NT",
+      "Name": "禁用参数 - 网络测试",
+      "Description": "网络测试版本的开发标志。似乎未被游戏使用。"
+    },
+    {
+      "Field": "disableParamReserve1",
+      "Name": "",
+      "Description": "保留。游戏中似乎未使用。"
+    },
+    {
+      "Field": "disableParamReserve2",
+      "Name": "",
+      "Description": "保留。游戏中似乎未使用。"
+    },
+    {
+      "Field": "behaviorVariationId",
+      "Name": "行为变体ID",
+      "Description": "选择武器攻击的行为参数行。行数 = P x 100000000 + this x 1000 + J，其中J是动画行为判断ID的最后三位数字，P是该ID除以1000（当低于1000时值为1）。如果该行缺失（判断ID为1000及以上），则尝试向下取整到100的倍数的值。超过99999的值将被忽略。"
+    },
+    {
+      "Field": "sortId",
+      "Name": "排序ID",
+      "Description": "物品栏排序顺序。游戏会将其乘以100并加上强化等级。负值：不排序。游戏原版：未使用的行设为9999999。"
+    },
+    {
+      "Field": "wanderingEquipId",
+      "Name": "流浪装备ID",
+      "Description": "当数值高于0时，角色的装备模型将使用此武器ID而非其他ID来构建。原版：始终为0。"
+    },
+    {
+      "Field": "weight",
+      "Name": "重量",
+      "Description": "重量。与其他装备的武器和盔甲一起计入装备负载中。"
+    },
+    {
+      "Field": "weaponWeightRate",
+      "Name": "武器重量%",
+      "Description": "被重量获取器返回；其用途未被记录。原版：始终为0。"
+    },
+    {
+      "Field": "fixPrice",
+      "Name": "修理价格",
+      "Description": "修理费用。似乎未被游戏使用。"
+    },
+    {
+      "Field": "reinforcePrice",
+      "Name": "强化价格",
+      "Description": "升级费用以卢恩表示：这是加固行的加固价格率，向下取整。"
+    },
+    {
+      "Field": "sellValue",
+      "Name": "出售价格",
+      "Description": "出售武器时获得的卢恩。"
+    },
+    {
+      "Field": "correctStrength",
+      "Name": "补正：力气",
+      "Description": "力量补正。伤害计算使用此值乘以当前强化等级对应的 ReinforceParamWeapon correctStrengthRate，并结合伤害类型的 CalcCorrectGraph。AttackElementCorrectParam 的覆盖会替换此值。"
+    },
+    {
+      "Field": "correctAgility",
+      "Name": "补正：灵巧",
+      "Description": "灵巧补正。伤害计算会将此值乘以当前强化等级的ReinforceParamWeapon correctAgilityRate，并使用该伤害类型的CalcCorrectGraph。AttackElementCorrectParam中的覆盖值会取代此值。"
+    },
+    {
+      "Field": "correctMagic",
+      "Name": "补正：智力",
+      "Description": "智力补正。伤害计算使用此值乘以当前强化等级对应的 ReinforceParamWeapon correctMagicRate，并结合伤害类型的 CalcCorrectGraph。AttackElementCorrectParam 的覆盖会替换此值。"
+    },
+    {
+      "Field": "correctFaith",
+      "Name": "补正：信仰",
+      "Description": "信仰补正。伤害计算使用此值乘以当前强化等级对应的 ReinforceParamWeapon correctFaithRate，并结合伤害类型的 CalcCorrectGraph。AttackElementCorrectParam 的覆盖会替换此值。"
+    },
+    {
+      "Field": "physGuardCutRate",
+      "Name": "防御减伤率：物理",
+      "Description": "防护时物理伤害被阻挡的比例。x ReinforceParamWeapon physicsGuardCutRate，加上敏捷加成（防护吸收敏捷加成：物理），然后根据攻击的物理类型的切割/打击/刺击修饰符进行变化。原版：大多数护盾为100。"
+    },
+    {
+      "Field": "magGuardCutRate",
+      "Name": "防御减伤率：魔力",
+      "Description": "防御时抵挡的魔力伤害百分比。乘以ReinforceParamWeapon magicGuardCutRate，再加上灵巧加成（防御减伤灵巧加成：魔力）。"
+    },
+    {
+      "Field": "fireGuardCutRate",
+      "Name": "防御减伤率：火",
+      "Description": "防御时火伤害被阻挡的比例。x ReinforceParamWeapon fireGuardCutRate，加上敏捷加成（防御吸收敏捷加成：火）。"
+    },
+    {
+      "Field": "thunGuardCutRate",
+      "Name": "防御减伤率：雷",
+      "Description": "防护时闪电伤害被阻挡的比例。x ReinforceParamWeapon thunderGuardCutRate，加上敏捷加成（防护吸收敏捷加成：闪电）。"
+    },
+    {
+      "Field": "spEffectBehaviorId0",
+      "Name": "行为特殊效果1",
+      "Description": "武器攻击命中后应用的SpEffect，在AtkParam的五个参数之后。强化行的Behavior SpEffect [1] Offset会为升级等级添加（当值为-1时也是如此）。当AtkParam的disableHitSpEffect为开启时则跳过此步骤。-1：无。原版：状态积累效果，例如Blood亲和力上的105000。"
+    },
+    {
+      "Field": "spEffectBehaviorId1",
+      "Name": "行为特殊效果2",
+      "Description": "第二个命中时SpEffect，即Behavior SpEffect 1。强化行的Behavior SpEffect [2] Offset会按强化等级加入。-1：无。"
+    },
+    {
+      "Field": "spEffectBehaviorId2",
+      "Name": "行为特殊效果3",
+      "Description": "第三次命中时产生SpEffect效果，与行为SpEffect 1相同。升级级别增加了加固行的行为SpEffect [3] 偏移量。-1：无。"
+    },
+    {
+      "Field": "residentSpEffectId",
+      "Name": "被动特殊效果1",
+      "Description": "在武器装备时应用了SpEffect。升级级别会添加加固行的被动SpEffect [1] 偏移。-1：无。"
+    },
+    {
+      "Field": "residentSpEffectId1",
+      "Name": "被动特殊效果2",
+      "Description": "作为被动效果的第二项SpEffect，与被动效果1相同。增加了加固行被动效果[2]的偏移量。-1：无。原版：短弓上的1940。"
+    },
+    {
+      "Field": "residentSpEffectId2",
+      "Name": "被动特殊效果3",
+      "Description": "第三个常驻SpEffect，即Passive SpEffect 1。强化行的Passive SpEffect [3] Offset会加入。-1：无。游戏原版：始终为-1。"
+    },
+    {
+      "Field": "materialSetId",
+      "Name": "强化材料组ID",
+      "Description": "升级材料：EquipMtrlSetParam行为当前值加上reinforce行中的Reinforcement Material Set Offset对于该等级的值。原版：0（锻造石）或2200（失色锻造石）。"
+    },
+    {
+      "Field": "originEquipWep",
+      "Name": "原始武器+0",
+      "Description": "这件武器来自锻造树中的+0位置。-1：该等级不可用。"
+    },
+    {
+      "Field": "originEquipWep1",
+      "Name": "原始武器+1",
+      "Description": "这件武器来自锻造树，其武器等级加1。-1：该武器无法升级到+1。"
+    },
+    {
+      "Field": "originEquipWep2",
+      "Name": "原始武器+2",
+      "Description": "锻造树中此武器在+2时由哪把武器强化而来。-1：此武器无法强化至+2。"
+    },
+    {
+      "Field": "originEquipWep3",
+      "Name": "原始武器+3",
+      "Description": "这件武器来自锻造树，等级为+3。-1：该武器无法升级到+3。"
+    },
+    {
+      "Field": "originEquipWep4",
+      "Name": "原始武器+4",
+      "Description": "这件武器来自锻造树，初始等级为+4。-1：该武器无法升级到+4。"
+    },
+    {
+      "Field": "originEquipWep5",
+      "Name": "原始武器+5",
+      "Description": "这件武器来自锻造树，增加5点强度。-1：该武器无法升级到+5。"
+    },
+    {
+      "Field": "originEquipWep6",
+      "Name": "原始武器+6",
+      "Description": "锻造树中此武器在+6时由哪把武器强化而来。-1：此武器无法强化至+6。"
+    },
+    {
+      "Field": "originEquipWep7",
+      "Name": "原始武器+7",
+      "Description": "这件武器来自锻造树，初始等级为+7。-1：该武器无法升级到+7。"
+    },
+    {
+      "Field": "originEquipWep8",
+      "Name": "原始武器+8",
+      "Description": "这件武器来自锻造树，初始值为+8。-1：该武器无法升级到+8。"
+    },
+    {
+      "Field": "originEquipWep9",
+      "Name": "原始武器+9",
+      "Description": "这件武器来自锻造树中的+9等级。-1：该武器无法升级到+9等级。"
+    },
+    {
+      "Field": "originEquipWep10",
+      "Name": "原始武器+10",
+      "Description": "锻造树中此武器在+10时由哪把武器强化而来。-1：此武器无法强化至+10。游戏原版：失色武器到此为止。"
+    },
+    {
+      "Field": "originEquipWep11",
+      "Name": "原始武器+11",
+      "Description": "该武器属于失色强化线中的 +11 等级。-1：该武器无法升级到 +11（原版：失色武器）。"
+    },
+    {
+      "Field": "originEquipWep12",
+      "Name": "原始武器+12",
+      "Description": "这件武器来自锻造树中的+12等级。-1：该武器无法升级到+12等级。"
+    },
+    {
+      "Field": "originEquipWep13",
+      "Name": "原始武器+13",
+      "Description": "这件武器来自锻造树，初始值为+13。-1：该武器无法升级到+13。"
+    },
+    {
+      "Field": "originEquipWep14",
+      "Name": "原始武器+14",
+      "Description": "锻造树中此武器在+14时由哪把武器强化而来。-1：此武器无法强化至+14。"
+    },
+    {
+      "Field": "originEquipWep15",
+      "Name": "原始武器+15",
+      "Description": "这件武器来自锻造树中的+15等级。-1：该武器无法升级到+15等级。"
+    },
+    {
+      "Field": "weakA_DamageRate",
+      "Name": "弱点伤害倍率：A",
+      "Description": "对弱点类型 A 的目标的伤害倍率。对于箭矢和弩箭，其倍率会随发射器或弹药的比例增加。原版：1；在重力武器和星武器上为1.2-1.3（NpcParam的isWeakA设置为Fallingstar Beasts、Alabaster Lords和Astel）。"
+    },
+    {
+      "Field": "weakB_DamageRate",
+      "Name": "弱点伤害倍率：B",
+      "Description": "针对弱类型B的目标的伤害倍率。对于箭矢和弩箭，其伤害倍率会与对应的发射器或弹药倍率相乘。原版：1；在金色铭牌及类似物品上为1.2-1.3，在圣水罐上为4（NpcParam的isWeakB设置为骷髅兵、死亡鸟和幽灵火焰龙）。"
+    },
+    {
+      "Field": "weakC_DamageRate",
+      "Name": "弱点伤害倍率：C",
+      "Description": "对弱点类型 C 目标的伤害倍率。对于箭和弩箭，会与配对发射器或弹药的倍率相乘。原版：1；龙类武器为 1.05-1.2（古龙和弗尔桑克斯的 NpcParam 中设置了 isWeakC）。"
+    },
+    {
+      "Field": "weakD_DamageRate",
+      "Name": "弱点伤害倍率：D",
+      "Description": "针对弱类型D的目标，伤害倍数为1。对于箭矢和弩箭，其伤害倍数为发射器或弹药倍率的乘积。原版：1；针对龙类武器（如Greyoll、Ekzykes和Bayle）的倍数为1.1-1.5（NpcParam的isWeakD属性已设置为D）。"
+    },
+    {
+      "Field": "sleepGuardResist_MaxCorrect",
+      "Name": "护甲抗性DEX加成：睡眠",
+      "Description": "在防守时，由于敏捷属性，额外的睡眠积累被阻塞。奖励 = 此值 x CalcCorrectGraph 162（敏捷）/ 100 x（敏捷 - 要求）/（PlayerCommonParam guardStatusCorrect_MaxStatusVal - 要求），上限为最大值。仅当所有属性要求都满足时生效。原版：15。"
+    },
+    {
+      "Field": "madnessGuardResist_MaxCorrect",
+      "Name": "防御抗性灵巧加成：发狂",
+      "Description": "在防守时，由于敏捷属性，额外的发狂积累被阻止，敏捷抗性加值：睡眠。原版：15。"
+    },
+    {
+      "Field": "saWeaponDamage",
+      "Name": "韧性伤害",
+      "Description": "武器攻击的伤害稳定性。x 强化参数武器攻击速率和攻击参数的攻击超装甲修正 / 100。"
+    },
+    {
+      "Field": "equipModelId",
+      "Name": "装备模型ID",
+      "Description": "型号编号。模型文件名由它（四位数字）和模型类别组成。"
+    },
+    {
+      "Field": "iconId",
+      "Name": "图标ID",
+      "Description": "菜单图标。"
+    },
+    {
+      "Field": "durability",
+      "Name": "耐久度",
+      "Description": "初始耐久度。原版：0（武器没有耐久度）。"
+    },
+    {
+      "Field": "durabilityMax",
+      "Name": "最大耐久度",
+      "Description": "最大耐久度。原版：0（武器没有耐久度）。"
+    },
+    {
+      "Field": "attackThrowEscape",
+      "Name": "投掷逃脱伤害",
+      "Description": "武器攻击的投掷逃逸能力，由AtkParam的atkThrowEscapeCorrection缩放。原版：1。"
+    },
+    {
+      "Field": "parryDamageLife",
+      "Name": "弹反伤害持续时间上限",
+      "Description": "防御伤害持续的时间限制，以帧数计算（30帧=秒）。0或更小：武器无限制。原版：10。"
+    },
+    {
+      "Field": "attackBasePhysics",
+      "Name": "伤害：物理",
+      "Description": "基础物理攻击力。根据升级级别，使用x ReinforceParamWeapon physicsAtkRate，然后乘以物理修正和属性缩放系数。"
+    },
+    {
+      "Field": "attackBaseMagic",
+      "Name": "伤害：魔力",
+      "Description": "基础魔法攻击力。将武器升级级别的x ReinforceParamWeapon魔法攻击力率进行缩放，然后再乘以魔法修正和属性缩放系数。"
+    },
+    {
+      "Field": "attackBaseFire",
+      "Name": "伤害：火",
+      "Description": "基础火焰攻击力。先乘以当前强化等级的ReinforceParamWeapon fireAtkRate，再按AtkParam的火焰补正和属性补正进行缩放。"
+    },
+    {
+      "Field": "attackBaseThunder",
+      "Name": "伤害：雷",
+      "Description": "基础闪电攻击。将升级级别的x ReinforceParamWeapon thunderAtkRate进行缩放，然后再根据AtkParam的闪电修正和属性缩放进行缩放。"
+    },
+    {
+      "Field": "attackBaseStamina",
+      "Name": "伤害：精力",
+      "Description": "武器攻击的精力伤害。x 强化参数武器精力攻击率。当其atkStam参数开启时，会添加atkStam参数。"
+    },
+    {
+      "Field": "guardAngle",
+      "Name": "防御角度",
+      "Description": "保护角度。由获取器返回；其用途未被遵循。原版：每把可用武器均为60。"
+    },
+    {
+      "Field": "saDurability",
+      "Name": "韧性耐久度",
+      "Description": "似乎未被游戏使用。游戏原版：始终为0。"
+    },
+    {
+      "Field": "staminaGuardDef",
+      "Name": "防御稳定性",
+      "Description": "护盾增强：阻挡时吸收的精力伤害。x 强化武器精力护盾防御率，加上力量加成（护盾增强力量加成）。"
+    },
+    {
+      "Field": "reinforceTypeId",
+      "Name": "强化类型ID",
+      "Description": "强化参数武器行。升级级别（武器ID的最后两位数字）被添加到其中。"
+    },
+    {
+      "Field": "trophySGradeId",
+      "Name": "奖杯等级ID",
+      "Description": "似乎未被游戏使用。游戏原版：九种传说武器上为0-8，其余位置为-1。"
+    },
+    {
+      "Field": "trophySeqId",
+      "Name": "战绩序列ID",
+      "Description": "游戏中似乎未使用。原版：始终为 -1。"
+    },
+    {
+      "Field": "throwAtkRate",
+      "Name": "致命一击乘数",
+      "Description": "致命（投掷）攻击的伤害：×(100 + 数值) / 100。游戏原版：短剑为30，慈悲短剑为40，黑刀为10，其余为0。"
+    },
+    {
+      "Field": "bowDistRate",
+      "Name": "弓距离%",
+      "Description": "使用此武器发射的箭和弩的射程范围：子弹射程 x ((100 + 数值) / 100 + SpEffect弓距加成)。原版：-40短弓，-15士兵弩，0长弓；非弓类武器为-1。"
+    },
+    {
+      "Field": "equipModelCategory",
+      "Name": "装备模型类别",
+      "Description": "模型文件名中使用的模型类型。武器模型设置需要7。原版：始终为7。"
+    },
+    {
+      "Field": "equipModelGender",
+      "Name": "装备模型性别",
+      "Description": "哪些体型有模型，以及该模型是否因体型不同而不同（就护甲而言）。原版：始终为0。"
+    },
+    {
+      "Field": "weaponCategory",
+      "Name": "武器类别",
+      "Description": "用于游戏逻辑的武器类别：13（箭）和14（弩箭）为弹药（弹药数量、弱点倍率），11为弩和弩炮，12为盾和火把。游戏原版：0为短剑和投掷物，1为直剑、大剑和鞭，2为刺剑，3为曲剑和刀，4为斧，5为槌，6为矛，7为戟，8为法杖和印记，9为拳套类武器，10为弓和大弓（弩炮为11）。菜单类型为wepType。"
+    },
+    {
+      "Field": "wepmotionCategory",
+      "Name": "武器动作类别",
+      "Description": "与武器一起使用的动作集（动画类别）。同时由武器附带的视觉效果进行读取。"
+    },
+    {
+      "Field": "guardmotionCategory",
+      "Name": "防御动作类别",
+      "Description": "保护动画类型，由获取器返回。原版：大盾为1。"
+    },
+    {
+      "Field": "atkMaterial",
+      "Name": "攻击材质",
+      "Description": "当AtkParam的atkMaterial为255时，用于击中武器攻击的材质（声音和效果）。"
+    },
+    {
+      "Field": "defSeMaterial1",
+      "Name": "防御音效材质 [1]",
+      "Description": "用此武器防御命中时的受击音效材质，第一个材质槽。当防御者的防具材质为255时，使用此材质代替。"
+    },
+    {
+      "Field": "correctType_Physics",
+      "Name": "补正类型：物理",
+      "Description": "用于计算物理攻击力的缩放数据的行。原版：0标准，1重型，2敏锐，4元素，7神秘，8品质。"
+    },
+    {
+      "Field": "spAttribute",
+      "Name": "特殊属性",
+      "Description": "当AtkParam的spAttribute为255时，武器的攻击会采用该元素。通过spAttributeVariationValue，它还会选择该元素的击中音效和声音。"
+    },
+    {
+      "Field": "spAtkcategory",
+      "Name": "特殊动作类别",
+      "Description": "特殊动作类别（50-999）用于技能和攻击的覆盖。同时传递给行为脚本。"
+    },
+    {
+      "Field": "wepmotionOneHandId",
+      "Name": "武器动作位置 - 单手",
+      "Description": "单手持握架势。选择PostureControlParam aNNN组和架势动画。"
+    },
+    {
+      "Field": "wepmotionBothHandId",
+      "Name": "武器动作位置 - 双手",
+      "Description": "双手持姿。选择P postureControlParam aNNN组以及持姿动画。"
+    },
+    {
+      "Field": "properStrength",
+      "Name": "需求：力气",
+      "Description": "使用武器所需的力量。双手使用时，力量乘以1.5。未满足的要求会移除护甲属性奖励，并应用PlayerCommonParam的低属性惩罚。"
+    },
+    {
+      "Field": "properAgility",
+      "Name": "需求：灵巧",
+      "Description": "需要敏捷来使用武器。未满足的要求将移除护甲属性加成，并应用PlayerCommonParam的低属性惩罚。"
+    },
+    {
+      "Field": "properMagic",
+      "Name": "需求：智力",
+      "Description": "使用武器所需的智力。未达到要求会移除防御属性加成，并应用PlayerCommonParam的属性不足惩罚。"
+    },
+    {
+      "Field": "properFaith",
+      "Name": "需求：信仰",
+      "Description": "需要操控武器才能使用。未满足的要求将移除护甲属性奖励，并应用PlayerCommonParam的低属性惩罚。"
+    },
+    {
+      "Field": "overStrength",
+      "Name": "排斥力加成起始值",
+      "Description": "超过此数值的强度会增加防御和攻击抵抗力：每高出1点加1，最高可达10点。原版：99（实际使用中无额外奖励），箭矢上为0。"
+    },
+    {
+      "Field": "attackBaseParry",
+      "Name": "基础招架攻击",
+      "Description": "弹反攻击值，由getter返回；未追踪到其用途。游戏原版：始终为0。"
+    },
+    {
+      "Field": "defenseBaseParry",
+      "Name": "基础格挡防御",
+      "Description": "防御值由获取器返回；其用途未被遵循。原版：始终为0。"
+    },
+    {
+      "Field": "guardBaseRepel",
+      "Name": "基础防御弹开",
+      "Description": "防御时的反弹力：决定攻击是否从防御者身上反弹。反弹力按攻击次数通过AtkParam的修正（/ 100）进行缩放；如果反弹力高于初始反弹力加成，则累计达到10。"
+    },
+    {
+      "Field": "attackBaseRepel",
+      "Name": "基础攻击弹开",
+      "Description": "武器攻击对防御的弹刀强度。乘以AtkParam的guardAtkRateCorrection / 100；力量超过Repel Strength Bonus Start后最多增加10。"
+    },
+    {
+      "Field": "guardCutCancelRate",
+      "Name": "防御绕过%",
+      "Description": "更改该武器对阻挡者的护甲吸收率：x（100 + 数值）/100，以相同方式乘以AtkParam自身的护甲削减取消率。原版： Celebrant的武器减50，Claws of Night减30，其他武器不变。"
+    },
+    {
+      "Field": "guardLevel",
+      "Name": "防御等级",
+      "Description": "守卫等级，由获取器返回；其用途未明确说明。原版：1-4，从轻型武器到重型护盾（4）。"
+    },
+    {
+      "Field": "slashGuardCutRate",
+      "Name": "护甲吸收修正：切割",
+      "Description": "对斩击攻击的物理防御减伤率百分比变化：减伤率 × (100 + 数值) / 100。游戏原版：始终为0。"
+    },
+    {
+      "Field": "blowGuardCutRate",
+      "Name": "护甲吸收修正：打击",
+      "Description": "物理护盾对攻击的吸收变化百分比：吸收 × (100 + 数值) / 100。原版：始终为0。"
+    },
+    {
+      "Field": "thrustGuardCutRate",
+      "Name": "护甲吸收修正：推进力",
+      "Description": "对突刺攻击的物理防御减伤率百分比变化：减伤率 × (100 + 数值) / 100。游戏原版：始终为0。"
+    },
+    {
+      "Field": "poisonGuardResist",
+      "Name": "防御抗性：中毒",
+      "Description": "防护时中毒积累被阻挡的比例。x 强化参数武器中毒防护抗性率，加上敏捷加成（防护抗性敏捷加成：中毒）。"
+    },
+    {
+      "Field": "diseaseGuardResist",
+      "Name": "防御抗性：猩红腐败",
+      "Description": "防御时出现的猩红腐败堆积量，以百分比表示。x 加强参数武器疾病防御抗性率，加上敏捷加成（防御抗性敏捷加成：猩红腐败）。"
+    },
+    {
+      "Field": "bloodGuardResist",
+      "Name": "防御抗性：出血",
+      "Description": "在防护时，出血累积被阻塞的比例。x 武器参数强化 bloodGuardResistRate，加上敏捷加成（防护抗性敏捷加成：出血）。"
+    },
+    {
+      "Field": "curseGuardResist",
+      "Name": "防御抗性：死亡咒死",
+      "Description": "防御时抵挡的死亡咒死累积量百分比。乘以ReinforceParamWeapon curseGuardResistRate，再加上灵巧加成（防御抗性灵巧加成：死亡咒死）。"
+    },
+    {
+      "Field": "atkAttribute",
+      "Name": "攻击属性 [1]",
+      "Description": "武器攻击的物理伤害类型，当AtkParam的atkAttribute为253时使用。"
+    },
+    {
+      "Field": "rightHandEquipable",
+      "Name": "可右手持用",
+      "Description": "允许在右手装备（由装备检查读取）。"
+    },
+    {
+      "Field": "leftHandEquipable",
+      "Name": "可左手持用",
+      "Description": "允许在左侧装备（由装备检查读取）。"
+    },
+    {
+      "Field": "bothHandEquipable",
+      "Name": "可双手持用",
+      "Description": "允许双手持握。由行为脚本读取。"
+    },
+    {
+      "Field": "arrowSlotEquipable",
+      "Name": "可装备在箭矢槽",
+      "Description": "游戏中似乎未使用。原版：设置为弓。"
+    },
+    {
+      "Field": "boltSlotEquipable",
+      "Name": "可装备在弩箭槽",
+      "Description": "游戏中似乎未使用。原版：设置为弩。"
+    },
+    {
+      "Field": "enableGuard",
+      "Name": "启用防御",
+      "Description": "标记了可以保护的武器。由守卫读取，并进行物品使用检查。"
+    },
+    {
+      "Field": "enableParry",
+      "Name": "启用招架",
+      "Description": "似乎未被游戏使用。游戏原版：部分盾牌会设置。"
+    },
+    {
+      "Field": "enableMagic",
+      "Name": "启用魔法",
+      "Description": "可以施展魔法学校类型0的魔法（魔法）。原版：工作人员和卡利亚魔法剑。"
+    },
+    {
+      "Field": "enableSorcery",
+      "Name": "启用祷告",
+      "Description": "可以施展魔法学校类型2的魔法（放火术）。原版：无法施展类型2的魔法。"
+    },
+    {
+      "Field": "enableMiracle",
+      "Name": "启用祷告",
+      "Description": "可以施展魔法学校类型1的祷告（祷告）。原版：封印。"
+    },
+    {
+      "Field": "enableVowMagic",
+      "Name": "启用誓约魔法",
+      "Description": "可施放魔法学派类型3的法术。游戏原版：没有法术使用类型3。"
+    },
+    {
+      "Field": "isNormalAttackType",
+      "Name": "类型显示：普通",
+      "Description": "仅菜单：在武器的攻击类型行中显示“标准”。"
+    },
+    {
+      "Field": "isBlowAttackType",
+      "Name": "类型显示：打击",
+      "Description": "仅菜单可见：在武器的攻击类型行中显示“打击”。"
+    },
+    {
+      "Field": "isSlashAttackType",
+      "Name": "类型显示：斩击",
+      "Description": "仅菜单可见：在武器的攻击类型行中显示“斩击”。"
+    },
+    {
+      "Field": "isThrustAttackType",
+      "Name": "类型显示：突刺",
+      "Description": "仅用于菜单：在武器的攻击类型行中显示“贯穿”。"
+    },
+    {
+      "Field": "isEnhance",
+      "Name": "可附魔",
+      "Description": "可以通过油脂和武器增益法术或技能进行增强（在使用增益时进行检查）。"
+    },
+    {
+      "Field": "isHeroPointCorrect",
+      "Name": "英雄点数缩放",
+      "Description": "物理攻击力会根据角色的英雄点数计数进行倍数增加：1点时为1.05，3点时为1.10，10点或以上时为1.21。原版：始终关闭。"
+    },
+    {
+      "Field": "isCustom",
+      "Name": "自定义标志",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "disableBaseChangeReset",
+      "Name": "禁用基础变化重置",
+      "Description": "省略了该武器的一项锻造配方条目（重置选项）。原版：始终关闭。"
+    },
+    {
+      "Field": "disableRepair",
+      "Name": "禁用修理",
+      "Description": "通过物品使用检查和耐久度路径进行读取。原版：始终关闭。"
+    },
+    {
+      "Field": "isDarkHand",
+      "Name": "是否为黑暗手",
+      "Description": "由getter返回；未追踪到其用途。游戏原版：始终关闭。"
+    },
+    {
+      "Field": "simpleModelForDlc",
+      "Name": "是否为DLC简易模型",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "lanternWep",
+      "Name": "灯笼武器",
+      "Description": "游戏中似乎未使用。原版：设置为火炬。"
+    },
+    {
+      "Field": "isVersusGhostWep",
+      "Name": "可击中幽灵敌人",
+      "Description": "复制到攻击的标志中，位于AtkParam的isGhostAtk旁；未追踪到该标志会改变什么。游戏原版：始终关闭。"
+    },
+    {
+      "Field": "baseChangeCategory",
+      "Name": "基础变化类别",
+      "Description": "亲和力组，用于锻造配方列表和菜单的亲和力显示。原版：0，除了两行为4。"
+    },
+    {
+      "Field": "isDragonSlayer",
+      "Name": "优秀的弹药类物品",
+      "Description": "标记了大弓、弩炮、大箭和大弩。弹药只能与标志相匹配的发射器一起使用。没有该标志的弩将使用普通箭。"
+    },
+    {
+      "Field": "isDeposit",
+      "Name": "可存放",
+      "Description": "可存放进木箱。"
+    },
+    {
+      "Field": "disableMultiDropShare",
+      "Name": "多人游戏中不可丢弃",
+      "Description": "在多人游戏中阻挡共享被丢弃物品的玩家。原版：一行。"
+    },
+    {
+      "Field": "isDiscard",
+      "Name": "可丢弃",
+      "Description": "可以被丢弃。"
+    },
+    {
+      "Field": "isDrop",
+      "Name": "可掉落",
+      "Description": "可以扔到地上。"
+    },
+    {
+      "Field": "showLogCondType",
+      "Name": "道具获得日志条件类型",
+      "Description": "物品是否出现在获得日志中。游戏原版：始终为1。"
+    },
+    {
+      "Field": "enableThrow",
+      "Name": "启用投掷",
+      "Description": "允许使用此武器进行ThrowParam类型的投掷（如背刺和反击等致命攻击）。原版：在鞭子、护盾、火把和投掷物上关闭。"
+    },
+    {
+      "Field": "showDialogCondType",
+      "Name": "道具获得对话框条件类型",
+      "Description": "当获取对话框显示时。原版：始终2。"
+    },
+    {
+      "Field": "disableGemAttr",
+      "Name": "防止质变",
+      "Description": "该武器没有亲和力变体：亲和力变更保留ID，只有使用“灰烬战争”才能应用标准亲和力。"
+    },
+    {
+      "Field": "defSfxMaterial1",
+      "Name": "防御特效材质 [1]",
+      "Description": "用此武器防御命中时的受击特效（SFX）材质，第一个材质槽。当防御者的防具材质为255时，使用此材质代替。"
+    },
+    {
+      "Field": "wepCollidableType0",
+      "Name": "武器碰撞类型 [0]",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "wepCollidableType1",
+      "Name": "武器碰撞类型 [1]",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "postureControlId_Right",
+      "Name": "姿态控制ID - 右手武器",
+      "Description": "PostureControlParam_WepRight 行：姿态类型 x 100 + 这个（姿态类型 0 正常，1 骑乘，2 隐秘）。设置武器由右手持握时的手臂姿态。"
+    },
+    {
+      "Field": "postureControlId_Left",
+      "Name": "姿态控制ID - 左手武器",
+      "Description": "PostureControlParam_WepLeft行：姿态类型 × 100 + 此值（姿态类型0为普通，1为骑乘，2为潜行）。用于左臂和手腕，双手持握时除外（此时使用右手行）。"
+    },
+    {
+      "Field": "traceSfxId0",
+      "Name": "轨迹特效ID [0]",
+      "Description": "武器轨迹音效 [0]. -1: 无。"
+    },
+    {
+      "Field": "traceDmyIdHead0",
+      "Name": "追踪音效 [0] - 根伪体多边形",
+      "Description": "路径根部的虚拟多边形[0]。-1：无。"
+    },
+    {
+      "Field": "traceDmyIdTail0",
+      "Name": "轨迹SFX [0] - 尖端Dummy Poly",
+      "Description": "路径末端的虚拟多边形[0]。"
+    },
+    {
+      "Field": "traceSfxId1",
+      "Name": "轨迹特效ID [1]",
+      "Description": "武器轨迹音效 [1]. -1: 无。"
+    },
+    {
+      "Field": "traceDmyIdHead1",
+      "Name": "追踪音效 [1] - 根伪体多边形",
+      "Description": "轨迹[1]根部的Dummy Poly。-1：无。"
+    },
+    {
+      "Field": "traceDmyIdTail1",
+      "Name": "追踪音效 [1] - 提示虚拟多边形",
+      "Description": "路径末端的虚拟多边形[1]。"
+    },
+    {
+      "Field": "traceSfxId2",
+      "Name": "轨迹特效ID [2]",
+      "Description": "武器轨迹音效 [2]. -1: 无。"
+    },
+    {
+      "Field": "traceDmyIdHead2",
+      "Name": "轨迹SFX [2] - 根部Dummy Poly",
+      "Description": "在路径的根处有虚拟多边形[2]。-1：无。"
+    },
+    {
+      "Field": "traceDmyIdTail2",
+      "Name": "追踪音效 [2] - 提示虚拟多边形",
+      "Description": "路径末端的虚拟多边形[2]。"
+    },
+    {
+      "Field": "traceSfxId3",
+      "Name": "轨迹特效ID [3]",
+      "Description": "武器轨迹SFX [3]。-1：无。"
+    },
+    {
+      "Field": "traceDmyIdHead3",
+      "Name": "追踪音效 [3] - 根伪体多边形",
+      "Description": "在路径的根部有虚拟多边形[3]。-1：无。"
+    },
+    {
+      "Field": "traceDmyIdTail3",
+      "Name": "追踪音效 [3] - 提示虚拟多边形",
+      "Description": "轨迹[3]尖端的Dummy Poly。"
+    },
+    {
+      "Field": "traceSfxId4",
+      "Name": "轨迹特效ID [4]",
+      "Description": "武器轨迹音效 [4]. -1: 无。"
+    },
+    {
+      "Field": "traceDmyIdHead4",
+      "Name": "追踪音效 [4] - 根伪体多边形",
+      "Description": "在路径的根处有虚拟多边形[4]。-1：无。"
+    },
+    {
+      "Field": "traceDmyIdTail4",
+      "Name": "轨迹SFX [4] - 尖端Dummy Poly",
+      "Description": "路径末端的虚拟多边形[4]。"
+    },
+    {
+      "Field": "traceSfxId5",
+      "Name": "轨迹特效ID [5]",
+      "Description": "武器轨迹音效 [5]. -1：无。"
+    },
+    {
+      "Field": "traceDmyIdHead5",
+      "Name": "追踪音效 [5] - 根伪体多边形",
+      "Description": "轨迹[5]根部的Dummy Poly。-1：无。"
+    },
+    {
+      "Field": "traceDmyIdTail5",
+      "Name": "追踪音效 [5] - 提示虚拟多边形",
+      "Description": "路径末端的虚拟多边形[5]。"
+    },
+    {
+      "Field": "traceSfxId6",
+      "Name": "轨迹特效ID [6]",
+      "Description": "武器轨迹音效 [6]. -1: 无。"
+    },
+    {
+      "Field": "traceDmyIdHead6",
+      "Name": "轨迹SFX [6] - 根部Dummy Poly",
+      "Description": "在路径的根处有虚拟多边形[6]。-1：无。"
+    },
+    {
+      "Field": "traceDmyIdTail6",
+      "Name": "追踪音效 [6] - 提示虚拟多边形",
+      "Description": "路径末端的虚拟多边形[6]。"
+    },
+    {
+      "Field": "traceSfxId7",
+      "Name": "轨迹特效ID [7]",
+      "Description": "武器轨迹SFX [7]。-1：无。"
+    },
+    {
+      "Field": "traceDmyIdHead7",
+      "Name": "追踪音效 [7] - 根伪体多边形",
+      "Description": "在路径的根部有虚拟多边形[7]。-1：无。"
+    },
+    {
+      "Field": "traceDmyIdTail7",
+      "Name": "追踪音效 [7] - 提示虚拟多边形",
+      "Description": "轨迹[7]尖端的Dummy Poly。"
+    },
+    {
+      "Field": "defSfxMaterial2",
+      "Name": "防御特效材质 [2]",
+      "Description": "使用该武器造成的击打效果（音效）材质，第二个材质槽位。当防御者的材质值为255时，用此材质替代。原版：始终为139。"
+    },
+    {
+      "Field": "defSeMaterial2",
+      "Name": "防御音效材质 [2]",
+      "Description": "使用此武器击中的目标会触发声音效果，第二个材质槽位。当防御者的护甲材质值为255时，此材质会替代其使用。"
+    },
+    {
+      "Field": "absorpParamId",
+      "Name": "武器收鞘位置ID",
+      "Description": "WepAbsorpPosParam 行：武器持握或鞘内时的位置。-1：内置位置。"
+    },
+    {
+      "Field": "toughnessCorrectRate",
+      "Name": "韧性修正",
+      "Description": "韧性（攻击时的韧性）补正，使用此武器发动攻击时传递给韧性系统。"
+    },
+    {
+      "Field": "isValidTough_ProtSADmg",
+      "Name": "若韧性为初始值是否执行韧性判定",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "isDualBlade",
+      "Name": "是否为双持武器",
+      "Description": "双刃风格武器。在攻击计算和菜单中覆盖双手状态，并由行为脚本读取。"
+    },
+    {
+      "Field": "isAutoEquip",
+      "Name": "是否自动装备",
+      "Description": "箭矢和弩箭：如果弹药槽为空，拾取时自动装备。"
+    },
+    {
+      "Field": "isEnableEmergencyStep",
+      "Name": "是否可紧急回避",
+      "Description": "由行为脚本读取。"
+    },
+    {
+      "Field": "invisibleOnRemo",
+      "Name": "在过场动画中隐藏",
+      "Description": "在过场动画中隐藏武器。"
+    },
+    {
+      "Field": "unk1",
+      "Name": "填充",
+      "Description": "填充。"
+    },
+    {
+      "Field": "isDisableGet",
+      "Name": "禁止获取",
+      "Description": "阻止该武器获取。原版：始终关闭。"
+    },
+    {
+      "Field": "quickMatchReplenish",
+      "Name": "快速匹配后补充",
+      "Description": "在竞技场（快速匹配）战斗后补充该物品的数量。原版：箭和弩箭。"
+    },
+    {
+      "Field": "isWeaponCatalyst",
+      "Name": "是否为武器触媒",
+      "Description": "武器也可用作魔法触媒，与魔法学派标志一同检查。游戏原版：卡利亚魔法剑。"
+    },
+    {
+      "Field": "correctType_Magic",
+      "Name": "补正类型：魔力",
+      "Description": "用于调整魔法攻击力的计算图表行。"
+    },
+    {
+      "Field": "correctType_Fire",
+      "Name": "补正类型：火",
+      "Description": "用于计算火攻攻击力缩放的行列。"
+    },
+    {
+      "Field": "correctType_Thunder",
+      "Name": "补正类型：雷",
+      "Description": "用于调整闪电攻击数值的CalcCorrectGraph行。"
+    },
+    {
+      "Field": "weakE_DamageRate",
+      "Name": "弱点伤害倍率：E",
+      "Description": "针对类型为E的弱点目标，伤害乘数增加。对于箭矢和弩箭，其伤害乘数会随对应的发射器或弹药率增加。原版：1；在龙类武器上为1.05-1.15（没有NpcParam行设置isWeakE）。"
+    },
+    {
+      "Field": "weakF_DamageRate",
+      "Name": "弱点伤害倍率：F",
+      "Description": "针对弱类型F的目标的伤害倍率。对于箭矢和弩箭，其伤害倍率会与对应的发射器或弹药倍率相乘。原版：1（在一个未使用的行上为2）。"
+    },
+    {
+      "Field": "darkGuardCutRate",
+      "Name": "防御减伤率：圣",
+      "Description": "防御时抵挡的圣属性伤害百分比。乘以ReinforceParamWeapon darkGuardCutRate，再加上灵巧加成（防御减伤灵巧加成：圣）。"
+    },
+    {
+      "Field": "attackBaseDark",
+      "Name": "伤害：圣",
+      "Description": "基础神圣攻击力。乘以该强化等级对应的 ReinforceParamWeapon 的 darkAtkRate，再按 AtkParam 的神圣修正与属性补正进行缩放。"
+    },
+    {
+      "Field": "correctType_Dark",
+      "Name": "补正类型：圣",
+      "Description": "用于计算神圣攻击缩放统计数据的行。"
+    },
+    {
+      "Field": "correctType_Poison",
+      "Name": "补正类型：中毒",
+      "Description": "用于计算毒药累积的奥术缩放的行列。"
+    },
+    {
+      "Field": "sortGroupId",
+      "Name": "排序组ID",
+      "Description": "菜单排序组：同组物品会排序在一起。"
+    },
+    {
+      "Field": "atkAttribute2",
+      "Name": "攻击属性 [2]",
+      "Description": "当AtkParam的atkAttribute为252时使用的第二种物理伤害类型。"
+    },
+    {
+      "Field": "sleepGuardResist",
+      "Name": "防御抗性：睡眠",
+      "Description": "防护时睡眠积累被阻挡的比例。x ReinforceParamWeapon sleepGuardDefRate，加上敏捷加成（防护抗性敏捷加成：睡眠）。"
+    },
+    {
+      "Field": "madnessGuardResist",
+      "Name": "防御抗性：发狂",
+      "Description": "在防守时，发狂状态的增长被阻止了，以百分比表示。x ReinforceParamWeapon madnessGuardDefRate，加上敏捷加成（防守抗性敏捷加成：发狂状态）。"
+    },
+    {
+      "Field": "correctType_Blood",
+      "Name": "补正类型：出血",
+      "Description": "用于失血累积量感应补正的CalcCorrectGraph行。"
+    },
+    {
+      "Field": "properLuck",
+      "Name": "需求：感应",
+      "Description": "需要挥动武器才能使用。未满足的要求将移除护甲属性加成，并应用PlayerCommonParam的低属性惩罚。"
+    },
+    {
+      "Field": "freezeGuardResist",
+      "Name": "防御抗性：冻伤",
+      "Description": "防护时冻伤堆积被阻挡的比例。x 武器加固参数 freezeGuardDefRate，加上敏捷加成（防护抗性敏捷加成：冻伤）。"
+    },
+    {
+      "Field": "autoReplenishType",
+      "Name": "自动补充类型",
+      "Description": "自动补充模式，由获取器返回。箭杆和弩箭为2，其他为0。"
+    },
+    {
+      "Field": "swordArtsParamId",
+      "Name": "战技参数ID",
+      "Description": "默认战技（SwordArtsParam行）。"
+    },
+    {
+      "Field": "correctLuck",
+      "Name": "补正：感应",
+      "Description": "感应补正。伤害计算使用此值乘以当前强化等级对应的 ReinforceParamWeapon correctLuckRate，并结合伤害类型的 CalcCorrectGraph。AttackElementCorrectParam 的覆盖会替换此值。"
+    },
+    {
+      "Field": "arrowBoltEquipId",
+      "Name": "弹药装备ID",
+      "Description": "武器库（弓）或弹夹（弩）模型在角色上显示的武器ID。0：无。"
+    },
+    {
+      "Field": "DerivationLevelType",
+      "Name": "派生等级类型",
+      "Description": "游戏中似乎未使用。原版：始终为0。"
+    },
+    {
+      "Field": "enchantSfxSize",
+      "Name": "附魔特效大小",
+      "Description": "武器附魔SFX（油脂和增益）的尺寸变体。"
+    },
+    {
+      "Field": "wepType",
+      "Name": "武器类型",
+      "Description": "武器类型：菜单类型名称，以及EquipParamGem类型检查与《艾尔登法环》的兼容性。"
+    },
+    {
+      "Field": "physGuardCutRate_MaxCorrect",
+      "Name": "护甲吸收法术强度加成：物理",
+      "Description": "来自敏捷的额外物理防护吸收量（百分比）。奖励 = 此值 x CalcCorrectGraph 160（敏捷）/ 100 x（敏捷 - 要求）/（PlayerCommonParam guardStatusCorrect_MaxStatusVal - 要求），上限为最大值。仅当所有属性要求都满足时生效。原版：15。"
+    },
+    {
+      "Field": "magGuardCutRate_MaxCorrect",
+      "Name": "防御减伤灵巧加成：魔力",
+      "Description": "来自敏捷的额外魔法护甲吸收量（百分比点），作为物理加成，但使用CalcCorrectGraph 161。原版：15。"
+    },
+    {
+      "Field": "fireGuardCutRate_MaxCorrect",
+      "Name": "护甲吸收法术强度加成：火属性",
+      "Description": "来自敏捷的额外火护吸收量（百分比点），作为物理加成，但使用CalcCorrectGraph 161。原版：15。"
+    },
+    {
+      "Field": "thunGuardCutRate_MaxCorrect",
+      "Name": "防御减伤灵巧加成：雷",
+      "Description": "来自敏捷的额外闪电防护吸收量（百分比点），作为物理加成，但使用CalcCorrectGraph 161计算。原版：15。"
+    },
+    {
+      "Field": "darkGuardCutRate_MaxCorrect",
+      "Name": "护甲吸收法术强度加成：神圣",
+      "Description": "来自敏捷的额外神圣护盾吸收量（百分比点），作为物理加成，但使用CalcCorrectGraph 161。原版：15。"
+    },
+    {
+      "Field": "poisonGuardResist_MaxCorrect",
+      "Name": "防御抗性灵巧加成：中毒",
+      "Description": "在防御时，由于敏捷属性，额外的毒素积累被阻止，归因于防御抗性敏捷加成：睡眠。原版：15。"
+    },
+    {
+      "Field": "diseaseGuardResist_MaxCorrect",
+      "Name": "护甲抗性DEX加成：猩红腐败",
+      "Description": "在防守时，由于敏捷属性，出现了额外的猩红腐败堆积，这是由于防御抵抗敏捷加成：睡眠。原版：15。"
+    },
+    {
+      "Field": "bloodGuardResist_MaxCorrect",
+      "Name": "防御抗性灵巧加成：失血",
+      "Description": "在防御时，由于敏捷属性，额外的出血积累被阻塞，敏捷抗性加成：睡眠。原版：15。"
+    },
+    {
+      "Field": "curseGuardResist_MaxCorrect",
+      "Name": "护甲抗性DEX加成：死亡枯萎",
+      "Description": "在防守时，由于敏捷属性，死亡枯萎病积累过多，敏捷加值“防御抵抗”为“睡眠”。原版：15。"
+    },
+    {
+      "Field": "freezeGuardResist_MaxCorrect",
+      "Name": "防御抗性灵巧加成：冻伤",
+      "Description": "在防御时，由于敏捷，额外的冻伤积累被阻挡，归因于防御抗性敏捷加成：睡眠。原版：15。"
+    },
+    {
+      "Field": "staminaGuardDef_MaxCorrect",
+      "Name": "护甲增强力量加成",
+      "Description": "通过力量获得额外护甲提升（双手使用时乘以1.5）。奖励值 = 此值 × CalcCorrectGraph 163 / 100 × (力量 - 要求) / (PlayerCommonParam guardStatusCorrect_MaxStatusVal - 要求)，最高可达完整值。仅当所有属性要求都满足时生效。原版：0，少数行中为5-15。"
+    },
+    {
+      "Field": "residentSfxId_1",
+      "Name": "常驻特效 [1]",
+      "Description": "装备武器时显示在武器上的SFX，槽位1。-1：无。"
+    },
+    {
+      "Field": "residentSfxId_2",
+      "Name": "常驻特效 [2]",
+      "Description": "武器装备在2号插槽时显示的音效，-1：无。"
+    },
+    {
+      "Field": "residentSfxId_3",
+      "Name": "常驻特效 [3]",
+      "Description": "武器装备在3号插槽时显示的音效，-1：无。"
+    },
+    {
+      "Field": "residentSfxId_4",
+      "Name": "常驻特效 [4]",
+      "Description": "武器装备在4号插槽时显示的音效，-1：无。"
+    },
+    {
+      "Field": "residentSfx_DmyId_1",
+      "Name": "常驻特效 - Dummy Poly [1]",
+      "Description": "常驻SFX 1的Dummy Poly。-1：无。"
+    },
+    {
+      "Field": "residentSfx_DmyId_2",
+      "Name": "常驻特效 - Dummy Poly [2]",
+      "Description": "居民音效的虚拟多边形2。-1：无。"
+    },
+    {
+      "Field": "residentSfx_DmyId_3",
+      "Name": "常驻特效 - Dummy Poly [3]",
+      "Description": "居民音效的虚拟多边形3。-1：无。"
+    },
+    {
+      "Field": "residentSfx_DmyId_4",
+      "Name": "常驻特效 - Dummy Poly [4]",
+      "Description": "居民音效的虚拟多边形4。-1：无。"
+    },
+    {
+      "Field": "staminaConsumptionRate",
+      "Name": "精力消耗%",
+      "Description": "武器动作精力消耗的倍率。"
+    },
+    {
+      "Field": "vsPlayerDmgCorrectRate_Physics",
+      "Name": "对玩家 - 物理伤害%",
+      "Description": "当攻击者和目标都是玩家时，物理伤害乘数。结合SpEffect PvP比率。原版：始终为1。"
+    },
+    {
+      "Field": "vsPlayerDmgCorrectRate_Magic",
+      "Name": "对玩家 - 魔力伤害%",
+      "Description": "当攻击者和目标都是玩家时，魔法伤害乘数。结合SpEffect PvP比率。原版：始终为1。"
+    },
+    {
+      "Field": "vsPlayerDmgCorrectRate_Fire",
+      "Name": "对玩家 - 火伤害%",
+      "Description": "当攻击者和目标都是玩家时，火焰伤害乘数。结合SpEffect PvP比率。原版：始终为1。"
+    },
+    {
+      "Field": "vsPlayerDmgCorrectRate_Thunder",
+      "Name": "对玩家 - 雷伤害%",
+      "Description": "攻击者与目标均为玩家时的雷属性伤害倍率。与SpEffect的PvP倍率合并。游戏原版：始终为1。"
+    },
+    {
+      "Field": "vsPlayerDmgCorrectRate_Dark",
+      "Name": "对玩家 - 圣伤害%",
+      "Description": "当攻击者和目标都是玩家时，造成神圣伤害倍数。结合SpEffect PvP比率。原版：始终为1。"
+    },
+    {
+      "Field": "vsPlayerDmgCorrectRate_Poison",
+      "Name": "对玩家 - 中毒伤害%",
+      "Description": "当攻击者和目标都是玩家时，中毒积累乘数。原版：始终为1。"
+    },
+    {
+      "Field": "vsPlayerDmgCorrectRate_Blood",
+      "Name": "对玩家 - 出血伤害%",
+      "Description": "当攻击者和目标都是玩家时，出血累积乘数。原版：始终为1。"
+    },
+    {
+      "Field": "vsPlayerDmgCorrectRate_Freeze",
+      "Name": "对玩家 - 冻伤伤害%",
+      "Description": "攻击者与目标均为玩家时的冻伤累积量倍率。游戏原版：始终为1。"
+    },
+    {
+      "Field": "attainmentWepStatusStr",
+      "Name": "独特R2攻击 - 力气需求",
+      "Description": "行为脚本检查：当力量和其他四项属性达到其值时为true。-1：无要求。原版：始终为-1。"
+    },
+    {
+      "Field": "attainmentWepStatusDex",
+      "Name": "独特R2攻击 - 灵巧需求",
+      "Description": "行为脚本检查：当敏捷和其他四个属性达到其值时为true。-1：无要求。原版：始终为-1。"
+    },
+    {
+      "Field": "attainmentWepStatusMag",
+      "Name": "独特R2攻击 - 智力需求",
+      "Description": "行为脚本检查：当智力和其他四个属性达到其值时为true。-1：无要求。原版：始终为-1。"
+    },
+    {
+      "Field": "attainmentWepStatusFai",
+      "Name": "独特R2攻击 - 信仰需求",
+      "Description": "行为脚本检查：当信仰和另外四项属性均达到各自数值时为true。-1：无要求。游戏原版：始终为-1。"
+    },
+    {
+      "Field": "attainmentWepStatusLuc",
+      "Name": "独特R2攻击 - 感应需求",
+      "Description": "行为脚本检查：当“奥术”和其他四项属性达到其值时为true。-1：无要求。原版：始终为-1。"
+    },
+    {
+      "Field": "attackElementCorrectId",
+      "Name": "攻击元素修正ID",
+      "Description": "攻击元素修正参数行：每种伤害类型的统计比例，可选择性覆盖比例。"
+    },
+    {
+      "Field": "saleValue",
+      "Name": "出售价值",
+      "Description": "原版。原版：0（未使用行上减1）。"
+    },
+    {
+      "Field": "reinforceShopCategory",
+      "Name": "强化菜单类型",
+      "Description": "武器所在的强化菜单。游戏原版：0为无，1为武器，2为法杖，3为印记。"
+    },
+    {
+      "Field": "maxArrowQuantity",
+      "Name": "最大持有弹药",
+      "Description": "箭矢和弩箭：可携带的最大数量。同时设置箭袋模型剩余弹药显示的步数。原版：99支箭矢，30支大型箭矢，20支弩箭。"
+    },
+    {
+      "Field": "residentSfx_1_IsVisibleForHang",
+      "Name": "装弹时显示居民音效[1]",
+      "Description": "在居民音效更新中读取，用于槽1（字段名称表示在鞘中时可见）。原版：始终关闭。"
+    },
+    {
+      "Field": "residentSfx_2_IsVisibleForHang",
+      "Name": "收鞘时显示常驻SFX [2]",
+      "Description": "在居民音效更新中读取，用于第2个插槽（字段名称表示在鞘中时可见）。原版：始终关闭。"
+    },
+    {
+      "Field": "residentSfx_3_IsVisibleForHang",
+      "Name": "装填时显示居民音效 [3]",
+      "Description": "在居民音效更新中读取，用于第3个插槽（该字段名称表示在鞘中时可见）。原版：始终关闭。"
+    },
+    {
+      "Field": "residentSfx_4_IsVisibleForHang",
+      "Name": "收鞘时显示常驻SFX [4]",
+      "Description": "在居民音效更新中读取第4个插槽（字段名称表示在鞘中时可见）。原版：始终关闭。"
+    },
+    {
+      "Field": "isSoulParamIdChange_model0",
+      "Name": "应用武器特效参数 [0]",
+      "Description": "武器附魔视觉效果（SpEffectVfx soul参数和不可见武器设置）是否适用于武器模型0。原版：开启。"
+    },
+    {
+      "Field": "isSoulParamIdChange_model1",
+      "Name": "应用武器特效参数 [1]",
+      "Description": "武器附魔视觉效果（SpEffectVfx soul参数和隐形武器设置）是否适用于武器模型1。原版：对203行适用。"
+    },
+    {
+      "Field": "isSoulParamIdChange_model2",
+      "Name": "应用武器特效参数 [2]",
+      "Description": "武器附魔视觉效果（SpEffectVfx soul param和隐形武器设置）是否应用于武器模型2。游戏原版：始终关闭。"
+    },
+    {
+      "Field": "isSoulParamIdChange_model3",
+      "Name": "应用武器特效参数 [3]",
+      "Description": "武器附魔视觉效果（SpEffectVfx soul参数和不可见武器设置）是否适用于武器模型3。原版：始终关闭。"
+    },
+    {
+      "Field": "wepSeIdOffset",
+      "Name": "武器音效ID偏移",
+      "Description": "已添加到武器的声音ID中。"
+    },
+    {
+      "Field": "baseChangePrice",
+      "Name": "质变价格",
+      "Description": "游戏中未使用。"
+    },
+    {
+      "Field": "levelSyncCorrectId",
+      "Name": "等级同步修正ID",
+      "Description": "CalcCorrectGraph行（310-401：多人游戏补正行），在多人游戏中持用者等级同步时调整武器伤害。-1：无。"
+    },
+    {
+      "Field": "correctType_Sleep",
+      "Name": "补正类型：睡眠",
+      "Description": "用于计算睡眠积累的法术效果的图表行。"
+    },
+    {
+      "Field": "correctType_Madness",
+      "Name": "修正类型：发狂",
+      "Description": "用于计算发狂累积的奥术缩放的行列。"
+    },
+    {
+      "Field": "rarity",
+      "Name": "稀有度",
+      "Description": "菜单和物品获得日志中显示的稀有度。游戏原版：1为普通，2为稀有，3为传说。"
+    },
+    {
+      "Field": "gemMountType",
+      "Name": "战灰类型",
+      "Description": "战争灰插槽。0：无。1或2：当EquipParamGem允许武器类型和亲和力，且强化行的enableGemRank达到宝石的等级时，可以应用战争灰。只有2通过了战争灰菜单使用的额外检查。"
+    },
+    {
+      "Field": "wepRegainHp",
+      "Name": "武器回复HP量",
+      "Description": "每次攻击恢复的生命值：这是AtkParam的wepRegainHpScale除以100，再加上AtkParam的atkRegainHp。"
+    },
+    {
+      "Field": "spEffectMsgId0",
+      "Name": "特殊效果消息ID [0]",
+      "Description": "武器状态中的第一个效果文本行（武器效果FMG）。-1结束列表。"
+    },
+    {
+      "Field": "spEffectMsgId1",
+      "Name": "特殊效果消息ID [1]",
+      "Description": "第二行效果文本，在第一行已设置时显示。-1结束列表。"
+    },
+    {
+      "Field": "spEffectMsgId2",
+      "Name": "特殊效果消息ID [2]",
+      "Description": "第三效果文本行，在前两个设置时显示。-1结束列表。"
+    },
+    {
+      "Field": "originEquipWep16",
+      "Name": "原始武器+16",
+      "Description": "这件武器来自锻造树中的+16等级。-1：该武器无法升级到+16等级。"
+    },
+    {
+      "Field": "originEquipWep17",
+      "Name": "原始武器+17",
+      "Description": "这件武器来自锻造树中的+17等级。-1：该武器无法升级到+17等级。"
+    },
+    {
+      "Field": "originEquipWep18",
+      "Name": "原始武器+18",
+      "Description": "锻造树中此武器在+18时由哪把武器强化而来。-1：此武器无法强化至+18。"
+    },
+    {
+      "Field": "originEquipWep19",
+      "Name": "原始武器+19",
+      "Description": "这件武器来自锻造树中的+19级武器。-1：该武器无法升级到+19级。"
+    },
+    {
+      "Field": "originEquipWep20",
+      "Name": "原始武器+20",
+      "Description": "这件武器来自锻造树，初始值为+20。-1：该武器无法升级到+20。"
+    },
+    {
+      "Field": "originEquipWep21",
+      "Name": "原始武器+21",
+      "Description": "这件武器来自锻造树中的+21级武器。-1：该武器无法升级到+21级。"
+    },
+    {
+      "Field": "originEquipWep22",
+      "Name": "原始武器+22",
+      "Description": "锻造树中此武器在+22时由哪把武器强化而来。-1：此武器无法强化至+22。"
+    },
+    {
+      "Field": "originEquipWep23",
+      "Name": "原始武器+23",
+      "Description": "这件武器来自锻造树中的+23级。-1：该武器无法升级到+23级。"
+    },
+    {
+      "Field": "originEquipWep24",
+      "Name": "原始武器+24",
+      "Description": "这件武器来自锻造树中的+24级。-1：该武器无法升级到+24级。"
+    },
+    {
+      "Field": "originEquipWep25",
+      "Name": "原始武器+25",
+      "Description": "这件武器来自锻造树中的+25等级。-1：该武器无法升级到+25等级。"
+    },
+    {
+      "Field": "vsPlayerDmgCorrectRate_Sleep",
+      "Name": "对玩家 - 睡眠伤害%",
+      "Description": "攻击者与目标均为玩家时的催眠累积量倍率。游戏原版：始终为1。"
+    },
+    {
+      "Field": "vsPlayerDmgCorrectRate_Madness",
+      "Name": "对玩家 - 发狂伤害%",
+      "Description": "当攻击者和目标都是玩家时，发狂积累乘数。原版：始终为1。"
+    },
+    {
+      "Field": "saGuardCutRate",
+      "Name": "韧性伤害 - 防御减伤率",
+      "Description": "在防守时阻挡的伤害保持量，以百分比表示。原版：大多数行中为0。"
+    },
+    {
+      "Field": "defMaterialVariationValue",
+      "Name": "防御材质 - 变化值",
+      "Description": "使用此武器进行攻击时声音和效果的变化值，结合防御材质。原版：始终为0。"
+    },
+    {
+      "Field": "spAttributeVariationValue",
+      "Name": "特殊属性 - 变化值",
+      "Description": "属性受击SFX和音效的变体值；当AtkParam的spAttribute为255时，与武器的spAttribute一起使用。"
+    },
+    {
+      "Field": "stealthAtkRate",
+      "Name": "潜行攻击倍率",
+      "Description": "隐秘攻击乘数：(100 + 数值) / 100。负数：返回-1（未遵循其用途）。原版：始终为0（乘以1.0）。"
+    },
+    {
+      "Field": "vsPlayerDmgCorrectRate_Disease",
+      "Name": "对玩家 - 猩红腐败伤害%",
+      "Description": "当攻击者和目标都是玩家时，猩红腐败累积乘数。原版：始终为1。"
+    },
+    {
+      "Field": "vsPlayerDmgCorrectRate_Curse",
+      "Name": "对玩家 - 死亡咒死伤害%",
+      "Description": "当攻击者和目标都是玩家时，死亡枯萎的累积乘数。原版：始终为1。"
+    },
+    {
+      "Field": "pad_old",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "isThrowingWep",
+      "Name": "投掷武器",
+      "Description": "投掷武器：仅适用于EquipParamGem中的disableMount_ThrowingWep为关闭的“灰烬之战”武器。"
+    },
+    {
+      "Field": "pad2",
+      "Name": "",
+      "Description": "填充。"
+    },
+    {
+      "Field": "pad",
+      "Name": "",
+      "Description": "填充。"
+    }
+  ]
+}
